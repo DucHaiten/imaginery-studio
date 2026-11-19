@@ -1,7 +1,11 @@
 """The public native exporter must resume R2 history without a seam."""
 import importlib.util
+import os
 from pathlib import Path
+import shutil
+import sys
 import tempfile
+import traceback
 import unittest
 
 
@@ -11,9 +15,27 @@ class R2VideoTests(unittest.TestCase):
         spec=importlib.util.spec_from_file_location('verify_r2_runtime',path)
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         with tempfile.TemporaryDirectory() as directory:
-            result=module.verify(directory)
-            self.assertEqual(result['status'],'passed')
-            self.assertTrue(result['resume_pixel_identical'])
+            try:
+                result=module.verify(directory)
+                self.assertEqual(result['status'],'passed')
+                self.assertTrue(result['resume_pixel_identical'])
+            except BaseException:
+                destination=os.environ.get('IMAGINERY_FAILED_VIDEO_EVIDENCE')
+                if destination:
+                    failure=traceback.format_exc()
+                    retained=None
+                    try:
+                        root=Path(destination).expanduser().resolve()
+                        if root.is_relative_to(Path(directory).resolve()):
+                            raise ValueError('Evidence destination must be outside the temporary render directory')
+                        root.mkdir(parents=True,exist_ok=True)
+                        retained=Path(tempfile.mkdtemp(prefix='r2-video-failure-',dir=root))
+                        (retained/'failure.txt').write_text(failure,encoding='utf-8')
+                        shutil.copytree(directory,retained/'native-output')
+                        print(f'R2 failed video evidence: {retained}',file=sys.stderr,flush=True)
+                    except Exception as evidence_error:
+                        print(f'R2 failed video evidence could not be fully preserved: {evidence_error}; destination={retained or destination}',file=sys.stderr,flush=True)
+                raise
 
 
 if __name__=='__main__':unittest.main()

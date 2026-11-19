@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "source_commit": "e73b6c0eaa2982fece4a5701c392fc691cb3a9ee",
+  "workflow_run": "https://github.com/DucHaiten/imaginery-studio/actions/runs/44596478325",
+  "artifact_id": 14566102406,
+  "status": "failed",
+  "scope": "Actual unchanged Windows v0.2 runtime with candidate v0.3 application; diagnostic evidence, not release approval",
+  "targeted_tests": {
+    "exit_code": 3221225477,
+    "tests": [
+      "test_temporal.py",
+      "test_motion_guides.py",
+      "test_video_r2.py",
+      "test_application_update_dependencies.py"
+    ],
+    "clean_exit_runs_required": 5,
+    "attempts": [
+      {
+        "attempt": 1,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true
+      },
+      {
+        "attempt": 2,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true
+      },
+      {
+        "attempt": 3,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true
+      },
+      {
+        "attempt": 4,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true
+      },
+      {
+        "attempt": 5,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true
+      }
+    ],
+    "lifecycle": "Explicit product native resource release before interpreter finalization"
+  },
+  "runtime_after": {
+    "status": "unchanged",
+    "files": 7228,
+    "baseline_source_commit": "7b748b1a653c41fc7c723fde4602f3a6eecd279d"
+  },
+  "isolated_modules": {
+    "test_temporal.py": {
+      "exit_code": 0,
+      "exit_hex": "0x0"
+    },
+    "test_motion_guides.py": {
+      "exit_code": 0,
+      "exit_hex": "0x0"
+    },
+    "test_video_r2.py": {
+      "exit_code": 0,
+      "exit_hex": "0x0"
+    },
+    "test_application_update_dependencies.py": {
+      "exit_code": 0,
+      "exit_hex": "0x0"
+    }
+  },
+  "native_r2_exit_code": 0,
+  "native_entrypoints": {
+    "exit_code": 0,
+    "status": "passed"
+  },
+  "resume_failure": {
+    "attempt": 1,
+    "assertion": "Resume changed reconstructed pixels",
+    "comparison": "Exact reconstructed frame SHA256 sequence",
+    "per_pixel_difference": "Not available: the prior test temporary directory was removed on assertion failure"
+  },
+  "interpretation": "Three combined processes reached explicit release.complete and atexit.complete, then exited with 0xC0000005. The native fault site is not yet known; lifecycle cleanup alone is not established as a fix."
+}

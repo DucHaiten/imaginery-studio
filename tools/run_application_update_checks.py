@@ -42,6 +42,8 @@ def main():
     parser.add_argument("--studio", type=Path, required=True)
     parser.add_argument("--test-deps", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--native-exit-observer", type=Path,
+                        help="Optional Windows diagnostic observer; never changes the release gate")
     args = parser.parse_args()
     root, deps, out = args.studio.resolve(), args.test_deps.resolve(), args.output_dir.resolve()
     if out.exists():
@@ -72,7 +74,8 @@ def main():
     if sys.platform.startswith("linux"):
         env["LD_LIBRARY_PATH"] = str(root / "runtime/lib") + (os.pathsep + env["LD_LIBRARY_PATH"] if env.get("LD_LIBRARY_PATH") else "")
     def execute(command, label):
-        process_env = dict(env, IMAGINERY_NATIVE_LIFECYCLE_TRACE=str(out / (label + ".lifecycle.jsonl")))
+        process_env = dict(env, IMAGINERY_NATIVE_LIFECYCLE_TRACE=str(out / (label + ".lifecycle.jsonl")),
+                           IMAGINERY_FAILED_VIDEO_EVIDENCE=str(out / (label + "-failed-video")))
         completed = subprocess.run(command, cwd=root, env=process_env, capture_output=True, text=True,
                                    encoding="utf-8", errors="replace", timeout=1200)
         (out / (label + ".stdout.txt")).write_text(completed.stdout, encoding="utf-8")
@@ -128,7 +131,7 @@ def main():
             # A native exception after pytest's summary is still a failure.
             # Separate processes identify the responsible subsystem while
             # preserving the original combined-process failure as a gate.
-            if completed.returncode < 0 or completed.returncode > 255:
+            if any(attempt["exit_code"] < 0 or attempt["exit_code"] > 255 for attempt in attempts):
                 isolated = {}
                 for test in tests:
                     label = "isolated-" + test.stem
@@ -136,6 +139,27 @@ def main():
                     isolated[test.name] = {"exit_code": result.returncode,
                                            "exit_hex": hex(result.returncode & 0xFFFFFFFF)}
                 report["checks"]["native_exit_diagnostics"] = isolated
+                if sys.platform == "win32" and args.native_exit_observer:
+                    observer = args.native_exit_observer.resolve()
+                    if not observer.is_file():
+                        raise FileNotFoundError(observer)
+                    observed = []
+                    # Fixed diagnostic captures retain the earlier failing gate.
+                    # Windows receives every non-loader exception unchanged.
+                    for index in range(3):
+                        label = "observed-native-exit-" + str(index + 1)
+                        trace = out / (label + ".native.jsonl")
+                        result = execute([str(observer), "--log", str(trace), "--", *bootstrap,
+                                          *map(str, tests), "-q", "--junitxml=" + str(out / (label + ".xml"))], label)
+                        records = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()] if trace.is_file() else []
+                        observed.append({"exit_code": result.returncode,
+                                         "exit_hex": hex(result.returncode & 0xFFFFFFFF),
+                                         "native_trace": trace.name,
+                                         "exceptions": [r for r in records if r.get("event") == "exception"],
+                                         "child_exits": [r for r in records if r.get("event") == "process.exit"]})
+                    report["checks"]["native_exception_capture"] = {
+                        "scope": "Diagnostic only; original five-process gate failure is preserved",
+                        "observer_sha256": sha256(observer), "captures": observed}
         command = [str(python), "-I", "-B", "-X", "utf8", "-X", "faulthandler", str(probe),
                    "--output", str(out / "native-r2.json"), "--work-dir", str(out / "native-r2-work")]
         completed = execute(command, "native-r2")
