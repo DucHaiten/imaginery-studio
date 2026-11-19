@@ -42,7 +42,8 @@ def _temporal_frame(source, project_dir, out, t, shutter, samples, opts, cancel_
         total += ordered / samples
         records.append({'time':sample_time,'weight':1 / samples,'spp':settings['spp'],
                         'snapshot_sha256':frame['snapshot_sha256'],'metadata':str(Path(frame['paths']['metadata']).relative_to(out)),
-                        'render_seconds':frame['timing']['render_seconds_synchronized']})
+                        'render_seconds':frame['timing']['render_seconds_synchronized'],
+                        'renderer':frame.get('renderer')})
         # Per-stratum metadata and snapshots remain; large intermediate radiance
         # is represented by the integrated final EXR and no longer needed.
         for key in ['linear_exr','aov_exr','png','preview']:
@@ -56,6 +57,7 @@ def _temporal_frame(source, project_dir, out, t, shutter, samples, opts, cancel_
     meta = {'status':'completed','revision':source['revision'],'source_id':source['id'],
             'source_hash':digest(source),'camera':camera,'width':opts['width'],'height':opts['height'],
             'dimensions':[opts['width'],opts['height']],'paths':paths,'settings':opts,
+            'renderer':frame.get('renderer'),
             'motion_blur':{'applied':True,'shutter_seconds':shutter,'temporal_samples':samples,
                            'method':'uniform shutter strata; evaluated native 3D at every time; linear radiance integration',
                            'frame_time':t,'samples':records},
@@ -80,6 +82,7 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
           'fps':output.get('fps',source.get('timeline',{}).get('fps',EXPORT_DEFAULTS['fps'])),
           'duration':output.get('duration',source.get('timeline',{}).get('duration',EXPORT_DEFAULTS['duration'])),'start':0,
           'keep_linear':False,'temporal_samples':4}
+    opts.update({key:source.get('render',{})[key] for key in ('backend','device','integrator','max_depth','batch_spp','tile_size') if key in source.get('render',{})})
     opts.update(settings or {})
     fps=float(opts.pop('fps'));duration=float(opts.pop('duration'));start=float(opts.pop('start'))
     keep_linear=opts.pop('keep_linear');temporal_samples=int(opts.pop('temporal_samples'));count=round(duration*fps)
@@ -89,8 +92,14 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
     if shutter and (temporal_samples<2 or int(opts['spp'])<temporal_samples):
         raise ValueError('Motion blur requires temporal_samples >= 2 and spp >= temporal_samples')
     if int(opts['width'])%2 or int(opts['height'])%2:raise ValueError('H.264 yuv420p dimensions must be even')
-    root=Path(os.environ.get('IMAGINERY_ROOT',Path(__file__).resolve().parents[2]));ffmpeg=root/'runtime/bin/ffmpeg'
-    ffmpeg=str(ffmpeg) if ffmpeg.is_file() else shutil.which('ffmpeg')
+    root=Path(os.environ.get('IMAGINERY_ROOT',Path(__file__).resolve().parents[2]))
+    bundled=root/'runtime/bin'/('ffmpeg.exe' if os.name=='nt' else 'ffmpeg')
+    ffmpeg=os.environ.get('IMAGINERY_FFMPEG') or (str(bundled) if bundled.is_file() else shutil.which('ffmpeg'))
+    if not ffmpeg:
+        try:
+            import imageio_ffmpeg
+            ffmpeg=imageio_ffmpeg.get_ffmpeg_exe()
+        except ImportError:pass
     if not ffmpeg:raise RuntimeError('FFmpeg executable is missing')
     output_path=Path(output_path or project_dir/'exports'/'timeline.mp4').resolve();output_path.parent.mkdir(parents=True,exist_ok=True)
     frames=output_path.parent/(output_path.stem+'-frames');frames.mkdir(exist_ok=True);began=time.monotonic();records=[]
@@ -120,7 +129,7 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
         if frame.get('status')=='cancelled' or cancel_path and Path(cancel_path).exists():report['status']='cancelled';break
         target=frames/('frame_'+str(i).zfill(6)+'.png');shutil.copy2(frame['paths']['png'],target)
         records.append({'index':i,'time':t,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),
-                        'metadata':str(out/'frame.json'),'camera':camera})
+                        'metadata':str(out/'frame.json'),'camera':camera,'renderer':frame.get('renderer')})
         if not keep_linear:
             for key in ['linear_exr','aov_exr','denoised_exr']:
                 p=frame.get('paths',{}).get(key)
@@ -143,7 +152,7 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
             time.sleep(.05)
     if process.returncode:
         report['status']='failed';atomic_json(frames/'sequence.json',report)
-        raise RuntimeError('FFmpeg failed: '+(frames/'encoding.log').read_text()[-2000:])
+        raise RuntimeError('FFmpeg failed: '+(frames/'encoding.log').read_text(encoding='utf-8')[-2000:])
     report.update(status='completed',elapsed_seconds=time.monotonic()-began,bytes=output_path.stat().st_size,
                   sha256=hashlib.sha256(output_path.read_bytes()).hexdigest())
     atomic_json(frames/'sequence.json',report);atomic_json(output_path.with_suffix('.json'),report)

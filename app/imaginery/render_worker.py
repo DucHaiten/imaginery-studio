@@ -30,7 +30,7 @@ def render_request(request):
         return {'status':'failed','error':str(exc),'error_type':type(exc).__name__}
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Imaginery native CPU render worker")
+    parser = argparse.ArgumentParser(description="Imaginery native CPU/GPU render worker")
     parser.add_argument("--serve", action='store_true')
     parser.add_argument("--snapshot")
     parser.add_argument("--project-dir")

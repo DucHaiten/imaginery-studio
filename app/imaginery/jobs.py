@@ -48,7 +48,7 @@ class RenderManager:
         if process is not None and process.poll() is None:return process,True
         _cleanup_worker(self._worker_holder)
         env=dict(os.environ);paths=[str(Path(__file__).resolve().parents[1])]+[p for p in sys.path if p];env['PYTHONPATH']=os.pathsep.join(dict.fromkeys(paths))
-        process=subprocess.Popen([sys.executable,'-m','imaginery.render_worker','--serve'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',bufsize=1,env=env)
+        process=subprocess.Popen([sys.executable,'-X','utf8','-m','imaginery.render_worker','--serve'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',bufsize=1,env=env)
         self._worker_holder[0]=process;return process,False
     def subscribe(self,callback):self.listeners.append(callback)
     def _notify(self,job):
@@ -78,6 +78,8 @@ class RenderManager:
             # fields while the idle worker still owns several GB of textures.
             content={k:source.get(k) for k in ['id','entities','materials','lights','environment','seed']}
             content['project_dir']=job['project_dir']
+            requested={**source.get('render',{}),**job['settings']}
+            content['renderer_device']={k:requested.get(k,'auto') for k in ('backend','device')}
             timeline=source.get('timeline',{})
             if timeline.get('clips') or any(t.get('target')!='camera' for t in timeline.get('tracks',[])):content['timeline']=timeline
             key=hashlib.sha256(json.dumps(content,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
@@ -126,7 +128,7 @@ class RenderManager:
             elif (job.get('result') or {}).get('status')=='failed':raise RuntimeError(job['result'].get('error','Native render failed'))
             else:
                 metadata=out/'frame.json'
-                if metadata.exists():job['result']=json.loads(metadata.read_text())
+                if metadata.exists():job['result']=json.loads(metadata.read_text(encoding='utf-8'))
                 if not job['result']:raise RuntimeError('Worker returned no retained frame metadata')
                 job['status']='completed' if job['revision']==self.current_revision and job['source_id']==self.current_source_id else 'completed_stale'
                 if job['status']=='completed':self._latest=copy.deepcopy(job['result']);self._latest['job_id']=jid;self._latest['output_dir']=str(out)

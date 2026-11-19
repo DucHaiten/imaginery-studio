@@ -1,0 +1,101 @@
+name: Windows x64 portable studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      content_tag:
+        description: Release containing the full platform-independent content
+        type: string
+        default: v0.1.0-vm-cpu-pelican
+      include_content:
+        description: Include all authored scenes, meshes and textures
+        type: boolean
+        default: true
+  push:
+    branches: [main, 'platform/**']
+    paths:
+      - '.github/workflows/windows-build.yml'
+      - 'app/**'
+      - 'launch.py'
+      - 'run-studio.cmd'
+      - 'run-studio.ps1'
+      - 'setup-windows.ps1'
+      - 'requirements*.txt'
+      - 'tools/build_windows.py'
+      - 'tools/build_native_curve_portable.py'
+      - 'tools/windows_smoke.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-portable-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-native:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      QT_QPA_PLATFORM: offscreen
+      IMAGINERY_RENDER_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+      - name: Enable Visual Studio x64 native compiler
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Record Windows and free disk
+        shell: pwsh
+        run: |
+          Get-ComputerInfo -Property OsName,OsVersion,OsBuildNumber
+          Get-PSDrive C,D -ErrorAction SilentlyContinue
+          python --version
+          where.exe cl
+          where.exe 7z
+      - name: Download full authored content
+        if: github.event_name == 'workflow_dispatch' && inputs.include_content
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONTENT_TAG: ${{ inputs.content_tag }}
+        run: |
+          New-Item -ItemType Directory -Force build/content | Out-Null
+          gh release download $env:CONTENT_TAG --repo $env:GITHUB_REPOSITORY --pattern 'Imaginery_Studio_Content_v0.2.0.zip*' --dir build/content
+          if ($LASTEXITCODE -ne 0) { throw 'Content release download failed' }
+          python tools/join_release_parts.py build/content/Imaginery_Studio_Content_v0.2.0.zip --delete-parts
+          if ($LASTEXITCODE -ne 0) { throw 'Content checksum/join failed' }
+      - name: Assemble native Windows app and execute release checks
+        shell: pwsh
+        run: |
+          $options = @{ Destination = 'build/windows/Imaginery-Studio'; Archive = 'dist/Imaginery_Studio_v0.2.0_Windows_x64.zip' }
+          if (Test-Path 'build/content/Imaginery_Studio_Content_v0.2.0.zip') {
+            $options.ContentZip = 'build/content/Imaginery_Studio_Content_v0.2.0.zip'
+          }
+          & ./setup-windows.ps1 @options
+      - name: Retain native build and runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows-native-evidence-${{ github.run_number }}
+          path: |
+            build/windows/Imaginery-Studio/evidence/windows/
+            build/windows/Imaginery-Studio/runtime/WINDOWS_BUILD.json
+            build/windows/Imaginery-Studio/runtime/WINDOWS_PIP_INSTALL.json
+            build/windows/Imaginery-Studio/runtime/native/CURVE_PLUGIN.json
+            build/windows-cache/native-curve/
+          retention-days: 30
+      - name: Upload verified portable Windows package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Imaginery-Studio-v0.2.0-Windows-x64
+          path: dist/*
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30

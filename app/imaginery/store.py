@@ -1,7 +1,8 @@
 """Canonical editable project state; one transaction path for UI and agents."""
 from __future__ import annotations
-import copy, hashlib, json, math, os, shutil, threading, time, uuid, fcntl
+import copy, hashlib, json, math, os, shutil, threading, time, uuid
 from pathlib import Path
+from .file_lock import exclusive_file_lock
 
 SCHEMA_VERSION = 1
 EXPORT_DEFAULTS={'image_width':3840,'image_height':2160,'image_spp':256,
@@ -149,12 +150,9 @@ class ProjectStore:
 
     def execute(self, name, args=None, expected_revision=None):
         with self.lock:
-            with (self.project_dir/'history'/'transaction.lock').open('a') as guard:
-                fcntl.flock(guard.fileno(),fcntl.LOCK_EX)
-                try:
-                    self.refresh()
-                    return self._execute(name,args,expected_revision)
-                finally:fcntl.flock(guard.fileno(),fcntl.LOCK_UN)
+            with exclusive_file_lock(self.project_dir/'history'/'transaction.lock'):
+                self.refresh()
+                return self._execute(name,args,expected_revision)
 
     def _execute(self, name, args=None, expected_revision=None):
         args=clone(args or {})

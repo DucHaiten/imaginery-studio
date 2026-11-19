@@ -1,4 +1,4 @@
-"""Native, CPU-compatible editor for the same source transactions used by agents.
+"""Native CPU/GPU editor for the same source transactions used by agents.
 
 The viewport only presents retained renderer outputs. Picking always uses the
 immutable snapshot that produced the displayed frame, including its camera.
@@ -156,6 +156,7 @@ class Bridge(QObject):
     importFinished=Signal(object)
     exportFinished=Signal(object)
     walkFinished=Signal(object)
+    devicesFinished=Signal(object)
 
 
 class RenderViewport(QWidget):
@@ -243,12 +244,14 @@ class StudioWindow(QMainWindow):
         self.bridge.importFinished.connect(self._import_finished)
         self.bridge.exportFinished.connect(self._export_finished)
         self.bridge.walkFinished.connect(self._walk_finished)
+        self.bridge.devicesFinished.connect(self._devices_finished)
         self.manager.subscribe(self.bridge.jobChanged.emit); self._bind_store(store)
         self.preview_timer=QTimer(self);self.preview_timer.setSingleShot(True);self.preview_timer.timeout.connect(self._auto_preview)
         self.poll_timer=QTimer(self);self.poll_timer.setInterval(750);self.poll_timer.timeout.connect(self._poll);self.poll_timer.start()
         self.play_timer=QTimer(self);self.play_timer.setInterval(33);self.play_timer.timeout.connect(self._play_tick)
         self._sync(); self._load_retained_frame();self._reset_recipe_editor()
         QTimer.singleShot(0,lambda:self.center_split.setSizes([max(300,self.height()-340),205]))
+        QTimer.singleShot(0,self.refresh_devices)
         if auto_render and self.frame_record is None:QTimer.singleShot(250,lambda:self.render_scene('preview'))
 
     def _build(self):
@@ -290,7 +293,7 @@ class StudioWindow(QMainWindow):
         self.inspector_tabs=QTabWidget();self.inspector_tabs.setMinimumWidth(310);self.inspector_tabs.setMaximumWidth(470)
         self.inspector_tabs.addTab(scrollable(self._object_panel()),'Object');self.inspector_tabs.addTab(scrollable(self._material_panel()),'Material')
         self.inspector_tabs.addTab(scrollable(self._camera_panel()),'Camera');self.inspector_tabs.addTab(scrollable(self._render_panel()),'Render');self.main_split.addWidget(self.inspector_tabs)
-        self.main_split.setSizes([235,1000,345]);self.statusBar().showMessage('CPU renderer ready. Project edits are saved as source transactions.')
+        self.main_split.setSizes([235,1000,345]);self.statusBar().showMessage('Native renderer ready. Project edits are saved as source transactions.')
         for key,fn in [('Ctrl+S',self.save_current),('Ctrl+Z',lambda:self.command('undo')),('Ctrl+Shift+Z',lambda:self.command('redo')),('F5',lambda:self.render_scene('preview'))]:
             action=QAction(self);action.setShortcut(QKeySequence(key));action.triggered.connect(fn);self.addAction(action)
         self._load_presets()
@@ -315,7 +318,7 @@ class StudioWindow(QMainWindow):
         self.asset_list.currentRowChanged.connect(self._asset_selected)
         self.library={};manifest=ROOT/'assets/library/manifest.json'
         if manifest.exists():
-            data=json.loads(manifest.read_text());self.library={k:a for k,a in data['assets'].items() if a.get('kind')=='pbr_material'}
+            data=json.loads(manifest.read_text(encoding='utf-8'));self.library={k:a for k,a in data['assets'].items() if a.get('kind')=='pbr_material'}
             for key,a in self.library.items():self.asset_list.addItem(a.get('name',key)+'  ·  '+a.get('resolution',''));self.asset_list.item(self.asset_list.count()-1).setData(Qt.UserRole,key)
         return w
 
@@ -389,12 +392,18 @@ class StudioWindow(QMainWindow):
         self.hdri_picker=QComboBox();self.hdri_picker.addItem('Choose offline HDRI…',None)
         manifest=ROOT/'assets/library/manifest.json'
         if manifest.exists():
-            for aid,a in json.loads(manifest.read_text())['assets'].items():
+            for aid,a in json.loads(manifest.read_text(encoding='utf-8'))['assets'].items():
                 if a.get('kind')=='environment':self.hdri_picker.addItem(a['name'],a)
         ef.addRow('Library',self.hdri_picker);ef.addRow(button('Use library HDRI',self.apply_hdri));ef.addRow(button('Apply environment',self.apply_environment));v.addWidget(env);v.addStretch();return w
 
     def _render_panel(self):
         w=QWidget();v=QVBoxLayout(w);v.setContentsMargins(10,8,10,10);form=QFormLayout();self.render_fields={}
+        self.render_device=QComboBox();self.render_device.setObjectName('renderDevice')
+        self.render_device.addItem('Automatic device',{'backend':'auto','device':'auto'})
+        self.render_device.setToolTip('Choose a native renderer and device. Explicit GPU selections report an error if unavailable.')
+        form.addRow('Render device',self.render_device)
+        self.device_refresh_button=button('Refresh devices',self.refresh_devices,'refreshDevices');form.addRow(self.device_refresh_button)
+        self.device_info=QLabel('Detecting native render devices…');self.device_info.setWordWrap(True);form.addRow(self.device_info)
         for key,title,default,lo,hi in [('width','Width · px',960,16,16384),('height','Height · px',540,16,16384),('spp','Samples per pixel',32,1,65536),('max_depth','Path depth',12,1,128),('batch_spp','Samples per batch',8,1,1024),('tile_size','Tile size',512,16,4096),('seed','Seed',1,0,2147483647)]:
             spin=integer(default,lo,hi,'render_'+key);self.render_fields[key]=spin;form.addRow(title,spin)
         self.integrator=QComboBox();self.integrator.addItems(['path','volpath']);form.addRow('Integrator',self.integrator)
@@ -408,6 +417,35 @@ class StudioWindow(QMainWindow):
         self.export_duration=number(EXPORT_DEFAULTS['duration'],.1,86400,2);vf.addRow('Video duration · s',self.export_duration);v.addWidget(video)
         self.export_save_button=button('Save output settings',self.apply_exports,'saveOutputSettings');v.addWidget(self.export_save_button)
         note=QLabel('Preview uses the same native scene and materials at 480 × 270, 8 samples. Render and final output use the explicit settings above. Each job retains PNG, linear EXR and its source snapshot.');note.setWordWrap(True);note.setObjectName('muted');v.addWidget(note);v.addStretch();return w
+
+    def refresh_devices(self):
+        self.device_refresh_button.setEnabled(False);self.device_info.setText('Detecting native render devices…')
+        def discover():
+            try:
+                from .devices import device_report
+                report=device_report(refresh=True)
+            except Exception as exc:report={'devices':[],'error':str(exc)}
+            self.bridge.devicesFinished.emit(report)
+        threading.Thread(target=discover,daemon=True).start()
+
+    def _devices_finished(self,report):
+        self.device_refresh_button.setEnabled(True);self.render_device.clear()
+        self.render_device.addItem('Automatic device',{'backend':'auto','device':'auto'})
+        for item in report.get('devices',[]):
+            if item.get('available'):
+                self.render_device.addItem(item['label'],{'backend':item['backend'],'device':item['device']})
+        self._sync_render_device()
+        count=sum(item.get('available',False) for item in report.get('devices',[]))
+        self.device_info.setText(str(count)+' available native devices. Apply settings to save the selection.' if count else report.get('error','No native renderer is available.'))
+        self.device_info.setToolTip(json.dumps(report,ensure_ascii=False,indent=2))
+
+    def _sync_render_device(self):
+        settings=self.store.source.get('render',{});chosen={key:settings.get(key,'auto') for key in ('backend','device')}
+        for i in range(self.render_device.count()):
+            if self.render_device.itemData(i)==chosen:
+                self.render_device.setCurrentIndex(i);return
+        self.render_device.addItem(chosen['backend']+' / '+chosen['device']+' (saved selection)',chosen)
+        self.render_device.setCurrentIndex(self.render_device.count()-1)
 
     def _timeline_panel(self):
         w=QWidget();v=QVBoxLayout(w);v.setContentsMargins(10,8,10,8);row=QHBoxLayout()
@@ -464,7 +502,7 @@ class StudioWindow(QMainWindow):
         folder=self.store.project_dir/'recipes';path=folder/'main.py'
         if not path.is_file():path=next(iter(sorted(folder.glob('*.py'))),path)
         self.recipe_path.setText(str(path.relative_to(self.store.project_dir)))
-        with QSignalBlocker(self.recipe_editor):self.recipe_editor.setPlainText(path.read_text() if path.is_file() else DEFAULT_RECIPE)
+        with QSignalBlocker(self.recipe_editor):self.recipe_editor.setPlainText(path.read_text(encoding='utf-8') if path.is_file() else DEFAULT_RECIPE)
         self.recipe_status.setText('Loaded '+path.name if path.is_file() else 'New Python recipe. Run applies one undoable source change.')
 
     def _recipe_target(self):
@@ -516,7 +554,7 @@ class StudioWindow(QMainWindow):
         self.manager.set_current_revision(store.source['revision'],store.source['id']);self.history_jobs={}
         for path in list(store.project_dir.glob('renders/*/job.json'))+list(store.project_dir.glob('exports/*/job.json')):
             try:
-                job=json.loads(path.read_text());job['output_dir']=str(path.parent);job['project_dir']=str(store.project_dir)
+                job=json.loads(path.read_text(encoding='utf-8'));job['output_dir']=str(path.parent);job['project_dir']=str(store.project_dir)
                 if job.get('status') not in TERMINAL:job['status']='interrupted'
                 self.history_jobs[job['id']]=job
             except (ValueError,OSError,KeyError):continue
@@ -551,6 +589,7 @@ class StudioWindow(QMainWindow):
             env=s['environment'];self.env_type.setCurrentText(env.get('type','constant'));self.env_strength.setValue(env.get('strength',1));set_vector(self.env_color,env.get('color',[1,1,1]));self.env_path.setText(env.get('path',''));self.env_rotation.setValue(env.get('rotation_z',0))
             for key,w in self.render_fields.items():w.setValue(int(s['render'].get(key,w.value())))
             self.integrator.setCurrentText(s['render'].get('integrator','path'));self.denoise.setChecked(bool(s['render'].get('denoise',False)))
+            self._sync_render_device()
             for key,w in self.export_fields.items():w.setValue(int(s.get('exports',{}).get(key,EXPORT_DEFAULTS[key])))
             self.export_duration.setValue(s.get('exports',{}).get('duration',EXPORT_DEFAULTS['duration']))
             self._sync_timeline(s);self._sync_references(s);self._sync_badges()
@@ -630,7 +669,7 @@ class StudioWindow(QMainWindow):
         if self.reference_list.count():self.reference_list.setCurrentRow(max(0,min(old,self.reference_list.count()-1)))
 
     def _sync_badges(self):
-        s=self.store.source;parts=[f'Source r{s["revision"]}',f'{len(s["entities"])} objects',f'{len(s["lights"])} lights','Native CPU path tracing']
+        s=self.store.source;parts=[f'Source r{s["revision"]}',f'{len(s["entities"])} objects',f'{len(s["lights"])} lights','Native path tracing']
         if self.frame_record:
             r=self.frame_record;fr=self.frame_snapshot.get('revision',r.get('revision',0)) if self.frame_snapshot else r.get('revision',0);ft=self.frame_snapshot.get('timeline',{}).get('time',0) if self.frame_snapshot else 0
             frame_evaluated=bool(self.frame_snapshot and self.frame_snapshot.get('timeline',{}).get('evaluate',False))
@@ -638,6 +677,8 @@ class StudioWindow(QMainWindow):
             pose=f'{ft:.2f}s' if frame_evaluated else 'source pose'
             self.frame_badge.setText(f'Frame r{fr}  ·  {pose}'+('  ·  source changed' if pending else ''))
             if self.viewport.pixmap.width():parts.append(f'{self.viewport.pixmap.width()} × {self.viewport.pixmap.height()} presented')
+            renderer=(r.get('result') or {}).get('renderer',{})
+            if renderer.get('device'):parts.append(str(renderer['device']))
             parts.append('Click a surface to select its retained source')
         self.source_badge.setText('   ·   '.join(parts))
         self.pose_label.setText('Keyframes' if self._timeline_preview else 'Source pose')
@@ -828,7 +869,7 @@ class StudioWindow(QMainWindow):
         except Exception as exc:self.report_error('Import HDRI',exc)
 
     def apply_render(self):
-        patch={k:w.value() for k,w in self.render_fields.items()};patch.update(integrator=self.integrator.currentText(),denoise=self.denoise.isChecked());self.command('render.set',{'patch':patch})
+        patch={k:w.value() for k,w in self.render_fields.items()};patch.update(integrator=self.integrator.currentText(),denoise=self.denoise.isChecked());patch.update(self.render_device.currentData() or {'backend':'auto','device':'auto'});self.command('render.set',{'patch':patch})
 
     def apply_exports(self):
         patch={k:w.value() for k,w in self.export_fields.items()};patch['duration']=self.export_duration.value();self.command('exports.set',{'patch':patch})
@@ -937,7 +978,7 @@ class StudioWindow(QMainWindow):
         if not self._job_in_current_project(job):return False
         snapshot=Path(job['output_dir'])/'snapshot.json'
         if not snapshot.is_file():return False
-        try:retained=json.loads(snapshot.read_text())
+        try:retained=json.loads(snapshot.read_text(encoding='utf-8'))
         except (OSError,json.JSONDecodeError):return False
         if retained.get('id')!=self.store.source['id']:return False
         if not self.viewport.set_frame(image_path):return False
@@ -979,7 +1020,7 @@ class StudioWindow(QMainWindow):
         candidates=sorted(self.store.project_dir.glob('renders/*/frame.json'),key=lambda p:p.stat().st_mtime,reverse=True)
         for meta in candidates:
             try:
-                result=json.loads(meta.read_text());job={'id':meta.parent.name,'output_dir':str(meta.parent),'project_dir':str(self.store.project_dir),'revision':result.get('revision',0),'status':'completed','result':result}
+                result=json.loads(meta.read_text(encoding='utf-8'));job={'id':meta.parent.name,'output_dir':str(meta.parent),'project_dir':str(self.store.project_dir),'revision':result.get('revision',0),'status':'completed','result':result}
                 path=self._resolve_frame_path(job,'png')
                 if path and self._present(job,path):return
             except (OSError,json.JSONDecodeError):continue
@@ -1147,7 +1188,7 @@ class StudioWindow(QMainWindow):
     def export_video(self):
         path,_=QFileDialog.getSaveFileName(self,'Export timeline MP4',str(self.store.project_dir/'exports/timeline.mp4'),'MP4 (*.mp4)')
         if not path:return
-        source=self.store.snapshot();output=source.get('exports',{});settings={k:source['render'][k] for k in ['denoise','max_depth','batch_spp','tile_size'] if k in source['render']}
+        source=self.store.snapshot();output=source.get('exports',{});settings={k:source['render'][k] for k in ['backend','device','denoise','integrator','max_depth','batch_spp','tile_size'] if k in source['render']}
         settings.update({key:output.get('video_'+key,EXPORT_DEFAULTS['video_'+key]) for key in ['width','height','spp']})
         settings.update(fps=output.get('fps',EXPORT_DEFAULTS['fps']),duration=output.get('duration',EXPORT_DEFAULTS['duration']))
         self.start_export('export.video',{'path':path,'settings':settings})
@@ -1171,11 +1212,11 @@ class StudioWindow(QMainWindow):
                 job['status']='running';job['started_at']=time.time();atomic_json(out/'job.json',{k:v for k,v in job.items() if not k.startswith('_')})
                 env=dict(os.environ);env['PYTHONPATH']=os.pathsep.join(dict.fromkeys([str(Path(__file__).resolve().parents[1])]+[p for p in sys.path if p]))
                 with (out/'worker.log').open('w') as log:
-                    process=subprocess.Popen([sys.executable,'-m','imaginery.cli','--project',job['project_dir'],'command',name,'--file',str(out/'args.json')],stdout=log,stderr=subprocess.STDOUT,env=env)
+                    process=subprocess.Popen([sys.executable,'-X','utf8','-m','imaginery.cli','--project',job['project_dir'],'command',name,'--file',str(out/'args.json')],stdout=log,stderr=subprocess.STDOUT,env=env)
                     job['_process']=process
                     if job.get('cancel_requested') and name not in ['export.video','recipe.run']:process.terminate()
                     code=process.wait()
-                raw=(out/'worker.log').read_text()
+                raw=(out/'worker.log').read_text(encoding='utf-8')
                 try:result=json.loads(raw)
                 except json.JSONDecodeError:result={'log':raw[-8000:]}
                 cancelled=job.get('cancel_requested') or result.get('status')=='cancelled'
@@ -1193,7 +1234,7 @@ class StudioWindow(QMainWindow):
             path=Path(job['request'].get('path',''));report=path.parent/(path.stem+'-frames')/'sequence.json'
             if report.is_file():
                 try:
-                    record=json.loads(report.read_text());job['progress']=record;total=record.get('frame_count',1);self.progress.setValue(round(record.get('completed_frames',0)/max(1,total)*1000));self.progress.setFormat(f'{record.get("completed_frames",0)} / {total} video frames')
+                    record=json.loads(report.read_text(encoding='utf-8'));job['progress']=record;total=record.get('frame_count',1);self.progress.setValue(round(record.get('completed_frames',0)/max(1,total)*1000));self.progress.setFormat(f'{record.get("completed_frames",0)} / {total} video frames')
                 except (ValueError,OSError):pass
 
     def _export_finished(self,payload):
@@ -1272,7 +1313,7 @@ class StudioWindow(QMainWindow):
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description='Imaginery Studio native desktop')
-    parser.add_argument('--project',type=Path,default=ROOT/'projects/01_hallway')
+    parser.add_argument('--project',type=Path,default=Path(os.environ.get('IMAGINERY_DEFAULT_PROJECT',ROOT/'projects/01_hallway')))
     parser.add_argument('--offscreen',action='store_true');parser.add_argument('--smoke',type=Path)
     parser.add_argument('--no-auto-render',action='store_true');args=parser.parse_args(argv)
     if args.offscreen or args.smoke:os.environ['QT_QPA_PLATFORM']='offscreen'

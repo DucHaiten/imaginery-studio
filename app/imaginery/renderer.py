@@ -1,4 +1,4 @@
-"""Native Mitsuba/Embree CPU rendering of an Imaginery source snapshot.
+"""Native CPU/GPU rendering of an Imaginery source snapshot.
 
 Scene coordinates are metres, right handed, Z up.  Geometry is never normalized.
 Raw EXR stores linear RGB radiance.  Camera profiles only affect display PNGs.
@@ -16,7 +16,6 @@ import math
 import os
 from pathlib import Path
 import platform
-import resource
 import time
 import threading
 from typing import Any, Callable
@@ -39,6 +38,8 @@ class RenderCancelled(RendererError):
 _IMPLEMENTATION_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 _MI = None
 _DR = None
+_RUNTIME_KEY = None
+_ACTIVE_SELECTION = None
 _PROGRESS: Callable[[dict], None] | None = None
 _TILE_SENSOR_TYPE = None
 _TEXTURE_GAIN_TYPE = None
@@ -60,17 +61,34 @@ PROFILE_DEFAULTS = {
 }
 
 
-def _runtime():
-    global _MI, _DR
+def _runtime(selection=None):
+    global _MI, _DR, _RUNTIME_KEY, _ACTIVE_SELECTION
+    global _TILE_SENSOR_TYPE, _TEXTURE_GAIN_TYPE, _METRIC_NORMAL_TYPE, _CURVE_BACKEND
     if _MI is None:
         try:
             import mitsuba as mi
             import drjit as dr
         except ImportError as exc:
             raise RendererError("Native renderer unavailable. Install mitsuba==3.9.1 and drjit==1.5.0.") from exc
-        mi.set_variant("llvm_ad_rgb")
-        dr.set_thread_count(max(1, int(os.environ.get("IMAGINERY_RENDER_THREADS", min(8, os.cpu_count() or 1)))))
         _MI, _DR = mi, dr
+    selected = selection or _ACTIVE_SELECTION or {"variant": "llvm_ad_rgb", "device_type": "cpu",
+        "device_index": None, "label": "CPU · Mitsuba LLVM/Embree"}
+    key = (selected["variant"], selected.get("device_index"))
+    if key != _RUNTIME_KEY:
+        if _RUNTIME_KEY is not None:
+            _DR.sync_thread()
+            _RENDER_CACHE.clear()
+            gc.collect()
+            _DR.flush_malloc_cache()
+        _MI.set_variant(selected["variant"])
+        _TILE_SENSOR_TYPE = _TEXTURE_GAIN_TYPE = _METRIC_NORMAL_TYPE = _CURVE_BACKEND = None
+        _RUNTIME_KEY = key
+    if selected["device_type"] == "cuda":
+        from .devices import select_mitsuba_device
+        selected = select_mitsuba_device(selected)
+    else:
+        _DR.set_thread_count(max(1, int(os.environ.get("IMAGINERY_RENDER_THREADS", min(8, os.cpu_count() or 1)))))
+    _ACTIVE_SELECTION = copy.deepcopy(selected)
     return _MI, _DR
 
 
@@ -89,18 +107,22 @@ def _native_curve_backend():
     """
     global _CURVE_BACKEND
     if _CURVE_BACKEND is None:
-        root = Path(__file__).resolve().parents[2]
+        root = Path(os.environ.get("IMAGINERY_ROOT", Path(__file__).resolve().parents[2]))
         folder = root / "runtime" / "native"
         manifest_path = folder / "CURVE_PLUGIN.json"
-        binary = folder / "plugins" / (_CURVE_PLUGIN_TYPE + ".so")
+        binary = folder / "plugins" / (_CURVE_PLUGIN_TYPE + (".dll" if os.name == "nt" else ".so"))
         if not manifest_path.is_file() or not binary.is_file():
             raise RendererError("The bundled native B-spline endpoint fix is missing")
-        manifest = json.loads(manifest_path.read_text())
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         with binary.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
         if digest != manifest.get("sha256"):
             raise RendererError("Native B-spline plugin does not match its verified manifest")
         mi, _ = _runtime()
+        variants = manifest.get("variants", [manifest.get("variant", "llvm_ad_rgb")])
+        if mi.variant() not in variants:
+            raise RendererError("The native curve plugin does not support " + mi.variant() +
+                                ". Install the matching v0.2 runtime or rebuild with tools/build_native_curve_portable.py.")
         mi.file_resolver().prepend(str(folder))
         _CURVE_BACKEND = {
             "plugin": _CURVE_PLUGIN_TYPE,
@@ -108,7 +130,8 @@ def _native_curve_backend():
             "sha256": digest,
             "upstream": "Mitsuba 3.9.1 B-spline curve",
             "fix": "Clamp the global-v endpoint to the final valid segment; preserve local endpoint and all control points",
-            "variant": "llvm_ad_rgb",
+            "variant": mi.variant(),
+            "supported_variants": variants,
             "source_manifest": "runtime/sources/imaginery-bsplinecurve/SOURCES.json",
         }
     return copy.deepcopy(_CURVE_BACKEND)
@@ -131,10 +154,38 @@ def _png_write(path, pixels):
 
 
 def _resident_rss_bytes():
+    if os.name == "nt":
+        return _windows_memory_usage()[0]
     try:
-        return int(Path("/proc/self/statm").read_text().split()[1]) * int(os.sysconf("SC_PAGE_SIZE"))
-    except (OSError, ValueError, IndexError):
+        return int(Path("/proc/self/statm").read_text(encoding='utf-8').split()[1]) * int(os.sysconf("SC_PAGE_SIZE"))
+    except (OSError, ValueError, IndexError, AttributeError):
         return None
+
+
+def _windows_memory_usage():
+    import ctypes
+    from ctypes import wintypes
+    class Counters(ctypes.Structure):
+        _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD)] + [
+            (name, ctypes.c_size_t) for name in ("PeakWorkingSetSize", "WorkingSetSize",
+            "QuotaPeakPagedPoolUsage", "QuotaPagedPoolUsage", "QuotaPeakNonPagedPoolUsage",
+            "QuotaNonPagedPoolUsage", "PagefileUsage", "PeakPagefileUsage")]
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.GetCurrentProcess.restype = wintypes.HANDLE
+    psapi = ctypes.WinDLL("psapi", use_last_error=True)
+    psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+    counters = Counters(); counters.cb = ctypes.sizeof(counters)
+    if not psapi.GetProcessMemoryInfo(kernel.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+        return None, None
+    return int(counters.WorkingSetSize), int(counters.PeakWorkingSetSize)
+
+
+def _peak_rss_bytes():
+    if os.name == "nt":
+        return _windows_memory_usage()[1]
+    import resource
+    value = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return int(value if platform.system() == "Darwin" else value * 1024)
 
 
 def _vec(value, n=3, name="vector", default=None):
@@ -534,7 +585,7 @@ def _settings(snapshot, settings=None):
     s = {"width": 960, "height": 540, "spp": 16, "seed": snapshot.get("seed", 0),
          "max_depth": 16, "integrator": "volpath", "denoise": False,
          "batch_spp": 8, "tile_size": 256, "aov": True,
-         "release_native_before_postprocess": "auto"}
+         "release_native_before_postprocess": "auto", "backend": "auto", "device": "auto"}
     # A retained request is not evidence that the native renderer applied it.
     # Reject controls without an implementation instead of echoing them into
     # frame metadata while silently using different transport settings.
@@ -1070,7 +1121,8 @@ def _render_cache_key(snapshot, project_dir, settings):
         optics["focus_distance"] = float(np.linalg.norm(np.asarray(camera.get("target", [0,0,1])) - np.asarray(camera.get("position", [5,-7,3]))))
     content = {k: snapshot.get(k) for k in ("schema_version", "units", "up_axis", "seed", "entities", "materials", "lights", "environment")}
     content.update(project_dir=str(Path(project_dir).resolve()), camera_optics=optics,
-                   render_optics={k: settings[k] for k in ("width", "height", "integrator", "max_depth")},
+                   render_optics={k: settings[k] for k in ("width", "height", "integrator", "max_depth", "backend", "device")},
+                   runtime_device=_RUNTIME_KEY,
                    native_aovs=bool(settings.get("aov", True) or settings.get("denoise")))
     paths = set()
     suffixes = {".ply", ".obj", ".serialized", ".curves", ".hair", ".png", ".jpg", ".jpeg", ".exr", ".hdr", ".tiff", ".tif"}
@@ -1153,7 +1205,7 @@ def _serialized_native_render(function):
 
 @_serialized_native_render
 def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_path=None):
-    """Render a source snapshot using tiled and sample-batched native CPU paths.
+    """Render a source snapshot on the requested native CPU or GPU device.
 
     The returned metadata records source revision, exact sampling, timings,
     camera mapping and supported material mappings. It is also frame.json.
@@ -1167,14 +1219,20 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
                   "timing": {"build_seconds": 0, "render_seconds_synchronized": 0, "total_seconds": 0}}
         _json_write(folder / "frame.json", result)
         return result
-    mi, dr = _runtime()
+    s = _settings(snapshot, settings)
+    from .devices import select_backend
+    selection = select_backend(s)
+    if selection["backend"] == "luxcore":
+        from .luxcore_backend import render_snapshot as render_luxcore
+        return render_luxcore(snapshot, project_dir, output_dir, s,
+                              cancel_path=cancel_path, progress=_PROGRESS)
+    mi, dr = _runtime(selection)
     from PIL import Image
     output_dir = Path(output_dir).resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     project_dir = Path(project_dir).resolve()
     start = time.perf_counter()
     source = copy.deepcopy(snapshot)
-    s = _settings(source, settings)
     _json_write(output_dir / "snapshot.json", source)
     snapshot_hash = hashlib.sha256(json.dumps(source, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
     camera = source.get("camera", {})
@@ -1197,7 +1255,9 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
               "dimensions": [s["width"], s["height"]], "width": s["width"], "height": s["height"],
               "settings": s, "paths": paths, "renderer": {"name": "Mitsuba", "version": mi.__version__,
               "drjit_version": dr.__version__, "implementation_sha256": _IMPLEMENTATION_SHA256,
-              "variant": mi.variant(), "device": "CPU LLVM/Embree",
+              "variant": mi.variant(), "device": selection["label"],
+              "backend": "mitsuba", "device_type": selection["device_type"],
+              "device_selection": selection,
               "native_curve_backend": audit.get("native_curve_backend"),
               "platform": platform.platform(), "thread_count": int(os.environ.get("IMAGINERY_RENDER_THREADS", min(8, os.cpu_count() or 1)))},
               "scene_audit": audit, "color": {"raw_exr": "linear RGB scene radiance, no exposure or lens effects",
@@ -1212,7 +1272,7 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
               "tile_mapping": "opaque tile coordinates delegated to the unchanged native full-frame camera; no upscaling"}, "timing": {"build_seconds": build_seconds}}
     def progress(event):
         event.update(revision=result["revision"], elapsed_seconds=time.perf_counter() - start)
-        event["peak_rss_bytes"] = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024)
+        event["peak_rss_bytes"] = _peak_rss_bytes()
         _json_write(output_dir / "progress.json", event)
         if _PROGRESS:
             _PROGRESS(event)
@@ -1239,7 +1299,7 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
                     t0 = time.perf_counter()
                     rendered = mi.render(scene, sensor=tile_sensor, spp=spp, seed=batch_seed)
                     data = np.array(rendered, dtype=np.float32, copy=True)
-                    # NumPy copy synchronizes native CPU execution before timing.
+                    # The owning NumPy copy synchronizes CPU/GPU execution before timing.
                     render_seconds += time.perf_counter() - t0
                     if data.shape != (h, w, channels):
                         raise RendererError(f"Unexpected native film layout {data.shape}; expected {(h,w,channels)}")
@@ -1327,7 +1387,7 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
         if completed:
             _png_write(paths["preview"], display_transform(image[:, :, :3], camera, s["seed"]))
     result["sampling"].update(complete_pixel_samples=completed, native_batches=batch_counter)
-    result["memory"].update(peak_rss_bytes=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024),
+    result["memory"].update(peak_rss_bytes=_peak_rss_bytes(),
                             scope="this native worker process")
     result["timing"].update(render_seconds_synchronized=render_seconds, total_seconds=time.perf_counter() - start)
     _json_write(output_dir / "frame.json", result)

@@ -1,13 +1,15 @@
 """Shared application operations used by desktop, CLI and MCP agents."""
 from __future__ import annotations
-import base64,copy,hashlib,json,os,shutil,time,zipfile,subprocess,sys,signal
+import base64,copy,hashlib,json,os,shutil,time,zipfile,subprocess,sys,platform
 from pathlib import Path
 from .store import ProjectStore,COMMANDS,atomic_json,digest,new_id
 from .jobs import RenderManager
+from .process_utils import process_group_options, terminate_process_tree
 
 EXTRA_TOOLS={
  'recipe.run':'Run an explicitly supplied local Python build(scene) recipe in a separate process, then commit its source as one undo step.',
- 'render.start':'Compile the current source and start a native CPU render. Returns a real job ID.',
+ 'render.start':'Compile the current source and start a native CPU/GPU render on the selected device. Returns a real job ID.',
+ 'render.devices':'Discover installed native render backends and compatible CPU/GPU devices.',
  'render.status':'Read a live or persisted render job and its exact revision.',
  'render.cancel':'Cancel a live render subprocess.',
  'render.list':'List current and persisted render jobs.',
@@ -47,7 +49,11 @@ class StudioService:
             from .store import RevisionConflict
             raise RevisionConflict(f'Expected revision {expected}; current is {self.store.source["revision"]}')
         if name=='studio.capabilities':
-            return {'version':'0.1.0','platform':'Linux x86_64','renderer':'Mitsuba 3.9.1 CPU LLVM/Embree','source_units':'metres Z up','geometry':'Ink pre-pixel mesh, native primitives and imported GLB/glTF/OBJ/PLY','materials':['principled','metal','glass','water','skin','hair','leaf','emissive'],'ai':'External agent through MCP stdio or CLI; no bundled language-model weights','commands':{**COMMANDS,**EXTRA_TOOLS},'render_modes':['native progressive tiled CPU','native final PNG and linear EXR'],'picking':'Primary geometric hit in retained source revision; reflections and shadow causes require additional inspection'}
+            from .devices import device_report
+            return {'version':'0.2.0','platform':platform.platform(),'renderer':'Mitsuba LLVM/Embree and CUDA/OptiX; LuxCore PATHCPU and OpenCL PATHOCL','devices':device_report(),'source_units':'metres Z up','geometry':'Ink pre-pixel mesh, native primitives and imported GLB/glTF/OBJ/PLY','materials':['principled','metal','glass','water','skin','hair','leaf','emissive'],'ai':'External agent through MCP stdio or CLI; no bundled language-model weights','commands':{**COMMANDS,**EXTRA_TOOLS},'render_modes':['native CPU/GPU path tracing','native final PNG and linear EXR'],'picking':'Primary geometric hit in retained source revision; reflections and shadow causes require additional inspection'}
+        if name=='render.devices':
+            from .devices import device_report
+            return device_report(refresh=bool(args.get('refresh',False)))
         if name=='recipe.run':
             folder=self.store.project_dir/'recipes';folder.mkdir(exist_ok=True)
             if 'code' in args:
@@ -57,19 +63,17 @@ class StudioService:
             cancel=Path(args.get('cancel_path',folder/('cancel-'+new_id()+'.request')))
             logdir=folder/'runs'/new_id('run');logdir.mkdir(parents=True);stdout=logdir/'result.json';stderr=logdir/'stderr.txt'
             env=dict(os.environ);env['PYTHONPATH']=os.pathsep.join(dict.fromkeys(str(p) for p in sys.path if p))
-            command=[sys.executable,'-m','imaginery.recipe_worker','--project',str(self.store.project_dir),'--script',str(path),'--expected-revision',str(self.store.source['revision'] if expected is None else expected),'--cancel-path',str(cancel)]
+            command=[sys.executable,'-X','utf8','-m','imaginery.recipe_worker','--project',str(self.store.project_dir),'--script',str(path),'--expected-revision',str(self.store.source['revision'] if expected is None else expected),'--cancel-path',str(cancel)]
             started=time.monotonic();cancelled=False
             with stdout.open('w') as out,stderr.open('w') as err:
-                child=subprocess.Popen(command,stdout=out,stderr=err,env=env,start_new_session=True)
+                child=subprocess.Popen(command,stdout=out,stderr=err,env=env,**process_group_options())
                 while child.poll() is None:
                     if cancel.exists() or time.monotonic()-started>args.get('timeout',300):
                         cancelled=cancel.exists();cancel.touch()
-                        try:os.killpg(child.pid,signal.SIGTERM);child.wait(timeout=3)
-                        except (ProcessLookupError,subprocess.TimeoutExpired):
-                            if child.poll() is None:os.killpg(child.pid,signal.SIGKILL);child.wait()
+                        terminate_process_tree(child)
                         break
                     time.sleep(.03)
-            lines=stdout.read_text().splitlines();result=None
+            lines=stdout.read_text(encoding='utf-8').splitlines();result=None
             for line in reversed(lines):
                 try:result=json.loads(line);break
                 except ValueError:continue
@@ -88,7 +92,7 @@ class StudioService:
         if name=='render.list':return self.list_jobs()
         if name in ['frame.observe','frame.pick']:
             job=self.job(args.get('job_id','latest'));out=Path(job['output_dir'])
-            meta=json.loads((out/'frame.json').read_text());compiled=json.loads((out/'snapshot.json').read_text())
+            meta=json.loads((out/'frame.json').read_text(encoding='utf-8'));compiled=json.loads((out/'snapshot.json').read_text(encoding='utf-8'))
             result={'job_id':job['id'],'revision':meta['revision'],'current_revision':self.store.source['revision'],'is_current':meta['revision']==self.store.source['revision'],'dimensions':meta['dimensions'],'camera':meta['camera'],'image_path':str(out/'frame.png'),'source_hash':compiled.get('source_hash'),'hit_semantics':'primary camera ray, not reflected object or shadow-light attribution'}
             if name=='frame.pick' or args.get('pick',False):
                 from .query_worker import run_native_query
@@ -96,7 +100,7 @@ class StudioService:
                 result['pick']=run_native_query({'operation':'pick','snapshot':compiled,'x':x,'y':y,'width':meta['width'],'height':meta['height']},self.store.project_dir)
                 eid=result['pick'].get('entity_id')
                 if eid:
-                    retained_source=json.loads((out/'source.json').read_text()) if (out/'source.json').exists() else compiled
+                    retained_source=json.loads((out/'source.json').read_text(encoding='utf-8')) if (out/'source.json').exists() else compiled
                     result['source_entity']=next((e for e in retained_source['entities'] if e['id']==eid),None)
             if args.get('roi'):
                 from PIL import Image
@@ -150,13 +154,13 @@ class StudioService:
             if job['project_dir']!=str(self.store.project_dir):raise ValueError('Render job belongs to another project')
             return job
         path=self.store.project_dir/'renders'/jid/'job.json'
-        job=json.loads(path.read_text());job['output_dir']=str(path.parent);job['project_dir']=str(self.store.project_dir);return job
+        job=json.loads(path.read_text(encoding='utf-8'));job['output_dir']=str(path.parent);job['project_dir']=str(self.store.project_dir);return job
 
     def list_jobs(self):
         jobs={}
         for path in (self.store.project_dir/'renders').glob('*/job.json'):
             try:
-                job=json.loads(path.read_text());job['output_dir']=str(path.parent);job['project_dir']=str(self.store.project_dir);jobs[job['id']]=job
+                job=json.loads(path.read_text(encoding='utf-8'));job['output_dir']=str(path.parent);job['project_dir']=str(self.store.project_dir);jobs[job['id']]=job
             except (ValueError,OSError):continue
         jobs.update({j['id']:j for j in self.manager.list_jobs() if j['project_dir']==str(self.store.project_dir)})
         return sorted(jobs.values(),key=lambda j:j.get('created_at',0))
@@ -170,7 +174,7 @@ def bundle_project(store,output_path):
     # this role from metadata, never from a coincidental filename.
     archived_sources=set()
     for path in (root/'assets'/'imports').rglob('import.json'):
-        metadata=json.loads(path.read_text()).get('metadata',{})
+        metadata=json.loads(path.read_text(encoding='utf-8')).get('metadata',{})
         if metadata.get('original_path'):archived_sources.add((root/metadata['original_path']).resolve())
     def collect(p):
         p=p.resolve()
@@ -183,7 +187,7 @@ def bundle_project(store,output_path):
         files[rel]=p
         # Keep glTF/OBJ source dependencies next to their source file.
         if p.suffix.lower()=='.gltf' and p not in archived_sources:
-            document=json.loads(p.read_text())
+            document=json.loads(p.read_text(encoding='utf-8'))
             for item in document.get('buffers',[])+document.get('images',[]):
                 uri=item.get('uri','')
                 if uri and not uri.startswith('data:'):
@@ -191,7 +195,7 @@ def bundle_project(store,output_path):
                     if parsed.scheme or parsed.netloc:raise ValueError('Project source dependencies must be local: '+uri)
                     collect(p.parent/unquote(uri))
         if p.suffix.lower()=='.json' and p.is_relative_to(root):
-            document=json.loads(p.read_text())
+            document=json.loads(p.read_text(encoding='utf-8'))
             if p.name=='import.json' and document.get('metadata',{}).get('source_path'):
                 metadata=document['metadata']
                 for asset in document.get('assets',[]):collect(root/asset['path'])
@@ -235,7 +239,7 @@ def tool_definitions():
     vec={'type':'array','items':{'type':'number'},'minItems':3,'maxItems':3}
     obj={'type':'object','additionalProperties':True};id={'type':'string','minLength':1};number={'type':'number'}
     entity={'type':'object','properties':{'id':id,'name':id,'kind':{'type':'string','enum':['box','sphere','cylinder','rectangle','disk','wall','terrain','stairs','frame','arch','rock','boolean','mesh','curves']},'position':vec,'rotation':vec,'scale':vec,'material':id,'params':obj,'geometry':obj,'visible':{'type':'boolean'},'tags':{'type':'array','items':{'type':'string'}}},'additionalProperties':True}
-    settings={'type':'object','properties':{'width':{'type':'integer','minimum':1,'maximum':16384},'height':{'type':'integer','minimum':1,'maximum':16384},'spp':{'type':'integer','minimum':1},'max_depth':{'type':'integer'},'denoise':{'type':'boolean'},'integrator':{'enum':['path','volpath']},'batch_spp':{'type':'integer','minimum':1},'tile_size':{'type':'integer','minimum':1}},'additionalProperties':True}
+    settings={'type':'object','properties':{'backend':{'enum':['auto','mitsuba','luxcore']},'device':{'type':'string','pattern':'^(auto|cpu|gpu|cuda(:[0-9]+)?|opencl(:[0-9]+)?)$'},'width':{'type':'integer','minimum':1,'maximum':16384},'height':{'type':'integer','minimum':1,'maximum':16384},'spp':{'type':'integer','minimum':1},'max_depth':{'type':'integer'},'denoise':{'type':'boolean'},'integrator':{'enum':['path','volpath']},'batch_spp':{'type':'integer','minimum':1},'tile_size':{'type':'integer','minimum':1}},'additionalProperties':True}
     schemas={
      'scene.read':({'scope':{'enum':['summary','full','entities','materials','lights','camera','timeline','assets'],'default':'summary'}},[]),
      'source.replace':({'source':obj,'script':id},['source']),
@@ -257,6 +261,7 @@ def tool_definitions():
      'annotation.add':({'text':{'type':'string'},'job_id':id,'roi':{'type':'array','items':number,'minItems':4,'maxItems':4}},['text']),
      'render.start':({'settings':settings,'wait':{'type':'boolean','default':False},'timeout':number},[]),
      'render.status':({'job_id':id},['job_id']),'render.cancel':({'job_id':id},['job_id']),
+     'render.devices':({'refresh':{'type':'boolean','default':False}},[]),
      'frame.observe':({'job_id':{'type':'string','default':'latest'},'roi':{'type':'array','items':{'type':'integer'},'minItems':4,'maxItems':4,'description':'x,y,width,height in native presented pixels'},'pick':{'type':'boolean'},'x':number,'y':number},[]),
      'frame.pick':({'job_id':{'type':'string','default':'latest'},'x':number,'y':number},['x','y']),
      'model.import':({'path':id,'asset_id':id,'material_overrides':obj,'import_options':obj},['path']),
@@ -267,7 +272,7 @@ def tool_definitions():
     for name,description in {**COMMANDS,**EXTRA_TOOLS}.items():
         props,required=schemas.get(name,({},[]));props=dict(props)
         if name in COMMANDS and name not in ['scene.read','project.save']:props['expected_revision']={'type':'integer','minimum':0,'description':'Reject a stale edit instead of silently editing another revision'}
-        definitions.append({'name':name.replace('.','_'),'description':description,'inputSchema':{'type':'object','properties':props,'required':required,'additionalProperties':True},'annotations':{'readOnlyHint':name in ['scene.read','scene.validate','studio.capabilities','render.status','render.list','frame.observe','frame.pick'],'destructiveHint':name in ['entity.remove','source.replace'],'idempotentHint':False,'openWorldHint':name=='recipe.run'}})
+        definitions.append({'name':name.replace('.','_'),'description':description,'inputSchema':{'type':'object','properties':props,'required':required,'additionalProperties':True},'annotations':{'readOnlyHint':name in ['scene.read','scene.validate','studio.capabilities','render.devices','render.status','render.list','frame.observe','frame.pick'],'destructiveHint':name in ['entity.remove','source.replace'],'idempotentHint':False,'openWorldHint':name=='recipe.run'}})
     return definitions
 
 def serve_mcp(service,instream=None,outstream=None):
@@ -281,7 +286,7 @@ def serve_mcp(service,instream=None,outstream=None):
             message=json.loads(line);method=message.get('method');params=message.get('params',{});rid=message.get('id');result={}
             if method=='initialize':
                 version=params.get('protocolVersion','2025-06-18');version=version if version in ['2024-11-05','2025-03-26','2025-06-18'] else '2025-06-18'
-                result={'protocolVersion':version,'capabilities':{'tools':{'listChanged':False}},'serverInfo':{'name':'imaginery-studio','version':'0.1.0'},'instructions':'Read scene source, edit with expected_revision, render, observe retained frame and inspect crop/pick. Pixels report actual native CPU renders. Reflections/shadows are not treated as unique primary hits. Use source schema in docs/AGENT_API.md.'};initialized=True
+                result={'protocolVersion':version,'capabilities':{'tools':{'listChanged':False}},'serverInfo':{'name':'imaginery-studio','version':'0.2.0'},'instructions':'Read scene source, edit with expected_revision, render, observe retained frame and inspect crop/pick. Pixels report actual native renders with recorded backend and device. Reflections/shadows are not treated as unique primary hits. Use source schema in docs/AGENT_API.md.'};initialized=True
             elif method=='notifications/initialized':ready=True;continue
             elif method=='ping':result={}
             elif not initialized or not ready:raise ValueError('Complete initialize and notifications/initialized first')
