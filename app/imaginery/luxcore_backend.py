@@ -15,6 +15,8 @@ import math
 import os
 from pathlib import Path
 import platform
+import subprocess
+import sys
 import threading
 import time
 
@@ -263,14 +265,15 @@ class SceneAdapter:
             diffuse_transmission = self.number(param("diff_trans", .55), "diffuse transmission", 0, 2) / 2
             reflected = self.texture_node("scale", texture1=base, texture2=1 - diffuse_transmission)
             transmitted = self.texture_node("scale", texture1=base, texture2=diffuse_transmission)
-            surface = {"type": "mattetranslucent", "kr": reflected, "kt": transmitted}
+            surface = {"type": "glossytranslucent", "kd": reflected, "kt": transmitted,
+                "ks": [1, 1, 1], "ks_bf": [1, 1, 1], "index": ior, "index_bf": ior,
+                "uroughness": rough, "vroughness": rough, "uroughness_bf": rough, "vroughness_bf": rough}
             if transmission:
                 sheet, boundary = name + "_sheet", name + "_boundary"
                 self.put("scene.materials." + sheet, surface)
                 self.put("scene.materials." + boundary, dict(glass, type="archglass"))
                 surface = {"type": "mix", "material1": sheet, "material2": boundary, "amount": transmission}
-            report["model"] = "thin diffuse reflecting/transmitting sheet; diffuse transmission weight = source diff_trans / 2"
-            report["unapplied_texture_layers"] = ["roughness"] if "roughness" in material.get("textures", {}) else []
+            report["model"] = "thin diffuse reflecting/transmitting sheet with rough Fresnel surface reflection on both sides; diffuse transmission weight = source diff_trans / 2"
         else:
             raise self.Unsupported(f"Unsupported source material type: {kind}")
         if material.get("medium") and kind not in {"glass", "water", "skin"}:
@@ -498,7 +501,7 @@ class SceneAdapter:
         return self.scene, self.audit
 
 
-def _configuration(settings, selection, output_dir):
+def _configuration_values(settings, selection, output_dir):
     from .renderer import UnsupportedFeature
     if settings["max_depth"] == -1:
         raise UnsupportedFeature("LuxCore adapter requires an explicit finite max_depth; unlimited path length is not silently capped")
@@ -512,7 +515,7 @@ def _configuration(settings, selection, output_dir):
         "path.russianroulette.depth": 5, "path.clamping.variance.maxvalue": 0.,
         "path.hybridbackforward.enable": False,
         "film.imagepipelines.0.0.type": "NOP", "film.opencl.enable": False,
-        "native.threads.count": max(1, int(os.environ.get("IMAGINERY_THREADS", min(16, os.cpu_count() or 1)))),
+        "native.threads.count": max(1, int(os.environ.get("IMAGINERY_RENDER_THREADS", os.environ.get("IMAGINERY_THREADS", min(8, os.cpu_count() or 1))))),
         "periodicsave.film.outputs.period": 0, "periodicsave.film.period": 0}
     if selection["device_type"] == "opencl":
         index = selection["device_index"]
@@ -529,6 +532,11 @@ def _configuration(settings, selection, output_dir):
         values[f"film.outputs.{index}.type"] = name
         extension = ".png" if name == "OBJECT_ID" else ".exr"
         values[f"film.outputs.{index}.filename"] = str(Path(output_dir) / (name.lower() + extension))
+    return values
+
+
+def _configuration(settings, selection, output_dir):
+    values = _configuration_values(settings, selection, output_dir)
     return _properties(values), values
 
 
@@ -551,9 +559,117 @@ def _stats(session):
 
 
 def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_path=None, progress=None):
-    """Render a prepared source snapshot; return the studio frame.json contract."""
+    """Render in an isolated native process and return the frame.json contract.
+
+    pyluxcore's Linux wheel globally loads an allocator proxy. Its allocation
+    symbols must never enter the process that loads Mitsuba scene plugins. The
+    child produces all native pixels itself; this boundary does not approximate
+    geometry, resample results or change the selected render device.
+    """
     with _LOCK:
-        return _render_snapshot(snapshot, project_dir, output_dir, settings, cancel_path, progress)
+        return _render_isolated(snapshot, project_dir, output_dir, settings, cancel_path, progress)
+
+
+def _render_isolated(snapshot, project_dir, output_dir, settings, cancel_path, callback):
+    from .renderer import _json_write, RendererError
+    output_dir = Path(output_dir).resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    metadata_path, progress_path = output_dir / "frame.json", output_dir / "progress.json"
+    cancelled = Path(cancel_path).resolve() if cancel_path else output_dir / "luxcore.cancel"
+    if not cancel_path:
+        cancelled.unlink(missing_ok=True)
+    if cancelled.exists():
+        result = {"status": "cancelled", "revision": snapshot.get("revision", 0), "native_scene_constructed": False,
+            "message": "Cancelled before native scene construction", "paths": {"metadata": str(metadata_path)},
+            "timing": {"build_seconds": 0, "render_seconds_synchronized": 0, "total_seconds": 0}}
+        _json_write(metadata_path, result)
+        return result
+    # A previous render in this directory must not supply stale final metadata.
+    metadata_path.unlink(missing_ok=True)
+    progress_path.unlink(missing_ok=True)
+    request = output_dir / "luxcore-request.json"
+    _json_write(request, {"snapshot": snapshot, "project_dir": str(Path(project_dir).resolve()),
+        "output_dir": str(output_dir), "settings": settings, "cancel_path": str(cancelled)})
+    environment = os.environ.copy()
+    environment["PYTHONPATH"] = os.pathsep.join(str(p) for p in sys.path if p)
+    command = [sys.executable, "-X", "utf8", "-m", "imaginery.luxcore_backend", "--worker", str(request)]
+    started = time.perf_counter()
+    last_progress = None
+    cancellation_started = None
+    log_path = output_dir / "luxcore-native.log"
+    with log_path.open("w", encoding="utf-8") as log:
+        process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env=environment,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        try:
+            while process.poll() is None:
+                if progress_path.is_file():
+                    encoded = progress_path.read_text(encoding="utf-8")
+                    if encoded != last_progress:
+                        last_progress = encoded
+                        if callback:
+                            callback(json.loads(encoded))
+                if cancelled.exists():
+                    cancellation_started = cancellation_started or time.monotonic()
+                    if time.monotonic() - cancellation_started > 2:
+                        process.terminate()
+                        try:
+                            process.wait(timeout=3)
+                        except subprocess.TimeoutExpired:
+                            process.kill()
+                            process.wait()
+                        break
+                time.sleep(.05)
+        except BaseException:
+            process.terminate()
+            try:
+                process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+            raise
+    if metadata_path.is_file():
+        result = json.loads(metadata_path.read_text(encoding="utf-8"))
+    else:
+        result = {"revision": snapshot.get("revision", 0), "paths": {"metadata": str(metadata_path)}}
+    result.setdefault("paths", {})["native_log"] = str(log_path)
+    result["process_isolation"] = {"enabled": True, "reason": "native renderer allocator isolation",
+        "returncode": process.returncode, "total_seconds_including_startup": time.perf_counter() - started}
+    if cancelled.exists():
+        result.update(status="cancelled", message="LuxCore render cancelled")
+        result.setdefault("timing", {})["total_seconds"] = time.perf_counter() - started
+    elif process.returncode or result.get("status") != "completed":
+        detail = result.get("message") or log_path.read_text(encoding="utf-8", errors="replace")[-2000:]
+        result.update(status="failed", message=f"LuxCore native worker exited with code {process.returncode}: {detail}")
+        _json_write(metadata_path, result)
+        # Preserve the source error class for callers handling unsupported input.
+        if result.get("error_type") == "UnsupportedFeature":
+            from .renderer import UnsupportedFeature
+            raise UnsupportedFeature(detail)
+        raise RendererError(result["message"])
+    _json_write(metadata_path, result)
+    if callback:
+        callback({"event": "render_finished", "status": result["status"], "revision": snapshot.get("revision", 0),
+                  "fraction": 1. if result["status"] == "completed" else 0.})
+    return result
+
+
+def _main():
+    import argparse
+    from .renderer import _json_write
+    parser = argparse.ArgumentParser(description="Imaginery isolated LuxCore worker")
+    parser.add_argument("--worker", required=True)
+    args = parser.parse_args()
+    request = json.loads(Path(args.worker).read_text(encoding="utf-8"))
+    try:
+        _render_snapshot(request["snapshot"], request["project_dir"], request["output_dir"],
+                         request.get("settings"), request.get("cancel_path"), None)
+    except Exception as exc:
+        target = Path(request["output_dir"]) / "frame.json"
+        result = json.loads(target.read_text(encoding="utf-8")) if target.is_file() else {}
+        result.update(status="failed", message=str(exc), error_type=type(exc).__name__)
+        result.setdefault("paths", {})["metadata"] = str(target)
+        _json_write(target, result)
+        raise
 
 
 def _render_snapshot(snapshot, project_dir, output_dir, settings, cancel_path, callback):
@@ -595,8 +711,16 @@ def _render_snapshot(snapshot, project_dir, output_dir, settings, cancel_path, c
         "motion_blur": {"applied": False, "shutter_seconds_requested": camera.get("shutter", 0),
             "method": "instantaneous evaluated snapshot; external temporal integration"},
         "sampling": {"requested_spp": s["spp"], "sampler": "native independent random sampling", "seed": s["seed"],
-            "native_seed": native_settings["renderengine.seed"], "complete_pixel_samples": 0, "native_batches": 0},
-        "memory": {"scope": "native renderer process", "measured": False},
+            "native_seed": native_settings["renderengine.seed"], "complete_pixel_samples": 0, "native_batches": 0,
+            "scheduler": "LuxCore full-film native path scheduler; progress polled every 100 milliseconds",
+            "inactive_source_controls": {"batch_spp": {"requested": s["batch_spp"], "applied": False,
+                "reason": "LuxCore manages native sample batches internally"},
+                "tile_size": {"requested": s["tile_size"], "applied": False,
+                "reason": "PATHCPU/PATHOCL render the full film; Mitsuba tiling is not used"}}},
+        "memory": {"scope": "native renderer process", "measured": False,
+            "policy": "retain native session and film through postprocessing; release when this render returns",
+            "inactive_source_controls": {"release_native_before_postprocess": {"requested": s["release_native_before_postprocess"],
+                "applied": False, "reason": "LuxCore output and AOV extraction require the live native film"}}},
         "timing": {"build_seconds": time.perf_counter() - start}}
     _json_write(output_dir / "frame.json", result)
     def progress(event):
@@ -691,3 +815,7 @@ def _render_snapshot(snapshot, project_dir, output_dir, settings, cancel_path, c
         _json_write(output_dir / "frame.json", result)
         progress({"event": "render_finished", "status": result["status"], "fraction": min(1., passes / s["spp"])})
     return result
+
+
+if __name__ == "__main__":
+    _main()

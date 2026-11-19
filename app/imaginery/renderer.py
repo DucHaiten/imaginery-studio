@@ -1382,6 +1382,7 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
                              "index_semantics": "sample-averaged native indices; use pick for stable geometric identity",
                              "background_depth_sentinel": 0, "sampled_surface_present": "shape.I > 0"}
         result.update(status="completed", finite=True, mean_linear_rgb=raw.mean(axis=(0, 1)).tolist())
+        result["renderer"]["device_selection"]["hardware_render_verified"] = True
     except RenderCancelled as exc:
         result.update(status="cancelled", message=str(exc))
         if completed:

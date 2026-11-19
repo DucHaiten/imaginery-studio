@@ -29,10 +29,14 @@ _CACHE = None
 _CACHE_TIME = 0.0
 _LOCK = threading.Lock()
 _MARKER = "IMAGINERY_DEVICE_JSON="
+_DRJIT_CORE = None
 
 
 def _drjit_cuda_api():
     """Load the same Dr.Jit core used by its Python extension (cdecl ABI)."""
+    global _DRJIT_CORE
+    if _DRJIT_CORE is not None:
+        return _DRJIT_CORE
     import drjit
     folder = Path(drjit.__file__).resolve().parent
     names = ("drjit-core.dll", "libdrjit-core.dll") if os.name == "nt" else ("libdrjit-core.so", "libdrjit-core.dylib")
@@ -49,6 +53,7 @@ def _drjit_cuda_api():
                 call.restype = ctypes.c_int
             core.jit_cuda_set_device.argtypes = [ctypes.c_int]
             core.jit_cuda_set_device.restype = None
+            _DRJIT_CORE = core
             return core
         except (OSError, AttributeError) as exc:
             errors.append(str(exc))
@@ -105,13 +110,15 @@ def _probe_mitsuba():
             "device_type": "cpu", "device_index": None, "variant": "llvm_ad_rgb",
             "label": "CPU · Mitsuba LLVM/Embree", "name": platform.processor() or platform.machine(),
             "vendor": "CPU", "available": True, "hardware_render_verified": False})
-    if "cuda_ad_rgb" not in mi.variants() or not dr.has_backend(dr.JitBackend.CUDA):
-        result["errors"].append("Mitsuba CUDA backend is unavailable in this installation or NVIDIA driver.")
+    if "cuda_ad_rgb" not in mi.variants():
+        result["errors"].append("Mitsuba CUDA variant is unavailable in this installation.")
         return result
     try:
         driver = ctypes.WinDLL("nvcuda.dll") if os.name == "nt" else ctypes.CDLL("libcuda.so.1")
         if driver.cuInit(0) != 0:
             raise DeviceError("NVIDIA CUDA driver initialization failed")
+        if not dr.has_backend(dr.JitBackend.CUDA):
+            raise DeviceError("Mitsuba CUDA backend is unavailable with this NVIDIA driver")
         compatible = _drjit_cuda_indices(_drjit_cuda_api())
         for native_index, index in compatible:
             handle = ctypes.c_int()
@@ -130,7 +137,7 @@ def _probe_mitsuba():
                 "name": label, "vendor": "NVIDIA", "memory_bytes": memory.value,
                 "drjit_device_index": native_index, "cuda_raw_device_index": index,
                 "available": True, "hardware_render_verified": False})
-    except (OSError, DeviceError) as exc:
+    except (OSError, RuntimeError) as exc:
         result["errors"].append(str(exc))
     return result
 

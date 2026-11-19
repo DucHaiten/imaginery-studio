@@ -53,6 +53,16 @@ def phase_curve(root, out):
     return {"endpoint_v1": "passed", "control_points_preserved": True, "variants_compiled": ["llvm_ad_rgb", "cuda_ad_rgb"], "variant_executed": "llvm_ad_rgb"}
 
 
+def phase_discovery(root, out):
+    from imaginery.devices import device_report
+    report = device_report(refresh=True)
+    (out / "devices.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    cpu = [d for d in report["devices"] if d["backend"] == "mitsuba" and d["device"] == "cpu" and d["available"]]
+    if not cpu:
+        raise RuntimeError("Native Mitsuba CPU discovery failed: " + json.dumps(report))
+    return {"device_report": report, "gpu_render_executed": False}
+
+
 def phase_ui(root, out):
     from PySide6.QtWidgets import QApplication
     from imaginery.store import ProjectStore
@@ -74,6 +84,7 @@ def phase_ui(root, out):
     capture = window.grab()
     assert capture.width() > 600 and capture.height() > 300
     assert capture.save(str(out / "ui.png"))
+    (out / "devices.json").write_text(window.device_info.toolTip(), encoding="utf-8")
     window.close()
     app.processEvents()
     return {"platform_plugin": app.platformName(), "window_size": [capture.width(), capture.height()], "screenshot": "ui.png"}
@@ -130,7 +141,7 @@ def phase_luxcore(root, out):
     return {"version": pyluxcore.Version(), "opencl_devices_reported": devices, "gpu_render_executed": False}
 
 
-PHASES = {"core": phase_core, "curve": phase_curve, "ui": phase_ui, "render": phase_render,
+PHASES = {"core": phase_core, "discovery": phase_discovery, "curve": phase_curve, "ui": phase_ui, "render": phase_render,
           "workers": phase_workers, "video": phase_video, "luxcore": phase_luxcore}
 
 

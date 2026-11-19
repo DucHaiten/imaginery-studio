@@ -23,7 +23,10 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 PYTHON_VERSION = "3.12.10"
 NODE_VERSION = "22.14.0"
-LLVM_VERSION = "19.1.7"
+# Match the Windows runtime used to build/test the pinned Dr.Jit wheel.
+# Linux keeps its own LLVM19 distribution; this is a Windows DLL compatibility
+# choice, not a different renderer or scene-quality setting.
+LLVM_VERSION = "18.1.8"
 
 
 def sha(path):
