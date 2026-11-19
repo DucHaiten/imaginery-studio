@@ -37,6 +37,9 @@ EXPECTED_BLOBS = {
     "include/drjit-core/jit.h": "dc577580144ca6b22a53591e521b7ef2ca230597",
     "LICENSE": "5f6e3350a03af3cbec092fa2772d6af46139c7bd",
 }
+# The official cp312-win_amd64 wheel stores the identical 3330-line header
+# with CRLF. Check its exact raw identity as well as the upstream LF identity.
+WINDOWS_WHEEL_JIT_H_BLOB = "0ee826619fe242c2dd78530077739fbd8ff5f0e5"
 
 
 def sha(path):
@@ -46,6 +49,18 @@ def sha(path):
 
 def git_blob_sha(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+
+
+def verify_wheel_header(path):
+    data = Path(path).read_bytes()
+    raw_blob = git_blob_sha(data)
+    normalized_blob = git_blob_sha(data.replace(b"\r\n", b"\n"))
+    expected = EXPECTED_BLOBS["include/drjit-core/jit.h"]
+    if raw_blob not in {expected, WINDOWS_WHEEL_JIT_H_BLOB} or normalized_blob != expected:
+        raise RuntimeError("Installed Dr.Jit wheel header does not match the pinned core ABI")
+    return {"path": "drjit/include/drjit-core/jit.h", "bytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(), "raw_git_blob": raw_blob,
+            "upstream_lf_git_blob": normalized_blob, "crlf_lines": data.count(b"\r\n")}
 
 
 def run(command, log, *, cwd=None, check=True):
@@ -187,8 +202,7 @@ def build_core(package_root, build_dir, llvm_sdk_dir):
                 if d.metadata["Name"].lower() in {"mitsuba", "drjit"}}
     if versions != {"mitsuba": "3.9.1", "drjit": "1.5.0"}:
         raise RuntimeError("The compatibility patch only supports Mitsuba 3.9.1 and Dr.Jit 1.5.0")
-    if git_blob_sha((packages / "drjit/include/drjit-core/jit.h").read_bytes()) != EXPECTED_BLOBS["include/drjit-core/jit.h"]:
-        raise RuntimeError("Installed Dr.Jit wheel header does not match the pinned core ABI")
+    wheel_header = verify_wheel_header(packages / "drjit/include/drjit-core/jit.h")
     llvm = check_sdk(sdk, package_root / "runtime/lib/LLVM-C.dll")
     source = build_dir / "upstream"
     # Every invocation extracts pristine archives before applying the one patch.
@@ -285,7 +299,7 @@ target_compile_definitions(drjit-core PRIVATE _ITERATOR_DEBUG_LEVEL=0)
         "drjit": "1.5.0", "mitsuba": "3.9.1", "core_commit": CORE_COMMIT,
         "correction": "Configure existing custom RTDyld layer with LLVM's two public COFF responsibility setters",
         "compiled_code_capture_preserved": True, "native_shutdown_preserved": True,
-        "llvm": llvm, "sources": records, "dlls": [item[2] for item in replacements],
+        "llvm": llvm, "wheel_header": wheel_header, "sources": records, "dlls": [item[2] for item in replacements],
         "compiler": compiler.strip(), "generator": generator, "build_type": "Release /MD",
         "enabled_backends": ["LLVM", "CUDA", "OptiX"],
         "helper_sha256": sha(helper), "patch_sha256": sha(build_dir / "coff-layer.patch"),

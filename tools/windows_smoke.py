@@ -218,8 +218,82 @@ def phase_restore(root, out):
             "existing_project_preserved": True, "bad_checksum_rejected": True}
 
 
+def phase_content(root, out):
+    manifest = json.loads((root / "runtime/WINDOWS_BUILD.json").read_text(encoding="utf-8"))
+    if not manifest.get("content_included"):
+        return {"executed": False, "reason": "Starter native build has no authored-content archive"}
+    import numpy as np
+    from PIL import Image
+    from imaginery.store import ProjectStore
+    from imaginery.snapshot import prepare_snapshot
+    from imaginery.renderer import render_snapshot
+    paths = sorted((root / "projects").glob("0[1-7]_*/project.json"))
+    if len(paths) != 7:
+        raise RuntimeError("A full Windows package must contain all seven authored source projects")
+    records, hashes, verified_assets = [], {}, {}
+    def file_sha(path):
+        with path.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+    for path in paths:
+        store = ProjectStore.open(path.parent)
+        source = store.snapshot()
+        hashes[str(path)] = file_sha(path)
+        references = []
+        def retain(role, value, expected_sha=None):
+            declared = value.get("path") if isinstance(value, dict) else value
+            if not isinstance(declared, str) or not declared:
+                return
+            resolved = (path.parent / declared).resolve()
+            if not resolved.is_file() or not resolved.is_relative_to(root):
+                raise RuntimeError("Authored asset did not relocate into the Windows package: " + declared)
+            entry = {"role": role, "declared": declared, "resolved": resolved.relative_to(root).as_posix(), "bytes": resolved.stat().st_size}
+            if expected_sha:
+                digest = verified_assets.setdefault(str(resolved), None)
+                if digest is None:
+                    digest = verified_assets[str(resolved)] = file_sha(resolved)
+                if digest.lower() != expected_sha.lower():
+                    raise RuntimeError("Authored asset SHA256 differs from its source record: " + declared)
+                entry.update(sha256=digest, source_sha256_verified=True)
+            references.append(entry)
+        for asset in source.get("assets", []):
+            for file in asset.get("files", []):
+                retain("asset:" + str(asset.get("id")), file, file.get("sha256"))
+        retain("environment", source.get("environment", {}).get("path"))
+        for material_id, material in source.get("materials", {}).items():
+            for channel, texture in material.get("textures", {}).items():
+                retain("material:" + material_id + ":" + channel, texture)
+        for entity in source.get("entities", []):
+            geometry = entity.get("geometry", {})
+            retain("geometry:" + entity["id"], geometry.get("path"))
+            for part in geometry.get("parts", []):
+                retain("geometry-part:" + entity["id"], part.get("path"))
+        records.append({"project": path.parent.name, "revision": source["revision"], "source_sha256": hashes[str(path)],
+                        "entity_count": len(source["entities"]), "resolved_asset_references": references})
+    (out / "source-projects.json").write_text(json.dumps(records, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    project = root / "projects/07_pelican_bicycle"
+    source = ProjectStore.open(project).snapshot()
+    snapshot = prepare_snapshot(source, project)
+    result = render_snapshot(snapshot, project, out / "pelican-frame", {"backend": "mitsuba", "device": "cpu",
+        "width": 96, "height": 54, "spp": 2, "batch_spp": 2, "denoise": False, "aov": True,
+        "release_native_before_postprocess": True})
+    assert result["status"] == "completed"
+    pixels = np.asarray(Image.open(result["paths"]["png"]))
+    assert pixels.shape[:2] == (54, 96) and pixels.max() > pixels.min()
+    import mitsuba as mi
+    radiance = np.asarray(mi.Bitmap(result["paths"]["linear_exr"]))
+    assert radiance.shape == (54, 96, 3) and np.isfinite(radiance).all() and radiance.max() > radiance.min()
+    if any(file_sha(Path(path)) != digest for path, digest in hashes.items()):
+        raise RuntimeError("Authored project.json changed during the Windows content check")
+    return {"executed": True, "projects_loaded": 7, "source_files_unchanged": True,
+            "source_revisions": {item["project"]: item["revision"] for item in records},
+            "unique_registered_assets_sha256_verified": len(verified_assets), "asset_report": "source-projects.json",
+            "rendered_project": project.name, "dimensions": [96, 54], "spp": 2, "render_status": result["status"],
+            "renderer": result["renderer"], "png": result["paths"]["png"], "linear_exr": result["paths"]["linear_exr"],
+            "scope": "Native Windows authored-asset path and material check; source geometry and texture resolution unchanged"}
+
+
 PHASES = {"core": phase_core, "discovery": phase_discovery, "curve": phase_curve, "ui": phase_ui, "render": phase_render,
-          "workers": phase_workers, "video": phase_video, "luxcore": phase_luxcore, "restore": phase_restore}
+          "workers": phase_workers, "video": phase_video, "luxcore": phase_luxcore, "restore": phase_restore, "content": phase_content}
 
 
 def main():
@@ -256,7 +330,8 @@ def main():
             shutil.rmtree(cache)
         cache.mkdir(parents=True, exist_ok=True)
         env = {**os.environ, "DRJIT_CACHE_DIR": str(cache)}
-        completed = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300, env=env)
+        completed = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                                   timeout=900 if phase == "content" else 300, env=env)
         (evidence / (phase + ".stdout.txt")).write_text(completed.stdout, encoding="utf-8")
         (evidence / (phase + ".stderr.txt")).write_text(completed.stderr, encoding="utf-8")
         path = evidence / phase / "result.json"
