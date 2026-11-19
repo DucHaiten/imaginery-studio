@@ -30,6 +30,12 @@ def _runtime():
     global _LUX
     if _LUX is None:
         try:
+            # The Linux wheel loads TBB's allocator proxy with RTLD_GLOBAL.
+            # Load the geometry/image extensions first so a later SciPy import
+            # cannot bind allocation and deallocation to different libraries.
+            # Importing Mitsuba here does not initialize a JIT variant or GPU.
+            import trimesh
+            import mitsuba
             import pyluxcore
         except ImportError as exc:
             raise DeviceError("LuxCore is not installed. Install the pinned pyluxcore package for this Python version.") from exc
@@ -521,7 +527,8 @@ def _configuration(settings, selection, output_dir):
         outputs += ["DEPTH", "SHADING_NORMAL", "OBJECT_ID", "ALBEDO"]
     for index, name in enumerate(outputs):
         values[f"film.outputs.{index}.type"] = name
-        values[f"film.outputs.{index}.filename"] = str(Path(output_dir) / (name.lower() + ".exr"))
+        extension = ".png" if name == "OBJECT_ID" else ".exr"
+        values[f"film.outputs.{index}.filename"] = str(Path(output_dir) / (name.lower() + extension))
     return _properties(values), values
 
 
@@ -539,7 +546,7 @@ def _film_output(film, name, width, height, channels=1, integer=False):
 def _stats(session):
     session.UpdateStats()
     stats = session.GetStats()
-    return {name: stats.Get(name).Get()[0] for name in
+    return {name: stats.Get(name).GetFloat() for name in
         ("stats.renderengine.pass", "stats.renderengine.time", "stats.renderengine.total.samplesec") if stats.IsDefined(name)}
 
 

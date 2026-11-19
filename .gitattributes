@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+# Source manifests record exact upstream bytes. Never rewrite these on checkout.
+runtime/sources/** -text
+runtime/licenses/** -text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.mp4 binary
+*.gif binary
+*.exr binary
+*.hdr binary
+*.zip binary

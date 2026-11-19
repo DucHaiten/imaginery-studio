@@ -172,8 +172,8 @@ def _run_probe(backend):
     # inject their dependency directory without installing into site-packages.
     environment["PYTHONPATH"] = os.pathsep.join(str(p) for p in sys.path if p)
     try:
-        process = subprocess.run([sys.executable, "-m", "imaginery.devices", "--probe", backend],
-            capture_output=True, text=True, env=environment, timeout=35, check=False,
+        process = subprocess.run([sys.executable, "-X", "utf8", "-m", "imaginery.devices", "--probe", backend],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", env=environment, timeout=35, check=False,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     except (OSError, subprocess.TimeoutExpired) as exc:
         return {"backend": backend, "devices": [], "errors": [str(exc)]}

@@ -1,6 +1,6 @@
 {
   "diagnosis": "The gallery used ordinary repository blob links. These links do not create GitHub inline media players. All three original MP4 files already use H.264/yuv420p and faststart; preserve original bytes.",
-  "status": "attachment_urls_applied_to_markdown; published_page_playback_verification_pending",
+  "status": "published_inline_players_verified",
   "references": [
     "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files",
     "https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli"
@@ -46,8 +46,15 @@
       },
       "github_attachment_url": "https://github.com/user-attachments/assets/80aa3090-cef5-4d58-a20d-a29c03c55d45",
       "github_release_preview_metadata_loaded": true,
-      "github_playback_progress_verified": false,
-      "browser_verification_note": "Parent observed native video elements with matching duration and dimensions in the GitHub release editor preview. Playback progression should be verified on the published page."
+      "github_playback_progress_verified": true,
+      "browser_verification_note": "Observed native video controls on the saved release, matching duration/dimensions, decoded frames and time advancement after clicking Play. Complete local MP4 decode is separately verified above.",
+      "published_player_observation": {
+        "current_time_seconds_after_play": 0.1314,
+        "ready_state": 4,
+        "media_error": null,
+        "native_controls": true,
+        "entire_clip_played_in_browser": false
+      }
     },
     {
       "path": "media/videos/coast-15s.mp4",
@@ -89,8 +96,15 @@
       },
       "github_attachment_url": "https://github.com/user-attachments/assets/8635753d-d00f-4182-a9e5-4e7ead3e2c96",
       "github_release_preview_metadata_loaded": true,
-      "github_playback_progress_verified": false,
-      "browser_verification_note": "Parent observed native video elements with matching duration and dimensions in the GitHub release editor preview. Playback progression should be verified on the published page."
+      "github_playback_progress_verified": true,
+      "browser_verification_note": "Observed native video controls on the saved release, matching duration/dimensions, decoded frames and time advancement after clicking Play. Complete local MP4 decode is separately verified above.",
+      "published_player_observation": {
+        "current_time_seconds_after_play": 0.1504,
+        "ready_state": 4,
+        "media_error": null,
+        "native_controls": true,
+        "entire_clip_played_in_browser": false
+      }
     },
     {
       "path": "media/videos/functional-walkthrough.mp4",
@@ -132,13 +146,21 @@
       },
       "github_attachment_url": "https://github.com/user-attachments/assets/59ef12c8-98ec-4cf5-9838-6fef85d77f6c",
       "github_release_preview_metadata_loaded": true,
-      "github_playback_progress_verified": false,
-      "browser_verification_note": "Parent observed native video elements with matching duration and dimensions in the GitHub release editor preview. Playback progression should be verified on the published page."
+      "github_playback_progress_verified": true,
+      "browser_verification_note": "Observed native video controls on the saved release, matching duration/dimensions, decoded frames and time advancement after clicking Play. Complete local MP4 decode is separately verified above.",
+      "published_player_observation": {
+        "current_time_seconds_after_play": 9.0066,
+        "ready_state": 4,
+        "media_error": null,
+        "native_controls": true,
+        "entire_clip_played_in_browser": false
+      }
     }
   ],
   "markdown_files": [
     "README.md",
     "docs/GALLERY.md"
   ],
-  "embedding": "Each exact GitHub attachment URL occupies a standalone paragraph; raw repository downloads remain below the player."
+  "embedding": "Each exact GitHub attachment URL occupies a standalone paragraph; raw repository downloads remain below the player.",
+  "published_release_url": "https://github.com/DucHaiten/imaginery-studio/releases/tag/v0.1.0-vm-cpu-pelican"
 }

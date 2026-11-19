@@ -4,6 +4,7 @@ param(
     [string]$ContentZip,
     [string]$Archive,
     [switch]$InPlace,
+    [switch]$RemoveContentAfterExtract,
     [switch]$SkipSmoke
 )
 $ErrorActionPreference = 'Stop'
@@ -27,6 +28,7 @@ if ($Destination) { $arguments += @('--destination', $Destination) }
 if ($ContentZip) { $arguments += @('--content-zip', $ContentZip) }
 if ($Archive) { $arguments += @('--archive', $Archive) }
 if ($InPlace) { $arguments += '--in-place' }
+if ($RemoveContentAfterExtract) { $arguments += '--remove-content-after-extract' }
 if ($SkipSmoke) { $arguments += '--skip-smoke' }
 & $python.Source @arguments
 if ($LASTEXITCODE -ne 0) { throw "Windows build failed with exit code $LASTEXITCODE" }

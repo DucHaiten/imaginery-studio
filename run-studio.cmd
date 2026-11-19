@@ -12,5 +12,5 @@ if not exist "%~dp0runtime\cpython\python.exe" (
   exit /b 1
 )
 cd /d "%~dp0"
-"%~dp0runtime\cpython\python.exe" -I "%~dp0launch.py" %*
+"%~dp0runtime\cpython\python.exe" -I -X utf8 "%~dp0launch.py" %*
 exit /b %errorlevel%

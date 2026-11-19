@@ -11,6 +11,6 @@ $env:PYTHONNOUSERSITE = '1'
 $env:PYTHONUTF8 = '1'
 $env:PYTHONIOENCODING = 'utf-8'
 Push-Location $root
-try { & $python -I (Join-Path $root 'launch.py') @args; $status = $LASTEXITCODE }
+try { & $python -I -X utf8 (Join-Path $root 'launch.py') @args; $status = $LASTEXITCODE }
 finally { Pop-Location }
 exit $status

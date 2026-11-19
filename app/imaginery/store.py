@@ -78,7 +78,7 @@ class ProjectStore:
         obj=cls(p,source)
         hist=p/'history'/'undo.json'
         if hist.exists():
-            data=json.loads(hist.read_text());obj.history=data.get('undo',[]);obj.redo_stack=data.get('redo',[])
+            data=json.loads(hist.read_text(encoding='utf-8'));obj.history=data.get('undo',[]);obj.redo_stack=data.get('redo',[])
         # Only complete checksummed journal records can recover committed state.
         journal=p/'history'/'journal.ndjson'
         if journal.exists():

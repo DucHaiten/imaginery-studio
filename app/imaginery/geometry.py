@@ -100,7 +100,7 @@ def compile_entity(entity: dict, project_dir: str | Path, seed: int = 0) -> dict
     temporary = Path(tempfile.mkdtemp(prefix=f".{label}-", dir=geometry_root))
     try:
         request = {"entity": source, "seed": seed & 0xFFFFFFFF, "output_dir": str(temporary)}
-        completed = subprocess.run([node, str(worker)], input=json.dumps(request, allow_nan=False), text=True, capture_output=True, timeout=180, check=False)
+        completed = subprocess.run([node, str(worker)], input=json.dumps(request, allow_nan=False), text=True, encoding='utf-8', capture_output=True, timeout=180, check=False)
         if completed.returncode:
             try:
                 error = json.loads(completed.stderr.strip()).get("error", completed.stderr)

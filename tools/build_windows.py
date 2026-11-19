@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -107,7 +108,7 @@ def create_welcome(destination):
     store.execute("light.add", {"light": {"id": "softbox", "position": [-1.5, -2, 4], "rotation": [180, 0, 0], "size": [3, 3], "intensity": 14}})
 
 
-def assemble(destination, cache, content_zip=None):
+def assemble(destination, cache, content_zip=None, remove_content_after_extract=False):
     if os.name != "nt" or sys.maxsize < 4_000_000_000 or sys.version_info[:2] != (3, 12):
         raise RuntimeError("Build host must be Windows x64 with Python 3.12")
     if not shutil.which("cl"):
@@ -190,6 +191,8 @@ def assemble(destination, cache, content_zip=None):
     if content_zip:
         merge_content(content_zip, destination, cache)
         records.append({"content_archive": Path(content_zip).name, "sha256": sha(content_zip)})
+        if remove_content_after_extract:
+            Path(content_zip).unlink()
     create_welcome(destination)
     from build_native_curve_portable import build_plugin
     native = build_plugin(destination, cache / "native-curve")
@@ -203,13 +206,67 @@ def assemble(destination, cache, content_zip=None):
     return destination
 
 
-def make_archive(destination, target):
+class SplitZipWriter(io.RawIOBase):
+    """An unseekable ZIP stream, split without keeping a duplicate full archive."""
+    def __init__(self, target, limit=1_500_000_000):
+        self.target, self.limit = target, limit
+        self.parts, self.stream, self.total, self.part_bytes = [], None, 0, 0
+        self.digest = hashlib.sha256()
+
+    def writable(self):
+        return True
+
+    def seekable(self):
+        return False
+
+    def tell(self):
+        return self.total
+
+    def write(self, data):
+        size = len(data)
+        self.digest.update(data)
+        view = memoryview(data)
+        while view:
+            if self.stream is None or self.part_bytes == self.limit:
+                if self.stream is not None:
+                    self.stream.close()
+                path = self.target.with_name(self.target.name + ".part" + str(len(self.parts) + 1).zfill(3))
+                self.parts.append(path)
+                self.stream, self.part_bytes = path.open("wb"), 0
+            count = min(len(view), self.limit - self.part_bytes)
+            self.stream.write(view[:count])
+            self.part_bytes += count
+            self.total += count
+            view = view[count:]
+        return size
+
+    def flush(self):
+        if self.stream is not None and not self.stream.closed:
+            self.stream.flush()
+
+    def close(self):
+        if self.stream is not None:
+            self.stream.close()
+        super().close()
+
+
+def make_archive(destination, target, part_bytes=1_500_000_000):
+    destination, target = destination.resolve(), target.resolve()
     target.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=5) as archive:
-        for path in sorted(destination.rglob("*")):
-            if path.is_file() and "__pycache__" not in path.parts:
-                archive.write(path, "Imaginery-Studio/" + path.relative_to(destination).as_posix())
-    target.with_suffix(target.suffix + ".sha256").write_text(sha(target) + "  " + target.name + "\n", encoding="utf-8")
+    for old in target.parent.glob(target.name + ".part[0-9][0-9][0-9]"):
+        old.unlink()
+    with SplitZipWriter(target, part_bytes) as stream:
+        with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=5) as archive:
+            for path in sorted(destination.rglob("*")):
+                if path.is_file() and "__pycache__" not in path.parts:
+                    archive.write(path, "Imaginery-Studio/" + path.relative_to(destination).as_posix())
+        digest, parts = stream.digest.hexdigest(), stream.parts
+    if len(parts) == 1:
+        parts[0].replace(target)
+    else:
+        target.unlink(missing_ok=True)
+        shutil.copy2(ROOT / "tools/Restore-Windows.ps1", target.parent / "Restore-Windows.ps1")
+    target.with_suffix(target.suffix + ".sha256").write_text(digest + "  " + target.name + "\n", encoding="utf-8")
     return target
 
 
@@ -218,14 +275,15 @@ def main():
     parser.add_argument("--destination", type=Path, default=ROOT / "build/windows/Imaginery-Studio")
     parser.add_argument("--cache", type=Path, default=ROOT / "build/windows-cache")
     parser.add_argument("--content-zip", type=Path)
+    parser.add_argument("--remove-content-after-extract", action="store_true", help="CI disk conservation; delete the supplied content ZIP only after extraction")
     parser.add_argument("--archive", type=Path)
     parser.add_argument("--in-place", action="store_true")
     parser.add_argument("--skip-smoke", action="store_true", help="Build only; resulting package is explicitly unverified")
     args = parser.parse_args()
-    destination = assemble(ROOT if args.in_place else args.destination, args.cache, args.content_zip)
+    destination = assemble(ROOT if args.in_place else args.destination, args.cache, args.content_zip, args.remove_content_after_extract)
     if not args.skip_smoke:
         env = dict(os.environ, IMAGINERY_ROOT=str(destination), QT_QPA_PLATFORM="offscreen", IMAGINERY_RENDER_THREADS="2")
-        run([destination / "runtime/cpython/python.exe", "-I", destination / "tools/windows_smoke.py", "--root", destination], env=env, cwd=destination)
+        run([destination / "runtime/cpython/python.exe", "-I", "-X", "utf8", destination / "tools/windows_smoke.py", "--root", destination], env=env, cwd=destination)
     if args.archive:
         print(make_archive(destination, args.archive))
 

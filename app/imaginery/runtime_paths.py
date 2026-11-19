@@ -20,6 +20,14 @@ def configure_runtime(root=None):
     os.environ.setdefault("PYTHONNOUSERSITE", "1")
     os.environ.setdefault("PYTHONUTF8", "1")
     os.environ.setdefault("PYTHONIOENCODING", "utf-8")
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8")
+            except (OSError, ValueError):
+                # Embedding callers may already have read stdin or replaced a
+                # stream. Their selected codec remains usable by that caller.
+                pass
     windows = sys.platform == "win32"
     suffix = ".exe" if windows else ""
     for variable, name in (("IMAGINERY_NODE", "node"), ("IMAGINERY_FFMPEG", "ffmpeg"), ("IMAGINERY_FFPROBE", "ffprobe")):
@@ -46,7 +54,8 @@ def configure_runtime(root=None):
     if windows:
         directories += [root / "runtime/cpython", packages, packages / "mitsuba", packages / "drjit",
                         qt, qt / "Qt/bin", packages / "shiboken6", packages / "pyluxcore",
-                        packages / "pyoidn", packages / "pyoidn/bin", packages / "pyoidn/lib", packages / "pyoidn/libs"]
+                        packages / "pyoidn", packages / "pyoidn/bin", packages / "pyoidn/lib", packages / "pyoidn/libs",
+                        packages / "pyoidn/oidn/bin", packages / "nvidia/cuda_nvrtc/bin", packages / "bin"]
         directories += sorted(packages.glob("*.libs"))
         if os.environ.get("DRJIT_LIBLLVM_PATH"):
             directories.append(Path(os.environ["DRJIT_LIBLLVM_PATH"]).parent)

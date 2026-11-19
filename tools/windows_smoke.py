@@ -25,7 +25,7 @@ def phase_core(root, out):
     from imaginery.renderer import denoise_linear
     store = ProjectStore.create(out / "project", "Windows portability test")
     code = "from imaginery.store import ProjectStore;import sys; s=ProjectStore.open(sys.argv[1]); [s.execute('entity.add',{'entity':{'kind':'sphere'}}) for _ in range(6)]"
-    children = [subprocess.Popen([sys.executable, "-I", "-c", code, str(store.project_dir)]) for _ in range(2)]
+    children = [subprocess.Popen([sys.executable, "-I", "-X", "utf8", "-c", code, str(store.project_dir)]) for _ in range(2)]
     for child in children:
         assert child.wait(timeout=30) == 0, "Concurrent transaction child failed"
     reopened = ProjectStore.open(store.project_dir)
@@ -161,7 +161,7 @@ def main():
     report = {"platform": platform.platform(), "python": sys.version, "machine": platform.machine(),
               "gpu_hardware_tested": False, "phases": {}}
     for phase in PHASES:
-        command = [sys.executable, "-I", str(Path(__file__).resolve()), "--root", str(root), "--phase", phase]
+        command = [sys.executable, "-I", "-X", "utf8", str(Path(__file__).resolve()), "--root", str(root), "--phase", phase]
         completed = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
         (evidence / (phase + ".stdout.txt")).write_text(completed.stdout, encoding="utf-8")
         (evidence / (phase + ".stderr.txt")).write_text(completed.stderr, encoding="utf-8")
