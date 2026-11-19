@@ -169,14 +169,15 @@ def main():
                         trace = out / (label + ".native.jsonl")
                         result = execute([*bootstrap, *map(str, tests), "-q", "--junitxml=" + str(out / (label + ".xml"))], label,
                                          {"IMAGINERY_NATIVE_FAULT_TRACER_DLL": str(tracer),
-                                          "IMAGINERY_NATIVE_FAULT_TRACE": str(trace)})
+                                          "IMAGINERY_NATIVE_FAULT_TRACE": str(trace),
+                                          "DRJIT_CACHE_DIR": str(out / (label + "-diagnostic") / "kernel-cache")})
                         records = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()] if trace.is_file() else []
                         captures.append({"exit_code": result.returncode, "exit_hex": hex(result.returncode & 0xFFFFFFFF),
                                          "native_trace": trace.name,
                                          "installed": any(r.get("event") == "trace.installed" and r.get("success") for r in records),
                                          "exceptions": [r for r in records if r.get("event") == "exception"]})
                     report["checks"]["native_exception_capture"] = {
-                        "scope": "CI-only read-only native callback in normal children after pytest returns; original failing gate is preserved",
+                        "scope": "CI-only read-only native callback in normal children after pytest returns; each diagnostic has a fresh kernel cache to exercise LLVM compilation; original failing gate is preserved",
                         "tracer_sha256": sha256(tracer), "captures": captures}
                 elif sys.platform == "win32" and args.native_exit_observer:
                     observer = args.native_exit_observer.resolve()

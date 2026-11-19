@@ -22,6 +22,7 @@ on:
       - 'tools/verify_application_exit.py'
       - 'tools/windows_native_exit_observer.cpp'
       - 'tools/windows_native_fault_trace.c'
+      - 'tools/inspect_windows_llvm.py'
       - 'tests/test_temporal.py'
       - 'tests/test_motion_guides.py'
       - 'tests/test_video_r2.py'
@@ -103,6 +104,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Native exit observer build failed' }
           cl /nologo /O2 /MT /LD tools/windows_native_fault_trace.c /Fobuild/native-diagnostic/fault-trace.obj /link /OUT:build/native-diagnostic/fault-trace.dll
           if ($LASTEXITCODE -ne 0) { throw 'Native exception recorder build failed' }
+          python tools/inspect_windows_llvm.py --dll build/windows-studio/runtime/lib/LLVM-C.dll --target-rva 0x64f2c0 --output build/native-diagnostic/llvm-pe.json
+          if ($LASTEXITCODE -ne 0) { throw 'Bundled LLVM PE inspection failed' }
       - name: Package and install the exact application commit
         shell: pwsh
         run: |
@@ -128,6 +131,7 @@ jobs:
             dist/APPLICATION_UPDATE_PACKAGE.json
             dist/INSTALLATION_RECEIPT.json
             app/imaginery/_r2_filter_windows.json
+            build/native-diagnostic/llvm-pe.json
             build/application-validation/
             !build/application-validation/kernel-cache/**
             !build/application-validation/**/kernel-cache/**
