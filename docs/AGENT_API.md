@@ -19,6 +19,8 @@ frame_pick xác định bề mặt giao đầu tiên của tia camera. Một pix
 
 ## Nhóm thao tác
 
+Thiết bị: render_devices trả danh sách backend, CPU/GPU, chỉ số native, tên driver/device và lỗi dò nếu có. render_set hoặc settings của render_start/export_video nhận backend = auto, mitsuba, luxcore; device = auto, cpu, gpu, cuda:index hoặc opencl:index. Chỉ số lấy từ render_devices. CLI có lệnh devices và tùy chọn render --backend/--device. Windows dùng run-studio.cmd --cli và start-agent-mcp.cmd; Linux dùng các launcher .sh tương ứng. Lựa chọn GPU cụ thể không tự chuyển thành CPU khi lỗi.
+
 Nguồn: scene_read, scene_validate, source_replace, source_merge, entity_add/update/remove/duplicate, material_add/update, light_add/update/remove, camera_set, environment_set, render_set, exports_set, selection_set.
 
 Lịch sử: project_save, undo, redo. Hai lệnh undo và redo giữ nguyên tên trong CLI và MCP.

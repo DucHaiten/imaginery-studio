@@ -4,7 +4,15 @@ Kho: https://github.com/DucHaiten/imaginery-studio
 
 Các file lớn được đặt tại trang Releases của kho. Mã nguồn và tài liệu đọc trực tiếp nằm trên nhánh chính. Ảnh và video xem nhanh nằm trong media/ và được dẫn từ GALLERY.md.
 
-## 1. Phục hồi ứng dụng đầy đủ
+## Bản v0.2.0 cho Windows và GPU
+
+Windows: tải các phần của Imaginery_Studio_v0.2.0_Windows_x64.zip cùng checksum và Restore-Windows.ps1 từ release v0.2.0. Khôi phục và giải nén theo WINDOWS.md, sau đó mở run-studio.cmd trong thư mục Imaginery-Studio. Gói đầy đủ chứa bộ chạy Windows, thư viện tài nguyên và bảy dự án.
+
+Linux: dùng Imaginery_Studio_Linux_GPU_Update_v0.2.0.zip trên gói Linux 0.1.0 đã phục hồi. [Hướng dẫn cập nhật](LINUX_GPU_UPDATE.md) và trình cài trong gói giữ nguyên project/asset và có bản sao các tệp được thay để hoàn tác.
+
+Ba phần Imaginery_Studio_Content_v0.2.0.zip.part001 đến .part003 trong release gốc là dữ liệu độc lập nền tảng cho quá trình dựng gói đầy đủ. Người tải bộ Windows đã đóng gói đầy đủ không phải tải thêm ba phần dữ liệu này.
+
+## 1. Phục hồi gói Linux 0.1.0 gốc
 
 Tải đủ các file Imaginery_Studio_VM_0.1.0_Linux_CPU.tar.gz.001 đến .015, SHA256SUMS, VOLUMES.json và Khoi_phuc_Studio.sh vào cùng một thư mục. Giữ nguyên tên file.
 
@@ -42,4 +50,4 @@ GALLERY.md dẫn tới sáu ảnh cảnh, ảnh bồ nông, video thao tác Qt, 
 
 Bản sao tài liệu đọc trên GitHub trong docs/design/ thay ảnh tham khảo nhúng bằng liên kết gốc. Các file đó được ghi rõ là bản đọc dẫn liên kết. Tài liệu thiết kế gốc nguyên byte cùng hash nằm trong gói tài liệu phát hành và trong archive đầy đủ theo đường dẫn governance/baseline/. Các HTML Imaginery v1.5 gốc được giữ trong archive tài liệu riêng của đợt chuyển lên GitHub.
 
-Các phép kiểm chức năng đã lưu không xác nhận đạt toàn bộ 107 bước, chất lượng hình ngang Bodycam/GTA VI hoặc lợi thế model A/B/C. Đợt chuyển lên GitHub không chạy thêm bộ test hay tạo lại ảnh/video.
+Các phép kiểm chức năng đã lưu không xác nhận đạt toàn bộ 107 bước, chất lượng hình ngang Bodycam/GTA VI hoặc lợi thế model A/B/C. Đợt chuyển lên GitHub đầu tiên không chạy thêm bộ test hay tạo lại ảnh/video; đợt nâng cấp v0.2.0 có kiểm tra platform/backend riêng được lưu cùng gói.

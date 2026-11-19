@@ -36,9 +36,14 @@ def configure_runtime(root=None):
             os.environ.setdefault(variable, str(candidate))
     candidates = ([native / "LLVM-C.dll", Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "LLVM/bin/LLVM-C.dll"]
                   if windows else [native / "libLLVM.so.19.1", native / "libLLVM.so"])
-    for candidate in candidates:
+    for index, candidate in enumerate(candidates):
         if candidate.is_file():
-            os.environ.setdefault("DRJIT_LIBLLVM_PATH", str(candidate))
+            if candidate.parent == native:
+                # A portable bundle must use its matching LLVM runtime even
+                # when a build host or another app exported a different DLL.
+                os.environ["DRJIT_LIBLLVM_PATH"] = str(candidate)
+            else:
+                os.environ.setdefault("DRJIT_LIBLLVM_PATH", str(candidate))
             break
     qt = packages / "PySide6"
     for candidate in (qt / "plugins", qt / "Qt/plugins"):

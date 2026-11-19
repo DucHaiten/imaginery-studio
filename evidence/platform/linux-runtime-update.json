@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "archive": "Imaginery_Studio_Linux_GPU_Update_v0.2.0.zip",
+  "archive_bytes": 207749144,
+  "archive_sha256": "ffefed8e6dae35d06850d5d12b1c8b19ab8bc72d4be345447de167dc3956b4a2",
+  "payload_files": 162,
+  "payload_bytes": 406927380,
+  "archive_crc_verified": true,
+  "installer_transaction": {
+    "status": "passed",
+    "cases": [
+      {
+        "case": "checksum_reject_before_install",
+        "exit_code": 1,
+        "result": "passed"
+      },
+      {
+        "case": "install_new_plugin_and_source",
+        "exit_code": 0,
+        "result": "passed"
+      },
+      {
+        "case": "rollback_exact_original_cpu_files",
+        "exit_code": 0,
+        "result": "passed"
+      }
+    ],
+    "original_files_verified_unchanged": 31,
+    "project_and_asset_sentinels_unchanged": true,
+    "rollback_restored_original_cpu_plugin": true,
+    "new_runtime_marker_removed_on_rollback": true
+  },
+  "installed_runtime": {
+    "schema_version": 1,
+    "devices": {
+      "schema_version": 1,
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "backends": [
+        {
+          "backend": "mitsuba",
+          "version": "3.9.1",
+          "devices": [
+            {
+              "id": "mitsuba:cpu",
+              "backend": "mitsuba",
+              "device": "cpu",
+              "device_type": "cpu",
+              "device_index": null,
+              "variant": "llvm_ad_rgb",
+              "label": "CPU \u00b7 Mitsuba LLVM/Embree",
+              "name": "x86_64",
+              "vendor": "CPU",
+              "available": true,
+              "hardware_render_verified": false
+            }
+          ],
+          "errors": [
+            "libcuda.so.1: cannot open shared object file: No such file or directory"
+          ]
+        },
+        {
+          "backend": "luxcore",
+          "version": "2.11.2",
+          "devices": [
+            {
+              "id": "luxcore:cpu",
+              "backend": "luxcore",
+              "device": "cpu",
+              "device_type": "cpu",
+              "device_index": null,
+              "engine": "PATHCPU",
+              "label": "CPU \u00b7 LuxCore PATHCPU",
+              "name": "x86_64",
+              "vendor": "CPU",
+              "available": true,
+              "hardware_render_verified": false
+            }
+          ],
+          "errors": [],
+          "native_device_count": 0,
+          "native_device_descriptions": ""
+        }
+      ],
+      "devices": [
+        {
+          "id": "mitsuba:cpu",
+          "backend": "mitsuba",
+          "device": "cpu",
+          "device_type": "cpu",
+          "device_index": null,
+          "variant": "llvm_ad_rgb",
+          "label": "CPU \u00b7 Mitsuba LLVM/Embree",
+          "name": "x86_64",
+          "vendor": "CPU",
+          "available": true,
+          "hardware_render_verified": false
+        },
+        {
+          "id": "luxcore:cpu",
+          "backend": "luxcore",
+          "device": "cpu",
+          "device_type": "cpu",
+          "device_index": null,
+          "engine": "PATHCPU",
+          "label": "CPU \u00b7 LuxCore PATHCPU",
+          "name": "x86_64",
+          "vendor": "CPU",
+          "available": true,
+          "hardware_render_verified": false
+        }
+      ],
+      "policy": "auto: NVIDIA Mitsuba CUDA, then LuxCore OpenCL GPU, then native CPU; explicit GPU never falls back to CPU"
+    },
+    "render_probes": [
+      {
+        "backend": "luxcore",
+        "status": "completed",
+        "linear_exr": "installed-runtime-probe/luxcore/linear.exr",
+        "maximum_linear_value": 0.4483155310153961,
+        "finite": true,
+        "process_isolation": {
+          "enabled": true,
+          "reason": "native renderer allocator isolation",
+          "returncode": 0,
+          "total_seconds_including_startup": 2.2148344480010564
+        },
+        "device": null
+      },
+      {
+        "backend": "mitsuba",
+        "status": "completed",
+        "linear_exr": "installed-runtime-probe/mitsuba/linear.exr",
+        "maximum_linear_value": 0.6391417980194092,
+        "finite": true,
+        "process_isolation": null,
+        "device": null
+      }
+    ],
+    "gpu_hardware_tested": false,
+    "curve_regressions": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    "original_files_verified_unchanged": 31,
+    "project_and_asset_sentinels_unchanged": true,
+    "status": "passed"
+  },
+  "native_curve": {
+    "schema_version": 1,
+    "plugin_sha256": "2193ce8db096c22bf65549da4de472d39eb0ae9cf7cf1fa705e806273213e372",
+    "cpu_variant": "llvm_ad_rgb",
+    "tests": [
+      {
+        "name": "RendererTests.test_curve_endpoint_preserves_geometry_and_finite_derivatives",
+        "result": "passed"
+      },
+      {
+        "name": "RendererTests.test_volume_and_hair_are_native_transport",
+        "result": "passed"
+      }
+    ],
+    "elapsed_seconds": 2.443,
+    "cuda_variant_compiled_and_registered": true,
+    "cuda_hardware_execution_tested": false,
+    "source_algorithm_changed": false,
+    "source_control_points_preserved": true
+  },
+  "native_dependency_check": {
+    "libraries_checked": 13,
+    "missing_dependency_count": 0
+  },
+  "hardware_scope": "Linux CPU VM; no physical CUDA or OpenCL GPU was available or tested.",
+  "project_or_asset_files_replaced": 0,
+  "source_quality_changes": [],
+  "final_source_freeze": {
+    "application_runtime_and_installer_hashes_match_installed_verified_payload": true,
+    "critical_files_checked": 93,
+    "changes_since_installed_probe": "Only release documentation was refreshed."
+  }
+}

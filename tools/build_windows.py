@@ -8,13 +8,16 @@ Installed GPU drivers are discovered at runtime, never replaced by this builder.
 from __future__ import annotations
 
 import argparse
+import ctypes
 import datetime
 import hashlib
 import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
+import struct
 import subprocess
 import sys
 import urllib.request
@@ -58,6 +61,99 @@ def safe_extract(archive, target):
 def run(command, **kwargs):
     print("Running:", subprocess.list2cmdline([str(item) for item in command]), flush=True)
     return subprocess.run([str(item) for item in command], check=True, **kwargs)
+
+
+def windows_file_version(path):
+    api = ctypes.windll.version
+    size = api.GetFileVersionInfoSizeW(str(path), None)
+    if not size:
+        return None
+    data = ctypes.create_string_buffer(size)
+    if not api.GetFileVersionInfoW(str(path), 0, size, data):
+        return None
+    pointer, length = ctypes.c_void_p(), ctypes.c_uint()
+    if not api.VerQueryValueW(data, "\\", ctypes.byref(pointer), ctypes.byref(length)):
+        return None
+    words = ctypes.cast(pointer, ctypes.POINTER(ctypes.c_uint32))
+    version = (words[2] >> 16, words[2] & 65535, words[3] >> 16, words[3] & 65535)
+    translations = []
+    if api.VerQueryValueW(data, "\\VarFileInfo\\Translation", ctypes.byref(pointer), ctypes.byref(length)):
+        values = ctypes.cast(pointer, ctypes.POINTER(ctypes.c_uint16))
+        translations = [f"{values[i]:04x}{values[i+1]:04x}" for i in range(0, length.value // 2, 2)]
+    for key in [*translations, "040904b0", "040904e4"]:
+        if api.VerQueryValueW(data, "\\StringFileInfo\\" + key + "\\OriginalFilename", ctypes.byref(pointer), ctypes.byref(length)):
+            return {"version": version, "original_filename": ctypes.wstring_at(pointer, length.value).rstrip("\0")}
+    return {"version": version, "original_filename": Path(path).name}
+
+
+def bundle_current_msvc(cache, libraries, python, packages, notices, records, sevenzip):
+    # The pinned wheel was built with a newer compiler than windows-2022's
+    # installed toolset. Use the official current redistributable, validating
+    # each app-local runtime against the actual wheel compiler version.
+    config = (packages / "drjit/config.py").read_text(encoding="utf-8")
+    match = re.search(r'MSVC (\d+)\.(\d+)\.(\d+)\.(\d+)', config)
+    if not match:
+        raise RuntimeError("Could not identify the pinned Windows wheel's MSVC version")
+    compiler = tuple(map(int, match.groups()))
+    # CRT and compiler servicing build numbers can differ within one toolset.
+    # The required ABI family is v14.<compiler-minor>, supplied by current redist.
+    minimum = (compiler[0] - 5, compiler[1])
+    installer = download("https://aka.ms/vc14/vc_redist.x64.exe", cache / "vc_redist.x64.exe", records)
+    extracted = cache / "vc-redist"
+    run([sevenzip, "x", "-y", "-o" + str(extracted), installer], stdout=subprocess.DEVNULL)
+    # Burn packages contain CAB resources, sometimes without a .cab extension.
+    # Identify CABs by their format rather than relying on private payload names.
+    payloads = cache / "vc-redist-payloads"
+    processed = set()
+    for _ in range(3):
+        cabinets = []
+        for base in (extracted, payloads):
+            for path in base.rglob("*"):
+                if path.is_file() and path not in processed:
+                    with path.open("rb") as stream:
+                        if stream.read(4) == b"MSCF":
+                            cabinets.append(path)
+        if not cabinets:
+            break
+        for cabinet in cabinets:
+            processed.add(cabinet)
+            run([sevenzip, "x", "-y", "-o" + str(payloads / str(len(processed))), cabinet], stdout=subprocess.DEVNULL)
+    if not processed:
+        raise RuntimeError("Official VC redistributable has no extractable cabinet payload")
+    found = {}
+    for path in payloads.rglob("*"):
+        if not path.is_file():
+            continue
+        with path.open("rb") as stream:
+            if stream.read(2) != b"MZ":
+                continue
+            stream.seek(60)
+            offset = struct.unpack("<I", stream.read(4))[0]
+            stream.seek(offset + 4)
+            if stream.read(2) != b"\x64\x86":
+                continue
+        info = windows_file_version(path)
+        if not info:
+            continue
+        name = info["original_filename"].lower()
+        if not name.endswith(".dll") or not name.startswith(("msvcp140", "vcruntime140", "concrt140", "vccorlib140", "vcomp140")):
+            continue
+        previous = found.get(name)
+        if previous and previous[1]["version"] >= info["version"]:
+            continue
+        found[name] = (path, info)
+    for required in ("msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll"):
+        if required not in found or found[required][1]["version"][:2] < minimum:
+            raise RuntimeError("Microsoft redistributable is older than the renderer wheel: " + required + "; required " + str(minimum))
+    receipt = {"wheel_compiler": ".".join(map(str, compiler)), "minimum_runtime": ".".join(map(str, minimum)), "files": []}
+    for name, (path, info) in sorted(found.items()):
+        # EXE-directory DLLs are loaded before PATH. Replace Python's older
+        # bundled CRT too so a process cannot mix old VCRUNTIME and new MSVCP.
+        for destination in (libraries, python):
+            shutil.copy2(path, destination / name)
+        receipt["files"].append({"name": name, "version": ".".join(map(str, info["version"])), "sha256": sha(path)})
+    (notices / "MSVC-runtime-origin.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    return receipt
 
 
 def copy_source(destination):
@@ -154,6 +250,18 @@ def assemble(destination, cache, content_zip=None, remove_content_after_extract=
         if (node_root / name).is_file():
             shutil.copy2(node_root / name, notices / "Node-LICENSE.txt")
 
+    fonts = destination / "assets/fonts"
+    fonts.mkdir(parents=True, exist_ok=True)
+    font_zip = download("https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip",
+                        cache / "dejavu-fonts-ttf-2.37.zip", records)
+    with zipfile.ZipFile(font_zip) as archive:
+        for member in archive.infolist():
+            name = Path(member.filename).name
+            if name.startswith("DejaVuSans") and name.endswith(".ttf"):
+                (fonts / name).write_bytes(archive.read(member))
+            elif name == "LICENSE":
+                (fonts / "DejaVu-LICENSE.txt").write_bytes(archive.read(member))
+
     llvm = download(f"https://github.com/llvm/llvm-project/releases/download/llvmorg-{LLVM_VERSION}/LLVM-{LLVM_VERSION}-win64.exe",
                     cache / f"LLVM-{LLVM_VERSION}-win64.exe", records)
     sevenzip = shutil.which("7z") or str(Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "7-Zip/7z.exe")
@@ -178,18 +286,7 @@ def assemble(destination, cache, content_zip=None, remove_content_after_extract=
                     "source_build": "https://github.com/imageio/imageio-binaries/tree/master/ffmpeg"})
     shutil.copy2(python / "LICENSE.txt", notices / "Python-LICENSE.txt")
 
-    # Python embeds vcruntime but renderer DLLs also need msvcp140 and friends.
-    # Copy the official app-local Visual C++ redistributable, not a system DLL.
-    redist = os.environ.get("VCToolsRedistDir")
-    if not redist:
-        raise RuntimeError("VCToolsRedistDir is missing from the Visual Studio developer environment")
-    crt_dirs = list((Path(redist) / "x64").glob("Microsoft.VC*.CRT"))
-    if not crt_dirs:
-        raise FileNotFoundError("Visual C++ x64 app-local redistributable was not found")
-    for dll in sorted(crt_dirs[-1].glob("*.dll")):
-        shutil.copy2(dll, libraries / dll.name)
-    for license_file in Path(redist).glob("**/license*.txt"):
-        shutil.copy2(license_file, notices / ("MSVC-" + license_file.name))
+    msvc = bundle_current_msvc(cache, libraries, python, packages, notices, records, sevenzip)
 
     if content_zip:
         merge_content(content_zip, destination, cache)
@@ -201,6 +298,7 @@ def assemble(destination, cache, content_zip=None, remove_content_after_extract=
     native = build_plugin(destination, cache / "native-curve")
     build = {"schema_version": 1, "version": "0.2.0", "platform": "Windows x64", "minimum_os": "Windows 10 x64",
              "python": PYTHON_VERSION, "node": NODE_VERSION, "llvm": LLVM_VERSION, "downloads": records,
+             "msvc_runtime": msvc,
              "native_curve_sha256": native["sha256"], "native_curve_variants": native["variants"],
              "content_included": bool(content_zip), "built_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
              "hardware_validation": {"windows_cpu": "pending smoke test", "gpu": "requires target-device test"},
@@ -285,7 +383,8 @@ def main():
     args = parser.parse_args()
     destination = assemble(ROOT if args.in_place else args.destination, args.cache, args.content_zip, args.remove_content_after_extract)
     if not args.skip_smoke:
-        env = dict(os.environ, IMAGINERY_ROOT=str(destination), QT_QPA_PLATFORM="offscreen", IMAGINERY_RENDER_THREADS="2")
+        env = {key: value for key, value in os.environ.items() if not key.startswith(("IMAGINERY_", "DRJIT_", "QT_"))}
+        env.update(IMAGINERY_ROOT=str(destination), QT_QPA_PLATFORM="offscreen", IMAGINERY_RENDER_THREADS="2")
         run([destination / "runtime/cpython/python.exe", "-I", "-X", "utf8", destination / "tools/windows_smoke.py", "--root", destination], env=env, cwd=destination)
     if args.archive:
         print(make_archive(destination, args.archive))

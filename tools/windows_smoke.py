@@ -65,11 +65,20 @@ def phase_discovery(root, out):
 
 def phase_ui(root, out):
     from PySide6.QtWidgets import QApplication
+    from PySide6.QtGui import QFontDatabase, QFont, QRawFont
     from imaginery.store import ProjectStore
     from imaginery.ui import StudioWindow
     app = QApplication.instance() or QApplication(["windows-smoke"])
     app.setStyle("Fusion")
-    store = ProjectStore.open(root / "projects/00_welcome")
+    fonts = list((root / "assets/fonts").glob("DejaVuSans*.ttf"))
+    if not fonts or any(QFontDatabase.addApplicationFont(str(font)) < 0 for font in fonts):
+        raise RuntimeError("Bundled UI fonts are missing or could not be registered")
+    raw_font = QRawFont.fromFont(QFont("DejaVu Sans", 12))
+    if not raw_font.supportsCharacter(ord("A")) or not raw_font.supportsCharacter(ord("ệ")):
+        raise RuntimeError("UI font does not provide required Latin/Vietnamese glyphs")
+    source = ProjectStore.open(root / "projects/00_welcome").snapshot()
+    source["render"].update(backend="mitsuba", device="cpu")
+    store = ProjectStore.create(out / "project", source=source)
     window = StudioWindow(store, auto_render=False)
     window.show()
     deadline = time.monotonic() + 90
@@ -80,6 +89,22 @@ def phase_ui(root, out):
             break
         if time.monotonic() > deadline:
             raise RuntimeError("Device discovery did not finish before the desktop check timeout")
+    job_id = window.render_scene("preview")
+    if not job_id:
+        raise RuntimeError("Desktop could not submit a native render job")
+    deadline = time.monotonic() + 180
+    while True:
+        app.processEvents()
+        job = window.manager.status(job_id)
+        if job["status"] in {"failed", "cancelled"}:
+            window.close()
+            raise RuntimeError("Desktop render worker failed: " + json.dumps(job))
+        if job["status"] == "completed" and window.frame_record:
+            break
+        if time.monotonic() > deadline:
+            window.close()
+            raise RuntimeError("Desktop render worker exceeded its smoke timeout")
+        time.sleep(.025)
     assert window.isVisible()
     capture = window.grab()
     assert capture.width() > 600 and capture.height() > 300
@@ -87,7 +112,8 @@ def phase_ui(root, out):
     (out / "devices.json").write_text(window.device_info.toolTip(), encoding="utf-8")
     window.close()
     app.processEvents()
-    return {"platform_plugin": app.platformName(), "window_size": [capture.width(), capture.height()], "screenshot": "ui.png"}
+    return {"platform_plugin": app.platformName(), "window_size": [capture.width(), capture.height()], "screenshot": "ui.png", "font_family": raw_font.familyName(), "latin_vietnamese_glyphs": True,
+            "desktop_render_job": job_id, "desktop_render_status": job["status"], "frame_displayed": window.viewport.frame_path}
 
 
 def phase_render(root, out):
@@ -170,7 +196,7 @@ def main():
         print(json.dumps(result, indent=2, default=str))
         return 0 if result["status"] == "passed" else 1
     report = {"platform": platform.platform(), "python": sys.version, "machine": platform.machine(),
-              "gpu_hardware_tested": False, "phases": {}}
+              "gpu_hardware_tested": False, "llvm_library": os.environ.get("DRJIT_LIBLLVM_PATH"), "phases": {}}
     for phase in PHASES:
         command = [sys.executable, "-I", "-X", "utf8", str(Path(__file__).resolve()), "--root", str(root), "--phase", phase]
         completed = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)

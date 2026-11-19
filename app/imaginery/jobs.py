@@ -3,12 +3,13 @@ from __future__ import annotations
 import contextlib,copy,hashlib,json,os,signal,subprocess,sys,threading,time,uuid,weakref
 from pathlib import Path
 from .store import atomic_json
+from .process_utils import process_group_options, terminate_process_tree
 
 def _cleanup_worker(holder):
     process=holder[0];holder[0]=None
     if process is None:return
     try:
-        if process.poll() is None:process.terminate()
+        if process.poll() is None:terminate_process_tree(process)
         process.wait(timeout=3)
     except (OSError,subprocess.TimeoutExpired):
         try:process.kill();process.wait(timeout=2)
@@ -48,7 +49,7 @@ class RenderManager:
         if process is not None and process.poll() is None:return process,True
         _cleanup_worker(self._worker_holder)
         env=dict(os.environ);paths=[str(Path(__file__).resolve().parents[1])]+[p for p in sys.path if p];env['PYTHONPATH']=os.pathsep.join(dict.fromkeys(paths))
-        process=subprocess.Popen([sys.executable,'-X','utf8','-m','imaginery.render_worker','--serve'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',bufsize=1,env=env)
+        process=subprocess.Popen([sys.executable,'-X','utf8','-m','imaginery.render_worker','--serve'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',bufsize=1,env=env,**process_group_options())
         self._worker_holder[0]=process;return process,False
     def subscribe(self,callback):self.listeners.append(callback)
     def _notify(self,job):
@@ -145,7 +146,7 @@ class RenderManager:
             if job['status'] in ['completed','completed_stale','cancelled','failed']:return self.status(jid)
             job['cancel_requested']=True;(Path(job['output_dir'])/'cancel.request').write_text('cancel')
             process=job.get('_process')
-            if process and process.poll() is None:process.terminate()
+            if process and process.poll() is None:terminate_process_tree(process)
             self._notify(job);return self.status(jid)
     def status(self,jid):
         with self.lock:return copy.deepcopy({k:v for k,v in self.jobs[jid].items() if not k.startswith('_')})

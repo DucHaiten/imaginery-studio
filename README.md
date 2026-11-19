@@ -1,8 +1,8 @@
-# Imaginery Studio VM
+# Imaginery Studio
 
-Studio 3D chỉnh sửa được, render bằng CPU trên Linux. Mã trong kho là phần triển khai hiện tại của giao diện Qt, nguồn cảnh có revision, CLI/MCP, recipe Python, timeline, nhập model, xuất ảnh/video và kết nối renderer Mitsuba. Công cụ hình học Ink được giữ cùng nguồn và giấy phép MIT.
+Studio 3D chỉnh sửa được với bộ chạy Windows x64 và Linux x86_64, lựa chọn CPU hoặc GPU trong giao diện, CLI và MCP. Ứng dụng có giao diện Qt, nguồn cảnh có revision, recipe Python, timeline, nhập model, xuất ảnh/video và các adapter render Mitsuba, LuxCore. Công cụ hình học Ink được giữ cùng nguồn và giấy phép MIT.
 
-[Tải bản đóng gói](https://github.com/DucHaiten/imaginery-studio/releases) · [Hướng dẫn tải và mở](docs/GITHUB_DELIVERY.md) · [Ảnh và video thử nghiệm](docs/GALLERY.md) · [Hướng dẫn sử dụng](docs/RUNNING.md)
+[Tải bản đóng gói](https://github.com/DucHaiten/imaginery-studio/releases) · [Windows](docs/WINDOWS.md) · [Cập nhật Linux](docs/LINUX_GPU_UPDATE.md) · [Thiết bị render](docs/NATIVE_RENDER_BACKENDS.md) · [Ảnh và video thử nghiệm](docs/GALLERY.md) · [Hướng dẫn sử dụng](docs/RUNNING.md)
 
 ## Video thử nghiệm
 
@@ -32,6 +32,12 @@ https://github.com/user-attachments/assets/59ef12c8-98ec-4cf5-9838-6fef85d77f6c
 
 ## Bản dùng được
 
+Bản v0.2.0 bổ sung runtime Windows riêng, đường render NVIDIA CUDA/OptiX và LuxCore OpenCL cho thiết bị AMD, Intel, NVIDIA có driver tương thích. Tab Render / Render device liệt kê thiết bị được runtime phát hiện. Chọn thiết bị rồi bấm Apply render settings; lựa chọn được lưu vào dự án và dùng cho ảnh, preview, video. Cấu hình Automatic ưu tiên GPU khả dụng, rồi dùng CPU nếu không có GPU. Yêu cầu GPU cụ thể báo lỗi nếu thiết bị không sử dụng được.
+
+Bộ Windows đầy đủ chứa runtime cùng bảy dự án. Giải nén và chạy run-studio.cmd; không phải cài Python hoặc Visual Studio để dùng bản đã đóng gói. Bản cập nhật Linux v0.2.0 được áp dụng lên gói Linux hiện có và giữ nguyên dự án của người dùng. Giới hạn theo backend và bằng chứng kiểm tra nằm trong tài liệu GPU và hồ sơ platform; phần cứng GPU không được coi là đã chạy thử chỉ từ kết quả dò thiết bị.
+
+## Gói Linux 0.1.0 gốc
+
 Gói Imaginery Studio VM 0.1.0 chứa runtime, asset và sáu dự án: hành lang, phòng ban ngày, motel ban đêm, rừng, bờ biển, chân dung/vật liệu. Tải đủ 15 phần của archive cùng script phục hồi tại Releases. Gói đã được chạy trên Linux x86_64, glibc 2.41, CPU có AVX2/FMA3. Render không yêu cầu GPU.
 
 Dự án bồ nông đạp xe được phát hành riêng trong Pelican_Bicycle_Imaginery_Project.zip. Đây là bản nguồn revision 5 đã dùng cho clip 3 giây, 1920 × 1080, 24 fps. Archive ứng dụng 0.1.0 được đóng trước dự án này, nên cần tải ZIP bổ sung để mở cảnh bồ nông.
@@ -45,9 +51,12 @@ Thư mục mã nguồn của GitHub không chứa toàn bộ thư viện native,
 - Nhập model glTF/GLB/OBJ, giữ nguồn asset, tính skin/morph và animation khi render.
 - Đọc ảnh render, crop theo pixel và pick bề mặt theo đúng snapshot đã tạo ảnh.
 - Render native PNG, EXR tuyến tính và AOV; khử nhiễu bằng OIDN.
+- Chọn backend và thiết bị CPU/GPU, xem danh tính thiết bị thực trong metadata của từng frame; các renderer native chạy trong tiến trình phù hợp để không xung đột allocator.
 - Xuất GLB, ZIP dự án và MP4; video tính hình học tại từng thời điểm, tích lũy ánh sáng trong thời gian phơi sáng.
 
 ## Bằng chứng hiện có
+
+Đợt nâng cấp v0.2.0 có kiểm tra mới trong evidence/platform, tests/test_devices.py và tests/test_luxcore_backend.py. Bộ dựng Windows lưu kết quả thực thi tại evidence/windows/report.json trong từng archive; runtime/WINDOWS_BUILD.json ghi commit nguồn và hệ điều hành. Kết quả CPU và kết quả dò GPU được ghi riêng. Các clip minh họa bên trên là clip gốc, không được render lại để làm bằng chứng cho GPU.
 
 Build ứng dụng: vm-cpu-db41a6aa079a8038. Báo cáo đã có ghi 59/59 phép kiểm chức năng và 21 lệnh kiểm trên gói đã di chuyển. Những kết quả này thuộc các lượt đã lưu trong evidence/release, không phải một lượt kiểm mới khi chuyển lên GitHub.
 
@@ -66,4 +75,4 @@ Mức hình ảnh ngang Bodycam/GTA VI, toàn bộ quy trình 107 bước và l�
 - docs: hướng dẫn sử dụng, API, bằng chứng chức năng, hồ sơ và gallery.
 - governance: mục tiêu và hồ sơ quy trình gốc; đọc README trong thư mục để phân biệt giai đoạn preflight với trạng thái bản CPU.
 
-[API agent](docs/AGENT_API.md) · [API recipe](docs/RECIPE_API.md) · [Ghi chú phát hành](docs/RELEASE_NOTES.md) · [Kiểm tra chức năng](docs/FUNCTIONAL_QA.md) · [Nguồn và giấy phép](docs/LICENSING.md)
+[API agent](docs/AGENT_API.md) · [API recipe](docs/RECIPE_API.md) · [Ghi chú v0.2.0](docs/RELEASE_v0.2.0.md) · [Ghi chú v0.1.0](docs/RELEASE_NOTES.md) · [Kiểm tra chức năng](docs/FUNCTIONAL_QA.md) · [Nguồn và giấy phép](docs/LICENSING.md)

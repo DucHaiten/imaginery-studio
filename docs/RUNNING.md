@@ -1,8 +1,8 @@
-# Chạy Imaginery Studio trên Linux
+# Chạy Imaginery Studio
 
-Bản này chạy trên CPU của máy ảo Linux đã dùng để xây dựng và kiểm tra studio. Python, Node.js, LLVM, renderer, Qt, bộ khử nhiễu, FFmpeg và tài nguyên mẫu nằm trong thư mục ứng dụng. Không cần GPU, tài khoản dịch vụ hoặc tải asset trong lúc mở dự án.
+Từ v0.2.0, Studio có bộ chạy Windows x64 và bản cập nhật Linux x86_64. Windows mở bằng run-studio.cmd; hướng dẫn runtime, giải nén và các tệp đi kèm ở WINDOWS.md. Các lệnh .sh bên dưới áp dụng cho Linux. Python, Node.js, LLVM, renderer, Qt, bộ khử nhiễu, FFmpeg và tài nguyên mẫu nằm trong bộ đóng gói đầy đủ.
 
-Nền tảng đã kiểm tra: Linux x86_64, glibc 2.41. Giao diện dùng Qt Widgets. Kết quả render dùng Mitsuba và Embree trên CPU. Đây là gói Linux; không phải bản Windows hay macOS.
+Nền Linux đã kiểm tra là x86_64, glibc 2.41. Kết quả native Windows và hệ điều hành thực thi được ghi trong evidence/windows/report.json của gói Windows. Giao diện dùng Qt Widgets; render chọn Mitsuba LLVM/Embree trên CPU, Mitsuba CUDA/OptiX trên NVIDIA hoặc LuxCore OpenCL trên GPU tương thích.
 
 Native curve plugin được biên dịch cho baseline Haswell, gồm AVX2 và FMA3, khớp cấu hình wheel upstream đi kèm. CPU của máy ảo đã dùng để kiểm tra đáp ứng cấu hình này. Identity binary và nguồn bản sửa nằm trong runtime/native/CURVE_PLUGIN.json.
 
@@ -40,9 +40,11 @@ Mỗi dự án chứa project.json, asset cục bộ, hình học, lịch sử s
 
 ## Render và xuất
 
+Trong tab Render, Render device có Automatic device và danh sách thiết bị thực được phát hiện. Refresh devices dò lại runtime và driver. Chọn thiết bị rồi bấm Apply render settings để lưu. Preview, Render, Final image output và Export timeline MP4 đều nhận lựa chọn này. Metadata của frame ghi backend, thiết bị và sampling đã thực hiện. Nếu chọn một GPU cụ thể mà không có driver hoặc thiết bị tương thích, job báo lỗi thay vì đổi sang CPU.
+
 Preview dùng cùng renderer, hình học, ánh sáng và vật liệu, ở 480 × 270 và 8 samples. Độ phân giải này phục vụ chỉnh cảnh. Render dùng các thông số trong tab Render. Export / Render final output dùng phần Final image output, mặc định 3840 × 2160 và 256 samples.
 
-Mỗi job giữ ảnh PNG, EXR tuyến tính, snapshot source đã biên dịch và metadata. Tốc độ phụ thuộc vào cảnh, samples và CPU. Giao diện xử lý thao tác độc lập với tiến độ tính ánh sáng.
+Mỗi job giữ ảnh PNG, EXR tuyến tính, snapshot source đã biên dịch và metadata. Tốc độ phụ thuộc vào cảnh, samples và thiết bị render. Giao diện xử lý thao tác độc lập với tiến độ tính ánh sáng. Các backend có ánh xạ BSDF riêng; metadata và tài liệu GPU ghi những tham số khác nhau hoặc chưa hỗ trợ.
 
 Export có PNG, EXR, GLB, ZIP dự án và MP4 timeline. MP4 được tạo từ các frame render riêng rồi mã hóa bằng FFmpeg/x264. Nhóm Video output có Video width, Video height và Video samples per pixel riêng, mặc định 3840 × 2160 và 256 samples. Frame rate và Video duration đặt số frame. Chỉnh cấu hình rồi bấm Save output settings; Export timeline MP4 dùng cấu hình video đã lưu, độc lập với độ phân giải Preview, Render và Final image output. Job xuất chạy trong tiến trình riêng và có trạng thái trong Render queue.
 

@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
 
 from .store import ProjectStore, empty_project, evaluate_timeline, new_id, COMMANDS, digest, atomic_json, EXPORT_DEFAULTS
 from .jobs import RenderManager
+from .process_utils import process_group_options, terminate_process_tree
 
 ROOT = Path(os.environ.get('IMAGINERY_ROOT', Path(__file__).resolve().parents[2]))
 TERMINAL = {'completed', 'completed_stale', 'failed', 'cancelled', 'interrupted'}
@@ -1212,9 +1213,9 @@ class StudioWindow(QMainWindow):
                 job['status']='running';job['started_at']=time.time();atomic_json(out/'job.json',{k:v for k,v in job.items() if not k.startswith('_')})
                 env=dict(os.environ);env['PYTHONPATH']=os.pathsep.join(dict.fromkeys([str(Path(__file__).resolve().parents[1])]+[p for p in sys.path if p]))
                 with (out/'worker.log').open('w') as log:
-                    process=subprocess.Popen([sys.executable,'-X','utf8','-m','imaginery.cli','--project',job['project_dir'],'command',name,'--file',str(out/'args.json')],stdout=log,stderr=subprocess.STDOUT,env=env)
+                    process=subprocess.Popen([sys.executable,'-X','utf8','-m','imaginery.cli','--project',job['project_dir'],'command',name,'--file',str(out/'args.json')],stdout=log,stderr=subprocess.STDOUT,env=env,**process_group_options())
                     job['_process']=process
-                    if job.get('cancel_requested') and name not in ['export.video','recipe.run']:process.terminate()
+                    if job.get('cancel_requested') and name not in ['export.video','recipe.run']:terminate_process_tree(process)
                     code=process.wait()
                 raw=(out/'worker.log').read_text(encoding='utf-8')
                 try:result=json.loads(raw)
@@ -1254,7 +1255,7 @@ class StudioWindow(QMainWindow):
         job['cancel_requested']=True;job['status']='cancelling';Path(job['request']['cancel_path']).write_text('cancel')
         if job['kind'] not in ['export.video','recipe.run']:
             process=job.get('_process')
-            if process and process.poll() is None:process.terminate()
+            if process and process.poll() is None:terminate_process_tree(process)
         self._refresh_jobs()
 
     def _walk_navigation(self,mode,dx,dy):
@@ -1306,8 +1307,8 @@ class StudioWindow(QMainWindow):
                 if process and process.poll() is None:
                     if job['kind']=='recipe.run':
                         try:process.wait(timeout=3)
-                        except subprocess.TimeoutExpired:process.terminate()
-                    else:process.terminate()
+                        except subprocess.TimeoutExpired:terminate_process_tree(process)
+                    else:terminate_process_tree(process)
         event.accept()
 
 

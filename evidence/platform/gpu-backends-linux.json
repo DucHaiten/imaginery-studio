@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "scope": "Linux VM CPU validation of real native renderer and GPU selection policy",
+  "gpu_hardware_present": false,
+  "gpu_hardware_render_tested": false,
+  "discovery": {
+    "schema_version": 1,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "backends": [
+      {
+        "backend": "mitsuba",
+        "version": "3.9.1",
+        "devices": [
+          {
+            "id": "mitsuba:cpu",
+            "backend": "mitsuba",
+            "device": "cpu",
+            "device_type": "cpu",
+            "device_index": null,
+            "variant": "llvm_ad_rgb",
+            "label": "CPU · Mitsuba LLVM/Embree",
+            "name": "x86_64",
+            "vendor": "CPU",
+            "available": true,
+            "hardware_render_verified": false
+          }
+        ],
+        "errors": [
+          "libcuda.so.1: cannot open shared object file: No such file or directory"
+        ]
+      },
+      {
+        "backend": "luxcore",
+        "version": "2.11.2",
+        "devices": [
+          {
+            "id": "luxcore:cpu",
+            "backend": "luxcore",
+            "device": "cpu",
+            "device_type": "cpu",
+            "device_index": null,
+            "engine": "PATHCPU",
+            "label": "CPU · LuxCore PATHCPU",
+            "name": "x86_64",
+            "vendor": "CPU",
+            "available": true,
+            "hardware_render_verified": false
+          }
+        ],
+        "errors": [],
+        "native_device_count": 0,
+        "native_device_descriptions": ""
+      }
+    ],
+    "devices": [
+      {
+        "id": "mitsuba:cpu",
+        "backend": "mitsuba",
+        "device": "cpu",
+        "device_type": "cpu",
+        "device_index": null,
+        "variant": "llvm_ad_rgb",
+        "label": "CPU · Mitsuba LLVM/Embree",
+        "name": "x86_64",
+        "vendor": "CPU",
+        "available": true,
+        "hardware_render_verified": false
+      },
+      {
+        "id": "luxcore:cpu",
+        "backend": "luxcore",
+        "device": "cpu",
+        "device_type": "cpu",
+        "device_index": null,
+        "engine": "PATHCPU",
+        "label": "CPU · LuxCore PATHCPU",
+        "name": "x86_64",
+        "vendor": "CPU",
+        "available": true,
+        "hardware_render_verified": false
+      }
+    ],
+    "policy": "auto: NVIDIA Mitsuba CUDA, then LuxCore OpenCL GPU, then native CPU; explicit GPU never falls back to CPU"
+  },
+  "tests": {
+    "status": "passed",
+    "count": 9,
+    "seconds": 4.634,
+    "command": "python -m unittest -v test_devices test_luxcore_backend",
+    "log": "luxcore/focused-tests.log"
+  },
+  "mixed_backend_sequence": {
+    "status": "passed",
+    "order": [
+      "LuxCore-first temporal video with OIDN",
+      "first Mitsuba native scene",
+      "LuxCore with OIDN"
+    ],
+    "log": "luxcore/mixed-backend-and-video.log"
+  },
+  "temporal_video": {
+    "status": "completed",
+    "frames": [
+      {
+        "index": 0,
+        "time": 0.0,
+        "status": "completed",
+        "renderer": {
+          "name": "LuxCoreRender",
+          "version": "2.11.2",
+          "backend": "luxcore",
+          "engine": "PATHCPU",
+          "variant": "PATHCPU",
+          "device": "CPU · LuxCore PATHCPU",
+          "device_selection": {
+            "id": "luxcore:cpu",
+            "backend": "luxcore",
+            "device": "cpu",
+            "device_type": "cpu",
+            "device_index": null,
+            "engine": "PATHCPU",
+            "label": "CPU · LuxCore PATHCPU",
+            "name": "x86_64",
+            "vendor": "CPU",
+            "available": true,
+            "hardware_render_verified": true,
+            "requested_backend": "luxcore",
+            "requested_device": "cpu",
+            "automatic_cpu_selection": false
+          },
+          "implementation_sha256": "e54c54fac6c69bc9dd86eb37eeacb660f744304a6522cb8ac1abb7affe03f60d",
+          "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+          "thread_count": 2
+        },
+        "strata": [
+          {
+            "time": -0.05,
+            "weight": 0.5,
+            "snapshot_sha256": "f7d9572a422b33fc0bac6bb07cab55f76bbe377f18832af6ed67e5fb387fe6e0"
+          },
+          {
+            "time": 0.05,
+            "weight": 0.5,
+            "snapshot_sha256": "c3ac4a7c5268fb53ac3198f230ff0b26525d49fd7dc9e50c642d5a4d6538e8b7"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "time": 0.3333333333333333,
+        "status": "completed",
+        "renderer": {
+          "name": "LuxCoreRender",
+          "version": "2.11.2",
+          "backend": "luxcore",
+          "engine": "PATHCPU",
+          "variant": "PATHCPU",
+          "device": "CPU · LuxCore PATHCPU",
+          "device_selection": {
+            "id": "luxcore:cpu",
+            "backend": "luxcore",
+            "device": "cpu",
+            "device_type": "cpu",
+            "device_index": null,
+            "engine": "PATHCPU",
+            "label": "CPU · LuxCore PATHCPU",
+            "name": "x86_64",
+            "vendor": "CPU",
+            "available": true,
+            "hardware_render_verified": true,
+            "requested_backend": "luxcore",
+            "requested_device": "cpu",
+            "automatic_cpu_selection": false
+          },
+          "implementation_sha256": "e54c54fac6c69bc9dd86eb37eeacb660f744304a6522cb8ac1abb7affe03f60d",
+          "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+          "thread_count": 2
+        },
+        "strata": [
+          {
+            "time": 0.2833333333333333,
+            "weight": 0.5,
+            "snapshot_sha256": "0ec9c8b4b3e233bcbf9cada2c6e7626971c10d9f8dce6c315911087024094768"
+          },
+          {
+            "time": 0.3833333333333333,
+            "weight": 0.5,
+            "snapshot_sha256": "b54b9836497925f98435a156b2803dca605c9b7f1b9e9d81cae5caed7175cbb0"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "time": 0.6666666666666666,
+        "status": "completed",
+        "renderer": {
+          "name": "LuxCoreRender",
+          "version": "2.11.2",
+          "backend": "luxcore",
+          "engine": "PATHCPU",
+          "variant": "PATHCPU",
+          "device": "CPU · LuxCore PATHCPU",
+          "device_selection": {
+            "id": "luxcore:cpu",
+            "backend": "luxcore",
+            "device": "cpu",
+            "device_type": "cpu",
+            "device_index": null,
+            "engine": "PATHCPU",
+            "label": "CPU · LuxCore PATHCPU",
+            "name": "x86_64",
+            "vendor": "CPU",
+            "available": true,
+            "hardware_render_verified": true,
+            "requested_backend": "luxcore",
+            "requested_device": "cpu",
+            "automatic_cpu_selection": false
+          },
+          "implementation_sha256": "e54c54fac6c69bc9dd86eb37eeacb660f744304a6522cb8ac1abb7affe03f60d",
+          "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+          "thread_count": 2
+        },
+        "strata": [
+          {
+            "time": 0.6166666666666666,
+            "weight": 0.5,
+            "snapshot_sha256": "e18dad6e18cd7dbb13c88b330839f48699a0765f334a18a736934b23d76afa99"
+          },
+          {
+            "time": 0.7166666666666667,
+            "weight": 0.5,
+            "snapshot_sha256": "03d54313dd13f3bf394454946f4c008341445aadacdef728872782ce7322173e"
+          }
+        ]
+      }
+    ],
+    "decode": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 64,
+          "height": 48,
+          "pix_fmt": "yuv420p",
+          "nb_frames": "3"
+        }
+      ],
+      "format": {
+        "duration": "1.000000"
+      }
+    },
+    "path": "luxcore/temporal-native-reference.mp4"
+  },
+  "native_fixture": {
+    "preview": "luxcore/native-reference.png",
+    "linear_exr": "luxcore/native-reference.exr"
+  },
+  "material_and_output_differences": [
+    "LuxCore native BSDF parameterizations are audited, not pixel-equivalent to Mitsuba",
+    "Mitsuba pigment hair BSDF explicitly unsupported by LuxCore",
+    "primitive.I unavailable and zero with metadata",
+    "native sample threshold may overshoot; actual counts retained"
+  ],
+  "artifacts": {
+    "temporal-native-reference.mp4": {
+      "bytes": 2405,
+      "sha256": "92bd649f8ff0c8d103495a5ada9724b332c3dd4ae1d37a1b1f5f1fbc5751f8a9"
+    },
+    "native-reference.exr": {
+      "bytes": 18805,
+      "sha256": "3cbe64c316dc36f84e8e761209ae24987cc0719323ebbea577948aec7b346c24"
+    },
+    "native-reference.png": {
+      "bytes": 1661,
+      "sha256": "5a005da718b47a3d5fa1b4cd3545f0b94a2548de87c92d805c3b5e7d9170004d"
+    },
+    "focused-tests.log": {
+      "bytes": 1457,
+      "sha256": "95c4dd093b72dae723ae844227efb4d3a3f09677c6e64150524b58d28e6158c8"
+    },
+    "mixed-backend-and-video.log": {
+      "bytes": 172,
+      "sha256": "bfc7d917efe4c3bd5cef6af21ddc7ce194d019b5cec2866c099e41029e642a94"
+    }
+  }
+}

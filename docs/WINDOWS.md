@@ -8,7 +8,7 @@ Bản Windows sử dụng giao diện Qt native, cùng nguồn cảnh, Ink geome
 - Nếu bản đầy đủ được chia thành .zip.part001, .zip.part002 và các phần tiếp theo, tải đủ các phần cùng file .zip.sha256 và Restore-Windows.ps1 vào một thư mục. Chạy Restore-Windows.ps1 để ghép, đối chiếu SHA256 và giải nén. Mỗi phần tối đa 1.5 GB; nội dung sau khi ghép giữ đầy đủ các cảnh và tài nguyên.
 - Chạy run-studio.cmd. Có thể dùng run-studio.ps1 trong PowerShell.
 - Cảnh 00_welcome là cảnh 3D tự chứa để kiểm tra giao diện và render. Bản đóng gói đầy đủ còn có bảy cảnh thử nghiệm cùng mesh và texture gốc.
-- Dùng File để mở project.json của cảnh khác. Đường dẫn có dấu cách và tên Unicode được truyền dưới dạng đối số riêng.
+- Dùng nút Open để mở project.json của cảnh khác. Đường dẫn có dấu cách và tên Unicode được truyền dưới dạng đối số riêng.
 - start-agent-mcp.cmd mở giao tiếp MCP stdio cho agent. Có thể truyền đường dẫn thư mục dự án làm đối số đầu tiên.
 
 ## CPU và GPU
