@@ -7,7 +7,8 @@ from .file_lock import exclusive_file_lock
 SCHEMA_VERSION = 1
 EXPORT_DEFAULTS={'image_width':3840,'image_height':2160,'image_spp':256,
                  'video_width':3840,'video_height':2160,'video_spp':256,
-                 'fps':30,'duration':15}
+                 'fps':30,'duration':15,'video_reconstruction':'r2',
+                 'video_temporal_samples':4,'video_warmup_frames':4}
 def new_id(prefix='entity'): return prefix+'_'+uuid.uuid4().hex[:12]
 def clone(value): return copy.deepcopy(value)
 def digest(value): return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()

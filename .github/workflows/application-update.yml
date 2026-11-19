@@ -1,0 +1,124 @@
+name: Application update on preserved Windows runtime
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_draft:
+        description: Attach validated update only after the final asset handoff
+        type: boolean
+        default: false
+  push:
+    branches: [main, 'r2/**']
+    paths:
+      - '.github/workflows/application-update.yml'
+      - 'app/**'
+      - 'launch.py'
+      - 'requirements-runtime.txt'
+      - 'tools/*application*update*'
+      - 'tools/Install-Application-Update.*'
+      - 'tools/prepare_windows_update_base.py'
+      - 'tools/build_r2_filter.py'
+      - 'tools/verify_r2_runtime.py'
+      - 'tests/test_temporal.py'
+      - 'tests/test_motion_guides.py'
+      - 'tests/test_video_r2.py'
+      - 'docs/APPLICATION_UPDATE_v0.3.0.md'
+      - 'docs/RELEASE_v0.3.0.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: application-update-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-update:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      PYTHONDONTWRITEBYTECODE: '1'
+      QT_QPA_PLATFORM: offscreen
+      IMAGINERY_RENDER_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+      - name: Reuse the released Windows runtime
+        id: baseline
+        uses: actions/cache@v4
+        with:
+          path: build/runtime-base
+          key: windows-runtime-v0.2.0-7b748b1a653c41fc7c723fde4602f3a6eecd279d-r2-v1
+      - name: Restore verified v0.2.0 runtime without rebuilding DLLs
+        if: steps.baseline.outputs.cache-hit != 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force build/baseline-download | Out-Null
+          gh release download v0.2.0 --repo $env:GITHUB_REPOSITORY --pattern 'Imaginery_Studio_v0.2.0_Windows_x64.zip*' --dir build/baseline-download
+          if ($LASTEXITCODE -ne 0) { throw 'Published Windows runtime download failed' }
+          python tools/prepare_windows_update_base.py --archive build/baseline-download/Imaginery_Studio_v0.2.0_Windows_x64.zip --destination build/runtime-base --delete-parts-after-extract
+          if ($LASTEXITCODE -ne 0) { throw 'Published Windows runtime verification failed' }
+      - name: Make isolated application validation copy
+        shell: pwsh
+        run: |
+          python -c "import shutil; shutil.copytree('build/runtime-base', 'build/windows-studio')"
+          if ($LASTEXITCODE -ne 0) { throw 'Validation copy failed' }
+          python -m pip install --disable-pip-version-check --target build/test-deps pytest==8.4.2
+          if ($LASTEXITCODE -ne 0) { throw 'Test-only dependency installation failed' }
+      - name: Enable MSVC for the app-local R2 helper
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Build the app-local R2 filter without rebuilding the runtime
+        shell: pwsh
+        run: |
+          python tools/build_r2_filter.py --root .
+          if ($LASTEXITCODE -ne 0) { throw 'App-local R2 helper build failed' }
+      - name: Package and install the exact application commit
+        shell: pwsh
+        run: |
+          python tools/package_application_update.py --output-dir dist --source-commit $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Application update packaging failed' }
+          $package = Get-Content dist/APPLICATION_UPDATE_PACKAGE.json -Raw | ConvertFrom-Json
+          $python = Join-Path $PWD 'build/windows-studio/runtime/cpython/python.exe'
+          & $python -I -B -X utf8 (Join-Path $package.stage 'install_application_update.py') build/windows-studio --package $package.stage --report dist/INSTALLATION_RECEIPT.json
+          if ($LASTEXITCODE -ne 0) { throw 'Application update installation failed' }
+      - name: Targeted numerical and native guide/video checks
+        shell: pwsh
+        run: |
+          python tools/run_application_update_checks.py --studio build/windows-studio --test-deps build/test-deps --output-dir build/application-validation
+          if ($LASTEXITCODE -ne 0) { throw 'Windows application validation failed' }
+      - name: Retain application update and verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Application-update-Windows-${{ github.run_number }}
+          path: |
+            dist/*.zip
+            dist/*.sha256
+            dist/APPLICATION_UPDATE_PACKAGE.json
+            dist/INSTALLATION_RECEIPT.json
+            app/imaginery/_r2_filter_windows.json
+            build/application-validation/
+            !build/application-validation/kernel-cache/**
+            !build/application-validation/native-r2-work/**/cache/**
+          retention-days: 30
+      - name: Attach the verified update to a draft v0.3.0 release
+        if: success() && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish_draft
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/publish_application_update.py --dist dist --validation build/application-validation/APPLICATION_UPDATE_VALIDATION.json --notes docs/RELEASE_v0.3.0.md
+          if ($LASTEXITCODE -ne 0) { throw 'Verified draft update publication failed' }

@@ -18,7 +18,7 @@ EXTRA_TOOLS={
  'model.import':'Import real GLB/glTF/OBJ mesh, textures and retained source into this project.',
  'mesh.create':'Create indexed mesh geometry from explicit vertices/faces and optional UVs/normals.',
  'export.glb':'Export the current compiled 3D geometry and PBR materials to glTF Binary.',
- 'export.video':'Render timeline frames and encode an MP4 with FFmpeg.',
+ 'export.video':'Render native timeline frames with selectable R2 temporal stability, OIDN or raw output, then encode MP4.',
  'project.bundle':'Export source and every referenced local asset as a portable project ZIP.',
  'physics.sweep':'Test a walking capsule against the compiled scene with FCL.',
  'scene.validate':'Check the source and enumerate physical scene and asset counts.',
@@ -50,7 +50,7 @@ class StudioService:
             raise RevisionConflict(f'Expected revision {expected}; current is {self.store.source["revision"]}')
         if name=='studio.capabilities':
             from .devices import device_report
-            return {'version':'0.2.0','platform':platform.platform(),'renderer':'Mitsuba LLVM/Embree and CUDA/OptiX; LuxCore PATHCPU and OpenCL PATHOCL','devices':device_report(),'source_units':'metres Z up','geometry':'Ink pre-pixel mesh, native primitives and imported GLB/glTF/OBJ/PLY','materials':['principled','metal','glass','water','skin','hair','leaf','emissive'],'ai':'External agent through MCP stdio or CLI; no bundled language-model weights','commands':{**COMMANDS,**EXTRA_TOOLS},'render_modes':['native CPU/GPU path tracing','native final PNG and linear EXR'],'picking':'Primary geometric hit in retained source revision; reflections and shadow causes require additional inspection'}
+            return {'version':'0.3.0','platform':platform.platform(),'renderer':'Mitsuba LLVM/Embree and CUDA/OptiX; LuxCore PATHCPU and OpenCL PATHOCL','devices':device_report(),'source_units':'metres Z up','geometry':'Ink pre-pixel mesh, native primitives and imported GLB/glTF/OBJ/PLY','materials':['principled','metal','glass','water','skin','hair','leaf','emissive'],'ai':'External agent through MCP stdio or CLI; no bundled language-model weights','commands':{**COMMANDS,**EXTRA_TOOLS},'render_modes':['native CPU/GPU path tracing','native final PNG and linear EXR','R2 geometry-guided temporal video reconstruction'],'picking':'Primary geometric hit in retained source revision; reflections and shadow causes require additional inspection'}
         if name=='render.devices':
             from .devices import device_report
             return device_report(refresh=bool(args.get('refresh',False)))
@@ -240,6 +240,7 @@ def tool_definitions():
     obj={'type':'object','additionalProperties':True};id={'type':'string','minLength':1};number={'type':'number'}
     entity={'type':'object','properties':{'id':id,'name':id,'kind':{'type':'string','enum':['box','sphere','cylinder','rectangle','disk','wall','terrain','stairs','frame','arch','rock','boolean','mesh','curves']},'position':vec,'rotation':vec,'scale':vec,'material':id,'params':obj,'geometry':obj,'visible':{'type':'boolean'},'tags':{'type':'array','items':{'type':'string'}}},'additionalProperties':True}
     settings={'type':'object','properties':{'backend':{'enum':['auto','mitsuba','luxcore']},'device':{'type':'string','pattern':'^(auto|cpu|gpu|cuda(:[0-9]+)?|opencl(:[0-9]+)?)$'},'width':{'type':'integer','minimum':1,'maximum':16384},'height':{'type':'integer','minimum':1,'maximum':16384},'spp':{'type':'integer','minimum':1},'max_depth':{'type':'integer'},'denoise':{'type':'boolean'},'integrator':{'enum':['path','volpath']},'batch_spp':{'type':'integer','minimum':1},'tile_size':{'type':'integer','minimum':1}},'additionalProperties':True}
+    settings['properties'].update(reconstruction={'enum':['r2','oidn','off']},warmup_frames={'type':'integer','minimum':0,'maximum':32},temporal_samples={'type':'integer','minimum':2,'maximum':32},r2={'type':'object'},resume={'type':'boolean'})
     schemas={
      'scene.read':({'scope':{'enum':['summary','full','entities','materials','lights','camera','timeline','assets'],'default':'summary'}},[]),
      'source.replace':({'source':obj,'script':id},['source']),
@@ -286,7 +287,7 @@ def serve_mcp(service,instream=None,outstream=None):
             message=json.loads(line);method=message.get('method');params=message.get('params',{});rid=message.get('id');result={}
             if method=='initialize':
                 version=params.get('protocolVersion','2025-06-18');version=version if version in ['2024-11-05','2025-03-26','2025-06-18'] else '2025-06-18'
-                result={'protocolVersion':version,'capabilities':{'tools':{'listChanged':False}},'serverInfo':{'name':'imaginery-studio','version':'0.2.0'},'instructions':'Read scene source, edit with expected_revision, render, observe retained frame and inspect crop/pick. Pixels report actual native renders with recorded backend and device. Reflections/shadows are not treated as unique primary hits. Use source schema in docs/AGENT_API.md.'};initialized=True
+                result={'protocolVersion':version,'capabilities':{'tools':{'listChanged':False}},'serverInfo':{'name':'imaginery-studio','version':'0.3.0'},'instructions':'Read scene source, edit with expected_revision, render, observe retained frame and inspect crop/pick. Pixels report actual native renders with recorded backend and device. Reflections/shadows are not treated as unique primary hits. Use source schema in docs/AGENT_API.md.'};initialized=True
             elif method=='notifications/initialized':ready=True;continue
             elif method=='ping':result={}
             elif not initialized or not ready:raise ValueError('Complete initialize and notifications/initialized first')

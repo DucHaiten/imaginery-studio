@@ -11,26 +11,10 @@ on:
         description: Include all authored scenes, meshes and textures
         type: boolean
         default: true
-  push:
-    branches: [main, 'platform/**']
-    paths:
-      - '.github/workflows/windows-build.yml'
-      - 'app/**'
-      - 'launch.py'
-      - 'run-studio.cmd'
-      - 'run-studio.ps1'
-      - 'setup-windows.ps1'
-      - 'requirements*.txt'
-      - 'tools/build_windows.py'
-      - 'tools/build_native_curve_portable.py'
-      - 'tools/build_drjit_windows.py'
-      - 'runtime/sources/**'
-      - 'tools/windows_smoke.py'
-      - 'tools/windows_native_diagnostics.py'
-      - 'tools/Restore-Windows.*'
-      - 'tools/verify_split_zip.py'
-      - 'tools/publish_windows_release.py'
-      - '.gitattributes'
+      publish_release:
+        description: Publish the legacy v0.2.0 full package only at its matching tag source
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -116,7 +100,7 @@ jobs:
             !build/windows/Imaginery-Studio/evidence/windows/llvm-comparison/*cache*/**
           retention-days: 30
       - name: Publish verified full package at the exact tested commit
-        if: success() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.include_content)
+        if: success() && github.ref == 'refs/heads/main' && inputs.include_content && inputs.publish_release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}

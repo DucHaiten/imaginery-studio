@@ -1,0 +1,33 @@
+{
+  "abi": 1,
+  "source": "app/imaginery/r2_filter_native.cpp",
+  "source_sha256": "76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2",
+  "library": "app/imaginery/_r2_filter_linux.so",
+  "library_sha256": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba",
+  "bytes": 286864,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "command": [
+    "/usr/bin/g++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-fPIC",
+    "-fvisibility=hidden",
+    "-shared",
+    "-pthread",
+    "-static-libstdc++",
+    "-static-libgcc",
+    "-s",
+    "-DIMAGINERY_R2_SOURCE_SHA256=\"76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2\"",
+    "/workspace/scratch/88f8658824c9/github-publish/source-stage/app/imaginery/r2_filter_native.cpp",
+    "-o",
+    "/tmp/imaginery-r2-build-qkd0pc9r/_r2_filter_linux.so"
+  ],
+  "compile_stdout": "",
+  "compile_stderr": "",
+  "threading": "std::thread; no OpenMP; independent row ownership",
+  "authorship": "Original Imaginery source; no third-party kernel source copied",
+  "numeric_policy": "float32 fixed tap order; no fast-math; no cross-pixel reductions"
+}

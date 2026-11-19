@@ -415,7 +415,16 @@ class StudioWindow(QMainWindow):
         v.addWidget(final);video=QGroupBox('Video output');vf=QFormLayout(video)
         for key,title in [('video_width','Video width · px'),('video_height','Video height · px'),('video_spp','Video samples per pixel'),('fps','Frame rate · fps')]:
             spin=integer(EXPORT_DEFAULTS[key],1,65536,'export_'+key);self.export_fields[key]=spin;vf.addRow(title,spin)
-        self.export_duration=number(EXPORT_DEFAULTS['duration'],.1,86400,2);vf.addRow('Video duration · s',self.export_duration);v.addWidget(video)
+        self.export_duration=number(EXPORT_DEFAULTS['duration'],.1,86400,2);vf.addRow('Video duration · s',self.export_duration)
+        self.video_reconstruction=QComboBox();self.video_reconstruction.setObjectName('videoReconstruction')
+        self.video_reconstruction.addItem('R2 temporal stability','r2')
+        self.video_reconstruction.addItem('OIDN per frame','oidn')
+        self.video_reconstruction.addItem('Raw native samples','off')
+        self.video_reconstruction.setToolTip('R2 follows scene surfaces between frames to reduce noise and flicker. Output stays at the selected native resolution.')
+        vf.addRow('Noise and flicker',self.video_reconstruction)
+        self.video_temporal_samples=integer(4,2,32,'videoTemporalSamples');vf.addRow('Shutter samples',self.video_temporal_samples)
+        self.video_warmup_frames=integer(4,0,32,'videoWarmupFrames');vf.addRow('Stability warm-up frames',self.video_warmup_frames)
+        v.addWidget(video)
         self.export_save_button=button('Save output settings',self.apply_exports,'saveOutputSettings');v.addWidget(self.export_save_button)
         note=QLabel('Preview uses the same native scene and materials at 480 × 270, 8 samples. Render and final output use the explicit settings above. Each job retains PNG, linear EXR and its source snapshot.');note.setWordWrap(True);note.setObjectName('muted');v.addWidget(note);v.addStretch();return w
 
@@ -593,6 +602,9 @@ class StudioWindow(QMainWindow):
             self._sync_render_device()
             for key,w in self.export_fields.items():w.setValue(int(s.get('exports',{}).get(key,EXPORT_DEFAULTS[key])))
             self.export_duration.setValue(s.get('exports',{}).get('duration',EXPORT_DEFAULTS['duration']))
+            self.video_reconstruction.setCurrentIndex(max(0,self.video_reconstruction.findData(s.get('exports',{}).get('video_reconstruction','r2'))))
+            self.video_temporal_samples.setValue(int(s.get('exports',{}).get('video_temporal_samples',4)))
+            self.video_warmup_frames.setValue(int(s.get('exports',{}).get('video_warmup_frames',4)))
             self._sync_timeline(s);self._sync_references(s);self._sync_badges()
         finally:self._updating=False
 
@@ -873,7 +885,9 @@ class StudioWindow(QMainWindow):
         patch={k:w.value() for k,w in self.render_fields.items()};patch.update(integrator=self.integrator.currentText(),denoise=self.denoise.isChecked());patch.update(self.render_device.currentData() or {'backend':'auto','device':'auto'});self.command('render.set',{'patch':patch})
 
     def apply_exports(self):
-        patch={k:w.value() for k,w in self.export_fields.items()};patch['duration']=self.export_duration.value();self.command('exports.set',{'patch':patch})
+        patch={k:w.value() for k,w in self.export_fields.items()};patch.update(duration=self.export_duration.value(),
+            video_reconstruction=self.video_reconstruction.currentData(),video_temporal_samples=self.video_temporal_samples.value(),
+            video_warmup_frames=self.video_warmup_frames.value());self.command('exports.set',{'patch':patch})
 
     def apply_timeline(self):self.command('timeline.set',{'patch':{'duration':self.duration_spin.value(),'fps':self.fps_spin.value()}})
 
@@ -1192,6 +1206,8 @@ class StudioWindow(QMainWindow):
         source=self.store.snapshot();output=source.get('exports',{});settings={k:source['render'][k] for k in ['backend','device','denoise','integrator','max_depth','batch_spp','tile_size'] if k in source['render']}
         settings.update({key:output.get('video_'+key,EXPORT_DEFAULTS['video_'+key]) for key in ['width','height','spp']})
         settings.update(fps=output.get('fps',EXPORT_DEFAULTS['fps']),duration=output.get('duration',EXPORT_DEFAULTS['duration']))
+        settings.update(reconstruction=output.get('video_reconstruction','r2'),temporal_samples=output.get('video_temporal_samples',4),
+                        warmup_frames=output.get('video_warmup_frames',4))
         self.start_export('export.video',{'path':path,'settings':settings})
 
     def start_export(self,name,args):
