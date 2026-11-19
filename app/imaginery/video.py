@@ -169,10 +169,16 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
     if reconstruction not in ('r2','oidn','off'):
         raise ValueError('Video reconstruction must be r2, oidn or off')
     r2_settings = copy.deepcopy(opts.pop('r2', {}))
+    # Real film comparisons found that a partially blended a-trous result left
+    # glossy/defocused fireflies behind. Accumulate native radiance using R2,
+    # then resolve it once with the existing trained spatial denoiser. The
+    # optional a-trous passes remain available, but are not stacked by default.
+    if reconstruction == 'r2': r2_settings.setdefault('spatial_iterations', 0)
     warmup_frames = int(opts.pop('warmup_frames')) if reconstruction == 'r2' else 0
     if not 0 <= warmup_frames <= 32: raise ValueError('warmup_frames must be between 0 and 32')
     resume = bool(opts.pop('resume', False))
     keep_comparison = bool(opts.pop('keep_comparison', False))
+    comparison_frames = set(int(i) for i in opts.pop('comparison_frames', []))
     retain_frames = set(int(i) for i in opts.pop('retain_frames', []))
     checkpoint = bool(opts.pop('checkpoint', True))
     encoder_crf = int(opts.pop('encoder_crf', 16))
@@ -270,17 +276,27 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
             guide_start=time.monotonic()
             guides=capture_guides(compiled,previous_snapshot,project_dir,int(opts['width']),int(opts['height']),settings=native)
             guides['spatial_albedo']=aov[:,:,9:12]
-            guides['spatial_normal']=aov[:,:,4:7]
             guide_meta=guides.pop('_meta',{})
+            beauty_backend=frame.get('renderer',{}).get('backend')
+            if beauty_backend=='mitsuba': guides['spatial_normal']=aov[:,:,4:7]
+            guide_meta['beauty_normal_mismatch_guard']={
+                'applied':beauty_backend=='mitsuba','beauty_backend':beauty_backend,
+                'primary_normal_source':'Mitsuba native BSDF sh_normal AOV',
+                'reason':('matching native AOV contract' if beauty_backend=='mitsuba' else
+                          'No established conversion from backend shading-normal AOV to Mitsuba BSDF frame; geometric normal and other guards remain active')}
             if _camera_cut(previous_snapshot,compiled): temporal.reset('camera_cut')
             filtered, temporal_meta=temporal.process(raw,guides,history_key=_history_key(compiled,assets,r2_settings),frame_index=index+warmup_frames)
+            filtered, resolver_meta=denoise_linear(filtered,aov[:,:,9:12],aov[:,:,4:7])
+            resolver_meta.update(input='R2 accumulated native linear radiance',
+                                 history_feedback=False,
+                                 rationale='Film comparison: remove residual glossy/defocus noise without reusing spatially filtered history')
             if filtered.shape != raw.shape or not np.isfinite(filtered).all():
                 raise RuntimeError('R2 produced invalid output; raw radiance is retained')
             paths=frame['paths']
             paths['reconstructed_exr']=str(out/'reconstructed.exr')
             mi.Bitmap(np.ascontiguousarray(filtered,dtype=np.float32)).write(paths['reconstructed_exr'])
             Image.fromarray(display_transform(filtered,compiled['camera'],int(source.get('seed',0)))).save(paths['png'])
-            if keep_comparison or index in retain_frames:
+            if keep_comparison or index in retain_frames or index in comparison_frames:
                 paths['raw_png']=str(out/'raw.png')
                 paths['oidn_png']=str(out/'oidn.png')
                 Image.fromarray(display_transform(raw,compiled['camera'],int(source.get('seed',0)))).save(paths['raw_png'])
@@ -291,6 +307,7 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
                 paths['motion_guides']=str(out/'motion-guides.npz')
                 np.savez_compressed(paths['motion_guides'],**{k:v for k,v in guides.items() if isinstance(v,np.ndarray)})
             frame['reconstruction']={'mode':'r2','result':temporal_meta,'guides':guide_meta,
+                                     'spatial_resolver':resolver_meta,
                                      'seconds':time.monotonic()-guide_start,
                                      'implementation':implementation,'input':'native linear radiance before display transform',
                                      'native_resolution':True,'frame_index':index,'history_step':index+warmup_frames}

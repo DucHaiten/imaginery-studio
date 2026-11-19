@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "app_version": "0.3.0",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "scope": "Actual native source motion, geometric guides, R2 reuse, cancel/checkpoint/resume, decoded MP4 RGB",
+  "r2_version": "imaginery-r2-numpy-1",
+  "r2_implementation_sha256": "0419e30ec5d0537ea2e9e0239352882a46ed45d4febf7579c54cb98eee1547ea",
+  "spatial_resolver": "OIDN after R2 geometric temporal accumulation; never fed into history",
+  "backend": {
+    "name": "Mitsuba",
+    "version": "3.9.1",
+    "drjit_version": "1.5.0",
+    "implementation_sha256": "e4ff38502b93eaf31ae15f774ef1880414b8a514ae4a26380204e4cef927d068",
+    "variant": "llvm_ad_rgb",
+    "device": "CPU · Mitsuba LLVM/Embree",
+    "backend": "mitsuba",
+    "device_type": "cpu",
+    "device_selection": {
+      "id": "mitsuba:cpu",
+      "backend": "mitsuba",
+      "device": "cpu",
+      "device_type": "cpu",
+      "device_index": null,
+      "variant": "llvm_ad_rgb",
+      "label": "CPU · Mitsuba LLVM/Embree",
+      "name": "x86_64",
+      "vendor": "CPU",
+      "available": true,
+      "hardware_render_verified": true,
+      "requested_backend": "mitsuba",
+      "requested_device": "cpu",
+      "automatic_cpu_selection": false
+    },
+    "native_curve_backend": null,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "thread_count": 2
+  },
+  "dimensions": [
+    128,
+    80
+  ],
+  "fps": 6,
+  "frames": 6,
+  "source_unchanged": true,
+  "cancelled_after": 3,
+  "resume_pixel_identical": true,
+  "accepted_history_pixels": [
+    7881,
+    7850,
+    7858,
+    7852,
+    7862,
+    7860
+  ],
+  "maximum_history_weight": 0.8750000596046448,
+  "decoded_frame_mae_255": [
+    1.7853515148162842,
+    1.7379882335662842,
+    1.7541015148162842,
+    1.752050757408142,
+    1.776953101158142,
+    1.7785807847976685
+  ],
+  "video": "/workspace/scratch/88f8658824c9/diagnostics/r2-native-smoke-bsdfframe/resumed.mp4",
+  "sha256": "4c9210cc4c770e9d0384fe3328919f4fe431f17d69ff753bc79237978e577169",
+  "elapsed_seconds": 2.9988017869982286
+}

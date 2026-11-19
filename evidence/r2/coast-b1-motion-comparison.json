@@ -1,0 +1,50 @@
+{
+  "frames": [
+    6,
+    7
+  ],
+  "previous_checkpoint": "temporal-state-0.npz",
+  "metric": "absolute motion-compensated RGB difference in displayed 0..255 PNG values",
+  "qualification": "Residual also contains real shading, coverage and filtering changes; lower residual alone does not establish absence of ghosting or preserved detail.",
+  "matching": "native source object+material identity, camera-origin depth tolerance5mm+0.5%, previous-pose geometric normal dot>=0.95, >99.9% valid bilinear coverage; conservative reflectivity risk<=0.1",
+  "regions": {
+    "all_matched_low_reflectivity": {
+      "pixels": 158006,
+      "r2": {
+        "mean_absolute_rgb255": 0.6698259115219116,
+        "p95_absolute_rgb255": 1.5556132793426514
+      },
+      "oidn": {
+        "mean_absolute_rgb255": 1.3520572185516357,
+        "p95_absolute_rgb255": 3.3279099464416504
+      },
+      "raw": {
+        "mean_absolute_rgb255": 4.353668689727783,
+        "p95_absolute_rgb255": 10.64923095703125
+      }
+    },
+    "pelican": {
+      "pixels": 0,
+      "r2": null,
+      "oidn": null,
+      "raw": null
+    },
+    "road": {
+      "pixels": 0,
+      "r2": null,
+      "oidn": null,
+      "raw": null
+    },
+    "wheel": {
+      "pixels": 0,
+      "r2": null,
+      "oidn": null,
+      "raw": null
+    }
+  },
+  "stage": "preliminary coast b1 excerpt; predates native BSDF-frame shading guide correction",
+  "guide_normal_source": "native interpolated sh_frame.n, matching sh_normal beauty AOV semantics; separate from geometric correspondence normal",
+  "guide_implementation": "88eecefaccb3aaf88f8cce18aa7a8a2f9984524cff23af57b2b5c1993e3cc4ac",
+  "mean_residual_reduction_vs_oidn_percent": 50.45876000429559,
+  "visual_review": "Native960x540 frame6 and7 retain rock outlines, wet reflection clusters and foreground-edge separation. No obvious double edge or trailing ghost is visible in these two frames; this does not qualify the full sequence."
+}

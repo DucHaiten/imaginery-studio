@@ -13,6 +13,7 @@ import sys
 import time
 
 TARGET_TESTS = ["test_temporal.py", "test_motion_guides.py", "test_video_r2.py"]
+CLEAN_EXIT_RUNS = 5
 
 
 def sha256(path):
@@ -85,10 +86,22 @@ def main():
                 "from imaginery.runtime_paths import configure_runtime;configure_runtime(root);"
                 "import pytest;raise SystemExit(pytest.main(sys.argv[3:]))")
         bootstrap = [str(python), "-I", "-B", "-X", "utf8", "-X", "faulthandler", "-c", code, str(root), str(deps)]
-        command = [*bootstrap,
-                   *map(str, tests), "-q", "--junitxml=" + str(out / "targeted-tests.xml")]
-        completed = execute(command, "targeted-tests")
-        report["checks"]["targeted_tests"] = {"exit_code": completed.returncode, "tests": TARGET_TESTS}
+        attempts = []
+        first_failure = None
+        # Previous Windows runs passed every assertion but intermittently
+        # crashed during native shutdown. A fixed cold/warm process sequence
+        # must all exit cleanly; a later success cannot erase an earlier error.
+        for index in range(CLEAN_EXIT_RUNS):
+            label = "targeted-tests" if index == 0 else "targeted-tests-" + str(index + 1)
+            command = [*bootstrap, *map(str, tests), "-q", "--junitxml=" + str(out / (label + ".xml"))]
+            completed = execute(command, label)
+            attempts.append({"attempt": index + 1, "exit_code": completed.returncode,
+                             "exit_hex": hex(completed.returncode & 0xFFFFFFFF)})
+            if completed.returncode and first_failure is None:
+                first_failure = completed
+        completed = first_failure or completed
+        report["checks"]["targeted_tests"] = {"exit_code": completed.returncode, "tests": TARGET_TESTS,
+                                              "clean_exit_runs_required": CLEAN_EXIT_RUNS, "attempts": attempts}
         failures = []
         if completed.returncode:
             failures.append("Targeted R2 test process did not exit successfully")

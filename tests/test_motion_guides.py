@@ -202,6 +202,39 @@ class MotionGuideTests(unittest.TestCase):
             self.assertGreater(float(np.max(np.linalg.norm(guides["shading_normal"][valid] - guides["normal"][valid], axis=1))), .2)
             np.testing.assert_allclose(np.linalg.norm(guides["shading_normal"][valid], axis=1), 1, atol=1e-6)
 
+    def test_rotated_bump_and_normal_wrappers_match_real_native_beauty_aov(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            Image.fromarray(np.full((8, 8), 128, dtype=np.uint8)).save(Path(tmp) / "flat-bump.png")
+            normal_map = np.zeros((8, 8, 3), dtype=np.uint8)
+            normal_map[:] = [128, 128, 255]
+            Image.fromarray(normal_map).save(Path(tmp) / "flat-normal.png")
+            for channel, filename in [("bump", "flat-bump.png"), ("normal", "flat-normal.png")]:
+                source = plane_fixture()
+                source["entities"][0]["rotation"] = [30, 0, 0]
+                source["camera"].update(position=[0, -4, 4], target=[0, 0, 0], up=[0, 0, 1])
+                source["materials"]["floor"] = {"type": "principled", "roughness": .5,
+                    "base_color": [.2, .4, .7], "textures": {channel: filename},
+                    "native": {"bump_scale": .0002}}
+                guides = capture_guides(source, source, tmp, 48, 32)
+                frame = R.render_snapshot(source, tmp, Path(tmp) / channel,
+                    {"width": 48, "height": 32, "spp": 4, "batch_spp": 4, "aov": True})
+                mi, _ = R._runtime()
+                bitmap = mi.Bitmap(frame["paths"]["aov_exr"])
+                values = np.asarray(bitmap)
+                names = [str(f.name) for f in bitmap.struct_()]
+                beauty_normal = np.stack([values[:, :, names.index("normal." + axis)] for axis in "XYZ"], axis=-1)
+                valid = guides["geometry_valid"]
+                np.testing.assert_allclose(guides["shading_normal"][valid], beauty_normal[valid], atol=2e-5)
+                expected_geometry = np.tile([0, -.5, np.sqrt(.75)], (valid.sum(), 1))
+                np.testing.assert_allclose(guides["normal"][valid], expected_geometry, atol=2e-6)
+                if channel == "bump":
+                    # The installed native bump wrapper exposes a different
+                    # AOV-frame normal even for constant height on a tilted
+                    # plane. Match that existing contract, not a guessed frame.
+                    self.assertGreater(float(np.mean(np.linalg.norm(guides["shading_normal"][valid]
+                                                                    - guides["normal"][valid], axis=1))), .2)
+
     def test_sampling_seed_does_not_change_guides_or_rebuild_scene(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = plane_fixture()

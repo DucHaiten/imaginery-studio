@@ -271,13 +271,19 @@ def capture_guides(snapshot, previous_snapshot, project_dir, width, height, sett
     focus = float(camera.get("focus_distance", np.linalg.norm(np.asarray(camera.get("target", [0, 0, 1])) - origin)))
     focal_pixels = height / (2 * math.tan(math.radians(float(camera.get("fov", 50))) * .5))
     sensor = scene.sensors()[0]
+    # Native sh_normal is BSDF.sh_frame(si).n, which can differ from
+    # si.sh_frame.n for bump/normal wrappers. That method is not exposed by
+    # Mitsuba 3.9.1's Python bindings. An AOV-only native integrator evaluates
+    # the exact same operation on our deterministic ray without light transport.
+    shading_aov = mi.load_dict({"type": "aov", "aovs": "guide:sh_normal"})
+    guide_sampler = mi.load_dict({"type": "independent", "sample_count": 1})
     query_start = time.perf_counter()
     for start in range(0, pixel_count, _CHUNK_PIXELS):
         end = min(pixel_count, start + _CHUNK_PIXELS)
         index = np.arange(start, end, dtype=np.int64)
         u = (index % width + .5).astype(np.float32) / width
         v = (index // width + .5).astype(np.float32) / height
-        ray, _ = sensor.sample_ray(0.0, .5, mi.Point2f(mi.Float(u), mi.Float(v)), mi.Point2f(.5, .5))
+        ray, _ = sensor.sample_ray_differential(0.0, .5, mi.Point2f(mi.Float(u), mi.Float(v)), mi.Point2f(.5, .5))
         si = scene.ray_intersect(ray)
         hit = si.is_valid()
         bsdf = si.bsdf(ray)
@@ -285,10 +291,13 @@ def capture_guides(snapshot, previous_snapshot, project_dir, width, height, sett
         native_null = bsdf.eval_null_transmission(si, hit)
         native_roughness = bsdf.eval_attribute_1("roughness", si, hit)
         roughness_known = bsdf.has_attribute("roughness") & hit
-        dr.eval(si.p, si.n, si.sh_frame.n, si.shape, hit, native_albedo, native_null, native_roughness, roughness_known)
+        guide_sampler.seed(0, end - start)
+        _, _, native_shading = shading_aov.sample(scene, guide_sampler, ray, None, True)
+        dr.eval(si.p, si.n, si.shape, hit, native_albedo, native_null, native_roughness, roughness_known,
+                *native_shading)
         points = np.asarray(si.p, dtype=np.float32).T.copy()
         normals = _normalise(np.asarray(si.n, dtype=np.float32).T)
-        shading_normals = _normalise(np.asarray(si.sh_frame.n, dtype=np.float32).T)
+        shading_normals = _normalise(np.asarray(native_shading, dtype=np.float32).T)
         valid = np.asarray(hit, dtype=bool).copy()
         native_ids = np.asarray(dr.reinterpret_array(mi.UInt32, si.shape), dtype=np.uint32)
         valid &= np.isfinite(points).all(axis=1) & np.isfinite(normals).all(axis=1)
@@ -354,7 +363,8 @@ def capture_guides(snapshot, previous_snapshot, project_dir, width, height, sett
         "depth_metric": "Euclidean distance from camera origin, metres; misses are zero",
         "near_clip_policy": "native perspective sensor axial near/far clipping; previous projection uses axial clipping",
         "normal_source": "native geometric world normal; affine inverse-transpose previous normal",
-        "shading_normal_source": "native interpolated sh_frame.n, matching sh_normal beauty AOV semantics; separate from geometric correspondence normal",
+        "shading_normal_source": "native AOV-only sh_normal query: exact BSDF.sh_frame(si).n including bump/normal wrappers; native BSDF-frame semantics, not assumed si.sh_frame.n; no light transport",
+        "primary_intersections_per_pixel": 2,
         "albedo_source": "native per-hit BSDF eval_diffuse_reflectance, including source textures",
         "roughness_source": "native roughness attribute where exposed; scalar source fallback; mapped unknown uses zero",
         "reflectivity_meaning": "0..1 conservative reflection/transmission risk, max of metallic, transmission, clearcoat and dielectric F0; glass/water/skin/hair=1; diffuse=0; not measured specular radiance fraction",

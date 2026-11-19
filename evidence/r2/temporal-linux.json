@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "passed_focused_numerical_checks",
+  "scope": "CPU numerical fixtures of temporal reconstruction and native-vs-NumPy kernel equivalence; not a film-quality qualification or a film-render speedup measurement",
+  "source_sha256": {
+    "app/imaginery/temporal.py": "0419e30ec5d0537ea2e9e0239352882a46ed45d4febf7579c54cb98eee1547ea",
+    "app/imaginery/r2_filter.py": "81ac5a07b31a6c986209bd75b39dbc548e26c379e34796a9e04708c475640408",
+    "app/imaginery/r2_filter_native.cpp": "76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2",
+    "app/imaginery/_r2_filter_linux.so": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba",
+    "app/imaginery/_r2_filter_linux.json": "f02a36fa55569e9e5729f47ad3bc59647cd79f42912bf62214be30950e99543c",
+    "tools/build_r2_filter.py": "8bfe88e66babd737db9888aa520035ee81d789a468d7b43edfd8820350ee1be7",
+    "tests/test_temporal.py": "aa409917ec03330bca281f1f3eadf96bdfac87c4f3eabbef91fbaecd34a0fc3d"
+  },
+  "settings": {
+    "history_limit": 32,
+    "max_history_weight": 0.9,
+    "depth_relative": 0.003,
+    "depth_absolute": 0.001,
+    "normal_agreement": 0.9,
+    "history_min_coverage": 0.5,
+    "clamp_sigma": 1.5,
+    "reactivity_sigma": 2.5,
+    "reactivity_relative": 0.04,
+    "reactivity_absolute": 0.002,
+    "spatial_iterations": 4,
+    "spatial_strength": 0.85,
+    "spatial_normal_power": 32.0,
+    "spatial_luminance_sigma": 3.0,
+    "spatial_albedo_sigma": 0.15,
+    "albedo_floor": 0.04,
+    "shutter_fraction": 0.0,
+    "maximum_footprint_guard": 8
+  },
+  "native_build": {
+    "abi": 1,
+    "source": "app/imaginery/r2_filter_native.cpp",
+    "source_sha256": "76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2",
+    "library": "app/imaginery/_r2_filter_linux.so",
+    "library_sha256": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba",
+    "bytes": 286864,
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "command": [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O3",
+      "-ffp-contract=off",
+      "-fPIC",
+      "-fvisibility=hidden",
+      "-shared",
+      "-pthread",
+      "-static-libstdc++",
+      "-static-libgcc",
+      "-s",
+      "-DIMAGINERY_R2_SOURCE_SHA256=\"76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2\"",
+      "/workspace/scratch/88f8658824c9/github-publish/source-stage/app/imaginery/r2_filter_native.cpp",
+      "-o",
+      "/tmp/imaginery-r2-build-qkd0pc9r/_r2_filter_linux.so"
+    ],
+    "compile_stdout": "",
+    "compile_stderr": "",
+    "threading": "std::thread; no OpenMP; independent row ownership",
+    "authorship": "Original Imaginery source; no third-party kernel source copied",
+    "numeric_policy": "float32 fixed tap order; no fast-math; no cross-pixel reductions"
+  },
+  "tests": {
+    "command": "PYTHONPATH=app:/workspace/scratch/88f8658824c9/imaginery-studio/runtime/python IMAGINERY_ROOT=/workspace/scratch/88f8658824c9/imaginery-studio /workspace/scratch/88f8658824c9/imaginery-studio/runtime/cpython/bin/python3.12 -m pytest tests/test_temporal.py -q",
+    "passed": 18,
+    "failed": 0,
+    "elapsed_seconds": 0.74,
+    "observed_stdout": ".................. [100%]\n18 passed in 0.74s",
+    "checks": [
+      "history reduces stationary temporal variance and MSE beyond identical spatial-only filtering",
+      "dynamic illumination/shadow response without changing primary geometry",
+      "rigid movement and disocclusion",
+      "depth identity and normal rejection",
+      "previous-pose normal correspondence",
+      "albedo detail retention",
+      "same-object parallel-layer depth discontinuity",
+      "glossy motion and DOF history guards",
+      "beauty normal matches primary shading normal",
+      "consistent premultiplied colour and alpha",
+      "bit-exact interrupted/resumed history",
+      "checkpoint corruption/settings rejection",
+      "context and time-jump reset",
+      "native/NumPy equivalence with HDR alpha object edges and 1x1/2x3/37x53 images",
+      "native output bit-identical at1 and8 threads"
+    ]
+  },
+  "stationary_fixture": {
+    "dimensions": [
+      40,
+      28
+    ],
+    "frames": 24,
+    "warmup_frames_excluded": 8,
+    "seed": 18,
+    "truth_radiance": 0.6,
+    "noise": "independent normal stddev0.15, clamp at0",
+    "comparison": "same four-pass spatial settings, max_history_weight0 versus0.9",
+    "temporal_variance_ratio": 0.02895270101726055,
+    "mse_ratio": 0.06830617785453796,
+    "mean_bias": -0.0002751946449279785,
+    "scope": "constant diffuse plane with synthetic exact guides; does not measure film flicker"
+  },
+  "1080p_cost_fixture": {
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "frames_per_backend": 1,
+    "frame_index": 0,
+    "seed": 37,
+    "input": "float32 maximum(0,0.6+normal(0,0.1)); opaque synthetic plane, exact constant depth2, normal+Z, albedo0.6, worldposition(x*.01,y*.01,0)",
+    "native_threads": 8,
+    "native_seconds": 3.715723875997355,
+    "numpy_seconds": 16.635169043998758,
+    "speedup": 4.476965888519806,
+    "native_peak_rss_kib": 1091420,
+    "numpy_process_peak_rss_kib": 1196708,
+    "memory_scope": "ru_maxrss process high-water; NumPy ran after native in the same process",
+    "maximum_absolute_pixel_difference": 5.960464477539062e-07,
+    "mean_absolute_pixel_difference": 7.56807736479459e-08,
+    "scope": "entire TemporalReconstructor.process on identical generated arrays; no native scene ray tracing, no encoded video, no production speedup claim",
+    "reference_control": "temporarily mocked optional filter_atrous to returnNone; same NumPy implementation/settings and currentframe arrays"
+  },
+  "limitations": [
+    "Primary-surface history does not track every secondary reflection/transmission path",
+    "Real pelican warmup subsequently showed residual fireflies in standalone à-trous output; OIDN spatial resolution is being evaluated separately",
+    "No GPU acceleration claim; optional native helper uses CPU std::thread only"
+  ]
+}

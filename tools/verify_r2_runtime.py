@@ -46,7 +46,7 @@ def verify(work_dir, backend='mitsuba', device='cpu'):
     options={'width':128,'height':80,'spp':12,'fps':6,'duration':1,
              'backend':backend,'device':device,'batch_spp':12,'tile_size':128,
              'reconstruction':'r2','warmup_frames':2,'keep_linear':True,
-             'r2':{'spatial_iterations':2},'encoder_crf':14}
+             'encoder_crf':14}
     cancel=work/'cancel.request'
     cancel.unlink(missing_ok=True)
     def interrupt(event):
@@ -59,6 +59,8 @@ def verify(work_dir, backend='mitsuba', device='cpu'):
     clean=export_video(source,work,work/'uninterrupted.mp4',options)
     assert [f['sha256'] for f in resumed['frames']]==[f['sha256'] for f in clean['frames']], 'Resume changed reconstructed pixels'
     statistics=[f['reconstruction']['result']['temporal'] for f in resumed['frames']]
+    assert all(f['reconstruction']['spatial_resolver']['history_feedback'] is False for f in resumed['frames'])
+    assert all(f['reconstruction']['result']['spatial']['passes']==0 for f in resumed['frames'])
     assert max(f['accepted_pixels'] for f in statistics)>0,'No actual previous-frame contribution'
     assert max(f['maximum_history_weight'] for f in statistics)<=.900001
     assert digest(source)==before,'Export modified authored source'
@@ -77,6 +79,7 @@ def verify(work_dir, backend='mitsuba', device='cpu'):
     report={'status':'passed','app_version':__version__,'platform':platform.platform(),
             'scope':'Actual native source motion, geometric guides, R2 reuse, cancel/checkpoint/resume, decoded MP4 RGB',
             'r2_version':VERSION,'r2_implementation_sha256':IMPLEMENTATION_SHA256,
+            'spatial_resolver':'OIDN after R2 geometric temporal accumulation; never fed into history',
             'backend':resumed['frames'][0]['renderer'],'dimensions':[128,80],'fps':6,'frames':6,
             'source_unchanged':True,'cancelled_after':3,'resume_pixel_identical':True,
             'accepted_history_pixels':[f['accepted_pixels'] for f in statistics],
