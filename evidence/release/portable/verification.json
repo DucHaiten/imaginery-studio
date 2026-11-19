@@ -1,0 +1,269 @@
+{
+  "status": "passed",
+  "relocated_root": "/workspace/scratch/88f8658824c9/release-stage/Imaginery_Studio_VM",
+  "mode": "existing extracted package",
+  "test_workspace": "/workspace/scratch/88f8658824c9/release-verify-work-curve-final",
+  "runtime_copy": "existing extracted package; not copied or removed",
+  "pythonpath_provided": false,
+  "path": "/workspace/scratch/88f8658824c9/release-stage/Imaginery_Studio_VM/runtime/bin:/usr/bin:/bin",
+  "development_paths_loaded": [],
+  "commands": [
+    {
+      "name": "create",
+      "returncode": 0,
+      "elapsed_seconds": 0.18253291299697594
+    },
+    {
+      "name": "create-wall",
+      "returncode": 0,
+      "elapsed_seconds": 0.04622357400148758
+    },
+    {
+      "name": "create-floor",
+      "returncode": 0,
+      "elapsed_seconds": 0.05197522299931734
+    },
+    {
+      "name": "create-subject",
+      "returncode": 0,
+      "elapsed_seconds": 0.04324363499836181
+    },
+    {
+      "name": "camera",
+      "returncode": 0,
+      "elapsed_seconds": 0.040722126002947334
+    },
+    {
+      "name": "light",
+      "returncode": 0,
+      "elapsed_seconds": 0.05844266299754963
+    },
+    {
+      "name": "native-render-before",
+      "returncode": 0,
+      "elapsed_seconds": 1.3452501520005171
+    },
+    {
+      "name": "edit-door-width",
+      "returncode": 0,
+      "elapsed_seconds": 0.06075667400000384
+    },
+    {
+      "name": "native-render-after",
+      "returncode": 0,
+      "elapsed_seconds": 0.7966880499989202
+    },
+    {
+      "name": "observe-retained-frame",
+      "returncode": 0,
+      "elapsed_seconds": 0.35181004900005064
+    },
+    {
+      "name": "geometry-glb-export",
+      "returncode": 0,
+      "elapsed_seconds": 1.6293356679998396
+    },
+    {
+      "name": "native-fcl-collision",
+      "returncode": 0,
+      "elapsed_seconds": 0.6711177010001848
+    },
+    {
+      "name": "project-zip-export",
+      "returncode": 0,
+      "elapsed_seconds": 0.04724948600050993
+    },
+    {
+      "name": "import-project-create",
+      "returncode": 0,
+      "elapsed_seconds": 0.039311749998887535
+    },
+    {
+      "name": "offline-source-import",
+      "returncode": 0,
+      "elapsed_seconds": 0.8100122069990903
+    },
+    {
+      "name": "camera-key-start",
+      "returncode": 0,
+      "elapsed_seconds": 0.043415618001745315
+    },
+    {
+      "name": "camera-key-end",
+      "returncode": 0,
+      "elapsed_seconds": 0.06714872800148441
+    },
+    {
+      "name": "native-video",
+      "returncode": 0,
+      "elapsed_seconds": 0.6790616190010041
+    },
+    {
+      "name": "native-video-color-decode",
+      "returncode": 0,
+      "elapsed_seconds": 0.4467107919990667
+    },
+    {
+      "name": "qt-smoke",
+      "returncode": 0,
+      "elapsed_seconds": 0.5773284350034373
+    },
+    {
+      "name": "mcp",
+      "returncode": 0,
+      "elapsed_seconds": 0.03941658300027484
+    }
+  ],
+  "native_render": {
+    "before_job": "render_b29f991c6618",
+    "after_job": "render_f1d9b2d9ae44",
+    "dimensions": [
+      128,
+      80
+    ],
+    "spp": 4,
+    "denoise": true,
+    "linear_exr": "/workspace/scratch/88f8658824c9/imaginery-studio/evidence/release/portable/linear.exr",
+    "png": "/workspace/scratch/88f8658824c9/imaginery-studio/evidence/release/portable/frame.png"
+  },
+  "geometry_edit": {
+    "before_sha256": "167a103b42245ec6118d628b5bcbdb5b7038dee7a82c28411fbed58070740e80",
+    "after_sha256": "0ca33e85e7422ba7556380a205d9332a9b34f63c65204c0e4d14b3f72e39b215",
+    "door_width_before_m": 1,
+    "door_width_after_m": 1.2,
+    "node": "v24.22.3",
+    "pixel_bake": false
+  },
+  "qt_smoke": "/workspace/scratch/88f8658824c9/imaginery-studio/evidence/release/portable/studio-relocated.png",
+  "mcp_image_observation": true,
+  "native_video_frames": 2,
+  "bundled_ffmpeg": "/workspace/scratch/88f8658824c9/release-stage/Imaginery_Studio_VM/runtime/bin/ffmpeg",
+  "glb_export": {
+    "path": "/workspace/scratch/88f8658824c9/release-verify-work-curve-final/scene/exports/portable.glb",
+    "bytes": 3620856,
+    "sha256": "b326d2667c73bba799854f209ccb32230e3d38c6e3673105f44a11bbe0bd9084",
+    "meshes": 3,
+    "nodes": 3,
+    "materials": 1,
+    "skins": 0,
+    "animations": 0,
+    "up_axis": "Y",
+    "units": "m",
+    "triangle_count_static": 129070,
+    "preserved_animation_assets": [],
+    "limitations": [],
+    "source_revision": 6
+  },
+  "collision": {
+    "revision": 6,
+    "blocked": true,
+    "hits": [
+      {
+        "entity_id": "source-wall",
+        "part_id": "source-wall/body"
+      }
+    ],
+    "position": [
+      1.0,
+      0.6599999999999999,
+      0.002
+    ],
+    "requested_position": [
+      1.0,
+      2.0,
+      0.002
+    ],
+    "distance": 1.16,
+    "steps": 60,
+    "max_step_m": 0.02,
+    "method": "FCL triangle-mesh capsule discrete sweep"
+  },
+  "project_zip": {
+    "path": "/workspace/scratch/88f8658824c9/release-verify-work-curve-final/scene/exports/portable.zip",
+    "revision": 6,
+    "files": 3,
+    "bytes": 3374,
+    "sha256": "4092528f8d0d8c632e561411e6b7bf198fae1d4615c277801f360fa9c6646f90"
+  },
+  "offline_mesh_import": {
+    "source": "Lee Perry-Smith original OBJ",
+    "entities": 13,
+    "asset_paths_resolve_inside_relocated_project": true
+  },
+  "code_sha256": {
+    "app/imaginery/__init__.py": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
+    "app/imaginery/assets.py": "995892dc07f7678a5c3c3a9b9202789cf7a698a2f1b751f2ac4625bdae26b784",
+    "app/imaginery/bindings.py": "fc22531cc6915140cd881591c638b2d554e3b079bc3e706e95f890499775217e",
+    "app/imaginery/cli.py": "ff2a9e740b4f9c0bc4a545173ddbce84665702f237d5df054b45ef3e031ba8ce",
+    "app/imaginery/fields.py": "429a631a95f6dcdc1022027cc1404613dc97f1f19b5de98e87a2e7f1e01e9b9d",
+    "app/imaginery/geometry.py": "afee55dfb5a10e995c76596798a5d586bbfa09e60588e1d4490515a96ff1b26b",
+    "app/imaginery/jobs.py": "8f963f6dfebf8c1bdd329daeded66a4da4799051393a95001272c61e92813d84",
+    "app/imaginery/meshes.py": "5e8d55d9f090afedc49c6018d05396f17d8f1caa95cf4b95bda095fdff00ccc3",
+    "app/imaginery/physics.py": "684cfb5c28828acb4fb1b50d7eb36f4cb886ef945b4c9242e838d29bdbcbf9e6",
+    "app/imaginery/query_worker.py": "1d1f539d1741f7fe6cc02476233d6781001f784577ea9ed8fe51a45b7b1bdff4",
+    "app/imaginery/recipe_worker.py": "d16864540747379d2c8962e925d942914c830bf2f7cde81d8090cbcc0bd3bd0e",
+    "app/imaginery/recipes.py": "e4f0158173f7cdc252ab08aaffda94ae8000f75d2033456f822c7e8f5142d10b",
+    "app/imaginery/render_worker.py": "848558cfe243e073396bb562189b71847bd3ccc01740f8f52ccf055ab2db30fd",
+    "app/imaginery/renderer.py": "9da0bbc1e617ffccce30b866ef055f97e8f78dbb6a627ec24ad42e8c534f6798",
+    "app/imaginery/scene_builder.py": "faf7c9b82b65b9a525959c56b265d8817da761a74a5f9634a5b49d5ce73312f9",
+    "app/imaginery/scene_builders/__init__.py": "693a0daa79a4541b0932e2342e4fca8d0c334811677cd28974e71df33831f74b",
+    "app/imaginery/scene_builders/coast.py": "c89cbe06b5754eb4bda81f51e8932f5dacdfa4b52dd51ad61ba71d19d5265a7d",
+    "app/imaginery/scene_builders/dayroom.py": "2b64c94196aa017d62f5cc00289ed5e62aa17e0d69d7008c4023ac0e8543e99b",
+    "app/imaginery/scene_builders/forest.py": "27b6e447de0cdda8577548398d48510be5232efad560f85d0f9991aea543367b",
+    "app/imaginery/scene_builders/hallway.py": "0d3a8096f6f33772daa2a1d61da0cfcff8f10fbcf2827f52d2b9fae090de577c",
+    "app/imaginery/scene_builders/nightstreet.py": "82334b40f11cc3e2078e97c536a3059616bb88796368edb8a12bb2c32aa31cdf",
+    "app/imaginery/scene_builders/portrait.py": "892a3bbff72d12121f0a1353c6de5bd1a6bf2fed816e45d24b0b9d284a56c9ea",
+    "app/imaginery/service.py": "d6c54c9993d62160ab5c14b74824680438be57b769dccc538be4ce328723259c",
+    "app/imaginery/snapshot.py": "78be29936e881c857352bb911d319a1c26fdfd8ee3c9171bf2d0d19e10e35fa2",
+    "app/imaginery/store.py": "35692abf26614770e8c0663a091ed2b5084295ea49b50321acbd49b222e33360",
+    "app/imaginery/ui.py": "1b97b2f5a594d2d0db54d24456800b49aba126f8bbc14e54eddf9725cb778393",
+    "app/imaginery/video.py": "1bae6350e2b4c407055d49b9675fef33cdb406a603db5bb20dd542a329e05755",
+    "launch.py": "1dade7ead126e44f4e130d20d2d952ca96013bc38ddbafeba3dc3211000ad2ba",
+    "run-studio.sh": "4700a45be46ef183c071baee1a91f17340c45280c5216898d15858f8ad469b9c",
+    "start-agent-mcp.sh": "8d135deaf2d402235ef41eb367a8bb135e73ea60d3e2dd223f4e17415c84e0f4"
+  },
+  "code_unchanged_during_verification": true,
+  "native_video_content_check": {
+    "status": "passed",
+    "scope": "Every decoded RGB frame compared with its original native PNG",
+    "frame_count": 2,
+    "dimensions": [
+      128,
+      80
+    ],
+    "max_mae_threshold_255": 16,
+    "decoders": [
+      {
+        "decoder": "/workspace/scratch/88f8658824c9/release-stage/Imaginery_Studio_VM/runtime/bin/ffmpeg",
+        "decoder_sha256": "d5859dbc33f0911da994e575f743d662aa637197eb65da5eca665b58b6b6870c",
+        "frame_mae_255": [
+          2.2509440104166667,
+          2.265006510416667
+        ]
+      },
+      {
+        "decoder": "/usr/bin/ffmpeg",
+        "decoder_sha256": "e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a",
+        "frame_mae_255": [
+          2.407975260416667,
+          2.41015625
+        ]
+      }
+    ]
+  },
+  "runtime_encoder_sha256": "d5859dbc33f0911da994e575f743d662aa637197eb65da5eca665b58b6b6870c",
+  "runtime_manifest_sha256": "12b28b5e50ab9a6bdb23117b6f774ad08f0429d745a3284543ac047f50e9e893",
+  "runtime_curve_plugin_sha256": "45d25fa111711aaf4f56a1781f74be9585ab1ac6da973b98e7fb056e37be69bf",
+  "native_curve_plugin": {
+    "plugin": "imaginery_bsplinecurve",
+    "binary": "runtime/native/plugins/imaginery_bsplinecurve.so",
+    "sha256": "45d25fa111711aaf4f56a1781f74be9585ab1ac6da973b98e7fb056e37be69bf",
+    "upstream": "Mitsuba 3.9.1 B-spline curve",
+    "fix": "Clamp the global-v endpoint to the final valid segment; preserve local endpoint and all control points",
+    "variant": "llvm_ad_rgb",
+    "source_manifest": "runtime/sources/imaginery-bsplinecurve/SOURCES.json",
+    "primitive_count": 1,
+    "endpoint_finite": true
+  },
+  "runtime_identity_unchanged_during_verification": true
+}

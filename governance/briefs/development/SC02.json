@@ -1,0 +1,263 @@
+{
+  "id": "SC02",
+  "title": "Phòng ban ngày",
+  "dimensions_m": [
+    6,
+    3,
+    5
+  ],
+  "exposure_ev": 11,
+  "required_content": [
+    "Shell, cửa, khung, cửa sổ và hai bậc do recipe sinh",
+    "Bàn gỗ, ghế vải, chi tiết kim loại và kính có bề dày",
+    "Vùng nắng trực tiếp và vùng râm sâu",
+    "Vật được phản xạ nằm ngoài frustum một camera"
+  ],
+  "materials": [
+    "wood",
+    "fabric",
+    "metal",
+    "glass",
+    "paint",
+    "rubber"
+  ],
+  "views": [
+    {
+      "id": "V01",
+      "position_m": [
+        0.7,
+        1.65,
+        0.7
+      ],
+      "look_at_m": [
+        3,
+        1.2,
+        2.8
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "toàn phòng",
+      "profile": "neutral"
+    },
+    {
+      "id": "V02",
+      "position_m": [
+        5.3,
+        1.65,
+        4.2
+      ],
+      "look_at_m": [
+        2.5,
+        1.2,
+        1.8
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "góc ngược",
+      "profile": "neutral"
+    },
+    {
+      "id": "V03",
+      "position_m": [
+        3,
+        1.1,
+        2.3
+      ],
+      "look_at_m": [
+        3.4,
+        0.9,
+        3
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 50,
+      "required_subject": "gỗ và khe bàn",
+      "profile": "neutral"
+    },
+    {
+      "id": "V04",
+      "position_m": [
+        1.2,
+        1,
+        2
+      ],
+      "look_at_m": [
+        1.8,
+        0.8,
+        2.5
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 50,
+      "required_subject": "vải và kim loại",
+      "profile": "neutral"
+    },
+    {
+      "id": "V05",
+      "position_m": [
+        4.7,
+        1.65,
+        1.5
+      ],
+      "look_at_m": [
+        5.8,
+        1.5,
+        2.5
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "kính và vùng ngoài cửa",
+      "profile": "neutral"
+    },
+    {
+      "id": "V06",
+      "position_m": [
+        2,
+        0.4,
+        4.3
+      ],
+      "look_at_m": [
+        3,
+        0.7,
+        2.7
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "vùng râm và tiếp xúc sàn",
+      "profile": "neutral"
+    }
+  ],
+  "crops": [
+    {
+      "view": "V03",
+      "rect_normalized": [
+        0.2,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "subject": "vân gỗ và mép bo"
+    },
+    {
+      "view": "V04",
+      "rect_normalized": [
+        0.15,
+        0.15,
+        0.7,
+        0.7
+      ],
+      "subject": "sợi/nếp vải và highlight kim loại"
+    }
+  ],
+  "edits": [
+    {
+      "kind": "structure",
+      "command": "Tăng chiều rộng cửa từ 0,9 m lên 1,1 m và cập nhật khung",
+      "expected": "hình học, shadow và collider theo lỗ mới"
+    },
+    {
+      "kind": "material",
+      "command": "Xoay hướng thớ mặt bàn 90 độ, giữ cỡ vân 4 mm",
+      "expected": "grain/normal/anisotropy cùng quay và giữ kích thước vật lý"
+    },
+    {
+      "kind": "light",
+      "command": "Đổi azimuth mặt trời 30 độ và đóng cửa",
+      "expected": "ranh nắng, bóng và ánh sáng gián tiếp thay đổi, không đổi exposure"
+    }
+  ],
+  "version": 1,
+  "coordinate_convention": "right-handed, Y up; metres; camera looks at target",
+  "scene_origin_m": [
+    0,
+    0,
+    0
+  ],
+  "source_requirements": {
+    "editable": true,
+    "stable_part_ids": true,
+    "seed_retained": true,
+    "procedural_and_imported_provenance_separated": true
+  },
+  "references": [
+    "REF-03",
+    "REF-09",
+    "REF-15",
+    "REF-16"
+  ],
+  "camera_profiles": [
+    "neutral",
+    "cinematic"
+  ],
+  "acceptance_criteria": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08"
+  ],
+  "criterion_applicability": "Every applicable criterion must pass. Skin/hair criteria are mandatory in SC06, foliage in SC04/SC05; no class is waived globally.",
+  "video": {
+    "seconds": 15,
+    "fps": 30,
+    "frames": 450,
+    "path_type": "continuous_cubic_with_registered_control_points",
+    "control_points": [
+      {
+        "time_s": 0,
+        "view": "V01"
+      },
+      {
+        "time_s": 5,
+        "view": "V03"
+      },
+      {
+        "time_s": 10,
+        "view": "V05"
+      },
+      {
+        "time_s": 15,
+        "view": "V02"
+      }
+    ],
+    "per_frame_metadata_required": true
+  },
+  "common_outputs": [
+    "source_snapshot",
+    "provenance_manifest",
+    "six_native4k_EXR_PNG_views",
+    "close_crops",
+    "450_frame_video",
+    "before_after_edits",
+    "collider_checks",
+    "render_profile",
+    "revision_metadata"
+  ],
+  "purpose": "development",
+  "scene_seed": 41018
+}

@@ -1,0 +1,473 @@
+{
+  "common": {
+    "status": "Quy ước nghiệm thu đề xuất; chưa chạy hoặc đo trên studio.",
+    "threshold_origin": "Mục tiêu 4K, sáu cảnh, sáu view, video, hiệu năng và sai số silhouette 0,5 pixel được kế thừa từ thiết kế. Các ngưỡng 1%, 2%, 5%, khoảng tiếp xúc 1 mm và thời lượng fixture là quy ước được bổ sung để nghiệm thu; chưa phải số đo hoặc chuẩn chung của game AAA.",
+    "inspection_contract": [
+      "Đăng ký trước camera, ROI, ánh sáng, kích thước hiển thị, nguồn asset và đặc tính cần thấy. Mỗi ảnh mới mang build, source revision, time, seed và preset.",
+      "Giữ cùng máy đích, driver, scene/asset, preset và độ phân giải nội bộ khi so các phiên bản. Mọi thay preset phải ghi riêng và chạy lại các gate phụ thuộc.",
+      "Camera trung tính là bắt buộc: exposure thủ công, color transform cố định, distortion/quang sai/grain/vignette/motion blur tắt; DOF tắt ở các view kiểm bề mặt. Chụp thêm profile bodycam hoặc điện ảnh theo brief trên cùng nguồn.",
+      "Ảnh tham chiếu được dùng để xác định loại chi tiết và mức thiếu hụt nhìn thấy. Không đo similarity giữa hai bố cục khác nhau để thay phán quyết chất lượng.",
+      "Mỗi mục có hai phần riêng: kiểm máy và đánh giá nhìn thấy. Chỉ được đạt khi cả hai hoàn tất. Một mục không liên quan đến một view được kiểm ở fixture đã chỉ định; nó vẫn phải được kiểm ở ít nhất một cảnh phù hợp.",
+      "Người làm có thể tự kiểm và sửa liên tục ở mọi microstep. Chỉ gom đánh giá của người xem vào một vòng review hình ảnh cuối, mặc định chủ dự án hoặc nhóm người chấm đã chỉ định trước. Không yêu cầu người dùng xác nhận từng microstep.",
+      "Phiếu cuối ghi từng tiêu chí là chưa thử, chưa đạt hoặc đạt, kèm view/frame/ROI. Điểm nổi bật ở tiêu chí khác không bù một tiêu chí bắt buộc còn thiếu.",
+      "Đối với mỗi nhóm, người chấm xác nhận bản trung tính đã đạt các đặc tính quan sát của nhóm tham chiếu tương ứng và không còn thiếu hụt rõ trong các crop đã đăng ký. Nếu không đạt, phải ghi đặc tính thiếu cụ thể; không ghi một nhãn cảm tính đơn lẻ."
+    ]
+  },
+  "reference_index": [
+    {
+      "id": "REF-01",
+      "title": "GTA VI Vice_City_01",
+      "source": "https://www.rockstargames.com/VI/media/screenshots",
+      "image_url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_01.135x56yoeu.6t.jpg?akim=1&imdensity=1&imwidth=1920"
+    },
+    {
+      "id": "REF-02",
+      "title": "GTA VI Vice_City_03",
+      "source": "https://www.rockstargames.com/VI/media/screenshots",
+      "image_url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_03.0nqz~lrqdmlze.jpg?akim=1&imdensity=1&imwidth=1920"
+    },
+    {
+      "id": "REF-03",
+      "title": "GTA VI Vice_City_04",
+      "source": "https://www.rockstargames.com/VI/media/screenshots",
+      "image_url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_04.06evqutgh7624.jpg?akim=1&imdensity=1&imwidth=1920"
+    },
+    {
+      "id": "REF-04",
+      "title": "GTA VI Vice_City_08",
+      "source": "https://www.rockstargames.com/VI/media/screenshots",
+      "image_url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_08.0bbg_xp4hqdvz.jpg?akim=1&imdensity=1&imwidth=1920"
+    },
+    {
+      "id": "REF-05",
+      "title": "GTA VI Leonida_Keys_01",
+      "source": "https://www.rockstargames.com/VI/media/screenshots",
+      "image_url": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_01.0zgz7tveur6y8.jpg?akim=1&imdensity=1&imwidth=1920"
+    },
+    {
+      "id": "REF-06",
+      "title": "GTA VI Leonida_Keys_03",
+      "source": "https://www.rockstargames.com/VI/media/screenshots",
+      "image_url": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_03.0v_3~-9ceyixc.jpg?akim=1&imdensity=1&imwidth=1920"
+    },
+    {
+      "id": "REF-07",
+      "title": "GTA VI Grassrivers_01",
+      "source": "https://www.rockstargames.com/VI/media/screenshots",
+      "image_url": "https://www.rockstargames.com/VI/_next/static/media/Grassrivers_01.1096rw4lbjur_.jpg?akim=1&imdensity=1&imwidth=1920"
+    },
+    {
+      "id": "REF-08",
+      "title": "GTA VI Port_Gellhorn_01",
+      "source": "https://www.rockstargames.com/VI/media/screenshots",
+      "image_url": "https://www.rockstargames.com/VI/_next/static/media/Port_Gellhorn_01.0fmisvza-5-cq.jpg?akim=1&imdensity=1&imwidth=1920"
+    },
+    {
+      "id": "REF-09",
+      "title": "GTA VI Jason_Duval_01",
+      "source": "https://www.rockstargames.com/VI/media/screenshots",
+      "image_url": "https://www.rockstargames.com/VI/_next/static/media/Jason_Duval_01.07m377xeb6jhq.jpg?akim=1&imdensity=1&imwidth=1920"
+    },
+    {
+      "id": "REF-10",
+      "title": "GTA VI Lucia_Caminos_03",
+      "source": "https://www.rockstargames.com/VI/media/screenshots",
+      "image_url": "https://www.rockstargames.com/VI/_next/static/media/Lucia_Caminos_03.14xgd2y_ymmeg.jpg?akim=1&imdensity=1&imwidth=1920"
+    },
+    {
+      "id": "REF-11",
+      "title": "Bodycam screenshot 1",
+      "source": "https://store.steampowered.com/app/2406770/Bodycam/",
+      "image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/5689aeb849dc9ed3d9b70ad1b830d0c94c143138/ss_5689aeb849dc9ed3d9b70ad1b830d0c94c143138.1920x1080.jpg?t=1794951323"
+    },
+    {
+      "id": "REF-12",
+      "title": "Bodycam screenshot 2",
+      "source": "https://store.steampowered.com/app/2406770/Bodycam/",
+      "image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/ad5579da682b0f91c23a895b37089a24dda24258/ss_ad5579da682b0f91c23a895b37089a24dda24258.1920x1080.jpg?t=1794951323"
+    },
+    {
+      "id": "REF-13",
+      "title": "Bodycam screenshot 4",
+      "source": "https://store.steampowered.com/app/2406770/Bodycam/",
+      "image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/9ea48df963ebc872b59a03f31336705ee8fdc145/ss_9ea48df963ebc872b59a03f31336705ee8fdc145.1920x1080.jpg?t=1794951323"
+    },
+    {
+      "id": "REF-14",
+      "title": "Bodycam screenshot 6",
+      "source": "https://store.steampowered.com/app/2406770/Bodycam/",
+      "image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/ed5ec44dde87f40b2d47e21f0600a8f786db985e/ss_ed5ec44dde87f40b2d47e21f0600a8f786db985e.1920x1080.jpg?t=1794951323"
+    },
+    {
+      "id": "REF-15",
+      "title": "Bodycam screenshot 8",
+      "source": "https://store.steampowered.com/app/2406770/Bodycam/",
+      "image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/ed5411095cc75aa0a833a5737106321afd8b4fed/ss_ed5411095cc75aa0a833a5737106321afd8b4fed.1920x1080.jpg?t=1794951323"
+    },
+    {
+      "id": "REF-16",
+      "title": "Bodycam screenshot 10",
+      "source": "https://store.steampowered.com/app/2406770/Bodycam/",
+      "image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/40888957656f82ba60759642e75724bf0a0b6a02/ss_40888957656f82ba60759642e75724bf0a0b6a02.1920x1080.jpg?t=1794951323"
+    },
+    {
+      "id": "REF-17",
+      "title": "Bodycam screenshot 13",
+      "source": "https://store.steampowered.com/app/2406770/Bodycam/",
+      "image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/7c58dc654013e5e1dd296bd5580bbf9427a7762b/ss_7c58dc654013e5e1dd296bd5580bbf9427a7762b.1920x1080.jpg?t=1794951323"
+    },
+    {
+      "id": "REF-18",
+      "title": "Bodycam screenshot 17",
+      "source": "https://store.steampowered.com/app/2406770/Bodycam/",
+      "image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/ss_4756f3e34eeb667aebd3baad7a5a8d0b15c0db25.1920x1080.jpg?t=1794951323"
+    },
+    {
+      "id": "REF-19",
+      "title": "Electric Dreams - Lumen",
+      "source": "https://www.unrealengine.com/electric-dreams-environment?lang=en-US",
+      "image_url": "https://cdn2.unrealengine.com/lumen-1920x1080-e54a3ec5f127.jpg"
+    },
+    {
+      "id": "REF-20",
+      "title": "Electric Dreams electric-dreams-pcg-forest",
+      "source": "https://www.unrealengine.com/electric-dreams-environment?lang=en-US",
+      "image_url": "https://cdn2.unrealengine.com/electric-dreams-pcg-forest-1920x1080-4e121eb7a034.jpg"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "V01",
+      "title": "Hình học, tỷ lệ, bề dày và tiếp xúc",
+      "references": [
+        "REF-02",
+        "REF-06",
+        "REF-09",
+        "REF-12",
+        "REF-14",
+        "REF-15",
+        "REF-17"
+      ],
+      "fixture_inspection": [
+        "Dùng hành lang, phòng, mặt cắt đất và asset cận cảnh. Xem sáu góc; có góc đi sát mép cửa/tường, góc thấp trên nền và góc phía sau vật.",
+        "Kiểm model nguồn và bản xuất cùng camera; dùng bản geometry đủ chi tiết đã được kiểm làm đối chiếu cho bản hiển thị. Đọc kích thước theo đơn vị thực được brief khai."
+      ],
+      "pass": [
+        "Kiểm máy: kích thước hình học có khai báo khớp trong sai số đã đặt cho operator; không được tự sửa đơn vị hoặc scale để vừa khung hình.",
+        "Kiểm máy: đường biên geometry dẫn xuất sai khác không quá 0,5 pixel ở các view 4K so với geometry đối chiếu; các part ảnh hưởng khe/cửa và silhouette được kiểm riêng.",
+        "Kiểm máy: lỗ cửa thật, collider và đường nhìn cùng theo nguồn. Bề mặt kín hoặc tấm mỏng được khai đúng loại; phần cần có bề dày không mất mặt khi quay ra sau.",
+        "Kiểm nhìn thấy: ở crop cận vẫn phân biệt được gờ, khe ghép, lớp chồng, độ nhô của đá/đất và mép vỡ đúng phần brief yêu cầu. Các chi tiết đó có parallax hoặc bóng khi geometry phải tạo ra chúng.",
+        "Kiểm nhìn thấy: chân vật, rễ, bậc và khung tiếp xúc đúng bề mặt đỡ; không còn khoảng hở, xuyên nhau hoặc tỷ lệ lệch làm đổi cấu trúc đã yêu cầu."
+      ],
+      "fail_examples": [
+        "Cửa là texture dán, nhìn chéo vẫn thấy tường kín hoặc không đi qua được.",
+        "Mép vỡ chỉ có màu, silhouette và bóng vẫn là cạnh hộp.",
+        "Bản đồ có mặt sau thiếu, lan can lơ lửng hoặc kích thước vật bị kéo méo để vừa camera."
+      ],
+      "evidence": [
+        "Các view/crop trung tính 4K và overlay đường biên của cùng geometry.",
+        "Source/part/dimension manifest, kiểm collider và clip đổi góc."
+      ]
+    },
+    {
+      "id": "V02",
+      "title": "Chi tiết bề mặt và quan hệ giữa các kênh",
+      "references": [
+        "REF-06",
+        "REF-07",
+        "REF-11",
+        "REF-12",
+        "REF-15",
+        "REF-17"
+      ],
+      "fixture_inspection": [
+        "Xem tường sơn bong, nền đất, ván gỗ, bề mặt ướt và vùng cũ ở tầm nhìn sử dụng. Chụp beauty cùng albedo/roughness/normal/height hoặc field mask được hỗ trợ.",
+        "Đổi một tham số ẩm, mòn hoặc lớp nền; tăng/giảm tessellation trong phạm vi đã đăng ký; xem các anchor và vùng chuyển tiếp."
+      ],
+      "pass": [
+        "Kiểm máy: màu, roughness và phần height/normal có quan hệ đọc đúng field chung đã khai. Tham số field đổi phải tạo dữ liệu mới ở mọi consumer liên quan.",
+        "Kiểm máy: chart/seed/anchor giữ theo SurfaceDomain; thay tessellation không tự đổi vị trí pattern. Vị trí chiếu của anchor kiểm không lệch quá 0,5 pixel ở view 4K do phép đổi biểu diễn.",
+        "Kiểm nhìn thấy: vết chảy có hướng, sơn bong có lớp nền và biên, bụi bám theo vùng đã khai. Không có màu ẩm ở một nơi nhưng normal/độ bóng của chính vết đó ở nơi khác.",
+        "Kiểm nhìn thấy: vật liệu có chi tiết ở các kích thước cần cho crop, bao gồm cấu trúc nền, chi tiết trung và vi mô. Cỡ vân/hạt giữ theo đơn vị vật liệu khi thay kích thước hình học.",
+        "Kiểm nhìn thấy: không còn seam UV, đảo tangent, pattern ngẫu nhiên lặp nguyên cụm hoặc texture bị giãn tại vùng đã đăng ký. Các đường ghép chủ đích phải tồn tại trong source/brief."
+      ],
+      "fail_examples": [
+        "Dùng các noise không liên hệ làm màu, normal và roughness của cùng vết bẩn lệch nhau.",
+        "Đổi độ phân giải mesh làm vết nứt nhảy sang chỗ khác.",
+        "Toàn bộ bề mặt chỉ có noise đồng cỡ, thiếu khe, lớp và cấu trúc nền."
+      ],
+      "evidence": [
+        "Crop trước/sau và field/AOV tương ứng.",
+        "Dữ liệu anchor, source field, kiểm các density của cùng part."
+      ]
+    },
+    {
+      "id": "V03",
+      "title": "Vật liệu vô cơ, kính và nước",
+      "references": [
+        "REF-01",
+        "REF-03",
+        "REF-05",
+        "REF-08",
+        "REF-09",
+        "REF-10",
+        "REF-16"
+      ],
+      "fixture_inspection": [
+        "Dùng xe/đạo cụ cận cảnh, kính phòng, mặt đường ướt và bờ nước. Giữ camera rồi đổi hướng nguồn sáng; giữ đèn rồi đổi camera sang góc xiên.",
+        "Đối chiếu cùng các material case đã có trong bước tích hợp OpenPBR. Xem riêng lớp phủ, kim loại, cao su, kính có bề dày và đáy nước."
+      ],
+      "pass": [
+        "Kiểm máy: shader thực thi các kênh/lobe cần cho fixture; eval/sample/pdf, alpha và medium đã vượt kiểm độc lập của module. Tham số chưa được consumer đọc không tính là hỗ trợ.",
+        "Kiểm máy: geometry và IOR/attenuation của kính/nước thuộc cùng source. Light/material edit cập nhật dữ liệu tương ứng và không giữ kết quả cũ trong cache.",
+        "Kiểm nhìn thấy: kim loại, cao su, sơn phủ và vải không bị đồng nhất bởi cùng một highlight. Sơn xe có phản ứng lớp phủ trên màu nền; vật liệu cần anisotropy thể hiện hướng đã khai.",
+        "Kiểm nhìn thấy: kính thể hiện bề mặt, chiều dày và vật nhìn qua; nước thể hiện đáy, độ sâu, phản xạ và chuyển tiếp bờ theo cấu hình. Thay góc không làm phản xạ bám cố định như ảnh dán.",
+        "Kiểm nhìn thấy: chi tiết vật liệu vẫn phân biệt ở highlight và vùng râm trong crop trung tính, tương ứng nhóm ảnh tham chiếu. Không dùng overexposure hoặc roughness cực đoan để làm mất chi tiết đang thiếu."
+      ],
+      "fail_examples": [
+        "Kính là vật thể alpha mờ nhưng không có nhánh khúc xạ cần cho brief.",
+        "Sơn, da, cao su và kim loại đều có cùng phản xạ nhựa.",
+        "Vật liệu có texture 8K nhưng decoder chỉ nạp một bản nhỏ, crop lộ mất chi tiết."
+      ],
+      "evidence": [
+        "Render các góc nhìn/hướng sáng cố định và crop trung tính.",
+        "Material input/consumer record, các output của kiểm BSDF/medium đã thực hiện."
+      ]
+    },
+    {
+      "id": "V04",
+      "title": "Chiếu sáng, bóng, phản xạ và thể tích",
+      "references": [
+        "REF-01",
+        "REF-04",
+        "REF-08",
+        "REF-10",
+        "REF-14",
+        "REF-16",
+        "REF-18",
+        "REF-19",
+        "REF-20"
+      ],
+      "fixture_inspection": [
+        "Dùng phòng có cửa, motel có biển hiệu, bề mặt ướt và rừng. Tắt/bật từng nguồn, đóng/mở cửa, đổi hướng nắng và di chuyển vật phản xạ ở ngoài khung.",
+        "Đọc raw và các debug/lighting pass sẵn có; chụp ở cùng exposure. Với fog/volume, dùng chính miền thể tích của cảnh đã có."
+      ],
+      "pass": [
+        "Kiểm máy: source light, emissive table, acceleration structure và medium đều đúng revision; frame mới không công bố bằng trạng thái ánh sáng cũ.",
+        "Kiểm máy: khi tắt nguồn, contribution tương ứng biến mất trong bản raw đã hội tụ; nguồn khác và geometry giữ nguyên. Bật lại khôi phục trạng thái với seed/sample metadata hợp lệ.",
+        "Kiểm nhìn thấy: vật thể có bóng tiếp xúc và bóng tương ứng hình/nguồn sáng; gờ, khe và vùng khuất giữ cấu trúc dưới ánh sáng gián tiếp theo fixture.",
+        "Kiểm nhìn thấy: biển hiệu phát sáng ảnh hưởng vật lân cận, phản xạ thấy được vật nguồn dù nó ở ngoài màn hình khi bố cục yêu cầu; đổi nguồn cập nhật cả những phần đó.",
+        "Kiểm nhìn thấy: các lớp không gian và vùng thể tích có chiều sâu theo cảnh. Không còn hở sáng xuyên tường kín, quầng AO bám sai geometry hoặc ánh sáng giữ nguyên sau khi source đã đổi."
+      ],
+      "fail_examples": [
+        "Đóng cửa nhưng vùng sáng hắt và bóng bên trong vẫn như cũ.",
+        "Reflection mất vật ngay khi vật ra khỏi màn hình, dù vật vẫn nằm trong đường phản xạ.",
+        "Fog chỉ là màu phủ phẳng không theo miền đã khai hoặc ánh sáng xuyên qua bề mặt kín."
+      ],
+      "evidence": [
+        "Bộ raw/beauty trước sau thay từng nguồn, source revision và AOV.",
+        "Clip đổi cửa/đèn/vật phản xạ và ảnh vùng râm/cận tiếp xúc."
+      ]
+    },
+    {
+      "id": "V05",
+      "title": "Da và bề mặt nhân vật ở cận cảnh",
+      "references": [
+        "REF-03",
+        "REF-07",
+        "REF-09",
+        "REF-10"
+      ],
+      "fixture_inspection": [
+        "Dùng bust hoặc nhân vật thuộc cảnh cận cảnh của thiết kế, giữ nguyên nguồn mesh/skin data. Chụp mặt, cổ/tay nếu asset có, mép tai hoặc miền mỏng phù hợp.",
+        "Giữ camera trung tính và xoay hướng đèn, gồm một hướng cho thấy miền da mỏng. Xem geometry/normal/roughness và phần tán xạ bằng các output module hỗ trợ."
+      ],
+      "pass": [
+        "Kiểm máy: da sử dụng nhánh surface và scattering đã hiện thực; dữ liệu thickness/medium hoặc phương pháp đã chọn thật sự được renderer tiêu thụ. Chỉ có màu đỏ ở vùng tai không đủ xác nhận scattering.",
+        "Kiểm máy: tọa độ da và dấu bề mặt gắn với nguồn. Đổi góc, pose được hỗ trợ hoặc tessellation không làm chúng trượt trên mặt.",
+        "Kiểm nhìn thấy: hình dạng lớn, nếp và cấu trúc vi mô có kích thước khác nhau; lỗ/rãnh không phủ đều cùng một cỡ lên mọi miền. Crop phải giữ các khác biệt theo vùng asset đã khai.",
+        "Kiểm nhìn thấy: highlight bề mặt thay đổi theo đèn và góc; vùng tán xạ/miền mỏng đổi theo đường truyền sáng. Chi tiết vẫn hiện ở vùng râm phù hợp, không thành một lớp nhựa bóng đồng đều.",
+        "Kiểm nhìn thấy: ở cùng kích thước xem với nhóm tham chiếu, da giữ độ nổi, vân, nếp và phân bố độ bóng cần có; không còn ánh sáng của một ảnh chụp nằm cố định trong albedo khi đèn đổi."
+      ],
+      "fail_examples": [
+        "Dán ảnh mặt lên hình khối thiếu cấu trúc rồi lấy một góc duy nhất để chấm.",
+        "Lỗ da có cùng cỡ/mật độ trên môi, má, mí và cổ bất kể dữ liệu nguồn.",
+        "Bật tham số SSS nhưng không có thay đổi transport, hoặc highlight quay theo texture thay vì theo đèn."
+      ],
+      "evidence": [
+        "Crop da trung tính, các hướng sáng và view đa góc.",
+        "Source/material/scattering trace, before/after đổi đèn và kiểm tọa độ bề mặt."
+      ]
+    },
+    {
+      "id": "V06",
+      "title": "Tóc, lá, cành và hình học mảnh",
+      "references": [
+        "REF-03",
+        "REF-06",
+        "REF-11",
+        "REF-13",
+        "REF-19",
+        "REF-20"
+      ],
+      "fixture_inspection": [
+        "Kiểm tóc ở cảnh nhân vật và lá/cành ở cảnh rừng riêng biệt. Chụp trước trời sáng và nền tối, nhìn chính diện và xiên; đi camera ngang qua chúng.",
+        "Xem alpha, normals, silhouette và bóng. Dùng ray-traced geometry hoặc representation đã khai, giữ cùng mật độ/preset qua các lượt."
+      ],
+      "pass": [
+        "Kiểm máy: hair/foliage dùng đúng geometry, alpha, normals và shading consumer; các instance và part có nguồn, không chỉ là một hình nền đứng yên.",
+        "Kiểm máy: đổi ánh sáng và pose/deformation được hỗ trợ cập nhật bóng và cấu trúc tăng tốc tương ứng; silhouette được kiểm theo V01 và chuỗi frame theo V07.",
+        "Kiểm nhìn thấy: tóc có cấu trúc búi/lọn/sợi theo asset và giữ chiều sâu ở góc xiên; foliage có nhiều hướng, lớp và khoảng hở. Các nhóm không biến thành khối kín đồng màu trong vùng cận.",
+        "Kiểm nhìn thấy: không lộ nền chữ nhật của card, viền alpha sai màu, mặt quay sáng sai hoặc bóng dày hơn rõ rệt so với lớp lá/tóc nhìn thấy.",
+        "Kiểm nhìn thấy: trong chuyển động, chi tiết mảnh không biến mất theo từng dải, không tạo quầng kéo dài và không nhấp nháy ngoài chuyển động/ánh sáng được source quy định."
+      ],
+      "fail_examples": [
+        "Tán cây là những tấm chữ nhật hiện rõ ở góc xiên.",
+        "Tóc có highlight cứng như nhựa hoặc biến thành một khối không có lớp ở crop.",
+        "Alpha bị hạ chất lượng làm lá đứt, co lại và đổi silhouette khi camera dịch nhẹ."
+      ],
+      "evidence": [
+        "Crop trên nền sáng/tối và các góc xiên.",
+        "Alpha/normal/shadow output, clip camera ngang và frame gắn time."
+      ]
+    },
+    {
+      "id": "V07",
+      "title": "Ổn định theo thời gian và đúng trạng thái cảnh",
+      "references": [
+        "REF-11",
+        "REF-12",
+        "REF-13",
+        "REF-14",
+        "REF-16",
+        "REF-17",
+        "REF-18",
+        "REF-19"
+      ],
+      "reference_scope": "Các ảnh xác định vùng chi tiết cần kiểm khi chuyển động. Ảnh tĩnh không cung cấp ground truth temporal của trò chơi; tiêu chí thời gian dưới đây là quy ước kiểm studio.",
+      "fixture_inspection": [
+        "Dùng sáu camera path 15 giây của bộ cảnh, xem ở 30 fps và dừng tại các frame đăng ký. Có đoạn pan ngang, vùng mới lộ ra, kính/phản xạ, vật chuyển động và một lần đổi ánh sáng.",
+        "Với kiểm noise history, giữ scene và camera tĩnh trong 300 frame sau warm-up; animation, exposure tự động và hiệu ứng cảm biến tắt theo profile trung tính.",
+        "Đo độ ổn định của preset tương tác trên buffer tuyến tính sau denoiser và trước tone mapping/hiệu ứng cảm biến; lưu thêm raw ở các frame chẩn đoán. Metric này tách khỏi phép hội tụ raw reference.",
+        "Với edit hoặc seek, lưu thời điểm commit và frame đầu của revision mới; với chuyển động liên tục, lưu previous transform/motion và time."
+      ],
+      "pass": [
+        "Kiểm máy: clip 15 giây có đúng 450 frame, time tăng đúng bước; không lặp/bỏ frame ngoài sự kiện đã khai.",
+        "Kiểm máy: frame mang revision mới dùng đúng geometry/material/light của revision đó. History cũ không được dùng như bằng chứng frame mới đã hoàn thành.",
+        "Kiểm máy: ở đoạn tĩnh, RMS dao động quanh ảnh trung bình theo từng tile/ROI không quá 2% của chuẩn năng lượng vùng đã đăng ký; công thức chuẩn hóa và mức sàn dùng cùng quy tắc với protocol raw. Đây là ngưỡng kiểm độ ổn định, không phải điểm thẩm mỹ.",
+        "Kiểm nhìn thấy: không còn bóng của vị trí cũ, nhân đôi cạnh, quầng theo vật, ánh sáng lưu lại hoặc chi tiết mảnh đổi hiện/mất trong các ROI đăng ký khi source không gây thay đổi đó.",
+        "Kiểm nhìn thấy: bản tương tác giữ được những chi tiết đã thấy ở reference trong khoảng nhìn đã chốt; denoiser không xóa vân/biên quan trọng hoặc tạo texture bơi theo camera."
+      ],
+      "fail_examples": [
+        "Đèn tắt nhưng ánh sáng gián tiếp vẫn tồn tại trên frame báo revision mới.",
+        "Camera pan để lại bóng người hoặc lá ở vị trí cũ.",
+        "Video ghi 30 fps nhưng chứa ít frame thực, được lặp hoặc nội suy mà báo là tốc độ render."
+      ],
+      "evidence": [
+        "Image sequence, video, time/revision/motion metadata.",
+        "Noise-history report, crops và các frame lỗi trước/sau sửa."
+      ]
+    },
+    {
+      "id": "V08",
+      "title": "Camera, màu và điều kiện đánh giá công bằng",
+      "references": [
+        "REF-01",
+        "REF-04",
+        "REF-08",
+        "REF-09",
+        "REF-10",
+        "REF-11",
+        "REF-14",
+        "REF-16",
+        "REF-17",
+        "REF-18"
+      ],
+      "fixture_inspection": [
+        "Với mỗi cảnh, xuất bộ camera trung tính và bộ profile theo brief từ cùng source. Giữ exposure và color transform khai trước khi so phiên bản.",
+        "Xem cả toàn khung và crop 1:1. Đối với ROI picking, đi qua cùng viewport transform và distortion map đang dùng ở frame được chọn."
+      ],
+      "pass": [
+        "Kiểm máy: projection, camera transform, thời gian/shutter, exposure, color space và tone mapping được lưu; đầu ra raw nằm trước các xử lý hiển thị.",
+        "Kiểm máy: bản trung tính tắt các hiệu ứng đã quy định; bộ A/B/C dùng cùng điều kiện camera và kích thước hiển thị. Preview hoặc screenshot bị scale không thay cho file nghiệm thu.",
+        "Kiểm máy: crop/selection ánh xạ về đúng pixel miền hợp lệ và source của frame đã trình. Resize, letterbox, DPI và distortion không làm sửa sang vật khác.",
+        "Kiểm nhìn thấy: profile bodycam có thể tạo hình thức camera tương ứng, nhưng geometry, bề mặt và ánh sáng vẫn phải vượt V01 đến V06 trên bản trung tính.",
+        "Kiểm nhìn thấy: chủ thể và vùng vật liệu cần chấm vẫn có thông tin quan sát; không crop khỏi khung, tăng bloom, làm mờ, phủ noise hoặc đổi exposure để che một mục đang thiếu."
+      ],
+      "fail_examples": [
+        "Ảnh có hiệu ứng nhìn giống bodycam nhưng bản trung tính lộ geometry và vật liệu còn thiếu.",
+        "Ảnh A/B dùng exposure hoặc độ nét khác nhau nên không thể so cùng tiêu chí.",
+        "Khoanh trên ảnh đã distortion nhưng engine chọn bằng tọa độ ảnh chưa distortion."
+      ],
+      "evidence": [
+        "Neutral/profile capture pairs, raw/color metadata và các ảnh 1:1.",
+        "ROI mapping record, viewer settings và camera/source manifest."
+      ]
+    }
+  ],
+  "raw4k_protocol": {
+    "id": "RAW4K",
+    "title": "Kiểm hội tụ ảnh raw 4K trên miền đã đăng ký",
+    "purpose": "Đo phần nhiễu lấy mẫu còn lại của capture đã cố định. Kết quả không xác nhận model ánh sáng/vật liệu đúng và không thay phán quyết chất lượng V01 đến V08.",
+    "fixed_inputs": [
+      "3840 × 2160, cùng source revision, camera, pose/time, light/material, môi trường, shutter và lens distribution. Geometry, medium và textures đều đã nạp đầy đủ.",
+      "Lưu EXR float32 tuyến tính trước tone mapping, exposure hiển thị, bloom, denoise, upscale, sharpening và các hiệu ứng cảm biến. Ghi color space/primaries và scale giá trị.",
+      "Giữ cùng máy/GPU/driver và cấu hình tracer cho các mức sample. Không giảm bounces, ray budget, geometry, texture hoặc đổi integrator trong chuỗi kiểm hội tụ.",
+      "Chụp hai nhóm RNG seed độc lập đã đăng ký. Tăng mẫu phải tăng mẫu thực, không đếm lại history hoặc frame được nội suy."
+    ],
+    "valid_domain": [
+      "Dùng mask camera hợp lệ cố định trước render. Chỉ loại pixel nằm ngoài miền projection/crop được thiết kế hoặc nền transparent không thuộc phép thử đã khai trước.",
+      "Sky, vùng tối, vùng sáng, kính, phản xạ, tóc/lá, alpha coverage và medium nằm trong miền camera vẫn phải được tính.",
+      "NaN, Inf, thiếu asset, missing rays hoặc pixel không có kết quả là lỗi capture; không loại chúng khỏi mask để hạ sai khác.",
+      "Chia toàn miền ảnh thành 24 tile với lưới 6 cột và 4 hàng. Đồng thời kiểm ít nhất hai ROI cận của cảnh và các ROI đã đăng ký cho highlight, vùng râm, kính/nước và chi tiết mảnh khi chúng hiện diện."
+    ],
+    "sampling_sequence": [
+      "Bắt đầu ở 256 mẫu thực mỗi pixel và nhân đôi: 512, 1.024, 2.048 và tiếp tục khi cần.",
+      "So hai mức mẫu liên tiếp của cùng cảnh. Cần hai lần tăng mẫu liên tiếp đều qua ngưỡng và cặp RNG seed độc lập ở mức mẫu cuối cũng qua ngưỡng.",
+      "Nếu thời gian hoặc tài nguyên hiện có hết trước khi đạt, capture giữ trạng thái chưa đạt hội tụ. Không tự đổi ngưỡng, bỏ ROI hoặc chuyển sang ảnh denoised để hoàn thành."
+    ],
+    "metric_definition": [
+      "Tính RMS của sai khác RGB tuyến tính trong từng tile/ROI, không gamma encode, tone map, blur hoặc clamp highlight trước khi tính.",
+      "Chuẩn hóa sai khác bằng giá trị lớn hơn giữa năng lượng RMS tham chiếu của vùng và 0,01 đơn vị RGB tuyến tính đã khai. Khi so hai mức mẫu, ảnh nhiều mẫu hơn là tham chiếu; khi so hai seed ở cùng mức mẫu, dùng RMS của ảnh trung bình của hai seed. Với kiểm đoạn tĩnh 300 frame, dùng RMS của ảnh trung bình theo thời gian của chính vùng đó.",
+      "Ngưỡng RMS chuẩn hóa là không quá 1% cho mọi tile/ROI được đăng ký, ở cả hai lần tăng mẫu liên tiếp và kiểm hai seed độc lập.",
+      "Để kiểm đuôi sai khác, percentile 99 của sai khác tuyệt đối theo kênh trong từng vùng, chuẩn hóa bằng cùng mẫu số, không quá 5%. Vùng thiếu pixel hợp lệ phải được báo, không tự cho đạt.",
+      "Các số 0,01, 1% và 5% được khóa trước test như quy ước của workflow. Giá trị 0,01 là mức sàn số để vùng gần đen không tạo phép chia không ổn định; không phải mức sáng vật lý chung."
+    ],
+    "pass": [
+      "Tất cả file đọc được, đúng kích thước, đúng metadata, không có NaN/Inf hoặc missing data trong miền hợp lệ.",
+      "Mọi tile và ROI vượt cả ngưỡng RMS và percentile tại các lượt so đã quy định.",
+      "Giữ ảnh raw mỗi mức mẫu, seed, thời gian và thống kê để người kiểm có thể tính lại.",
+      "Chỉ sau đó ghi capture đủ ổn định cho review reference; V01 đến V08 vẫn phải được kiểm riêng."
+    ],
+    "evidence": [
+      "Raw EXR ở mọi mức mẫu dùng trong phép kiểm.",
+      "Valid-domain mask, tile/ROI manifest và RNG seed manifest.",
+      "Thống kê từng vùng, capture metadata, sample/time/GPU logs."
+    ]
+  },
+  "final_visual_review": {
+    "title": "Đánh giá tập trung tại G11 theo đúng thứ tự thực hiện",
+    "steps": [
+      "Người thực hiện kiểm và sửa V01 đến V08 trong quá trình xây; chưa cần gọi chủ dự án ở từng bước.",
+      "Lượt thứ nhất: sau khi bộ cảnh và các kiểm máy đã đủ, trình 36 view 4K, ít nhất 12 crop, sáu video, before/after và output viewport để chốt chất lượng. Sau khi hình ảnh đạt mới đo hiệu năng. Lượt thứ hai: sau khi chạy 36 lượt A/B/C, chấm các cặp ẩn nhãn để xác nhận lợi ích AI. Cả hai đều nằm ở G11, không yêu cầu người dùng xác nhận từng bước xây dựng. Lượt thứ hai còn chấm mức chất lượng tuyệt đối của từng output C được tính hoàn tất; thắng tương đối không thay cho yêu cầu này.",
+      "Mỗi mục có nhóm ảnh tham chiếu liên quan, source revision, mô tả cần thấy và ví dụ lỗi. Người chấm đọc bản trung tính trước, rồi profile theo brief.",
+      "Người chấm ghi đạt hoặc chưa đạt từng tiêu chí áp dụng ở từng cảnh. Mỗi nhận xét chưa đạt chỉ rõ view/frame/ROI và đặc tính còn thiếu.",
+      "Một tiêu chí chỉ đạt khi kiểm máy của nó đã đạt và người chấm xác nhận các đặc tính nhìn thấy đáp ứng nhóm tham chiếu. Không gán điểm AAA chung cho mọi scene.",
+      "Sửa đúng các lỗi còn mở, cập nhật artifact và kiểm lại những mục phụ thuộc. Chốt hình ảnh khi toàn bộ tiêu chí bắt buộc đã đạt trên cùng release."
+    ],
+    "machine_verdict": "Máy xác nhận dữ liệu, metric và phạm vi bằng chứng; không tự ký thay kết luận thị giác.",
+    "human_verdict": "Mặc định một review tập trung của chủ dự án; nếu đã chỉ định ba người chấm thì giữ cùng bộ người và quy tắc đa số đã khóa. Không đổi reviewer sau khi biết kết quả để lấy kết luận thuận lợi."
+  },
+  "geometry_metric": {
+    "title": "Cách đo đường biên và landmark tại 4K",
+    "method": [
+      "Cố định camera, pose, part và các mặt khuất. So đường biên hình học nhìn thấy được chiếu ở tọa độ subpixel trước hiệu ứng lens và lọc ảnh; bao gồm đường biên ngoài và các lỗ bên trong của part. Không lấy cạnh từ beauty đã denoise để thay cho biên hình học.",
+      "Với từng điểm trên đường biên thứ nhất, tìm khoảng cách tới điểm gần nhất trên đường biên thứ hai; làm theo cả hai chiều và lấy giá trị lớn nhất. Ngưỡng đạt là nhỏ hơn 0,5 pixel ở mọi camera đã đăng ký. Bộ kiểm phải ghi mật độ lấy mẫu biên và sai số số học đủ nhỏ so với ngưỡng này.",
+      "Landmark hoặc anchor có cặp tương ứng được đo bằng khoảng cách Euclid giữa hai tọa độ chiếu, nhỏ hơn 0,5 pixel; không dùng khoảng cách tới một điểm bất kỳ khác trên bề mặt.",
+      "Geometry tham chiếu được cố định trước phép thử. Với nguồn procedural chưa có reference độc lập, tăng mật độ hai lần để xác nhận đường biên reference đổi dưới 0,1 pixel trước khi dùng nó làm đối chiếu. Đây là ngưỡng ổn định reference được thêm bởi quy trình."
+    ],
+    "evidence": [
+      "Reference hash, camera/part manifest, tọa độ chiếu, đường biên và báo cáo khoảng cách lớn nhất; phép kiểm landmark được lưu riêng."
+    ]
+  }
+}

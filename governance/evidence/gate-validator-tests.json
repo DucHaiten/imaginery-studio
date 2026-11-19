@@ -1,0 +1,173 @@
+{
+  "performed_at": "2026-11-19T07:09:53.622829+00:00",
+  "cases": [
+    {
+      "case": "valid_completed_prefix",
+      "passed": true,
+      "result": {
+        "valid": true,
+        "errors": [],
+        "calculated_gates": {
+          "K01": "DAT",
+          "K02": "CHUA_THUC_HIEN",
+          "K03": "CHUA_THUC_HIEN",
+          "K04": "CHUA_THUC_HIEN",
+          "K05": "CHUA_THUC_HIEN",
+          "K06": "CHUA_THUC_HIEN",
+          "K07": "CHUA_THUC_HIEN",
+          "K08": "CHUA_THUC_HIEN",
+          "K09": "CHUA_THUC_HIEN",
+          "K10": "CHUA_THUC_HIEN",
+          "K11": "CHUA_THUC_HIEN",
+          "K12": "CHUA_THUC_HIEN"
+        },
+        "passed_steps": 6,
+        "total_steps": 107,
+        "next_step": "S007",
+        "scope": "structural evidence validation; not a substitute for renderer, GPU or human quality tests"
+      }
+    },
+    {
+      "case": "passed_step_without_evidence_must_fail",
+      "passed": true,
+      "result": {
+        "valid": false,
+        "errors": [
+          "S005: no evidence"
+        ],
+        "calculated_gates": {
+          "K01": "DAT",
+          "K02": "CHUA_THUC_HIEN",
+          "K03": "CHUA_THUC_HIEN",
+          "K04": "CHUA_THUC_HIEN",
+          "K05": "CHUA_THUC_HIEN",
+          "K06": "CHUA_THUC_HIEN",
+          "K07": "CHUA_THUC_HIEN",
+          "K08": "CHUA_THUC_HIEN",
+          "K09": "CHUA_THUC_HIEN",
+          "K10": "CHUA_THUC_HIEN",
+          "K11": "CHUA_THUC_HIEN",
+          "K12": "CHUA_THUC_HIEN"
+        },
+        "passed_steps": 6,
+        "total_steps": 107,
+        "next_step": "S007",
+        "scope": "structural evidence validation; not a substitute for renderer, GPU or human quality tests"
+      }
+    },
+    {
+      "case": "missing_prerequisite_must_fail",
+      "passed": true,
+      "result": {
+        "valid": false,
+        "errors": [
+          "S005: prerequisite not passed before step started",
+          "K01: gate marked passed with incomplete steps"
+        ],
+        "calculated_gates": {
+          "K01": "CHUA_THUC_HIEN",
+          "K02": "CHUA_THUC_HIEN",
+          "K03": "CHUA_THUC_HIEN",
+          "K04": "CHUA_THUC_HIEN",
+          "K05": "CHUA_THUC_HIEN",
+          "K06": "CHUA_THUC_HIEN",
+          "K07": "CHUA_THUC_HIEN",
+          "K08": "CHUA_THUC_HIEN",
+          "K09": "CHUA_THUC_HIEN",
+          "K10": "CHUA_THUC_HIEN",
+          "K11": "CHUA_THUC_HIEN",
+          "K12": "CHUA_THUC_HIEN"
+        },
+        "passed_steps": 5,
+        "total_steps": 107,
+        "next_step": "S004",
+        "scope": "structural evidence validation; not a substitute for renderer, GPU or human quality tests"
+      }
+    },
+    {
+      "case": "future_gate_cannot_pass",
+      "passed": true,
+      "result": {
+        "valid": false,
+        "errors": [
+          "K02: gate marked passed with incomplete steps"
+        ],
+        "calculated_gates": {
+          "K01": "DAT",
+          "K02": "CHUA_THUC_HIEN",
+          "K03": "CHUA_THUC_HIEN",
+          "K04": "CHUA_THUC_HIEN",
+          "K05": "CHUA_THUC_HIEN",
+          "K06": "CHUA_THUC_HIEN",
+          "K07": "CHUA_THUC_HIEN",
+          "K08": "CHUA_THUC_HIEN",
+          "K09": "CHUA_THUC_HIEN",
+          "K10": "CHUA_THUC_HIEN",
+          "K11": "CHUA_THUC_HIEN",
+          "K12": "CHUA_THUC_HIEN"
+        },
+        "passed_steps": 6,
+        "total_steps": 107,
+        "next_step": "S007",
+        "scope": "structural evidence validation; not a substitute for renderer, GPU or human quality tests"
+      }
+    },
+    {
+      "case": "future_started_step_must_fail",
+      "passed": true,
+      "result": {
+        "valid": false,
+        "errors": [
+          "S009: prerequisite not passed before step started"
+        ],
+        "calculated_gates": {
+          "K01": "DAT",
+          "K02": "CHUA_THUC_HIEN",
+          "K03": "CHUA_THUC_HIEN",
+          "K04": "CHUA_THUC_HIEN",
+          "K05": "CHUA_THUC_HIEN",
+          "K06": "CHUA_THUC_HIEN",
+          "K07": "CHUA_THUC_HIEN",
+          "K08": "CHUA_THUC_HIEN",
+          "K09": "CHUA_THUC_HIEN",
+          "K10": "CHUA_THUC_HIEN",
+          "K11": "CHUA_THUC_HIEN",
+          "K12": "CHUA_THUC_HIEN"
+        },
+        "passed_steps": 6,
+        "total_steps": 107,
+        "next_step": "S007",
+        "scope": "structural evidence validation; not a substitute for renderer, GPU or human quality tests"
+      }
+    },
+    {
+      "case": "future_failed_step_must_fail",
+      "passed": true,
+      "result": {
+        "valid": false,
+        "errors": [
+          "S009: prerequisite not passed before step started"
+        ],
+        "calculated_gates": {
+          "K01": "DAT",
+          "K02": "CHUA_THUC_HIEN",
+          "K03": "CHUA_THUC_HIEN",
+          "K04": "CHUA_THUC_HIEN",
+          "K05": "CHUA_THUC_HIEN",
+          "K06": "CHUA_THUC_HIEN",
+          "K07": "CHUA_THUC_HIEN",
+          "K08": "CHUA_THUC_HIEN",
+          "K09": "CHUA_THUC_HIEN",
+          "K10": "CHUA_THUC_HIEN",
+          "K11": "CHUA_THUC_HIEN",
+          "K12": "CHUA_THUC_HIEN"
+        },
+        "passed_steps": 6,
+        "total_steps": 107,
+        "next_step": "S007",
+        "scope": "structural evidence validation; not a substitute for renderer, GPU or human quality tests"
+      }
+    }
+  ],
+  "repair": "Prerequisites are checked for every started step, including DANG_THUC_HIEN and CHUA_DAT, not only DAT."
+}

@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "name": "Imaginery native B-spline endpoint patch source pack",
+  "target": "Linux x86_64 CPU llvm_ad_rgb",
+  "upstream_authorship": "Mitsuba project and contributors; Wenzel Jakob. Original licenses retained. Imaginery modifications are listed separately.",
+  "files": [
+    {
+      "path": "ABI_BASELINE.json",
+      "bytes": 1239,
+      "sha256": "ee03b220c43f4f9df80bc30ab968878871f9ba8eb1a68965e8e1d87ae4de0e10"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6216,
+      "sha256": "f6579b9f1272caf8e7d7ba41135eb546b54daa4202e6a1c8eb3c2dc639daff3b"
+    },
+    {
+      "path": "bbox_reduce.h",
+      "bytes": 1880,
+      "sha256": "d74de72befce162fcbdadb74065320ea1e45918dbf730d264b0d186d66c547ec",
+      "origin": {
+        "upstream_project": "Mitsuba",
+        "revision": "v3.9.1",
+        "source_url": "https://raw.githubusercontent.com/mitsuba-renderer/mitsuba3/v3.9.1/src/render/bbox_reduce.h",
+        "upstream_bytes": 1879,
+        "upstream_sha256": "31005f81475f0406f27c36e972f7aa110020c166f312c84f15246f92e66a47f9",
+        "retained_transformation": "one LF appended to retrieved copy",
+        "probe_copy_transformation": "one LF appended to retrieved copy"
+      }
+    },
+    {
+      "path": "diagnostics/failed-abi/README.txt",
+      "bytes": 663,
+      "sha256": "390f2899fe1a426634018696b317f5d59d4e1de607548e1593f9b22a7009c4b0"
+    },
+    {
+      "path": "diagnostics/failed-abi/candidate-loaded-geometry.json",
+      "bytes": 1223,
+      "sha256": "fbad510a25dccac6da7b159230fff57369ced842d8730cc39f4225195d39b393"
+    },
+    {
+      "path": "diagnostics/failed-abi/endpoint-candidate-full.json",
+      "bytes": 52777,
+      "sha256": "4bd0c9c4fd0b51ae31faeabd2c363815bcd6d1eca7a2e8ee6b396bb16f4a945e"
+    },
+    {
+      "path": "diagnostics/failed-abi/endpoint-candidate-full.log",
+      "bytes": 908,
+      "sha256": "b51f562b171bb432e59c8330a3b7aa79a468c17507e0a817efcefe3b47b277c2"
+    },
+    {
+      "path": "diagnostics/failed-abi/imaginery_bsplinecurve.so",
+      "bytes": 4956968,
+      "sha256": "7b93f3b666b61f86b55f2eeae0ff066a36a9aa95d8371a5f844ecacce9b4dd14"
+    },
+    {
+      "path": "endpoint-index.patch",
+      "bytes": 1285,
+      "sha256": "90dc7eabcbcece07061ddcfe59b517febb31facaf6155acf855059a90727dcf9"
+    },
+    {
+      "path": "imaginery_bsplinecurve.cpp",
+      "bytes": 54457,
+      "sha256": "47e278839e5e7e73226885fdc401762b9e3a2a9ac843a1e8f955f666cf515954",
+      "origin": {
+        "upstream_project": "Mitsuba",
+        "revision": "v3.9.1",
+        "source_url": "https://github.com/mitsuba-renderer/mitsuba3/blob/v3.9.1/src/shapes/bsplinecurve.cpp",
+        "modified": true,
+        "patch": "endpoint-index.patch",
+        "retained_from": "evidence/renderer/portrait256-crash-probe/imaginery_bsplinecurve.cpp"
+      }
+    },
+    {
+      "path": "licenses/MITSUBA-LICENSE.txt",
+      "bytes": 2190,
+      "sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c",
+      "origin": {
+        "upstream_project": "Mitsuba",
+        "revision": "v3.9.1",
+        "source_url": "https://raw.githubusercontent.com/mitsuba-renderer/mitsuba3/v3.9.1/LICENSE",
+        "upstream_bytes": 2190,
+        "upstream_sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c",
+        "retained_transformation": "none",
+        "probe_copy_transformation": "none"
+      }
+    },
+    {
+      "path": "nanobind/LICENSE",
+      "bytes": 1522,
+      "sha256": "f7aeabe2cd3219e46e185670cd791653e0d460565bea2d0f788c12a83637def1",
+      "origin": {
+        "upstream_project": "nanobind",
+        "revision": "86e5626728fc282637a6c338597120913dded1bb",
+        "source_url": "https://raw.githubusercontent.com/wjakob/nanobind/86e5626728fc282637a6c338597120913dded1bb/LICENSE",
+        "upstream_bytes": 1521,
+        "upstream_sha256": "f305091a4e57805870b217a28ea4b1f16610eece8457d2370f822a9696b75836",
+        "retained_transformation": "one LF appended to retrieved copy",
+        "probe_copy_transformation": "one LF appended to retrieved copy"
+      }
+    },
+    {
+      "path": "nanobind/include/nanobind/intrusive/counter.h",
+      "bytes": 8885,
+      "sha256": "b464d08f5f85a9100f1e22e5ecf1d5ca37b0e7e0abc9216861dfd5b42e53ef7e",
+      "origin": {
+        "upstream_project": "nanobind",
+        "revision": "86e5626728fc282637a6c338597120913dded1bb",
+        "source_url": "https://raw.githubusercontent.com/wjakob/nanobind/86e5626728fc282637a6c338597120913dded1bb/include/nanobind/intrusive/counter.h",
+        "upstream_bytes": 8884,
+        "upstream_sha256": "e3a5dc77653ef4bb5e57ba38d61e36e690d85c40fb062c8f7e9dac5a0f737935",
+        "retained_transformation": "one LF appended to retrieved copy",
+        "probe_copy_transformation": "one LF appended to retrieved copy"
+      }
+    },
+    {
+      "path": "nanobind/include/nanobind/intrusive/ref.h",
+      "bytes": 4862,
+      "sha256": "2833f1ce58f8fe5071ee8ab148f1105a056d403412a256915654e10c27800480",
+      "origin": {
+        "upstream_project": "nanobind",
+        "revision": "86e5626728fc282637a6c338597120913dded1bb",
+        "source_url": "https://raw.githubusercontent.com/wjakob/nanobind/86e5626728fc282637a6c338597120913dded1bb/include/nanobind/intrusive/ref.h",
+        "upstream_bytes": 4861,
+        "upstream_sha256": "8de55f1014c7484826b5a241d093fdaac5874f6dad81e4941555c7976105f734",
+        "retained_transformation": "one LF appended to retrieved copy",
+        "probe_copy_transformation": "one LF appended to retrieved copy"
+      }
+    },
+    {
+      "path": "nanobind/include/nanobind/nb_defs.h",
+      "bytes": 8110,
+      "sha256": "974727e115c601fbe9d2214de5cc421361da1b4d22c5e929e9f50f0c361b5e55",
+      "origin": {
+        "upstream_project": "nanobind",
+        "revision": "86e5626728fc282637a6c338597120913dded1bb",
+        "source_url": "https://raw.githubusercontent.com/wjakob/nanobind/86e5626728fc282637a6c338597120913dded1bb/include/nanobind/nb_defs.h",
+        "upstream_bytes": 8109,
+        "upstream_sha256": "eebf9e3675efb253ea946566aa66d1cf64338a02ee24cb65189fc7f6682c4145",
+        "retained_transformation": "one LF appended to retrieved copy",
+        "probe_copy_transformation": "one LF appended to retrieved copy"
+      }
+    },
+    {
+      "path": "robin-map/LICENSE",
+      "bytes": 1103,
+      "sha256": "c5955460e9cd0d48aabbc9106bf046793bea54bd5862541c82080360702201ef",
+      "origin": {
+        "upstream_project": "robin-map",
+        "revision": "4ec1bf19c6a96125ea22062f38c2cf5b958e448e",
+        "source_url": "https://raw.githubusercontent.com/Tessil/robin-map/4ec1bf19c6a96125ea22062f38c2cf5b958e448e/LICENSE",
+        "upstream_bytes": 1102,
+        "upstream_sha256": "11f2c685ba565a31aef1219f63a7a8845602c97bff70016b9e3278dfe51a2ec5",
+        "retained_transformation": "one LF appended to retrieved copy",
+        "probe_copy_transformation": "one LF appended to retrieved copy"
+      }
+    },
+    {
+      "path": "robin-map/include/tsl/robin_growth_policy.h",
+      "bytes": 12136,
+      "sha256": "107931cc260af5f2b2e292b98a3a33df545c116951c18d657806293031bfe4d9",
+      "origin": {
+        "upstream_project": "robin-map",
+        "revision": "4ec1bf19c6a96125ea22062f38c2cf5b958e448e",
+        "source_url": "https://raw.githubusercontent.com/Tessil/robin-map/4ec1bf19c6a96125ea22062f38c2cf5b958e448e/include/tsl/robin_growth_policy.h",
+        "upstream_bytes": 12135,
+        "upstream_sha256": "db8e3a693a220f227207a8616c5dd68b7e6e3002025b4a31418d9bdf6df9f6b8",
+        "retained_transformation": "one LF appended to retrieved copy",
+        "probe_copy_transformation": "one LF appended to retrieved copy"
+      }
+    },
+    {
+      "path": "robin-map/include/tsl/robin_hash.h",
+      "bytes": 52792,
+      "sha256": "703095fcc6f386bd38ff0278d74c2ac4f81dea694c7afe11ec506677370ba5e7",
+      "origin": {
+        "upstream_project": "robin-map",
+        "revision": "4ec1bf19c6a96125ea22062f38c2cf5b958e448e",
+        "source_url": "https://raw.githubusercontent.com/Tessil/robin-map/4ec1bf19c6a96125ea22062f38c2cf5b958e448e/include/tsl/robin_hash.h",
+        "upstream_bytes": 52791,
+        "upstream_sha256": "c68eb9cac91221246a2bc6edc63cee7bae382ae5b2d345f0af3216ae28dd397c",
+        "retained_transformation": "one LF appended to retrieved copy",
+        "probe_copy_transformation": "one LF appended to retrieved copy"
+      }
+    },
+    {
+      "path": "robin-map/include/tsl/robin_map.h",
+      "bytes": 28771,
+      "sha256": "beef4c51027921a9269c071bf4939599a9610f6b25371ebecd1ad351e09fdddc",
+      "origin": {
+        "upstream_project": "robin-map",
+        "revision": "4ec1bf19c6a96125ea22062f38c2cf5b958e448e",
+        "source_url": "https://raw.githubusercontent.com/Tessil/robin-map/4ec1bf19c6a96125ea22062f38c2cf5b958e448e/include/tsl/robin_map.h",
+        "upstream_bytes": 28770,
+        "upstream_sha256": "23bf96fe93dc5aea9b1e002d0df1cb91fa24cccbfa74ce0573f44bba865d20ab",
+        "retained_transformation": "one LF appended to retrieved copy",
+        "probe_copy_transformation": "one LF appended to retrieved copy"
+      }
+    },
+    {
+      "path": "runtime-inputs.json",
+      "bytes": 66951,
+      "sha256": "6ea312c803c355e85a4ce5fefda53e04edd37a9c0709f2ab0b7c882629992df2"
+    },
+    {
+      "path": "upstream/bbox_reduce.h",
+      "bytes": 1879,
+      "sha256": "31005f81475f0406f27c36e972f7aa110020c166f312c84f15246f92e66a47f9",
+      "origin": {
+        "upstream_project": "Mitsuba",
+        "revision": "v3.9.1",
+        "source_url": "https://raw.githubusercontent.com/mitsuba-renderer/mitsuba3/v3.9.1/src/render/bbox_reduce.h",
+        "upstream_bytes": 1879,
+        "upstream_sha256": "31005f81475f0406f27c36e972f7aa110020c166f312c84f15246f92e66a47f9",
+        "retained_transformation": "none",
+        "probe_copy_transformation": "one LF appended to retrieved copy"
+      }
+    },
+    {
+      "path": "upstream/bsplinecurve.cpp",
+      "bytes": 53880,
+      "sha256": "c421954cb7e4391dfddbb84036f534ce84eda5a55d5a8b3357d80cf7f2b0819b",
+      "origin": {
+        "upstream_project": "Mitsuba",
+        "revision": "v3.9.1",
+        "source_url": "https://raw.githubusercontent.com/mitsuba-renderer/mitsuba3/v3.9.1/src/shapes/bsplinecurve.cpp",
+        "upstream_bytes": 53880,
+        "upstream_sha256": "c421954cb7e4391dfddbb84036f534ce84eda5a55d5a8b3357d80cf7f2b0819b",
+        "retained_transformation": "none",
+        "probe_copy_transformation": "one LF appended to retrieved copy"
+      }
+    },
+    {
+      "path": "upstream-verification.json",
+      "bytes": 8793,
+      "sha256": "da948c20955efda1566abb03623eba51e8c31105b4f500ffe90dbf733ddb2882"
+    }
+  ],
+  "runtime_inputs": "runtime-inputs.json",
+  "build_tool": {
+    "path": "tools/build_native_curve_plugin.py",
+    "bytes": 11984,
+    "sha256": "240d7a94c17d1ccbc6fb11378b1582e2990ea3e2d31665d9c2faa3fa6b7bd377"
+  },
+  "build": {
+    "source": "imaginery_bsplinecurve.cpp",
+    "compile_flags": [
+      "-std=c++17",
+      "-O2",
+      "-g",
+      "-march=haswell",
+      "-fno-strict-aliasing",
+      "-fPIC",
+      "-shared"
+    ],
+    "defines": [
+      "MI_ENABLE_EMBREE=1",
+      "MI_ENABLE_LLVM=1",
+      "MI_ENABLE_CUDA=1",
+      "MI_ENABLE_AUTODIFF=1"
+    ],
+    "runtime_include_directories": [
+      "runtime/python/mitsuba/include",
+      "runtime/python/drjit/include"
+    ],
+    "source_include_directories": [
+      "nanobind/include",
+      "robin-map/include"
+    ],
+    "library_directories": [
+      "runtime/python/mitsuba",
+      "runtime/python/drjit"
+    ],
+    "libraries": [
+      "mitsuba",
+      "drjit-extra",
+      "drjit-core"
+    ],
+    "reference_compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "runtime_versions": {
+      "mitsuba": "3.9.1",
+      "drjit": "1.5.0"
+    },
+    "variant_registered": "llvm_ad_rgb",
+    "gpu_required": false,
+    "installation_requires_explicit_flag": true,
+    "upstream_plugin_replaced": false,
+    "install_target": "runtime/native/plugins/imaginery_bsplinecurve.so",
+    "install_manifest": "runtime/native/CURVE_PLUGIN.json",
+    "install_updates_plugin_hash": true,
+    "install_updates_runtime_package_manifest": false
+  },
+  "abi_baseline": {
+    "record": "ABI_BASELINE.json",
+    "cpu": "haswell",
+    "revision": "d65442956cd78772ba26ba25dc552de22566b717",
+    "raw_source_sha256": "27c6772af518955676c1825082c2c3a4eaa824279ad92c45fe545b2a98a70135",
+    "full_source_redistributed": false
+  },
+  "reference_binary": {
+    "sha256": "45d25fa111711aaf4f56a1781f74be9585ab1ac6da973b98e7fb056e37be69bf",
+    "evidence_path": "evidence/renderer/portrait256-crash-probe/plugins/imaginery_bsplinecurve_haswell.so",
+    "role": "Haswell candidate; runtime installation and native regression managed separately",
+    "targeted_evidence": [
+      "evidence/renderer/portrait256-crash-probe/endpoint-candidate-haswell.json",
+      "evidence/renderer/portrait256-crash-probe/candidate-haswell-batches-result.json"
+    ]
+  },
+  "failed_abi_candidate": {
+    "path": "diagnostics/failed-abi/imaginery_bsplinecurve.so",
+    "sha256": "7b93f3b666b61f86b55f2eeae0ff066a36a9aa95d8371a5f844ecacce9b4dd14",
+    "status": "FAILED; diagnostic evidence only; never build input or installation source"
+  },
+  "source_pack_preparation": {
+    "compiler_executed": false,
+    "runtime_changed": false,
+    "runtime_manifest_changed": false,
+    "reproducibility_scope": "Pinned source bytes and build arguments; exact binary hash also depends on compiler/linker and debug source paths"
+  }
+}

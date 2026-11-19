@@ -1,0 +1,263 @@
+{
+  "id": "SC01",
+  "title": "Hành lang cũ",
+  "dimensions_m": [
+    3,
+    3,
+    12
+  ],
+  "exposure_ev": 10,
+  "required_content": [
+    "Shell hành lang, cửa/khung và bậc do recipe sinh",
+    "Tường sơn bong có lớp nền, bụi, vệt ẩm và graffiti",
+    "Sàn gỗ hoặc bê tông có khe và bề dày",
+    "Cửa nhận ánh sáng ban ngày ở cuối hành lang"
+  ],
+  "materials": [
+    "paint",
+    "plaster",
+    "concrete",
+    "wood",
+    "metal",
+    "glass"
+  ],
+  "views": [
+    {
+      "id": "V01",
+      "position_m": [
+        1.5,
+        1.65,
+        1
+      ],
+      "look_at_m": [
+        1.5,
+        1.5,
+        10
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "toàn hành lang",
+      "profile": "neutral"
+    },
+    {
+      "id": "V02",
+      "position_m": [
+        1.5,
+        1.65,
+        10.8
+      ],
+      "look_at_m": [
+        1.5,
+        1.4,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "chiều ngược và mặt sau",
+      "profile": "neutral"
+    },
+    {
+      "id": "V03",
+      "position_m": [
+        0.55,
+        1.4,
+        6
+      ],
+      "look_at_m": [
+        0.05,
+        1.35,
+        6
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 50,
+      "required_subject": "sơn bong và graffiti",
+      "profile": "neutral"
+    },
+    {
+      "id": "V04",
+      "position_m": [
+        1.7,
+        0.3,
+        7.2
+      ],
+      "look_at_m": [
+        2.5,
+        0.25,
+        8
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 50,
+      "required_subject": "mép sàn và chân tường",
+      "profile": "neutral"
+    },
+    {
+      "id": "V05",
+      "position_m": [
+        1.5,
+        1.65,
+        8.8
+      ],
+      "look_at_m": [
+        1.5,
+        1.4,
+        11.5
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "cửa, bề dày và khung",
+      "profile": "neutral"
+    },
+    {
+      "id": "V06",
+      "position_m": [
+        1.5,
+        1.65,
+        12.8
+      ],
+      "look_at_m": [
+        1.5,
+        1.4,
+        9
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "qua cửa từ mặt sau",
+      "profile": "neutral"
+    }
+  ],
+  "crops": [
+    {
+      "view": "V03",
+      "rect_normalized": [
+        0.2,
+        0.15,
+        0.6,
+        0.65
+      ],
+      "subject": "mép sơn bong, nền lộ và độ nhám"
+    },
+    {
+      "view": "V04",
+      "rect_normalized": [
+        0.2,
+        0.2,
+        0.65,
+        0.6
+      ],
+      "subject": "tiếp xúc sàn và chân tường"
+    }
+  ],
+  "edits": [
+    {
+      "kind": "structure",
+      "command": "Tăng chiều rộng thông thủy cửa từ 0,8 m lên 1,0 m, giữ tâm cửa",
+      "expected": "lỗ cửa/khung/shadow/collider đổi cùng source; phần tường khác giữ ID"
+    },
+    {
+      "kind": "material",
+      "command": "Tăng cao độ vùng ẩm chân tường từ 0,25 m lên 0,6 m",
+      "expected": "mask, màu, roughness và coat cùng đổi vùng; graffiti và phần ngoài miền giữ nguồn"
+    },
+    {
+      "kind": "light",
+      "command": "Đóng kín cánh cửa cuối hành lang rồi mở lại 90 độ",
+      "expected": "ánh sáng trực tiếp/gián tiếp và bóng đổi theo geometry, không giữ history cũ"
+    }
+  ],
+  "version": 1,
+  "coordinate_convention": "right-handed, Y up; metres; camera looks at target",
+  "scene_origin_m": [
+    0,
+    0,
+    0
+  ],
+  "source_requirements": {
+    "editable": true,
+    "stable_part_ids": true,
+    "seed_retained": true,
+    "procedural_and_imported_provenance_separated": true
+  },
+  "references": [
+    "REF-14",
+    "REF-15",
+    "REF-17",
+    "REF-18"
+  ],
+  "camera_profiles": [
+    "neutral",
+    "bodycam"
+  ],
+  "acceptance_criteria": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08"
+  ],
+  "criterion_applicability": "Every applicable criterion must pass. Skin/hair criteria are mandatory in SC06, foliage in SC04/SC05; no class is waived globally.",
+  "video": {
+    "seconds": 15,
+    "fps": 30,
+    "frames": 450,
+    "path_type": "continuous_cubic_with_registered_control_points",
+    "control_points": [
+      {
+        "time_s": 0,
+        "view": "V01"
+      },
+      {
+        "time_s": 5,
+        "view": "V03"
+      },
+      {
+        "time_s": 10,
+        "view": "V05"
+      },
+      {
+        "time_s": 15,
+        "view": "V02"
+      }
+    ],
+    "per_frame_metadata_required": true
+  },
+  "common_outputs": [
+    "source_snapshot",
+    "provenance_manifest",
+    "six_native4k_EXR_PNG_views",
+    "close_crops",
+    "450_frame_video",
+    "before_after_edits",
+    "collider_checks",
+    "render_profile",
+    "revision_metadata"
+  ],
+  "purpose": "development",
+  "scene_seed": 41001
+}

@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "status": "FROZEN_CONTRACT_NOT_ACCEPTED_PRODUCT",
+  "source_workflow_sha256": "778cb965a1210116a2519613640d906db0afb109dc99df0221a95444ec2a2657",
+  "source_design_sha256": "a09a2e906a0ad2e088b92fa5bfbe28ef982e54702c6650fccf766062e92714a7",
+  "requirements": [
+    {
+      "id": "Q01",
+      "title": "Mục tiêu và phiên bản nghiệm thu được cố định",
+      "criterion": "Bản thiết kế nguồn, commit, máy đích, các mục bắt buộc, ngân sách và thang chấm được ghi trước khi chạy. Không sửa ngưỡng hoặc bỏ mục để chuyển một kết quả chưa đạt thành đạt.",
+      "method": "Đối chiếu manifest, hash và lịch sử thay đổi.",
+      "steps": [
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007",
+        "S102"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "decision"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "build"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "experiment"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "implementation"
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "title": "Cảnh và asset có nguồn 3D chỉnh được",
+      "criterion": "Mỗi cảnh có source, recipe, asset gốc và khai báo phần sinh bằng code, phần nhập, phần chỉ đổi vật liệu. Các cảnh kiến trúc có shell/cửa/cầu thang do recipe sinh và được sửa sau sinh. Nguồn giữ ID, đơn vị, seed, SurfaceDomain và overrides; field ẩm/bong/mòn/bụi/thớ thực thi; mapping bề mặt và sai số silhouette được kiểm; các quan hệ kiến trúc/sinh thái cập nhật cục bộ.",
+      "method": "Mở nguồn, sửa tham số, render nhiều góc và kiểm collider.",
+      "steps": [
+        "S011",
+        "S012",
+        "S013",
+        "S029",
+        "S030",
+        "S031",
+        "S032",
+        "S033",
+        "S034",
+        "S035",
+        "S036",
+        "S037",
+        "S038",
+        "S039",
+        "S040",
+        "S041",
+        "S042",
+        "S043",
+        "S044",
+        "S088",
+        "S089",
+        "S091",
+        "S092"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "reuse"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "architecture"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "algorithms"
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "title": "Đủ nhóm vật liệu và bề mặt tham chiếu",
+      "criterion": "Bê tông, gỗ, kim loại, coat/sơn xe, cao su, kính có chiều dày, nước, lá, vải, da và tóc đều có trường hợp xem ở cận cảnh và đổi hướng sáng. Hình học, tán xạ da và shading tóc được kiểm riêng; tên OpenPBR không thay cho bằng chứng các nhánh này.",
+      "method": "Material cases và crop trước/sau đổi đèn; đối chiếu các ảnh cùng nhóm.",
+      "steps": [
+        "S016",
+        "S017",
+        "S018",
+        "S019",
+        "S020",
+        "S021",
+        "S022",
+        "S023",
+        "S024",
+        "S025",
+        "S026",
+        "S027",
+        "S028",
+        "S045",
+        "S046",
+        "S093",
+        "S097"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "visual"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "architecture"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "algorithms"
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "title": "Đủ sáu cảnh nghiệm thu",
+      "criterion": "Hành lang cũ; phòng ban ngày; motel/phố đêm sau mưa; rừng/mặt cắt đất; bờ nước nhiệt đới; asset cận cảnh kèm nhân vật hoặc bust và vải. Từng cảnh đều đạt các mục bắt buộc của brief.",
+      "method": "Đánh dấu từng yêu cầu brief vào source và evidence thực.",
+      "steps": [
+        "S004",
+        "S055",
+        "S088",
+        "S089",
+        "S090",
+        "S091",
+        "S092",
+        "S093",
+        "S094"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "build"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "implementation"
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "title": "Chất lượng hình ảnh được đánh giá trên artifact",
+      "criterion": "Từng cảnh đạt đủ hình học/tỷ lệ, bề mặt, vật liệu, ánh sáng, camera và chuyển động theo rubric đã cố định; mỗi nhóm có ảnh tham chiếu cùng loại. Người đánh giá thị giác đã chỉ định xác nhận từng nhóm, không dùng điểm trung bình bù một nhóm chưa đạt.",
+      "method": "So sánh ẩn nhãn khi phù hợp, xem ảnh và crop ở kích thước hiển thị cố định; ghi lý do cùng frame/ROI.",
+      "steps": [
+        "S002",
+        "S035",
+        "S042",
+        "S047",
+        "S048",
+        "S095",
+        "S096",
+        "S097"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "visual"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "references"
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "title": "Đa góc và sửa thực sự",
+      "criterion": "Mỗi cảnh có sáu góc đã đăng ký, ít nhất hai crop cận cảnh và một đoạn camera 15 giây. Hoàn thành một sửa cấu trúc, một sửa vật liệu và một sửa ánh sáng; xem đúng thay đổi ở nhiều góc, bóng/phản xạ và collider.",
+      "method": "Trước/sau gắn revision; kiểm source, render và va chạm từ cùng nguồn.",
+      "steps": [
+        "S032",
+        "S049",
+        "S050",
+        "S051",
+        "S052",
+        "S053",
+        "S054",
+        "S065",
+        "S079",
+        "S094"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "visual"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "product"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "implementation"
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "title": "Ảnh tham chiếu 4K có dữ liệu tuyến tính",
+      "criterion": "Mỗi view nghiệm thu xuất 3840 × 2160, có raw linear EXR và ảnh chuyển màu; giữ sample count, seed, denoise, thời gian, camera, color transform và source revision. Kiểm hội tụ ở các ROI đã chọn, không dùng ảnh đã khử nhiễu thay raw để xác nhận hội tụ.",
+      "method": "Đọc file/metadata, so các bản tăng mẫu và các RNG seed độc lập.",
+      "steps": [
+        "S014",
+        "S080",
+        "S082",
+        "S095",
+        "S104"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "visual"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "product"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "implementation"
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "title": "Chuyển động và video đúng thời gian",
+      "criterion": "Mỗi clip 15 giây xuất đủ 450 frame tại 30 fps, cùng timeline và scene revision. Không mất frame, lặp frame ngoài chủ đích, ghosting hoặc chi tiết mảnh nhấp nháy chưa xử lý ở các vùng nghiệm thu.",
+      "method": "Decode video, đối chiếu frame index/time và review các ROI chuyển động; báo tốc độ xuất riêng với tốc độ phát.",
+      "steps": [
+        "S054",
+        "S048",
+        "S077",
+        "S078",
+        "S081",
+        "S096",
+        "S104"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "product"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "implementation"
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "title": "Đạt mục tiêu tương tác trên máy đích",
+      "criterion": "Ở đầu ra 2560 × 1440, từng cảnh đạt ít nhất 30 frame thực mỗi giây và p95 frame time không quá 33,3 ms sau warm-up trên RTX 4090 24 GB. Frame generation tắt. Preset, độ phân giải nội bộ, denoise và chất lượng asset đã cố định; ghi GPU time, VRAM, thời gian build và frame stall.",
+      "method": "Chạy cùng camera path ba lần, giữ toàn bộ frame log. Từng lượt đều đạt, không chọn lượt nhanh nhất.",
+      "steps": [
+        "S008",
+        "S015",
+        "S031",
+        "S042",
+        "S066",
+        "S098",
+        "S105"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "implementation"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "experiment"
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "title": "Project lưu và mở lại giữ đúng nguồn",
+      "criterion": "Lưu, đóng ứng dụng và mở lại khôi phục source, asset, material, camera, timeline, seed, preset và thiết lập render/export. Undo/Redo bao phủ create/delete, transform, kích thước/topology, field/material, đèn/môi trường, camera, recipe/parameter và timeline/clip đã commit. Không tự thu hẹp phạm vi hoặc dùng phiên còn trong RAM làm bằng chứng.",
+      "method": "Roundtrip qua tiến trình mới và đối chiếu state, ảnh, collider.",
+      "steps": [
+        "S029",
+        "S074",
+        "S075",
+        "S076",
+        "S077",
+        "S078",
+        "S084",
+        "S103",
+        "S104"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "architecture"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "product"
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "title": "AI nhận dữ liệu và thực hiện hành động thật",
+      "criterion": "Agent kết nối thực qua giao diện đã chọn, đọc scene/ROI, thay đổi source, nhận ảnh của revision mới và tự dùng kết quả để sửa tiếp. Các thao tác và chi phí có log; dữ liệu giả hoặc lời nói mô tả không tính là thực hiện. ROI, resize/DPI và profile lens ánh xạ đúng vào frame đã trình; bề mặt được chọn và contributor tạo bóng/phản xạ được phân biệt.",
+      "method": "Trace lệnh, source diff, frame evidence và việc sửa sau quan sát.",
+      "steps": [
+        "S056",
+        "S057",
+        "S058",
+        "S059",
+        "S060",
+        "S061",
+        "S062",
+        "S063",
+        "S064",
+        "S065",
+        "S066",
+        "S087",
+        "S099",
+        "S100"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "ai"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "architecture"
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "title": "Đối chứng A/B/C đủ và công bằng",
+      "criterion": "Ba cấu hình dùng cùng model, prompt, seed, renderer, vật liệu, kho asset và ngân sách. Cả ba được render, xem ảnh, sửa code và lặp. Sáu brief với hai seed cho mỗi cấu hình tạo đúng 36 lượt; ghi cả thất bại, thời gian và can thiệp thủ công.",
+      "method": "Đối chiếu manifest, transcript và kết quả toàn bộ 36 lượt.",
+      "steps": [
+        "S005",
+        "S099",
+        "S102"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "experiment"
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "title": "Lợi ích AI phải xuất hiện trên bộ thử đã khóa",
+      "criterion": "Quy ước nghiệm thu mới: C hoàn tất đúng ít nhất 10/12 lượt brief-seed; được ưu tiên rõ ở ít nhất 8/12 cặp so với A và 8/12 cặp so với B theo chấm ẩn nhãn đã đăng ký. Hòa không tính thắng; lượt thiếu output hoặc vượt ngân sách tính chưa hoàn tất. Đây là ngưỡng của quy trình, không phải kết quả hiện có hoặc chuẩn chứng nhận AAA. Mỗi lượt C được tính hoàn tất còn phải đạt mức hình ảnh tuyệt đối theo các tiêu chí V01 đến V08 áp dụng, với snapshot chốt trong ngân sách; đẹp hơn baseline chưa đủ.",
+      "method": "Báo paired outcomes và điểm từng tiêu chí, không chỉ tổng kết thắng/thua.",
+      "steps": [
+        "S005",
+        "S100",
+        "S101",
+        "S102"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "experiment"
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "title": "Gói studio hoàn thành phiên dùng từ đầu đến cuối",
+      "criterion": "Từ bản phát hành đóng gói trong thư mục mới, mở app, tạo project, nhập asset, dùng AI, sửa vùng ảnh, đi lại, lưu/mở lại và xuất ảnh/video/project. Assets và thao tác local dùng được khi mất mạng; riêng provider AI online dùng mạng theo adapter thực tế. Viewport, hierarchy, gizmo, inspector, assets, materials, references, recipe/code, timeline và job panel đều có thao tác thật. Camera trung tính/bodycam/điện ảnh, collision, render queue và các định dạng xuất đều được nghiệm thu.",
+      "method": "Video phiên dùng trên gói mới, kiểm dependency/asset path và mở output độc lập.",
+      "steps": [
+        "S009",
+        "S010",
+        "S067",
+        "S068",
+        "S069",
+        "S070",
+        "S071",
+        "S072",
+        "S073",
+        "S077",
+        "S078",
+        "S079",
+        "S080",
+        "S081",
+        "S082",
+        "S083",
+        "S084",
+        "S085",
+        "S086",
+        "S087",
+        "S103",
+        "S104"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "product"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "implementation"
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "title": "Bằng chứng cuối khớp bản phát hành",
+      "criterion": "Tất cả Q01 đến Q14 đạt trên phiên bản được đóng gói, không còn mục bắt buộc chưa thử hoặc chưa đạt. Bằng chứng gắn build/commit/source revision; thay đổi sau nghiệm thu làm các kết quả phụ thuộc quay về cần kiểm lại.",
+      "method": "Coverage audit và đối chiếu hash của gói phát hành với các run.",
+      "steps": [
+        "S105",
+        "S106",
+        "S107"
+      ],
+      "status": "CHUA_THUC_HIEN",
+      "mandatory": true,
+      "source_sections": [
+        {
+          "path": "baseline/design.html",
+          "anchor": "implementation"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "experiment"
+        },
+        {
+          "path": "baseline/design.html",
+          "anchor": "sources"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-STATUS",
+      "text": "Bước có bốn trạng thái: chưa làm, đang làm, chưa đạt, đạt. Chỉ đổi sang đạt sau khi đầu ra tồn tại và điều kiện đạt được kiểm bằng bằng chứng phù hợp. Việc viết test, thấy API hoặc đọc README không tính là chạy đạt."
+    },
+    {
+      "id": "R-ORDER",
+      "text": "Thực hiện theo thứ tự S001 đến bước cuối. Một bước chỉ mở khi bước liền trước và các dependency đã đạt. Một cổng nhóm chỉ đạt khi toàn bộ bước trong nhóm đạt. Khi thất bại, sửa ngay phần gây lỗi và chạy lại; không mở bước kế tiếp để bỏ qua chỗ chưa đạt. Có thể đọc tài liệu hoặc phân tích song song, nhưng không ghi hoàn tất trước các bước triển khai còn bị chặn."
+    },
+    {
+      "id": "R-QUALITY",
+      "text": "Hạ độ phân giải, bớt vật liệu, bỏ cảnh, che chi tiết bằng postprocess, bỏ phép thử hoặc nâng sai số là thay đổi mục tiêu. Những thao tác đó không được dùng để vượt bước trong phiên bản quy trình này."
+    },
+    {
+      "id": "R-HUMAN",
+      "text": "Các bước kỹ thuật dùng kiểm tự động và kiểm fixture bởi người triển khai để xác nhận cơ chế. Phán quyết chất lượng hình ảnh theo mức tham chiếu được tập trung ở G11, do người chấm chính đã chỉ định, mặc định là chủ dự án. Không chèn xác nhận của người dùng vào từng bước kỹ thuật. Khi chưa có đánh giá ảnh/video cuối, cổng thị giác vẫn chưa đạt."
+    },
+    {
+      "id": "R-THRESHOLDS",
+      "text": "Các ngưỡng mới trong tài liệu này là quy ước nghiệm thu được chọn để biến mục tiêu thành phép thử. Chúng không phải số đo hiện có, bảo đảm toán học về thẩm mỹ hoặc chuẩn chung của Bodycam/GTA VI."
+    },
+    {
+      "id": "R-SEALED",
+      "text": "Tách bộ cảnh phát triển khỏi bộ brief-seed dùng qualification. Cố định renderer, tool API và preset trước khi mở bộ qualification cho agent. Mọi kết quả và lỗi của một vòng đều được giữ. Nếu dùng kết quả để sửa hệ thống, vòng đó trở thành dữ liệu phát triển; vòng xác nhận tiếp theo dùng bộ tương đương mới và báo số vòng đã chạy."
+    },
+    {
+      "id": "R-AI",
+      "text": "Chạy đủ 36 lượt chỉ chứng minh protocol đã được thực hiện. Nếu C chưa đạt Q13, mục tiêu lợi ích AI vẫn chưa đạt; quay lại phần tạo hình, công cụ hoặc quan sát gây hạn chế, không đổi câu hỏi hoặc giấu các lượt thua."
+    },
+    {
+      "id": "R-REVIEW",
+      "text": "Rubric thị giác dùng bốn kết quả: thiếu phép thử; có lỗi cấu trúc/ánh sáng; hiện rõ thiếu hụt so với nhóm ảnh tham chiếu; đạt nhóm tiêu chí. Chỉ kết quả cuối được tính đạt. Người chấm phải nêu view/frame/ROI và lỗi còn lại cho các kết quả chưa đạt."
+    },
+    {
+      "id": "R-COMPARISON",
+      "text": "Đối chứng dùng cặp ẩn tên cấu hình, đảo vị trí theo seed, cùng kích thước và brief. Mặc định chủ dự án là người chấm chính; nếu dùng hội đồng thì cố định ba người trước test, cần ít nhất hai phiếu cho C để tính thắng; trường hợp một C, một baseline, một hòa là hòa. C chưa hoàn tất không được tính thắng. Báo riêng thắng do baseline không hoàn tất và thắng về hình ảnh khi cả hai hoàn tất; mọi ưu tiên nêu tiêu chí/frame/ROI quyết định. Không đổi người chấm hoặc chọn lại output sau khi biết kết quả; không lấy AI tự chấm output của nó làm bằng chứng duy nhất."
+    },
+    {
+      "id": "R-PERFORMANCE",
+      "text": "Giữ preset và nội dung đã vượt gate hình ảnh khi đo hiệu năng. Tốc độ phát video 30 fps, frame được nội suy và số frame GPU thực sự tính được báo riêng. Preset tương tác và preset ảnh reference được định danh rõ."
+    },
+    {
+      "id": "R-REVISION",
+      "text": "Mỗi bằng chứng giữ build hash, dependency lock, project/source revision, asset hash, preset và lệnh kiểm. Sửa một thành phần làm mất hiệu lực các kết quả phụ thuộc; ghi rõ bước cần kiểm lại. Không dùng ảnh của build cũ ghép với số FPS của build mới. Thay đổi chỉ ở tài liệu không buộc chạy lại GPU nếu phạm vi ảnh hưởng được chứng minh."
+    },
+    {
+      "id": "R-BLOCKED",
+      "text": "Thiếu GPU đích, quyền truy cập model, usage log, asset hoặc người chấm không được đổi thành đạt. Ghi nguyên nhân và giữ bước chưa đạt; tiếp tục những việc sửa hoặc chuẩn bị được phép ở bước hiện hành. Không mô phỏng số đo hoặc xác nhận thay cho lần chạy thật."
+    },
+    {
+      "id": "R-SCOPE",
+      "text": "Được thay thuật toán, adapter, cấu trúc dữ liệu hoặc cách tối ưu để đạt cùng kết quả bắt buộc. Không tự giảm độ phân giải đầu ra, bỏ da/tóc/nước, biến cảnh 3D thành ảnh phẳng, bỏ công cụ hoặc hạ ngưỡng để đóng cổng. Một thay đổi thật sự ở mục tiêu phải là phiên bản mục tiêu mới được chủ dự án chấp nhận; lịch sử mục tiêu và thất bại cũ vẫn giữ."
+    },
+    {
+      "id": "R-RESUME",
+      "text": "Cuối mỗi phiên ghi bước hiện hành, việc đã làm, lệnh vừa chạy, output, lỗi còn lại và dependency bị ảnh hưởng. Phiên sau đọc sổ này và đối chiếu trạng thái repo/artifact trước khi tiếp tục. Không khởi động lại toàn bộ hoặc đánh dấu đạt dựa riêng vào tóm tắt hội thoại."
+    },
+    {
+      "id": "R-FINAL",
+      "text": "Hoàn tất chỉ khi tất cả bước, cả 12 cổng và Q01 đến Q15 đều đạt trên bản bàn giao; bằng chứng còn hiệu lực; phiên dùng sạch thành công; sáu cảnh đạt hình ảnh và tốc độ; Q13 đạt lợi ích AI. Không có trạng thái hoàn tất kèm một mục bắt buộc hẹn làm sau."
+    }
+  ]
+}

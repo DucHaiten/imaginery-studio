@@ -1,0 +1,42 @@
+"""Memory-isolated native geometry queries for retained rendered frames."""
+from __future__ import annotations
+import argparse,contextlib,json,os,subprocess,sys,time,uuid
+from pathlib import Path
+from .store import atomic_json
+
+
+def run_native_query(request, project_dir, manager=None, timeout=180):
+    project_dir=Path(project_dir).resolve()
+    folder=project_dir/'query-jobs'/('query_'+uuid.uuid4().hex[:12]);folder.mkdir(parents=True)
+    request=dict(request,project_dir=str(project_dir));atomic_json(folder/'request.json',request)
+    env=dict(os.environ);env['PYTHONPATH']=os.pathsep.join(dict.fromkeys([str(Path(__file__).resolve().parents[1])]+[str(p) for p in sys.path if p]))
+    context=manager.external_job() if manager is not None else contextlib.nullcontext()
+    with context:
+        with (folder/'worker.log').open('w') as log:
+            process=subprocess.Popen([sys.executable,'-m','imaginery.query_worker','--request',str(folder/'request.json'),'--result',str(folder/'result.json')],stdout=log,stderr=subprocess.STDOUT,env=env)
+            try:code=process.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                process.terminate()
+                try:process.wait(timeout=3)
+                except subprocess.TimeoutExpired:process.kill();process.wait()
+                raise TimeoutError('Native query exceeded '+str(timeout)+' seconds')
+    if not (folder/'result.json').is_file():raise RuntimeError('Native query exited '+str(code)+': '+(folder/'worker.log').read_text()[-3000:])
+    result=json.loads((folder/'result.json').read_text())
+    if not result.get('ok'):raise RuntimeError(result.get('error','Native query failed'))
+    return result['result']
+
+
+def main(argv=None):
+    parser=argparse.ArgumentParser();parser.add_argument('--request',required=True);parser.add_argument('--result',required=True);args=parser.parse_args(argv)
+    try:
+        request=json.loads(Path(args.request).read_text());snapshot=request.get('snapshot')
+        if isinstance(snapshot,str):snapshot=json.loads(Path(snapshot).read_text())
+        if request['operation']=='pick':
+            from .renderer import pick
+            result=pick(snapshot,request['project_dir'],request['x'],request['y'],request['width'],request['height'])
+        else:raise ValueError('Unsupported native query '+str(request['operation']))
+        atomic_json(args.result,{'ok':True,'result':result});return 0
+    except Exception as exc:
+        atomic_json(args.result,{'ok':False,'error':type(exc).__name__+': '+str(exc)});return 1
+
+if __name__=='__main__':raise SystemExit(main())

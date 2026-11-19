@@ -1,0 +1,8100 @@
+{
+  "schema_version": 1,
+  "id": "project_69db3bb9a8f5",
+  "name": "Service corridor at dawn",
+  "revision": 2,
+  "seed": 27183,
+  "units": "m",
+  "up_axis": "Z",
+  "entities": [
+    {
+      "id": "concrete_slab",
+      "name": "Concrete Slab",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0,
+        0,
+        -0.08
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "damp_concrete_floor",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-bea8a555751daecb.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            3.15,
+            13.2,
+            0.16
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "left_plaster_wall",
+      "name": "Left Plaster Wall",
+      "kind": "wall",
+      "visible": true,
+      "position": [
+        -1.61,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "corridor_flaking_blue",
+      "params": {
+        "width": 13,
+        "height": 3.1,
+        "thickness": 0.22,
+        "openings": [
+          {
+            "id": "side_window",
+            "kind": "window",
+            "x": -0.5,
+            "z": 0.95,
+            "width": 1.8,
+            "height": 1.75
+          },
+          {
+            "id": "left_store",
+            "kind": "door",
+            "x": 3.8,
+            "width": 0.95,
+            "height": 2.25
+          }
+        ],
+        "peel_displacement": {
+          "amount": 0.32,
+          "scale_m": 0.3,
+          "spacing_m": 0.065,
+          "thickness_m": 0.0025,
+          "curl_height_m": 0.002,
+          "seed": 8
+        }
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "right_plaster_wall",
+      "name": "Right Plaster Wall",
+      "kind": "wall",
+      "visible": true,
+      "position": [
+        1.61,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        -90
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "corridor_flaking_blue",
+      "params": {
+        "width": 13,
+        "height": 3.1,
+        "thickness": 0.22,
+        "openings": [
+          {
+            "id": "room_0",
+            "kind": "door",
+            "x": 3.0,
+            "width": 0.98,
+            "height": 2.45
+          },
+          {
+            "id": "room_1",
+            "kind": "door",
+            "x": -0.6,
+            "width": 0.98,
+            "height": 2.45
+          },
+          {
+            "id": "room_2",
+            "kind": "door",
+            "x": -4.1,
+            "width": 0.98,
+            "height": 2.45
+          }
+        ],
+        "peel_displacement": {
+          "amount": 0.32,
+          "scale_m": 0.3,
+          "spacing_m": 0.065,
+          "thickness_m": 0.0025,
+          "curl_height_m": 0.002,
+          "seed": 19
+        }
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "end_wall",
+      "name": "End Wall",
+      "kind": "wall",
+      "visible": true,
+      "position": [
+        0,
+        6.5,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "corridor_flaking_blue",
+      "params": {
+        "width": 3.44,
+        "height": 3.1,
+        "thickness": 0.24,
+        "openings": [
+          {
+            "id": "end_window",
+            "kind": "window",
+            "x": 0.1,
+            "z": 1.02,
+            "width": 2.05,
+            "height": 1.72
+          }
+        ]
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "ceiling",
+      "name": "Ceiling",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0,
+        0,
+        3.18
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-7bfbaca597b52848.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            3.42,
+            13.15,
+            0.16
+          ],
+          "bevel_m": 0.01
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "ceiling_beam",
+      "name": "Ceiling Beam",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0,
+        -4.8,
+        3.015
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-2546c36ab791b0ae.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            3.1,
+            0.16,
+            0.19
+          ],
+          "bevel_m": 0.012
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "ceiling_beam_1",
+      "name": "Ceiling Beam",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0,
+        -1.6,
+        3.015
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-2546c36ab791b0ae.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            3.1,
+            0.16,
+            0.19
+          ],
+          "bevel_m": 0.012
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "ceiling_beam_2",
+      "name": "Ceiling Beam",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0,
+        1.6,
+        3.015
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-2546c36ab791b0ae.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            3.1,
+            0.16,
+            0.19
+          ],
+          "bevel_m": 0.012
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "ceiling_beam_3",
+      "name": "Ceiling Beam",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0,
+        4.8,
+        3.015
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-2546c36ab791b0ae.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            3.1,
+            0.16,
+            0.19
+          ],
+          "bevel_m": 0.012
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        -6,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-9d1f6ed4edab4b88.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.8594358422872755,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_1",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        -5,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-414c9ff3b844b684.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.8361828202857502,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_2",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        -4,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-401e8171db5e7522.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.9211316514414798,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_3",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        -3,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-f83b3fdfe4e2b81a.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.8746888638584847,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_4",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        -2,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-c2a6f1cb9b50df46.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.9452305275384868,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_5",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        -1,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-dff57b22d8278af0.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.8986307380457897,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_6",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        0,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-2fa5907de9495bb2.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.8600138282341602,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_7",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        1,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-e2f23bf5d49ab4af.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.9229952619404624,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_8",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        2,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-754374b52f31e99c.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.8608820056358841,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_9",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        3,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-e90f8b854e7208d3.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.9324082242541564,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_10",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        5,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-c6c25f1d52065d95.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.9548139100541926,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_11",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        6,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-2e6c918cda277cfe.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.8471633682437334,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_12",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        -6,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-4f79ff3b280e81a8.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.8931703559943827,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_13",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        -5,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-fc386c9001558a11.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.8670375348197528,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_14",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        -4,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-a151dfa758133942.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.848552641629992,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_15",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        -2,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-be1ff47ba1044374.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.9383642998352535,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_16",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        -1,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-5d8e134df4fb954b.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.9393959858865134,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_17",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        2,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-499822d1a9c71a69.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.9578329146445081,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_18",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        3,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-4202cf025ded16cb.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.8862537055429188,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_19",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        5,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-14ecbf9ef14d3e01.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.916470186897179,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "skirting_20",
+      "name": "Skirting",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        6,
+        0.053
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-479bc2d883f5d3d3.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.026,
+            0.9539288226191939,
+            0.105
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_jamb",
+      "name": "Door Jamb",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        -3.535,
+        1.26
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6da1706f23a0f3cd.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.16,
+            0.075,
+            2.52
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_jamb_1",
+      "name": "Door Jamb",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        -2.465,
+        1.26
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6da1706f23a0f3cd.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.16,
+            0.075,
+            2.52
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_header",
+      "name": "Door Header",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        -3.0,
+        2.48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-ad97a667e5c88f7e.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.16,
+            1.14,
+            0.085
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "transom_bar",
+      "name": "Transom Bar",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.52,
+        -3.0,
+        2.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-ebca5a5934bb3a1a.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.1,
+            1.0,
+            0.065
+          ],
+          "bevel_m": 0.003
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "dark_transom",
+      "name": "Dark Transom",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.68,
+        -3.0,
+        2.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "room_shadow",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-8a07e54a70c16bb3.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.018,
+            0.9,
+            0.23
+          ],
+          "bevel_m": 0.002
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_leaf",
+      "name": "Door Leaf",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.4642323105568604,
+        -2.983729912294094,
+        1.055
+      ],
+      "rotation": [
+        0,
+        0,
+        -16
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "door_worn_wood",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-9573d8250c6e8469.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.91,
+            2.09
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_hinge",
+      "name": "Door Hinge",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.51,
+        -2.55,
+        0.28
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.012,
+        "length": 0.095
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_hinge_1",
+      "name": "Door Hinge",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.51,
+        -2.55,
+        1.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.012,
+        "length": 0.095
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "handle_plate",
+      "name": "Handle Plate",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.4272323105568605,
+        -3.293729912294094,
+        1.03
+      ],
+      "rotation": [
+        0,
+        0,
+        -16
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-eee29fdd234f94c9.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.012,
+            0.045,
+            0.2
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_lever",
+      "name": "Door Lever",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.3842323105568604,
+        -3.2437299122940937,
+        1.07
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.013,
+        "length": 0.135
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "room_back",
+      "name": "Room Back",
+      "kind": "box",
+      "visible": true,
+      "position": [
+        3.1,
+        -3.0,
+        1.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "room_shadow",
+      "params": {
+        "size": [
+          0.08,
+          1.7,
+          2.6
+        ]
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "room_floor",
+      "name": "Room Floor",
+      "kind": "box",
+      "visible": true,
+      "position": [
+        2.32,
+        -3.0,
+        -0.04
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "door_worn_wood",
+      "params": {
+        "size": [
+          1.6,
+          1.7,
+          0.08
+        ]
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "room_return",
+      "name": "Room Return",
+      "kind": "box",
+      "visible": true,
+      "position": [
+        2.32,
+        -3.83,
+        1.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {
+        "size": [
+          1.65,
+          0.08,
+          2.7
+        ]
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "room_return_1",
+      "name": "Room Return",
+      "kind": "box",
+      "visible": true,
+      "position": [
+        2.32,
+        -2.17,
+        1.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {
+        "size": [
+          1.65,
+          0.08,
+          2.7
+        ]
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_number_0",
+      "name": "Door Number 0",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.487,
+        -2.3,
+        1.72
+      ],
+      "rotation": [
+        90,
+        0,
+        -90
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "door_number_0_print",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plane-71578b5059cc8e.ply"
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_jamb_2",
+      "name": "Door Jamb",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        0.06499999999999995,
+        1.26
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6da1706f23a0f3cd.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.16,
+            0.075,
+            2.52
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_jamb_3",
+      "name": "Door Jamb",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        1.135,
+        1.26
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6da1706f23a0f3cd.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.16,
+            0.075,
+            2.52
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_header_1",
+      "name": "Door Header",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        0.6,
+        2.48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-ad97a667e5c88f7e.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.16,
+            1.14,
+            0.085
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "transom_bar_1",
+      "name": "Transom Bar",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.52,
+        0.6,
+        2.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-ebca5a5934bb3a1a.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.1,
+            1.0,
+            0.065
+          ],
+          "bevel_m": 0.003
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "dark_transom_1",
+      "name": "Dark Transom",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.68,
+        0.6,
+        2.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "room_shadow",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-8a07e54a70c16bb3.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.018,
+            0.9,
+            0.23
+          ],
+          "bevel_m": 0.002
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_leaf_1",
+      "name": "Door Leaf",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.8921208267005056,
+        0.7389651453292795,
+        1.055
+      ],
+      "rotation": [
+        0,
+        0,
+        48
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-9573d8250c6e8469.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.91,
+            2.09
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_hinge_2",
+      "name": "Door Hinge",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.51,
+        1.05,
+        0.28
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.012,
+        "length": 0.095
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_hinge_3",
+      "name": "Door Hinge",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.51,
+        1.05,
+        1.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.012,
+        "length": 0.095
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "handle_plate_1",
+      "name": "Handle Plate",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.8551208267005057,
+        0.4289651453292795,
+        1.03
+      ],
+      "rotation": [
+        0,
+        0,
+        48
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-eee29fdd234f94c9.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.012,
+            0.045,
+            0.2
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_lever_1",
+      "name": "Door Lever",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.8121208267005056,
+        0.4789651453292795,
+        1.07
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.013,
+        "length": 0.135
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "room_back_1",
+      "name": "Room Back",
+      "kind": "box",
+      "visible": true,
+      "position": [
+        3.1,
+        0.6,
+        1.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "room_shadow",
+      "params": {
+        "size": [
+          0.08,
+          1.7,
+          2.6
+        ]
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "room_floor_1",
+      "name": "Room Floor",
+      "kind": "box",
+      "visible": true,
+      "position": [
+        2.32,
+        0.6,
+        -0.04
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "door_worn_wood",
+      "params": {
+        "size": [
+          1.6,
+          1.7,
+          0.08
+        ]
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "room_return_2",
+      "name": "Room Return",
+      "kind": "box",
+      "visible": true,
+      "position": [
+        2.32,
+        -0.22999999999999998,
+        1.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {
+        "size": [
+          1.65,
+          0.08,
+          2.7
+        ]
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "room_return_3",
+      "name": "Room Return",
+      "kind": "box",
+      "visible": true,
+      "position": [
+        2.32,
+        1.43,
+        1.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {
+        "size": [
+          1.65,
+          0.08,
+          2.7
+        ]
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_number_1",
+      "name": "Door Number 1",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.487,
+        1.2999999999999998,
+        1.72
+      ],
+      "rotation": [
+        90,
+        0,
+        -90
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "door_number_1_print",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plane-71578b5059cc8e.ply"
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_jamb_4",
+      "name": "Door Jamb",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        3.5649999999999995,
+        1.26
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6da1706f23a0f3cd.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.16,
+            0.075,
+            2.52
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_jamb_5",
+      "name": "Door Jamb",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        4.635,
+        1.26
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6da1706f23a0f3cd.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.16,
+            0.075,
+            2.52
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_header_2",
+      "name": "Door Header",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.49,
+        4.1,
+        2.48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-ad97a667e5c88f7e.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.16,
+            1.14,
+            0.085
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "transom_bar_2",
+      "name": "Transom Bar",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.52,
+        4.1,
+        2.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-ebca5a5934bb3a1a.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.1,
+            1.0,
+            0.065
+          ],
+          "bevel_m": 0.003
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "dark_transom_2",
+      "name": "Dark Transom",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.68,
+        4.1,
+        2.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "room_shadow",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-8a07e54a70c16bb3.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.018,
+            0.9,
+            0.23
+          ],
+          "bevel_m": 0.002
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_leaf_2",
+      "name": "Door Leaf",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.6384527024032276,
+        4.10408741112854,
+        1.055
+      ],
+      "rotation": [
+        0,
+        0,
+        8
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "door_worn_wood",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-9573d8250c6e8469.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.91,
+            2.09
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_hinge_4",
+      "name": "Door Hinge",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.51,
+        4.55,
+        0.28
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.012,
+        "length": 0.095
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_hinge_5",
+      "name": "Door Hinge",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.51,
+        4.55,
+        1.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.012,
+        "length": 0.095
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "handle_plate_2",
+      "name": "Handle Plate",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.6014527024032277,
+        3.79408741112854,
+        1.03
+      ],
+      "rotation": [
+        0,
+        0,
+        8
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-eee29fdd234f94c9.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.012,
+            0.045,
+            0.2
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_lever_2",
+      "name": "Door Lever",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.5584527024032275,
+        3.84408741112854,
+        1.07
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.013,
+        "length": 0.135
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "room_back_2",
+      "name": "Room Back",
+      "kind": "box",
+      "visible": true,
+      "position": [
+        3.1,
+        4.1,
+        1.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "room_shadow",
+      "params": {
+        "size": [
+          0.08,
+          1.7,
+          2.6
+        ]
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "room_floor_2",
+      "name": "Room Floor",
+      "kind": "box",
+      "visible": true,
+      "position": [
+        2.32,
+        4.1,
+        -0.04
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "door_worn_wood",
+      "params": {
+        "size": [
+          1.6,
+          1.7,
+          0.08
+        ]
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "room_return_4",
+      "name": "Room Return",
+      "kind": "box",
+      "visible": true,
+      "position": [
+        2.32,
+        3.2699999999999996,
+        1.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {
+        "size": [
+          1.65,
+          0.08,
+          2.7
+        ]
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "room_return_5",
+      "name": "Room Return",
+      "kind": "box",
+      "visible": true,
+      "position": [
+        2.32,
+        4.93,
+        1.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {
+        "size": [
+          1.65,
+          0.08,
+          2.7
+        ]
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "door_number_2",
+      "name": "Door Number 2",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.487,
+        4.8,
+        1.72
+      ],
+      "rotation": [
+        90,
+        0,
+        -90
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "door_number_2_print",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plane-71578b5059cc8e.ply"
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "left_store_door",
+      "name": "Left Store Door",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.63,
+        3.8,
+        1.08
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-ba14961e7c37880a.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.065,
+            0.87,
+            2.16
+          ],
+          "bevel_m": 0.008
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "left_store_jamb",
+      "name": "Left Store Jamb",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        3.28,
+        1.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-9a25b2cc30b521f3.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.13,
+            0.075,
+            2.3
+          ],
+          "bevel_m": 0.005
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "left_store_jamb_1",
+      "name": "Left Store Jamb",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        4.32,
+        1.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-9a25b2cc30b521f3.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.13,
+            0.075,
+            2.3
+          ],
+          "bevel_m": 0.005
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "left_store_head",
+      "name": "Left Store Head",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.49,
+        3.8,
+        2.28
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-cd5c04a7cb337497.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.13,
+            1.11,
+            0.08
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "side_window_jamb",
+      "name": "Side Window Jamb",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.51,
+        -1.43,
+        1.825
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-c4d37323cf25e1b2.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.3,
+            0.075,
+            1.85
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "side_window_jamb_1",
+      "name": "Side Window Jamb",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.51,
+        0.43,
+        1.825
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-c4d37323cf25e1b2.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.3,
+            0.075,
+            1.85
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "side_window_rail",
+      "name": "Side Window Rail",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.51,
+        -0.5,
+        0.94
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6933b3727871cc97.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.3,
+            1.94,
+            0.075
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "side_window_rail_1",
+      "name": "Side Window Rail",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.51,
+        -0.5,
+        2.72
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6933b3727871cc97.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.3,
+            1.94,
+            0.075
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "side_window_sill",
+      "name": "Side Window Sill",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.43,
+        -0.5,
+        0.92
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-02f6f629b3979387.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.45,
+            2.02,
+            0.065
+          ],
+          "bevel_m": 0.012
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "window_security_bar",
+      "name": "Window Security Bar",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.69,
+        -1.1,
+        1.82
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.011,
+        "length": 1.76
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "window_security_bar_1",
+      "name": "Window Security Bar",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.69,
+        -0.7,
+        1.82
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.011,
+        "length": 1.76
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "window_security_bar_2",
+      "name": "Window Security Bar",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.69,
+        -0.3,
+        1.82
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.011,
+        "length": 1.76
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "window_security_bar_3",
+      "name": "Window Security Bar",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.69,
+        0.1,
+        1.82
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.011,
+        "length": 1.76
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "rear_window_mullion",
+      "name": "Rear Window Mullion",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -0.97,
+        6.47,
+        1.88
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-31ea04810f2f9ad6.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.065,
+            0.24,
+            1.8
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "rear_window_mullion_1",
+      "name": "Rear Window Mullion",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        6.47,
+        1.88
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-31ea04810f2f9ad6.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.065,
+            0.24,
+            1.8
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "rear_window_mullion_2",
+      "name": "Rear Window Mullion",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.17,
+        6.47,
+        1.88
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-31ea04810f2f9ad6.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.065,
+            0.24,
+            1.8
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "rear_window_rail",
+      "name": "Rear Window Rail",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        6.47,
+        1.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-5abccbfff00bd4ab.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            2.2,
+            0.24,
+            0.06
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "rear_window_rail_1",
+      "name": "Rear Window Rail",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        6.47,
+        1.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-5abccbfff00bd4ab.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            2.2,
+            0.24,
+            0.06
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "rear_window_rail_2",
+      "name": "Rear Window Rail",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        6.47,
+        2.77
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-5abccbfff00bd4ab.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            2.2,
+            0.24,
+            0.06
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "rear_window_sill",
+      "name": "Rear Window Sill",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        6.36,
+        0.97
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-43540d40e6a2392c.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            2.27,
+            0.43,
+            0.07
+          ],
+          "bevel_m": 0.012
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "heating_pipe",
+      "name": "Heating Pipe",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.3,
+        0,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.025,
+        "length": 12.7
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_union",
+      "name": "Pipe Union",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.3,
+        -5.8,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.035,
+        "length": 0.08
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_bracket",
+      "name": "Pipe Bracket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.3,
+        -5.8,
+        2.98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-567b50932ca8889d.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.055,
+            0.14
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_union_1",
+      "name": "Pipe Union",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.3,
+        -3.2,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.035,
+        "length": 0.08
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_bracket_1",
+      "name": "Pipe Bracket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.3,
+        -3.2,
+        2.98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-567b50932ca8889d.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.055,
+            0.14
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_union_2",
+      "name": "Pipe Union",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.3,
+        -0.6,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.035,
+        "length": 0.08
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_bracket_2",
+      "name": "Pipe Bracket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.3,
+        -0.6,
+        2.98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-567b50932ca8889d.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.055,
+            0.14
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_union_3",
+      "name": "Pipe Union",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.3,
+        2,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.035,
+        "length": 0.08
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_bracket_3",
+      "name": "Pipe Bracket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.3,
+        2,
+        2.98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-567b50932ca8889d.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.055,
+            0.14
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_union_4",
+      "name": "Pipe Union",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.3,
+        4.6,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.035,
+        "length": 0.08
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_bracket_4",
+      "name": "Pipe Bracket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.3,
+        4.6,
+        2.98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-567b50932ca8889d.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.055,
+            0.14
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_union_5",
+      "name": "Pipe Union",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.3,
+        6,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.035,
+        "length": 0.08
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_bracket_5",
+      "name": "Pipe Bracket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.3,
+        6,
+        2.98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-567b50932ca8889d.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.055,
+            0.14
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "heating_pipe_1",
+      "name": "Heating Pipe",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.17,
+        0,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.025,
+        "length": 12.7
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_union_6",
+      "name": "Pipe Union",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.17,
+        -5.8,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.035,
+        "length": 0.08
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_bracket_6",
+      "name": "Pipe Bracket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.17,
+        -5.8,
+        2.98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-567b50932ca8889d.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.055,
+            0.14
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_union_7",
+      "name": "Pipe Union",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.17,
+        -3.2,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.035,
+        "length": 0.08
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_bracket_7",
+      "name": "Pipe Bracket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.17,
+        -3.2,
+        2.98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-567b50932ca8889d.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.055,
+            0.14
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_union_8",
+      "name": "Pipe Union",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.17,
+        -0.6,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.035,
+        "length": 0.08
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_bracket_8",
+      "name": "Pipe Bracket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.17,
+        -0.6,
+        2.98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-567b50932ca8889d.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.055,
+            0.14
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_union_9",
+      "name": "Pipe Union",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.17,
+        2,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.035,
+        "length": 0.08
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_bracket_9",
+      "name": "Pipe Bracket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.17,
+        2,
+        2.98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-567b50932ca8889d.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.055,
+            0.14
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_union_10",
+      "name": "Pipe Union",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.17,
+        4.6,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.035,
+        "length": 0.08
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_bracket_10",
+      "name": "Pipe Bracket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.17,
+        4.6,
+        2.98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-567b50932ca8889d.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.055,
+            0.14
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_union_11",
+      "name": "Pipe Union",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.17,
+        6,
+        2.88
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.035,
+        "length": 0.08
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_bracket_11",
+      "name": "Pipe Bracket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.17,
+        6,
+        2.98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-567b50932ca8889d.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.055,
+            0.055,
+            0.14
+          ],
+          "bevel_m": 0.004
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "pipe_drop",
+      "name": "Pipe Drop",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.32,
+        2.4,
+        1.45
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pipe_rust",
+      "params": {
+        "radius": 0.032,
+        "length": 2.5
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "valve_body",
+      "name": "Valve Body",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.32,
+        2.4,
+        1.45
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.065,
+        "length": 0.15
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "valve_stem",
+      "name": "Valve Stem",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.21,
+        2.4,
+        1.45
+      ],
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.014,
+        "length": 0.16
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "red_valve_wheel",
+      "name": "Red Valve Wheel",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.12,
+        2.4,
+        1.45
+      ],
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "valve_paint",
+      "params": {},
+      "geometry": {
+        "path": "geometry/red_valve_wheel.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "valve_spoke",
+      "name": "Valve Spoke",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.12,
+        2.4,
+        1.45
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "valve_paint",
+      "params": {
+        "radius": 0.008,
+        "length": 0.17
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "valve_spoke_1",
+      "name": "Valve Spoke",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        -1.12,
+        2.4,
+        1.45
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "valve_paint",
+      "params": {
+        "radius": 0.008,
+        "length": 0.17
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "electrical_cabinet",
+      "name": "Electrical Cabinet",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.43,
+        -4.55,
+        1.55
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-28927c283e5d7ac0.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.1,
+            0.35,
+            0.46
+          ],
+          "bevel_m": 0.012
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "cabinet_inset",
+      "name": "Cabinet Inset",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.37,
+        -4.55,
+        1.55
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-7fc55556fa46bc59.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.016,
+            0.29,
+            0.39
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "cabinet_door",
+      "name": "Cabinet Door",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.352,
+        -4.55,
+        1.55
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_green_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-663a1b859de2f827.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.019,
+            0.275,
+            0.375
+          ],
+          "bevel_m": 0.005
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "cabinet_lock",
+      "name": "Cabinet Lock",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.337,
+        -4.65,
+        1.55
+      ],
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.011,
+        "length": 0.012
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "cable_conduit",
+      "name": "Cable Conduit",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.43,
+        -4.55,
+        2.41
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {
+        "radius": 0.012,
+        "length": 1.28
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "cabinet_screw",
+      "name": "Cabinet Screw",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.34,
+        -4.66,
+        1.39
+      ],
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.0035,
+        "length": 0.004
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "cabinet_screw_1",
+      "name": "Cabinet Screw",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.34,
+        -4.44,
+        1.39
+      ],
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.0035,
+        "length": 0.004
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "cabinet_screw_2",
+      "name": "Cabinet Screw",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.34,
+        -4.66,
+        1.71
+      ],
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.0035,
+        "length": 0.004
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "cabinet_screw_3",
+      "name": "Cabinet Screw",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        1.34,
+        -4.44,
+        1.71
+      ],
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "worn_nickel",
+      "params": {
+        "radius": 0.0035,
+        "length": 0.004
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "electrical_notice",
+      "name": "Electrical Notice",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.339,
+        -4.55,
+        1.57
+      ],
+      "rotation": [
+        90,
+        0,
+        -90
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "electrical_notice_print",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plane-b5b1a2ec58c799.ply"
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "ceiling_fixture",
+      "name": "Ceiling Fixture",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        -3.8,
+        3.005
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-bbc31727875ed77e.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.18,
+            0.95,
+            0.065
+          ],
+          "bevel_m": 0.012
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "fluorescent_tube",
+      "name": "Fluorescent Tube",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        0.1,
+        -3.8,
+        2.953
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {
+        "radius": 0.022,
+        "length": 0.83
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "fluorescent_socket",
+      "name": "Fluorescent Socket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        -4.2299999999999995,
+        2.96
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6a64ca080dad51bd.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.1,
+            0.04,
+            0.06
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "fluorescent_socket_1",
+      "name": "Fluorescent Socket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        -3.3699999999999997,
+        2.96
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6a64ca080dad51bd.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.1,
+            0.04,
+            0.06
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "ceiling_fixture_1",
+      "name": "Ceiling Fixture",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        0.4,
+        3.005
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-bbc31727875ed77e.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.18,
+            0.95,
+            0.065
+          ],
+          "bevel_m": 0.012
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "fluorescent_tube_1",
+      "name": "Fluorescent Tube",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        0.1,
+        0.4,
+        2.953
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "fluorescent_diffuser",
+      "params": {
+        "radius": 0.022,
+        "length": 0.83
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "fluorescent_socket_2",
+      "name": "Fluorescent Socket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        -0.02999999999999997,
+        2.96
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6a64ca080dad51bd.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.1,
+            0.04,
+            0.06
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "fluorescent_socket_3",
+      "name": "Fluorescent Socket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        0.8300000000000001,
+        2.96
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6a64ca080dad51bd.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.1,
+            0.04,
+            0.06
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "ceiling_fixture_2",
+      "name": "Ceiling Fixture",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        4.5,
+        3.005
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-bbc31727875ed77e.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.18,
+            0.95,
+            0.065
+          ],
+          "bevel_m": 0.012
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "fluorescent_tube_2",
+      "name": "Fluorescent Tube",
+      "kind": "cylinder",
+      "visible": true,
+      "position": [
+        0.1,
+        4.5,
+        2.953
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {
+        "radius": 0.022,
+        "length": 0.83
+      },
+      "geometry": {},
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "fluorescent_socket_4",
+      "name": "Fluorescent Socket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        4.07,
+        2.96
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6a64ca080dad51bd.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.1,
+            0.04,
+            0.06
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "fluorescent_socket_5",
+      "name": "Fluorescent Socket",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        4.93,
+        2.96
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "oxidized_dark_steel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/rounded-6a64ca080dad51bd.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            0.1,
+            0.04,
+            0.06
+          ],
+          "bevel_m": 0.006
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "wall_fixture__industrial_wall_lamp/node/0/primitive/0",
+      "name": "Wall Fixture / industrial_wall_lamp / 0",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.3498107613411978,
+        2.049993808567524,
+        2.364953303337097
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "industrial_wall_lamp/material/0",
+      "params": {
+        "import": {
+          "asset_id": "industrial_wall_lamp",
+          "node": 0,
+          "primitive": 0,
+          "skin": null,
+          "morph_targets": 0
+        }
+      },
+      "geometry": {
+        "path": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/geometry/node-0-primitive-0.ply",
+        "format": "ply",
+        "source_entity_id": "industrial_wall_lamp/node/0/primitive/0",
+        "render_parts": false,
+        "up_axis": "Z",
+        "uv_units": "source",
+        "source_node": 0,
+        "source_primitive": 0,
+        "source_mesh": 0,
+        "has_authored_uv": true,
+        "has_authored_normals": true,
+        "vertex_count": 3078,
+        "triangle_count": 3698,
+        "bounds": {
+          "min": [
+            -0.13672421872615814,
+            -0.1403784602880478,
+            -0.21495330333709717
+          ],
+          "max": [
+            0.13673660159111023,
+            -1.702955643168025e-08,
+            0.21495330333709717
+          ]
+        },
+        "sha256": "65e028cd4c8707356a4db0b8d726a0fac8963d96efc1439cbc565ecd576ad4f6",
+        "import_record": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/import.json"
+      },
+      "tags": [
+        "imported",
+        "source-geometry"
+      ],
+      "parent": null
+    },
+    {
+      "id": "wall_fixture__industrial_wall_lamp/node/0/primitive/1",
+      "name": "Wall Fixture / industrial_wall_lamp / 1",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.3498107613411978,
+        2.049993808567524,
+        2.364953303337097
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "industrial_wall_lamp/material/1",
+      "params": {
+        "import": {
+          "asset_id": "industrial_wall_lamp",
+          "node": 0,
+          "primitive": 1,
+          "skin": null,
+          "morph_targets": 0
+        }
+      },
+      "geometry": {
+        "path": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/geometry/node-0-primitive-1.ply",
+        "format": "ply",
+        "source_entity_id": "industrial_wall_lamp/node/0/primitive/1",
+        "render_parts": false,
+        "up_axis": "Z",
+        "uv_units": "source",
+        "source_node": 0,
+        "source_primitive": 1,
+        "source_mesh": 0,
+        "has_authored_uv": true,
+        "has_authored_normals": true,
+        "vertex_count": 510,
+        "triangle_count": 748,
+        "bounds": {
+          "min": [
+            -0.09193135797977448,
+            -0.12477032840251923,
+            -0.17007310688495636
+          ],
+          "max": [
+            0.09193140268325806,
+            -0.027410930022597313,
+            0.170073002576828
+          ]
+        },
+        "sha256": "fc08e8144dbb157fe9c9013362d24b5f506d6718aec0016ec1e4c9101ab50788",
+        "import_record": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/import.json"
+      },
+      "tags": [
+        "imported",
+        "source-geometry"
+      ],
+      "parent": null
+    },
+    {
+      "id": "abandoned_chair__modern_arm_chair_01/node/0/primitive/0",
+      "name": "Abandoned Chair / modern_arm_chair_01 / 0",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.956001700637984,
+        5.280519660465391,
+        0.004618404632201418
+      ],
+      "rotation": [
+        0,
+        0,
+        -30
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "modern_arm_chair_01/material/0",
+      "params": {
+        "import": {
+          "asset_id": "modern_arm_chair_01",
+          "node": 0,
+          "primitive": 0,
+          "skin": null,
+          "morph_targets": 0
+        }
+      },
+      "geometry": {
+        "path": "assets/imports/modern_arm_chair_01-0d6fb92690f0548a/geometry/node-0-primitive-0.ply",
+        "format": "ply",
+        "source_entity_id": "modern_arm_chair_01/node/0/primitive/0",
+        "render_parts": false,
+        "up_axis": "Z",
+        "uv_units": "source",
+        "source_node": 0,
+        "source_primitive": 0,
+        "source_mesh": 0,
+        "has_authored_uv": true,
+        "has_authored_normals": true,
+        "vertex_count": 3884,
+        "triangle_count": 5608,
+        "bounds": {
+          "min": [
+            -0.4068087339401245,
+            -0.41110995411872864,
+            0.0003815953677985817
+          ],
+          "max": [
+            0.4135356843471527,
+            0.56038498878479,
+            0.8698092699050903
+          ]
+        },
+        "sha256": "24041d22176871b43d39745f1d270845155d10b615b30e19f7ddd88c0278f968",
+        "import_record": "assets/imports/modern_arm_chair_01-0d6fb92690f0548a/import.json"
+      },
+      "tags": [
+        "imported",
+        "source-geometry"
+      ],
+      "parent": null
+    },
+    {
+      "id": "abandoned_chair__modern_arm_chair_01/node/0/primitive/1",
+      "name": "Abandoned Chair / modern_arm_chair_01 / 1",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.956001700637984,
+        5.280519660465391,
+        0.004618404632201418
+      ],
+      "rotation": [
+        0,
+        0,
+        -30
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "modern_arm_chair_01/material/1",
+      "params": {
+        "import": {
+          "asset_id": "modern_arm_chair_01",
+          "node": 0,
+          "primitive": 1,
+          "skin": null,
+          "morph_targets": 0
+        }
+      },
+      "geometry": {
+        "path": "assets/imports/modern_arm_chair_01-0d6fb92690f0548a/geometry/node-0-primitive-1.ply",
+        "format": "ply",
+        "source_entity_id": "modern_arm_chair_01/node/0/primitive/1",
+        "render_parts": false,
+        "up_axis": "Z",
+        "uv_units": "source",
+        "source_node": 0,
+        "source_primitive": 1,
+        "source_mesh": 0,
+        "has_authored_uv": true,
+        "has_authored_normals": true,
+        "vertex_count": 1967,
+        "triangle_count": 3308,
+        "bounds": {
+          "min": [
+            -0.3549351990222931,
+            -0.38417327404022217,
+            0.34748637676239014
+          ],
+          "max": [
+            0.3583531975746155,
+            0.5754517316818237,
+            1.0232336521148682
+          ]
+        },
+        "sha256": "387047e0b1e05b5be363c7e29025752d2dca8131e8cfdbb741e2d5e3670e9725",
+        "import_record": "assets/imports/modern_arm_chair_01-0d6fb92690f0548a/import.json"
+      },
+      "tags": [
+        "imported",
+        "source-geometry"
+      ],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_0",
+      "name": "Plaster Debris 0",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.0869806874979961,
+        -3.1505278016618177,
+        0.003
+      ],
+      "rotation": [
+        2.922355636628251,
+        3.8575739192204415,
+        86.17473177679396
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_0.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_1",
+      "name": "Plaster Debris 1",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.2828217824884756,
+        4.259125804664076,
+        0.003
+      ],
+      "rotation": [
+        0.6404942068109953,
+        -1.8142283239758719,
+        79.69621990651264
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_1.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_2",
+      "name": "Plaster Debris 2",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.1221024775352517,
+        -2.0480304835657117,
+        0.003
+      ],
+      "rotation": [
+        -0.6946223024874465,
+        -2.0796508167801617,
+        60.92237436390079
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_2.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_3",
+      "name": "Plaster Debris 3",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.20017134231664,
+        2.6974703822794277,
+        0.003
+      ],
+      "rotation": [
+        -2.7575697376127666,
+        1.2826120383672555,
+        60.28051970972024
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_3.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_4",
+      "name": "Plaster Debris 4",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.114366652262816,
+        5.118253158193958,
+        0.003
+      ],
+      "rotation": [
+        -0.6371445041761712,
+        -1.4414347744251632,
+        167.22543425303226
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_4.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_5",
+      "name": "Plaster Debris 5",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.3457448824288407,
+        -3.5192685985532277,
+        0.003
+      ],
+      "rotation": [
+        3.3262424592706825,
+        0.6686510595669324,
+        273.32060175219925
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_5.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_6",
+      "name": "Plaster Debris 6",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.239336732128815,
+        -3.7603323776427495,
+        0.003
+      ],
+      "rotation": [
+        2.211421637518743,
+        2.547843775509177,
+        244.49641004761597
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_6.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_7",
+      "name": "Plaster Debris 7",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.159838822910708,
+        -1.198995414422913,
+        0.003
+      ],
+      "rotation": [
+        1.5939415913944588,
+        1.3604275534592523,
+        170.50874966485745
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_7.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_8",
+      "name": "Plaster Debris 8",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.0791338566178648,
+        -4.411121092253795,
+        0.003
+      ],
+      "rotation": [
+        1.4440680426474302,
+        -2.063409295750442,
+        283.0057718713859
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_8.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_9",
+      "name": "Plaster Debris 9",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.1177208597321076,
+        4.154139827120926,
+        0.003
+      ],
+      "rotation": [
+        0.15418171580926554,
+        2.0444893544498512,
+        217.19578671671263
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_9.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_10",
+      "name": "Plaster Debris 10",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.1703622861076979,
+        3.048703477602797,
+        0.003
+      ],
+      "rotation": [
+        -1.8151512007307993,
+        -1.149797016697013,
+        246.04971720980387
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_10.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_11",
+      "name": "Plaster Debris 11",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.1926370480227089,
+        -3.3461236902862135,
+        0.003
+      ],
+      "rotation": [
+        -0.8795212388972296,
+        -0.9178076753507334,
+        104.42696869571303
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_11.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_12",
+      "name": "Plaster Debris 12",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.1054720794263417,
+        -4.538866882089439,
+        0.003
+      ],
+      "rotation": [
+        -3.1092708545694867,
+        -2.5017263402936596,
+        288.4865537357295
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_12.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_13",
+      "name": "Plaster Debris 13",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.4142708660343621,
+        4.722916898832756,
+        0.003
+      ],
+      "rotation": [
+        -3.5257987982045114,
+        3.979888433525309,
+        24.90246117068231
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_13.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_14",
+      "name": "Plaster Debris 14",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.1757600042690228,
+        3.402819039714932,
+        0.003
+      ],
+      "rotation": [
+        -1.3433343944213973,
+        2.7496212097146966,
+        334.8061591717845
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_14.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_15",
+      "name": "Plaster Debris 15",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.404019063810851,
+        -0.7745860855561384,
+        0.003
+      ],
+      "rotation": [
+        3.081999272521103,
+        0.1477194029131068,
+        283.7223814925355
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_15.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_16",
+      "name": "Plaster Debris 16",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.3435954900555684,
+        -0.35334867585401764,
+        0.003
+      ],
+      "rotation": [
+        1.8780121629166437,
+        -1.0548231475877952,
+        178.50495374015608
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_16.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_17",
+      "name": "Plaster Debris 17",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.192006937972743,
+        -2.7182793501361244,
+        0.003
+      ],
+      "rotation": [
+        1.0407110269593867,
+        0.36219559082265906,
+        295.80465198289215
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_17.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_18",
+      "name": "Plaster Debris 18",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.3707085055829606,
+        -1.967761653117948,
+        0.003
+      ],
+      "rotation": [
+        0.7535343198395354,
+        -3.470124358681481,
+        11.990800068494348
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_18.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_19",
+      "name": "Plaster Debris 19",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.3937301937236035,
+        1.0812442146583976,
+        0.003
+      ],
+      "rotation": [
+        -2.374205705995374,
+        -3.205254096555419,
+        142.83917023983287
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_19.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_20",
+      "name": "Plaster Debris 20",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.404986926965086,
+        1.9887605907651293,
+        0.003
+      ],
+      "rotation": [
+        -2.2734878868213046,
+        0.586337398410075,
+        126.75736186186343
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_20.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_21",
+      "name": "Plaster Debris 21",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.417143049201723,
+        4.401904771411481,
+        0.003
+      ],
+      "rotation": [
+        2.4454262105682094,
+        3.8419414641101204,
+        341.8221384109729
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_21.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_22",
+      "name": "Plaster Debris 22",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.2381577578304257,
+        0.8088380871034309,
+        0.003
+      ],
+      "rotation": [
+        -1.999974420329944,
+        -0.7490686539942297,
+        244.20433931293033
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_22.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_23",
+      "name": "Plaster Debris 23",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.1605130157876988,
+        -1.2662285372749356,
+        0.003
+      ],
+      "rotation": [
+        -3.475066504296362,
+        -1.8118209283339803,
+        356.73439802968204
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_23.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_24",
+      "name": "Plaster Debris 24",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.089657728209702,
+        4.526371339258318,
+        0.003
+      ],
+      "rotation": [
+        -2.2806491115758245,
+        3.557776381503844,
+        92.59217744168313
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_24.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_25",
+      "name": "Plaster Debris 25",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.423676794702926,
+        2.602477117488772,
+        0.003
+      ],
+      "rotation": [
+        0.6983967304102752,
+        3.4998040966125163,
+        43.15369958146445
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_25.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_26",
+      "name": "Plaster Debris 26",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.0571310514466792,
+        1.8586191667751892,
+        0.003
+      ],
+      "rotation": [
+        -0.45136593725015306,
+        -2.865004707347963,
+        191.91082554454152
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_26.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_27",
+      "name": "Plaster Debris 27",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.2732512290192495,
+        -4.302555702985901,
+        0.003
+      ],
+      "rotation": [
+        -0.7065521843276237,
+        1.911645597806415,
+        289.4207947486955
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_27.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_28",
+      "name": "Plaster Debris 28",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.1669286908025265,
+        -1.1311309739361963,
+        0.003
+      ],
+      "rotation": [
+        -3.0831752971829447,
+        -3.0298490312309765,
+        74.83779084493932
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_28.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_29",
+      "name": "Plaster Debris 29",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.2986194698226392,
+        1.7546805403108907,
+        0.003
+      ],
+      "rotation": [
+        -1.470051803564032,
+        1.5603471749644209,
+        230.71782886417154
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_29.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_30",
+      "name": "Plaster Debris 30",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.0890207235256364,
+        -4.7560955547896455,
+        0.003
+      ],
+      "rotation": [
+        -2.70885648340529,
+        -3.3914371532748877,
+        22.66633063541841
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_30.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_31",
+      "name": "Plaster Debris 31",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.3461569660834727,
+        0.30966091143118835,
+        0.003
+      ],
+      "rotation": [
+        -2.5577970311562552,
+        -0.9801100105667473,
+        50.4651475057803
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_31.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_32",
+      "name": "Plaster Debris 32",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.2710177111544483,
+        3.07675268341396,
+        0.003
+      ],
+      "rotation": [
+        3.2090066733112783,
+        -2.951163154442849,
+        290.0467881154121
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_32.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_33",
+      "name": "Plaster Debris 33",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.3168427243166558,
+        0.5750152344180357,
+        0.003
+      ],
+      "rotation": [
+        0.270104262927088,
+        -0.35674846558812146,
+        280.1820561743604
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_33.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_34",
+      "name": "Plaster Debris 34",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.2417084579254343,
+        3.616543350984048,
+        0.003
+      ],
+      "rotation": [
+        3.735280533125441,
+        -0.9724372503345577,
+        313.4767426387715
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_34.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_35",
+      "name": "Plaster Debris 35",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.2828895752087335,
+        -3.758058019127867,
+        0.003
+      ],
+      "rotation": [
+        3.45249936649957,
+        2.8937819433447816,
+        68.6677965161917
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_35.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_36",
+      "name": "Plaster Debris 36",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        1.403561052198872,
+        0.45113061248194786,
+        0.003
+      ],
+      "rotation": [
+        1.7025598610507169,
+        1.8323896337945635,
+        76.9120871536957
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "old_cream_enamel",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_36.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "plaster_debris_37",
+      "name": "Plaster Debris 37",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -1.1380776949411149,
+        0.4502103084147189,
+        0.003
+      ],
+      "rotation": [
+        -0.3000264000652173,
+        1.2904838557750686,
+        16.17215395410993
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "exposed_cement",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plaster_debris_37.ply",
+        "authoring": {
+          "type": "authored_detail"
+        }
+      },
+      "tags": [],
+      "parent": null
+    },
+    {
+      "id": "shallow_water_0",
+      "name": "Shallow Water 0",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -0.7,
+        -1.7,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pooled_water",
+      "params": {},
+      "geometry": {
+        "path": "geometry/shallow_water_0-1ecf12aac1eb.ply",
+        "authoring": {
+          "type": "flat_water_pool",
+          "radius_xy_m": [
+            0.55,
+            1.0
+          ],
+          "seed": 81031
+        }
+      },
+      "tags": [
+        "no_collision"
+      ],
+      "parent": null
+    },
+    {
+      "id": "shallow_water_1",
+      "name": "Shallow Water 1",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.38,
+        1.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pooled_water",
+      "params": {},
+      "geometry": {
+        "path": "geometry/shallow_water_1-a59a24bdfa2e.ply",
+        "authoring": {
+          "type": "flat_water_pool",
+          "radius_xy_m": [
+            0.62,
+            1.3
+          ],
+          "seed": 81032
+        }
+      },
+      "tags": [
+        "no_collision"
+      ],
+      "parent": null
+    },
+    {
+      "id": "shallow_water_2",
+      "name": "Shallow Water 2",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        -0.38,
+        4.7,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "pooled_water",
+      "params": {},
+      "geometry": {
+        "path": "geometry/shallow_water_2-9fbba5fa287c.ply",
+        "authoring": {
+          "type": "flat_water_pool",
+          "radius_xy_m": [
+            0.68,
+            0.8
+          ],
+          "seed": 81033
+        }
+      },
+      "tags": [
+        "no_collision"
+      ],
+      "parent": null
+    },
+    {
+      "id": "end_wayfinding",
+      "name": "End Wayfinding",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0.1,
+        6.35,
+        2.94
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "end_wayfinding_print",
+      "params": {},
+      "geometry": {
+        "path": "geometry/plane-4528135d414678.ply"
+      },
+      "tags": [],
+      "parent": null
+    }
+  ],
+  "materials": {
+    "default": {
+      "id": "default",
+      "name": "Neutral plaster",
+      "type": "principled",
+      "base_color": [
+        0.65,
+        0.64,
+        0.59
+      ],
+      "roughness": 0.65,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "corridor_flaking_blue": {
+      "id": "corridor_flaking_blue",
+      "name": "Blue Plaster Weathered",
+      "type": "principled",
+      "base_color": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "roughness": 0.5,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {
+        "base_color": "../../assets/library/textures/blue_plaster_weathered/blue_plaster_weathered_diff_4k.jpg",
+        "normal": {
+          "path": "textures/normal_convention/761a5ce924272a168aadb17a/normal.exr",
+          "color_space": "linear",
+          "normal_convention": "native_metric_uv",
+          "normal_source_sha256": "7ad02f09f47e04090c54a6230c9a947209a0d2054c2863372c4814d67e789130"
+        },
+        "roughness": "../../assets/library/textures/blue_plaster_weathered/blue_plaster_weathered_rough_4k.exr",
+        "bump": "../../assets/library/textures/blue_plaster_weathered/blue_plaster_weathered_disp_4k.exr"
+      },
+      "fields": {
+        "wetness": {
+          "amount": 0.5,
+          "scale_m": 0.47,
+          "height_m": 0.42,
+          "falloff_m": 0.9,
+          "darkening": 0.35,
+          "roughness": 0.2
+        }
+      },
+      "texture_scale": [
+        0.5,
+        0.3225806451612903
+      ],
+      "native": {
+        "bump_scale": 0.0015
+      },
+      "source_asset": "blue_plaster_weathered",
+      "field_domain": {
+        "size_m": [
+          2,
+          3.1
+        ]
+      },
+      "field_resolution": 4096
+    },
+    "exposed_cement": {
+      "id": "exposed_cement",
+      "name": "Chipped Concrete",
+      "type": "principled",
+      "base_color": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "roughness": 0.5,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {
+        "base_color": "../../assets/library/textures/chipped_concrete/chipped_concrete_diff_4k.jpg",
+        "normal": {
+          "path": "textures/normal_convention/eb49386c805703a2a554f7fb/normal.exr",
+          "color_space": "linear",
+          "normal_convention": "native_metric_uv",
+          "normal_source_sha256": "b816f81f57ece87102eb981ef4452cddbaa4121817aaebd2a2bcb426000b4a72"
+        },
+        "roughness": "../../assets/library/textures/chipped_concrete/chipped_concrete_rough_4k.exr",
+        "bump": "../../assets/library/textures/chipped_concrete/chipped_concrete_disp_4k.exr"
+      },
+      "fields": {},
+      "texture_scale": [
+        0.5,
+        0.5
+      ],
+      "native": {
+        "bump_scale": 0.0015
+      },
+      "source_asset": "chipped_concrete"
+    },
+    "damp_concrete_floor": {
+      "id": "damp_concrete_floor",
+      "name": "Chipped Concrete",
+      "type": "principled",
+      "base_color": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "roughness": 0.5,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0.12,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {
+        "base_color": "../../assets/library/textures/chipped_concrete/chipped_concrete_diff_4k.jpg",
+        "normal": {
+          "path": "textures/normal_convention/eb49386c805703a2a554f7fb/normal.exr",
+          "color_space": "linear",
+          "normal_convention": "native_metric_uv",
+          "normal_source_sha256": "b816f81f57ece87102eb981ef4452cddbaa4121817aaebd2a2bcb426000b4a72"
+        },
+        "roughness": "../../assets/library/textures/chipped_concrete/chipped_concrete_rough_4k.exr",
+        "bump": "../../assets/library/textures/chipped_concrete/chipped_concrete_disp_4k.exr"
+      },
+      "fields": {
+        "wetness": {
+          "amount": 0.43,
+          "scale_m": 0.68,
+          "darkening": 0.58,
+          "roughness": 0.07
+        },
+        "dust": {
+          "amount": 0.15,
+          "scale_m": 0.28,
+          "thickness_m": 8e-05
+        }
+      },
+      "texture_scale": [
+        0.5,
+        0.5
+      ],
+      "native": {
+        "bump_scale": 0.0015
+      },
+      "source_asset": "chipped_concrete",
+      "field_domain": {
+        "size_m": [
+          2,
+          2
+        ]
+      },
+      "field_resolution": 4096
+    },
+    "door_worn_wood": {
+      "id": "door_worn_wood",
+      "name": "Wood Floor Worn",
+      "type": "principled",
+      "base_color": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "roughness": 0.5,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {
+        "base_color": "../../assets/library/textures/wood_floor_worn/wood_floor_worn_diff_4k.jpg",
+        "normal": {
+          "path": "textures/normal_convention/b2750bbdf7feb9baa6607e57/normal.exr",
+          "color_space": "linear",
+          "normal_convention": "native_metric_uv",
+          "normal_source_sha256": "ab5dc5b655cfb572ef12de5320eaecd99b97b786765d1e374a96792216de63f2"
+        },
+        "roughness": "../../assets/library/textures/wood_floor_worn/wood_floor_worn_rough_4k.exr",
+        "bump": "../../assets/library/textures/wood_floor_worn/wood_floor_worn_disp_4k.exr"
+      },
+      "fields": {},
+      "texture_scale": [
+        0.625,
+        0.47619047619047616
+      ],
+      "native": {
+        "bump_scale": 0.0015
+      },
+      "source_asset": "wood_floor_worn"
+    },
+    "pipe_rust": {
+      "id": "pipe_rust",
+      "name": "Rusty Metal",
+      "type": "principled",
+      "base_color": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "roughness": 0.5,
+      "metallic": 0.55,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {
+        "base_color": "../../assets/library/textures/rusty_metal/rusty_metal_diff_2k.jpg",
+        "normal": {
+          "path": "textures/normal_convention/e5cbe9932a4113a82dc5e42d/normal.exr",
+          "color_space": "linear",
+          "normal_convention": "native_metric_uv",
+          "normal_source_sha256": "750bca86e99562e63040b7ba6637f78afe68f4ac0895cdd66359271a3afbe29a"
+        },
+        "roughness": "../../assets/library/textures/rusty_metal/rusty_metal_rough_2k.exr",
+        "bump": "../../assets/library/textures/rusty_metal/rusty_metal_disp_2k.exr"
+      },
+      "fields": {},
+      "texture_scale": [
+        1.4285714285714286,
+        1.4285714285714286
+      ],
+      "native": {
+        "bump_scale": 0.0015
+      },
+      "source_asset": "rusty_metal"
+    },
+    "old_cream_enamel": {
+      "id": "old_cream_enamel",
+      "name": "Old Cream Enamel",
+      "type": "principled",
+      "base_color": [
+        0.38,
+        0.36,
+        0.29
+      ],
+      "roughness": 0.52,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0.12,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "old_green_enamel": {
+      "id": "old_green_enamel",
+      "name": "Old Green Enamel",
+      "type": "principled",
+      "base_color": [
+        0.06,
+        0.11,
+        0.095
+      ],
+      "roughness": 0.48,
+      "metallic": 0.1,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "oxidized_dark_steel": {
+      "id": "oxidized_dark_steel",
+      "name": "Oxidized Dark Steel",
+      "type": "principled",
+      "base_color": [
+        0.026,
+        0.031,
+        0.03
+      ],
+      "roughness": 0.39,
+      "metallic": 0.75,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "worn_nickel": {
+      "id": "worn_nickel",
+      "name": "Worn Nickel",
+      "type": "principled",
+      "base_color": [
+        0.46,
+        0.43,
+        0.32
+      ],
+      "roughness": 0.28,
+      "metallic": 0.9,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "room_shadow": {
+      "id": "room_shadow",
+      "name": "Room Shadow",
+      "type": "principled",
+      "base_color": [
+        0.035,
+        0.034,
+        0.028
+      ],
+      "roughness": 0.85,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "valve_paint": {
+      "id": "valve_paint",
+      "name": "Valve Paint",
+      "type": "principled",
+      "base_color": [
+        0.18,
+        0.025,
+        0.016
+      ],
+      "roughness": 0.48,
+      "metallic": 0.35,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "pooled_water": {
+      "id": "pooled_water",
+      "name": "Pooled Water",
+      "type": "water",
+      "base_color": [
+        0.99,
+        1,
+        1
+      ],
+      "roughness": 0.025,
+      "metallic": 0,
+      "ior": 1.333,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {},
+      "medium": {
+        "sigma_a": [
+          0.1,
+          0.04,
+          0.02
+        ],
+        "sigma_s": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "fluorescent_diffuser": {
+      "id": "fluorescent_diffuser",
+      "name": "Fluorescent Diffuser",
+      "type": "emissive",
+      "base_color": [
+        0.85,
+        1,
+        0.8
+      ],
+      "roughness": 0.5,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {},
+      "native": {
+        "emission_strength": 2.7
+      }
+    },
+    "door_number_0_print": {
+      "id": "door_number_0_print",
+      "name": "Door Number 0 Print",
+      "type": "principled",
+      "base_color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "roughness": 0.66,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {
+        "base_color": "textures/door_number_0.png"
+      },
+      "fields": {},
+      "texture_scale": [
+        6.666666666666667,
+        -10.0
+      ],
+      "texture_offset": [
+        0,
+        1
+      ]
+    },
+    "door_number_1_print": {
+      "id": "door_number_1_print",
+      "name": "Door Number 1 Print",
+      "type": "principled",
+      "base_color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "roughness": 0.66,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {
+        "base_color": "textures/door_number_1.png"
+      },
+      "fields": {},
+      "texture_scale": [
+        6.666666666666667,
+        -10.0
+      ],
+      "texture_offset": [
+        0,
+        1
+      ]
+    },
+    "door_number_2_print": {
+      "id": "door_number_2_print",
+      "name": "Door Number 2 Print",
+      "type": "principled",
+      "base_color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "roughness": 0.66,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {
+        "base_color": "textures/door_number_2.png"
+      },
+      "fields": {},
+      "texture_scale": [
+        6.666666666666667,
+        -10.0
+      ],
+      "texture_offset": [
+        0,
+        1
+      ]
+    },
+    "electrical_notice_print": {
+      "id": "electrical_notice_print",
+      "name": "Electrical Notice Print",
+      "type": "principled",
+      "base_color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "roughness": 0.66,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {
+        "base_color": "textures/electrical_notice.png"
+      },
+      "fields": {},
+      "texture_scale": [
+        5.2631578947368425,
+        -11.76470588235294
+      ],
+      "texture_offset": [
+        0,
+        1
+      ]
+    },
+    "industrial_wall_lamp/material/0": {
+      "id": "industrial_wall_lamp/material/0",
+      "name": "industrial_wall_lamp",
+      "type": "principled",
+      "base_color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1.0,
+      "metallic": 0.0,
+      "ior": 1.5,
+      "clearcoat": 0.0,
+      "transmission": 0.0,
+      "opacity": 1.0,
+      "textures": {
+        "base_color": {
+          "path": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/textures/m0-base.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "roughness": {
+          "path": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/textures/m0-roughness.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "metallic": {
+          "path": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/textures/m0-metallic.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "normal": {
+          "path": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/textures/m0-normal.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "emission": {
+          "path": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/textures/m0-emission.exr",
+          "wrap": "repeat",
+          "filter": "bilinear",
+          "color_space": "linear"
+        }
+      },
+      "fields": {},
+      "native": {
+        "two_sided": true,
+        "clearcoat_gloss": 1.0
+      },
+      "gltf_source": {
+        "doubleSided": true,
+        "emissiveFactor": [
+          1,
+          1,
+          1
+        ],
+        "emissiveTexture": {
+          "index": 0
+        },
+        "extensions": {
+          "KHR_materials_emissive_strength": {
+            "emissiveStrength": 100
+          }
+        },
+        "name": "industrial_wall_lamp",
+        "normalTexture": {
+          "index": 1
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 2
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 3
+          }
+        }
+      },
+      "alpha_mode": "opaque",
+      "alpha_cutoff": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 100.0
+    },
+    "industrial_wall_lamp/material/1": {
+      "id": "industrial_wall_lamp/material/1",
+      "name": "industrial_wall_lamp_glass",
+      "type": "principled",
+      "base_color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1.0,
+      "metallic": 0.0,
+      "ior": 1.5,
+      "clearcoat": 0.0,
+      "transmission": 1.0,
+      "opacity": 1,
+      "textures": {
+        "base_color": {
+          "path": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/textures/m1-base.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "roughness": {
+          "path": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/textures/m1-roughness.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "metallic": {
+          "path": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/textures/m1-metallic.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "normal": {
+          "path": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/textures/m1-normal.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "opacity": {
+          "path": "assets/imports/industrial_wall_lamp-ecd618a3506e6ae8/textures/m1-opacity.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        }
+      },
+      "fields": {},
+      "native": {
+        "two_sided": true,
+        "clearcoat_gloss": 1.0
+      },
+      "gltf_source": {
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "extensions": {
+          "KHR_materials_transmission": {
+            "transmissionFactor": 1
+          }
+        },
+        "name": "industrial_wall_lamp_glass",
+        "normalTexture": {
+          "index": 4
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 5
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 6
+          }
+        }
+      },
+      "alpha_mode": "blend",
+      "alpha_cutoff": 0.5
+    },
+    "modern_arm_chair_01/material/0": {
+      "id": "modern_arm_chair_01/material/0",
+      "name": "modern_arm_chair_01_legs",
+      "type": "principled",
+      "base_color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0,
+      "ior": 1.5,
+      "clearcoat": 0.0,
+      "transmission": 0.0,
+      "opacity": 1.0,
+      "textures": {
+        "base_color": {
+          "path": "assets/imports/modern_arm_chair_01-0d6fb92690f0548a/textures/m0-base.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "roughness": {
+          "path": "assets/imports/modern_arm_chair_01-0d6fb92690f0548a/textures/m0-roughness.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "metallic": {
+          "path": "assets/imports/modern_arm_chair_01-0d6fb92690f0548a/textures/m0-metallic.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "normal": {
+          "path": "assets/imports/modern_arm_chair_01-0d6fb92690f0548a/textures/m0-normal.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        }
+      },
+      "fields": {},
+      "native": {
+        "two_sided": true,
+        "clearcoat_gloss": 1.0
+      },
+      "gltf_source": {
+        "doubleSided": true,
+        "name": "modern_arm_chair_01_legs",
+        "normalTexture": {
+          "index": 0
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          }
+        }
+      },
+      "alpha_mode": "opaque",
+      "alpha_cutoff": 0.5
+    },
+    "modern_arm_chair_01/material/1": {
+      "id": "modern_arm_chair_01/material/1",
+      "name": "modern_arm_chair_01_pillow",
+      "type": "principled",
+      "base_color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0,
+      "ior": 1.5,
+      "clearcoat": 0.0,
+      "transmission": 0.0,
+      "opacity": 1.0,
+      "textures": {
+        "base_color": {
+          "path": "assets/imports/modern_arm_chair_01-0d6fb92690f0548a/textures/m1-base.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "roughness": {
+          "path": "assets/imports/modern_arm_chair_01-0d6fb92690f0548a/textures/m1-roughness.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "metallic": {
+          "path": "assets/imports/modern_arm_chair_01-0d6fb92690f0548a/textures/m1-metallic.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        },
+        "normal": {
+          "path": "assets/imports/modern_arm_chair_01-0d6fb92690f0548a/textures/m1-normal.png",
+          "wrap": "repeat",
+          "filter": "bilinear"
+        }
+      },
+      "fields": {},
+      "native": {
+        "two_sided": true,
+        "clearcoat_gloss": 1.0
+      },
+      "gltf_source": {
+        "doubleSided": true,
+        "name": "modern_arm_chair_01_pillow",
+        "normalTexture": {
+          "index": 3
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 4
+          },
+          "metallicRoughnessTexture": {
+            "index": 5
+          }
+        }
+      },
+      "alpha_mode": "opaque",
+      "alpha_cutoff": 0.5
+    },
+    "end_wayfinding_print": {
+      "id": "end_wayfinding_print",
+      "name": "End Wayfinding Print",
+      "type": "principled",
+      "base_color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "roughness": 0.66,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {
+        "base_color": "textures/end_wayfinding.png"
+      },
+      "fields": {},
+      "texture_scale": [
+        1.25,
+        -7.142857142857142
+      ],
+      "texture_offset": [
+        0,
+        1
+      ]
+    }
+  },
+  "lights": [
+    {
+      "id": "rear_sky_aperture",
+      "name": "Rear Sky Aperture",
+      "type": "area",
+      "position": [
+        0.1,
+        6.67,
+        1.9
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "color": [
+        0.7,
+        0.82,
+        1
+      ],
+      "intensity": 9,
+      "size": [
+        2.0,
+        1.64
+      ],
+      "enabled": true
+    },
+    {
+      "id": "side_sky_aperture",
+      "name": "Side Sky Aperture",
+      "type": "area",
+      "position": [
+        -1.76,
+        -0.5,
+        1.85
+      ],
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "color": [
+        0.79,
+        0.87,
+        1
+      ],
+      "intensity": 5.0,
+      "size": [
+        1.72,
+        1.77
+      ],
+      "enabled": true
+    },
+    {
+      "id": "camera_side_bounce",
+      "name": "Camera Side Bounce",
+      "type": "area",
+      "position": [
+        -0.35,
+        -6.2,
+        2.2
+      ],
+      "rotation": [
+        98.24648953433288,
+        0,
+        176.7689900996318
+      ],
+      "color": [
+        0.68,
+        0.79,
+        1
+      ],
+      "intensity": 0.45,
+      "size": [
+        1.7,
+        1.3
+      ],
+      "enabled": true
+    }
+  ],
+  "environment": {
+    "type": "envmap",
+    "path": "../../assets/library/hdris/blue_lagoon/blue_lagoon_2k.exr",
+    "strength": 0.18,
+    "rotation_z": 45
+  },
+  "camera": {
+    "position": [
+      0.32,
+      -5.85,
+      1.6
+    ],
+    "target": [
+      -0.1,
+      5.4,
+      1.42
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 67,
+    "near_clip": 0.02,
+    "far_clip": 1000,
+    "aperture_radius": 0,
+    "focus_distance": 10,
+    "exposure": 0.25,
+    "profile": "bodycam",
+    "distortion": 0.035,
+    "chromatic_aberration": 0.0008,
+    "grain": 0.0025,
+    "shutter": 0
+  },
+  "render": {
+    "width": 960,
+    "height": 540,
+    "spp": 32,
+    "seed": 1,
+    "max_depth": 12,
+    "integrator": "volpath",
+    "denoise": true,
+    "batch_spp": 8,
+    "tile_size": 256
+  },
+  "timeline": {
+    "duration": 15,
+    "fps": 30,
+    "time": 0,
+    "tracks": [
+      {
+        "target": "camera",
+        "property": "position",
+        "interpolation": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": [
+              0.32,
+              -5.85,
+              1.6
+            ]
+          },
+          {
+            "time": 7.5,
+            "value": [
+              -0.1,
+              -4.25,
+              1.56
+            ]
+          },
+          {
+            "time": 15,
+            "value": [
+              0.22,
+              -2.75,
+              1.61
+            ]
+          }
+        ]
+      },
+      {
+        "target": "camera",
+        "property": "target",
+        "interpolation": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": [
+              -0.1,
+              5.4,
+              1.42
+            ]
+          },
+          {
+            "time": 7.5,
+            "value": [
+              0.3,
+              4.6,
+              1.45
+            ]
+          },
+          {
+            "time": 15,
+            "value": [
+              -0.1,
+              4.4,
+              1.53
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "assets": [
+    {
+      "id": "blue_plaster_weathered",
+      "name": "Blue Plaster Weathered",
+      "license": "CC0-1.0",
+      "source_url": "https://polyhaven.com/a/blue_plaster_weathered",
+      "kind": "pbr_material",
+      "files": [
+        {
+          "path": "../../assets/library/textures/blue_plaster_weathered/blue_plaster_weathered_diff_4k.jpg",
+          "sha256": "68f30e84092348293d59f4650fca4dec13e1a5d7679f13948acea4ec1286590c"
+        },
+        {
+          "path": "../../assets/library/textures/blue_plaster_weathered/blue_plaster_weathered_nor_gl_4k.exr",
+          "sha256": "7ad02f09f47e04090c54a6230c9a947209a0d2054c2863372c4814d67e789130"
+        },
+        {
+          "path": "../../assets/library/textures/blue_plaster_weathered/blue_plaster_weathered_rough_4k.exr",
+          "sha256": "fa040a4f693431471fadbdb6efa70f1edfb05c560a37d5e544e0c13d5cdd8bd6"
+        },
+        {
+          "path": "../../assets/library/textures/blue_plaster_weathered/blue_plaster_weathered_disp_4k.exr",
+          "sha256": "ee8eb2be0838d3f9d26c66a0b95419620a8fe3df61a54f18650ed3ffe096ed5f"
+        }
+      ]
+    },
+    {
+      "id": "chipped_concrete",
+      "name": "Chipped Concrete",
+      "license": "CC0-1.0",
+      "source_url": "https://polyhaven.com/a/chipped_concrete",
+      "kind": "pbr_material",
+      "files": [
+        {
+          "path": "../../assets/library/textures/chipped_concrete/chipped_concrete_diff_4k.jpg",
+          "sha256": "03ab39aa89029b766d6147ee4fdfe54484a72c7f4742e60ba1a6da6c5bcb769c"
+        },
+        {
+          "path": "../../assets/library/textures/chipped_concrete/chipped_concrete_nor_gl_4k.exr",
+          "sha256": "b816f81f57ece87102eb981ef4452cddbaa4121817aaebd2a2bcb426000b4a72"
+        },
+        {
+          "path": "../../assets/library/textures/chipped_concrete/chipped_concrete_rough_4k.exr",
+          "sha256": "8b175e91d5b35186579dfc4503b692843ccf9b4ec5789b96a6a9f68f41349efc"
+        },
+        {
+          "path": "../../assets/library/textures/chipped_concrete/chipped_concrete_disp_4k.exr",
+          "sha256": "00083a015d2a7ecb0c3e183c6221263247b9699b7b4478003201ad40a055c959"
+        }
+      ]
+    },
+    {
+      "id": "wood_floor_worn",
+      "name": "Wood Floor Worn",
+      "license": "CC0-1.0",
+      "source_url": "https://polyhaven.com/a/wood_floor_worn",
+      "kind": "pbr_material",
+      "files": [
+        {
+          "path": "../../assets/library/textures/wood_floor_worn/wood_floor_worn_diff_4k.jpg",
+          "sha256": "75825ed92e497e6ecc7a16ad415fae11819989798533284cd05f1b112edc9ef2"
+        },
+        {
+          "path": "../../assets/library/textures/wood_floor_worn/wood_floor_worn_nor_gl_4k.exr",
+          "sha256": "ab5dc5b655cfb572ef12de5320eaecd99b97b786765d1e374a96792216de63f2"
+        },
+        {
+          "path": "../../assets/library/textures/wood_floor_worn/wood_floor_worn_rough_4k.exr",
+          "sha256": "da5326514025a78774856de75f67ff7a06d8e4af2b8d88e2912fa94757bb1a66"
+        },
+        {
+          "path": "../../assets/library/textures/wood_floor_worn/wood_floor_worn_disp_4k.exr",
+          "sha256": "37cf8e343cebe9ed14d47e926825594ace8980e121d7be2e7fe884f967dc2d36"
+        }
+      ]
+    },
+    {
+      "id": "rusty_metal",
+      "name": "Rusty Metal",
+      "license": "CC0-1.0",
+      "source_url": "https://polyhaven.com/a/rusty_metal",
+      "kind": "pbr_material",
+      "files": [
+        {
+          "path": "../../assets/library/textures/rusty_metal/rusty_metal_diff_2k.jpg",
+          "sha256": "4971f98ec43391b57f86016e8e9f1afdb6d730ed8057b0a5002138d135bceeae"
+        },
+        {
+          "path": "../../assets/library/textures/rusty_metal/rusty_metal_nor_gl_2k.exr",
+          "sha256": "750bca86e99562e63040b7ba6637f78afe68f4ac0895cdd66359271a3afbe29a"
+        },
+        {
+          "path": "../../assets/library/textures/rusty_metal/rusty_metal_rough_2k.exr",
+          "sha256": "f347522ae69079e758d6cfebc43ad0b80e15a699979ff69a45c4f23c849ae1ba"
+        },
+        {
+          "path": "../../assets/library/textures/rusty_metal/rusty_metal_disp_2k.exr",
+          "sha256": "eeb37fc2ef568a7844cdbfc4b50340c17d2df1a7296e9aaf7208e580208ecc4a"
+        }
+      ]
+    },
+    {
+      "id": "industrial_wall_lamp",
+      "name": "Industrial Wall Lamp",
+      "license": "CC0-1.0",
+      "source_url": "https://polyhaven.com/a/industrial_wall_lamp",
+      "kind": "model",
+      "files": [
+        {
+          "path": "../../assets/library/models/industrial_wall_lamp/industrial_wall_lamp_2k.gltf",
+          "sha256": "8cddb3fdef56cfe8cdaa0d727933ca92b8084d2a53fc05941099e3654b5bd742"
+        },
+        {
+          "path": "../../assets/library/models/industrial_wall_lamp/textures/industrial_wall_lamp_emissive_2k.jpg",
+          "sha256": "3fa68f08cd29367d4075c7fd52679d36a9f104bd49072cd4731214e85e246846"
+        },
+        {
+          "path": "../../assets/library/models/industrial_wall_lamp/textures/industrial_wall_lamp_nor_gl_2k.jpg",
+          "sha256": "6e720b06e39bc5bb307322146f68f775f8020140fa94f59e7d954d414ac3c3ad"
+        },
+        {
+          "path": "../../assets/library/models/industrial_wall_lamp/textures/industrial_wall_lamp_diff_2k.jpg",
+          "sha256": "96021a7cfe4c1f575ea2fa94049ee0e88d21565353a75895e73cd569c940ea49"
+        },
+        {
+          "path": "../../assets/library/models/industrial_wall_lamp/textures/industrial_wall_lamp_arm_2k.jpg",
+          "sha256": "425fac478959a6c749826faca4e3aaabe9638a6c3af478383596f4a11df4cdf2"
+        },
+        {
+          "path": "../../assets/library/models/industrial_wall_lamp/textures/industrial_wall_lamp_glass_nor_gl_2k.jpg",
+          "sha256": "4ea7997403abcf2ad389eb3aa87cb5fac94a0c5378aada47a4b5184071b2064f"
+        },
+        {
+          "path": "../../assets/library/models/industrial_wall_lamp/textures/industrial_wall_lamp_glass_diff_2k.jpg",
+          "sha256": "7a3684b068b597ecca9ef006db0063ce7011ffaed4c4b01636be688abbd4c183"
+        },
+        {
+          "path": "../../assets/library/models/industrial_wall_lamp/textures/industrial_wall_lamp_glass_arm_2k.jpg",
+          "sha256": "917155e113d6669ef2c3a17763230016a5ac7c03372eb7c8cd3be7de19d674c2"
+        },
+        {
+          "path": "../../assets/library/models/industrial_wall_lamp/industrial_wall_lamp.bin",
+          "sha256": "d0a6a08b5e2e83ff8d6eb61bb5daa74654b4ff8d9c634348c87f83dbda4837a2"
+        }
+      ]
+    },
+    {
+      "id": "modern_arm_chair_01",
+      "name": "Modern Arm Chair 01",
+      "license": "CC0-1.0",
+      "source_url": "https://polyhaven.com/a/modern_arm_chair_01",
+      "kind": "model",
+      "files": [
+        {
+          "path": "../../assets/library/models/modern_arm_chair_01/modern_arm_chair_01_2k.gltf",
+          "sha256": "eb971ed98af1ce3d4cc93a058ceee5c31dbd185f99aa3d86938d366820943414"
+        },
+        {
+          "path": "../../assets/library/models/modern_arm_chair_01/textures/modern_arm_chair_01_pillow_diff_2k.jpg",
+          "sha256": "20a8b41bd14552643c1355587ec1198cb8c5f1f7dea50dc71dbb0f6a826adfc1"
+        },
+        {
+          "path": "../../assets/library/models/modern_arm_chair_01/textures/modern_arm_chair_01_pillow_nor_gl_2k.jpg",
+          "sha256": "dfd11d444ba0a6c1a16304f91c10ef2a2a525180f6a46ca57c2d55c196ff39de"
+        },
+        {
+          "path": "../../assets/library/models/modern_arm_chair_01/modern_arm_chair_01.bin",
+          "sha256": "8755f2f498c0bb165660379d1b045465751c16bbeaf553c8dd76bb14c16d1ff6"
+        },
+        {
+          "path": "../../assets/library/models/modern_arm_chair_01/textures/modern_arm_chair_01_legs_diff_2k.jpg",
+          "sha256": "a3a289f3265d77e120e81aebdd9107b612609b077190e842389b5cd32bbf9a3d"
+        },
+        {
+          "path": "../../assets/library/models/modern_arm_chair_01/textures/modern_arm_chair_01_legs_arm_2k.jpg",
+          "sha256": "38a2b11cdfb18aeed9804fee38de93d8fd856f53ad9448ee877833ba25643f15"
+        },
+        {
+          "path": "../../assets/library/models/modern_arm_chair_01/textures/modern_arm_chair_01_legs_nor_gl_2k.jpg",
+          "sha256": "5a57c6b8de10b79d7d2b5540bcb864f4c3c0b4f81c6ef2c5f61470e88620c4a7"
+        },
+        {
+          "path": "../../assets/library/models/modern_arm_chair_01/textures/modern_arm_chair_01_pillow_arm_2k.jpg",
+          "sha256": "3c98a68f8d4d9045082d1af97994ff564dc4f8378814bea717d9862edf5dae22"
+        }
+      ]
+    },
+    {
+      "id": "blue_lagoon",
+      "name": "Blue Lagoon",
+      "license": "CC0-1.0",
+      "source_url": "https://polyhaven.com/a/blue_lagoon",
+      "kind": "environment",
+      "files": [
+        {
+          "path": "../../assets/library/hdris/blue_lagoon/blue_lagoon_2k.exr",
+          "sha256": "14ab8ee357b4e0f20b3c6df092e36725d6e03bdd1b353787fb344a0e2878044e"
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "selection": [],
+  "exports": {
+    "image_width": 3840,
+    "image_height": 2160,
+    "image_spp": 256,
+    "fps": 30,
+    "duration": 15
+  },
+  "annotations": [
+    {
+      "id": "inspection_views",
+      "views": [
+        {
+          "name": "Corridor entry",
+          "position": [
+            0.32,
+            -5.85,
+            1.6
+          ],
+          "target": [
+            -0.1,
+            5.4,
+            1.42
+          ],
+          "fov": 67
+        },
+        {
+          "name": "Reverse from rear window",
+          "position": [
+            -0.15,
+            5.8,
+            1.65
+          ],
+          "target": [
+            0.1,
+            -4.5,
+            1.4
+          ],
+          "fov": 62
+        },
+        {
+          "name": "Side daylight and wall",
+          "position": [
+            1.2,
+            -2.8,
+            1.55
+          ],
+          "target": [
+            -1.45,
+            -0.2,
+            1.5
+          ],
+          "fov": 55
+        },
+        {
+          "name": "Doors and transoms",
+          "position": [
+            -1.1,
+            -1.8,
+            1.5
+          ],
+          "target": [
+            1.45,
+            1.0,
+            1.4
+          ],
+          "fov": 50
+        },
+        {
+          "name": "Wet floor reflection",
+          "position": [
+            -0.55,
+            -3.5,
+            0.35
+          ],
+          "target": [
+            0.2,
+            4.5,
+            0.8
+          ],
+          "fov": 62
+        },
+        {
+          "name": "Rear chair and window",
+          "position": [
+            -1.1,
+            3.6,
+            1.5
+          ],
+          "target": [
+            0.65,
+            5.5,
+            1.2
+          ],
+          "fov": 55
+        }
+      ],
+      "closeups": [
+        {
+          "name": "Peeling plaster at metric scale",
+          "position": [
+            -0.72,
+            -2.4,
+            1.1
+          ],
+          "target": [
+            -1.49,
+            -2.0,
+            1.0
+          ],
+          "fov": 38
+        },
+        {
+          "name": "Rust valve hardware",
+          "position": [
+            -0.54,
+            1.9,
+            1.52
+          ],
+          "target": [
+            -1.17,
+            2.4,
+            1.45
+          ],
+          "fov": 38
+        }
+      ],
+      "intent": "Derelict institutional service corridor. Physical wall openings, wetness-linked material fields, geometric paint relief, actual imported chair and lamp, narrow daylight and visible scale cues."
+    },
+    {
+      "id": "scene_intent",
+      "kind": "scene_specification",
+      "text": "Editable real 3D source, physical materials, offline licensed assets, native CPU rendering. No reference image is used as the scene."
+    }
+  ]
+}

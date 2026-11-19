@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Imaginery Studio: thiết kế thử nghiệm photoreal</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:#f3f1eb;color:#202b35;font-family:Arial,"DejaVu Sans",sans-serif;font-size:17px;line-height:1.75}a{color:#126c69;text-underline-offset:3px;overflow-wrap:anywhere}a:hover{color:#0b4140}p{margin:0 0 18px}h1,h2,h3{line-height:1.25;letter-spacing:-.025em}h2{font-size:31px;margin:8px 0 24px}h3{font-size:21px;margin:30px 0 12px}ul,ol{padding-left:24px;margin:12px 0 24px}li{margin:10px 0}b{font-weight:700}.hero{max-width:1220px;margin:0 auto;padding:76px 72px 52px;background:#152b38;color:#fff}.eyebrow{font-size:12px;font-weight:bold;letter-spacing:.15em;color:#9ed3c7}.hero h1{font-size:58px;margin:22px 0}.hero h1 span{font-size:43px;color:#d2e8df}.lead{max-width:840px;font-size:21px;line-height:1.6}.status{font-size:14px;max-width:870px;color:#c4d2d8}.facts{display:flex;gap:60px;padding-top:26px;border-top:1px solid #48606d;margin-top:30px}.facts div{display:flex;gap:14px;align-items:center}.facts b{font-size:34px;color:#a8d6c5}.facts span{font-size:14px;max-width:130px;line-height:1.5}nav{max-width:1220px;margin:auto;background:#fff;padding:20px 40px;display:flex;flex-wrap:wrap;gap:10px 20px;border-bottom:1px solid #d4dad7}nav a{font-size:13px;font-weight:bold;text-decoration:none}main{max-width:1220px;margin:0 auto;background:#fff}section{padding:54px 72px;border-bottom:1px solid #dee3df}section>p,section>h2,section>h3,section>ul,section>ol,section>.callout,section>.milestone{max-width:1000px}.section-no{font-size:12px;font-weight:bold;letter-spacing:.12em;color:#487c73;margin-bottom:12px}.callout{background:#edf5f0;border-left:4px solid #3b8876;padding:24px 28px;margin:28px 0}.milestone{border-left:2px solid #8bb5a7;margin:0 0 24px;padding:4px 0 1px 24px}.milestone>b{font-size:20px}.milestone p{margin:10px 0 10px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:28px}.ref-card{margin:0;border:1px solid #d6ded8;border-radius:7px;overflow:hidden;background:#fbfcfa}.ref-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.ref-card figcaption{padding:20px}.ref-card h3{font-size:19px;margin:4px 0 9px}.ref-card p{font-size:14px;line-height:1.7}.ref-card .caption-source{font-size:11px;color:#667470;overflow-wrap:anywhere}.ref-card .implication{padding-top:12px;border-top:1px solid #dce4de}.ref-card a{font-size:12px}.ref-no{font-size:12px;letter-spacing:.1em;font-weight:bold;color:#568777}.sources{font-size:14px;line-height:1.8;list-style:none;padding-left:0}.sources li{padding:12px 0;border-bottom:1px solid #edf0eb}footer{max-width:1220px;margin:auto;padding:28px 72px;background:#152b38;color:#c4d2d8;font-size:12px;display:flex;justify-content:space-between;gap:24px}footer a{color:#c3e6dc}@media(max-width:760px){.hero{padding:42px 24px}.hero h1{font-size:42px}.hero h1 span{font-size:30px}.lead{font-size:18px}.facts{gap:16px;flex-wrap:wrap}.facts div{gap:9px}.facts b{font-size:28px}.facts span{font-size:12px;max-width:100px}nav{padding:18px 24px}section{padding:38px 24px}h2{font-size:26px}.gallery{grid-template-columns:1fr}.callout{padding:18px 20px}body{font-size:16px}footer{padding:24px;display:block}footer a{display:block;margin-top:12px}}@media print{body{background:white;font-size:11pt}nav{display:none}.hero{background:white;color:#152b38;padding:20px}.hero h1 span,.eyebrow,.status,.facts b{color:#152b38}.hero h1{font-size:30pt}.hero h1 span{font-size:24pt}section{padding:25px 20px;break-inside:auto}.ref-card{break-inside:avoid}.gallery{gap:15px}footer{background:white;color:#152b38}a{color:inherit}.milestone{break-inside:avoid}}
+</style></head><body><aside style="padding:16px;border:1px solid #999;margin:16px">Bản đọc trên GitHub: 20 ảnh tham khảo nhúng được thay bằng liên kết nguồn. Văn bản và các liên kết gốc được giữ; đây không phải bản baseline nguyên byte. Bản gốc nằm trong gói tài liệu phát hành, với hash ghi tại governance/baseline/source-lock.json.</aside>
+<header class="hero" id="top">
+  <div class="eyebrow">BẢN THIẾT KẾ THỬ NGHIỆM · 19/11/2026</div>
+  <h1>Imaginery Studio<br><span>Thử nghiệm 3D chân thực</span></h1>
+  <p class="lead">Một studio native dùng bộ tạo hình của Ink Studio, các cơ chế thao tác và quan sát của Imaginery v1.5, cùng renderer và thư viện vật liệu đã có mã nguồn.</p>
+  <p class="status">Trạng thái: đã đọc thiết kế và mã nguồn, đã xem bộ 20 ảnh tham chiếu. Chưa triển khai, build hoặc đo chất lượng của studio đề xuất.</p>
+  <div class="facts"><div><b>20</b><span>ảnh tham chiếu chính</span></div><div><b>1</b><span>renderer cho viewport và xuất hình</span></div><div><b>6</b><span>mốc triển khai có sản phẩm kiểm tra</span></div></div>
+</header>
+<nav aria-label="Mục lục"><a href="#decision">Hướng chốt</a><a href="#visual">Chất lượng đích</a><a href="#reuse">Phần tận dụng</a><a href="#architecture">Cách chạy</a><a href="#algorithms">Lõi tạo hình</a><a href="#ai">AI làm việc</a><a href="#product">Studio hoàn chỉnh</a><a href="#build">Trình tự xây</a><a href="#experiment">Kiểm thí nghiệm</a><a href="#references">20 ảnh</a><a href="#sources">Nguồn</a></nav>
+<main>
+<section id="decision">
+  <div class="section-no">01 / HƯỚNG CHỐT</div><h2>Chọn một studio nhỏ về số phân hệ, giữ mục tiêu hình ảnh cao</h2>
+  <p>Hướng được chọn là ứng dụng desktop Windows: C++ cho cửa sổ, renderer và dữ liệu GPU; Node.js chạy các recipe JavaScript của Ink; một nguồn dự án chung giữ đối tượng, hình học, vật liệu, camera và lịch sử sửa. Renderer chính dựa trên NVIDIA RTXPT. Thư viện Adobe OpenPBR BSDF cung cấp mã vật liệu để tích hợp thêm. Đây là thiết kế có đường triển khai cụ thể từ các repository đã kiểm tra. [S1, S4, S6]</p>
+  <p>Mục tiêu là AI tạo và chỉnh asset, kiến trúc và môi trường 3D có thể nhìn từ nhiều phía, đi vào, đổi ánh sáng và xuất ảnh/phim. Bodycam và GTA VI cung cấp mức tham chiếu về tỷ lệ, bề mặt, ánh sáng, vật liệu và camera. Thí nghiệm sẽ đo chất lượng trên các cảnh độc lập có đủ loại bề mặt; không cần triển khai quy mô thế giới và toàn bộ hệ gameplay của những trò chơi đó để kiểm tra ý tưởng tạo hình.</p>
+  <p>Giả định máy đích là Windows và RTX 4090 24 GB theo bối cảnh Imaginery. Bản chạy được đóng gói thành một ứng dụng cùng Node worker, shader và dữ liệu cần thiết. Người dùng mở dự án, nhập yêu cầu hoặc sửa trực tiếp trong studio. Máy đích chưa được kiểm tra trong lượt thiết kế này.</p>
+  <div class="callout"><b>Đóng góp cần kiểm chứng:</b> AI điều khiển hình học và vật liệu ở cấp đối tượng, bề mặt và quan hệ; các thuật toán thực hiện việc tạo chi tiết, dựng hình và trả lại quan sát. Độ chân thực của renderer và mức cải thiện năng lực AI là hai kết quả đều được đo.</div>
+</section>
+
+<section id="visual">
+  <div class="section-no">02 / CHẤT LƯỢNG ĐÍCH</div><h2>Những yêu cầu rút ra từ 20 ảnh</h2>
+  <p>Bộ tham chiếu gồm 10 ảnh GTA VI từ trang Rockstar, 8 ảnh Bodycam từ gallery Steam chính thức và 2 ảnh Electric Dreams từ Epic. Mỗi ảnh có ghi nhận và hệ quả kỹ thuật ở phần cuối tài liệu. Các nhận xét dưới đây là phân tích trực tiếp hình ảnh, không phải tuyên bố về thuật toán nội bộ của các trò chơi. [R1, R2, R3]</p>
+  <h3>Hình học phải chịu được camera đến gần</h3>
+  <p>Gờ cửa, cạnh bàn, khe ghép, bề dày kính, lan can, mép bê tông vỡ và mặt cắt đất cần tồn tại trong hình học khi chúng tạo đường biên, parallax hoặc bóng. Mục tiêu thiết kế là sai khác đường biên dưới 0,5 pixel ở các camera nghiệm thu 4K so với bản geometry đủ chi tiết. Đây là ngưỡng phải đo trên output, không phải đặc tính tự có của mesher.</p>
+  <h3>Bề mặt cần các lớp chi tiết có cùng nguyên nhân</h3>
+  <p>Vết sơn bong có biên, độ dày, lớp nền lộ ra và thay đổi độ nhám ở cùng vị trí. Vệt nước đi theo hướng chảy và chỗ tụ; bụi chịu ảnh hưởng của hốc, hướng bề mặt và nơi bị che. Vân gỗ, cỡ hạt bê tông và kích thước gạch được khai theo đơn vị thực, giữ nguyên khi vật thể hoặc mesh đổi mật độ.</p>
+  <h3>Vật liệu phải phân biệt được dưới nhiều hướng sáng</h3>
+  <p>Bộ thử gồm bê tông, gỗ, kim loại, sơn có lớp phủ, cao su, kính có chiều dày, nước, lá, vải và da. Các ảnh xe, trang sức và nhân vật cho thấy cần thêm coat, fuzz, anisotropy và truyền sáng dưới bề mặt. Tóc và hình dạng khuôn mặt còn phụ thuộc asset, hình học và chuyển động tương ứng; bộ shader bề mặt không tự sinh ra chúng.</p>
+  <h3>Ánh sáng phải phản ứng với thay đổi cảnh</h3>
+  <p>Cần nguồn sáng trực tiếp và gián tiếp, bề mặt phát sáng, phản xạ ngoài màn hình, khúc xạ và thể tích khi cảnh sử dụng chúng. Thử đóng cửa, tắt biển hiệu, đổi hướng nắng và chuyển tường khô thành ướt phải làm thay đổi đúng ánh sáng và phản xạ.</p>
+  <h3>Camera và sự ổn định theo thời gian cùng tham gia chất lượng</h3>
+  <p>Studio có camera trung tính để kiểm hình học, vật liệu và ánh sáng; có profile bodycam với méo ống kính, exposure, shutter, quang sai và chuyển động gắn thân. Mỗi cảnh được xem ở cả hai profile. Chi tiết lá, dây, cạnh kim loại và phản xạ cần được xem trong chuỗi chuyển động, vì ảnh tĩnh không cho thấy ghosting, nhấp nháy hoặc mất chi tiết do khử nhiễu.</p>
+</section>
+
+<section id="reuse">
+  <div class="section-no">03 / TẬN DỤNG MÃ CÓ SẴN</div><h2>Giữ phần tạo và sửa thế giới của Ink</h2>
+  <p>Ink được cố định tại commit 14f79c2d062b101fe5f8f69db46ae7f71b801d4a. Những module dưới đây đã được đọc trong nguồn; việc tích hợp và chạy chúng trong studio mới vẫn là công việc triển khai. [S1, S2]</p>
+  <ul>
+    <li><b>Document và thao tác:</b> p23-authoring-document giữ ID, seed, tham số, overrides, transaction và undo/redo. Đây là nền cho việc sửa một phần và giữ sửa tay qua lần regenerate.</li>
+    <li><b>Quan hệ không gian và cập nhật:</b> p24-authoring-context có query, bounds, raycast và surface anchor; p26-procedural-chunks có dirty dependency, job cancellation và publish patch.</li>
+    <li><b>Tạo hình:</b> các bộ curve, profile, sweep, fit, clip, terrain, vegetation, room và SDF/CSG cung cấp phép tạo hình bằng code.</li>
+    <li><b>Nguồn trước khi bake:</b> modelSource và pz-export-model giữ đường từ nguồn SDF sang mesh, part và material; baker có thể xuất các kênh PBR cho asset procedural.</li>
+    <li><b>Thuộc tính và recipe:</b> paq-node-graph và pap-attribute-domains hỗ trợ graph có seed/cache và chuyển thuộc tính giữa các biểu diễn. Adapter mới phải giữ ý nghĩa và sai số của phép chuyển.</li>
+  </ul>
+  <p>Đường nhập portable của Ink phục vụ pixel art: p91 giới hạn 3.072 vertex, 3.072 triangle và file GLB khoảng 1 MB; p92 giới hạn cạnh texture 128 pixel và hạ ảnh bằng lấy mẫu nearest. Studio mới dùng loader native giữ mesh và texture gốc, kiểm từng extension mà asset thử nghiệm sử dụng; extension còn thiếu có nhiệm vụ tích hợp cụ thể. Đường xuất mesh từ source vẫn tận dụng được. [S3]</p>
+  <p>Renderer pixel, palette resolve và ánh sáng đã bake của Ink thuộc nhánh phong cách cũ. Nhánh photoreal lấy hình học nguồn và kênh vật liệu trước các bước đó. README cũng ghi host phải cung cấp editor UI; vì vậy giao diện studio được phát triển trên shell native của renderer được chọn. [S1, S2]</p>
+  <h3>Imaginery v1.5 cung cấp những cơ chế nào</h3>
+  <p>Áp dụng sáu phần: nguồn cảnh có identity và đơn vị; Field và SurfaceDomain; nhiều đầu ra từ một nguồn; edit có revision và dependency; frame/ROI/AOV gắn đúng source; vòng quan sát, sửa và render lại. V1.5 đã mô tả các cơ chế này, vì vậy đây là hiện thực một phạm vi của thiết kế vào studio thử nghiệm. Các HTML được cung cấp không phải một SDK renderer hoàn chỉnh để cài vào. [F1, F2, F3]</p>
+</section>
+
+<section id="architecture">
+  <div class="section-no">04 / CÁCH ỨNG DỤNG CHẠY</div><h2>Một nguồn cảnh, một renderer native</h2>
+  <h3>Ứng dụng chính</h3>
+  <p>Fork RTXPT v1.9.0 tại commit 303b408ab81790a5051abd7573830b7a4112eb8e, dùng DirectX 12. Tận dụng cửa sổ, Dear ImGui, đường tải scene, camera, GPU resources và capture. RTXPT đã có chế độ tương tác và reference, glTF, ánh sáng môi trường/đèn/emissive, cùng các tích hợp khử nhiễu và lấy mẫu ánh sáng. [S4]</p>
+  <p>Ứng dụng mở thêm hierarchy, inspector, assets, materials, references, timeline và bảng công việc AI. Viewport hiển thị trực tiếp kết quả GPU của renderer này. Nhờ vậy chọn vật, khoanh vùng và xuất ảnh dùng chung camera và dữ liệu vật liệu.</p>
+  <h3>Một tiến trình authoring và các job nền</h3>
+  <p>Node worker chạy Ink và giữ project document. Native UI và AI đều gửi lệnh vào cùng một command service. JSON chỉ dùng cho lệnh và metadata. Mesh, texture và cache truyền bằng file/buffer nhị phân có kích thước, hash, layout, source revision và part ID; sau lần upload đầu chỉ cập nhật phần đổi. Callback JavaScript được thực thi lúc xây hoặc bake asset; shading theo từng ray chạy native/GPU.</p>
+  <p>Project lưu recipe, asset gốc, các kênh vật liệu, quan hệ, camera, seed, lịch sử và cấu hình render. Một coordinator local ghi source; native renderer tiêu thụ snapshot. Save thực hiện nguyên tử, giữ journal và Undo/Redo. Kết quả job cũ hoàn thành muộn được giữ ngoài revision hiện hành.</p>
+  <h3>Bốn loại thay đổi đi theo bốn đường cập nhật</h3>
+  <ul>
+    <li>Transform cập nhật instance và cấu trúc tăng tốc cấp scene.</li>
+    <li>Material cập nhật dữ liệu shading; thay emission hoặc alpha cập nhật thêm cấu trúc ánh sáng/visibility liên quan.</li>
+    <li>Deformation cập nhật vertex, normal, motion và cấu trúc tăng tốc còn tương thích.</li>
+    <li>Topology dựng lại part bị đổi, buffer, cấu trúc tăng tốc và collider tương ứng.</li>
+  </ul>
+  <p>Frame mang revision mới chỉ được công bố sau khi dữ liệu của revision đó sẵn sàng. Với edit nhảy trạng thái trong editor, bản đầu reset radiance cache và lịch sử khử nhiễu khi đổi vật liệu, nguồn sáng, topology, transform, pose hoặc deformation; seek và camera cut cũng xử lý history tương ứng. Chuyển động liên tục theo timeline giữ previous transform, motion vector và đường cập nhật cache đã kiểm. Tối ưu reset cục bộ chỉ được thêm sau khi chứng minh không giữ bóng hoặc phản xạ cũ. [F1, S5]</p>
+  <h3>Đường vật liệu cần tích hợp</h3>
+  <p>Chọn Adobe openpbr-bsdf tại commit c91aad1d1ce1693e803f039d7c92c2965c4eb013 làm nguồn BSDF. Viết adapter giữa MaterialIR, resolved inputs và eval/sample/pdf của thư viện; thêm phần emission, medium, alpha và dữ liệu hướng dẫn denoiser ở host. [S6]</p>
+  <p>Đường triển khai là lớp tương thích HLSL dựa trên interop Slang của Adobe, được compile và kiểm ngay ở mốc đầu. RTXPT hiện dùng HLSL/DXC; thư viện không phải một checkbox đã tích hợp. Nếu đường interop cần điều chỉnh compiler, quyết định đó được chốt bằng shader material chạy thật trước khi mở rộng UI. Kiểm độc lập gồm furnace, diffuse, coat, kim loại anisotropic, fuzz, kính và môi trường tán xạ. Skin/SSS được nối bằng volume transport phù hợp thay vì chỉ đổi màu diffuse.</p>
+  <p>MaterialIR giữ đủ tham số và nguồn field trong project. GLB xuất geometry cùng các extension mà consumer hỗ trợ; material/recipe đầy đủ được giữ trong project package. Mở lại bằng studio phải khôi phục đúng vật liệu, kể cả những thành phần không có ánh xạ glTF tiêu chuẩn.</p>
+</section>
+
+<section id="algorithms">
+  <div class="section-no">05 / PHẦN THUẬT TOÁN TẠO CHẤT LƯỢNG</div><h2>AI đưa ra quyết định ở cấp cao, chương trình tạo chi tiết</h2>
+  <h3>Hình học kết hợp, giữ nguồn có thể sửa</h3>
+  <p>Nhà, tường, cửa, bậc và khung dùng profile, extrusion, sweep, fitted mesh và Boolean theo từng part. Đá, vùng vỡ, hình hữu cơ và khối nặn dùng SDF ở miền giới hạn. Asset scan giữ mesh nguồn; chỉ chuyển biểu diễn khi phép sửa thực sự cần. Quyết định này tận dụng đúng các generator đang có và giữ chi phí meshing cục bộ.</p>
+  <p>Mesher của Ink có giới hạn grid và ngân sách mẫu. Studio chọn mật độ theo kích thước part và góc quan sát, kiểm đường biên, normal và bề mặt sau xuất. Job thiếu ngân sách được báo là chưa hoàn thành ở chất lượng yêu cầu. Mật độ thực được lưu trong artifact. Những chi tiết lặp như bu lông, ngói, lá và thanh lan can dùng instance có biến thể theo seed. [S2]</p>
+  <h3>Chi tiết theo ba thang kích thước</h3>
+  <p>Thang lớn quyết định silhouette, công năng và tỷ lệ: hình phòng, độ dày tường, nếp gấp lớn, thân cây. Thang trung tạo khe, gờ, sứt mẻ, viên đá, rễ và các lớp chồng lên nhau. Thang nhỏ tạo vân, lỗ rỗng, độ nhám và sợi. Geometry, displacement và texture/normal được phân công theo tác động lên silhouette, parallax, shadow và footprint thực tại camera.</p>
+  <p>Đổi LOD chỉ thay biểu diễn dẫn xuất. Tọa độ vật liệu, seed, part và anchor nằm ở SurfaceDomain trước tessellation. Vết nứt và vết ẩm giữ cùng vị trí khi mesh được chia dày hơn. [F1, F2]</p>
+  <h3>Trường vật liệu liên kết</h3>
+  <p>Mỗi bề mặt có một tập trường chung: độ ẩm, mức lộ nền, độ mòn, lắng bụi, độ cao và hướng thớ. Các trường sinh đồng thời base color, roughness, normal, displacement, opacity và tham số lớp phủ. Nguồn có thể là texture chụp, phép tính theo curvature/hướng/bounds, hoặc kết hợp nhiều lớp.</p>
+  <p>Ví dụ yêu cầu “chân tường bị ẩm và bong sơn”: field ẩm phân bố theo độ cao và đường dẫn; độ nhám và màu thay đổi theo field đó; biên bong sinh lớp nền, độ dày và mép nổi; phần geometry mới tham gia bóng. Người dùng đổi độ cao vùng ẩm thì các kênh cùng đổi. Đây là phép tính cụ thể giúp một lệnh ngắn tạo ra nhiều thay đổi liên quan.</p>
+  <h3>Lắp ghép có quan hệ</h3>
+  <p>Generator nhận các quan hệ như cửa thuộc tường nào, cầu thang nối hai cao độ nào, cây cần chỗ đất nào, rễ và đá tiếp xúc ở đâu, vũng nước nằm trong vùng thấp nào. Sử dụng query và rule của Ink để đặt và sửa các thành phần. Phần sinh ngẫu nhiên xảy ra sau những quan hệ công năng và hỗ trợ. [S2, F2]</p>
+  <p>Bộ recipe đầu gồm kiến trúc cũ, địa hình và bờ nước, cụm cây và đá, bề mặt hư hại, phân bố props và ánh sáng. Mỗi recipe trả lại đối tượng/part thật cùng tham số. Nó hỗ trợ đổi kích thước và cấu trúc theo yêu cầu mới, có đường thoát xuống code khi chưa có operator thích hợp.</p>
+  <h3>Asset và dữ liệu bề mặt đủ chi tiết</h3>
+  <p>Dùng Poly Haven và ambientCG cho HDRI, texture, model được phép dùng; người dùng có thể nhập asset khác. Hai nguồn này công bố asset theo CC0. Bộ thử giữ một manifest nguồn và hash chung để các phương án AI được dùng cùng dữ liệu. [S7, S8]</p>
+  <p>Giữ texture nguồn 4K hoặc 8K khi nguồn có và khoảng nhìn cần; chuẩn hóa đơn vị, color space, tangent, normal convention và alpha. Mip/filter chọn theo footprint và năng lượng bề mặt. Vật thể quan trọng ở tiền cảnh được kiểm ở khoảng cách sử dụng thật, vì số pixel của texture riêng lẻ không bảo đảm hình ảnh.</p>
+  <p>Đối với cây và tóc, hình học/alpha, shading và chuyển động phải được kiểm cùng nhau. Đối với nước, xây mặt sóng có hướng, đáy nước và medium hấp thụ; vùng ướt trên bờ đọc cùng trường mực nước. Sky/HDRI, mặt trời và thể tích được khai thành các nguồn sáng có ý nghĩa để thay đổi giờ và thời tiết có kết quả nhất quán.</p>
+  <h3>Camera là một hệ có tham số</h3>
+  <p>Camera lưu projection, tiêu cự hoặc trường nhìn, sensor, shutter, focus, exposure và color transform. Profile bodycam thêm distortion, quang sai, noise cảm biến và chuyển động theo quỹ đạo thân. Profile điện ảnh dùng cùng cảnh với camera tương ứng. Đầu ra trung tính luôn được giữ cạnh ảnh có profile để xác định phần chất lượng đến từ asset/light và phần đến từ hình thức ghi hình.</p>
+</section>
+
+<section id="ai">
+  <div class="section-no">06 / AI LÀM VIỆC TRONG CẢNH</div><h2>Một vòng quan sát và sửa có dữ liệu thật</h2>
+  <p>MCP/CLI nối agent đang chạy với command service local. Cùng model có thể dùng studio từ công cụ lập trình quen thuộc. Một command đã rõ đối tượng và giá trị được thực thi trực tiếp; AI chỉ cần suy luận khi yêu cầu đòi tìm phương án hoặc đánh giá ảnh.</p>
+  <ul>
+    <li>Đọc cấu trúc cảnh, vật đang chọn, nguồn sinh, kích thước, vật liệu và quan hệ.</li>
+    <li>Tìm asset/operator theo chức năng và xem tham số thực được hỗ trợ.</li>
+    <li>Tạo hoặc sửa đối tượng, Boolean, hình học, field vật liệu, ánh sáng và camera.</li>
+    <li>Render một view, nhiều view hoặc một đoạn camera; nhận beauty, depth, normals, ID và thông số render.</li>
+    <li>Đọc vùng người dùng khoanh cùng camera, source revision, part và material của frame đó.</li>
+    <li>Đọc kết quả job, đo frame time/VRAM, so trước sau, undo và lưu dự án.</li>
+  </ul>
+  <p>AI nhận ảnh của revision đã trình bày, không chỉ thông báo “render thành công”. Khi người dùng khoanh vùng phản xạ hoặc bóng, observation giữ ảnh và contributor khả dĩ; một object ID ở dưới pixel chưa đủ xác định vật gây bóng hoặc tạo phản xạ. Đây là phần kế thừa trực tiếp C15 của Imaginery. [F1, F2]</p>
+  <p>Ví dụ yêu cầu sửa: “Mở cửa bên phải thêm 20 cm, cho nước rò xuống chân tường và để đèn ngoài hắt vào.” Studio xác định đúng cửa, thay topology và collider, cập nhật field vật liệu, tính lại ánh sáng và trả về các view trước/sau. Nếu một vùng bị khuất, agent đặt thêm camera để quan sát. Mức cải thiện nằm ở những phép thực hiện này cùng thông tin phản hồi.</p>
+  <p>Điều kiện hoàn thành một lượt sửa là ảnh mới được trình ở đúng revision, thay đổi có thể lưu/mở lại và các quan hệ liên quan còn đúng. Token, số lần render, thời gian job và mức can thiệp thủ công được ghi để so sánh thí nghiệm.</p>
+</section>
+
+<section id="product">
+  <div class="section-no">07 / STUDIO DÙNG ĐƯỢC</div><h2>Phạm vi sản phẩm đầu tiên</h2>
+  <p>Giao diện có viewport lớn; cây đối tượng và lớp; inspector cho hình học/vật liệu/ánh sáng; asset browser; bảng ảnh tham chiếu; recipe/code; timeline; lịch sử và công việc agent. Tận dụng Dear ImGui của native shell rồi bổ sung picking, gizmo và các panel này. Nội dung UI hướng tới thao tác tạo cảnh, các số liệu kỹ thuật nằm ở panel riêng.</p>
+  <p>Một phiên dùng hoàn chỉnh: mở project hoặc tạo mới; đưa brief và ảnh tham chiếu; agent tạo cảnh; người dùng chọn hoặc khoanh chỗ cần sửa; AI cập nhật; người dùng đi qua cảnh, đổi giờ và camera; lưu; mở lại; xuất hình/phim hoặc project. Tất cả các bước phải chạy bằng nút/lệnh thật.</p>
+  <ul>
+    <li>Tạo, mở, lưu, autosave và undo/redo dự án.</li>
+    <li>Tạo hình procedural; nhập GLB/glTF, texture và HDRI giữ dữ liệu nguồn; kiểm hỗ trợ extension, skin và morph cần cho từng asset.</li>
+    <li>Chọn, di chuyển, xoay, scale, sửa kích thước và sửa riêng một part.</li>
+    <li>Chỉnh các lớp vật liệu, đèn, môi trường và camera.</li>
+    <li>Free-fly và đi bộ có capsule collision trên collider dẫn xuất từ cùng nguồn. Dùng thư viện collision có sẵn, Jolt cho capsule và va chạm. [S9]</li>
+    <li>Timeline cho camera, transform, đèn và clip/skin được loader hỗ trợ; preview và render dùng cùng time.</li>
+    <li>Xuất ảnh PNG và EXR tuyến tính, chuỗi frame và video; xuất mesh/material qua GLB và project package giữ recipe đầy đủ.</li>
+    <li>Agent kết nối thật qua MCP/CLI, có trạng thái đang xây, đang render, kết quả và lịch sử sửa.</li>
+  </ul>
+  <p>Các chức năng này định nghĩa “studio dùng được” của phép thử. Bộ công cụ tập trung vào tạo, sửa và kiểm hình ảnh 3D. Phần tự xây engine tổng quát trong toàn bộ Imaginery nằm ngoài sản phẩm thử nghiệm này.</p>
+</section>
+
+<section id="build">
+  <div class="section-no">08 / TRÌNH TỰ TRIỂN KHAI</div><h2>Sáu mốc, mỗi mốc có một đầu ra nhìn và dùng được</h2>
+  <div class="milestone"><b>1. Chốt đường render và vật liệu</b><p>Build RTXPT đã pin trên máy Windows đích. Mở asset gốc đủ chi tiết, chỉnh đèn/camera, capture reference và video. Compile adapter OpenPBR tối thiểu với các material cases. Đầu ra: executable, ảnh vật liệu, log GPU và kết luận cụ thể về đường shader. Các thành phần chưa tích hợp được ghi thành việc còn mở.</p></div>
+  <div class="milestone"><b>2. Một cảnh hoàn chỉnh từ Ink sang native</b><p>Dựng một hành lang hoặc căn phòng cũ có cửa, cửa sổ, lớp sơn, vật dụng và nhiều nguồn sáng. Tạo shell và phần hư hại bằng recipe, giữ các part. Bridge chuyển mesh/texture nhị phân, source ID và camera. Đầu ra: cảnh có thể đổi góc, tiến sát và nhìn xuyên cửa; ảnh trung tính 4K từ nhiều phía.</p></div>
+  <div class="milestone"><b>3. Hoàn thiện hình học và bề mặt</b><p>Nối SurfaceDomain, trường ẩm/mòn/bong sơn, UV/tangent, displacement và các lớp OpenPBR cần cho bộ cảnh. Thêm import giữ nguyên mesh/texture với các extension cần cho bộ asset thử, ray-cone/mip phù hợp và các kiểm material độc lập. Đầu ra: vùng cận cảnh đáp ứng các tiêu chí bề mặt, cùng cảnh khô/ướt và hai trạng thái ánh sáng.</p></div>
+  <div class="milestone"><b>4. AI sửa đúng cảnh và nhận đúng ảnh</b><p>Nối command service, MCP/CLI, job revision, ID/depth/normal, ROI và snapshot. Thực hiện các lệnh mở cửa, thay vật liệu, sửa ánh sáng và sửa một instance. Đầu ra: log cùng ảnh trước/sau; Undo và mở lại tái hiện đúng trạng thái.</p></div>
+  <div class="milestone"><b>5. Hoàn thiện trải nghiệm studio</b><p>Thêm panel, gizmo, reference board, timeline, đi bộ có va chạm, asset management, render queue và export. Đóng gói runtime và dependency. Đầu ra: một người mở app mới có thể hoàn thành phiên tạo/chỉnh/xuất đã mô tả.</p></div>
+  <div class="milestone"><b>6. Chạy phép thử chất lượng và năng lực AI</b><p>Hoàn thành bộ cảnh dưới đây, chạy đa góc và chuyển động, rồi so ba cấu hình cùng model/asset/ngân sách. Đầu ra: các project mở lại được, ảnh/video, đo GPU, chi phí agent và đánh giá người xem. Kết quả ghi theo từng cảnh và từng tiêu chí.</p></div>
+  <p>Cách rút ngắn công việc là tái sử dụng bộ tạo hình, native shell, path tracer, BSDF và thư viện asset; phần mới tập trung vào cầu nối, chi tiết có quan hệ, source mapping và tương tác AI. Thời gian triển khai chưa được định lượng vì chưa chạy build đầu hoặc spike shader trên máy đích.</p>
+</section>
+
+<section id="experiment">
+  <div class="section-no">09 / KIỂM THÍ NGHIỆM</div><h2>Điều gì đủ để nói ý tưởng đã thành công</h2>
+  <h3>Sáu brief thử nghiệm</h3>
+  <ul>
+    <li><b>Hành lang cũ:</b> sơn bong, bụi, graffiti, cửa và ánh sáng từ ngoài vào; kiểm cả tầm mắt và chân tường.</li>
+    <li><b>Phòng ban ngày:</b> gỗ, vải, kim loại, kính và vùng râm sâu; có một cửa mở/đóng.</li>
+    <li><b>Motel hoặc phố đêm sau mưa:</b> mặt đường ướt, biển hiệu phát sáng, cửa kính và vật thể ngoài màn hình được phản xạ.</li>
+    <li><b>Rừng và mặt cắt đất:</b> thân/cành/lá, đá, rễ, debris, bóng xuyên tán và camera đi sát nền.</li>
+    <li><b>Bờ nước nhiệt đới:</b> nước nông, đáy, bờ chuyển tiếp, cây và thay đổi hướng nắng.</li>
+    <li><b>Asset cận cảnh:</b> xe hoặc đạo cụ có coat, cao su, kim loại, kính; thêm bust/nhân vật và vải để kiểm nhánh vật liệu hữu cơ.</li>
+  </ul>
+  <p>Mỗi cảnh có 6 góc cố định, ít nhất 2 crop cận cảnh và 1 đoạn camera 15 giây. Thực hiện một thay đổi cấu trúc, một thay đổi vật liệu và một thay đổi ánh sáng. Các góc quan sát mới giúp phân biệt một cảnh 3D đầy đủ với kết quả chỉ phù hợp một khung hình.</p>
+  <h3>Điều kiện hình ảnh và chuyển động</h3>
+  <p>Ảnh nghiệm thu ở 3840 × 2160, giữ raw linear EXR và ảnh đã chuyển màu. Sample count, thời gian, seed, denoise và revision đều được ghi; tăng mẫu đến khi ảnh tham chiếu đủ ổn định tại các vùng đánh giá. Video xuất 30 fps theo time cố định. Đây là tốc độ phát file, được báo riêng với tốc độ renderer.</p>
+  <p>Mục tiêu tương tác ban đầu là 2560 × 1440 ở ít nhất 30 frame thực mỗi giây trên RTX 4090 cho bộ cảnh nghiệm thu, với p95 frame time tối đa 33,3 ms sau warm-up. Ghi cả độ phân giải nội bộ và đầu ra, preset khử nhiễu, VRAM và thời gian build; tắt frame generation khi đo. Đây là chỉ tiêu đặt ra cho thí nghiệm, chưa phải số đo. Nếu hình ảnh đạt còn tốc độ chưa đạt, kết quả ghi rõ phần đó, tiếp tục tối ưu cùng mục tiêu chất lượng.</p>
+  <p>Người xem đối chiếu các nhóm: tỷ lệ/hình học, chi tiết bề mặt, vật liệu, ánh sáng, camera và ổn định theo thời gian. Ảnh tham chiếu là chuẩn quan sát về chất lượng, không dùng pixel similarity giữa hai cảnh khác bố cục để tự chứng nhận ngang GTA hoặc Bodycam.</p>
+  <h3>Đối chứng cùng renderer để đo đóng góp của AI</h3>
+  <p>Ba cấu hình dùng cùng RTXPT, bộ vật liệu, asset, model, prompt, phần cứng và ngân sách:</p>
+  <ul>
+    <li><b>A:</b> agent lập trình thông thường dùng trực tiếp loader/scene API và công cụ render.</li>
+    <li><b>B:</b> cùng agent có thêm generator và retained authoring của Ink.</li>
+    <li><b>C:</b> B cùng SurfaceDomain, material fields, semantic edits và observation/ROI của studio.</li>
+  </ul>
+  <p>Cả ba được xem render, sửa code và lặp lại. Sáu brief chạy với hai seed mỗi cấu hình tạo 36 lượt cho vòng đối chứng đầu. Đây là mẫu thí nghiệm hữu hạn, phù hợp kiểm xem có lợi ích lặp lại trên các dạng cảnh đã chọn. Ghi tổng thời gian, token/chi phí, số lượt sửa, số lỗi cấu trúc, số can thiệp thủ công và đánh giá ảnh/video ẩn nhãn.</p>
+  <p>Trong mỗi project ghi rõ phần geometry sinh bằng code, phần nhập và phần chỉ đổi material. Ít nhất các cảnh kiến trúc phải có shell/cửa/cầu thang tạo từ recipe và được chỉnh sau sinh. Nhờ đó kết quả phân biệt được năng lực tạo mới, năng lực lắp asset và năng lực dựng hình.</p>
+  <div class="callout"><b>Kết quả đủ sức thuyết phục:</b> project 3D mở lại được, qua các góc nhìn và thay đổi thực; hình ảnh đáp ứng các nhóm tham chiếu; cấu hình C tạo hoặc sửa đúng hơn với chi phí quan sát được. Mức đạt được trình bày bằng artifact và số đo, không suy từ danh sách tính năng.</div>
+</section>
+
+<section id="implementation">
+  <div class="section-no">10 / CÁC ĐIỂM CẦN VIẾT CỤ THỂ</div><h2>Phần việc mới tập trung ở đâu</h2>
+  <ul>
+    <li><b>Ink adapter:</b> source/recipe sang mesh, material, identity, dependency và collider theo part; compile trên worker nền.</li>
+    <li><b>Material adapter:</b> OpenPBR shader interop, eval/sample/pdf, medium, alpha và denoiser guides; project material sidecar.</li>
+    <li><b>Live scene adapter:</b> binary payload, staging, bốn loại edit, BLAS/TLAS, light tables, generation và publication.</li>
+    <li><b>Observation:</b> lưu frame, camera, AOV, ID map và ROI đúng revision; render đa góc, trước/sau và nguồn của từng phần.</li>
+    <li><b>Studio và sản phẩm:</b> UI, persistence, import/export, agent bridge, timeline, đi lại và đóng gói.</li>
+  </ul>
+  <p>Những phần này tạo nên thí nghiệm. Việc dùng cùng renderer mạnh cho các nhóm đối chứng cho phép kiểm trực tiếp lớp tạo hình và môi trường làm việc có giúp model tạo kết quả cao hơn hay không.</p>
+  <h3>Điều kiện build ghi theo nguồn đã kiểm</h3>
+  <p>RTXPT đã pin yêu cầu Windows 10 20H1 trở lên, GPU hỗ trợ DXR/Shader Model tương ứng, driver phù hợp, Visual Studio 2022 và CMake 4.1 trở lên. Build đầu tải dependency. Cấu hình Agility mặc định có yêu cầu DXR mới hơn; bước build phải đọc capability và chọn cấu hình mà repository hỗ trợ. Mã Ink dùng MIT, Adobe OpenPBR dùng Apache 2.0, RTXPT dùng giấy phép SDK riêng của NVIDIA. Giữ phiên bản và notice của từng dependency trong gói. [S1, S4, S6]</p>
+</section>
+
+<section id="references">
+  <div class="section-no">11 / BỘ ẢNH ĐÃ XEM</div><h2>20 ảnh, 20 ghi nhận để thiết kế theo</h2>
+  <p>Ảnh nhỏ được nhúng để tài liệu đọc được ngoại tuyến. Bấm ảnh để mở nguồn ảnh lớn, hoặc dùng liên kết nguồn công bố. Đây là ảnh tham chiếu của Rockstar Games, Reissad và Epic Games; chưa phải output của studio đề xuất.</p>
+  <div class="gallery"><figure class="ref-card" id="ref-01">
+      <a href="https://www.rockstargames.com/VI/_next/static/media/Vice_City_01.135x56yoeu.6t.jpg?akim=1&amp;imdensity=1&amp;imwidth=1920" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Kim loại dưới ánh sáng ngược</span></a>
+      <figcaption><span class="ref-no">01</span><h3>Kim loại dưới ánh sáng ngược</h3><p class="caption-source">GTA VI Vice_City_01</p><p>Khung đỡ, chân chữ và phần kim loại nhận ánh sáng khác nhau; bầu trời và bóng cây tạo nhiều lớp khoảng cách.</p><p class="implication">Kiểm bề dày hình học, độ nhám kim loại, nguồn sáng có vị trí và phơi sáng vùng trời.</p><a href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-02">
+      <a href="https://www.rockstargames.com/VI/_next/static/media/Vice_City_03.0nqz~lrqdmlze.jpg?akim=1&amp;imdensity=1&amp;imwidth=1920" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Đô thị giữa ban ngày</span></a>
+      <figcaption><span class="ref-no">02</span><h3>Đô thị giữa ban ngày</h3><p class="caption-source">GTA VI Vice_City_03</p><p>Cửa sổ, ban công, cây, sân và đường cùng có tỷ lệ hợp lý; chi tiết lớn và nhỏ xuất hiện ở nhiều khoảng cách.</p><p class="implication">Kiểm bộ dựng kiến trúc theo kích thước, instancing, mật độ chi tiết và chống lặp dễ nhận ra.</p><a href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-03">
+      <a href="https://www.rockstargames.com/VI/_next/static/media/Vice_City_04.06evqutgh7624.jpg?akim=1&amp;imdensity=1&amp;imwidth=1920" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Da, tóc, vải và trang sức</span></a>
+      <figcaption><span class="ref-no">03</span><h3>Da, tóc, vải và trang sức</h3><p class="caption-source">GTA VI Vice_City_04</p><p>Nếp da, vùng bóng, hình xăm, sợi vải, kính và kim loại có phản ứng ánh sáng riêng.</p><p class="implication">Kiểm coat, fuzz, anisotropy, truyền sáng trong da và hình học tóc; chỉ PBR cơ bản chưa bao phủ hết.</p><a href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-04">
+      <a href="https://www.rockstargames.com/VI/_next/static/media/Vice_City_08.0bbg_xp4hqdvz.jpg?akim=1&amp;imdensity=1&amp;imwidth=1920" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Kiến trúc và đường phố ban đêm</span></a>
+      <figcaption><span class="ref-no">04</span><h3>Kiến trúc và đường phố ban đêm</h3><p class="caption-source">GTA VI Vice_City_08</p><p>Ánh sáng có nhiều màu và cường độ; phần tối vẫn giữ cấu trúc, các lớp xa có giảm tương phản.</p><p class="implication">Kiểm nhiều nguồn sáng, bề mặt phát sáng, ánh sáng gián tiếp và chiều sâu khí quyển.</p><a href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-05">
+      <a href="https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_01.0zgz7tveur6y8.jpg?akim=1&amp;imdensity=1&amp;imwidth=1920" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Bờ biển và nước nông</span></a>
+      <figcaption><span class="ref-no">05</span><h3>Bờ biển và nước nông</h3><p class="caption-source">GTA VI Leonida_Keys_01</p><p>Màu nước thay đổi theo độ sâu, bờ cát có chuyển tiếp và đảo có nhiều lớp cây.</p><p class="implication">Kiểm địa hình, đáy nước, khúc xạ, hấp thụ, mặt sóng và chuyển tiếp vật liệu theo độ cao.</p><a href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-06">
+      <a href="https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_03.0v_3~-9ceyixc.jpg?akim=1&amp;imdensity=1&amp;imwidth=1920" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Công trình ven biển đã sử dụng lâu</span></a>
+      <figcaption><span class="ref-no">06</span><h3>Công trình ven biển đã sử dụng lâu</h3><p class="caption-source">GTA VI Leonida_Keys_03</p><p>Mái, biển hiệu, cột, bàn, cây và vật dụng tạo ra một nơi có công năng; màu và dấu cũ không đồng đều.</p><p class="implication">Kiểm lắp ghép theo quan hệ, vật liệu cùng bối cảnh và chi tiết có nguyên nhân.</p><a href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-07">
+      <a href="https://www.rockstargames.com/VI/_next/static/media/Grassrivers_01.1096rw4lbjur_.jpg?akim=1&amp;imdensity=1&amp;imwidth=1920" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Bùn, vải, da và vật dụng ngoài trời</span></a>
+      <figcaption><span class="ref-no">07</span><h3>Bùn, vải, da và vật dụng ngoài trời</h3><p class="caption-source">GTA VI Grassrivers_01</p><p>Bùn bám, nếp quần áo, lưới kim loại và bề mặt động vật có cấu trúc ở những kích thước khác nhau.</p><p class="implication">Kiểm dấu bẩn bám theo bề mặt, chi tiết mảnh, vật liệu hữu cơ và bóng tiếp xúc.</p><a href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-08">
+      <a href="https://www.rockstargames.com/VI/_next/static/media/Port_Gellhorn_01.0fmisvza-5-cq.jpg?akim=1&amp;imdensity=1&amp;imwidth=1920" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Motel lúc chạng vạng</span></a>
+      <figcaption><span class="ref-no">08</span><h3>Motel lúc chạng vạng</h3><p class="caption-source">GTA VI Port_Gellhorn_01</p><p>Biển hiệu, cửa sổ, đèn đường và phản xạ mặt đất đồng thời hiện diện; cảnh không phụ thuộc một nguồn sáng duy nhất.</p><p class="implication">Kiểm ẩm ướt, nguồn phát sáng thực, ánh sáng gián tiếp và độ ổn định vùng tối.</p><a href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-09">
+      <a href="https://www.rockstargames.com/VI/_next/static/media/Jason_Duval_01.07m377xeb6jhq.jpg?akim=1&amp;imdensity=1&amp;imwidth=1920" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Sơn xe, kính, cao su và da</span></a>
+      <figcaption><span class="ref-no">09</span><h3>Sơn xe, kính, cao su và da</h3><p class="caption-source">GTA VI Jason_Duval_01</p><p>Sơn xe có lớp phản xạ trên màu nền; lốp, chi tiết cơ khí và da không dùng cùng độ bóng.</p><p class="implication">Kiểm coat, normal, bề dày kính, mép bo và sự khác biệt giữa các nhóm vật liệu.</p><a href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-10">
+      <a href="https://www.rockstargames.com/VI/_next/static/media/Lucia_Caminos_03.14xgd2y_ymmeg.jpg?akim=1&amp;imdensity=1&amp;imwidth=1920" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Da thuộc và ánh sáng màu</span></a>
+      <figcaption><span class="ref-no">10</span><h3>Da thuộc và ánh sáng màu</h3><p class="caption-source">GTA VI Lucia_Caminos_03</p><p>Áo khoác giữ vân và nếp gấp dưới ánh sáng pha trộn; đèn xe và bảng hiệu tạo màu lên vật lân cận.</p><p class="implication">Kiểm vật liệu nhiều lớp, nguồn sáng màu và phản xạ từ vật thể phát sáng.</p><a href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-11">
+      <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/5689aeb849dc9ed3d9b70ad1b830d0c94c143138/ss_5689aeb849dc9ed3d9b70ad1b830d0c94c143138.1920x1080.jpg?t=1794951323" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Nền rừng cháy nhìn sát</span></a>
+      <figcaption><span class="ref-no">11</span><h3>Nền rừng cháy nhìn sát</h3><p class="caption-source">Bodycam screenshot 1</p><p>Đất, cành vụn, gốc cây và vũng nước tạo bề mặt có nhiều lớp độ sâu; ảnh có méo và quang sai ở rìa.</p><p class="implication">Kiểm hình học nền trước, phân bố debris và khả năng tách chất lượng cảnh khỏi hiệu ứng camera.</p><a href="https://store.steampowered.com/app/2406770/Bodycam/" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-12">
+      <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/ad5579da682b0f91c23a895b37089a24dda24258/ss_ad5579da682b0f91c23a895b37089a24dda24258.1920x1080.jpg?t=1794951323" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Mặt cắt đất trong chiến hào</span></a>
+      <figcaption><span class="ref-no">12</span><h3>Mặt cắt đất trong chiến hào</h3><p class="caption-source">Bodycam screenshot 2</p><p>Thành đất có bề dày và độ nhô rõ; ánh sáng tới cạnh rãnh khác ánh sáng dưới đáy.</p><p class="implication">Kiểm displacement thật, che khuất, cấu trúc mặt cắt và bóng ở khoảng cách gần.</p><a href="https://store.steampowered.com/app/2406770/Bodycam/" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-13">
+      <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/9ea48df963ebc872b59a03f31336705ee8fdc145/ss_9ea48df963ebc872b59a03f31336705ee8fdc145.1920x1080.jpg?t=1794951323" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Thân cây và cành đổ</span></a>
+      <figcaption><span class="ref-no">13</span><h3>Thân cây và cành đổ</h3><p class="caption-source">Bodycam screenshot 4</p><p>Chi tiết nhỏ xuất hiện trên nền tối và trước trời sáng; khoảng cách giữa các thân cây không đều.</p><p class="implication">Kiểm silhouette mảnh, phân bố có quan hệ và ổn định khi di chuyển camera ngang.</p><a href="https://store.steampowered.com/app/2406770/Bodycam/" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-14">
+      <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/ed5ec44dde87f40b2d47e21f0600a8f786db985e/ss_ed5ec44dde87f40b2d47e21f0600a8f786db985e.1920x1080.jpg?t=1794951323" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Sân bê tông và bóng tán lá</span></a>
+      <figcaption><span class="ref-no">14</span><h3>Sân bê tông và bóng tán lá</h3><p class="caption-source">Bodycam screenshot 6</p><p>Cầu thang, lan can và cửa tạo chiều sâu; bóng lá trải trên một bề mặt bê tông có cấu trúc riêng.</p><p class="implication">Kiểm bóng phát sinh từ geometry, ánh sáng hắt vào vùng khuất và parallax khi đổi góc.</p><a href="https://store.steampowered.com/app/2406770/Bodycam/" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-15">
+      <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/ed5411095cc75aa0a833a5737106321afd8b4fed/ss_ed5411095cc75aa0a833a5737106321afd8b4fed.1920x1080.jpg?t=1794951323" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Nội thất bằng tấm gỗ</span></a>
+      <figcaption><span class="ref-no">15</span><h3>Nội thất bằng tấm gỗ</h3><p class="caption-source">Bodycam screenshot 8</p><p>Vân tấm, khung đỡ, mép cắt, khe nối và cửa có thang kích thước khác nhau.</p><p class="implication">Kiểm vật liệu theo mét, hướng thớ, bề dày, ghép tấm và đường đi thực.</p><a href="https://store.steampowered.com/app/2406770/Bodycam/" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-16">
+      <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/40888957656f82ba60759642e75724bf0a0b6a02/ss_40888957656f82ba60759642e75724bf0a0b6a02.1920x1080.jpg?t=1794951323" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Ánh nắng trực tiếp trong phòng</span></a>
+      <figcaption><span class="ref-no">16</span><h3>Ánh nắng trực tiếp trong phòng</h3><p class="caption-source">Bodycam screenshot 10</p><p>Ranh sáng tối, bóng vật thể, bề mặt sàn và kính ống ngắm xuất hiện trong cùng khung hình.</p><p class="implication">Kiểm độ sắc bóng theo nguồn sáng, phản xạ/khúc xạ và exposure.</p><a href="https://store.steampowered.com/app/2406770/Bodycam/" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-17">
+      <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/7c58dc654013e5e1dd296bd5580bbf9427a7762b/ss_7c58dc654013e5e1dd296bd5580bbf9427a7762b.1920x1080.jpg?t=1794951323" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Hành lang có sơn bong và graffiti</span></a>
+      <figcaption><span class="ref-no">17</span><h3>Hành lang có sơn bong và graffiti</h3><p class="caption-source">Bodycam screenshot 13</p><p>Vết bong, dấu chảy, graffiti, gờ cửa và ván sàn đều có vị trí liên quan đến bề mặt cụ thể.</p><p class="implication">Kiểm trường hư hại dùng chung, projection theo mặt, đối tượng bị che khuất và sửa cục bộ.</p><a href="https://store.steampowered.com/app/2406770/Bodycam/" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-18">
+      <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/ss_4756f3e34eeb667aebd3baad7a5a8d0b15c0db25.1920x1080.jpg?t=1794951323" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Nội thất dưới đèn đỏ</span></a>
+      <figcaption><span class="ref-no">18</span><h3>Nội thất dưới đèn đỏ</h3><p class="caption-source">Bodycam screenshot 17</p><p>Ánh sáng đỏ và vùng sáng ngoài cửa cùng tác động lên kim loại, trang bị và người.</p><p class="implication">Kiểm tương phản cao, truyền màu, phản xạ và chất lượng khi vật thể chuyển động.</p><a href="https://store.steampowered.com/app/2406770/Bodycam/" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-19">
+      <a href="https://cdn2.unrealengine.com/lumen-1920x1080-e54a3ec5f127.jpg" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Rừng nhiệt đới ở tầm mắt</span></a>
+      <figcaption><span class="ref-no">19</span><h3>Rừng nhiệt đới ở tầm mắt</h3><p class="caption-source">Electric Dreams - Lumen</p><p>Lá, rễ, đá, dây leo, ánh sáng xuyên tán và vùng râm cùng tạo độ sâu từ sát camera tới hậu cảnh.</p><p class="implication">Kiểm vật liệu lá, alpha, hình học mảnh, chi tiết nền, thể tích và ánh sáng gián tiếp.</p><a href="https://www.unrealengine.com/electric-dreams-environment?lang=en-US" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure>
+<figure class="ref-card" id="ref-20">
+      <a href="https://cdn2.unrealengine.com/electric-dreams-pcg-forest-1920x1080-4e121eb7a034.jpg" target="_blank" rel="noopener"><span class="reference-image-link">Mở ảnh tham khảo tại nguồn: Thảm thực vật theo nhiều tầng</span></a>
+      <figcaption><span class="ref-no">20</span><h3>Thảm thực vật theo nhiều tầng</h3><p class="caption-source">Electric Dreams electric-dreams-pcg-forest</p><p>Tán cây và cỏ phân bố theo địa hình, có nhiều lớp độ cao và mật độ khác nhau; ảnh gốc là viewport của sample.</p><p class="implication">Kiểm sinh cảnh có quy tắc, instancing, mật độ và chuyển tiếp chất lượng theo khoảng nhìn.</p><a href="https://www.unrealengine.com/electric-dreams-environment?lang=en-US" target="_blank" rel="noopener">Nguồn công bố</a></figcaption>
+    </figure></div>
+</section>
+
+<section id="sources">
+  <div class="section-no">12 / NGUỒN VÀ PHẠM VI XÁC MINH</div><h2>Tài liệu để triển khai theo</h2>
+  <p>Repository được đọc ở commit cố định nêu dưới đây. Các chức năng “có sẵn” được xác nhận bằng nguồn và tài liệu; chưa chạy build/tests của các repository trong lượt này. Các section về cấu trúc studio, target, workload và tiêu chí là đề xuất thiết kế cho phép thử.</p>
+  <ol class="sources">
+    <li><b>F1.</b> <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-7587523afa348191a6531cf9a8cae2e3_6d5af71565248191ae513c9b8ba88a54&amp;account_id=personal">THIET_KE_TONG_THE(1).html</a>: mục 2 Field/SurfaceDomain, mục 3 source/transaction, mục 5 compiler/history, mục 6 Presenter/ROI.</li>
+    <li><b>F2.</b> <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-4b3549c1f5e481919c558f2f343fd912_6d5af71565248191ae513c9b8ba88a54&amp;account_id=personal">CO_LOI_THUAT_TOAN(1).html</a>: C02, C03, C07, C08 và C15.</li>
+    <li><b>F3.</b> <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-1afd77b726e8819180ba45ef25d62c86_6d5af71565248191ae513c9b8ba88a54&amp;account_id=personal">THAY_DOI_V1_5(1).html</a> và <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-08dde3129b8881919d32c870f3a46a5b_6d5af71565248191ae513c9b8ba88a54&amp;account_id=personal">KIEM_CHUNG_VA_CHI_PHI(1).html</a>: ranh giới thiết kế và bằng chứng đã có.</li>
+    <li><b>S1.</b> <a href="https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/14f79c2d062b101fe5f8f69db46ae7f71b801d4a/README.md">Ink README</a>, commit 14f79c2d062b101fe5f8f69db46ae7f71b801d4a.</li>
+    <li><b>S2.</b> Ink: <a href="https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/14f79c2d062b101fe5f8f69db46ae7f71b801d4a/src/kit/p23-authoring-document.js">authoring document</a>, <a href="https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/14f79c2d062b101fe5f8f69db46ae7f71b801d4a/src/kit/p24-authoring-context.js">context</a>, <a href="https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/14f79c2d062b101fe5f8f69db46ae7f71b801d4a/src/kit/p26-procedural-chunks.js">chunks</a>, <a href="https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/14f79c2d062b101fe5f8f69db46ae7f71b801d4a/src/kit/pz-export-model.js">mesh export</a>, <a href="https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/14f79c2d062b101fe5f8f69db46ae7f71b801d4a/cli/glb-bake.js">PBR bake</a> và <a href="https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/14f79c2d062b101fe5f8f69db46ae7f71b801d4a/docs/surface-materials.md">surface materials</a>.</li>
+    <li><b>S3.</b> Ink: <a href="https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/14f79c2d062b101fe5f8f69db46ae7f71b801d4a/src/kit/p91-asset-meshes.js">portable mesh limits</a> và <a href="https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/14f79c2d062b101fe5f8f69db46ae7f71b801d4a/src/kit/p92-asset-textures.js">portable texture limits</a>.</li>
+    <li><b>S4.</b> <a href="https://github.com/NVIDIA-RTX/RTXPT/blob/303b408ab81790a5051abd7573830b7a4112eb8e/README.md">NVIDIA RTXPT v1.9.0 README</a> và <a href="https://github.com/NVIDIA-RTX/RTXPT/blob/303b408ab81790a5051abd7573830b7a4112eb8e/LICENSE.txt">license</a>, commit 303b408ab81790a5051abd7573830b7a4112eb8e.</li>
+    <li><b>S5.</b> RTXPT: <a href="https://github.com/NVIDIA-RTX/RTXPT/blob/303b408ab81790a5051abd7573830b7a4112eb8e/Docs/Design.md">render pipeline</a>, <a href="https://github.com/NVIDIA-RTX/RTXPT/blob/303b408ab81790a5051abd7573830b7a4112eb8e/Rtxpt/SampleUI.cpp">UI</a>, <a href="https://github.com/NVIDIA-RTX/RTXPT/blob/303b408ab81790a5051abd7573830b7a4112eb8e/Rtxpt/SampleCommon/ExtendedScene.cpp">scene</a>, <a href="https://github.com/NVIDIA-RTX/RTXPT/blob/303b408ab81790a5051abd7573830b7a4112eb8e/Rtxpt/Shaders/PathTracer/Materials/MaterialPT.h">material</a> và <a href="https://github.com/NVIDIA-RTX/RTXPT/blob/303b408ab81790a5051abd7573830b7a4112eb8e/Rtxpt/SampleCommon/CaptureScriptManager.cpp">capture sequence</a>.</li>
+    <li><b>S6.</b> <a href="https://github.com/adobe/openpbr-bsdf/blob/c91aad1d1ce1693e803f039d7c92c2965c4eb013/README.md">Adobe OpenPBR BSDF</a>, commit c91aad1d1ce1693e803f039d7c92c2965c4eb013; <a href="https://github.com/AcademySoftwareFoundation/OpenPBR">OpenPBR specification</a>.</li>
+    <li><b>S7.</b> <a href="https://polyhaven.com/license">Poly Haven asset license</a>.</li>
+    <li><b>S8.</b> <a href="https://docs.ambientcg.com/license/">ambientCG asset license</a>.</li>
+    <li><b>S9.</b> <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics: collision và character controller</a>.</li>
+    <li><b>R1.</b> <a href="https://www.rockstargames.com/VI/media/screenshots">Rockstar Games: GTA VI screenshots</a>.</li>
+    <li><b>R2.</b> <a href="https://store.steampowered.com/app/2406770/Bodycam/">Bodycam: gallery do nhà phát hành cung cấp trên Steam</a>.</li>
+    <li><b>R3.</b> <a href="https://www.unrealengine.com/electric-dreams-environment?lang=en-US">Epic Games: Electric Dreams Environment</a>.</li>
+  </ol>
+</section>
+</main>
+<footer>Imaginery Studio · Thiết kế thử nghiệm photoreal · Nghiên cứu nguồn và hình ảnh ngày 19/11/2026 <a href="#top">Về đầu tài liệu</a></footer>
+</body></html>

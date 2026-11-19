@@ -1,0 +1,46 @@
+IMAGINERY THIRD PARTY RUNTIME NOTICES
+
+The studio integrates existing native software. The package does not claim authorship of CPython, Node.js, Mitsuba, Dr.Jit, Embree, Open Image Denoise, Qt, FCL, LLVM or FFmpeg.
+Their original licenses remain in the package. App source is included separately.
+
+CPython: https://www.python.org/downloads/source/ ; runtime/cpython/lib/python3.12/LICENSE.txt.
+Node.js: https://github.com/nodejs/node ; runtime/licenses/Node-v24.22.3-LICENSE.txt.
+LLVM: https://github.com/llvm/llvm-project ; runtime/licenses/system/libllvm19-copyright.
+Qt/PySide source: https://code.qt.io/cgit/pyside/pyside-setup.git/ and https://download.qt.io/archive/qt/6.10/6.10.1/single/. Qt libraries are shipped dynamically and are replaceable.
+FFmpeg and x264: exact compressed sources, build arguments and licenses accompany the compiled encoder in runtime/sources and runtime/licenses.
+
+Imaginery B-spline endpoint patch: a separate Mitsuba 3.9.1 native plugin. The upstream files, exact patch, pinned headers, source licenses and build tool are included in runtime/sources/imaginery-bsplinecurve. Binary identity is recorded in runtime/native/CURVE_PLUGIN.json. The upstream Mitsuba binary is retained unchanged.
+
+Supplemental original Qt/PySide, Cython, OIDN and renderer dependency notices: runtime/licenses/upstream. Exact source URLs, revisions and hashes: runtime/licenses/upstream-sources.json.
+
+Python packages:
+cffi 2.1.1: https://pypi.org/project/cffi/2.1.1/; license metadata: runtime/python/cffi-2.1.1.dist-info/METADATA
+Cython 3.3.1: https://pypi.org/project/Cython/3.3.1/; license metadata: runtime/python/cython-3.3.1.dist-info/METADATA
+dataclasses-json 0.6.7: https://pypi.org/project/dataclasses-json/0.6.7/; license metadata: runtime/python/dataclasses_json-0.6.7.dist-info/METADATA
+Deprecated 3.0.1: https://pypi.org/project/Deprecated/3.0.1/; license metadata: runtime/python/deprecated-3.0.1.dist-info/METADATA
+drjit 1.5.0: https://pypi.org/project/drjit/1.5.0/; license metadata: runtime/python/drjit-1.5.0.dist-info/METADATA
+iniconfig 2.3.1: https://pypi.org/project/iniconfig/2.3.1/; license metadata: runtime/python/iniconfig-2.3.1.dist-info/METADATA
+marshmallow 3.26.2: https://pypi.org/project/marshmallow/3.26.2/; license metadata: runtime/python/marshmallow-3.26.2.dist-info/METADATA
+mitsuba 3.9.1: https://pypi.org/project/mitsuba/3.9.1/; license metadata: runtime/python/mitsuba-3.9.1.dist-info/METADATA
+mypy_extensions 1.2.0: https://pypi.org/project/mypy_extensions/1.2.0/; license metadata: runtime/python/mypy_extensions-1.2.0.dist-info/METADATA
+numpy 2.5.5: https://pypi.org/project/numpy/2.5.5/; license metadata: runtime/python/numpy-2.5.5.dist-info/METADATA
+packaging 26.3: https://pypi.org/project/packaging/26.3/; license metadata: runtime/python/packaging-26.3.dist-info/METADATA
+pillow 12.0.0: https://pypi.org/project/pillow/12.0.0/; license metadata: runtime/python/pillow-12.0.0.dist-info/METADATA
+pluggy 1.7.0: https://pypi.org/project/pluggy/1.7.0/; license metadata: runtime/python/pluggy-1.7.0.dist-info/METADATA
+pycparser 3.0: https://pypi.org/project/pycparser/3.0/; license metadata: runtime/python/pycparser-3.0.dist-info/METADATA
+pygltflib 1.16.5: https://pypi.org/project/pygltflib/1.16.5/; license metadata: runtime/python/pygltflib-1.16.5.dist-info/METADATA
+Pygments 2.21.0: https://pypi.org/project/Pygments/2.21.0/; license metadata: runtime/python/pygments-2.21.0.dist-info/METADATA
+pyoidn 2.5.1.0: https://pypi.org/project/pyoidn/2.5.1.0/; license metadata: runtime/python/pyoidn-2.5.1.0.dist-info/METADATA
+PySide6_Essentials 6.10.1: https://pypi.org/project/PySide6_Essentials/6.10.1/; license metadata: runtime/python/pyside6_essentials-6.10.1.dist-info/METADATA
+pytest 8.4.2: https://pypi.org/project/pytest/8.4.2/; license metadata: runtime/python/pytest-8.4.2.dist-info/METADATA
+python-fcl 0.7.0.8: https://pypi.org/project/python-fcl/0.7.0.8/; license metadata: runtime/python/python_fcl-0.7.0.8.dist-info/METADATA
+scipy 1.17.0: https://pypi.org/project/scipy/1.17.0/; license metadata: runtime/python/scipy-1.17.0.dist-info/METADATA
+shiboken6 6.10.1: https://pypi.org/project/shiboken6/6.10.1/; license metadata: runtime/python/shiboken6-6.10.1.dist-info/METADATA
+trimesh 4.8.3: https://pypi.org/project/trimesh/4.8.3/; license metadata: runtime/python/trimesh-4.8.3.dist-info/METADATA
+typing_extensions 4.16.0: https://pypi.org/project/typing_extensions/4.16.0/; license metadata: runtime/python/typing_extensions-4.16.0.dist-info/METADATA
+typing-inspect 0.9.0: https://pypi.org/project/typing-inspect/0.9.0/; license metadata: runtime/python/typing_inspect-0.9.0.dist-info/METADATA
+wrapt 2.5.2: https://pypi.org/project/wrapt/2.5.2/; license metadata: runtime/python/wrapt-2.5.2.dist-info/METADATA
+
+Additional native dependency notices are in runtime/licenses/system.
+Linux glibc and the ELF loader remain operating-system ABI requirements. See the dependency audit in PACKAGE_MANIFEST.json.
+Asset authorship and licenses are separate, in assets/library/NOTICES.txt.

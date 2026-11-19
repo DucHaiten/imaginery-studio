@@ -1,0 +1,122 @@
+{
+  "arms": {
+    "A": "Model dùng API scene/render trực tiếp, được viết helper và xem ảnh trong ngân sách.",
+    "B": "Cùng nền A, thêm generator và retained authoring từ Ink.",
+    "C": "Cùng nền B, thêm source semantics, field, dependency và frame/ROI của Imaginery."
+  },
+  "briefs": 6,
+  "scene_seeds_per_brief": 2,
+  "runs": 36,
+  "wall_minutes_per_run": 90,
+  "provider_tokens_per_run": 200000,
+  "C_min_complete": 10,
+  "C_min_pair_wins_vs_each_arm": 8,
+  "tie_is_win": false,
+  "version": 1,
+  "status": "FROZEN_PROTOCOL_NOT_RUN",
+  "reviewer": {
+    "mode": "single_primary",
+    "primary": "project_owner",
+    "human_review_required": true
+  },
+  "budget_semantics": {
+    "wall_seconds": 5400,
+    "token_total_limit": 200000,
+    "cached_input_counts": true,
+    "reasoning_double_counted": false,
+    "clock": "monotonic",
+    "post_run_capture": "fixed_script_reads_locked_snapshot_only",
+    "post_run_gpu_time_logged_separately": true
+  },
+  "usage_source": {
+    "required": "provider/host actual usage records with request IDs",
+    "missing_or_unverifiable_usage": "run_not_complete; retain artifact and record unknown cost",
+    "reasoning_rule": "count once if included in output tokens",
+    "money": "actual dated provider prices multiplied by actual metered usage; never assume free when unknown"
+  },
+  "completion": {
+    "required": [
+      "functional_brief",
+      "editable_source",
+      "all_brief_edits_performed_by_agent_in_budget",
+      "absolute_V01_V08_applicable_quality",
+      "verifiable_usage_and_time"
+    ],
+    "minimum_C_completed": 10,
+    "out_of": 12,
+    "manual_content_completion_allowed": false
+  },
+  "pairwise": {
+    "C_incomplete_can_win": false,
+    "minimum_wins_against_each_baseline": 8,
+    "ties_count_as_wins": false,
+    "baseline_incomplete_win_reported_separately": true,
+    "human_decision_requires": [
+      "criterion",
+      "view_or_frame",
+      "ROI",
+      "reason"
+    ],
+    "three_rater_if_predeclared": "at least two C votes; one C, one baseline, one tie is a tie"
+  },
+  "freeze_required_before_qualification": [
+    "executable_hash",
+    "shader_hashes",
+    "tool_api_hash",
+    "asset_manifest_hash",
+    "material_manifest_hash",
+    "resolved_preset_hash",
+    "provider",
+    "actual_model_id",
+    "actual_model_version_if_exposed",
+    "usage_meter_adapter",
+    "price_record",
+    "renderer_and_hardware_record",
+    "run_order_seed",
+    "reviewer_roster"
+  ],
+  "round_policy": "Keep every run including timeout/failure. A qualification round used to improve implementation becomes development evidence; confirmation requires a fresh equivalent sealed round. Never pool wins from separate rounds.",
+  "same_across_arms": [
+    "model",
+    "prompt_with_same_scene_seed",
+    "renderer",
+    "material_library",
+    "asset_library",
+    "hardware",
+    "budget",
+    "reference_access",
+    "render_and_iterate_permission"
+  ],
+  "qualification_inputs": [
+    {
+      "path": "briefs/qualification/round-01/SC01.json",
+      "sha256": "3ec7f04c878df1982d08986cf619a720a247a34d2a8973797d3d382314710463",
+      "bytes": 5515
+    },
+    {
+      "path": "briefs/qualification/round-01/SC02.json",
+      "sha256": "42096de0c9e3f6af4e8f9c074898852f03610fc74d371d39ed07691674099a48",
+      "bytes": 5376
+    },
+    {
+      "path": "briefs/qualification/round-01/SC03.json",
+      "sha256": "b61949a044a59ca2b45edff06cd869e14827b5720c4ce7498dd44df2612c6bab",
+      "bytes": 5465
+    },
+    {
+      "path": "briefs/qualification/round-01/SC04.json",
+      "sha256": "b971383b36ff0655a05543adfa1a09a63cc426f970916d283ea2828c9de03c4c",
+      "bytes": 5413
+    },
+    {
+      "path": "briefs/qualification/round-01/SC05.json",
+      "sha256": "65432ecacea91467bfc3845661d67a0358e8fed4724814a2c2921d471263535a",
+      "bytes": 5341
+    },
+    {
+      "path": "briefs/qualification/round-01/SC06.json",
+      "sha256": "5c1b2fbfbeaf71b37446b8ae13ebf0b2feb91202163fba84bf7809b644051150",
+      "bytes": 5938
+    }
+  ]
+}

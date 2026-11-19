@@ -1,0 +1,59 @@
+{
+  "step_id": "S005",
+  "created_at": "2026-11-19T07:06:50.285335+00:00",
+  "verdict": "DAT",
+  "scope": "governance_contract_only",
+  "checker": "execution_foundation",
+  "execution_host": "Linux; no renderer or target GPU verification claimed",
+  "workflow_sha256": "778cb965a1210116a2519613640d906db0afb109dc99df0221a95444ec2a2657",
+  "checks": [
+    {
+      "name": "36_runs",
+      "passed": true,
+      "detail": "Six briefs, two seeds and three arms; all runs retained."
+    },
+    {
+      "name": "fixed_budgets",
+      "passed": true,
+      "detail": "Same fixed budget for every arm."
+    },
+    {
+      "name": "absolute_and_relative_outcomes",
+      "passed": true,
+      "detail": "C requires absolute quality and paired outcome thresholds."
+    },
+    {
+      "name": "actual_usage_required",
+      "passed": true,
+      "detail": "Provider usage, time, price and manual intervention records mandatory; no fabricated zero cost."
+    },
+    {
+      "name": "runtime_not_fabricated",
+      "passed": true,
+      "detail": "Actual model/build/GPU values will be captured before qualification, as S005 specifies."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "protocol/ab.json",
+      "sha256": "14ecaef3ff2d151d712cc74e377bb08e95708a3ce560b4e9965fdf44b857334f",
+      "bytes": 4031
+    },
+    {
+      "path": "protocol/run-manifest.schema.json",
+      "sha256": "b38156e6c74e6c8a2bfafe91aab2b640c93d4b15444243da34687a07f7ef37bc",
+      "bytes": 1316
+    },
+    {
+      "path": "protocol/round-01-schedule.json",
+      "sha256": "980950038aeea27f7a05fec436cbea86d0fdd5b22e557bea7ffc2e8273e904e4",
+      "bytes": 9855
+    },
+    {
+      "path": "protocol/runtime-freeze.required.json",
+      "sha256": "cbf43646f3c9579340c65e7d8d20971f1b6f9eb039525f671d72b373aed73e08",
+      "bytes": 724
+    }
+  ],
+  "note": "Đã cố định protocol 36 lượt và budget; chưa chạy model hoặc mở qualification."
+}

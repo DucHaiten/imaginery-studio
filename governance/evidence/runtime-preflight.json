@@ -1,0 +1,77 @@
+{
+  "checked_at_utc": "2026-11-19T07:02:24.436197+00:00",
+  "scope": "Read-only preflight of execution surfaces actually available to this task; not a physical inventory of the user computer.",
+  "target": {
+    "os": "Windows 10",
+    "gpu": "NVIDIA RTX 4090",
+    "vram_gb": 24,
+    "api": "DirectX 12",
+    "workflow_step": "S008"
+  },
+  "observations": {
+    "platform": {
+      "system": "Linux",
+      "release": "6.18.57",
+      "machine": "x86_64"
+    },
+    "executables": {
+      "nvidia-smi": null,
+      "vulkaninfo": null,
+      "cl": null,
+      "clang-cl": null,
+      "clang": null,
+      "x86_64-w64-mingw32-g++": null,
+      "wine": null,
+      "cmake": null,
+      "ninja": null,
+      "dxc": null,
+      "pwsh": null,
+      "powershell": null,
+      "g++": "/usr/bin/g++",
+      "git": "/usr/local/bin/git"
+    },
+    "device_nodes": {
+      "/dev/nvidia*": [],
+      "/dev/dri/*": [],
+      "/dev/dxg": []
+    },
+    "pci_display_devices": [],
+    "nvidia_proc_exists": false,
+    "dri_exists": false,
+    "dxg_exists": false
+  },
+  "alternate_surface": {
+    "name": "Codex Native2",
+    "observed_tools": [
+      "codex_tool_inventory",
+      "codex_exec",
+      "codex_tool_call"
+    ],
+    "required_capability": "turn_token from the current request",
+    "token_supplied_in_request": false,
+    "called": false,
+    "reason": "Tool contract forbids inventing, inferring, or reusing a token from another turn. No current capability token is provided, so the outer host cannot be probed through this surface.",
+    "outer_host_os_and_gpu": "unknown; not probed because the required request capability was not supplied"
+  },
+  "remote_connection": {
+    "ssh_or_remote_gpu_tool_advertised": false,
+    "connection_inference": "No authorized remote Windows/GPU execution endpoint was supplied or discovered in the callable tool registry. User profile hardware is not a connection.",
+    "user_machine_connection_available_to_this_task": false
+  },
+  "conclusion": {
+    "windows_dx12_rtx4090_validation_possible_here": false,
+    "gpu_absence_scope": "No GPU device is exposed to this process via inspected Linux device/sysfs interfaces; physical host hardware is not inferred.",
+    "toolchain_status": "CMake/Ninja/DXC/Windows compilers are absent from PATH. Installing build tools would not supply the required Windows/DX12 device or validate the RTX 4090 target.",
+    "cross_compile_vs_runtime": "A future successful cross-compilation, if the actual pinned dependencies support it, would be build evidence only and would not satisfy the runtime/GPU gate, visual captures, frame-time or packaged Windows usage tests.",
+    "workflow_verdict": "S008 cannot be marked passed on the current execution surfaces; later mandatory runtime gates remain unexecuted."
+  },
+  "not_performed": [
+    "No token guessing",
+    "No credential reading",
+    "No browser login or remote session probing",
+    "No paid machine provisioning",
+    "No sandbox bypass",
+    "No platform substitution",
+    "No fabricated GPU or benchmark result"
+  ]
+}

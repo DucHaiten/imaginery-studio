@@ -1,0 +1,285 @@
+{
+  "id": "SC06",
+  "title": "Asset cơ khí và nhân vật cận cảnh",
+  "dimensions_m": [
+    8,
+    4,
+    6
+  ],
+  "exposure_ev": 10,
+  "required_content": [
+    "Xe hoặc đạo cụ có coat, kim loại có hướng, cao su và kính dày",
+    "Bust/nhân vật có mesh khuôn mặt, da, vùng mỏng, tóc và vải",
+    "Ánh sáng trước, bên và sau có tham số",
+    "Nguồn nhập giữ topology/skin/material và nhận phép sửa thật"
+  ],
+  "materials": [
+    "coat",
+    "anisotropic_metal",
+    "rubber",
+    "glass",
+    "skin",
+    "hair",
+    "fabric"
+  ],
+  "views": [
+    {
+      "id": "V01",
+      "position_m": [
+        1.2,
+        1.5,
+        1.2
+      ],
+      "look_at_m": [
+        3,
+        1.2,
+        3
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "asset cơ khí tổng",
+      "profile": "neutral"
+    },
+    {
+      "id": "V02",
+      "position_m": [
+        5.8,
+        1.5,
+        4.8
+      ],
+      "look_at_m": [
+        3,
+        1.2,
+        3
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "asset cơ khí mặt sau",
+      "profile": "neutral"
+    },
+    {
+      "id": "V03",
+      "position_m": [
+        2.5,
+        1.25,
+        2
+      ],
+      "look_at_m": [
+        3,
+        1.1,
+        2.8
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 45,
+      "required_subject": "coat/kim loại/kính",
+      "profile": "neutral"
+    },
+    {
+      "id": "V04",
+      "position_m": [
+        6,
+        1.6,
+        3.8
+      ],
+      "look_at_m": [
+        6,
+        1.6,
+        4.5
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 40,
+      "required_subject": "mặt/da/tóc cận",
+      "profile": "neutral"
+    },
+    {
+      "id": "V05",
+      "position_m": [
+        6.6,
+        1.6,
+        4.2
+      ],
+      "look_at_m": [
+        6,
+        1.6,
+        4.5
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 40,
+      "required_subject": "tai, đường tóc và hình nghiêng",
+      "profile": "neutral"
+    },
+    {
+      "id": "V06",
+      "position_m": [
+        5.5,
+        1.2,
+        4
+      ],
+      "look_at_m": [
+        6,
+        1.2,
+        4.5
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 45,
+      "required_subject": "vải và vùng da phía cổ",
+      "profile": "neutral"
+    }
+  ],
+  "crops": [
+    {
+      "view": "V03",
+      "rect_normalized": [
+        0.1,
+        0.1,
+        0.8,
+        0.8
+      ],
+      "subject": "lớp phủ, anisotropy và mép kính"
+    },
+    {
+      "view": "V04",
+      "rect_normalized": [
+        0.1,
+        0.1,
+        0.8,
+        0.8
+      ],
+      "subject": "da, lỗ/rãnh, specular và tóc"
+    },
+    {
+      "view": "V05",
+      "rect_normalized": [
+        0.15,
+        0.15,
+        0.7,
+        0.7
+      ],
+      "subject": "miền da mỏng, tóc và alpha"
+    },
+    {
+      "view": "V06",
+      "rect_normalized": [
+        0.15,
+        0.15,
+        0.7,
+        0.7
+      ],
+      "subject": "vải, fuzz và nếp"
+    }
+  ],
+  "edits": [
+    {
+      "kind": "structure",
+      "command": "Sửa độ dày kính đạo cụ từ 4 mm lên 8 mm, giữ mặt ngoài",
+      "expected": "hình học/medium/khúc xạ và ID cùng cập nhật; không biến thành alpha giả"
+    },
+    {
+      "kind": "material",
+      "command": "Đổi roughness coat từ 0,12 sang 0,25 rồi phục hồi; giữ dữ liệu nền",
+      "expected": "coat đổi đúng transport, nền không bị ghi đè; da/tóc/vải khác giữ nguyên"
+    },
+    {
+      "kind": "light",
+      "command": "Quay key light từ trước sang cạnh và sau nhân vật",
+      "expected": "specular, SSS ở vùng mỏng, shading tóc và fuzz vải có đáp ứng riêng"
+    }
+  ],
+  "version": 1,
+  "coordinate_convention": "right-handed, Y up; metres; camera looks at target",
+  "scene_origin_m": [
+    0,
+    0,
+    0
+  ],
+  "source_requirements": {
+    "editable": true,
+    "stable_part_ids": true,
+    "seed_retained": true,
+    "procedural_and_imported_provenance_separated": true
+  },
+  "references": [
+    "REF-01",
+    "REF-03",
+    "REF-07",
+    "REF-09",
+    "REF-10"
+  ],
+  "camera_profiles": [
+    "neutral",
+    "cinematic"
+  ],
+  "acceptance_criteria": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08"
+  ],
+  "criterion_applicability": "Every applicable criterion must pass. Skin/hair criteria are mandatory in SC06, foliage in SC04/SC05; no class is waived globally.",
+  "video": {
+    "seconds": 15,
+    "fps": 30,
+    "frames": 450,
+    "path_type": "continuous_cubic_with_registered_control_points",
+    "control_points": [
+      {
+        "time_s": 0,
+        "view": "V01"
+      },
+      {
+        "time_s": 5,
+        "view": "V03"
+      },
+      {
+        "time_s": 10,
+        "view": "V05"
+      },
+      {
+        "time_s": 15,
+        "view": "V02"
+      }
+    ],
+    "per_frame_metadata_required": true
+  },
+  "common_outputs": [
+    "source_snapshot",
+    "provenance_manifest",
+    "six_native4k_EXR_PNG_views",
+    "close_crops",
+    "450_frame_video",
+    "before_after_edits",
+    "collider_checks",
+    "render_profile",
+    "revision_metadata"
+  ],
+  "purpose": "development",
+  "scene_seed": 41086
+}

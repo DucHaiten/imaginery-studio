@@ -1,0 +1,7 @@
+S003: tách hợp đồng máy đích khỏi quan sát phần cứng
+
+Nguyên văn work yêu cầu ghi phiên bản driver thực. Nguyên văn evidence đồng thời quy định sau build phải đối chiếu profile yêu cầu với cấu hình GPU thực; S008 là bước xác minh capability trên máy GPU đích.
+
+Ở G01 chỉ cố định hợp đồng máy đích và preset được yêu cầu. Driver thực được ghi UNOBSERVED, giá trị null, kèm required_collection_step S008. Đây không phải một phiên bản driver và không được dùng để công nhận S008. Không có số FPS, VRAM thực đo hoặc tuyên bố Windows/DX12 đã chạy.
+
+Việc làm rõ giữ nguyên mọi mục tiêu và điều kiện GPU. S003 đạt phạm vi profile/contract theo pass của nó; S008 bắt buộc có bằng chứng máy đích thật trước khi đi tiếp. Cách diễn giải này được root xác nhận trong phiên thực hiện ngày 19/11/2026. Workflow gốc được giữ nguyên.

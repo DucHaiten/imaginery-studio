@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "status": "REQUESTED_PRESET_NOT_RENDERER_VERIFIED",
+  "common": {
+    "working_color_space": "linear_rec709",
+    "scene_unit": "m",
+    "time_unit": "s",
+    "max_path_vertices": 12,
+    "max_diffuse_bounces": 6,
+    "max_specular_bounces": 12,
+    "max_transmission_bounces": 12,
+    "max_volume_bounces": 12,
+    "russian_roulette_start_vertex": 3,
+    "firefly_clamp_enabled": false,
+    "texture_source_resolution_policy": "retain_source",
+    "texture_anisotropy": 16,
+    "texture_lod_bias": 0,
+    "frame_generation_enabled": false,
+    "geometry_silhouette_max_error_px_exclusive": 0.5,
+    "unimplemented_setting_policy": "report_unsupported_never_silently_ignore",
+    "shader_binding_status": "UNIMPLEMENTED",
+    "preset_revision": 1
+  },
+  "reference": {
+    "id": "reference_native4k_v1",
+    "output_width": 3840,
+    "output_height": 2160,
+    "internal_width": 3840,
+    "internal_height": 2160,
+    "reconstruction_enabled": false,
+    "upscale_enabled": false,
+    "denoise_raw": false,
+    "raw_format": "EXR_FLOAT32",
+    "raw_pre_exposure": true,
+    "samples_initial": 256,
+    "sample_multiplier": 2,
+    "consecutive_convergence_checks": 2,
+    "independent_rng_seeds": [
+      174031,
+      896503
+    ],
+    "display_format": "PNG",
+    "display_denoise": false,
+    "display_tone_transform": "ACES_fitted_to_sRGB",
+    "dynamic_resolution_enabled": false
+  },
+  "interactive": {
+    "id": "interactive_native1440_v1",
+    "output_width": 2560,
+    "output_height": 1440,
+    "internal_width": 2560,
+    "internal_height": 1440,
+    "samples_per_pixel_per_frame": 1,
+    "denoiser_requested": "NRD_REBLUR",
+    "reconstruction_enabled": false,
+    "upscale_enabled": false,
+    "dynamic_resolution_enabled": false,
+    "display_tone_transform": "ACES_fitted_to_sRGB",
+    "qualification_frozen": false
+  },
+  "neutral_camera": {
+    "horizontal_fov_deg": 70,
+    "sensor_width_mm": 36,
+    "exposure_mode": "manual_per_scene",
+    "dof_enabled": false,
+    "distortion_enabled": false,
+    "chromatic_aberration_enabled": false,
+    "grain_enabled": false,
+    "vignette_enabled": false,
+    "motion_blur_enabled": false,
+    "camera_shake_enabled": false
+  },
+  "bodycam_camera": {
+    "horizontal_fov_deg": 90,
+    "radial_k1": -0.15,
+    "radial_k2": 0.025,
+    "chromatic_aberration_edge_px": 0.5,
+    "sensor_noise_rms": 0.005,
+    "shutter_seconds": 0.016666666666666666,
+    "body_motion_amplitude_m": 0.025,
+    "body_motion_frequency_hz": 2,
+    "auto_exposure_enabled": false,
+    "seed": 69417
+  },
+  "cinematic_camera": {
+    "horizontal_fov_deg": 55,
+    "distortion_enabled": false,
+    "chromatic_aberration_enabled": false,
+    "sensor_noise_rms": 0,
+    "shutter_seconds": 0.016666666666666666,
+    "camera_shake_enabled": false,
+    "auto_exposure_enabled": false
+  },
+  "video": {
+    "width": 3840,
+    "height": 2160,
+    "fps": 30,
+    "duration_seconds": 15,
+    "frame_count": 450,
+    "container": "mp4",
+    "archive_image_sequence_required": true
+  },
+  "performance": {
+    "minimum_rendered_fps": 30,
+    "maximum_p95_frame_interval_ms": 33.3,
+    "warmup_seconds": 30,
+    "measure_seconds": 120,
+    "runs_per_scene": 3,
+    "percentile_method": "nearest_rank",
+    "includes_cpu_gpu_present_stalls": true,
+    "interpolated_frames_counted": false
+  },
+  "raw_convergence": {
+    "id": "RAW4K",
+    "title": "Kiểm hội tụ ảnh raw 4K trên miền đã đăng ký",
+    "purpose": "Đo phần nhiễu lấy mẫu còn lại của capture đã cố định. Kết quả không xác nhận model ánh sáng/vật liệu đúng và không thay phán quyết chất lượng V01 đến V08.",
+    "fixed_inputs": [
+      "3840 × 2160, cùng source revision, camera, pose/time, light/material, môi trường, shutter và lens distribution. Geometry, medium và textures đều đã nạp đầy đủ.",
+      "Lưu EXR float32 tuyến tính trước tone mapping, exposure hiển thị, bloom, denoise, upscale, sharpening và các hiệu ứng cảm biến. Ghi color space/primaries và scale giá trị.",
+      "Giữ cùng máy/GPU/driver và cấu hình tracer cho các mức sample. Không giảm bounces, ray budget, geometry, texture hoặc đổi integrator trong chuỗi kiểm hội tụ.",
+      "Chụp hai nhóm RNG seed độc lập đã đăng ký. Tăng mẫu phải tăng mẫu thực, không đếm lại history hoặc frame được nội suy."
+    ],
+    "valid_domain": [
+      "Dùng mask camera hợp lệ cố định trước render. Chỉ loại pixel nằm ngoài miền projection/crop được thiết kế hoặc nền transparent không thuộc phép thử đã khai trước.",
+      "Sky, vùng tối, vùng sáng, kính, phản xạ, tóc/lá, alpha coverage và medium nằm trong miền camera vẫn phải được tính.",
+      "NaN, Inf, thiếu asset, missing rays hoặc pixel không có kết quả là lỗi capture; không loại chúng khỏi mask để hạ sai khác.",
+      "Chia toàn miền ảnh thành 24 tile với lưới 6 cột và 4 hàng. Đồng thời kiểm ít nhất hai ROI cận của cảnh và các ROI đã đăng ký cho highlight, vùng râm, kính/nước và chi tiết mảnh khi chúng hiện diện."
+    ],
+    "sampling_sequence": [
+      "Bắt đầu ở 256 mẫu thực mỗi pixel và nhân đôi: 512, 1.024, 2.048 và tiếp tục khi cần.",
+      "So hai mức mẫu liên tiếp của cùng cảnh. Cần hai lần tăng mẫu liên tiếp đều qua ngưỡng và cặp RNG seed độc lập ở mức mẫu cuối cũng qua ngưỡng.",
+      "Nếu thời gian hoặc tài nguyên hiện có hết trước khi đạt, capture giữ trạng thái chưa đạt hội tụ. Không tự đổi ngưỡng, bỏ ROI hoặc chuyển sang ảnh denoised để hoàn thành."
+    ],
+    "metric_definition": [
+      "Tính RMS của sai khác RGB tuyến tính trong từng tile/ROI, không gamma encode, tone map, blur hoặc clamp highlight trước khi tính.",
+      "Chuẩn hóa sai khác bằng giá trị lớn hơn giữa năng lượng RMS tham chiếu của vùng và 0,01 đơn vị RGB tuyến tính đã khai. Khi so hai mức mẫu, ảnh nhiều mẫu hơn là tham chiếu; khi so hai seed ở cùng mức mẫu, dùng RMS của ảnh trung bình của hai seed. Với kiểm đoạn tĩnh 300 frame, dùng RMS của ảnh trung bình theo thời gian của chính vùng đó.",
+      "Ngưỡng RMS chuẩn hóa là không quá 1% cho mọi tile/ROI được đăng ký, ở cả hai lần tăng mẫu liên tiếp và kiểm hai seed độc lập.",
+      "Để kiểm đuôi sai khác, percentile 99 của sai khác tuyệt đối theo kênh trong từng vùng, chuẩn hóa bằng cùng mẫu số, không quá 5%. Vùng thiếu pixel hợp lệ phải được báo, không tự cho đạt.",
+      "Các số 0,01, 1% và 5% được khóa trước test như quy ước của workflow. Giá trị 0,01 là mức sàn số để vùng gần đen không tạo phép chia không ổn định; không phải mức sáng vật lý chung."
+    ],
+    "pass": [
+      "Tất cả file đọc được, đúng kích thước, đúng metadata, không có NaN/Inf hoặc missing data trong miền hợp lệ.",
+      "Mọi tile và ROI vượt cả ngưỡng RMS và percentile tại các lượt so đã quy định.",
+      "Giữ ảnh raw mỗi mức mẫu, seed, thời gian và thống kê để người kiểm có thể tính lại.",
+      "Chỉ sau đó ghi capture đủ ổn định cho review reference; V01 đến V08 vẫn phải được kiểm riêng."
+    ],
+    "evidence": [
+      "Raw EXR ở mọi mức mẫu dùng trong phép kiểm.",
+      "Valid-domain mask, tile/ROI manifest và RNG seed manifest.",
+      "Thống kê từng vùng, capture metadata, sample/time/GPU logs."
+    ]
+  },
+  "change_policy": "These are initial requested development settings. Every setting must be resolved and logged by the real renderer; unsupported parameters fail binding. Development revisions require renewed visual checks. Qualification freezes the complete resolved preset before performance and A/B/C runs."
+}

@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "scope": "Native capture, file integrity, decoded RGB, source identity and UI display checks. This is not an AAA visual grade or RAW convergence acceptance.",
+  "reports": {
+    "portrait_native4k": {
+      "path": "evidence/review/portrait4k-256spp-exr-verification.json",
+      "status": "passed",
+      "sha256": "90ebc07e224c4c0826e97390285853386c21de702a7de404c5b326aa1af5eb43",
+      "bytes": 8390
+    },
+    "coast_native_sequence": {
+      "path": "evidence/review/coast-450-media-verification.json",
+      "status": "passed",
+      "sha256": "7a10c11ecdcf3a139e75704df5076371258393dc502eb0035162d9bafcc8b1c3",
+      "bytes": 2339138
+    },
+    "desktop_walkthrough": {
+      "path": "evidence/ui/functional-walkthrough-decode-verification.json",
+      "status": "passed",
+      "sha256": "3990fb91c9b121f3337cb7653d87ad4026b51244c8dd90525c8f2d175a73af29",
+      "bytes": 453782
+    },
+    "retained_frame_in_ui": {
+      "path": "evidence/release/studio-final-verification.json",
+      "status": "passed",
+      "sha256": "e31907dc55f29b0107848afc22409b5fd70ba2413b998a5ef07f7a73586826ab",
+      "bytes": 919
+    },
+    "native_curve_fix": {
+      "path": "evidence/renderer/portrait256-crash-probe/NATIVE_FIX_REGRESSION.json",
+      "status": "targeted_native_endpoint_regression_passed",
+      "sha256": "6375b851fe25d8bec89b0ccc7a10f3a66d4fd22f404e0b96c528951f7ab5576f",
+      "bytes": 7963
+    }
+  },
+  "artifacts": [
+    {
+      "path": "projects/06_portrait/renders/render_eeeb09086b14/frame.png",
+      "bytes": 4069568,
+      "sha256": "e0ed1b6e47d76b8e25c271a6224d697bfcbb5b9c64d920451f576abb1a3c3a6b"
+    },
+    {
+      "path": "projects/06_portrait/renders/render_eeeb09086b14/raw.png",
+      "bytes": 13025151,
+      "sha256": "fb3ec2df153348de1cbb0a4a96bcbe1dd1791c8404ede5821673355e1e70f9bf"
+    },
+    {
+      "path": "projects/06_portrait/renders/render_eeeb09086b14/linear.exr",
+      "bytes": 82358458,
+      "sha256": "223a949b78156a5660dae63a334c8e58c81debb27fe9a45a177a42007f15a329"
+    },
+    {
+      "path": "projects/06_portrait/renders/render_eeeb09086b14/aovs.exr",
+      "bytes": 155482275,
+      "sha256": "298b8f806f4e60015794194ddbe12517bf19650de002f1d352286d2fbf785abc"
+    },
+    {
+      "path": "projects/06_portrait/renders/render_eeeb09086b14/denoised.exr",
+      "bytes": 70718468,
+      "sha256": "cd6063330013ec1cbaf43278323216e7ad8941069be65efd2b467d6a83734736"
+    },
+    {
+      "path": "projects/06_portrait/renders/render_eeeb09086b14/frame.json",
+      "bytes": 23451,
+      "sha256": "76ae4b3f4bd32c744ca6a4e857ac23fe5915486a034c0f9e14af7148c052eafd"
+    },
+    {
+      "path": "projects/06_portrait/renders/render_eeeb09086b14/source.json",
+      "bytes": 42935,
+      "sha256": "87a2eb69040e7f9bf38404ad454ba5b9e5f3c1091324358e792481079a1a524c"
+    },
+    {
+      "path": "projects/06_portrait/renders/render_eeeb09086b14/snapshot.json",
+      "bytes": 43180,
+      "sha256": "5989903906e8312dc9ba6c3878265793c6fbb107930bccba87aaf7eb637c8f14"
+    },
+    {
+      "path": "evidence/video/05_coast/camera-path-15s-30fps-functional.mp4",
+      "bytes": 5913034,
+      "sha256": "c2c2f9a4b2b5faec1d3087f458d192addee8dc355325606590c9e2b4e7ee85fa"
+    },
+    {
+      "path": "evidence/ui/functional-walkthrough.mp4",
+      "bytes": 1656914,
+      "sha256": "250ab3f9fe53b38af7cadf5220fdbc4e7758261174c136362198ffe6523dd0fb"
+    },
+    {
+      "path": "evidence/release/studio-final.png",
+      "bytes": 520520,
+      "sha256": "613083ddd7ab69f294ef4f7f47af4c50fa26873f2faea2fb5f1c1420d7012632"
+    }
+  ],
+  "all_107_steps_qualified": false,
+  "raw_convergence_qualified": false,
+  "bodycam_gta_vi_parity_established": false
+}

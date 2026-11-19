@@ -1,2 +1,43 @@
-# imaginery-studio
-Imaginery Studio: ứng dụng 3D native CPU, mã nguồn, hướng dẫn, bản đóng gói và kết quả thử nghiệm.
+# Imaginery Studio VM
+
+Studio 3D chỉnh sửa được, render bằng CPU trên Linux. Mã trong kho là phần triển khai hiện tại của giao diện Qt, nguồn cảnh có revision, CLI/MCP, recipe Python, timeline, nhập model, xuất ảnh/video và kết nối renderer Mitsuba. Công cụ hình học Ink được giữ cùng nguồn và giấy phép MIT.
+
+[Tải bản đóng gói](https://github.com/DucHaiten/imaginery-studio/releases) · [Hướng dẫn tải và mở](docs/GITHUB_DELIVERY.md) · [Ảnh và video thử nghiệm](docs/GALLERY.md) · [Hướng dẫn sử dụng](docs/RUNNING.md)
+
+## Bản dùng được
+
+Gói Imaginery Studio VM 0.1.0 chứa runtime, asset và sáu dự án: hành lang, phòng ban ngày, motel ban đêm, rừng, bờ biển, chân dung/vật liệu. Tải đủ 15 phần của archive cùng script phục hồi tại Releases. Gói đã được chạy trên Linux x86_64, glibc 2.41, CPU có AVX2/FMA3. Render không yêu cầu GPU.
+
+Dự án bồ nông đạp xe được phát hành riêng trong Pelican_Bicycle_Imaginery_Project.zip. Đây là bản nguồn revision 5 đã dùng cho clip 3 giây, 1920 × 1080, 24 fps. Archive ứng dụng 0.1.0 được đóng trước dự án này, nên cần tải ZIP bổ sung để mở cảnh bồ nông.
+
+Thư mục mã nguồn của GitHub không chứa toàn bộ thư viện native, texture, mesh và cache render. Bản đầy đủ để mở trực tiếp nằm trong Releases. Sau khi giải nén ứng dụng, chạy ./run-studio.sh.
+
+## Chức năng
+
+- Chỉnh đối tượng, camera, đèn, vật liệu và hình học; lưu revision, undo/redo.
+- Dựng cảnh bằng Python recipe hoặc qua CLI/MCP; cùng một command service được dùng bởi giao diện và agent.
+- Nhập model glTF/GLB/OBJ, giữ nguồn asset, tính skin/morph và animation khi render.
+- Đọc ảnh render, crop theo pixel và pick bề mặt theo đúng snapshot đã tạo ảnh.
+- Render native PNG, EXR tuyến tính và AOV; khử nhiễu bằng OIDN.
+- Xuất GLB, ZIP dự án và MP4; video tính hình học tại từng thời điểm, tích lũy ánh sáng trong thời gian phơi sáng.
+
+## Bằng chứng hiện có
+
+Build ứng dụng: vm-cpu-db41a6aa079a8038. Báo cáo đã có ghi 59/59 phép kiểm chức năng và 21 lệnh kiểm trên gói đã di chuyển. Những kết quả này thuộc các lượt đã lưu trong evidence/release, không phải một lượt kiểm mới khi chuyển lên GitHub.
+
+Ảnh chân dung đã render native 3840 × 2160 ở 256 samples. Clip bờ biển dài 15 giây ở 960 × 540, 30 fps. Clip bồ nông dài 3 giây ở 1920 × 1080, 24 fps, gồm 72 frame render 3D riêng.
+
+Mức hình ảnh ngang Bodycam/GTA VI, toàn bộ quy trình 107 bước và lợi thế model trong đối chứng A/B/C chưa được xác lập. Clip bồ nông còn lộ hình dáng và bề mặt lông CG, chưa đạt yêu cầu siêu chân thực. Studio kết nối model bên ngoài qua CLI/MCP; gói không chứa trọng số language model.
+
+## Mã nguồn và tài liệu
+
+- app/imaginery: nguồn cảnh, renderer adapter, UI, command service, CLI/MCP, recipe, animation và xuất file.
+- vendor/ink: nguồn Ink đã pin, gồm worker hình học được tích hợp.
+- runtime/sources/imaginery-bsplinecurve: bản sửa endpoint đường cong, mã upstream, header và giấy phép.
+- tools và tests: công cụ build/đóng gói cùng các phép kiểm đã dùng.
+- projects: project.json của bảy cảnh đã giao; dữ liệu lớn đi kèm bản đóng gói tương ứng.
+- experiments/pelican_bicycle: recipe và chương trình render clip bồ nông đã giao.
+- docs: hướng dẫn sử dụng, API, bằng chứng chức năng, hồ sơ và gallery.
+- governance: mục tiêu và hồ sơ quy trình gốc; đọc README trong thư mục để phân biệt giai đoạn preflight với trạng thái bản CPU.
+
+[API agent](docs/AGENT_API.md) · [API recipe](docs/RECIPE_API.md) · [Ghi chú phát hành](docs/RELEASE_NOTES.md) · [Kiểm tra chức năng](docs/FUNCTIONAL_QA.md) · [Nguồn và giấy phép](docs/LICENSING.md)

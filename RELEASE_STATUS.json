@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "updated_at_utc": "2026-11-19T11:04:56.800793+00:00",
+  "build_id": "vm-cpu-db41a6aa079a8038",
+  "application_status": "implemented_and_functionally_validated_on_assistant_cpu_vm",
+  "portable_tree_status": "validated_after_relocation_with_bundled_runtime",
+  "archive_status_scope": "Archive integrity is recorded separately after compression and extraction; this record does not invent its own archive hash.",
+  "quality_targets_changed": false,
+  "rtx4090_assumption_superseded_by_user": true,
+  "all_107_steps_qualified": false,
+  "bodycam_gta_vi_visual_parity_established": false,
+  "ai_model_advantage_established": false,
+  "native4k_captures": [
+    {
+      "project": "06_portrait",
+      "source_path": "projects/06_portrait/project.json",
+      "source_revision": 17,
+      "source_file_sha256": "87a2eb69040e7f9bf38404ad454ba5b9e5f3c1091324358e792481079a1a524c",
+      "entities": 21,
+      "materials": 9,
+      "retained_frame": "projects/06_portrait/renders/render_eeeb09086b14/frame.json",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "spp": 256,
+      "seed": 174031,
+      "renderer_sha256_at_capture": "9da0bbc1e617ffccce30b866ef055f97e8f78dbb6a627ec24ad42e8c534f6798",
+      "png_sha256": "e0ed1b6e47d76b8e25c271a6224d697bfcbb5b9c64d920451f576abb1a3c3a6b",
+      "timing": {
+        "build_seconds": 1.8184833500017703,
+        "render_seconds_synchronized": 1062.9495019890128,
+        "total_seconds": 1086.2672560749998
+      },
+      "peak_worker_rss_bytes": 2132643840
+    }
+  ],
+  "functional_video": {
+    "status": "completed",
+    "dimensions": [
+      960,
+      540
+    ],
+    "fps": 30.0,
+    "duration_seconds": 15.0,
+    "frame_count": 450,
+    "completed_frames": 450,
+    "elapsed_seconds": 2838.830791927998,
+    "bytes": 5913034,
+    "sha256": "c2c2f9a4b2b5faec1d3087f458d192addee8dc355325606590c9e2b4e7ee85fa"
+  },
+  "video_qualification": "Functional 960x540 sequence only. The unchanged original target is 3840x2160, 15s, 30fps per scene.",
+  "outstanding_qualification": [
+    "Complete visual rubric review and scene-brief acceptance for all six scenes.",
+    "Six views, two close-ups and required before/after edits for every scene.",
+    "RAW4K convergence with two successive sample doublings, independent seeds and every registered tile/ROI.",
+    "Full native4K video preset for every scene, retained sequences and temporal quality review.",
+    "Full fair 36-run A/B/C model comparison, usage/cost logs and paired acceptance thresholds.",
+    "Complete gate acceptance on the frozen final build; no gate is passed by this release writer."
+  ],
+  "evidence": {
+    "suite": "evidence/release/suite.json",
+    "tests_passed": 59,
+    "portable": "evidence/release/portable/verification.json",
+    "portable_commands": 21,
+    "media": "evidence/release/media-verification.json"
+  }
+}

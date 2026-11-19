@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-19T11:04:56.800793+00:00",
+  "user_target": "assistant Linux VM, CPU available",
+  "supersedes_assistant_assumption": "Windows/DXR/RTX4090 hardware target",
+  "baseline_workflow_sha256": "778cb965a1210116a2519613640d906db0afb109dc99df0221a95444ec2a2657",
+  "baseline_preserved": true,
+  "application_status": "implemented_and_functionally_validated_on_assistant_cpu_vm",
+  "runtime": "Linux x86_64, bundled CPython, Qt Widgets, Mitsuba LLVM/Embree CPU, Node Ink",
+  "qualification_status": "Original 107-step qualification incomplete; quality targets preserved. Usable CPU application and verified outputs are delivered separately from research acceptance.",
+  "evidence_roots": [
+    "evidence/portable",
+    "evidence/ui",
+    "evidence/renderer",
+    "evidence/geometry",
+    "evidence/assets",
+    "evidence/scenes"
+  ],
+  "remaining": [
+    "Complete visual rubric review and scene-brief acceptance for all six scenes.",
+    "Six views, two close-ups and required before/after edits for every scene.",
+    "RAW4K convergence with two successive sample doublings, independent seeds and every registered tile/ROI.",
+    "Full native4K video preset for every scene, retained sequences and temporal quality review.",
+    "Full fair 36-run A/B/C model comparison, usage/cost logs and paired acceptance thresholds.",
+    "Complete gate acceptance on the frozen final build; no gate is passed by this release writer."
+  ],
+  "runtime_verification": "evidence/release/portable/verification.json",
+  "build_id": "vm-cpu-db41a6aa079a8038",
+  "functional_suite": "evidence/release/suite.json",
+  "native_media_verification": "evidence/release/media-verification.json"
+}

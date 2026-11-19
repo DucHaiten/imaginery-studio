@@ -1,0 +1,13 @@
+G01 đã thực hiện: S001 đến S006 đạt trong phạm vi hợp đồng, hồ sơ và validator.
+
+Không có studio native đã build, không có frame GPU đã render, không có FPS/VRAM đo, không có model benchmark đã chạy. Mọi bước S007 đến S107 và Q01 đến Q15 vẫn chưa thực hiện.
+
+Bước tiếp theo: S007, cố định source/dependency. S008 phải có máy Windows/DX12/RTX4090 thực và driver/capability evidence. Profile S003 chỉ là contract; actual_driver vẫn null/UNOBSERVED, không được dùng thay bằng chứng máy đích.
+
+Nguồn workflow gốc giữ nguyên trong baseline/workflow.json. Sổ hiện hành: ledger/workflow-state.json. Kiểm bằng tools/gate.py. Báo cáo lần kiểm cuối: evidence/G01-final-validation.json.
+
+Qualification đã có manifest và brief/seed riêng nhưng chưa mở cho agent. Actual model identifier, provider version, prices, executable/preset/asset/hardware hashes bắt buộc điền trước S099; không giả định chúng đã biết tại G01.
+
+Không dùng validation của hồ sơ làm bằng chứng chất lượng hình ảnh hoặc khả năng GPU. Các phép kiểm đó thuộc những bước triển khai và nghiệm thu còn lại.
+
+Cập nhật checkpoint: S007 đang thực hiện, mới có nghiên cứu nguồn đúng pin; chưa đủ checkout/submodule/LFS/SDK nên chưa đạt. Runtime preflight xác nhận phiên hiện có không có Windows/DX12/GPU đích; xem evidence/runtime-preflight.json. Không có kết quả S008 hoặc build native.

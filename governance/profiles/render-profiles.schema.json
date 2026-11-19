@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Imaginery requested render profile v1",
+  "type": "object",
+  "required": [
+    "version",
+    "status",
+    "common",
+    "reference",
+    "interactive",
+    "neutral_camera",
+    "bodycam_camera",
+    "cinematic_camera",
+    "video",
+    "performance",
+    "raw_convergence",
+    "change_policy"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "status": {
+      "const": "REQUESTED_PRESET_NOT_RENDERER_VERIFIED"
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "output_width",
+        "output_height",
+        "internal_width",
+        "internal_height",
+        "reconstruction_enabled",
+        "upscale_enabled",
+        "denoise_raw",
+        "raw_format",
+        "samples_initial"
+      ],
+      "properties": {
+        "output_width": {
+          "const": 3840
+        },
+        "output_height": {
+          "const": 2160
+        },
+        "internal_width": {
+          "const": 3840
+        },
+        "internal_height": {
+          "const": 2160
+        },
+        "reconstruction_enabled": {
+          "const": false
+        },
+        "upscale_enabled": {
+          "const": false
+        }
+      }
+    },
+    "interactive": {
+      "type": "object",
+      "required": [
+        "output_width",
+        "output_height",
+        "internal_width",
+        "internal_height",
+        "samples_per_pixel_per_frame",
+        "denoiser_requested",
+        "dynamic_resolution_enabled"
+      ]
+    },
+    "performance": {
+      "type": "object",
+      "required": [
+        "minimum_rendered_fps",
+        "maximum_p95_frame_interval_ms",
+        "warmup_seconds",
+        "measure_seconds",
+        "runs_per_scene",
+        "percentile_method"
+      ]
+    }
+  }
+}

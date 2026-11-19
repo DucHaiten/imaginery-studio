@@ -1,0 +1,273 @@
+{
+  "id": "SC03",
+  "title": "Motel sau mưa",
+  "dimensions_m": [
+    20,
+    8,
+    16
+  ],
+  "exposure_ev": 6,
+  "required_content": [
+    "Mặt đứng motel, cửa/khung và bậc do recipe sinh",
+    "Mặt đường có chuyển tiếp khô/ướt và vũng nông",
+    "Biển hiệu emissive, đèn khu vực và cửa kính",
+    "Vật ngoài màn hình vẫn tạo reflection"
+  ],
+  "materials": [
+    "wet_asphalt",
+    "paint",
+    "coat",
+    "metal",
+    "glass",
+    "rubber"
+  ],
+  "views": [
+    {
+      "id": "V01",
+      "position_m": [
+        3,
+        1.65,
+        2
+      ],
+      "look_at_m": [
+        10,
+        3,
+        10
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "toàn motel",
+      "profile": "neutral"
+    },
+    {
+      "id": "V02",
+      "position_m": [
+        17,
+        1.65,
+        3
+      ],
+      "look_at_m": [
+        10,
+        2,
+        11
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "toàn cảnh ngược",
+      "profile": "neutral"
+    },
+    {
+      "id": "V03",
+      "position_m": [
+        8,
+        0.3,
+        6
+      ],
+      "look_at_m": [
+        10,
+        0.1,
+        8
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 50,
+      "required_subject": "đường ướt cận",
+      "profile": "neutral"
+    },
+    {
+      "id": "V04",
+      "position_m": [
+        9,
+        1.5,
+        8.8
+      ],
+      "look_at_m": [
+        10,
+        1.5,
+        10
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 50,
+      "required_subject": "cửa kính và khung",
+      "profile": "neutral"
+    },
+    {
+      "id": "V05",
+      "position_m": [
+        6,
+        1.65,
+        10
+      ],
+      "look_at_m": [
+        14,
+        2.5,
+        11
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "biển hiệu và ánh sáng hắt",
+      "profile": "neutral"
+    },
+    {
+      "id": "V06",
+      "position_m": [
+        11,
+        1.2,
+        11.5
+      ],
+      "look_at_m": [
+        10,
+        1.5,
+        8
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "mặt sau cửa và phản xạ",
+      "profile": "neutral"
+    }
+  ],
+  "crops": [
+    {
+      "view": "V03",
+      "rect_normalized": [
+        0.1,
+        0.25,
+        0.8,
+        0.55
+      ],
+      "subject": "đường ướt, đá nhỏ và reflection"
+    },
+    {
+      "view": "V04",
+      "rect_normalized": [
+        0.2,
+        0.15,
+        0.6,
+        0.7
+      ],
+      "subject": "bề dày kính và phản xạ ngoài khung"
+    }
+  ],
+  "edits": [
+    {
+      "kind": "structure",
+      "command": "Dịch cửa vào bên phải 0,5 m trên mặt đứng, giữ phần tường còn lại",
+      "expected": "lỗ, khung, bậc, collider và shadow cập nhật nhất quán"
+    },
+    {
+      "kind": "material",
+      "command": "Tăng bán kính vùng ướt từ 2 m lên 3 m, giữ seed",
+      "expected": "wetness và các kênh vật liệu cùng đổi; pattern ngoài vùng giữ nguyên"
+    },
+    {
+      "kind": "light",
+      "command": "Tắt biển hiệu emissive rồi bật lại với màu gốc",
+      "expected": "đóng góp trực tiếp, hắt và phản xạ biến mất/khôi phục tương ứng"
+    }
+  ],
+  "version": 1,
+  "coordinate_convention": "right-handed, Y up; metres; camera looks at target",
+  "scene_origin_m": [
+    0,
+    0,
+    0
+  ],
+  "source_requirements": {
+    "editable": true,
+    "stable_part_ids": true,
+    "seed_retained": true,
+    "procedural_and_imported_provenance_separated": true
+  },
+  "references": [
+    "REF-01",
+    "REF-04",
+    "REF-08",
+    "REF-10",
+    "REF-18"
+  ],
+  "camera_profiles": [
+    "neutral",
+    "bodycam"
+  ],
+  "acceptance_criteria": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08"
+  ],
+  "criterion_applicability": "Every applicable criterion must pass. Skin/hair criteria are mandatory in SC06, foliage in SC04/SC05; no class is waived globally.",
+  "video": {
+    "seconds": 15,
+    "fps": 30,
+    "frames": 450,
+    "path_type": "continuous_cubic_with_registered_control_points",
+    "control_points": [
+      {
+        "time_s": 0,
+        "view": "V01"
+      },
+      {
+        "time_s": 5,
+        "view": "V03"
+      },
+      {
+        "time_s": 10,
+        "view": "V05"
+      },
+      {
+        "time_s": 15,
+        "view": "V02"
+      }
+    ],
+    "per_frame_metadata_required": true
+  },
+  "common_outputs": [
+    "source_snapshot",
+    "provenance_manifest",
+    "six_native4k_EXR_PNG_views",
+    "close_crops",
+    "450_frame_video",
+    "before_after_edits",
+    "collider_checks",
+    "render_profile",
+    "revision_metadata"
+  ],
+  "purpose": "qualification_round_01",
+  "scene_seeds": [
+    730203,
+    980205
+  ],
+  "qualification_variation": {
+    "layout_mirror_x": true,
+    "key_light_azimuth_offset_deg": 15,
+    "procedural_damage_seed_offset": 104729,
+    "rule": "Apply scene-wide mirror consistently to cameras, support and authored data when enabled; keep dimensions, material classes, edit difficulty and quality thresholds unchanged."
+  }
+}

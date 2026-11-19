@@ -1,0 +1,35 @@
+--- upstream/bsplinecurve.cpp
++++ imaginery_bsplinecurve.cpp
+@@ -23,7 +23,7 @@
+ #include "../render/metal/shapes.h"
+ #endif
+ 
+-#include "../render/bbox_reduce.h"
++#include "bbox_reduce.h"
+ 
+ NAMESPACE_BEGIN(mitsuba)
+ 
+@@ -1170,6 +1170,10 @@
+         Float v_global = uv.y();
+         size_t segment_count = dr::width(m_indices);
+         UInt32 segment_idx = dr::floor2int<UInt32>(v_global * segment_count);
++        // Imaginery fix: global v==1 is the endpoint of the final segment.
++        // A rounded endpoint must not gather the nonexistent segment N.
++        // Keeping the original global v gives local v==1 after this clamp.
++        segment_idx = dr::clip(segment_idx, 0, (uint32_t) segment_count - 1);
+         Float v_local = v_global * segment_count - segment_idx;
+ 
+         Point3f c;
+@@ -1284,5 +1288,11 @@
+     MI_TRAVERSE_CB(Base, m_curves_prim_idx, m_indices, m_control_points)
+ };
+ 
+-MI_EXPORT_PLUGIN(BSplineCurve);
++extern "C" MI_EXPORT void init_plugin(std::string_view name, PluginRegisterFn fn) {
++    using F = dr::DiffArray<JitBackend::LLVM, float>;
++    using S = Color<F, 3>;
++    fn(name, "llvm_ad_rgb", BSplineCurve<F, S>::Type,
++       [](void *, const Properties &p) -> ref<Object> { return new BSplineCurve<F, S>(p); });
++}
+ NAMESPACE_END(mitsuba)
++

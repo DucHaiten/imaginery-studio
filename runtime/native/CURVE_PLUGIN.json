@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "plugin": "imaginery_bsplinecurve",
+  "binary": "runtime/native/plugins/imaginery_bsplinecurve.so",
+  "bytes": 5050776,
+  "sha256": "45d25fa111711aaf4f56a1781f74be9585ab1ac6da973b98e7fb056e37be69bf",
+  "upstream": "Mitsuba 3.9.1",
+  "variant": "llvm_ad_rgb",
+  "cpu_baseline": "Haswell AVX2/FMA3, matching the pinned upstream wheel build defaults",
+  "change": "Clamp global-v endpoint segment index in BSplineCurve::partials to N-1, keeping local v=1",
+  "source_manifest": "runtime/sources/imaginery-bsplinecurve/SOURCES.json",
+  "proof_directory": "evidence/renderer/portrait256-crash-probe",
+  "not_a_geometry_or_sample_reduction": true
+}

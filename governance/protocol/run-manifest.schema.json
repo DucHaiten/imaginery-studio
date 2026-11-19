@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Imaginery A/B/C run record v1",
+  "type": "object",
+  "required": [
+    "run_id",
+    "round_id",
+    "arm",
+    "brief_id",
+    "scene_seed",
+    "prompt_sha256",
+    "provider",
+    "actual_model_id",
+    "model_version_observation",
+    "build_sha256",
+    "tool_api_sha256",
+    "preset_sha256",
+    "asset_manifest_sha256",
+    "hardware_probe_sha256",
+    "usage",
+    "timing",
+    "manual_interventions",
+    "transcript",
+    "final_snapshot",
+    "outcome"
+  ],
+  "properties": {
+    "arm": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "usage": {
+      "type": "object",
+      "required": [
+        "request_records",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_tokens_included_in_output",
+        "cached_input_tokens",
+        "total_counted_tokens",
+        "cost",
+        "price_record",
+        "observation_status"
+      ]
+    },
+    "timing": {
+      "type": "object",
+      "required": [
+        "started_at",
+        "ended_at",
+        "wall_seconds",
+        "post_run_capture_gpu_seconds"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "COMPLETE",
+        "INCOMPLETE",
+        "TIMEOUT",
+        "ERROR",
+        "UNVERIFIABLE_USAGE"
+      ]
+    }
+  }
+}

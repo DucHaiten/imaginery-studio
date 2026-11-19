@@ -1,0 +1,30 @@
+{
+  "required_fields": [
+    "step_id",
+    "status",
+    "source_revision",
+    "build_hash",
+    "dependency_lock_hash",
+    "project_revision",
+    "asset_hashes",
+    "preset_id",
+    "input_snapshot",
+    "command_or_actions",
+    "started_at",
+    "ended_at",
+    "outputs",
+    "evidence",
+    "verdict",
+    "reviewer_or_checker",
+    "unresolved_defects",
+    "invalidated_steps"
+  ],
+  "status_values": [
+    "CHUA_THUC_HIEN",
+    "DANG_THUC_HIEN",
+    "CHUA_DAT",
+    "DAT"
+  ],
+  "invalidation": "When code, assets, presets or dependencies change, set all affected downstream results to CHUA_DAT and attach cause; do not reuse their previous evidence as current.",
+  "resume": "Read ledger, validate evidence hashes and compare live repo/artifact state before resuming the next step."
+}

@@ -1,0 +1,198 @@
+{
+  "method": "Build from included unmodified FFmpeg/x264 source archives; no downloaded codec binary is redistributed.",
+  "ffmpeg_source_url": "https://ffmpeg.org/releases/ffmpeg-7.0.2.tar.xz",
+  "x264_source_url": "https://github.com/mirror/x264/tree/31e19f92f00c7003fa115047ce50978bc98c3a0d",
+  "ffmpeg_license": "GPL-2.0-or-later with libx264",
+  "quality": "libx264 CRF18 and yuv420p are selected by video.py. All inline and external assembly is disabled; decoded RGB colors are verified before the binary is replaced.",
+  "configuration": [
+    "./configure",
+    "--prefix=/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-prefix",
+    "--disable-everything",
+    "--disable-autodetect",
+    "--disable-network",
+    "--disable-doc",
+    "--disable-debug",
+    "--disable-ffplay",
+    "--disable-ffprobe",
+    "--disable-asm",
+    "--enable-ffmpeg",
+    "--enable-gpl",
+    "--enable-libx264",
+    "--enable-zlib",
+    "--enable-pthreads",
+    "--enable-static",
+    "--disable-shared",
+    "--pkg-config-flags=--static",
+    "--extra-cflags=-I/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-prefix/include",
+    "--extra-ldflags=-L/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-prefix/lib",
+    "--enable-avcodec",
+    "--enable-avformat",
+    "--enable-avfilter",
+    "--enable-swscale",
+    "--enable-protocol=file,pipe",
+    "--enable-demuxer=image2,image2pipe,mov",
+    "--enable-decoder=png,h264",
+    "--enable-encoder=libx264,rawvideo",
+    "--enable-muxer=mp4,mov,rawvideo,framemd5",
+    "--enable-parser=h264,png",
+    "--enable-filter=buffer,buffersink,scale,format,fps,null"
+  ],
+  "commands": [
+    {
+      "cwd": "ffmpeg-7.0.2",
+      "argv": [
+        "make",
+        "distclean"
+      ]
+    },
+    {
+      "cwd": "ffmpeg-7.0.2",
+      "argv": [
+        "./configure",
+        "--prefix=/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-prefix",
+        "--disable-everything",
+        "--disable-autodetect",
+        "--disable-network",
+        "--disable-doc",
+        "--disable-debug",
+        "--disable-ffplay",
+        "--disable-ffprobe",
+        "--disable-asm",
+        "--enable-ffmpeg",
+        "--enable-gpl",
+        "--enable-libx264",
+        "--enable-zlib",
+        "--enable-pthreads",
+        "--enable-static",
+        "--disable-shared",
+        "--pkg-config-flags=--static",
+        "--extra-cflags=-I/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-prefix/include",
+        "--extra-ldflags=-L/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-prefix/lib",
+        "--enable-avcodec",
+        "--enable-avformat",
+        "--enable-avfilter",
+        "--enable-swscale",
+        "--enable-protocol=file,pipe",
+        "--enable-demuxer=image2,image2pipe,mov",
+        "--enable-decoder=png,h264",
+        "--enable-encoder=libx264,rawvideo",
+        "--enable-muxer=mp4,mov,rawvideo,framemd5",
+        "--enable-parser=h264,png",
+        "--enable-filter=buffer,buffersink,scale,format,fps,null"
+      ]
+    },
+    {
+      "cwd": "ffmpeg-7.0.2",
+      "argv": [
+        "make",
+        "-j2"
+      ]
+    }
+  ],
+  "color_verification": {
+    "status": "passed",
+    "scope": "One-frame H.264 round trip of eight RGB bars; tests decoded image colors, not only container metadata",
+    "dimensions": [
+      128,
+      64
+    ],
+    "threshold_mae_255": 8,
+    "threshold_channel_bias_255": 4,
+    "encode_command": [
+      "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/ffmpeg-7.0.2/ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-y",
+      "-i",
+      "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-color-check/color-chart.png",
+      "-frames:v",
+      "1",
+      "-c:v",
+      "libx264",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-threads",
+      "2",
+      "-movflags",
+      "+faststart",
+      "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-color-check/color-chart.mp4"
+    ],
+    "encoder_sha256": "d5859dbc33f0911da994e575f743d662aa637197eb65da5eca665b58b6b6870c",
+    "source_png_sha256": "ed72b50776a987e0c9071fb2e557a3be8a7d3b7f9ac814d57055e2acb6b51b89",
+    "mp4_sha256": "105eea1220d1390aa59d669776a82de782abc7add3af36430ac1ab50c97d5e3a",
+    "decoders": [
+      {
+        "decoder": "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/ffmpeg-7.0.2/ffmpeg",
+        "decoder_sha256": "d5859dbc33f0911da994e575f743d662aa637197eb65da5eca665b58b6b6870c",
+        "mae_255": 0.9166666666666666,
+        "channel_mean_bias_255": [
+          -1.125,
+          -0.625,
+          -1.0
+        ],
+        "command": [
+          "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/ffmpeg-7.0.2/ffmpeg",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-i",
+          "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-color-check/color-chart.mp4",
+          "-frames:v",
+          "1",
+          "-pix_fmt",
+          "rgb24",
+          "-f",
+          "rawvideo",
+          "pipe:1"
+        ]
+      },
+      {
+        "decoder": "/usr/bin/ffmpeg",
+        "decoder_sha256": "e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a",
+        "mae_255": 0.4583333333333333,
+        "channel_mean_bias_255": [
+          -0.625,
+          -0.375,
+          -0.375
+        ],
+        "command": [
+          "/usr/bin/ffmpeg",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-i",
+          "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-color-check/color-chart.mp4",
+          "-frames:v",
+          "1",
+          "-pix_fmt",
+          "rgb24",
+          "-f",
+          "rawvideo",
+          "pipe:1"
+        ]
+      }
+    ]
+  },
+  "archives": [
+    {
+      "path": "runtime/sources/ffmpeg-7.0.2.tar.xz",
+      "bytes": 10795332,
+      "sha256": "8646515b638a3ad303e23af6a3587734447cb8fc0a0c064ecdb8e95c4fd8b389"
+    },
+    {
+      "path": "runtime/sources/x264-31e19f92f00c7003fa115047ce50978bc98c3a0d.tar.gz",
+      "bytes": 943381,
+      "sha256": "d053c9d86988d6bc78237ca5205865c5ddf99c98ef4cd9927eec8f6d388f6dd9"
+    }
+  ],
+  "binary": {
+    "path": "runtime/bin/ffmpeg",
+    "bytes": 4890792,
+    "sha256": "d5859dbc33f0911da994e575f743d662aa637197eb65da5eca665b58b6b6870c"
+  },
+  "version": "ffmpeg version 7.0.2 Copyright (c) 2000-2024 the FFmpeg developers\nbuilt with gcc 14 (Debian 14.2.0-19)\nconfiguration: --prefix=/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-prefix --disable-everything --disable-autodetect --disable-network --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-asm --enable-ffmpeg --enable-gpl --enable-libx264 --enable-zlib --enable-pthreads --enable-static --disable-shared --pkg-config-flags=--static --extra-cflags=-I/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-prefix/include --extra-ldflags=-L/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-prefix/lib --enable-avcodec --enable-avformat --enable-avfilter --enable-swscale --enable-protocol='file,pipe' --enable-demuxer='image2,image2pipe,mov' --enable-decoder='png,h264' --enable-encoder='libx264,rawvideo' --enable-muxer='mp4,mov,rawvideo,framemd5' --enable-parser='h264,png' --enable-filter='buffer,buffersink,scale,format,fps,null'\nlibavutil      59.  8.100 / 59.  8.100\nlibavcodec     61.  3.100 / 61.  3.100\nlibavformat    61.  1.100 / 61.  1.100\nlibavdevice    61.  1.100 / 61.  1.100\nlibavfilter    10.  1.100 / 10.  1.100\nlibswscale      8.  1.100 /  8.  1.100\nlibswresample   5.  1.100 /  5.  1.100\nlibpostproc    58.  1.100 / 58.  1.100\n",
+  "license_output": "ffmpeg is free software; you can redistribute it and/or modify\nit under the terms of the GNU General Public License as published by\nthe Free Software Foundation; either version 2 of the License, or\n(at your option) any later version.\n\nffmpeg is distributed in the hope that it will be useful,\nbut WITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\nGNU General Public License for more details.\n\nYou should have received a copy of the GNU General Public License\nalong with ffmpeg; if not, write to the Free Software\nFoundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA\n"
+}

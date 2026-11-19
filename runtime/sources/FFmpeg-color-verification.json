@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "scope": "One-frame H.264 round trip of eight RGB bars; tests decoded image colors, not only container metadata",
+  "dimensions": [
+    128,
+    64
+  ],
+  "threshold_mae_255": 8,
+  "threshold_channel_bias_255": 4,
+  "encode_command": [
+    "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/ffmpeg-7.0.2/ffmpeg",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-y",
+    "-i",
+    "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-color-check/color-chart.png",
+    "-frames:v",
+    "1",
+    "-c:v",
+    "libx264",
+    "-crf",
+    "18",
+    "-pix_fmt",
+    "yuv420p",
+    "-threads",
+    "2",
+    "-movflags",
+    "+faststart",
+    "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-color-check/color-chart.mp4"
+  ],
+  "encoder_sha256": "d5859dbc33f0911da994e575f743d662aa637197eb65da5eca665b58b6b6870c",
+  "source_png_sha256": "ed72b50776a987e0c9071fb2e557a3be8a7d3b7f9ac814d57055e2acb6b51b89",
+  "mp4_sha256": "105eea1220d1390aa59d669776a82de782abc7add3af36430ac1ab50c97d5e3a",
+  "decoders": [
+    {
+      "decoder": "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/ffmpeg-7.0.2/ffmpeg",
+      "decoder_sha256": "d5859dbc33f0911da994e575f743d662aa637197eb65da5eca665b58b6b6870c",
+      "mae_255": 0.9166666666666666,
+      "channel_mean_bias_255": [
+        -1.125,
+        -0.625,
+        -1.0
+      ],
+      "command": [
+        "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/ffmpeg-7.0.2/ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-i",
+        "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-color-check/color-chart.mp4",
+        "-frames:v",
+        "1",
+        "-pix_fmt",
+        "rgb24",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ]
+    },
+    {
+      "decoder": "/usr/bin/ffmpeg",
+      "decoder_sha256": "e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a",
+      "mae_255": 0.4583333333333333,
+      "channel_mean_bias_255": [
+        -0.625,
+        -0.375,
+        -0.375
+      ],
+      "command": [
+        "/usr/bin/ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-i",
+        "/workspace/scratch/88f8658824c9/vm-ui-probe/portable-build/encoder-color-check/color-chart.mp4",
+        "-frames:v",
+        "1",
+        "-pix_fmt",
+        "rgb24",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ]
+    }
+  ]
+}

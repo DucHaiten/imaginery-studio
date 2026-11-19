@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "product": "Imaginery Studio VM",
+  "version": "0.1.0",
+  "release_kind": "usable experimental CPU studio; original research qualification remains incomplete",
+  "created_at_utc": "2026-11-19T11:04:56.800793+00:00",
+  "build_id": "vm-cpu-db41a6aa079a8038",
+  "application_code_sha256": "db41a6aa079a8038ae9c87c5b2423381d4948d81beb66962a2130fd46f9effa7",
+  "application_code_files": {
+    "app/imaginery/__init__.py": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
+    "app/imaginery/assets.py": "995892dc07f7678a5c3c3a9b9202789cf7a698a2f1b751f2ac4625bdae26b784",
+    "app/imaginery/bindings.py": "fc22531cc6915140cd881591c638b2d554e3b079bc3e706e95f890499775217e",
+    "app/imaginery/cli.py": "ff2a9e740b4f9c0bc4a545173ddbce84665702f237d5df054b45ef3e031ba8ce",
+    "app/imaginery/fields.py": "429a631a95f6dcdc1022027cc1404613dc97f1f19b5de98e87a2e7f1e01e9b9d",
+    "app/imaginery/geometry.py": "afee55dfb5a10e995c76596798a5d586bbfa09e60588e1d4490515a96ff1b26b",
+    "app/imaginery/jobs.py": "8f963f6dfebf8c1bdd329daeded66a4da4799051393a95001272c61e92813d84",
+    "app/imaginery/meshes.py": "5e8d55d9f090afedc49c6018d05396f17d8f1caa95cf4b95bda095fdff00ccc3",
+    "app/imaginery/physics.py": "684cfb5c28828acb4fb1b50d7eb36f4cb886ef945b4c9242e838d29bdbcbf9e6",
+    "app/imaginery/query_worker.py": "1d1f539d1741f7fe6cc02476233d6781001f784577ea9ed8fe51a45b7b1bdff4",
+    "app/imaginery/recipe_worker.py": "d16864540747379d2c8962e925d942914c830bf2f7cde81d8090cbcc0bd3bd0e",
+    "app/imaginery/recipes.py": "e4f0158173f7cdc252ab08aaffda94ae8000f75d2033456f822c7e8f5142d10b",
+    "app/imaginery/render_worker.py": "848558cfe243e073396bb562189b71847bd3ccc01740f8f52ccf055ab2db30fd",
+    "app/imaginery/renderer.py": "9da0bbc1e617ffccce30b866ef055f97e8f78dbb6a627ec24ad42e8c534f6798",
+    "app/imaginery/scene_builder.py": "faf7c9b82b65b9a525959c56b265d8817da761a74a5f9634a5b49d5ce73312f9",
+    "app/imaginery/scene_builders/__init__.py": "693a0daa79a4541b0932e2342e4fca8d0c334811677cd28974e71df33831f74b",
+    "app/imaginery/scene_builders/coast.py": "c89cbe06b5754eb4bda81f51e8932f5dacdfa4b52dd51ad61ba71d19d5265a7d",
+    "app/imaginery/scene_builders/dayroom.py": "2b64c94196aa017d62f5cc00289ed5e62aa17e0d69d7008c4023ac0e8543e99b",
+    "app/imaginery/scene_builders/forest.py": "27b6e447de0cdda8577548398d48510be5232efad560f85d0f9991aea543367b",
+    "app/imaginery/scene_builders/hallway.py": "0d3a8096f6f33772daa2a1d61da0cfcff8f10fbcf2827f52d2b9fae090de577c",
+    "app/imaginery/scene_builders/nightstreet.py": "82334b40f11cc3e2078e97c536a3059616bb88796368edb8a12bb2c32aa31cdf",
+    "app/imaginery/scene_builders/portrait.py": "892a3bbff72d12121f0a1353c6de5bd1a6bf2fed816e45d24b0b9d284a56c9ea",
+    "app/imaginery/service.py": "d6c54c9993d62160ab5c14b74824680438be57b769dccc538be4ce328723259c",
+    "app/imaginery/snapshot.py": "78be29936e881c857352bb911d319a1c26fdfd8ee3c9171bf2d0d19e10e35fa2",
+    "app/imaginery/store.py": "35692abf26614770e8c0663a091ed2b5084295ea49b50321acbd49b222e33360",
+    "app/imaginery/ui.py": "1b97b2f5a594d2d0db54d24456800b49aba126f8bbc14e54eddf9725cb778393",
+    "app/imaginery/video.py": "1bae6350e2b4c407055d49b9675fef33cdb406a603db5bb20dd542a329e05755",
+    "launch.py": "1dade7ead126e44f4e130d20d2d952ca96013bc38ddbafeba3dc3211000ad2ba",
+    "run-studio.sh": "4700a45be46ef183c071baee1a91f17340c45280c5216898d15858f8ad469b9c",
+    "start-agent-mcp.sh": "8d135deaf2d402235ef41eb367a8bb135e73ea60d3e2dd223f4e17415c84e0f4",
+    "vendor/ink/worker.cjs": "c0fc30903c61fb0e11987245baf687850213987e15bbb1f8cfa659f54bf8b32f"
+  },
+  "target": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "logical_cpu_count_observed": 9,
+    "vm_memory_bytes_observed": 10451427328,
+    "render_device": "CPU LLVM/Embree",
+    "gpu_required": false,
+    "tested_glibc": [
+      "glibc",
+      "2.41"
+    ],
+    "desktop": "Qt Widgets; offscreen Qt/QTest used on this headless VM"
+  },
+  "ink": {
+    "commit": "14f79c2d062b101fe5f8f69db46ae7f71b801d4a",
+    "provenance": "evidence/geometry/ink-source-license-audit.json"
+  },
+  "runtime_manifest_sha256": "12b28b5e50ab9a6bdb23117b6f774ad08f0429d745a3284543ac047f50e9e893",
+  "runtime_bytes": 1351090918,
+  "asset_manifest_sha256": "4eafd477f2eec34e1e9b5f81f3864de6bfd0aba3ae3ba1102b3134d1806663fd",
+  "baseline_sources": [
+    {
+      "path": "baseline/design.html",
+      "sha256": "a09a2e906a0ad2e088b92fa5bfbe28ef982e54702c6650fccf766062e92714a7",
+      "bytes": 4551429
+    },
+    {
+      "path": "baseline/workflow.json",
+      "sha256": "778cb965a1210116a2519613640d906db0afb109dc99df0221a95444ec2a2657",
+      "bytes": 208548
+    },
+    {
+      "path": "baseline/workflow.html",
+      "sha256": "5f2c604564f7fff01bd97c9e5d04ed07f31df372ecd9843dcf8d2cfa3068509b",
+      "bytes": 4988905
+    }
+  ],
+  "scenes": [
+    {
+      "project": "01_hallway",
+      "source_path": "projects/01_hallway/project.json",
+      "source_revision": 2,
+      "source_file_sha256": "9822b4ec00b97f860752a7b9545c38657934b46ec2d141c6fe1d4b427d02a6c1",
+      "entities": 195,
+      "materials": 23,
+      "retained_frame": "projects/01_hallway/renders/render_2fb88597461b/frame.json",
+      "dimensions": [
+        960,
+        540
+      ],
+      "spp": 48,
+      "seed": 1,
+      "renderer_sha256_at_capture": null,
+      "png_sha256": "29cef256faa42d6e0118a5f36521babb93f9c80856395574463c91b767eddaba",
+      "timing": {
+        "build_seconds": 8.090676097999676,
+        "render_seconds_synchronized": 237.6046506679977,
+        "total_seconds": 249.762525827
+      },
+      "peak_worker_rss_bytes": 5246742528
+    },
+    {
+      "project": "02_dayroom",
+      "source_path": "projects/02_dayroom/project.json",
+      "source_revision": 2,
+      "source_file_sha256": "3b02475d37b409caadfd4a75684da915c4af48ce1164490e90350f8c84a11bd7",
+      "entities": 452,
+      "materials": 59,
+      "retained_frame": "projects/02_dayroom/renders/render_7380de77c73d/frame.json",
+      "dimensions": [
+        960,
+        540
+      ],
+      "spp": 48,
+      "seed": 1,
+      "renderer_sha256_at_capture": null,
+      "png_sha256": "97daa4e7eb6e561ea5fb568a77e5a255f812f141250bb96314d501b125f6d36e",
+      "timing": {
+        "build_seconds": 10.290231908998976,
+        "render_seconds_synchronized": 395.6567569859926,
+        "total_seconds": 409.42881661499996
+      },
+      "peak_worker_rss_bytes": 7043457024
+    },
+    {
+      "project": "03_nightstreet",
+      "source_path": "projects/03_nightstreet/project.json",
+      "source_revision": 36,
+      "source_file_sha256": "59f8688e8ebed94e0fc1a036d0883aca72a9f823b50a63c831e2753017080bd2",
+      "entities": 314,
+      "materials": 43,
+      "retained_frame": "projects/03_nightstreet/renders/render_2612bde630a2/frame.json",
+      "dimensions": [
+        960,
+        540
+      ],
+      "spp": 48,
+      "seed": 1,
+      "renderer_sha256_at_capture": "f3e9c7fef6b66b382bb339922edf4ac0239b92236795e2078072fe08596e01f9",
+      "png_sha256": "d522f8b486d704c473a8e847bfc39c0fc1c72733def4cde3a9aa4be70b2266b0",
+      "timing": {
+        "build_seconds": 1.7112548660006723,
+        "render_seconds_synchronized": 47.13072364899199,
+        "total_seconds": 51.88919304600131
+      },
+      "peak_worker_rss_bytes": 2719006720
+    },
+    {
+      "project": "04_forest",
+      "source_path": "projects/04_forest/project.json",
+      "source_revision": 3,
+      "source_file_sha256": "1414bda31beb1c136971e8fb2ddf22b2c36ea9b973e0b7d3b2a31190b24e99d2",
+      "entities": 286,
+      "materials": 13,
+      "retained_frame": "projects/04_forest/renders/render_1e7f230c54c2/frame.json",
+      "dimensions": [
+        960,
+        540
+      ],
+      "spp": 48,
+      "seed": 1,
+      "renderer_sha256_at_capture": "f3e9c7fef6b66b382bb339922edf4ac0239b92236795e2078072fe08596e01f9",
+      "png_sha256": "6a63501c2051eeedd69900f00c915c0d2a43567331f42288a50ae9f8c3833842",
+      "timing": {
+        "build_seconds": 8.106017905000044,
+        "render_seconds_synchronized": 91.18155010601913,
+        "total_seconds": 102.10868961100095
+      },
+      "peak_worker_rss_bytes": 4528271360
+    },
+    {
+      "project": "05_coast",
+      "source_path": "projects/05_coast/project.json",
+      "source_revision": 7,
+      "source_file_sha256": "a46411d539de4519fc0cf1dd8b374e7e5f837b6cbf5ebc148d6ae0ea92ec0898",
+      "entities": 28,
+      "materials": 5,
+      "retained_frame": "projects/05_coast/renders/render_303d8377de4c/frame.json",
+      "dimensions": [
+        960,
+        540
+      ],
+      "spp": 48,
+      "seed": 1,
+      "renderer_sha256_at_capture": "79229a6226a774cf58de5c8b32b8fad5a8e2e4519ae5cd351d1e67ae041890ec",
+      "png_sha256": "36736c4dada514e24722828868bdc7923fbad29e64820e360789252933f78b7f",
+      "timing": {
+        "build_seconds": 8.063065594000363,
+        "render_seconds_synchronized": 39.33125857899722,
+        "total_seconds": 50.93578993800111
+      },
+      "peak_worker_rss_bytes": 2829524992
+    },
+    {
+      "project": "06_portrait",
+      "source_path": "projects/06_portrait/project.json",
+      "source_revision": 17,
+      "source_file_sha256": "87a2eb69040e7f9bf38404ad454ba5b9e5f3c1091324358e792481079a1a524c",
+      "entities": 21,
+      "materials": 9,
+      "retained_frame": "projects/06_portrait/renders/render_eeeb09086b14/frame.json",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "spp": 256,
+      "seed": 174031,
+      "renderer_sha256_at_capture": "9da0bbc1e617ffccce30b866ef055f97e8f78dbb6a627ec24ad42e8c534f6798",
+      "png_sha256": "e0ed1b6e47d76b8e25c271a6224d697bfcbb5b9c64d920451f576abb1a3c3a6b",
+      "timing": {
+        "build_seconds": 1.8184833500017703,
+        "render_seconds_synchronized": 1062.9495019890128,
+        "total_seconds": 1086.2672560749998
+      },
+      "peak_worker_rss_bytes": 2132643840
+    }
+  ],
+  "validation": {
+    "suite": "evidence/release/suite.json",
+    "tests_passed": 59,
+    "portable": "evidence/release/portable/verification.json",
+    "portable_commands": 21,
+    "media": "evidence/release/media-verification.json"
+  }
+}

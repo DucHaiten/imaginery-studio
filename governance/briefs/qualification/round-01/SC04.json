@@ -1,0 +1,274 @@
+{
+  "id": "SC04",
+  "title": "Rừng và mặt cắt đất",
+  "dimensions_m": [
+    20,
+    12,
+    20
+  ],
+  "exposure_ev": 10,
+  "required_content": [
+    "Terrain và thành đất có mặt cắt sâu 1,5 m do recipe sinh",
+    "Cây nhiều lớp, lá/cành mảnh, rễ, đá và debris",
+    "Bóng xuyên tán và đất có chi tiết gần",
+    "Placement theo miền đất/độ dốc/support có seed"
+  ],
+  "materials": [
+    "soil",
+    "rock",
+    "bark",
+    "leaf",
+    "wood",
+    "water"
+  ],
+  "views": [
+    {
+      "id": "V01",
+      "position_m": [
+        2,
+        1.65,
+        2
+      ],
+      "look_at_m": [
+        10,
+        2,
+        12
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "toàn rừng",
+      "profile": "neutral"
+    },
+    {
+      "id": "V02",
+      "position_m": [
+        17,
+        1.65,
+        15
+      ],
+      "look_at_m": [
+        8,
+        2,
+        8
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "góc ngược",
+      "profile": "neutral"
+    },
+    {
+      "id": "V03",
+      "position_m": [
+        8,
+        0.5,
+        9
+      ],
+      "look_at_m": [
+        10,
+        0.3,
+        10
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 50,
+      "required_subject": "đất/rễ cận",
+      "profile": "neutral"
+    },
+    {
+      "id": "V04",
+      "position_m": [
+        10,
+        -0.8,
+        10
+      ],
+      "look_at_m": [
+        10.8,
+        0,
+        10.5
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 50,
+      "required_subject": "mặt cắt đất",
+      "profile": "neutral"
+    },
+    {
+      "id": "V05",
+      "position_m": [
+        7,
+        1.65,
+        8
+      ],
+      "look_at_m": [
+        9,
+        4,
+        10
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "lá trước trời sáng",
+      "profile": "neutral"
+    },
+    {
+      "id": "V06",
+      "position_m": [
+        12,
+        1.65,
+        12
+      ],
+      "look_at_m": [
+        8,
+        2,
+        10
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "horizontal_fov_deg": 70,
+      "required_subject": "lá trước nền tối",
+      "profile": "neutral"
+    }
+  ],
+  "crops": [
+    {
+      "view": "V03",
+      "rect_normalized": [
+        0.15,
+        0.2,
+        0.7,
+        0.65
+      ],
+      "subject": "rễ, đất và tiếp xúc đá"
+    },
+    {
+      "view": "V04",
+      "rect_normalized": [
+        0.2,
+        0.1,
+        0.65,
+        0.75
+      ],
+      "subject": "mặt cắt có lớp và bóng chi tiết"
+    }
+  ],
+  "edits": [
+    {
+      "kind": "structure",
+      "command": "Nới rãnh đất thêm 0,5 m và regenerate vùng rễ/đá bị tác động",
+      "expected": "terrain/collider/support đổi cục bộ; instance ngoài vùng giữ ID và vị trí"
+    },
+    {
+      "kind": "material",
+      "command": "Tăng độ ẩm đáy rãnh, giữ sườn trên khô",
+      "expected": "field ẩm và kênh bề mặt đúng miền/cao độ"
+    },
+    {
+      "kind": "light",
+      "command": "Đổi azimuth mặt trời 45 độ, giữ elevation và exposure",
+      "expected": "bóng tán, transmission lá và ánh sáng râm đổi theo nguồn"
+    }
+  ],
+  "version": 1,
+  "coordinate_convention": "right-handed, Y up; metres; camera looks at target",
+  "scene_origin_m": [
+    0,
+    0,
+    0
+  ],
+  "source_requirements": {
+    "editable": true,
+    "stable_part_ids": true,
+    "seed_retained": true,
+    "procedural_and_imported_provenance_separated": true
+  },
+  "references": [
+    "REF-07",
+    "REF-11",
+    "REF-12",
+    "REF-13",
+    "REF-19",
+    "REF-20"
+  ],
+  "camera_profiles": [
+    "neutral",
+    "bodycam"
+  ],
+  "acceptance_criteria": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08"
+  ],
+  "criterion_applicability": "Every applicable criterion must pass. Skin/hair criteria are mandatory in SC06, foliage in SC04/SC05; no class is waived globally.",
+  "video": {
+    "seconds": 15,
+    "fps": 30,
+    "frames": 450,
+    "path_type": "continuous_cubic_with_registered_control_points",
+    "control_points": [
+      {
+        "time_s": 0,
+        "view": "V01"
+      },
+      {
+        "time_s": 5,
+        "view": "V03"
+      },
+      {
+        "time_s": 10,
+        "view": "V05"
+      },
+      {
+        "time_s": 15,
+        "view": "V02"
+      }
+    ],
+    "per_frame_metadata_required": true
+  },
+  "common_outputs": [
+    "source_snapshot",
+    "provenance_manifest",
+    "six_native4k_EXR_PNG_views",
+    "close_crops",
+    "450_frame_video",
+    "before_after_edits",
+    "collider_checks",
+    "render_profile",
+    "revision_metadata"
+  ],
+  "purpose": "qualification_round_01",
+  "scene_seeds": [
+    730304,
+    980306
+  ],
+  "qualification_variation": {
+    "layout_mirror_x": false,
+    "key_light_azimuth_offset_deg": 15,
+    "procedural_damage_seed_offset": 104729,
+    "rule": "Apply scene-wide mirror consistently to cameras, support and authored data when enabled; keep dimensions, material classes, edit difficulty and quality thresholds unchanged."
+  }
+}
