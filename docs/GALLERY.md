@@ -46,12 +46,26 @@ Hình dáng nhân vật và bề mặt lông còn lộ chất CG. Bản này ch�
 
 ![Bồ nông đạp xe](../media/images/Pelican_Bicycle_Imaginery_Frame.png)
 
-[Xem hoặc tải clip bồ nông 3 giây](../media/videos/Pelican_Bicycle_Imaginery_3s.mp4)
+https://github.com/user-attachments/assets/80aa3090-cef5-4d58-a20d-a29c03c55d45
+
+[Tải MP4 gốc của clip bồ nông](../media/videos/Pelican_Bicycle_Imaginery_3s.mp4?raw=true)
 
 ## Video chức năng
 
-[Video thao tác giao diện Qt](../media/videos/functional-walkthrough.mp4): 1600 × 980, 8 fps, 466 frame, 58,25 giây. Nội dung gồm sửa cảnh, undo, chạy recipe, timeline, render, xuất ZIP, lưu và mở lại. Cảnh nhỏ trong clip phục vụ kiểm chức năng.
+### Thao tác giao diện Studio
 
-[Video bờ biển](../media/videos/coast-15s.mp4): 960 × 540, 30 fps, 450 frame, 15 giây. Đây là chuỗi render chức năng đã hoàn thành; mục tiêu video gốc 3840 × 2160 cho toàn bộ sáu cảnh chưa được xác nhận đạt.
+1600 × 980, 8 fps, 466 frame, 58,25 giây. Nội dung gồm sửa cảnh, undo, chạy recipe, timeline, render, xuất ZIP, lưu và mở lại. Cảnh nhỏ trong clip phục vụ kiểm chức năng.
 
-Các video được mã hóa từ frame thật. Báo cáo nguồn và lịch sử kiểm nằm trong evidence/ của gói phát hành. Đợt đưa lên GitHub không chạy thêm test hoặc render lại media.
+https://github.com/user-attachments/assets/59ef12c8-98ec-4cf5-9838-6fef85d77f6c
+
+[Tải MP4 gốc của video thao tác](../media/videos/functional-walkthrough.mp4?raw=true)
+
+### Bờ biển
+
+960 × 540, 30 fps, 450 frame, 15 giây. Đây là chuỗi render chức năng đã hoàn thành; mục tiêu video gốc 3840 × 2160 cho toàn bộ sáu cảnh chưa được xác nhận đạt.
+
+https://github.com/user-attachments/assets/8635753d-d00f-4182-a9e5-4e7ead3e2c96
+
+[Tải MP4 gốc của video bờ biển](../media/videos/coast-15s.mp4?raw=true)
+
+Các video được mã hóa từ frame thật. Báo cáo nguồn và lịch sử kiểm nằm trong evidence/ của gói phát hành. Việc sửa trình phát GitHub giữ nguyên tệp MP4, không render hoặc mã hóa lại video.

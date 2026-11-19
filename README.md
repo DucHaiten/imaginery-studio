@@ -4,6 +4,32 @@ Studio 3D chỉnh sửa được, render bằng CPU trên Linux. Mã trong kho l
 
 [Tải bản đóng gói](https://github.com/DucHaiten/imaginery-studio/releases) · [Hướng dẫn tải và mở](docs/GITHUB_DELIVERY.md) · [Ảnh và video thử nghiệm](docs/GALLERY.md) · [Hướng dẫn sử dụng](docs/RUNNING.md)
 
+## Video thử nghiệm
+
+### Bồ nông đạp xe
+
+1920 × 1080, 24 fps, 3 giây. Video giữ nguyên bản render 3D đã giao.
+
+https://github.com/user-attachments/assets/80aa3090-cef5-4d58-a20d-a29c03c55d45
+
+[Tải MP4 gốc](media/videos/Pelican_Bicycle_Imaginery_3s.mp4?raw=true)
+
+### Bờ biển
+
+960 × 540, 30 fps, 15 giây.
+
+https://github.com/user-attachments/assets/8635753d-d00f-4182-a9e5-4e7ead3e2c96
+
+[Tải MP4 gốc](media/videos/coast-15s.mp4?raw=true)
+
+### Thao tác giao diện Studio
+
+1600 × 980, 8 fps, 58,25 giây.
+
+https://github.com/user-attachments/assets/59ef12c8-98ec-4cf5-9838-6fef85d77f6c
+
+[Tải MP4 gốc](media/videos/functional-walkthrough.mp4?raw=true)
+
 ## Bản dùng được
 
 Gói Imaginery Studio VM 0.1.0 chứa runtime, asset và sáu dự án: hành lang, phòng ban ngày, motel ban đêm, rừng, bờ biển, chân dung/vật liệu. Tải đủ 15 phần của archive cùng script phục hồi tại Releases. Gói đã được chạy trên Linux x86_64, glibc 2.41, CPU có AVX2/FMA3. Render không yêu cầu GPU.
