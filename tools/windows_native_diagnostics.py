@@ -12,6 +12,7 @@ import faulthandler
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import traceback
@@ -32,7 +33,7 @@ def loaded_module(name):
     return buffer.value
 
 
-def child(root, llvm, phase, out):
+def child(root, llvm, phase, out, cache):
     faulthandler.enable(all_threads=True)
     sys.path[:0] = [str(root / "runtime/python"), str(root / "app"), str(root / "tools")]
     from imaginery.runtime_paths import configure_runtime
@@ -41,11 +42,10 @@ def child(root, llvm, phase, out):
     # only this diagnostic child's LLVM. Product launches keep their pin.
     os.environ["DRJIT_LIBLLVM_PATH"] = str(llvm)
     out.mkdir(parents=True, exist_ok=True)
-    cache = out / "fresh-kernel-cache"
     cache.mkdir(parents=True, exist_ok=True)
     os.environ["DRJIT_CACHE_DIR"] = str(cache.resolve())
     try:
-        if phase == "stock":
+        if phase in {"stock", "stock-warm"}:
             import drjit as dr
             import mitsuba as mi
             import numpy as np
@@ -77,22 +77,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--llvm", type=Path, action="append", required=True)
-    parser.add_argument("--phase", choices=["stock", "curve", "app-render"])
+    parser.add_argument("--phase", choices=["stock", "stock-warm", "curve", "app-render"])
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--kernel-cache", type=Path)
     args = parser.parse_args()
     root = args.root.resolve()
     if args.phase:
-        return child(root, args.llvm[0].resolve(), args.phase, args.output)
+        return child(root, args.llvm[0].resolve(), args.phase, args.output, args.kernel_cache)
     evidence = root / "evidence/windows/llvm-comparison"
     evidence.mkdir(parents=True, exist_ok=True)
     report = {"scope": "Explicit LLVM A/B diagnostics; full Windows release checks are separate", "candidates": []}
     for index, llvm in enumerate(args.llvm):
         candidate = {"llvm": str(llvm), "phases": {}}
-        for phase in ("stock", "curve", "app-render"):
+        for phase in ("stock", "stock-warm", "curve", "app-render"):
             output = evidence / (str(index + 1) + "-" + phase)
             output.mkdir(parents=True, exist_ok=True)
+            cache = evidence / (str(index + 1) + "-cache-" + ("stock" if phase == "stock-warm" else phase))
+            if phase != "stock-warm" and cache.exists():
+                shutil.rmtree(cache)
             command = [sys.executable, "-I", "-X", "utf8", str(Path(__file__).resolve()), "--root", str(root),
-                       "--llvm", str(llvm), "--phase", phase, "--output", str(output)]
+                       "--llvm", str(llvm), "--phase", phase, "--output", str(output), "--kernel-cache", str(cache)]
             completed = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
             (output / "stdout.txt").write_text(completed.stdout, encoding="utf-8")
             (output / "stderr.txt").write_text(completed.stderr, encoding="utf-8")

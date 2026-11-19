@@ -5,6 +5,9 @@ param(
     [switch]$DeleteParts
 )
 $ErrorActionPreference = 'Stop'
+# A Windows PowerShell child can inherit PowerShell 7's module path. Resolve
+# this process's built-in modules first without changing machine settings.
+$env:PSModulePath = (Join-Path $PSHOME 'Modules') + ';' + $env:PSModulePath
 $archive = Join-Path $PSScriptRoot $ArchiveName
 $appDirectory = Join-Path $Destination 'Imaginery-Studio'
 if (Test-Path -LiteralPath $appDirectory) {

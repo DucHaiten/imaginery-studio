@@ -247,10 +247,16 @@ def main():
         print(json.dumps(result, indent=2, default=str))
         return 0 if result["status"] == "passed" else 1
     report = {"platform": platform.platform(), "python": sys.version, "machine": platform.machine(),
-              "gpu_hardware_tested": False, "llvm_library": os.environ.get("DRJIT_LIBLLVM_PATH"), "phases": {}}
+              "gpu_hardware_tested": False, "llvm_library": os.environ.get("DRJIT_LIBLLVM_PATH"),
+              "kernel_cache_policy": "Fresh isolated Dr.Jit cache per phase; no compiled objects inherited from another phase", "phases": {}}
     for phase in PHASES:
         command = [sys.executable, "-I", "-X", "utf8", str(Path(__file__).resolve()), "--root", str(root), "--phase", phase]
-        completed = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+        cache = evidence / "kernel-cache" / phase
+        if cache.exists():
+            shutil.rmtree(cache)
+        cache.mkdir(parents=True, exist_ok=True)
+        env = {**os.environ, "DRJIT_CACHE_DIR": str(cache)}
+        completed = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300, env=env)
         (evidence / (phase + ".stdout.txt")).write_text(completed.stdout, encoding="utf-8")
         (evidence / (phase + ".stderr.txt")).write_text(completed.stderr, encoding="utf-8")
         path = evidence / phase / "result.json"

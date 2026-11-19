@@ -19,6 +19,8 @@ Danh sách thiết bị trong ứng dụng là kết quả dò runtime, không s
 
 Native B-spline plugin được biên dịch riêng thành DLL Windows, đăng ký llvm_ad_rgb và cuda_ad_rgb. Bản vá endpoint giữ nguyên control point và hình học. File runtime/native/CURVE_PLUGIN.json lưu hash DLL, phiên bản ABI, nguồn và các variant được biên dịch.
 
+Bộ chạy Windows dùng LLVM 22.1.0 cùng bản sửa Dr.Jit cho việc đăng ký symbol COFF của JIT. Bản sửa giữ các callback cấp phát bộ nhớ, mã kernel và danh sách export của Dr.Jit 1.5.0; LLVM này đồng thời có bản sửa upstream cho việc giải phóng bộ nhớ theo luồng khi đóng DLL. Nguồn, patch, giấy phép và hash từng DLL được giữ trong runtime/sources/drjit-windows và runtime/native/DRJIT_WINDOWS.json.
+
 ## Bằng chứng cho từng gói
 
 runtime/WINDOWS_BUILD.json ghi phiên bản các thành phần, hash đầu vào và commit nguồn. evidence/windows/report.json ghi hệ điều hành đã chạy kiểm tra và từng kết quả thực tế: transaction đa tiến trình, Ink geometry, FCL, OIDN, endpoint B-spline, giao diện Qt, render PNG/EXR, recipe worker, hủy tiến trình và encode/decode MP4.
@@ -27,7 +29,7 @@ Workflow Windows chạy trên Windows Server 2022 x64. Mục tiêu phân phối 
 
 ## Tự biên dịch từ mã nguồn
 
-Build host cần Python 3.12 x64, Visual Studio 2022 Build Tools với thành phần Desktop development with C++, và 7-Zip. Chạy setup-windows.ps1. Script tạo build/windows/Imaginery-Studio, tải các bản phân phối được pin, biên dịch DLL rồi chạy bộ kiểm tra native. Dùng tham số -InPlace nếu muốn lắp bộ chạy trực tiếp vào source checkout. Tham số -ContentZip nhận gói nội dung dùng chung và giữ nguyên mesh/texture của các cảnh.
+Build host cần Python 3.12 x64, Visual Studio 2022 Build Tools với thành phần Desktop development with C++, và CMake. Chạy setup-windows.ps1. Script tạo build/windows/Imaginery-Studio, tải các bản phân phối và SDK có hash được pin, biên dịch các DLL rồi chạy bộ kiểm tra native với cache JIT riêng, mới cho từng phần. Dùng tham số -InPlace nếu muốn lắp bộ chạy trực tiếp vào source checkout. Tham số -ContentZip nhận gói nội dung dùng chung và giữ nguyên mesh/texture của các cảnh.
 
 Workflow Windows x64 portable studio tạo artifact tải được sau khi các kiểm tra đạt. Chạy workflow thủ công với include_content bật để tải toàn bộ nội dung của release. Push lên nhánh platform tạo bản ứng dụng cùng cảnh tự chứa để kiểm tra native; push lên main tạo gói đầy đủ và chỉ xuất bản release sau khi các kiểm tra Windows cùng SHA256 và CRC của toàn bộ ZIP đạt. Artifact có runtime/WINDOWS_BUILD.json ghi rõ content_included và commit nguồn của chính gói đó. Bản đã xuất bản không bị ghi đè khi chạy lại workflow.
 

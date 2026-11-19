@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "Pure cache namespace selection; native Windows execution is checked by the Windows workflow",
+  "assertions": [
+    "Same build provenance selects the same cache directory",
+    "Changed core provenance selects a distinct cache directory",
+    "Explicit diagnostic/user DRJIT_CACHE_DIR is preserved"
+  ],
+  "native_gpu_execution": false
+}

@@ -1,12 +1,35 @@
 """Portable native-library and tool discovery, shared by parent and workers."""
 from __future__ import annotations
 
+import hashlib
 import os
 from pathlib import Path
 import sys
 
 _DLL_HANDLES = []
 _CONFIGURED = set()
+
+
+def _windows_kernel_cache(root):
+    """Keep compiled objects separate across shipped LLVM/core builds."""
+    manifest = root / "runtime/WINDOWS_BUILD.json"
+    if manifest.is_file():
+        identity = manifest.read_bytes()
+    else:
+        # Assembly imports the app before its final build record exists.
+        # Distinguish those temporary runtimes by their actual native files.
+        records = [str(root)]
+        for relative in ("runtime/lib/LLVM-C.dll", "runtime/python/drjit/drjit-core.dll"):
+            path = root / relative
+            if path.is_file():
+                stat = path.stat()
+                records.append(f"{relative}:{stat.st_size}:{stat.st_mtime_ns}")
+        identity = "\n".join(records).encode("utf-8")
+    namespace = hashlib.sha256(b"imaginery-windows-native-v1\0" + identity).hexdigest()[:24]
+    local = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData/Local"))
+    cache = local / "Imaginery/kernel-cache" / namespace
+    cache.mkdir(parents=True, exist_ok=True)
+    return str(cache)
 
 
 def configure_runtime(root=None):
@@ -45,6 +68,8 @@ def configure_runtime(root=None):
             else:
                 os.environ.setdefault("DRJIT_LIBLLVM_PATH", str(candidate))
             break
+    if windows and not os.environ.get("DRJIT_CACHE_DIR"):
+        os.environ["DRJIT_CACHE_DIR"] = _windows_kernel_cache(root)
     qt = packages / "PySide6"
     for candidate in (qt / "plugins", qt / "Qt/plugins"):
         if candidate.is_dir():

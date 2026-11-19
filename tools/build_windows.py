@@ -20,16 +20,18 @@ import shutil
 import struct
 import subprocess
 import sys
+import tarfile
 import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PYTHON_VERSION = "3.12.10"
 NODE_VERSION = "22.14.0"
-# Match the Windows runtime used to build/test the pinned Dr.Jit wheel.
-# Linux keeps its own LLVM19 distribution; this is a Windows DLL compatibility
-# choice, not a different renderer or scene-quality setting.
-LLVM_VERSION = "18.1.8"
+# First stable LLVM release carrying upstream Windows TLS allocator fix
+# e5fe825c. The paired Dr.Jit COFF correction uses this exact SDK's public types.
+# Linux retains its separately validated LLVM runtime.
+LLVM_VERSION = "22.1.0"
+LLVM_SDK_SHA256 = "2dd6a6c990865f98766dec58cce1cbfba48e5affc0098e5b1fff96c2f1d23e81"
 
 
 def sha(path):
@@ -61,6 +63,39 @@ def safe_extract(archive, target):
 def run(command, **kwargs):
     print("Running:", subprocess.list2cmdline([str(item) for item in command]), flush=True)
     return subprocess.run([str(item) for item in command], check=True, **kwargs)
+
+
+def llvm_windows_sdk(cache, records):
+    name = f"clang+llvm-{LLVM_VERSION}-x86_64-pc-windows-msvc.tar.xz"
+    sdk_archive = download(f"https://github.com/llvm/llvm-project/releases/download/llvmorg-{LLVM_VERSION}/" + name.replace("+", "%2B"),
+                           cache / name, records)
+    if sha(sdk_archive) != LLVM_SDK_SHA256:
+        raise RuntimeError("Official Windows LLVM SDK SHA256 does not match its pinned release digest")
+    sdk = cache / ("llvm-" + LLVM_VERSION + "-sdk")
+    sdk.mkdir(parents=True, exist_ok=True)
+    # Only headers, shared libraries and license notices are needed. Streaming
+    # avoids materializing the multi-GB compiler/tool archive on the CI disk.
+    with tarfile.open(sdk_archive, mode="r|xz") as archive:
+        for member in archive:
+            parts = Path(member.name.replace("\\", "/")).parts
+            if len(parts) > 1 and parts[0].startswith("clang+llvm-"):
+                parts = parts[1:]
+            if not parts or not member.isfile():
+                continue
+            selected = (parts[0] == "include" or (parts[0] == "bin" and parts[-1].lower().endswith(".dll"))
+                        or ("license" in parts[-1].lower() and member.size < 200_000))
+            if not selected:
+                continue
+            target = sdk.joinpath(*parts).resolve()
+            if not target.is_relative_to(sdk.resolve()):
+                raise ValueError("LLVM SDK contains a path outside its extraction directory")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with archive.extractfile(member) as source, target.open("wb") as output:
+                shutil.copyfileobj(source, output)
+    for required in ("bin/LLVM-C.dll", "include/llvm/Config/llvm-config.h", "include/llvm/ExecutionEngine/Orc/RTDyldObjectLinkingLayer.h"):
+        if not (sdk / required).is_file():
+            raise FileNotFoundError("The official LLVM SDK is missing " + required)
+    return sdk
 
 
 def windows_file_version(path):
@@ -260,17 +295,9 @@ def assemble(destination, cache, content_zip=None, remove_content_after_extract=
             elif name == "LICENSE":
                 (fonts / "DejaVu-LICENSE.txt").write_bytes(archive.read(member))
 
-    llvm = download(f"https://github.com/llvm/llvm-project/releases/download/llvmorg-{LLVM_VERSION}/LLVM-{LLVM_VERSION}-win64.exe",
-                    cache / f"LLVM-{LLVM_VERSION}-win64.exe", records)
-    sevenzip = shutil.which("7z") or str(Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "7-Zip/7z.exe")
-    if not Path(sevenzip).is_file():
-        raise FileNotFoundError("7-Zip is required on the build host to extract the LLVM distribution")
-    run([sevenzip, "x", "-y", "-o" + str(cache / "llvm"), llvm], stdout=subprocess.DEVNULL)
-    llvm_dll = next((cache / "llvm").rglob("LLVM-C.dll"), None)
-    if not llvm_dll:
-        raise FileNotFoundError("Official LLVM distribution does not contain LLVM-C.dll")
-    shutil.copy2(llvm_dll, libraries / "LLVM-C.dll")
-    for candidate in (cache / "llvm").rglob("*LICENSE*"):
+    llvm_sdk = llvm_windows_sdk(cache, records)
+    shutil.copy2(llvm_sdk / "bin/LLVM-C.dll", libraries / "LLVM-C.dll")
+    for candidate in llvm_sdk.rglob("*LICENSE*"):
         if candidate.is_file() and candidate.stat().st_size < 200_000:
             shutil.copy2(candidate, notices / ("LLVM-" + candidate.name))
 
@@ -286,6 +313,9 @@ def assemble(destination, cache, content_zip=None, remove_content_after_extract=
 
     msvc = bundle_current_msvc(cache, libraries, python, packages, notices, records)
 
+    from build_drjit_windows import build_core
+    drjit_core = build_core(destination, cache / "drjit-windows", llvm_sdk)
+
     if content_zip:
         merge_content(content_zip, destination, cache)
         records.append({"content_archive": Path(content_zip).name, "sha256": sha(content_zip)})
@@ -297,6 +327,7 @@ def assemble(destination, cache, content_zip=None, remove_content_after_extract=
     build = {"schema_version": 1, "version": "0.2.0", "platform": "Windows x64", "minimum_os": "Windows 10 x64",
              "python": PYTHON_VERSION, "node": NODE_VERSION, "llvm": LLVM_VERSION, "downloads": records,
              "msvc_runtime": msvc,
+             "drjit_windows_core": drjit_core,
              "native_curve_sha256": native["sha256"], "native_curve_variants": native["variants"],
              "content_included": bool(content_zip), "built_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
              "hardware_validation": {"windows_cpu": "pending smoke test", "gpu": "requires target-device test"},
@@ -385,21 +416,13 @@ def main():
     args = parser.parse_args()
     destination = assemble(ROOT if args.in_place else args.destination, args.cache, args.content_zip, args.remove_content_after_extract)
     if os.environ.get("IMAGINERY_WINDOWS_DIAGNOSTICS") == "1":
-        records = []
-        comparison_version = "19.1.7"
-        comparison = download(f"https://github.com/llvm/llvm-project/releases/download/llvmorg-{comparison_version}/LLVM-{comparison_version}-win64.exe",
-                              args.cache / f"LLVM-{comparison_version}-win64.exe", records)
-        sevenzip = shutil.which("7z") or str(Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "7-Zip/7z.exe")
-        comparison_directory = args.cache / ("llvm-" + comparison_version)
-        run([sevenzip, "x", "-y", "-o" + str(comparison_directory), comparison], stdout=subprocess.DEVNULL)
-        comparison_library = next(comparison_directory.rglob("LLVM-C.dll"))
         diagnostic_evidence = destination / "evidence/windows/llvm-comparison"
         diagnostic_evidence.mkdir(parents=True, exist_ok=True)
-        (diagnostic_evidence / "comparison-inputs.json").write_text(json.dumps({"downloads": records,
+        (diagnostic_evidence / "comparison-inputs.json").write_text(json.dumps({"llvm_version": LLVM_VERSION,
             "bundled_llvm_sha256": sha(destination / "runtime/lib/LLVM-C.dll"),
-            "comparison_llvm_sha256": sha(comparison_library)}, indent=2) + "\n", encoding="utf-8")
+            "scope": "Pinned corrected runtime with fresh and warm object caches; previous LLVM18/19 A/B is retained in run6 evidence"}, indent=2) + "\n", encoding="utf-8")
         run([destination / "runtime/cpython/python.exe", "-I", "-X", "utf8", destination / "tools/windows_native_diagnostics.py",
-             "--root", destination, "--llvm", destination / "runtime/lib/LLVM-C.dll", "--llvm", comparison_library])
+             "--root", destination, "--llvm", destination / "runtime/lib/LLVM-C.dll"])
     if not args.skip_smoke:
         env = {key: value for key, value in os.environ.items() if not key.startswith(("IMAGINERY_", "DRJIT_", "QT_"))}
         env.update(IMAGINERY_ROOT=str(destination), QT_QPA_PLATFORM="offscreen", IMAGINERY_RENDER_THREADS="2")

@@ -23,6 +23,8 @@ on:
       - 'requirements*.txt'
       - 'tools/build_windows.py'
       - 'tools/build_native_curve_portable.py'
+      - 'tools/build_drjit_windows.py'
+      - 'runtime/sources/**'
       - 'tools/windows_smoke.py'
       - 'tools/windows_native_diagnostics.py'
       - 'tools/Restore-Windows.*'
@@ -98,7 +100,12 @@ jobs:
             build/windows/Imaginery-Studio/runtime/WINDOWS_BUILD.json
             build/windows/Imaginery-Studio/runtime/WINDOWS_PIP_INSTALL.json
             build/windows/Imaginery-Studio/runtime/native/CURVE_PLUGIN.json
+            build/windows/Imaginery-Studio/runtime/native/DRJIT_WINDOWS.json
+            build/windows/Imaginery-Studio/runtime/sources/drjit-windows/coff-layer.patch
             build/windows-cache/native-curve/
+            build/windows-cache/drjit-windows/drjit-windows-build.log
+            build/windows-cache/drjit-windows/coff-layer.patch
+            build/windows-cache/drjit-windows/build/CMakeFiles/CMakeConfigureLog.yaml
             build/windows-cache/vc-redist-install*.log
             build/windows-cache/msvc-runtime-discovery.json
           retention-days: 30

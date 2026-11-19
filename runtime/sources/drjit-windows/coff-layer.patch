@@ -1,0 +1,39 @@
+--- a/src/llvm_orcv2.cpp
++++ b/src/llvm_orcv2.cpp
+@@ -3,6 +3,10 @@
+ #include "llvm.h"
+ #include "log.h"
+ #include "eval.h"
++
++#if defined(_WIN32)
++extern "C" void imaginery_orc_configure_coff(void *opaque_layer);
++#endif
+ 
+ static LLVMOrcLLJITRef jitc_llvm_lljit = nullptr;
+ static LLVMOrcJITDylibRef jitc_llvm_lljit_dylib = nullptr;
+@@ -13,7 +17,13 @@
+     (void) es;
+     jitc_fail("OrcV2 interface is not usable in LLVM versions < 16");
+ #else
+-    return LLVMOrcCreateRTDyldObjectLinkingLayerWithMCJITMemoryManagerLikeCallbacks(
++#if defined(_WIN32)
++    if (jitc_llvm_version_major != 22 || jitc_llvm_version_minor != 1 ||
++        jitc_llvm_version_patch != 0)
++        jitc_fail("Imaginery's Windows COFF layer requires bundled LLVM 22.1.0; "
++                  "a different DLL cannot use the pinned C++ SDK ABI.");
++#endif
++    LLVMOrcObjectLayerRef layer = LLVMOrcCreateRTDyldObjectLinkingLayerWithMCJITMemoryManagerLikeCallbacks(
+         es, nullptr,
+         jitc_llvm_memmgr_create_context,
+         jitc_llvm_memmgr_notify_terminating,
+@@ -22,6 +32,10 @@
+         jitc_llvm_memmgr_finalize,
+         jitc_llvm_memmgr_destroy
+     );
++#if defined(_WIN32)
++    imaginery_orc_configure_coff(layer);
++#endif
++    return layer;
+ #endif
+ }
+ 
