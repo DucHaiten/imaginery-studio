@@ -60,35 +60,59 @@ def main():
               "application_release": json.loads((root / "APPLICATION_RELEASE.json").read_text(encoding="utf-8")),
               "gpu_hardware_revalidated": False, "checks": {}}
     env = dict(os.environ, IMAGINERY_ROOT=str(root), PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1",
-               PYTHONUTF8="1", QT_QPA_PLATFORM="offscreen", IMAGINERY_RENDER_THREADS="2",
+               PYTHONUTF8="1", PYTHONFAULTHANDLER="1", QT_QPA_PLATFORM="offscreen", IMAGINERY_RENDER_THREADS="2",
                DRJIT_CACHE_DIR=str(out / "kernel-cache"))
     env.pop("PYTHONHOME", None)
     env.pop("PYTHONPATH", None)
     if sys.platform.startswith("linux"):
         env["LD_LIBRARY_PATH"] = str(root / "runtime/lib") + (os.pathsep + env["LD_LIBRARY_PATH"] if env.get("LD_LIBRARY_PATH") else "")
+    def execute(command, label):
+        completed = subprocess.run(command, cwd=root, env=env, capture_output=True, text=True,
+                                   encoding="utf-8", errors="replace", timeout=1200)
+        (out / (label + ".stdout.txt")).write_text(completed.stdout, encoding="utf-8")
+        (out / (label + ".stderr.txt")).write_text(completed.stderr, encoding="utf-8")
+        print(json.dumps({"phase": label, "exit_code": completed.returncode,
+                          "exit_hex": hex(completed.returncode & 0xFFFFFFFF)}), flush=True)
+        if completed.returncode:
+            print(completed.stdout[-20000:], flush=True)
+            print(completed.stderr[-20000:], flush=True)
+        return completed
+
     try:
         report["checks"]["runtime_before"] = verify_runtime(root)
         code = ("import sys;from pathlib import Path;root=Path(sys.argv[1]);"
                 "sys.path[:0]=[sys.argv[2],str(root/'runtime/python'),str(root/'app')];"
                 "from imaginery.runtime_paths import configure_runtime;configure_runtime(root);"
                 "import pytest;raise SystemExit(pytest.main(sys.argv[3:]))")
-        command = [str(python), "-I", "-B", "-X", "utf8", "-c", code, str(root), str(deps),
+        bootstrap = [str(python), "-I", "-B", "-X", "utf8", "-X", "faulthandler", "-c", code, str(root), str(deps)]
+        command = [*bootstrap,
                    *map(str, tests), "-q", "--junitxml=" + str(out / "targeted-tests.xml")]
-        completed = subprocess.run(command, cwd=root, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1200)
-        (out / "targeted-tests.stdout.txt").write_text(completed.stdout, encoding="utf-8")
-        (out / "targeted-tests.stderr.txt").write_text(completed.stderr, encoding="utf-8")
+        completed = execute(command, "targeted-tests")
         report["checks"]["targeted_tests"] = {"exit_code": completed.returncode, "tests": TARGET_TESTS}
+        failures = []
         if completed.returncode:
-            raise RuntimeError("Targeted R2 tests failed; see retained stdout/stderr")
-        command = [str(python), "-I", "-B", "-X", "utf8", str(probe), "--output", str(out / "native-r2.json"), "--work-dir", str(out / "native-r2-work")]
-        completed = subprocess.run(command, cwd=root, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1200)
-        (out / "native-r2.stdout.txt").write_text(completed.stdout, encoding="utf-8")
-        (out / "native-r2.stderr.txt").write_text(completed.stderr, encoding="utf-8")
+            failures.append("Targeted R2 test process did not exit successfully")
+            # A native exception after pytest's summary is still a failure.
+            # Separate processes identify the responsible subsystem while
+            # preserving the original combined-process failure as a gate.
+            if completed.returncode < 0 or completed.returncode > 255:
+                isolated = {}
+                for test in tests:
+                    label = "isolated-" + test.stem
+                    result = execute([*bootstrap, str(test), "-q", "--junitxml=" + str(out / (label + ".xml"))], label)
+                    isolated[test.name] = {"exit_code": result.returncode,
+                                           "exit_hex": hex(result.returncode & 0xFFFFFFFF)}
+                report["checks"]["native_exit_diagnostics"] = isolated
+        command = [str(python), "-I", "-B", "-X", "utf8", "-X", "faulthandler", str(probe),
+                   "--output", str(out / "native-r2.json"), "--work-dir", str(out / "native-r2-work")]
+        completed = execute(command, "native-r2")
         native = json.loads((out / "native-r2.json").read_text(encoding="utf-8")) if (out / "native-r2.json").is_file() else {}
         report["checks"]["native_r2"] = {"exit_code": completed.returncode, "report": native}
         if completed.returncode or native.get("status") != "passed":
-            raise RuntimeError("Native R2 guide/video check did not pass")
+            failures.append("Native R2 guide/video process did not pass and exit successfully")
         report["checks"]["runtime_after"] = verify_runtime(root)
+        if failures:
+            raise RuntimeError("; ".join(failures) + "; see retained stdout/stderr")
         report["status"] = "passed"
     except Exception as exc:
         report.update(status="failed", error=str(exc))

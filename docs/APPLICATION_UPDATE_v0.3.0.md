@@ -20,7 +20,9 @@ Thêm --check-only để chỉ đối chiếu dữ liệu. Sau khi cài xong, m�
 
 Payload chứa mã ứng dụng, helper R2 cục bộ, launcher, công cụ, test và tài liệu. Thư mục projects, assets và runtime không được thay thế. Backend chọn CPU, NVIDIA CUDA/OptiX và LuxCore/OpenCL của bản 0.2.0 được giữ trong ứng dụng; khả năng sử dụng từng thiết bị vẫn phụ thuộc kết quả dò runtime và driver trên máy.
 
-Helper R2 có bản Linux .so và Windows .dll trong app/imaginery, cùng mã C++ và build receipt. Helper chỉ tăng tốc phép lọc CPU trong ứng dụng; nó không thay renderer hoặc driver. Khi helper không tương thích, cùng phép tính có đường NumPy dự phòng. Kết quả đối chiếu được ghi trong bộ kiểm temporal.
+Đường video R2 mặc định tích lũy radiance thô bằng đối chiếu hình học rồi dùng OIDN một lần để xử lý nhiễu không gian. Kết quả đã lọc không được lưu ngược làm lịch sử. Thiết lập spatial_iterations mặc định bằng 0.
+
+Helper R2 có bản Linux .so và Windows .dll trong app/imaginery, cùng mã C++ và build receipt. Helper tăng tốc bộ lọc à-trous CPU tùy chọn trong ứng dụng; nó không thay renderer, OIDN hoặc driver. Khi helper không tương thích, cùng phép tính có đường NumPy dự phòng. Kết quả đối chiếu được ghi trong bộ kiểm temporal.
 
 UPDATE_MANIFEST.json ghi kích thước, mode và SHA256 của mọi file được cài. Trình cài kiểm toàn bộ payload cùng phiên bản dependency trước khi ghi, đối chiếu plugin native đang có, rồi sao lưu từng file bị thay. APPLICATION_RELEASE.json ghi phiên bản ứng dụng 0.3.0 và nguồn cập nhật. runtime/WINDOWS_BUILD.json hoặc manifest Linux vẫn là hồ sơ đúng của runtime 0.2.0 được tái sử dụng.
 
