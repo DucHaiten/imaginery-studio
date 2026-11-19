@@ -33,8 +33,12 @@ if (-not (Test-Path $archive)) {
     finally { $output.Dispose() }
     Move-Item -LiteralPath $temporary -Destination $archive
 }
-$actual = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
+$hasher = [System.Security.Cryptography.SHA256]::Create()
+$archiveStream = [System.IO.File]::OpenRead($archive)
+try { $actual = [System.BitConverter]::ToString($hasher.ComputeHash($archiveStream)).Replace('-', '') }
+finally { $archiveStream.Dispose(); $hasher.Dispose() }
 if ($actual -ne $expected) { throw 'Archive checksum does not match. Extraction was not started.' }
 if ($DeleteParts) { $parts | Remove-Item }
-Expand-Archive -LiteralPath $archive -DestinationPath $Destination
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[System.IO.Compression.ZipFile]::ExtractToDirectory($archive, $Destination)
 Write-Host ("Ready: " + (Join-Path $Destination 'Imaginery-Studio\run-studio.cmd'))

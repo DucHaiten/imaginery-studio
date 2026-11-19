@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "archive": "Imaginery_Studio_Linux_GPU_Update_v0.2.0.zip",
-  "archive_bytes": 207752127,
-  "archive_sha256": "94520639f4d579d6376aca39c698b005c605c5aceeff68c253202a966a043721",
+  "archive_bytes": 207752130,
+  "archive_sha256": "e65a858967312dd1b95ef29a2c0f81fcd7eca94a376a58411d9052fde0ae8634",
   "payload_files": 164,
-  "payload_bytes": 406936045,
+  "payload_bytes": 406936093,
   "archive_crc_verified": true,
   "installer_transaction": {
     "status": "passed",
@@ -235,5 +235,12 @@
     "app/imaginery/store.py": "042cfd0ddace3b84060b10e0e06a642435b7c4fd40b53b7a7c2570dcf88f25cf",
     "app/imaginery/ui.py": "7bf9a7c9a533a0ab45837050d090137878e33d6bdc8299b3891ad5e08ff7e42e",
     "app/imaginery/video.py": "46dec335265100bfc211e5c6f678773af988bbd6e3a33cd34de28b0041ab9722"
+  },
+  "documentation_correction": {
+    "file": "docs/LINUX_GPU_UPDATE.md",
+    "sha256": "a32d34c27209018bf76d76482cdd7ae0419fca6a8c36afeb8f5fad5a3a882ba5",
+    "claim": "Existing complete Linux portable runtime verified on Linux x86-64, glibc 2.41, AVX2/FMA3.",
+    "scope": "Documentation only; all application and native binary bytes unchanged.",
+    "reason": "glibc 2.28 is the added pyluxcore wheel floor, not the existing complete portable runtime compatibility floor."
   }
 }

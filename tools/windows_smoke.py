@@ -132,7 +132,7 @@ def phase_render(root, out):
     assert result["status"] == "completed"
     pixels = np.asarray(Image.open(result["paths"]["png"]))
     assert pixels.shape[:2] == (36, 64) and pixels.max() > pixels.min()
-    return {"status": result["status"], "dimensions": [64, 36], "renderer": result.get("renderer"), "frame": result["paths"]["png"]}
+    return {"render_status": result["status"], "dimensions": [64, 36], "renderer": result.get("renderer"), "frame": result["paths"]["png"]}
 
 
 def phase_workers(root, out):
@@ -164,10 +164,27 @@ def phase_video(root, out):
 
 
 def phase_luxcore(root, out):
-    import pyluxcore
-    pyluxcore.Init()
-    devices = str(pyluxcore.GetOpenCLDeviceList())
-    return {"version": pyluxcore.Version(), "opencl_devices_reported": devices, "gpu_render_executed": False}
+    import numpy as np
+    from PIL import Image
+    from imaginery.store import ProjectStore
+    from imaginery.snapshot import prepare_snapshot
+    from imaginery.renderer import render_snapshot
+    project = root / "projects/00_welcome"
+    source = prepare_snapshot(ProjectStore.open(project).snapshot(), project)
+    # The public adapter owns a separate native child. Keep pyluxcore out of
+    # this parent so preparation and the native renderer cannot share allocators.
+    result = render_snapshot(source, project, out / "frame", {"backend": "luxcore", "device": "cpu",
+                             "width": 64, "height": 36, "spp": 4, "denoise": False, "aov": True})
+    assert result["status"] == "completed"
+    assert result["renderer"]["engine"] == "PATHCPU"
+    pixels = np.asarray(Image.open(result["paths"]["png"]))
+    assert pixels.shape[:2] == (36, 64) and pixels.max() > pixels.min()
+    import mitsuba as mi
+    mi.set_variant("llvm_ad_rgb")
+    radiance = np.asarray(mi.Bitmap(result["paths"]["linear_exr"]))
+    assert radiance.shape == (36, 64, 3) and np.isfinite(radiance).all() and radiance.max() > radiance.min()
+    return {"native_child_render": "passed", "renderer": result["renderer"], "dimensions": [64, 36],
+            "png": result["paths"]["png"], "linear_exr": result["paths"]["linear_exr"], "gpu_render_executed": False}
 
 
 def phase_restore(root, out):

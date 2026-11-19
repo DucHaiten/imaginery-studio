@@ -114,8 +114,9 @@ def bundle_current_msvc(cache, libraries, python, packages, notices, records):
         raise RuntimeError("Microsoft Visual C++ runtime installer failed with code " + str(installation.returncode))
     system = Path(os.environ.get("SystemRoot", "C:/Windows")) / "System32"
     found = {}
-    candidates = [path for pattern in ("msvcp140*.dll", "vcruntime140*.dll", "concrt140.dll", "vccorlib140.dll", "vcomp140.dll")
-                  for path in system.glob(pattern)]
+    redistributable_names = {"msvcp140.dll", "msvcp140_1.dll", "msvcp140_2.dll", "msvcp140_atomic_wait.dll", "msvcp140_codecvt_ids.dll",
+                            "vcruntime140.dll", "vcruntime140_1.dll", "vcruntime140_threads.dll", "concrt140.dll", "vccorlib140.dll", "vcomp140.dll"}
+    candidates = [system / name for name in sorted(redistributable_names) if (system / name).is_file()]
     for path in candidates:
         with path.open("rb") as stream:
             if stream.read(2) != b"MZ":
@@ -129,7 +130,7 @@ def bundle_current_msvc(cache, libraries, python, packages, notices, records):
         if not info:
             continue
         name = info["original_filename"].lower()
-        if not name.endswith(".dll") or not name.startswith(("msvcp140", "vcruntime140", "concrt140", "vccorlib140", "vcomp140")):
+        if name not in redistributable_names:
             continue
         previous = found.get(name)
         if previous and previous[1]["version"] >= info["version"]:
@@ -383,6 +384,22 @@ def main():
     parser.add_argument("--skip-smoke", action="store_true", help="Build only; resulting package is explicitly unverified")
     args = parser.parse_args()
     destination = assemble(ROOT if args.in_place else args.destination, args.cache, args.content_zip, args.remove_content_after_extract)
+    if os.environ.get("IMAGINERY_WINDOWS_DIAGNOSTICS") == "1":
+        records = []
+        comparison_version = "19.1.7"
+        comparison = download(f"https://github.com/llvm/llvm-project/releases/download/llvmorg-{comparison_version}/LLVM-{comparison_version}-win64.exe",
+                              args.cache / f"LLVM-{comparison_version}-win64.exe", records)
+        sevenzip = shutil.which("7z") or str(Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "7-Zip/7z.exe")
+        comparison_directory = args.cache / ("llvm-" + comparison_version)
+        run([sevenzip, "x", "-y", "-o" + str(comparison_directory), comparison], stdout=subprocess.DEVNULL)
+        comparison_library = next(comparison_directory.rglob("LLVM-C.dll"))
+        diagnostic_evidence = destination / "evidence/windows/llvm-comparison"
+        diagnostic_evidence.mkdir(parents=True, exist_ok=True)
+        (diagnostic_evidence / "comparison-inputs.json").write_text(json.dumps({"downloads": records,
+            "bundled_llvm_sha256": sha(destination / "runtime/lib/LLVM-C.dll"),
+            "comparison_llvm_sha256": sha(comparison_library)}, indent=2) + "\n", encoding="utf-8")
+        run([destination / "runtime/cpython/python.exe", "-I", "-X", "utf8", destination / "tools/windows_native_diagnostics.py",
+             "--root", destination, "--llvm", destination / "runtime/lib/LLVM-C.dll", "--llvm", comparison_library])
     if not args.skip_smoke:
         env = {key: value for key, value in os.environ.items() if not key.startswith(("IMAGINERY_", "DRJIT_", "QT_"))}
         env.update(IMAGINERY_ROOT=str(destination), QT_QPA_PLATFORM="offscreen", IMAGINERY_RENDER_THREADS="2")

@@ -4,7 +4,7 @@ Bản này bổ sung bộ chạy native cho Windows x64, lựa chọn thiết b�
 
 ## Tải và mở
 
-- Windows: tải đủ các phần Imaginery_Studio_v0.2.0_Windows_x64.zip.part001 và các phần tiếp theo, file .zip.sha256 cùng Restore-Windows.ps1. Script ghép, kiểm SHA256 và giải nén. Mở Imaginery-Studio/run-studio.cmd. Nếu gói chỉ có một ZIP, giải nén trực tiếp.
+- Windows: tải đủ các phần Imaginery_Studio_v0.2.0_Windows_x64.zip.part001 và các phần tiếp theo, file .zip.sha256 cùng Restore-Windows.cmd và Restore-Windows.ps1 vào một thư mục. Mở Restore-Windows.cmd để ghép, kiểm SHA256 và giải nén, rồi mở Imaginery-Studio/run-studio.cmd. Nếu gói chỉ có một ZIP, giải nén trực tiếp.
 - Bộ Windows đầy đủ chứa Python, Node, LLVM, Qt, FFmpeg, renderer, thư viện native, cảnh khởi động và bảy dự án mẫu với mesh/texture nguồn. Dùng bản đã đóng gói không cần cài Python hoặc Visual Studio.
 - Linux: tải Imaginery_Studio_Linux_GPU_Update_v0.2.0.zip để cập nhật bộ Linux 0.1.0 đã phát hành. Giải nén, chạy sh install-update.sh với đường dẫn thư mục Studio làm đối số. Trình cài kiểm checksum, sao lưu tệp bị thay và giữ nguyên dữ liệu dự án. Hướng dẫn đi kèm bản cập nhật.
 

@@ -24,6 +24,10 @@ on:
       - 'tools/build_windows.py'
       - 'tools/build_native_curve_portable.py'
       - 'tools/windows_smoke.py'
+      - 'tools/windows_native_diagnostics.py'
+      - 'tools/Restore-Windows.*'
+      - 'tools/verify_split_zip.py'
+      - 'tools/publish_windows_release.py'
       - '.gitattributes'
 
 permissions:
@@ -42,6 +46,7 @@ jobs:
       PYTHONIOENCODING: utf-8
       QT_QPA_PLATFORM: offscreen
       IMAGINERY_RENDER_THREADS: '2'
+      IMAGINERY_WINDOWS_DIAGNOSTICS: ${{ github.ref != 'refs/heads/main' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,11 +66,11 @@ jobs:
           where.exe cl
           where.exe 7z
       - name: Download full authored content
-        if: github.event_name == 'workflow_dispatch' && inputs.include_content
+        if: (github.event_name == 'workflow_dispatch' && inputs.include_content) || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          CONTENT_TAG: ${{ inputs.content_tag }}
+          CONTENT_TAG: ${{ inputs.content_tag || 'v0.1.0-vm-cpu-pelican' }}
         run: |
           New-Item -ItemType Directory -Force build/content | Out-Null
           gh release download $env:CONTENT_TAG --repo $env:GITHUB_REPOSITORY --pattern 'Imaginery_Studio_Content_v0.2.0.zip*' --dir build/content
@@ -81,6 +86,8 @@ jobs:
             $options.RemoveContentAfterExtract = $true
           }
           & ./setup-windows.ps1 @options
+          Copy-Item 'build/windows/Imaginery-Studio/runtime/WINDOWS_BUILD.json' 'dist/Imaginery_Windows_Build_v0.2.0.json'
+          Copy-Item 'build/windows/Imaginery-Studio/evidence/windows/report.json' 'dist/Imaginery_Windows_Validation_v0.2.0.json'
       - name: Retain native build and runtime evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -103,3 +110,29 @@ jobs:
           compression-level: 0
           if-no-files-found: error
           retention-days: 30
+
+  publish-validated-release:
+    needs: windows-native
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.include_content)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - uses: actions/download-artifact@v4
+        with:
+          name: Imaginery-Studio-v0.2.0-Windows-x64
+          path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: Windows-native-evidence-${{ github.run_number }}
+          path: windows-evidence
+      - name: Publish verified full package at the exact tested commit
+        run: python tools/publish_windows_release.py --dist dist --evidence windows-evidence --notes docs/RELEASE_v0.2.0.md

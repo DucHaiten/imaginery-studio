@@ -6,7 +6,7 @@ Các file lớn được đặt tại trang Releases của kho. Mã nguồn và 
 
 ## Bản v0.2.0 cho Windows và GPU
 
-Windows: tải các phần của Imaginery_Studio_v0.2.0_Windows_x64.zip cùng checksum và Restore-Windows.ps1 từ release v0.2.0. Khôi phục và giải nén theo WINDOWS.md, sau đó mở run-studio.cmd trong thư mục Imaginery-Studio. Gói đầy đủ chứa bộ chạy Windows, thư viện tài nguyên và bảy dự án.
+Windows: tải các phần của Imaginery_Studio_v0.2.0_Windows_x64.zip cùng checksum, Restore-Windows.cmd và Restore-Windows.ps1 từ release v0.2.0. Mở Restore-Windows.cmd để ghép và giải nén, sau đó mở run-studio.cmd trong thư mục Imaginery-Studio. Gói đầy đủ chứa bộ chạy Windows, thư viện tài nguyên và bảy dự án. Hướng dẫn chi tiết ở WINDOWS.md.
 
 Linux: dùng Imaginery_Studio_Linux_GPU_Update_v0.2.0.zip trên gói Linux 0.1.0 đã phục hồi. [Hướng dẫn cập nhật](LINUX_GPU_UPDATE.md) và trình cài trong gói giữ nguyên project/asset và có bản sao các tệp được thay để hoàn tác.
 
