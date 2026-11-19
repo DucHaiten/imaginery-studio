@@ -46,6 +46,8 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--native-exit-observer", type=Path,
                         help="Optional Windows diagnostic observer; never changes the release gate")
+    parser.add_argument("--native-fault-tracer", type=Path,
+                        help="Optional CI-only native exception recorder for normal Windows children")
     args = parser.parse_args()
     root, deps, out = args.studio.resolve(), args.test_deps.resolve(), args.output_dir.resolve()
     if out.exists():
@@ -92,22 +94,35 @@ def main():
             print(completed.stderr[-20000:], flush=True)
         return completed
 
-    def lifecycle_order(label):
+    def lifecycle_order(label, require_last_marker=False):
         path = out / (label + ".lifecycle.jsonl")
         events = [json.loads(line)["event"] for line in path.read_text(encoding="utf-8").splitlines()] if path.is_file() else []
         first_atexit = events.index("atexit.begin") if "atexit.begin" in events else len(events)
-        return {"explicit_release_before_atexit": "release.complete" in events[:first_atexit],
-                "atexit_completed": "atexit.complete" in events}
+        result = {"explicit_release_before_atexit": "release.complete" in events[:first_atexit],
+                  "atexit_completed": "atexit.complete" in events}
+        if require_last_marker:
+            result["last_bootstrap_atexit_completed"] = "bootstrap.atexit.last" in events
+        return result
 
     try:
         report["checks"]["runtime_before"] = verify_runtime(root)
-        code = ("import sys;from pathlib import Path;root=Path(sys.argv[1]);"
-                "sys.path[:0]=[sys.argv[2],str(root/'runtime/python'),str(root/'app')];"
+        code = ("import sys, os, atexit, json;from pathlib import Path;root=Path(sys.argv[1]);"
+                "sys.path[:0]=[sys.argv[2],str(root/'runtime/python'),str(root/'app')]\n"
+                "def bootstrap_last_atexit(path=os.environ['IMAGINERY_NATIVE_LIFECYCLE_TRACE'], line=json.dumps({'event':'bootstrap.atexit.last','pid':os.getpid()})+'\\n'):\n"
+                "    with open(path, 'a', encoding='utf-8') as stream: stream.write(line)\n"
+                "atexit.register(bootstrap_last_atexit)\n"
                 "from imaginery.runtime_paths import configure_runtime;configure_runtime(root);"
-                "import pytest\n"
+                "import pytest, os\n"
                 "try:\n"
                 "    result = pytest.main(sys.argv[3:])\n"
                 "finally:\n"
+                "    if sys.platform == 'win32' and os.environ.get('IMAGINERY_NATIVE_FAULT_TRACER_DLL'):\n"
+                "        import ctypes\n"
+                "        native_tracer = ctypes.WinDLL(os.environ['IMAGINERY_NATIVE_FAULT_TRACER_DLL'])\n"
+                "        native_tracer.ImagineryInstallNativeFaultTrace.argtypes = [ctypes.c_wchar_p]\n"
+                "        native_tracer.ImagineryInstallNativeFaultTrace.restype = ctypes.c_uint32\n"
+                "        tracer_error = native_tracer.ImagineryInstallNativeFaultTrace(os.environ['IMAGINERY_NATIVE_FAULT_TRACE'])\n"
+                "        if tracer_error: raise RuntimeError('Native diagnostic recorder initialization failed: ' + str(tracer_error))\n"
                 "    from imaginery.renderer import release_native_resources\n"
                 "    release_native_resources()\n"
                 "raise SystemExit(result)")
@@ -121,7 +136,7 @@ def main():
             label = "targeted-tests" if index == 0 else "targeted-tests-" + str(index + 1)
             command = [*bootstrap, *map(str, tests), "-q", "--junitxml=" + str(out / (label + ".xml"))]
             completed = execute(command, label)
-            lifecycle = lifecycle_order(label)
+            lifecycle = lifecycle_order(label, require_last_marker=True)
             attempts.append({"attempt": index + 1, "exit_code": completed.returncode,
                              "exit_hex": hex(completed.returncode & 0xFFFFFFFF), **lifecycle})
             if (completed.returncode or not all(lifecycle.values())) and first_failure is None:
@@ -144,7 +159,26 @@ def main():
                     isolated[test.name] = {"exit_code": result.returncode,
                                            "exit_hex": hex(result.returncode & 0xFFFFFFFF)}
                 report["checks"]["native_exit_diagnostics"] = isolated
-                if sys.platform == "win32" and args.native_exit_observer:
+                if sys.platform == "win32" and args.native_fault_tracer:
+                    tracer = args.native_fault_tracer.resolve()
+                    if not tracer.is_file():
+                        raise FileNotFoundError(tracer)
+                    captures = []
+                    for index in range(3):
+                        label = "traced-native-exit-" + str(index + 1)
+                        trace = out / (label + ".native.jsonl")
+                        result = execute([*bootstrap, *map(str, tests), "-q", "--junitxml=" + str(out / (label + ".xml"))], label,
+                                         {"IMAGINERY_NATIVE_FAULT_TRACER_DLL": str(tracer),
+                                          "IMAGINERY_NATIVE_FAULT_TRACE": str(trace)})
+                        records = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()] if trace.is_file() else []
+                        captures.append({"exit_code": result.returncode, "exit_hex": hex(result.returncode & 0xFFFFFFFF),
+                                         "native_trace": trace.name,
+                                         "installed": any(r.get("event") == "trace.installed" and r.get("success") for r in records),
+                                         "exceptions": [r for r in records if r.get("event") == "exception"]})
+                    report["checks"]["native_exception_capture"] = {
+                        "scope": "CI-only read-only native callback in normal children after pytest returns; original failing gate is preserved",
+                        "tracer_sha256": sha256(tracer), "captures": captures}
+                elif sys.platform == "win32" and args.native_exit_observer:
                     observer = args.native_exit_observer.resolve()
                     if not observer.is_file():
                         raise FileNotFoundError(observer)

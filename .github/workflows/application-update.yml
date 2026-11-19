@@ -21,6 +21,7 @@ on:
       - 'tools/verify_r2_runtime.py'
       - 'tools/verify_application_exit.py'
       - 'tools/windows_native_exit_observer.cpp'
+      - 'tools/windows_native_fault_trace.c'
       - 'tests/test_temporal.py'
       - 'tests/test_motion_guides.py'
       - 'tests/test_video_r2.py'
@@ -100,6 +101,8 @@ jobs:
           New-Item -ItemType Directory -Force build/native-diagnostic | Out-Null
           cl /nologo /std:c++17 /O2 /EHsc /MT tools/windows_native_exit_observer.cpp /Fobuild/native-diagnostic/observer.obj /Febuild/native-diagnostic/observer.exe /link dbghelp.lib
           if ($LASTEXITCODE -ne 0) { throw 'Native exit observer build failed' }
+          cl /nologo /O2 /MT /LD tools/windows_native_fault_trace.c /Fobuild/native-diagnostic/fault-trace.obj /link /OUT:build/native-diagnostic/fault-trace.dll
+          if ($LASTEXITCODE -ne 0) { throw 'Native exception recorder build failed' }
       - name: Package and install the exact application commit
         shell: pwsh
         run: |
@@ -112,7 +115,7 @@ jobs:
       - name: Targeted numerical and native guide/video checks
         shell: pwsh
         run: |
-          python tools/run_application_update_checks.py --studio build/windows-studio --test-deps build/test-deps --output-dir build/application-validation --native-exit-observer build/native-diagnostic/observer.exe
+          python tools/run_application_update_checks.py --studio build/windows-studio --test-deps build/test-deps --output-dir build/application-validation --native-exit-observer build/native-diagnostic/observer.exe --native-fault-tracer build/native-diagnostic/fault-trace.dll
           if ($LASTEXITCODE -ne 0) { throw 'Windows application validation failed' }
       - name: Retain application update and verification evidence
         if: always()
