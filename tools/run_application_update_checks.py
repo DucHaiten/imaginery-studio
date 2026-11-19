@@ -103,6 +103,24 @@ def main():
                     isolated[test.name] = {"exit_code": result.returncode,
                                            "exit_hex": hex(result.returncode & 0xFFFFFFFF)}
                 report["checks"]["native_exit_diagnostics"] = isolated
+                cleanup = ("import pytest, gc\nresult = pytest.main(sys.argv[3:])\n"
+                           "from imaginery import renderer as renderer_module\n"
+                           "if renderer_module._DR is not None:\n"
+                           "    renderer_module._DR.sync_thread()\n"
+                           "    renderer_module._RENDER_CACHE.clear()\n"
+                           "    gc.collect()\n"
+                           "    renderer_module._DR.flush_malloc_cache()\n"
+                           "    renderer_module._DR.sync_thread()\n"
+                           "print('Explicit native cache release completed', flush=True)\n"
+                           "raise SystemExit(result)")
+                cleanup_code = code.replace("import pytest;raise SystemExit(pytest.main(sys.argv[3:]))", cleanup)
+                cleanup_bootstrap = bootstrap.copy()
+                cleanup_bootstrap[cleanup_bootstrap.index("-c") + 1] = cleanup_code
+                result = execute([*cleanup_bootstrap, *map(str, tests), "-q",
+                                  "--junitxml=" + str(out / "diagnostic-native-release.xml")], "diagnostic-native-release")
+                report["checks"]["explicit_native_release_diagnostic"] = {
+                    "exit_code": result.returncode, "exit_hex": hex(result.returncode & 0xFFFFFFFF),
+                    "scope": "Diagnostic cache lifetime probe only; original failure remains a release gate"}
         command = [str(python), "-I", "-B", "-X", "utf8", "-X", "faulthandler", str(probe),
                    "--output", str(out / "native-r2.json"), "--work-dir", str(out / "native-r2-work")]
         completed = execute(command, "native-r2")

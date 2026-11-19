@@ -54,7 +54,7 @@ jobs:
           architecture: x64
       - name: Reuse the released Windows runtime
         id: baseline
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: build/runtime-base
           key: windows-runtime-v0.2.0-7b748b1a653c41fc7c723fde4602f3a6eecd279d-r2-v1
@@ -69,6 +69,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Published Windows runtime download failed' }
           python tools/prepare_windows_update_base.py --archive build/baseline-download/Imaginery_Studio_v0.2.0_Windows_x64.zip --destination build/runtime-base --delete-parts-after-extract
           if ($LASTEXITCODE -ne 0) { throw 'Published Windows runtime verification failed' }
+      - name: Retain the verified unchanged runtime for subsequent application checks
+        if: steps.baseline.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: build/runtime-base
+          key: windows-runtime-v0.2.0-7b748b1a653c41fc7c723fde4602f3a6eecd279d-r2-v1
       - name: Make isolated application validation copy
         shell: pwsh
         run: |
