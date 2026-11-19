@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "status": "built",
+  "platform": "Windows x64",
+  "drjit": "1.5.0",
+  "mitsuba": "3.9.1",
+  "core_commit": "3b96411288b9938889045308654ba37d4ef24b71",
+  "correction": "Configure existing custom RTDyld layer with LLVM's two public COFF responsibility setters",
+  "compiled_code_capture_preserved": true,
+  "native_shutdown_preserved": true,
+  "llvm": {
+    "version": "22.1.0",
+    "dll_sha256": "5cb0d5c6dbc716c9236e0daf84c592eaaebac8cf093912565b93ad184e68fb41",
+    "headers": [
+      {
+        "path": "llvm/Config/llvm-config.h",
+        "sha256": "d13df15ed2630a7e334891f86f688aa054bde542940caeb5fe34fc9ff6df96db"
+      },
+      {
+        "path": "llvm/Config/abi-breaking.h",
+        "sha256": "a77a47f20cc1c368cabcc7716467013f42dcff4728ae39aa249b0cd619ea2f78"
+      },
+      {
+        "path": "llvm/ExecutionEngine/Orc/RTDyldObjectLinkingLayer.h",
+        "sha256": "aaf3e7239930a235bf3d420b43d097698acf2fdc977fb17895601bca11d530d8"
+      },
+      {
+        "path": "llvm/ExecutionEngine/Orc/Layer.h",
+        "sha256": "9e0d576cde962d435446190ffb0b194510b04bc1533ddcf659929aab18053fd9"
+      }
+    ]
+  },
+  "wheel_header": {
+    "path": "drjit/include/drjit-core/jit.h",
+    "bytes": 136697,
+    "sha256": "eac646ef1f486938c16d14feb11437c0e4f80ae018f3f60c0dad043220a488f9",
+    "raw_git_blob": "0ee826619fe242c2dd78530077739fbd8ff5f0e5",
+    "upstream_lf_git_blob": "dc577580144ca6b22a53591e521b7ef2ca230597",
+    "crlf_lines": 3330
+  },
+  "sources": [
+    {
+      "name": "drjit-core",
+      "repository": "mitsuba-renderer/drjit-core",
+      "commit": "3b96411288b9938889045308654ba37d4ef24b71",
+      "directory": ".",
+      "url": "https://github.com/mitsuba-renderer/drjit-core/archive/3b96411288b9938889045308654ba37d4ef24b71.zip",
+      "archive": "drjit-core-3b96411288b9938889045308654ba37d4ef24b71.zip",
+      "bytes": 1260786,
+      "sha256": "66070434bec75c0be64b365acc73dde73fd53819403f7472a652536e3f25c784"
+    },
+    {
+      "name": "nanothread",
+      "repository": "mitsuba-renderer/nanothread",
+      "commit": "a2097209e10852962c485ee46d84d28e7a63a1a1",
+      "directory": "ext/nanothread",
+      "url": "https://github.com/mitsuba-renderer/nanothread/archive/a2097209e10852962c485ee46d84d28e7a63a1a1.zip",
+      "archive": "nanothread-a2097209e10852962c485ee46d84d28e7a63a1a1.zip",
+      "bytes": 39503,
+      "sha256": "5bd988bc713e516083f6e2e1c8414d5b8087c32ab5aa99a78c662acb327494b1"
+    },
+    {
+      "name": "robin-map",
+      "repository": "mitsuba-renderer/robin-map",
+      "commit": "f70fd39a960385ef0a963aef00b750e4740228c0",
+      "directory": "ext/robin_map",
+      "url": "https://github.com/mitsuba-renderer/robin-map/archive/f70fd39a960385ef0a963aef00b750e4740228c0.zip",
+      "archive": "robin-map-f70fd39a960385ef0a963aef00b750e4740228c0.zip",
+      "bytes": 88315,
+      "sha256": "eba811574adf28446422a4847053960eb86b06730f4e32db3d6da5d5332f38b9"
+    },
+    {
+      "name": "cmake-defaults",
+      "repository": "mitsuba-renderer/cmake-defaults",
+      "commit": "d65442956cd78772ba26ba25dc552de22566b717",
+      "directory": "ext/nanothread/ext/cmake-defaults",
+      "url": "https://github.com/mitsuba-renderer/cmake-defaults/archive/d65442956cd78772ba26ba25dc552de22566b717.zip",
+      "archive": "cmake-defaults-d65442956cd78772ba26ba25dc552de22566b717.zip",
+      "bytes": 4500,
+      "sha256": "76fc76bc458bf51bd1f7d29f9088b224d93e8fbc8edf4d10767bf962fee48356"
+    }
+  ],
+  "dlls": [
+    {
+      "name": "drjit-core.dll",
+      "original_sha256": "97df7d02ae78c17217c2fdab297fde90576fe2b40d8094edd47a98b1a2cb220b",
+      "sha256": "5895f956e2e46af34cdb8c78310b397a075e99e03cbda9d14584e043ae62e628",
+      "bytes": 1733632,
+      "export_count": 313,
+      "exports_sha256": "f2a7188c1d022e778eaea09071c17d5f26998dde40cfa5e7eeeb2dca245959c8",
+      "export_names_preserved": true
+    },
+    {
+      "name": "nanothread.dll",
+      "original_sha256": "680f89807f2a065fa052556b58312b9a1ee307794298f8810c5d4c125833eb60",
+      "sha256": "001e179af8a8ba5344f3bc8f7cf4e4f3a5991e3c2266ca91207e48057d5276bb",
+      "bytes": 27136,
+      "export_count": 18,
+      "exports_sha256": "ee86db84caef770ebd342b7d29a014b4ab940ee213c5b38700025fc12640220f",
+      "export_names_preserved": true
+    }
+  ],
+  "compiler": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64\nCopyright (C) Microsoft Corporation.  All rights reserved.\n\nCompiler Passes:\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe:        Version 19.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\c1.dll:        Version 19.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\c2.dll:        Version 19.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe:      Version 14.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\mspdb140.dll:  Version 14.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\1033\\clui.dll: Version 19.44.35230.0\n\ncl : Command line error D8003 : missing source filename",
+  "generator": "Ninja",
+  "build_type": "Release /MD",
+  "enabled_backends": [
+    "LLVM",
+    "CUDA",
+    "OptiX"
+  ],
+  "helper_sha256": "a057bea4ace0eb51dab6a7b78677d0d05d76a0badfa1831c4c6568888e74ccea",
+  "patch_sha256": "2a710a8d0fde12cf33814bd86393e40aab31bbbf28d6c1cf437ca7f9aa6ef4c5",
+  "build_tool_sha256": "d78de08df104de1a9c22d5444388f80f040536cc1fd560d918feae7a9d08f097",
+  "log_sha256": "a56025373e16a7b5f29c823a6408eec72877d0288431426d93367147d6951dab",
+  "native_runtime_tests_executed": false,
+  "gpu_hardware_render_verified": false,
+  "built_at_utc": "2026-11-19T16:21:59.036388+00:00"
+}

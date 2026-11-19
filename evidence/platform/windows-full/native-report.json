@@ -1,0 +1,312 @@
+{
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "machine": "AMD64",
+  "gpu_hardware_tested": false,
+  "llvm_library": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\lib\\LLVM-C.dll",
+  "kernel_cache_policy": "Fresh isolated Dr.Jit cache per phase; no compiled objects inherited from another phase",
+  "phases": {
+    "core": {
+      "status": "passed",
+      "transactions": 12,
+      "ink_geometry": "geometry/wall-a87a09bf1c36e0b43007/mesh.ply",
+      "fcl_collision": true,
+      "oidn": {
+        "algorithm": "Intel Open Image Denoise RT",
+        "binding_version": "2.5.1.0",
+        "device": "CPU",
+        "hdr": true,
+        "quality": "high",
+        "clean_aux": false,
+        "auxiliary": [],
+        "raw_linear_unchanged": true,
+        "seconds_synchronized": 0.1564486999999417,
+        "nature": "learned denoising postprocess; raw Monte Carlo radiance remains a separate file"
+      },
+      "exit_code": 0
+    },
+    "discovery": {
+      "status": "passed",
+      "device_report": {
+        "schema_version": 1,
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "backends": [
+          {
+            "backend": "mitsuba",
+            "version": "3.9.1",
+            "devices": [
+              {
+                "id": "mitsuba:cpu",
+                "backend": "mitsuba",
+                "device": "cpu",
+                "device_type": "cpu",
+                "device_index": null,
+                "variant": "llvm_ad_rgb",
+                "label": "CPU \u00b7 Mitsuba LLVM/Embree",
+                "name": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+                "vendor": "CPU",
+                "available": true,
+                "hardware_render_verified": false
+              }
+            ],
+            "errors": [
+              "Could not find module 'nvcuda.dll' (or one of its dependencies). Try using the full path with constructor syntax."
+            ]
+          },
+          {
+            "backend": "luxcore",
+            "version": "2.11.2",
+            "devices": [
+              {
+                "id": "luxcore:cpu",
+                "backend": "luxcore",
+                "device": "cpu",
+                "device_type": "cpu",
+                "device_index": null,
+                "engine": "PATHCPU",
+                "label": "CPU \u00b7 LuxCore PATHCPU",
+                "name": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+                "vendor": "CPU",
+                "available": true,
+                "hardware_render_verified": false
+              }
+            ],
+            "errors": [],
+            "native_device_count": 0,
+            "native_device_descriptions": ""
+          }
+        ],
+        "devices": [
+          {
+            "id": "mitsuba:cpu",
+            "backend": "mitsuba",
+            "device": "cpu",
+            "device_type": "cpu",
+            "device_index": null,
+            "variant": "llvm_ad_rgb",
+            "label": "CPU \u00b7 Mitsuba LLVM/Embree",
+            "name": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+            "vendor": "CPU",
+            "available": true,
+            "hardware_render_verified": false
+          },
+          {
+            "id": "luxcore:cpu",
+            "backend": "luxcore",
+            "device": "cpu",
+            "device_type": "cpu",
+            "device_index": null,
+            "engine": "PATHCPU",
+            "label": "CPU \u00b7 LuxCore PATHCPU",
+            "name": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+            "vendor": "CPU",
+            "available": true,
+            "hardware_render_verified": false
+          }
+        ],
+        "policy": "auto: NVIDIA Mitsuba CUDA, then LuxCore OpenCL GPU, then native CPU; explicit GPU never falls back to CPU"
+      },
+      "gpu_render_executed": false,
+      "exit_code": 0
+    },
+    "curve": {
+      "status": "passed",
+      "endpoint_v1": "passed",
+      "control_points_preserved": true,
+      "variants_compiled": [
+        "llvm_ad_rgb",
+        "cuda_ad_rgb"
+      ],
+      "variant_executed": "llvm_ad_rgb",
+      "exit_code": 0
+    },
+    "ui": {
+      "status": "passed",
+      "platform_plugin": "windows",
+      "window_size": [
+        1120,
+        749
+      ],
+      "screenshot": "ui.png",
+      "font_family": "DejaVu Sans",
+      "latin_vietnamese_glyphs": true,
+      "desktop_render_job": "render_4e6ffedf2c77",
+      "desktop_render_status": "completed",
+      "frame_displayed": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\evidence\\windows\\ui\\project\\renders\\render_4e6ffedf2c77\\frame.png",
+      "qt_first_mitsuba_exr_round_trip": true,
+      "exit_code": 0
+    },
+    "render": {
+      "status": "passed",
+      "render_status": "completed",
+      "dimensions": [
+        64,
+        36
+      ],
+      "renderer": {
+        "name": "Mitsuba",
+        "version": "3.9.1",
+        "drjit_version": "1.5.0",
+        "implementation_sha256": "e4ff38502b93eaf31ae15f774ef1880414b8a514ae4a26380204e4cef927d068",
+        "variant": "llvm_ad_rgb",
+        "device": "CPU \u00b7 Mitsuba LLVM/Embree",
+        "backend": "mitsuba",
+        "device_type": "cpu",
+        "device_selection": {
+          "id": "mitsuba:cpu",
+          "backend": "mitsuba",
+          "device": "cpu",
+          "device_type": "cpu",
+          "device_index": null,
+          "variant": "llvm_ad_rgb",
+          "label": "CPU \u00b7 Mitsuba LLVM/Embree",
+          "name": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "vendor": "CPU",
+          "available": true,
+          "hardware_render_verified": true,
+          "requested_backend": "mitsuba",
+          "requested_device": "cpu",
+          "automatic_cpu_selection": false
+        },
+        "native_curve_backend": null,
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "thread_count": 2
+      },
+      "frame": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\evidence\\windows\\render\\frame\\frame.png",
+      "exit_code": 0
+    },
+    "workers": {
+      "status": "passed",
+      "recipe": {
+        "ok": true,
+        "revision": 1,
+        "result": {
+          "action": "source.replace",
+          "script": "recipes\\history\\9c2c69bfe5bb8cc6683fc6cc04e8ec4e251f1b0b0c9eb95ae3b291136da17462.py"
+        },
+        "changed_ids": [
+          "*"
+        ],
+        "path": "recipes\\history\\9c2c69bfe5bb8cc6683fc6cc04e8ec4e251f1b0b0c9eb95ae3b291136da17462.py",
+        "elapsed_seconds": 0.008425199999919641,
+        "status": "completed",
+        "run_log": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\evidence\\windows\\workers\\project\\recipes\\runs\\run_4bb8aa35b775"
+      },
+      "timeout_cancelled": true,
+      "exit_code": 0
+    },
+    "video": {
+      "status": "passed",
+      "frames_encoded_and_decoded": 2,
+      "bytes": 3849,
+      "mp4": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\evidence\\windows\\video\\native-test.mp4",
+      "exit_code": 0
+    },
+    "luxcore": {
+      "status": "passed",
+      "native_child_render": "passed",
+      "renderer": {
+        "name": "LuxCoreRender",
+        "version": "2.11.2",
+        "backend": "luxcore",
+        "engine": "PATHCPU",
+        "variant": "PATHCPU",
+        "device": "CPU \u00b7 LuxCore PATHCPU",
+        "device_selection": {
+          "id": "luxcore:cpu",
+          "backend": "luxcore",
+          "device": "cpu",
+          "device_type": "cpu",
+          "device_index": null,
+          "engine": "PATHCPU",
+          "label": "CPU \u00b7 LuxCore PATHCPU",
+          "name": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "vendor": "CPU",
+          "available": true,
+          "hardware_render_verified": true,
+          "requested_backend": "luxcore",
+          "requested_device": "cpu",
+          "automatic_cpu_selection": false
+        },
+        "implementation_sha256": "e54c54fac6c69bc9dd86eb37eeacb660f744304a6522cb8ac1abb7affe03f60d",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "thread_count": 2
+      },
+      "dimensions": [
+        64,
+        36
+      ],
+      "png": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\evidence\\windows\\luxcore\\frame\\frame.png",
+      "linear_exr": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\evidence\\windows\\luxcore\\frame\\linear.exr",
+      "gpu_render_executed": false,
+      "exit_code": 0
+    },
+    "restore": {
+      "status": "passed",
+      "joined_parts": 3,
+      "zip64_member": true,
+      "unicode_content": true,
+      "existing_project_preserved": true,
+      "bad_checksum_rejected": true,
+      "exit_code": 0
+    },
+    "content": {
+      "status": "passed",
+      "executed": true,
+      "projects_loaded": 7,
+      "source_files_unchanged": true,
+      "source_revisions": {
+        "01_hallway": 2,
+        "02_dayroom": 2,
+        "03_nightstreet": 36,
+        "04_forest": 3,
+        "05_coast": 7,
+        "06_portrait": 17,
+        "07_pelican_bicycle": 5
+      },
+      "unique_registered_assets_sha256_verified": 106,
+      "asset_report": "source-projects.json",
+      "rendered_project": "07_pelican_bicycle",
+      "dimensions": [
+        96,
+        54
+      ],
+      "spp": 2,
+      "render_status": "completed",
+      "renderer": {
+        "name": "Mitsuba",
+        "version": "3.9.1",
+        "drjit_version": "1.5.0",
+        "implementation_sha256": "e4ff38502b93eaf31ae15f774ef1880414b8a514ae4a26380204e4cef927d068",
+        "variant": "llvm_ad_rgb",
+        "device": "CPU \u00b7 Mitsuba LLVM/Embree",
+        "backend": "mitsuba",
+        "device_type": "cpu",
+        "device_selection": {
+          "id": "mitsuba:cpu",
+          "backend": "mitsuba",
+          "device": "cpu",
+          "device_type": "cpu",
+          "device_index": null,
+          "variant": "llvm_ad_rgb",
+          "label": "CPU \u00b7 Mitsuba LLVM/Embree",
+          "name": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "vendor": "CPU",
+          "available": true,
+          "hardware_render_verified": true,
+          "requested_backend": "mitsuba",
+          "requested_device": "cpu",
+          "automatic_cpu_selection": false
+        },
+        "native_curve_backend": null,
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "thread_count": 2
+      },
+      "png": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\evidence\\windows\\content\\pelican-frame\\frame.png",
+      "linear_exr": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\evidence\\windows\\content\\pelican-frame\\linear.exr",
+      "scope": "Native Windows authored-asset path and material check; source geometry and texture resolution unchanged",
+      "exit_code": 0
+    }
+  },
+  "status": "passed"
+}

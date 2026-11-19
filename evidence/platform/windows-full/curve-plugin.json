@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "plugin": "imaginery_bsplinecurve",
+  "binary": "runtime/native/plugins/imaginery_bsplinecurve.dll",
+  "bytes": 405504,
+  "sha256": "74d90b8906187b723c38a9574f8c1eb873ae1f6f067defe5b089e7c938060e57",
+  "variant": "llvm_ad_rgb",
+  "variants": [
+    "llvm_ad_rgb",
+    "cuda_ad_rgb"
+  ],
+  "platform": "Windows",
+  "architecture": "AMD64",
+  "upstream": "Mitsuba 3.9.1",
+  "drjit": "1.5.0",
+  "cpu_baseline": "AVX2/FMA3 (Haswell)",
+  "change": "Clamp global-v endpoint segment index to N-1 while preserving local v=1; register LLVM and CUDA",
+  "geometry_reduction": false,
+  "source_manifest": "runtime/sources/imaginery-bsplinecurve/SOURCES.json",
+  "source_manifest_sha256": "1b14111b593b661ca30e21cf7cf7779cf02ccba0e9e89e51fa1d6c0c81fef2e8",
+  "source_inputs": [
+    {
+      "path": "bbox_reduce.h",
+      "sha256": "d74de72befce162fcbdadb74065320ea1e45918dbf730d264b0d186d66c547ec"
+    },
+    {
+      "path": "imaginery_bsplinecurve.cpp",
+      "sha256": "47e278839e5e7e73226885fdc401762b9e3a2a9ac843a1e8f955f666cf515954"
+    },
+    {
+      "path": "nanobind/include/nanobind/intrusive/counter.h",
+      "sha256": "b464d08f5f85a9100f1e22e5ecf1d5ca37b0e7e0abc9216861dfd5b42e53ef7e"
+    },
+    {
+      "path": "nanobind/include/nanobind/intrusive/ref.h",
+      "sha256": "2833f1ce58f8fe5071ee8ab148f1105a056d403412a256915654e10c27800480"
+    },
+    {
+      "path": "nanobind/include/nanobind/nb_defs.h",
+      "sha256": "974727e115c601fbe9d2214de5cc421361da1b4d22c5e929e9f50f0c361b5e55"
+    },
+    {
+      "path": "robin-map/include/tsl/robin_growth_policy.h",
+      "sha256": "107931cc260af5f2b2e292b98a3a33df545c116951c18d657806293031bfe4d9"
+    },
+    {
+      "path": "robin-map/include/tsl/robin_hash.h",
+      "sha256": "703095fcc6f386bd38ff0278d74c2ac4f81dea694c7afe11ec506677370ba5e7"
+    },
+    {
+      "path": "robin-map/include/tsl/robin_map.h",
+      "sha256": "beef4c51027921a9269c071bf4939599a9610f6b25371ebecd1ad351e09fdddc"
+    },
+    {
+      "path": "upstream/bbox_reduce.h",
+      "sha256": "31005f81475f0406f27c36e972f7aa110020c166f312c84f15246f92e66a47f9"
+    },
+    {
+      "path": "upstream/bsplinecurve.cpp",
+      "sha256": "c421954cb7e4391dfddbb84036f534ce84eda5a55d5a8b3357d80cf7f2b0819b"
+    }
+  ],
+  "generated_source_sha256": "5d36a891e9951c035da3a2bf376e6d02b3cca65543f69b73e892ec01cf8b62cb",
+  "build_tool_sha256": "74d8ac488680c3f8e0979c8223c6a7ee2135017d11c4e7fd2a8991c910e65c86",
+  "compiler_command": [
+    "cl",
+    "/nologo",
+    "/std:c++17",
+    "/O2",
+    "/MD",
+    "/EHsc",
+    "/bigobj",
+    "/arch:AVX2",
+    "/LD",
+    "/DNOMINMAX",
+    "/D_CRT_SECURE_NO_WARNINGS",
+    "/DMI_ENABLE_EMBREE=1",
+    "/DMI_ENABLE_LLVM=1",
+    "/DMI_ENABLE_CUDA=1",
+    "/DMI_ENABLE_AUTODIFF=1",
+    "/ID:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\python\\mitsuba\\include",
+    "/ID:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\python\\drjit\\include",
+    "/ID:\\a\\imaginery-studio\\imaginery-studio\\runtime\\sources\\imaginery-bsplinecurve",
+    "/ID:\\a\\imaginery-studio\\imaginery-studio\\runtime\\sources\\imaginery-bsplinecurve\\nanobind\\include",
+    "/ID:\\a\\imaginery-studio\\imaginery-studio\\runtime\\sources\\imaginery-bsplinecurve\\robin-map\\include",
+    "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-cache\\native-curve\\imaginery_bsplinecurve.cpp",
+    "/FoD:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-cache\\native-curve\\",
+    "/link",
+    "/OUT:D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-cache\\native-curve\\imaginery_bsplinecurve.dll",
+    "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-cache\\native-curve\\mitsuba.lib",
+    "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\python\\drjit\\drjit-extra.lib",
+    "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\python\\drjit\\drjit-core.lib"
+  ],
+  "build_log": "native-curve-build.log",
+  "built_at_utc": "2026-11-19T16:23:16.728795+00:00",
+  "regression_tests_executed": false
+}
