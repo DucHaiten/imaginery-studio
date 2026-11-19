@@ -108,12 +108,16 @@ def main():
     os.environ.setdefault('IMAGINERY_RENDER_THREADS','2')
     from imaginery.runtime_paths import configure_runtime
     configure_runtime(runtime)
-    started=time.monotonic()
-    result=verify(args.work_dir,args.backend,args.device)
-    result['elapsed_seconds']=time.monotonic()-started
-    args.output.parent.mkdir(parents=True,exist_ok=True)
-    args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False),encoding='utf-8')
-    print(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False))
+    from imaginery.renderer import release_native_resources
+    try:
+        started=time.monotonic()
+        result=verify(args.work_dir,args.backend,args.device)
+        result['elapsed_seconds']=time.monotonic()-started
+        args.output.parent.mkdir(parents=True,exist_ok=True)
+        args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False),encoding='utf-8')
+        print(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False))
+    finally:
+        release_native_resources()
 
 
 if __name__=='__main__':main()

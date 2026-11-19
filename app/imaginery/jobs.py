@@ -5,19 +5,35 @@ from pathlib import Path
 from .store import atomic_json
 from .process_utils import process_group_options, terminate_process_tree
 
-def _cleanup_worker(holder):
+def _cleanup_worker(holder,graceful=False):
     process=holder[0];holder[0]=None
     if process is None:return
+    failure=None
     try:
-        if process.poll() is None:terminate_process_tree(process)
-        process.wait(timeout=3)
-    except (OSError,subprocess.TimeoutExpired):
+        if process.poll() is None:
+            if graceful:
+                # The caller owns render_lock, so this persistent worker is
+                # idle. EOF lets its product finally release native scenes.
+                if process.stdin:
+                    try:process.stdin.close()
+                    except (BrokenPipeError,OSError):pass
+                try:process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    failure='Idle native render worker did not close within 10 seconds'
+                    terminate_process_tree(process)
+            else:terminate_process_tree(process)
+        code=process.wait(timeout=3)
+        if graceful and code!=0 and failure is None:
+            failure='Native render worker exited with code '+str(code)+' during graceful close'
+    except (OSError,subprocess.TimeoutExpired) as exc:
+        if graceful:failure='Native render worker close failed: '+str(exc)
         try:process.kill();process.wait(timeout=2)
         except Exception:pass
     for stream in [process.stdin,process.stdout]:
         if stream:
             try:stream.close()
             except Exception:pass
+    if failure:raise RuntimeError(failure)
 
 class RenderManager:
     def __init__(self):
@@ -32,7 +48,7 @@ class RenderManager:
         acquired=self.render_lock.acquire(blocking=blocking)
         if not acquired:return False
         try:
-            _cleanup_worker(self._worker_holder);self._external_active=True
+            _cleanup_worker(self._worker_holder,graceful=True);self._external_active=True
             return True
         except Exception:
             self.render_lock.release();raise
@@ -87,7 +103,7 @@ class RenderManager:
             width=job['settings'].get('width',source.get('render',{}).get('width',960));height=job['settings'].get('height',source.get('render',{}).get('height',540))
             if key!=self._compiled_source_key or int(width)*int(height)>=8000000:
                 job['released_idle_cache_before_compile']=self._worker_holder[0] is not None
-                _cleanup_worker(self._worker_holder)
+                _cleanup_worker(self._worker_holder,graceful=True)
             self._compiled_source_key=key
             from .snapshot import prepare_snapshot
             def progress(event):job['progress']=event;self._notify(job)
@@ -158,7 +174,10 @@ class RenderManager:
     def close(self):
         for job in self.list_jobs():
             if job['status'] not in ['completed','completed_stale','failed','cancelled']:self.cancel(job['id'])
-        _cleanup_worker(self._worker_holder)
+        idle=self.render_lock.acquire(blocking=False)
+        try:_cleanup_worker(self._worker_holder,graceful=idle)
+        finally:
+            if idle:self.render_lock.release()
     def wait(self,jid,timeout=300):
         # Do not let a short-lived CLI exit between setting the terminal status
         # in memory and persisting it to job.json.

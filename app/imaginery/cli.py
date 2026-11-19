@@ -17,6 +17,7 @@ def main(argv=None):
     pick=sub.add_parser('pick');pick.add_argument('x',type=float);pick.add_argument('y',type=float);pick.add_argument('--job-id',default='latest')
     export=sub.add_parser('export');export.add_argument('format',choices=['glb','project','video']);export.add_argument('path');export.add_argument('--settings',default='{}')
     args=parser.parse_args(argv)
+    service=None
     try:
         if args.action=='devices':
             from .devices import device_report
@@ -45,5 +46,11 @@ def main(argv=None):
         return 1 if isinstance(result,dict) and result.get('status')=='failed' else 0
     except Exception as exc:
         print(json.dumps({'error':type(exc).__name__,'message':str(exc)},ensure_ascii=False),file=sys.stderr);return 1
+    finally:
+        try:
+            if service is not None:service.manager.close()
+        finally:
+            from .renderer import release_native_resources
+            release_native_resources()
 
 if __name__=='__main__':raise SystemExit(main())

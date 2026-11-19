@@ -52,5 +52,8 @@ def main(argv=None):
     try:
         result=execute_recipe(args.project,args.script,args.expected_revision,args.cancel_path);print(json.dumps(result,ensure_ascii=False));return 2 if result.get('status')=='cancelled' else 0
     except Exception as exc:print(json.dumps({'ok':False,'status':'failed','error':type(exc).__name__,'message':str(exc)},ensure_ascii=False));return 1
+    finally:
+        from .renderer import release_native_resources
+        release_native_resources()
 
 if __name__=='__main__':raise SystemExit(main())

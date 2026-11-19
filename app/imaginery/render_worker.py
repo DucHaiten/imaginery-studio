@@ -11,7 +11,7 @@ from pathlib import Path
 
 faulthandler.enable(file=sys.stderr,all_threads=True)
 
-from .renderer import render_snapshot, set_progress_callback
+from .renderer import render_snapshot, set_progress_callback, release_native_resources
 
 
 def emit(value):
@@ -29,7 +29,7 @@ def render_request(request):
         traceback.print_exc(file=sys.stderr)
         return {'status':'failed','error':str(exc),'error_type':type(exc).__name__}
 
-def main(argv=None):
+def _run(argv=None):
     parser = argparse.ArgumentParser(description="Imaginery native CPU/GPU render worker")
     parser.add_argument("--serve", action='store_true')
     parser.add_argument("--snapshot")
@@ -49,6 +49,14 @@ def main(argv=None):
     if not all([args.snapshot,args.project_dir,args.output_dir]):parser.error('--snapshot, --project-dir and --output-dir are required without --serve')
     result=render_request(vars(args));emit({'event':'result','result':result})
     return 2 if result['status']=='cancelled' else 1 if result['status']=='failed' else 0
+
+
+def main(argv=None):
+    try:
+        return _run(argv)
+    finally:
+        set_progress_callback(None)
+        release_native_resources()
 
 
 if __name__ == "__main__":

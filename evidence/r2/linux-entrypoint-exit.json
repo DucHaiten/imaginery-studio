@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "root": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/studio",
+  "work_dir": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check",
+  "scope": "Actual 32x24 CPU native renders through CLI, stdin-EOF worker and Qt main; explicit cleanup before interpreter finalization",
+  "gpu_hardware_revalidated": false,
+  "checks": {
+    "cli": {
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "pid": 6,
+      "timed_out": false,
+      "elapsed_seconds": 1.6764893979998305,
+      "stdout": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/cli.stdout.txt",
+      "stderr": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/cli.stderr.txt",
+      "lifecycle": {
+        "path": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/cli.lifecycle.jsonl",
+        "native_processes": 1,
+        "processes": [
+          {
+            "pid": 8,
+            "native_initialized": true,
+            "explicit_release_before_atexit": true,
+            "atexit_completed": true,
+            "events": [
+              "atexit.registered",
+              "release.begin",
+              "release.synchronized",
+              "release.scene_cache_cleared",
+              "release.garbage_collected",
+              "release.complete",
+              "atexit.begin",
+              "release.begin",
+              "release.synchronized",
+              "release.scene_cache_cleared",
+              "release.garbage_collected",
+              "release.complete",
+              "atexit.complete"
+            ],
+            "passed": true
+          },
+          {
+            "pid": 6,
+            "native_initialized": false,
+            "explicit_release_before_atexit": false,
+            "atexit_completed": false,
+            "events": [
+              "release.begin",
+              "release.no_runtime"
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "status": "passed",
+      "frame": {
+        "dimensions": [
+          32,
+          24
+        ],
+        "samples_per_pixel": 2,
+        "png": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/project/renders/render_65405450c0b6/frame.png",
+        "linear_exr": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/project/renders/render_65405450c0b6/linear.exr",
+        "backend": "mitsuba",
+        "variant": "llvm_ad_rgb",
+        "scene_cache_hit": false
+      },
+      "expected_native_pids": [
+        8
+      ]
+    },
+    "worker": {
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "pid": 46,
+      "timed_out": false,
+      "elapsed_seconds": 0.6683542800019495,
+      "stdout": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/worker.stdout.txt",
+      "stderr": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/worker.stderr.txt",
+      "lifecycle": {
+        "path": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/worker.lifecycle.jsonl",
+        "native_processes": 1,
+        "processes": [
+          {
+            "pid": 46,
+            "native_initialized": true,
+            "explicit_release_before_atexit": true,
+            "atexit_completed": true,
+            "events": [
+              "atexit.registered",
+              "release.begin",
+              "release.synchronized",
+              "release.scene_cache_cleared",
+              "release.garbage_collected",
+              "release.complete",
+              "atexit.begin",
+              "release.begin",
+              "release.synchronized",
+              "release.scene_cache_cleared",
+              "release.garbage_collected",
+              "release.complete",
+              "atexit.complete"
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "status": "passed",
+      "frames": [
+        {
+          "dimensions": [
+            32,
+            24
+          ],
+          "samples_per_pixel": 2,
+          "png": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/worker-frame-0/frame.png",
+          "linear_exr": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/worker-frame-0/linear.exr",
+          "backend": "mitsuba",
+          "variant": "llvm_ad_rgb",
+          "scene_cache_hit": false
+        },
+        {
+          "dimensions": [
+            32,
+            24
+          ],
+          "samples_per_pixel": 2,
+          "png": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/worker-frame-1/frame.png",
+          "linear_exr": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/worker-frame-1/linear.exr",
+          "backend": "mitsuba",
+          "variant": "llvm_ad_rgb",
+          "scene_cache_hit": true
+        }
+      ],
+      "normal_exit_trigger": "stdin EOF after both requests",
+      "expected_native_pids": [
+        46
+      ]
+    },
+    "ui": {
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "pid": 75,
+      "timed_out": false,
+      "elapsed_seconds": 1.854870902003313,
+      "stdout": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/ui.stdout.txt",
+      "stderr": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/ui.stderr.txt",
+      "lifecycle": {
+        "path": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/ui.lifecycle.jsonl",
+        "native_processes": 2,
+        "processes": [
+          {
+            "pid": 86,
+            "native_initialized": true,
+            "explicit_release_before_atexit": true,
+            "atexit_completed": true,
+            "events": [
+              "atexit.registered",
+              "release.begin",
+              "release.synchronized",
+              "release.scene_cache_cleared",
+              "release.garbage_collected",
+              "release.complete",
+              "atexit.begin",
+              "release.begin",
+              "release.synchronized",
+              "release.scene_cache_cleared",
+              "release.garbage_collected",
+              "release.complete",
+              "atexit.complete"
+            ],
+            "passed": true
+          },
+          {
+            "pid": 75,
+            "native_initialized": true,
+            "explicit_release_before_atexit": true,
+            "atexit_completed": true,
+            "events": [
+              "atexit.registered",
+              "release.begin",
+              "release.synchronized",
+              "release.scene_cache_cleared",
+              "release.garbage_collected",
+              "release.complete",
+              "atexit.begin",
+              "release.begin",
+              "release.synchronized",
+              "release.scene_cache_cleared",
+              "release.garbage_collected",
+              "release.complete",
+              "atexit.complete"
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "status": "passed",
+      "ui": {
+        "status": "passed",
+        "exit_method": "QApplication.exit(0), without window.close()",
+        "worker_frame": {
+          "dimensions": [
+            32,
+            24
+          ],
+          "samples_per_pixel": 2,
+          "png": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/project/renders/render_900dd8d012ca/frame.png",
+          "linear_exr": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/project/renders/render_900dd8d012ca/linear.exr",
+          "backend": "mitsuba",
+          "variant": "llvm_ad_rgb",
+          "scene_cache_hit": false
+        },
+        "worker_pid": 86,
+        "gui_process_frame": {
+          "dimensions": [
+            32,
+            24
+          ],
+          "samples_per_pixel": 2,
+          "png": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/ui-parent-native-frame/frame.png",
+          "linear_exr": "/workspace/scratch/88f8658824c9/diagnostics/r2-entrypoint-exit-1795115502/final-check/ui-parent-native-frame/linear.exr",
+          "backend": "mitsuba",
+          "variant": "llvm_ad_rgb",
+          "scene_cache_hit": false
+        },
+        "native_gui_pid": 75,
+        "main_exit_code": 0,
+        "window_shutdown_complete": true,
+        "manager_worker_released": true,
+        "worker_exit_code": 0
+      },
+      "expected_native_pids": [
+        75,
+        86
+      ]
+    }
+  },
+  "source_sha256": {
+    "renderer.py": "56c30b85e913066f4d09e0cd3c1056b88fe74d7b993fe62b9afebd43f033bee4",
+    "jobs.py": "fc2ebb8d06ef1653dc7aaa9c9f2f9021d921e82d47a76ff85032e68bc69702df",
+    "cli.py": "4cad6c30512698d2d09f66bdd584bf2e03851344a29cd559de230751a368f967",
+    "ui.py": "a252ba6fa3bf2cc36f8c5bc94d40472d92bcf792ba9b1f03f82288b84cccb104",
+    "render_worker.py": "64835c5ad3a2ed2df22fac8bc90368d2643ae835634eeb9fef16ad1cb9e338d6"
+  },
+  "verifier_sha256": "9afbf02f879fffff9c9724ba71fae5188f22d2c2a75d8179a1db2945b053256b",
+  "elapsed_seconds": 4.200947810000798
+}

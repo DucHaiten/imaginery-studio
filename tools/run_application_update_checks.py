@@ -57,6 +57,9 @@ def main():
     probe = root / "tools/verify_r2_runtime.py"
     if not probe.is_file():
         raise FileNotFoundError(probe)
+    entrypoint_probe = root / "tools/verify_application_exit.py"
+    if not entrypoint_probe.is_file():
+        raise FileNotFoundError(entrypoint_probe)
     started = time.monotonic()
     report = {"schema_version": 1, "status": "running", "platform": platform.platform(),
               "application_release": json.loads((root / "APPLICATION_RELEASE.json").read_text(encoding="utf-8")),
@@ -81,12 +84,25 @@ def main():
             print(completed.stderr[-20000:], flush=True)
         return completed
 
+    def lifecycle_order(label):
+        path = out / (label + ".lifecycle.jsonl")
+        events = [json.loads(line)["event"] for line in path.read_text(encoding="utf-8").splitlines()] if path.is_file() else []
+        first_atexit = events.index("atexit.begin") if "atexit.begin" in events else len(events)
+        return {"explicit_release_before_atexit": "release.complete" in events[:first_atexit],
+                "atexit_completed": "atexit.complete" in events}
+
     try:
         report["checks"]["runtime_before"] = verify_runtime(root)
         code = ("import sys;from pathlib import Path;root=Path(sys.argv[1]);"
                 "sys.path[:0]=[sys.argv[2],str(root/'runtime/python'),str(root/'app')];"
                 "from imaginery.runtime_paths import configure_runtime;configure_runtime(root);"
-                "import pytest;raise SystemExit(pytest.main(sys.argv[3:]))")
+                "import pytest\n"
+                "try:\n"
+                "    result = pytest.main(sys.argv[3:])\n"
+                "finally:\n"
+                "    from imaginery.renderer import release_native_resources\n"
+                "    release_native_resources()\n"
+                "raise SystemExit(result)")
         bootstrap = [str(python), "-I", "-B", "-X", "utf8", "-X", "faulthandler", "-c", code, str(root), str(deps)]
         attempts = []
         first_failure = None
@@ -97,16 +113,18 @@ def main():
             label = "targeted-tests" if index == 0 else "targeted-tests-" + str(index + 1)
             command = [*bootstrap, *map(str, tests), "-q", "--junitxml=" + str(out / (label + ".xml"))]
             completed = execute(command, label)
+            lifecycle = lifecycle_order(label)
             attempts.append({"attempt": index + 1, "exit_code": completed.returncode,
-                             "exit_hex": hex(completed.returncode & 0xFFFFFFFF)})
-            if completed.returncode and first_failure is None:
+                             "exit_hex": hex(completed.returncode & 0xFFFFFFFF), **lifecycle})
+            if (completed.returncode or not all(lifecycle.values())) and first_failure is None:
                 first_failure = completed
         completed = first_failure or completed
         report["checks"]["targeted_tests"] = {"exit_code": completed.returncode, "tests": TARGET_TESTS,
-                                              "clean_exit_runs_required": CLEAN_EXIT_RUNS, "attempts": attempts}
+                                              "clean_exit_runs_required": CLEAN_EXIT_RUNS, "attempts": attempts,
+                                              "lifecycle": "Explicit product native resource release before interpreter finalization"}
         failures = []
-        if completed.returncode:
-            failures.append("Targeted R2 test process did not exit successfully")
+        if first_failure is not None:
+            failures.append("Targeted R2 test process did not exit successfully with verified native lifecycle ordering")
             # A native exception after pytest's summary is still a failure.
             # Separate processes identify the responsible subsystem while
             # preserving the original combined-process failure as a gate.
@@ -118,35 +136,22 @@ def main():
                     isolated[test.name] = {"exit_code": result.returncode,
                                            "exit_hex": hex(result.returncode & 0xFFFFFFFF)}
                 report["checks"]["native_exit_diagnostics"] = isolated
-        cleanup = ("import pytest\nresult = pytest.main(sys.argv[3:])\n"
-                   "from imaginery import renderer as renderer_module\n"
-                   "renderer_module.release_native_resources()\n"
-                   "print('Explicit product native resource release completed', flush=True)\n"
-                   "raise SystemExit(result)")
-        cleanup_code = code.replace("import pytest;raise SystemExit(pytest.main(sys.argv[3:]))", cleanup)
-        cleanup_bootstrap = bootstrap.copy()
-        cleanup_bootstrap[cleanup_bootstrap.index("-c") + 1] = cleanup_code
-        release_attempts = []
-        for index in range(CLEAN_EXIT_RUNS):
-            label = "diagnostic-native-release-" + str(index + 1)
-            result = execute([*cleanup_bootstrap, *map(str, tests), "-q",
-                              "--junitxml=" + str(out / (label + ".xml"))], label)
-            release_attempts.append({"attempt": index + 1, "exit_code": result.returncode,
-                                     "exit_hex": hex(result.returncode & 0xFFFFFFFF)})
-        all_released = all(attempt["exit_code"] == 0 for attempt in release_attempts)
-        report["checks"]["explicit_native_release_diagnostic"] = {
-            "clean_exit_runs_required": CLEAN_EXIT_RUNS, "attempts": release_attempts,
-            "all_exited_successfully": all_released,
-            "scope": "Five explicit calls to the product native resource operation; original failure remains a release gate"}
-        if not all_released:
-            failures.append("Explicit product native resource release did not produce five clean process exits")
         command = [str(python), "-I", "-B", "-X", "utf8", "-X", "faulthandler", str(probe),
                    "--output", str(out / "native-r2.json"), "--work-dir", str(out / "native-r2-work")]
         completed = execute(command, "native-r2")
         native = json.loads((out / "native-r2.json").read_text(encoding="utf-8")) if (out / "native-r2.json").is_file() else {}
-        report["checks"]["native_r2"] = {"exit_code": completed.returncode, "report": native}
-        if completed.returncode or native.get("status") != "passed":
+        lifecycle = lifecycle_order("native-r2")
+        report["checks"]["native_r2"] = {"exit_code": completed.returncode, "report": native, **lifecycle}
+        if completed.returncode or native.get("status") != "passed" or not all(lifecycle.values()):
             failures.append("Native R2 guide/video process did not pass and exit successfully")
+        command = [str(python), "-I", "-B", "-X", "utf8", "-X", "faulthandler", str(entrypoint_probe),
+                   "--root", str(root), "--output", str(out / "native-entrypoints.json"),
+                   "--work-dir", str(out / "native-entrypoints-work")]
+        completed = execute(command, "native-entrypoints")
+        entrypoints = json.loads((out / "native-entrypoints.json").read_text(encoding="utf-8")) if (out / "native-entrypoints.json").is_file() else {}
+        report["checks"]["native_entrypoints"] = {"exit_code": completed.returncode, "report": entrypoints}
+        if completed.returncode or entrypoints.get("status") != "passed":
+            failures.append("Real CLI, persistent render worker or Qt main did not release native state and exit successfully")
         report["checks"]["runtime_after"] = verify_runtime(root)
         if failures:
             raise RuntimeError("; ".join(failures) + "; see retained stdout/stderr")

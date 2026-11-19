@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "Native public video verification main with explicit product cleanup and fallback atexit, followed by a normal Linux process exit",
+  "process_exit_code": 0,
+  "source_sha256": {
+    "app/imaginery/renderer.py": "56c30b85e913066f4d09e0cd3c1056b88fe74d7b993fe62b9afebd43f033bee4",
+    "app/imaginery/cli.py": "4cad6c30512698d2d09f66bdd584bf2e03851344a29cd559de230751a368f967",
+    "app/imaginery/render_worker.py": "64835c5ad3a2ed2df22fac8bc90368d2643ae835634eeb9fef16ad1cb9e338d6",
+    "app/imaginery/query_worker.py": "e5bc8bea37326a47d221b33f563199cf293c60534a11548bff981f4efcad28f9",
+    "app/imaginery/recipe_worker.py": "afbb2103db0947b165d62c551020ed2cde60fcd79273b32b696427a1bed48f23",
+    "app/imaginery/ui.py": "674c28ed62b457dcd9300ea56e7e456876860c8314fbbd1fc9b04f5acf77de74",
+    "launch.py": "5b7e0ef84c525d678620e3c13989c2535ec5037c356e5a8c9540b8422887f634",
+    "tools/verify_r2_runtime.py": "7843a3fc6b656d62c7721644eb759f3232b46218b5f6bb1587ba490c8e06578b",
+    "tools/render_r2_film.py": "b823260b7702fc503b0739cdc912c1eff94c715593a810c0804fcbc18e417dd2"
+  },
+  "explicit_release_before_atexit": true,
+  "lifecycle_trace_events": [
+    "atexit.registered",
+    "release.begin",
+    "release.synchronized",
+    "release.scene_cache_cleared",
+    "release.garbage_collected",
+    "release.complete",
+    "atexit.begin",
+    "release.begin",
+    "release.synchronized",
+    "release.scene_cache_cleared",
+    "release.garbage_collected",
+    "release.complete",
+    "atexit.complete"
+  ],
+  "baseline_mp4_sha256": "4c9210cc4c770e9d0384fe3328919f4fe431f17d69ff753bc79237978e577169",
+  "mp4_byte_identical": true,
+  "six_png_files_byte_identical": true,
+  "frames": [
+    {
+      "frame": 0,
+      "sha256": "7c62a2f03c8f6664b97c5d6241baa4cbb30792fcf6ca861f7ebcf76936d3989c"
+    },
+    {
+      "frame": 1,
+      "sha256": "67a823fc5b859bac435d2f48e1f8c1802bb0d06b2feb8111be31e85a4c408321"
+    },
+    {
+      "frame": 2,
+      "sha256": "327b1997701970ee4b9df79bb1e5dcb11705b4bc82ab1b81d9c0fad64eba98e0"
+    },
+    {
+      "frame": 3,
+      "sha256": "655492445663c45351c14c67b194667da346f00862c4dc682f99331b9f642301"
+    },
+    {
+      "frame": 4,
+      "sha256": "46b46740fe134586ffd33573804ac8bcc057560b7b0106cbef54c84e6c72a693"
+    },
+    {
+      "frame": 5,
+      "sha256": "50c2cf2563d0df120904dfd4cbb210202d69150069d63f81e6f827cd5fe95b15"
+    }
+  ],
+  "native_video": {
+    "status": "passed",
+    "app_version": "0.3.0",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "scope": "Actual native source motion, geometric guides, R2 reuse, cancel/checkpoint/resume, decoded MP4 RGB",
+    "r2_version": "imaginery-r2-numpy-1",
+    "r2_implementation_sha256": "0419e30ec5d0537ea2e9e0239352882a46ed45d4febf7579c54cb98eee1547ea",
+    "spatial_resolver": "OIDN after R2 geometric temporal accumulation; never fed into history",
+    "backend": {
+      "name": "Mitsuba",
+      "version": "3.9.1",
+      "drjit_version": "1.5.0",
+      "implementation_sha256": "56c30b85e913066f4d09e0cd3c1056b88fe74d7b993fe62b9afebd43f033bee4",
+      "variant": "llvm_ad_rgb",
+      "device": "CPU \u00b7 Mitsuba LLVM/Embree",
+      "backend": "mitsuba",
+      "device_type": "cpu",
+      "device_selection": {
+        "id": "mitsuba:cpu",
+        "backend": "mitsuba",
+        "device": "cpu",
+        "device_type": "cpu",
+        "device_index": null,
+        "variant": "llvm_ad_rgb",
+        "label": "CPU \u00b7 Mitsuba LLVM/Embree",
+        "name": "x86_64",
+        "vendor": "CPU",
+        "available": true,
+        "hardware_render_verified": true,
+        "requested_backend": "mitsuba",
+        "requested_device": "cpu",
+        "automatic_cpu_selection": false
+      },
+      "native_curve_backend": null,
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "thread_count": 2
+    },
+    "dimensions": [
+      128,
+      80
+    ],
+    "fps": 6,
+    "frames": 6,
+    "source_unchanged": true,
+    "cancelled_after": 3,
+    "resume_pixel_identical": true,
+    "accepted_history_pixels": [
+      7881,
+      7850,
+      7858,
+      7852,
+      7862,
+      7860
+    ],
+    "maximum_history_weight": 0.8750000596046448,
+    "decoded_frame_mae_255": [
+      1.7853515148162842,
+      1.7379882335662842,
+      1.7541015148162842,
+      1.752050757408142,
+      1.776953101158142,
+      1.7785807847976685
+    ],
+    "video": "/workspace/scratch/88f8658824c9/diagnostics/r2-product-exit-linux/render/resumed.mp4",
+    "sha256": "4c9210cc4c770e9d0384fe3328919f4fe431f17d69ff753bc79237978e577169",
+    "elapsed_seconds": 3.3898897850012872
+  },
+  "windows_validation": "separate Windows exact-source CI, not inferred from Linux"
+}

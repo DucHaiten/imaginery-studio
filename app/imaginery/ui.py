@@ -1312,11 +1312,15 @@ class StudioWindow(QMainWindow):
     def _finish_smoke(self):
         path=Path(self._smoke_path);path.parent.mkdir(parents=True,exist_ok=True);self.grab().save(str(path));result=self._smoke_result or {};path.with_suffix('.json').write_text(json.dumps({'screenshot':str(path),'job_id':result.get('id'),'job_status':result.get('status'),'frame_path':self.viewport.frame_path,'revision':self.store.source['revision'],'qt_platform':QApplication.platformName()},indent=2));QApplication.instance().exit(0 if result.get('status') in ['completed','completed_stale'] else 1)
 
-    def closeEvent(self,event):
+    def shutdown(self):
+        if getattr(self,'_shutdown_failure',None):raise RuntimeError(self._shutdown_failure)
+        if getattr(self,'_shutdown_complete',False):return
         self.poll_timer.stop();self.play_timer.stop();self.preview_timer.stop()
         for job in self.manager.list_jobs():
             if job['status'] not in TERMINAL:self.manager.cancel(job['id'])
-        self.manager.close()
+        failure=None
+        try:self.manager.close()
+        except Exception as exc:failure=exc
         for job in self.export_jobs.values():
             if job['status'] not in TERMINAL:
                 self.cancel_export(job['id']);process=job.get('_process')
@@ -1325,7 +1329,15 @@ class StudioWindow(QMainWindow):
                         try:process.wait(timeout=3)
                         except subprocess.TimeoutExpired:terminate_process_tree(process)
                     else:terminate_process_tree(process)
-        event.accept()
+        if failure is not None:
+            # A Qt closeEvent exception must remain visible when main's
+            # finally runs; it cannot turn a failed child exit into success.
+            self._shutdown_failure=str(failure)
+            raise failure
+        self._shutdown_complete=True
+
+    def closeEvent(self,event):
+        self.shutdown();event.accept()
 
 
 def main(argv=None):
@@ -1334,18 +1346,26 @@ def main(argv=None):
     parser.add_argument('--offscreen',action='store_true');parser.add_argument('--smoke',type=Path)
     parser.add_argument('--no-auto-render',action='store_true');args=parser.parse_args(argv)
     if args.offscreen or args.smoke:os.environ['QT_QPA_PLATFORM']='offscreen'
-    app=QApplication.instance() or QApplication([sys.argv[0]]);app.setApplicationName('Imaginery Studio');app.setOrganizationName('Imaginery');app.setStyle('Fusion')
-    for font in (ROOT/'assets/fonts').glob('DejaVuSans*.ttf'):QFontDatabase.addApplicationFont(str(font))
-    path=args.project.parent if args.project.is_file() else args.project
-    store=ProjectStore.open(path) if (path/'project.json').is_file() else ProjectStore.create(path,'Untitled scene')
-    window=StudioWindow(store,auto_render=not args.no_auto_render and not args.smoke);window.show()
-    if args.smoke:
-        window._smoke_path=args.smoke
-        if window.frame_record:
-            window._smoke_result=window.frame_record;QTimer.singleShot(150,window._finish_smoke)
-        else:QTimer.singleShot(100,lambda:window.render_scene('preview'))
-        QTimer.singleShot(240000,lambda:app.exit(2))
-    return app.exec()
+    window=None
+    try:
+        app=QApplication.instance() or QApplication([sys.argv[0]]);app.setApplicationName('Imaginery Studio');app.setOrganizationName('Imaginery');app.setStyle('Fusion')
+        for font in (ROOT/'assets/fonts').glob('DejaVuSans*.ttf'):QFontDatabase.addApplicationFont(str(font))
+        path=args.project.parent if args.project.is_file() else args.project
+        store=ProjectStore.open(path) if (path/'project.json').is_file() else ProjectStore.create(path,'Untitled scene')
+        window=StudioWindow(store,auto_render=not args.no_auto_render and not args.smoke);window.show()
+        if args.smoke:
+            window._smoke_path=args.smoke
+            if window.frame_record:
+                window._smoke_result=window.frame_record;QTimer.singleShot(150,window._finish_smoke)
+            else:QTimer.singleShot(100,lambda:window.render_scene('preview'))
+            QTimer.singleShot(240000,lambda:app.exit(2))
+        return app.exec()
+    finally:
+        try:
+            if window is not None:window.shutdown()
+        finally:
+            from .renderer import release_native_resources
+            release_native_resources()
 
 
 if __name__=='__main__':raise SystemExit(main())

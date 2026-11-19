@@ -19,6 +19,7 @@ on:
       - 'tools/prepare_windows_update_base.py'
       - 'tools/build_r2_filter.py'
       - 'tools/verify_r2_runtime.py'
+      - 'tools/verify_application_exit.py'
       - 'tests/test_temporal.py'
       - 'tests/test_motion_guides.py'
       - 'tests/test_video_r2.py'
@@ -119,6 +120,7 @@ jobs:
             app/imaginery/_r2_filter_windows.json
             build/application-validation/
             !build/application-validation/kernel-cache/**
+            !build/application-validation/**/kernel-cache/**
             !build/application-validation/native-r2-work/**/cache/**
           retention-days: 30
       - name: Attach the verified update to a draft v0.3.0 release

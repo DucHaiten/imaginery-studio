@@ -22,6 +22,7 @@ def run_native_query(request, project_dir, manager=None, timeout=180):
                 raise TimeoutError('Native query exceeded '+str(timeout)+' seconds')
     if not (folder/'result.json').is_file():raise RuntimeError('Native query exited '+str(code)+': '+(folder/'worker.log').read_text()[-3000:])
     result=json.loads((folder/'result.json').read_text())
+    if code!=0:raise RuntimeError('Native query exited '+str(code)+': '+result.get('error',(folder/'worker.log').read_text()[-3000:]))
     if not result.get('ok'):raise RuntimeError(result.get('error','Native query failed'))
     return result['result']
 
@@ -38,5 +39,8 @@ def main(argv=None):
         atomic_json(args.result,{'ok':True,'result':result});return 0
     except Exception as exc:
         atomic_json(args.result,{'ok':False,'error':type(exc).__name__+': '+str(exc)});return 1
+    finally:
+        from .renderer import release_native_resources
+        release_native_resources()
 
 if __name__=='__main__':raise SystemExit(main())

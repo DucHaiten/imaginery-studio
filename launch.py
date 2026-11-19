@@ -21,4 +21,8 @@ if __name__=='__main__':
         from imaginery.cli import main
     else:
         from imaginery.ui import main
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    finally:
+        from imaginery.renderer import release_native_resources
+        release_native_resources()

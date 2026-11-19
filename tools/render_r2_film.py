@@ -69,7 +69,7 @@ def main():
     from imaginery import __version__
     from imaginery.store import ProjectStore, atomic_json, digest
     from imaginery.video import export_video, _implementation_basis
-    from imaginery.renderer import set_progress_callback
+    from imaginery.renderer import set_progress_callback, release_native_resources
     project = args.project.resolve()
     source_file = (args.source or project/'project.json').resolve()
     source = (json.loads(source_file.read_text(encoding='utf-8')) if args.source
@@ -148,7 +148,9 @@ def main():
             state.update(status='failed',error=repr(exc),elapsed_seconds=time.monotonic()-started)
             atomic_json(state_path,state);emit('export_failed',error=repr(exc));raise
         finally:
-            set_progress_callback(None);faulthandler.disable()
+            set_progress_callback(None)
+            try:release_native_resources()
+            finally:faulthandler.disable()
 
 
 if __name__=='__main__':raise SystemExit(main())
