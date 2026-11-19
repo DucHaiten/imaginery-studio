@@ -63,6 +63,15 @@ PROFILE_DEFAULTS = {
 }
 
 
+def _trace_native_lifecycle(event):
+    """Optional per-process evidence for native teardown diagnosis only."""
+    target = os.environ.get("IMAGINERY_NATIVE_LIFECYCLE_TRACE")
+    if target:
+        with Path(target).open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps({"event": event, "pid": os.getpid(),
+                                     "thread": threading.get_ident()}) + "\n")
+
+
 def release_native_resources():
     """Release app-owned scene references while Mitsuba and Dr.Jit are alive.
 
@@ -71,14 +80,26 @@ def release_native_resources():
     returns unused allocations before those runtimes begin finalization.
     It is also safe to call between render jobs; later jobs rebuild the cache.
     """
+    _trace_native_lifecycle("release.begin")
     with _RENDER_LOCK:
         if _DR is None:
+            _trace_native_lifecycle("release.no_runtime")
             return
         _DR.sync_thread()
+        _trace_native_lifecycle("release.synchronized")
         _RENDER_CACHE.clear()
+        _trace_native_lifecycle("release.scene_cache_cleared")
         gc.collect()
+        _trace_native_lifecycle("release.garbage_collected")
         _DR.flush_malloc_cache()
         _DR.sync_thread()
+        _trace_native_lifecycle("release.complete")
+
+
+def _release_native_resources_at_exit():
+    _trace_native_lifecycle("atexit.begin")
+    release_native_resources()
+    _trace_native_lifecycle("atexit.complete")
 
 
 def _runtime(selection=None):
@@ -115,9 +136,10 @@ def _runtime(selection=None):
         # Register after importing/initializing native dependencies so LIFO
         # shutdown releases our owning scene references before their hooks.
         # Reposition the same hook after a newly initialized backend variant.
-        atexit.unregister(release_native_resources)
-        atexit.register(release_native_resources)
+        atexit.unregister(_release_native_resources_at_exit)
+        atexit.register(_release_native_resources_at_exit)
         _NATIVE_SHUTDOWN_REGISTERED = True
+        _trace_native_lifecycle("atexit.registered")
     return _MI, _DR
 
 

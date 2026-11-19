@@ -69,7 +69,8 @@ def main():
     if sys.platform.startswith("linux"):
         env["LD_LIBRARY_PATH"] = str(root / "runtime/lib") + (os.pathsep + env["LD_LIBRARY_PATH"] if env.get("LD_LIBRARY_PATH") else "")
     def execute(command, label):
-        completed = subprocess.run(command, cwd=root, env=env, capture_output=True, text=True,
+        process_env = dict(env, IMAGINERY_NATIVE_LIFECYCLE_TRACE=str(out / (label + ".lifecycle.jsonl")))
+        completed = subprocess.run(command, cwd=root, env=process_env, capture_output=True, text=True,
                                    encoding="utf-8", errors="replace", timeout=1200)
         (out / (label + ".stdout.txt")).write_text(completed.stdout, encoding="utf-8")
         (out / (label + ".stderr.txt")).write_text(completed.stderr, encoding="utf-8")
@@ -117,24 +118,28 @@ def main():
                     isolated[test.name] = {"exit_code": result.returncode,
                                            "exit_hex": hex(result.returncode & 0xFFFFFFFF)}
                 report["checks"]["native_exit_diagnostics"] = isolated
-                cleanup = ("import pytest, gc\nresult = pytest.main(sys.argv[3:])\n"
-                           "from imaginery import renderer as renderer_module\n"
-                           "if renderer_module._DR is not None:\n"
-                           "    renderer_module._DR.sync_thread()\n"
-                           "    renderer_module._RENDER_CACHE.clear()\n"
-                           "    gc.collect()\n"
-                           "    renderer_module._DR.flush_malloc_cache()\n"
-                           "    renderer_module._DR.sync_thread()\n"
-                           "print('Explicit native cache release completed', flush=True)\n"
-                           "raise SystemExit(result)")
-                cleanup_code = code.replace("import pytest;raise SystemExit(pytest.main(sys.argv[3:]))", cleanup)
-                cleanup_bootstrap = bootstrap.copy()
-                cleanup_bootstrap[cleanup_bootstrap.index("-c") + 1] = cleanup_code
-                result = execute([*cleanup_bootstrap, *map(str, tests), "-q",
-                                  "--junitxml=" + str(out / "diagnostic-native-release.xml")], "diagnostic-native-release")
-                report["checks"]["explicit_native_release_diagnostic"] = {
-                    "exit_code": result.returncode, "exit_hex": hex(result.returncode & 0xFFFFFFFF),
-                    "scope": "Diagnostic cache lifetime probe only; original failure remains a release gate"}
+        cleanup = ("import pytest\nresult = pytest.main(sys.argv[3:])\n"
+                   "from imaginery import renderer as renderer_module\n"
+                   "renderer_module.release_native_resources()\n"
+                   "print('Explicit product native resource release completed', flush=True)\n"
+                   "raise SystemExit(result)")
+        cleanup_code = code.replace("import pytest;raise SystemExit(pytest.main(sys.argv[3:]))", cleanup)
+        cleanup_bootstrap = bootstrap.copy()
+        cleanup_bootstrap[cleanup_bootstrap.index("-c") + 1] = cleanup_code
+        release_attempts = []
+        for index in range(CLEAN_EXIT_RUNS):
+            label = "diagnostic-native-release-" + str(index + 1)
+            result = execute([*cleanup_bootstrap, *map(str, tests), "-q",
+                              "--junitxml=" + str(out / (label + ".xml"))], label)
+            release_attempts.append({"attempt": index + 1, "exit_code": result.returncode,
+                                     "exit_hex": hex(result.returncode & 0xFFFFFFFF)})
+        all_released = all(attempt["exit_code"] == 0 for attempt in release_attempts)
+        report["checks"]["explicit_native_release_diagnostic"] = {
+            "clean_exit_runs_required": CLEAN_EXIT_RUNS, "attempts": release_attempts,
+            "all_exited_successfully": all_released,
+            "scope": "Five explicit calls to the product native resource operation; original failure remains a release gate"}
+        if not all_released:
+            failures.append("Explicit product native resource release did not produce five clean process exits")
         command = [str(python), "-I", "-B", "-X", "utf8", "-X", "faulthandler", str(probe),
                    "--output", str(out / "native-r2.json"), "--work-dir", str(out / "native-r2-work")]
         completed = execute(command, "native-r2")
