@@ -24,7 +24,7 @@ Payload chứa mã ứng dụng, helper R2 cục bộ, launcher, công cụ, tes
 
 Helper R2 có bản Linux .so và Windows .dll trong app/imaginery, cùng mã C++ và build receipt. Helper tăng tốc bộ lọc à-trous CPU tùy chọn trong ứng dụng; nó không thay renderer, OIDN hoặc driver. Khi helper không tương thích, cùng phép tính có đường NumPy dự phòng. Kết quả đối chiếu được ghi trong bộ kiểm temporal.
 
-UPDATE_MANIFEST.json ghi kích thước, mode và SHA256 của mọi file được cài. Trình cài kiểm toàn bộ payload cùng phiên bản dependency trước khi ghi, đối chiếu plugin native đang có, rồi sao lưu từng file bị thay. APPLICATION_RELEASE.json ghi phiên bản ứng dụng 0.3.0 và nguồn cập nhật. runtime/WINDOWS_BUILD.json hoặc manifest Linux vẫn là hồ sơ đúng của runtime 0.2.0 được tái sử dụng.
+UPDATE_MANIFEST.json ghi kích thước, mode và SHA256 của mọi file được cài. Trình cài kiểm toàn bộ payload cùng pin dependency riêng của runtime Windows hoặc Linux đã phát hành trước khi ghi, đối chiếu plugin native đang có, rồi sao lưu từng file bị thay. APPLICATION_RELEASE.json ghi phiên bản ứng dụng 0.3.0 và nguồn cập nhật. runtime/WINDOWS_BUILD.json hoặc manifest Linux vẫn là hồ sơ đúng của runtime 0.2.0 được tái sử dụng.
 
 ## Khôi phục bản trước
 

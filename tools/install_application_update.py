@@ -126,6 +126,19 @@ def validate_interpreter(root):
     return windows
 
 
+def validate_dependency_versions(manifest, versions, system):
+    """Validate the exact existing bundle for the selected operating system."""
+    platforms = manifest.get("runtime_dependencies_by_platform", {})
+    expected = platforms.get(system)
+    if not isinstance(expected, dict) or not expected:
+        raise RuntimeError("Package does not declare validated runtime pins for " + system)
+    for package, version in expected.items():
+        actual = versions.get(package.lower().replace("_", "-"))
+        if actual != version:
+            raise RuntimeError(f"Existing {system} runtime requires {package} {version}; found {actual}")
+    return dict(expected)
+
+
 def validate_base(root, manifest):
     windows = validate_interpreter(root)
     version = app_version(root)
@@ -138,9 +151,7 @@ def validate_base(root, manifest):
             raise RuntimeError("Existing runtime is incomplete: " + relative)
     versions = {d.metadata["Name"].lower().replace("_", "-"): d.version
                 for d in importlib.metadata.distributions(path=[str(root / "runtime/python")])}
-    for package, expected in manifest["runtime_dependencies"].items():
-        if versions.get(package.lower().replace("_", "-")) != expected:
-            raise RuntimeError(f"Existing runtime requires {package} {expected}; found {versions.get(package)}")
+    expected = validate_dependency_versions(manifest, versions, "Windows" if windows else "Linux")
     curve_path = root / "runtime/native/CURVE_PLUGIN.json"
     curve = json.loads(curve_path.read_text(encoding="utf-8"))
     binary = safe_path(root, curve["binary"], payload=False)
@@ -151,6 +162,7 @@ def validate_base(root, manifest):
         raise RuntimeError("Existing CPU/CUDA curve plugin does not match the v0.2 runtime manifest")
     identity = {"platform": platform.system(), "application_version_before": version,
                 "python": platform.python_version(), "runtime_dependencies": versions,
+                "validated_runtime_pins": expected,
                 "curve_manifest_sha256": sha256(curve_path), "curve_binary_sha256": sha256(binary)}
     if windows:
         build_path = root / "runtime/WINDOWS_BUILD.json"

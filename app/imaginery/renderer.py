@@ -7,6 +7,7 @@ not an implementation of a new path tracer or an OpenPBR conformance claim.
 """
 from __future__ import annotations
 
+import atexit
 import copy
 import functools
 import gc
@@ -48,6 +49,7 @@ _CURVE_BACKEND = None
 _CURVE_PLUGIN_TYPE = "imaginery_bsplinecurve"
 _RENDER_CACHE = {}
 _RENDER_LOCK = threading.RLock()
+_NATIVE_SHUTDOWN_REGISTERED = False
 AOV_CHANNELS = ["radiance.R", "radiance.G", "radiance.B", "depth.T",
                 "normal.X", "normal.Y", "normal.Z", "shape.I", "primitive.I",
                 "albedo.R", "albedo.G", "albedo.B"]
@@ -61,9 +63,28 @@ PROFILE_DEFAULTS = {
 }
 
 
+def release_native_resources():
+    """Release app-owned scene references while Mitsuba and Dr.Jit are alive.
+
+    The native runtimes retain their own shutdown hooks. This hook only
+    synchronizes completed work, releases our scene/cache ownership, and
+    returns unused allocations before those runtimes begin finalization.
+    It is also safe to call between render jobs; later jobs rebuild the cache.
+    """
+    with _RENDER_LOCK:
+        if _DR is None:
+            return
+        _DR.sync_thread()
+        _RENDER_CACHE.clear()
+        gc.collect()
+        _DR.flush_malloc_cache()
+        _DR.sync_thread()
+
+
 def _runtime(selection=None):
     global _MI, _DR, _RUNTIME_KEY, _ACTIVE_SELECTION
     global _TILE_SENSOR_TYPE, _TEXTURE_GAIN_TYPE, _METRIC_NORMAL_TYPE, _CURVE_BACKEND
+    global _NATIVE_SHUTDOWN_REGISTERED
     if _MI is None:
         try:
             import mitsuba as mi
@@ -74,7 +95,8 @@ def _runtime(selection=None):
     selected = selection or _ACTIVE_SELECTION or {"variant": "llvm_ad_rgb", "device_type": "cpu",
         "device_index": None, "label": "CPU · Mitsuba LLVM/Embree"}
     key = (selected["variant"], selected.get("device_index"))
-    if key != _RUNTIME_KEY:
+    runtime_changed = key != _RUNTIME_KEY
+    if runtime_changed:
         if _RUNTIME_KEY is not None:
             _DR.sync_thread()
             _RENDER_CACHE.clear()
@@ -89,6 +111,13 @@ def _runtime(selection=None):
     else:
         _DR.set_thread_count(max(1, int(os.environ.get("IMAGINERY_RENDER_THREADS", min(8, os.cpu_count() or 1)))))
     _ACTIVE_SELECTION = copy.deepcopy(selected)
+    if runtime_changed or not _NATIVE_SHUTDOWN_REGISTERED:
+        # Register after importing/initializing native dependencies so LIFO
+        # shutdown releases our owning scene references before their hooks.
+        # Reposition the same hook after a newly initialized backend variant.
+        atexit.unregister(release_native_resources)
+        atexit.register(release_native_resources)
+        _NATIVE_SHUTDOWN_REGISTERED = True
     return _MI, _DR
 
 

@@ -12,7 +12,8 @@ import subprocess
 import sys
 import time
 
-TARGET_TESTS = ["test_temporal.py", "test_motion_guides.py", "test_video_r2.py"]
+TARGET_TESTS = ["test_temporal.py", "test_motion_guides.py", "test_video_r2.py",
+                "test_application_update_dependencies.py"]
 CLEAN_EXIT_RUNS = 5
 
 

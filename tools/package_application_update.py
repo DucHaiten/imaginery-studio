@@ -24,6 +24,13 @@ def sha256(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def runtime_dependencies_by_platform(dependencies):
+    """Exact pins of the already shipped v0.2.0 bundles, not new installs."""
+    if dependencies.get("pycparser") != "3.12":
+        raise RuntimeError("The v0.2.0 Windows baseline requires pycparser 3.12")
+    return {"Windows": dict(dependencies), "Linux": dict(dependencies, pycparser="3.0")}
+
+
 def build(source, output, source_commit=None):
     from install_application_update import ALLOWED_ROOT, safe_path, app_version
     if app_version(source) != VERSION:
@@ -83,6 +90,7 @@ def build(source, output, source_commit=None):
                 "source_commit": source_commit, "application_payload_sha256": code_hash,
                 "compatible_application_versions": ["0.2.0", "0.3.0"],
                 "runtime_baseline": "0.2.0", "runtime_dependencies": dependencies,
+                "runtime_dependencies_by_platform": runtime_dependencies_by_platform(dependencies),
                 "runtime_files_replaced": 0, "project_and_asset_files_replaced": 0,
                 "files": files}
     (stage / "UPDATE_MANIFEST.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
