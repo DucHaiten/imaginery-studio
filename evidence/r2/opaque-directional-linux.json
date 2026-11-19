@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "Pinned Mitsuba directional-emitter bounds: native API parity, exact retained two-pose pelican linear RGB, unchanged transport-kernel hash across poses, focused portable regression tests",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "mitsuba": "3.9.1",
+  "drjit": "1.5.0",
+  "backend": "mitsuba",
+  "variant": "llvm_ad_rgb",
+  "physical_gpu_tested": false,
+  "upstream": {
+    "url": "https://github.com/mitsuba-renderer/mitsuba3/blob/v3.9.1/src/emitters/directional.cpp",
+    "git_blob": "e9a2d8a7eaa57a9bd5b07b1a0c9562bfc4a74d4e"
+  },
+  "adapter_sha256": "a92e231620dbe6b9459f4cfa3fda7cef6b295a2244e5b2d0276d10097db0476c",
+  "integrated_renderer_sha256": "16dde9844266f6718428d04f4e5d5c90cad8019b6d62f5305b042552d77798b2",
+  "implementation": "Native plugin supplies transform, irradiance, flags, PDFs, spectrum and exact set_scene bounds via a temporary probe; only bounding-center/radius storage is opaque. Probe is not retained. Explicit binding runs after the completed native scene is constructed.",
+  "diagnostic_resolution": [
+    32,
+    18
+  ],
+  "diagnostic_spp": 1,
+  "diagnostic_settings": {
+    "width": 32,
+    "height": 18,
+    "spp": 1,
+    "seed": 60218,
+    "max_depth": 10,
+    "integrator": "path",
+    "denoise": false,
+    "batch_spp": 1,
+    "tile_size": 32,
+    "aov": true,
+    "release_native_before_postprocess": false,
+    "backend": "mitsuba",
+    "device": "cpu"
+  },
+  "sample_ray_multiplication_order": "native wavelength weight * float32 pi * float32 radius squared",
+  "native_identity": "DirectionSample.emitter intentionally identifies the adapter scene emitter; all geometric/sample/radiometric fields are compared to the native emitter.",
+  "tests": {
+    "passed": true,
+    "tests": 4,
+    "seconds": 0.7812692579973373,
+    "test_sha256": "3b3d0e5ec01580e725517174af3e63fe2adad19bd1a14af734ebcd6f89fc5f8a",
+    "failures": [],
+    "errors": []
+  },
+  "poses": [
+    {
+      "snapshot": "/workspace/scratch/88f8658824c9/deliverables/r2_v0.3.0/Pelican_Bicycle_Imaginery_R2_3s-frames/render_000006/temporal_000/snapshot.json",
+      "snapshot_sha256": "cef541444120d86e079dce36446f2a840b4d1dddb3ae2efb08d56a18154e61ae",
+      "bound": {
+        "native_id": "source_light_0",
+        "version": 1,
+        "implementation_sha256": "a92e231620dbe6b9459f4cfa3fda7cef6b295a2244e5b2d0276d10097db0476c",
+        "source": "https://github.com/mitsuba-renderer/mitsuba3/blob/v3.9.1/src/emitters/directional.cpp",
+        "storage": "opaque native float32",
+        "bound": "exact native directional.set_scene result",
+        "center": [
+          10.0,
+          244.10000610351562,
+          0.18859422206878662
+        ],
+        "radius": 361.3797912597656,
+        "bbox_valid": true
+      },
+      "linear_rgb_sha256": "1b93945472f726d9e4d9e7ace0707a3aec0cef38816f695e740bc18ad9cbc50b",
+      "native_adapter_integrated_rgb_byte_identical": true,
+      "native_api_checks": [
+        {
+          "field": "sample_direction.p",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.n",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.uv",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.time",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.pdf",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.delta",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.d",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.dist",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.weight",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "virtual_sample_direction.p",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "pdf_direction",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "eval_direction",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "eval",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.0, 1.0).o",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.0, 1.0).d",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.0, 1.0).time",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.0, 1.0).wavelengths",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.0, 1.0).weight",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.5, 0.5).o",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.5, 0.5).d",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.5, 0.5).time",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.5, 0.5).wavelengths",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.5, 0.5).weight",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.13, 0.87).o",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.13, 0.87).d",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.13, 0.87).time",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.13, 0.87).wavelengths",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.13, 0.87).weight",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_position.weight",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        }
+      ],
+      "original_kernel_ir": [
+        {
+          "hash": "7456753eeca8d521f0d7bbccc8b8c04e",
+          "size": 576,
+          "operation_count": 49390,
+          "cache_hit": 0,
+          "cache_disk": 0,
+          "codegen_time": 17.788400650024414,
+          "backend_time": 5384.73388671875,
+          "execution_time": 2.904974937438965,
+          "ir_sha256": "37415a564b4ad5baabeb9ba9d08de95c721a275cc047fddaea6f65042702825a"
+        },
+        {
+          "hash": "02f1908148360918e2f5bfbdd9602ff3",
+          "size": 576,
+          "operation_count": 55404,
+          "cache_hit": 0,
+          "cache_disk": 0,
+          "codegen_time": 96.9010238647461,
+          "backend_time": 5933.1005859375,
+          "execution_time": 3.8562710285186768,
+          "ir_sha256": "6e2aa20d41bbbc456ff877f7c9b5fe9a5ebc183180f273551ebadc668019844e"
+        }
+      ],
+      "adapter_kernel_ir": [
+        {
+          "hash": "6a9fdbdba3f3e53c31dd101f55abc158",
+          "size": 576,
+          "operation_count": 49418,
+          "cache_hit": 0,
+          "cache_disk": 0,
+          "codegen_time": 23.535987854003906,
+          "backend_time": 5411.13916015625,
+          "execution_time": 4.914902210235596,
+          "ir_sha256": null
+        },
+        {
+          "hash": "99da44b5e98e1ee2ddf4422a51c09b13",
+          "size": 576,
+          "operation_count": 55432,
+          "cache_hit": 0,
+          "cache_disk": 0,
+          "codegen_time": 55.824161529541016,
+          "backend_time": 6174.21630859375,
+          "execution_time": 13.598223686218262,
+          "ir_sha256": "a80a6825ebbb90b776a5c3a8a791577ac773445b747420192799f000d25658a3"
+        }
+      ],
+      "integrated_kernel_ir": [
+        {
+          "hash": "6a9fdbdba3f3e53c31dd101f55abc158",
+          "size": 576,
+          "operation_count": 49418,
+          "cache_hit": 1,
+          "cache_disk": 1,
+          "codegen_time": 17.282278060913086,
+          "backend_time": 0.0,
+          "execution_time": 5.2459611892700195,
+          "ir_sha256": null
+        },
+        {
+          "hash": "99da44b5e98e1ee2ddf4422a51c09b13",
+          "size": 576,
+          "operation_count": 55432,
+          "cache_hit": 1,
+          "cache_disk": 1,
+          "codegen_time": 31.997486114501953,
+          "backend_time": 0.0,
+          "execution_time": 1.4647430181503296,
+          "ir_sha256": "a80a6825ebbb90b776a5c3a8a791577ac773445b747420192799f000d25658a3"
+        }
+      ],
+      "report_sources": [
+        "/workspace/scratch/88f8658824c9/diagnostics/r2-pelican-two-pose-ir-a1/report.json",
+        "/workspace/scratch/88f8658824c9/diagnostics/opaque-directional-native-a1/report.json",
+        "/workspace/scratch/88f8658824c9/diagnostics/opaque-directional-adapter-a2/report.json",
+        "/workspace/scratch/88f8658824c9/diagnostics/opaque-directional-integrated-a1/report.json"
+      ]
+    },
+    {
+      "snapshot": "/workspace/scratch/88f8658824c9/deliverables/r2_v0.3.0/Pelican_Bicycle_Imaginery_R2_3s-frames/render_000006/temporal_001/snapshot.json",
+      "snapshot_sha256": "34fbb1d43c204da6d823320884a752164b196fb7895ba52a8a2ce989b8019715",
+      "bound": {
+        "native_id": "source_light_0",
+        "version": 1,
+        "implementation_sha256": "a92e231620dbe6b9459f4cfa3fda7cef6b295a2244e5b2d0276d10097db0476c",
+        "source": "https://github.com/mitsuba-renderer/mitsuba3/blob/v3.9.1/src/emitters/directional.cpp",
+        "storage": "opaque native float32",
+        "bound": "exact native directional.set_scene result",
+        "center": [
+          10.0,
+          244.10000610351562,
+          0.18849551677703857
+        ],
+        "radius": 361.3797912597656,
+        "bbox_valid": true
+      },
+      "linear_rgb_sha256": "ed472418d2e0d63f0f33c535488ed78d744587c6fb964de1379496ae358465fc",
+      "native_adapter_integrated_rgb_byte_identical": true,
+      "native_api_checks": [
+        {
+          "field": "sample_direction.p",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.n",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.uv",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.time",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.pdf",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.delta",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.d",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.dist",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_direction.weight",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "virtual_sample_direction.p",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "pdf_direction",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "eval_direction",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "eval",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.0, 1.0).o",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.0, 1.0).d",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.0, 1.0).time",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.0, 1.0).wavelengths",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.0, 1.0).weight",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.5, 0.5).o",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.5, 0.5).d",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.5, 0.5).time",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.5, 0.5).wavelengths",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.5, 0.5).weight",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.13, 0.87).o",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.13, 0.87).d",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.13, 0.87).time",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.13, 0.87).wavelengths",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_ray.(0.13, 0.87).weight",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "field": "sample_position.weight",
+          "bit_equal": true,
+          "max_abs_error": 0.0
+        }
+      ],
+      "original_kernel_ir": [
+        {
+          "hash": "aa5b5558335eacbdedb8f658a210c8b3",
+          "size": 576,
+          "operation_count": 49390,
+          "cache_hit": 0,
+          "cache_disk": 0,
+          "codegen_time": 24.408842086791992,
+          "backend_time": 5378.60546875,
+          "execution_time": 1.0820499658584595,
+          "ir_sha256": "c599a3ef968689b3bdd980fa6653d9eb85c1b03ad48998c86d628cabfafaf6c5"
+        },
+        {
+          "hash": "ca1751121ae7f027832f5158883b0da5",
+          "size": 576,
+          "operation_count": 55404,
+          "cache_hit": 0,
+          "cache_disk": 0,
+          "codegen_time": 90.12775421142578,
+          "backend_time": 6090.25927734375,
+          "execution_time": 2.255415916442871,
+          "ir_sha256": "0a5bcb0c702f9a0f226658824f793a86b8c2212162191df9f9ab231908155c34"
+        }
+      ],
+      "adapter_kernel_ir": [
+        {
+          "hash": "6a9fdbdba3f3e53c31dd101f55abc158",
+          "size": 576,
+          "operation_count": 49418,
+          "cache_hit": 1,
+          "cache_disk": 0,
+          "codegen_time": 41.056251525878906,
+          "backend_time": 0.0,
+          "execution_time": 3.617856979370117,
+          "ir_sha256": null
+        },
+        {
+          "hash": "99da44b5e98e1ee2ddf4422a51c09b13",
+          "size": 576,
+          "operation_count": 55432,
+          "cache_hit": 1,
+          "cache_disk": 0,
+          "codegen_time": 26.456689834594727,
+          "backend_time": 0.0,
+          "execution_time": 1.5382219552993774,
+          "ir_sha256": "a80a6825ebbb90b776a5c3a8a791577ac773445b747420192799f000d25658a3"
+        }
+      ],
+      "integrated_kernel_ir": [
+        {
+          "hash": "6a9fdbdba3f3e53c31dd101f55abc158",
+          "size": 576,
+          "operation_count": 49418,
+          "cache_hit": 1,
+          "cache_disk": 0,
+          "codegen_time": 20.501178741455078,
+          "backend_time": 0.0,
+          "execution_time": 1.6738580465316772,
+          "ir_sha256": null
+        },
+        {
+          "hash": "99da44b5e98e1ee2ddf4422a51c09b13",
+          "size": 576,
+          "operation_count": 55432,
+          "cache_hit": 1,
+          "cache_disk": 0,
+          "codegen_time": 24.588912963867188,
+          "backend_time": 0.0,
+          "execution_time": 1.7566649913787842,
+          "ir_sha256": "a80a6825ebbb90b776a5c3a8a791577ac773445b747420192799f000d25658a3"
+        }
+      ],
+      "report_sources": [
+        "/workspace/scratch/88f8658824c9/diagnostics/r2-pelican-two-pose-ir-a1/report.json",
+        "/workspace/scratch/88f8658824c9/diagnostics/opaque-directional-native-a1/report.json",
+        "/workspace/scratch/88f8658824c9/diagnostics/opaque-directional-adapter-a2/report.json",
+        "/workspace/scratch/88f8658824c9/diagnostics/opaque-directional-integrated-a1/report.json"
+      ]
+    }
+  ],
+  "kernel_result": {
+    "same_two_transport_kernel_hashes_across_exact_poses": true,
+    "second_pose_both_cache_hits": true,
+    "second_pose_native_backend_compilation_ms": 0.0,
+    "first_adapter_pose_native_backend_compilation_ms": 11585.35546875,
+    "performance_scope": "The native baseline replay already hit its disk cache. The measured result is elimination of new-pose compilation, not a claimed whole-film speedup. Full-resolution production timing is separate."
+  },
+  "authored_snapshot_modified": false,
+  "native_adapter_comparison_settings_identical": true
+}

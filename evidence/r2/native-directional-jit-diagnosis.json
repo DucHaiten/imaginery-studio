@@ -1,0 +1,108 @@
+{
+  "status": "concrete literal specialization identified; no application edit",
+  "runtime": {
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "variant": "llvm_ad_rgb",
+    "renderer_sha256": "e4ff38502b93eaf31ae15f774ef1880414b8a514ae4a26380204e4cef927d068",
+    "drjit_core_sha256": "2f5f713cfdb816c3a70baa449afc1474cb578d4fa2f8871912e27a91c6efc8eb"
+  },
+  "native_source": "https://raw.githubusercontent.com/mitsuba-renderer/mitsuba3/v3.9.1/src/emitters/directional.cpp",
+  "drjit_core_pin": "3b96411288b9938889045308654ba37d4ef24b71",
+  "diagnostic_dimensions": [
+    32,
+    18
+  ],
+  "spp": 1,
+  "shape_count": 133,
+  "cause": "Native directional emitter stores current scene bounding sphere as scalar literals; a moving geometry bound changes center Z and specializes Emitter::sample_direction plus the whole path kernel.",
+  "center_z_metres": [
+    0.18859422206878662,
+    0.18849551677703857
+  ],
+  "remaining_center_xy_metres": [
+    10.0,
+    244.10000610351562
+  ],
+  "inflated_radius_metres": 361.3797912597656,
+  "comparison": [
+    {
+      "operation_count": 49390,
+      "functions_per_pose": [
+        53,
+        53
+      ],
+      "identical_functions": 52,
+      "changed_functions": [
+        1,
+        1
+      ],
+      "changed_function_diff": "--- \n+++ \n@@ -24,7 +24,7 @@\n     %f9_1 = insertelement <16 x float> undef, float 0x40769613a0000000, i32 0\n     %f9 = shufflevector <16 x float> %f9_1, <16 x float> undef, <16 x i32> zeroinitializer\n     %f10 = bitcast <16 x float> %in_4 to <16 x float>\n-    %f11_1 = insertelement <16 x float> undef, float 0x3fc823db00000000, i32 0\n+    %f11_1 = insertelement <16 x float> undef, float 0x3fc8209f00000000, i32 0\n     %f11 = shufflevector <16 x float> %f11_1, <16 x float> undef, <16 x i32> zeroinitializer\n     %f12 = fsub <16 x float> %f10, %f11\n     %f13 = bitcast <16 x float> %in_3 to <16 x float>\n",
+      "backend_compile_ms": [
+        5384.73388671875,
+        5378.60546875
+      ],
+      "execution_ms": [
+        2.904974937438965,
+        1.0820499658584595
+      ]
+    },
+    {
+      "operation_count": 55404,
+      "functions_per_pose": [
+        79,
+        79
+      ],
+      "identical_functions": 78,
+      "changed_functions": [
+        1,
+        1
+      ],
+      "changed_function_diff": "--- \n+++ \n@@ -24,7 +24,7 @@\n     %f9_1 = insertelement <16 x float> undef, float 0x40769613a0000000, i32 0\n     %f9 = shufflevector <16 x float> %f9_1, <16 x float> undef, <16 x i32> zeroinitializer\n     %f10 = bitcast <16 x float> %in_4 to <16 x float>\n-    %f11_1 = insertelement <16 x float> undef, float 0x3fc823db00000000, i32 0\n+    %f11_1 = insertelement <16 x float> undef, float 0x3fc8209f00000000, i32 0\n     %f11 = shufflevector <16 x float> %f11_1, <16 x float> undef, <16 x i32> zeroinitializer\n     %f12 = fsub <16 x float> %f10, %f11\n     %f13 = bitcast <16 x float> %in_3 to <16 x float>\n",
+      "backend_compile_ms": [
+        5933.1005859375,
+        6090.25927734375
+      ],
+      "execution_ms": [
+        3.8562710285186768,
+        2.255415916442871
+      ]
+    }
+  ],
+  "candidate": "Preserve all native directional-emitter formulas and exact bounding sphere values, with center/radius stored as opaque JIT data; requires parity verification before integration.",
+  "excluded_guess": "Mitsuba already makes primitive shape transforms and sphere center/radius opaque; no runtime LLVM optimization-level control found in pinned core.",
+  "measurement_scope": "Compile cause measured on two actual adjacent shutter snapshots; speedup not measured until candidate exists.",
+  "primary_source_attribution": [
+    {
+      "project": "Mitsuba 3",
+      "version": "3.9.1",
+      "file": "src/emitters/directional.cpp",
+      "url": "https://github.com/mitsuba-renderer/mitsuba3/blob/v3.9.1/src/emitters/directional.cpp",
+      "relevant_members": [
+        "DirectionalEmitter::set_scene",
+        "DirectionalEmitter::sample_direction",
+        "ScalarBoundingSphere3f m_bsphere"
+      ],
+      "relationship": "Unmodified upstream emitter supplies the scalar scene-bound literals identified in the captured IR."
+    },
+    {
+      "project": "Dr.Jit",
+      "version": "1.5.0",
+      "file": "src/python/history.cpp",
+      "url": "https://github.com/mitsuba-renderer/drjit/blob/v1.5.0/src/python/history.cpp",
+      "relationship": "Pinned KernelHistory binding supplies operation_count and StringIO ir captures."
+    },
+    {
+      "project": "drjit-core",
+      "commit": "3b96411288b9938889045308654ba37d4ef24b71",
+      "url": "https://github.com/mitsuba-renderer/drjit-core/tree/3b96411288b9938889045308654ba37d4ef24b71",
+      "files": [
+        "src/llvm_core.cpp",
+        "src/llvm_orcv2.cpp",
+        "src/llvm_mcjit.cpp"
+      ],
+      "relationship": "Pinned LLVM compilation uses the O2 pass pipeline and aggressive backend optimization."
+    }
+  ],
+  "original_diagnosis_sha256": "78682568588b007d21fd06bca7bea3a23940b853e4c044e440883e7a0993cbf7"
+}

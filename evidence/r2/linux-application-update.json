@@ -1,0 +1,461 @@
+{
+  "status": "passed",
+  "scope": "Linux application-only install, offscreen Qt control persistence, export-request routing, relocation and normal exit; no film render or GPU hardware test",
+  "package_status": "candidate; Windows shutdown qualification is a separate unresolved release gate",
+  "archive": "/workspace/scratch/88f8658824c9/github-publish/r2-release/ci-run5/extracted/dist/Imaginery_Studio_Application_Update_v0.3.0.zip",
+  "archive_sha256": "465248aa2572bb90d2355598968e68252957ec3b073b00d12469e24ec73b2e8c",
+  "archive_bytes": 808900,
+  "source_commit": "c42634411d953d6da1cde6242370703e4ae50e68",
+  "application_payload_sha256": "de53efbd28f427dafaf558f4c2c4efc37bb9e494e14395974c6fb359d489c86d",
+  "checks": {
+    "installer-check": {
+      "status": "ready",
+      "version": "0.3.0",
+      "runtime": {
+        "platform": "Linux",
+        "application_version_before": "0.3.0",
+        "python": "3.12.14",
+        "runtime_dependencies": {
+          "numpy": "2.5.5",
+          "mitsuba": "3.9.1",
+          "trimesh": "4.8.3",
+          "drjit": "1.5.0",
+          "pyoidn": "2.5.1.0",
+          "wrapt": "2.5.2",
+          "pyluxcore": "2.11.2",
+          "mypy-extensions": "1.2.0",
+          "typing-extensions": "4.16.0",
+          "pygltflib": "1.16.5",
+          "typing-inspect": "0.9.0",
+          "pytest": "8.4.2",
+          "pygments": "2.21.0",
+          "nvidia-cuda-nvrtc-cu12": "12.8.93",
+          "marshmallow": "3.26.2",
+          "pillow": "12.0.0",
+          "cffi": "2.1.1",
+          "scipy": "1.17.0",
+          "packaging": "26.3",
+          "dataclasses-json": "0.6.7",
+          "cython": "3.3.1",
+          "shiboken6": "6.10.1",
+          "deprecated": "3.0.1",
+          "pluggy": "1.7.0",
+          "python-fcl": "0.7.0.8",
+          "pyside6-essentials": "6.10.1",
+          "pycparser": "3.0",
+          "iniconfig": "2.3.1"
+        },
+        "validated_runtime_pins": {
+          "mitsuba": "3.9.1",
+          "drjit": "1.5.0",
+          "numpy": "2.5.5",
+          "pillow": "12.0.0",
+          "pyside6-essentials": "6.10.1",
+          "shiboken6": "6.10.1",
+          "python-fcl": "0.7.0.8",
+          "trimesh": "4.8.3",
+          "scipy": "1.17.0",
+          "pygltflib": "1.16.5",
+          "pyoidn": "2.5.1.0",
+          "pyluxcore": "2.11.2",
+          "nvidia-cuda-nvrtc-cu12": "12.8.93",
+          "cython": "3.3.1",
+          "cffi": "2.1.1",
+          "pycparser": "3.0",
+          "dataclasses-json": "0.6.7",
+          "deprecated": "3.0.1",
+          "marshmallow": "3.26.2",
+          "typing-inspect": "0.9.0",
+          "mypy-extensions": "1.2.0",
+          "packaging": "26.3",
+          "typing-extensions": "4.16.0",
+          "wrapt": "2.5.2"
+        },
+        "curve_manifest_sha256": "bd39bf86e44532d39aeb482650c3b6d78c02988002ddafab03de3d68473e159b",
+        "curve_binary_sha256": "2193ce8db096c22bf65549da4de472d39eb0ae9cf7cf1fa705e806273213e372"
+      },
+      "files": 129,
+      "files_changed": 0
+    },
+    "installer-apply": {
+      "status": "installed",
+      "version": "0.3.0",
+      "files": 129,
+      "receipt": "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/.imaginery-app-updates/backups/0.3.0-20261119T184414Z-a42a5624/receipt.json",
+      "runtime_files_replaced": 0,
+      "project_and_asset_files_replaced": 0
+    },
+    "installed_payload": {
+      "files": 129,
+      "all_hashes_match": true
+    },
+    "ui_write": {
+      "status": "passed",
+      "phase": "write",
+      "application_version": "0.3.0",
+      "qt_platform": "offscreen",
+      "root": "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test",
+      "project": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/temporary-project",
+      "python_executable": "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/cpython/bin/python3.12",
+      "python_prefix": "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/cpython",
+      "ui_module": "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/app/imaginery/ui.py",
+      "ui_source_sha256": "62157149d56b3da60479be4ccf6804df871cc7638421db71d155ffa1a574031b",
+      "native_render_executed": false,
+      "checks": {
+        "visible_choices": [
+          [
+            "R2 temporal stability",
+            "r2"
+          ],
+          [
+            "OIDN per frame",
+            "oidn"
+          ],
+          [
+            "Raw native samples",
+            "off"
+          ]
+        ],
+        "new_project_defaults": {
+          "reconstruction": "r2",
+          "shutter_samples": 4,
+          "warmup_frames": 4
+        },
+        "saved_via_real_button_and_reread_json": [
+          {
+            "mode": "oidn",
+            "source_revision": 1
+          },
+          {
+            "mode": "off",
+            "source_revision": 2
+          },
+          {
+            "mode": "r2",
+            "source_revision": 3
+          }
+        ],
+        "camera_shutter_saved_seconds": 0.0125,
+        "controls_visible_after_scroll": {
+          "videoReconstruction": {
+            "visible": true,
+            "width": 233,
+            "height": 28
+          },
+          "videoTemporalSamples": {
+            "visible": true,
+            "width": 233,
+            "height": 31
+          },
+          "videoWarmupFrames": {
+            "visible": true,
+            "width": 233,
+            "height": 31
+          },
+          "saveOutputSettings": {
+            "visible": true,
+            "width": 427,
+            "height": 30
+          }
+        },
+        "native_helper": {
+          "available": true,
+          "name": "C++ CPU row-parallel",
+          "abi": 1,
+          "source_sha256": "76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2",
+          "library_sha256": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+          "authorship": "Original Imaginery implementation; no third-party kernel source"
+        },
+        "native_library_path": "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/lib",
+        "device_discovery_completed": true,
+        "device_summary": "2 available native devices. Apply settings to save the selection.",
+        "source_file_sha256": "b7e82cc6efc81409afa5d4a806ea85ea93a52bc6a2ce77e0410cf9796b14560c",
+        "window_closed": true
+      },
+      "screenshot": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/write-ui.png",
+      "inspector_width": 458,
+      "window_dimensions": [
+        1600,
+        980
+      ],
+      "seconds": 0.5908485839972855
+    },
+    "ui_reopen": {
+      "status": "passed",
+      "phase": "reopen",
+      "application_version": "0.3.0",
+      "qt_platform": "offscreen",
+      "root": "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test",
+      "project": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/temporary-project",
+      "python_executable": "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/cpython/bin/python3.12",
+      "python_prefix": "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/cpython",
+      "ui_module": "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/app/imaginery/ui.py",
+      "ui_source_sha256": "62157149d56b3da60479be4ccf6804df871cc7638421db71d155ffa1a574031b",
+      "native_render_executed": false,
+      "checks": {
+        "visible_choices": [
+          [
+            "R2 temporal stability",
+            "r2"
+          ],
+          [
+            "OIDN per frame",
+            "oidn"
+          ],
+          [
+            "Raw native samples",
+            "off"
+          ]
+        ],
+        "fresh_process_restored_controls": {
+          "video_width": 64,
+          "video_height": 48,
+          "video_spp": 12,
+          "fps": 24,
+          "duration": 0.25,
+          "video_reconstruction": "r2",
+          "video_temporal_samples": 6,
+          "video_warmup_frames": 7,
+          "shutter_seconds": 0.0125
+        },
+        "export_menu_request_at_worker_boundary": {
+          "name": "export.video",
+          "args": {
+            "path": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/dispatch-only.mp4",
+            "settings": {
+              "backend": "mitsuba",
+              "device": "cpu",
+              "denoise": false,
+              "integrator": "path",
+              "max_depth": 12,
+              "batch_spp": 8,
+              "tile_size": 512,
+              "width": 64,
+              "height": 48,
+              "spp": 12,
+              "fps": 24,
+              "duration": 0.25,
+              "reconstruction": "r2",
+              "temporal_samples": 6,
+              "warmup_frames": 7
+            }
+          }
+        },
+        "export_dispatch_scope": "Actual menu action and persisted controls; file dialog and worker dispatch captured; no film render launched",
+        "controls_visible_after_scroll": {
+          "videoReconstruction": {
+            "visible": true,
+            "width": 233,
+            "height": 28
+          },
+          "videoTemporalSamples": {
+            "visible": true,
+            "width": 233,
+            "height": 31
+          },
+          "videoWarmupFrames": {
+            "visible": true,
+            "width": 233,
+            "height": 31
+          },
+          "saveOutputSettings": {
+            "visible": true,
+            "width": 427,
+            "height": 30
+          }
+        },
+        "native_helper": {
+          "available": true,
+          "name": "C++ CPU row-parallel",
+          "abi": 1,
+          "source_sha256": "76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2",
+          "library_sha256": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+          "authorship": "Original Imaginery implementation; no third-party kernel source"
+        },
+        "native_library_path": "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/lib",
+        "device_discovery_completed": true,
+        "device_summary": "2 available native devices. Apply settings to save the selection.",
+        "source_file_sha256": "b7e82cc6efc81409afa5d4a806ea85ea93a52bc6a2ce77e0410cf9796b14560c",
+        "window_closed": true
+      },
+      "screenshot": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/reopen-ui.png",
+      "inspector_width": 458,
+      "window_dimensions": [
+        1600,
+        980
+      ],
+      "seconds": 0.46003211400238797
+    },
+    "ui_relocated": {
+      "status": "passed",
+      "phase": "relocated",
+      "application_version": "0.3.0",
+      "qt_platform": "offscreen",
+      "root": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/relocated/Imaginery Studio kiểm tra",
+      "project": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/temporary-project",
+      "python_executable": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/relocated/Imaginery Studio kiểm tra/runtime/cpython/bin/python3.12",
+      "python_prefix": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/relocated/Imaginery Studio kiểm tra/runtime/cpython",
+      "ui_module": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/relocated/Imaginery Studio kiểm tra/app/imaginery/ui.py",
+      "ui_source_sha256": "62157149d56b3da60479be4ccf6804df871cc7638421db71d155ffa1a574031b",
+      "native_render_executed": false,
+      "checks": {
+        "visible_choices": [
+          [
+            "R2 temporal stability",
+            "r2"
+          ],
+          [
+            "OIDN per frame",
+            "oidn"
+          ],
+          [
+            "Raw native samples",
+            "off"
+          ]
+        ],
+        "fresh_process_restored_controls": {
+          "video_width": 64,
+          "video_height": 48,
+          "video_spp": 12,
+          "fps": 24,
+          "duration": 0.25,
+          "video_reconstruction": "r2",
+          "video_temporal_samples": 6,
+          "video_warmup_frames": 7,
+          "shutter_seconds": 0.0125
+        },
+        "export_menu_request_at_worker_boundary": {
+          "name": "export.video",
+          "args": {
+            "path": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/dispatch-only.mp4",
+            "settings": {
+              "backend": "mitsuba",
+              "device": "cpu",
+              "denoise": false,
+              "integrator": "path",
+              "max_depth": 12,
+              "batch_spp": 8,
+              "tile_size": 512,
+              "width": 64,
+              "height": 48,
+              "spp": 12,
+              "fps": 24,
+              "duration": 0.25,
+              "reconstruction": "r2",
+              "temporal_samples": 6,
+              "warmup_frames": 7
+            }
+          }
+        },
+        "export_dispatch_scope": "Actual menu action and persisted controls; file dialog and worker dispatch captured; no film render launched",
+        "controls_visible_after_scroll": {
+          "videoReconstruction": {
+            "visible": true,
+            "width": 233,
+            "height": 28
+          },
+          "videoTemporalSamples": {
+            "visible": true,
+            "width": 233,
+            "height": 31
+          },
+          "videoWarmupFrames": {
+            "visible": true,
+            "width": 233,
+            "height": 31
+          },
+          "saveOutputSettings": {
+            "visible": true,
+            "width": 427,
+            "height": 30
+          }
+        },
+        "native_helper": {
+          "available": true,
+          "name": "C++ CPU row-parallel",
+          "abi": 1,
+          "source_sha256": "76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2",
+          "library_sha256": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+          "authorship": "Original Imaginery implementation; no third-party kernel source"
+        },
+        "native_library_path": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/relocated/Imaginery Studio kiểm tra/runtime/lib",
+        "device_discovery_completed": true,
+        "device_summary": "2 available native devices. Apply settings to save the selection.",
+        "source_file_sha256": "b7e82cc6efc81409afa5d4a806ea85ea93a52bc6a2ce77e0410cf9796b14560c",
+        "window_closed": true
+      },
+      "screenshot": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/relocated-ui.png",
+      "inspector_width": 458,
+      "window_dimensions": [
+        1600,
+        980
+      ],
+      "seconds": 0.3992139660040266
+    },
+    "relocation": {
+      "root": "/workspace/scratch/88f8658824c9/diagnostics/r2-linux-application-update/validation-465248aa2572-retry-1795113854/relocated/Imaginery Studio kiểm tra",
+      "method": "separate complete directory layout; hardlinked immutable file bytes to avoid runtime duplication",
+      "path_has_spaces_and_unicode": true,
+      "public_launcher_exit": 0,
+      "ui_module_python_and_prefix_resolved_under_relocated_root": true
+    },
+    "preserved_trees": {
+      "roots": [
+        "runtime",
+        "assets",
+        "projects"
+      ],
+      "unchanged": true,
+      "entries": 8099,
+      "regular_files": 7428,
+      "regular_file_bytes": 1743236242,
+      "manifest_sha256_before": "911bf4b793432c591ac281abac872a654d79d8ecfb402ca1da37a41c78d58ad9",
+      "manifest_sha256_after": "911bf4b793432c591ac281abac872a654d79d8ecfb402ca1da37a41c78d58ad9",
+      "comparison": "complete path/type/content SHA256/size/mode and symlink target"
+    }
+  },
+  "processes": [
+    {
+      "phase": "installer-check",
+      "exit_code": 0
+    },
+    {
+      "phase": "installer-apply",
+      "exit_code": 0
+    },
+    {
+      "phase": "ui-write",
+      "exit_code": 0
+    },
+    {
+      "phase": "ui-reopen",
+      "exit_code": 0
+    },
+    {
+      "phase": "ui-relocated",
+      "exit_code": 0
+    },
+    {
+      "phase": "relocated-public-launcher",
+      "exit_code": 0
+    }
+  ],
+  "test_script_sha256": "4ed4f8392c480111006e0fc6c922682267e748ea35b8cde264d1e089a6540d97",
+  "source_files": {
+    "app/imaginery/ui.py": "62157149d56b3da60479be4ccf6804df871cc7638421db71d155ffa1a574031b",
+    "app/imaginery/video.py": "c2cc246727c87b5bb933ab787a6d494a3affebc071a5ac634a720e16e5cb84a3",
+    "app/imaginery/temporal.py": "0419e30ec5d0537ea2e9e0239352882a46ed45d4febf7579c54cb98eee1547ea",
+    "app/imaginery/motion_guides.py": "bf3305c321cd31d640b44c197dccff4a91ad32eb3afebbd49622f847a843d844",
+    "app/imaginery/renderer.py": "521d7da5b74ce09c76103d0089a87609ef31cdbbcd9238f9ccef5956e801b4e3",
+    "app/imaginery/_r2_filter_linux.so": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba",
+    "app/imaginery/_r2_filter_windows.dll": "7ee290e34f3bb3b58b3afc1fc3804c47fc969aa569b1b3c2b4c056da30eca5ae"
+  },
+  "screenshot": "evidence/r2/linux-ui-video-controls.png",
+  "seconds": 10.678936321004585
+}

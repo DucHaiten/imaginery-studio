@@ -980,7 +980,11 @@ def _build(snapshot, project_dir, settings=None):
                     "irradiance": _rgb(color, reflectance=False)}
         else:
             raise UnsupportedFeature(f"Unsupported light type: {kind}")
-        obj = mi.load_dict(desc)
+        if kind == "directional":
+            from .opaque_directional import make_directional_emitter
+            obj = make_directional_emitter(desc)
+        else:
+            obj = mi.load_dict(desc)
         obj.set_id(json.dumps(["light", lid], separators=(",", ":")))
         scene_dict[f"source_light_{i}"] = obj
         native_ids_by_scene_key[f"source_light_{i}"] = json.dumps(["light", lid], separators=(",", ":"))
@@ -1002,6 +1006,11 @@ def _build(snapshot, project_dir, settings=None):
     for shape in scene.shapes():
         if shape.id() in native_ids_by_scene_key:
             shape.set_id(native_ids_by_scene_key[shape.id()])
+    # Native directional emitters specialize large path kernels on the scalar
+    # scene bounding sphere. Preserve its exact values as runtime JIT inputs so
+    # an animated pose does not recompile otherwise identical light transport.
+    from .opaque_directional import bind_directional_emitters
+    audit["directional_emitters"] = bind_directional_emitters(scene)
     audit["shape_index_mapping"] = [{"index": i + 1, "native_id": shape.id()} for i, shape in enumerate(scene.shapes())]
     audit["shape_index_warning"] = "AOV indices may mix under partial pixel coverage; exact selection uses a native camera ray and source IDs."
     audit["unique_native_bitmap_objects"] = len(texture_cache)

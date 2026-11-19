@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "scope": "Syntax and retained metadata parser checks only; no native render, full-film verification or video decode",
+  "verification_tool_sha256": "c4e387fdae473b43a989c54f3c8e30668030e682e53d5150a064ef637e3d90d9",
+  "replay_script_sha256": "3a56ca9d060aa5c8b133152bd5ba6999b6e71dc633fde26ed8eb2e95b5ebc45d",
+  "frozen_source_manifest_sha256": "5c5f08b7045b70174513038dc753406619a6a0d12ffbe4a6bf9842c769e4c154",
+  "frozen_source_files_verified": 532,
+  "pelican_retained_records": [
+    {
+      "warmup": true,
+      "index": 0,
+      "native_receipts": 4
+    },
+    {
+      "warmup": true,
+      "index": 1,
+      "native_receipts": 4
+    },
+    {
+      "warmup": true,
+      "index": 2,
+      "native_receipts": 4
+    },
+    {
+      "warmup": true,
+      "index": 3,
+      "native_receipts": 4
+    },
+    {
+      "warmup": false,
+      "index": 0,
+      "native_receipts": 4
+    },
+    {
+      "warmup": false,
+      "index": 1,
+      "native_receipts": 4
+    }
+  ],
+  "header_fixture_note": "source_unchanged was computed from the unchanged original source hash in a local dictionary because the current chunk is active; no on-disk status or metadata was edited",
+  "coast_instantaneous_parser": {
+    "historical_receipt_only": true,
+    "index": 1,
+    "native_receipts": 1,
+    "older_declared_configuration": true
+  },
+  "in_memory_mutations": {
+    "unplanned_dimensions": {
+      "rejected": true,
+      "reason": "Native dimensions differ from plan"
+    },
+    "upscale_true": {
+      "rejected": true,
+      "reason": "Final film must use R2 at native resolution without upscale"
+    },
+    "incomplete_warmup": {
+      "rejected": true,
+      "reason": "Warmups are incomplete"
+    },
+    "changed_implementation": {
+      "rejected": true,
+      "reason": "Implementation or runtime fingerprint differs from frozen production"
+    },
+    "missing_shutter_stratum": {
+      "rejected": true,
+      "reason": "Missing actual native shutter stratum"
+    },
+    "wrong_shutter_sample_time": {
+      "rejected": true,
+      "reason": "Native shutter time/weight/sample budget mismatch"
+    },
+    "incomplete_native_pixel_samples": {
+      "rejected": true,
+      "reason": "Native completed pixel sample budget differs from plan"
+    },
+    "nonfinite_native_receipt": {
+      "rejected": true,
+      "reason": "Native finite-radiance evidence is absent or failed"
+    }
+  },
+  "ffprobe_requirement": "Reviewed explicit FileNotFoundError when neither bundled nor PATH ffprobe exists",
+  "encoding_threshold_changed": false,
+  "full_final_film_gate_run": false
+}

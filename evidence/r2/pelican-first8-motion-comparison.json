@@ -1,0 +1,98 @@
+{
+  "frames": [
+    6,
+    7
+  ],
+  "previous_checkpoint": "temporal-state-0.npz",
+  "metric": "absolute motion-compensated RGB difference in displayed 0..255 PNG values",
+  "qualification": "Residual also contains real shading, coverage and filtering changes; lower residual alone does not establish absence of ghosting or preserved detail.",
+  "matching": "native source object+material identity, camera-origin depth tolerance5mm+0.5%, previous-pose geometric normal dot>=0.95, >99.9% valid bilinear coverage; conservative reflectivity risk<=0.1",
+  "regions": {
+    "all_matched_low_reflectivity": {
+      "pixels": 1184705,
+      "r2": {
+        "mean_absolute_rgb255": 2.7359426021575928,
+        "p95_absolute_rgb255": 9.28851318359375
+      },
+      "oidn": {
+        "mean_absolute_rgb255": 3.3272716999053955,
+        "p95_absolute_rgb255": 11.181900978088379
+      },
+      "raw": {
+        "mean_absolute_rgb255": 6.570427894592285,
+        "p95_absolute_rgb255": 18.01854133605957
+      },
+      "relative_residual_reduction_vs_oidn_percent": 17.77219148543282
+    },
+    "pelican": {
+      "pixels": 105157,
+      "r2": {
+        "mean_absolute_rgb255": 2.59582257270813,
+        "p95_absolute_rgb255": 8.492592811584473
+      },
+      "oidn": {
+        "mean_absolute_rgb255": 2.9648897647857666,
+        "p95_absolute_rgb255": 8.898327827453613
+      },
+      "raw": {
+        "mean_absolute_rgb255": 8.856911659240723,
+        "p95_absolute_rgb255": 23.550731658935547
+      },
+      "relative_residual_reduction_vs_oidn_percent": 12.447922902938158
+    },
+    "road": {
+      "pixels": 528031,
+      "r2": {
+        "mean_absolute_rgb255": 4.4847412109375,
+        "p95_absolute_rgb255": 16.92937660217285
+      },
+      "oidn": {
+        "mean_absolute_rgb255": 5.65118408203125,
+        "p95_absolute_rgb255": 21.775598526000977
+      },
+      "raw": {
+        "mean_absolute_rgb255": 8.048709869384766,
+        "p95_absolute_rgb255": 24.92737579345703
+      },
+      "relative_residual_reduction_vs_oidn_percent": 20.640680858417305
+    },
+    "wheel": {
+      "pixels": 17391,
+      "r2": {
+        "mean_absolute_rgb255": 3.7080039978027344,
+        "p95_absolute_rgb255": 12.655288696289062
+      },
+      "oidn": {
+        "mean_absolute_rgb255": 3.6929519176483154,
+        "p95_absolute_rgb255": 12.65865707397461
+      },
+      "raw": {
+        "mean_absolute_rgb255": 5.33837890625,
+        "p95_absolute_rgb255": 14.382364273071289
+      },
+      "relative_residual_reduction_vs_oidn_percent": -0.4075893889245119
+    }
+  },
+  "same_sample_control": true,
+  "production_source_commit": "37d2a88b6a54d67c9a080dc6c1fb2de72301e871",
+  "source_revision": 5,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "total_spp": 64,
+  "shutter_strata": 4,
+  "visual_pair_review": {
+    "frames": [
+      6,
+      7
+    ],
+    "scope": "Full-resolution R2 PNGs and same-sample OIDN controls; not a full-clip ghosting assessment",
+    "findings": [
+      "No added trailing silhouette observed on neck, beak, folded wing, feather tips, feet or tire contours",
+      "Fine feather layers remain separable in this pair",
+      "Overlapping spoke streaks appear in both R2 and OIDN controls; no additional displaced R2 spoke edge observed",
+      "Dense white fireflies from failed R2-only excerpt are absent; isolated faint cyan/white defocus spots remain in both R2 and OIDN controls"
+    ]
+  }
+}

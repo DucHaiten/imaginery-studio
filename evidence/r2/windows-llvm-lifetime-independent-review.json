@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "scope": "Independent review closes the Windows LLVM lifetime fix on commit c7bcd35184d1e142c9e9f8a6ac45bc3739fc679b. Final full-source candidate including opaque directional adapter is validated separately; no extra diagnostics are required for the closed lifetime issue.",
+  "runtime_paths_sha256": "8ab9c23aed5514c0fca396e8c2e4528bb17c8f00fe32ccea853c1c499f1a2579",
+  "review_record_sha256": "2a4f3f7f460ed21d42919883c0801ef1cb96ed76ce3d1f50d64b1ae58f99991b",
+  "workflow_run": 44607033040,
+  "source_commit": "c7bcd35184d1e142c9e9f8a6ac45bc3739fc679b",
+  "source_report_sha256": "450663ef471153e8d47e130cc483f8ddc2b154ef0fa5ec0d36de12840af7977e",
+  "cause": {
+    "cold_cache_failed_processes": 3,
+    "fault": "Execute AV into previously mapped LLVM .text RVA0x64f2c0",
+    "fault_page_state": "MEM_FREE",
+    "immediate_fault_stack_word": "RtlProcessFlsData+0xf4",
+    "prior_run": 12
+  },
+  "fix": "Own the exact bundled LLVM mapping with GetModuleHandleExW(PIN|FROM_ADDRESS) until normal process termination",
+  "five_normal_process_gate": [
+    {
+      "attempt": 1,
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "junit": {
+        "tests": 32,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "6ed4bc8ee358047407d11c435ef4afc773fe8f5fb411e289e89d54d4ad505ac2",
+      "lifecycle_sha256": "bde441375129d50b4b5b92a8e9b5b7a9e01fc9d7930db03687f7e97c10e4bc24"
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "junit": {
+        "tests": 32,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "bff826eebbc6b7b260236adbf3b2c3b3072c6a07fef6aa4626a7553dca1ea3b7",
+      "lifecycle_sha256": "e92f0bd185c329848771fe194e3210e8fbc088aeeab4f7e3c5f77f7194abd664"
+    },
+    {
+      "attempt": 3,
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "junit": {
+        "tests": 32,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "85314f027cc48cb2c391cacbcd6d1f72edb8518eead8f5310baceac685587270",
+      "lifecycle_sha256": "2bbd95d3da30963530616abda49001efaadb91ed4903ff35cf9c6a33970bb981"
+    },
+    {
+      "attempt": 4,
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "junit": {
+        "tests": 32,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "eb1155d75f499567cf4fd25ba56a698a9455eccae74565abda64fa56d6d89615",
+      "lifecycle_sha256": "2487d278e18941c80c040b11ab4fff966fa126c2024aeb0a44fdd2a6b492ca8e"
+    },
+    {
+      "attempt": 5,
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "junit": {
+        "tests": 32,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "e0c6951265488f7e5cc58a63ee78634aac06f12b18bd91f83c2c29a306520a81",
+      "lifecycle_sha256": "1efa464fffeb93d64c190974e398f54df6386d832c98c8c93cba20351d032141"
+    }
+  ],
+  "native_video_passed": true,
+  "real_cli_worker_qt_passed": true,
+  "runtime_baseline_files_unchanged": 7228,
+  "no_exception_suppression_or_forced_exit": true,
+  "no_pixel_math_change": true,
+  "further_lifetime_diagnostics_needed": false
+}
