@@ -65,6 +65,12 @@ def run(command, **kwargs):
 
 def windows_file_version(path):
     api = ctypes.windll.version
+    api.GetFileVersionInfoSizeW.argtypes = [ctypes.c_wchar_p, ctypes.c_void_p]
+    api.GetFileVersionInfoSizeW.restype = ctypes.c_uint32
+    api.GetFileVersionInfoW.argtypes = [ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p]
+    api.GetFileVersionInfoW.restype = ctypes.c_int
+    api.VerQueryValueW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.POINTER(ctypes.c_void_p), ctypes.POINTER(ctypes.c_uint)]
+    api.VerQueryValueW.restype = ctypes.c_int
     size = api.GetFileVersionInfoSizeW(str(path), None)
     if not size:
         return None
@@ -86,7 +92,7 @@ def windows_file_version(path):
     return {"version": version, "original_filename": Path(path).name}
 
 
-def bundle_current_msvc(cache, libraries, python, packages, notices, records, sevenzip):
+def bundle_current_msvc(cache, libraries, python, packages, notices, records):
     # The pinned wheel was built with a newer compiler than windows-2022's
     # installed toolset. Use the official current redistributable, validating
     # each app-local runtime against the actual wheel compiler version.
@@ -99,31 +105,18 @@ def bundle_current_msvc(cache, libraries, python, packages, notices, records, se
     # The required ABI family is v14.<compiler-minor>, supplied by current redist.
     minimum = (compiler[0] - 5, compiler[1])
     installer = download("https://aka.ms/vc14/vc_redist.x64.exe", cache / "vc_redist.x64.exe", records)
-    extracted = cache / "vc-redist"
-    run([sevenzip, "x", "-y", "-o" + str(extracted), installer], stdout=subprocess.DEVNULL)
-    # Burn packages contain CAB resources, sometimes without a .cab extension.
-    # Identify CABs by their format rather than relying on private payload names.
-    payloads = cache / "vc-redist-payloads"
-    processed = set()
-    for _ in range(3):
-        cabinets = []
-        for base in (extracted, payloads):
-            for path in base.rglob("*"):
-                if path.is_file() and path not in processed:
-                    with path.open("rb") as stream:
-                        if stream.read(4) == b"MSCF":
-                            cabinets.append(path)
-        if not cabinets:
-            break
-        for cabinet in cabinets:
-            processed.add(cabinet)
-            run([sevenzip, "x", "-y", "-o" + str(payloads / str(len(processed))), cabinet], stdout=subprocess.DEVNULL)
-    if not processed:
-        raise RuntimeError("Official VC redistributable has no extractable cabinet payload")
+    # Use the supported Microsoft installer on the build host instead of
+    # depending on private Burn/CAB payload names. End users receive app-local
+    # copies and do not need to install build tools or a system runtime.
+    print("Installing official current Microsoft Visual C++ runtime on build host", flush=True)
+    installation = subprocess.run([str(installer), "/install", "/quiet", "/norestart", "/log", str(cache / "vc-redist-install.log")], timeout=300)
+    if installation.returncode not in (0, 3010, 1638, 0x80070666):
+        raise RuntimeError("Microsoft Visual C++ runtime installer failed with code " + str(installation.returncode))
+    system = Path(os.environ.get("SystemRoot", "C:/Windows")) / "System32"
     found = {}
-    for path in payloads.rglob("*"):
-        if not path.is_file():
-            continue
+    candidates = [path for pattern in ("msvcp140*.dll", "vcruntime140*.dll", "concrt140.dll", "vccorlib140.dll", "vcomp140.dll")
+                  for path in system.glob(pattern)]
+    for path in candidates:
         with path.open("rb") as stream:
             if stream.read(2) != b"MZ":
                 continue
@@ -142,10 +135,14 @@ def bundle_current_msvc(cache, libraries, python, packages, notices, records, se
         if previous and previous[1]["version"] >= info["version"]:
             continue
         found[name] = (path, info)
+    receipt = {"wheel_compiler": ".".join(map(str, compiler)), "minimum_runtime": ".".join(map(str, minimum)),
+               "installer_exit_code": installation.returncode, "method": "Official Microsoft redistributable installed on build host; version-checked x64 app-local copies", "files": []}
+    discovered = {name: ".".join(map(str, info["version"])) for name, (_, info) in sorted(found.items())}
+    print("Microsoft app-local CRT versions:", json.dumps(discovered, sort_keys=True), flush=True)
+    (cache / "msvc-runtime-discovery.json").write_text(json.dumps({**receipt, "discovered": discovered}, indent=2) + "\n", encoding="utf-8")
     for required in ("msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll"):
         if required not in found or found[required][1]["version"][:2] < minimum:
-            raise RuntimeError("Microsoft redistributable is older than the renderer wheel: " + required + "; required " + str(minimum))
-    receipt = {"wheel_compiler": ".".join(map(str, compiler)), "minimum_runtime": ".".join(map(str, minimum)), "files": []}
+            raise RuntimeError("Microsoft redistributable is older than the renderer wheel: " + required + "; required " + str(minimum) + "; discovered " + json.dumps(discovered, sort_keys=True))
     for name, (path, info) in sorted(found.items()):
         # EXE-directory DLLs are loaded before PATH. Replace Python's older
         # bundled CRT too so a process cannot mix old VCRUNTIME and new MSVCP.
@@ -286,7 +283,7 @@ def assemble(destination, cache, content_zip=None, remove_content_after_extract=
                     "source_build": "https://github.com/imageio/imageio-binaries/tree/master/ffmpeg"})
     shutil.copy2(python / "LICENSE.txt", notices / "Python-LICENSE.txt")
 
-    msvc = bundle_current_msvc(cache, libraries, python, packages, notices, records, sevenzip)
+    msvc = bundle_current_msvc(cache, libraries, python, packages, notices, records)
 
     if content_zip:
         merge_content(content_zip, destination, cache)
@@ -367,7 +364,11 @@ def make_archive(destination, target, part_bytes=1_500_000_000):
     else:
         target.unlink(missing_ok=True)
         shutil.copy2(ROOT / "tools/Restore-Windows.ps1", target.parent / "Restore-Windows.ps1")
+        shutil.copy2(ROOT / "tools/Restore-Windows.cmd", target.parent / "Restore-Windows.cmd")
     target.with_suffix(target.suffix + ".sha256").write_text(digest + "  " + target.name + "\n", encoding="utf-8")
+    from verify_split_zip import verify_archive
+    verification = verify_archive(target)
+    target.with_suffix(target.suffix + ".integrity.json").write_text(json.dumps(verification, indent=2) + "\n", encoding="utf-8")
     return target
 
 

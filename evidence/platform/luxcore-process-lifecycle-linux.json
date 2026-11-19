@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "Actual staged Linux native runtime; latest source-stage application; real LuxCore child processes and RenderManager/Qt UI",
+  "runtime_root": "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test",
+  "python_executable": "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/cpython/bin/python3.12",
+  "qt_platform": "offscreen",
+  "render_manager_cancel": {
+    "before": {
+      "worker": {
+        "pid": 7,
+        "status": "S",
+        "ppid": 5,
+        "pgid": 7,
+        "cmd": [
+          "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/cpython/bin/python3.12",
+          "-X",
+          "utf8",
+          "-m",
+          "imaginery.render_worker",
+          "--serve",
+          ""
+        ]
+      },
+      "native": {
+        "pid": 33,
+        "status": "S",
+        "ppid": 7,
+        "pgid": 7,
+        "cmd": [
+          "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/cpython/bin/python3.12",
+          "-X",
+          "utf8",
+          "-m",
+          "imaginery.luxcore_backend",
+          "--worker",
+          "/workspace/scratch/88f8658824c9/luxcore-cancellation/renders/render_51f1a0a71e5e/luxcore-request.json",
+          ""
+        ]
+      }
+    },
+    "cancel": "cancelled",
+    "after": {
+      "pid": 33,
+      "status": "gone"
+    },
+    "next": "completed"
+  },
+  "ui_lifecycle": {
+    "ui_cancel": {
+      "before": {
+        "parent": {
+          "pid": 20,
+          "status": "S",
+          "ppid": 5,
+          "pgid": 20,
+          "cmd": [
+            "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/cpython/bin/python3.12",
+            "-X",
+            "utf8",
+            "-m",
+            "imaginery.cli",
+            "--project",
+            "/workspace/scratch/88f8658824c9/luxcore-cancellation/ui-5/project",
+            "command",
+            "export.video",
+            "--file",
+            "/workspace/scratch/88f8658824c9/luxcore-cancellation/ui-5/project/exports/export_858e579fe63c/args.json",
+            ""
+          ]
+        },
+        "child": {
+          "pid": 59,
+          "status": "S",
+          "ppid": 20,
+          "pgid": 20,
+          "cmd": [
+            "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/cpython/bin/python3.12",
+            "-X",
+            "utf8",
+            "-m",
+            "imaginery.luxcore_backend",
+            "--worker",
+            "/workspace/scratch/88f8658824c9/luxcore-cancellation/ui-5/cancel-frames/render_000000/luxcore-request.json",
+            ""
+          ]
+        }
+      },
+      "after": {
+        "pid": 59,
+        "status": "gone"
+      },
+      "status": "cancelled",
+      "seconds": 0.27149079099763185
+    },
+    "next_export": {
+      "status": "completed",
+      "bytes": 2034
+    },
+    "ui_close": {
+      "before": {
+        "parent": {
+          "pid": 256,
+          "status": "S",
+          "ppid": 5,
+          "pgid": 256,
+          "cmd": [
+            "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/cpython/bin/python3.12",
+            "-X",
+            "utf8",
+            "-m",
+            "imaginery.cli",
+            "--project",
+            "/workspace/scratch/88f8658824c9/luxcore-cancellation/ui-5/project",
+            "command",
+            "export.video",
+            "--file",
+            "/workspace/scratch/88f8658824c9/luxcore-cancellation/ui-5/project/exports/export_490fe523eca6/args.json",
+            ""
+          ]
+        },
+        "child": {
+          "pid": 282,
+          "status": "S",
+          "ppid": 256,
+          "pgid": 256,
+          "cmd": [
+            "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/cpython/bin/python3.12",
+            "-X",
+            "utf8",
+            "-m",
+            "imaginery.luxcore_backend",
+            "--worker",
+            "/workspace/scratch/88f8658824c9/luxcore-cancellation/ui-5/close-frames/render_000000/luxcore-request.json",
+            ""
+          ]
+        }
+      },
+      "after": {
+        "pid": 282,
+        "status": "gone"
+      },
+      "seconds": 0.0326626359965303
+    },
+    "after_close_render": {
+      "status": "completed",
+      "worker_pid": 345,
+      "backend": "luxcore"
+    },
+    "status": "passed"
+  },
+  "assertions": {
+    "render_worker_started_as_group_leader": true,
+    "luxcore_child_inherited_worker_group": true,
+    "native_child_gone_after_manager_cancel": true,
+    "next_native_render_completed": true,
+    "native_child_gone_after_ui_cancel": true,
+    "next_video_export_completed": true,
+    "native_child_gone_after_ui_close": true,
+    "native_render_after_ui_close_completed": true
+  },
+  "process_utils_review": {
+    "signal": "SIGTERM to dedicated process group, SIGKILL after timeout",
+    "observed_result": "Both observed child and parent processes terminated and were reaped; no live or zombie LuxCore child remained at the recorded PID",
+    "app_code_changes_required": false
+  },
+  "source_sha256": {
+    "jobs.py": "b60d9bc89fa36dab6f6b91fc7caff9ee3d680cc99e16aea3cf0b93d4e73b293e",
+    "ui.py": "7bf9a7c9a533a0ab45837050d090137878e33d6bdc8299b3891ad5e08ff7e42e",
+    "process_utils.py": "8fd9dfcf5f77625e742a8fc114d771a3db3be15d1e8072e7e5f773e5014129bf",
+    "luxcore_backend.py": "e54c54fac6c69bc9dd86eb37eeacb660f744304a6522cb8ac1abb7affe03f60d"
+  },
+  "log": "luxcore/cancellation-ui.log"
+}

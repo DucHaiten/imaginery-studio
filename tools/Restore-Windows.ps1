@@ -6,6 +6,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $archive = Join-Path $PSScriptRoot $ArchiveName
+$appDirectory = Join-Path $Destination 'Imaginery-Studio'
+if (Test-Path -LiteralPath $appDirectory) {
+    throw "Destination already exists: $appDirectory. Choose a different -Destination to preserve existing projects."
+}
 $checksumFile = "$archive.sha256"
 if (-not (Test-Path $checksumFile)) { throw "Missing checksum: $checksumFile" }
 $expected = ((Get-Content -LiteralPath $checksumFile -Raw).Trim() -split '\s+')[0]
@@ -32,5 +36,5 @@ if (-not (Test-Path $archive)) {
 $actual = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
 if ($actual -ne $expected) { throw 'Archive checksum does not match. Extraction was not started.' }
 if ($DeleteParts) { $parts | Remove-Item }
-Expand-Archive -LiteralPath $archive -DestinationPath $Destination -Force
+Expand-Archive -LiteralPath $archive -DestinationPath $Destination
 Write-Host ("Ready: " + (Join-Path $Destination 'Imaginery-Studio\run-studio.cmd'))

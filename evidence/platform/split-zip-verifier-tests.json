@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "tool": "tools/verify_split_zip.py",
+  "standard_library_only": true,
+  "joined_copy_created": false,
+  "test_command": "python -m unittest discover -s tests -p test_split_zip_verifier.py -v",
+  "test_methods": 1,
+  "test_seconds": 0.009,
+  "cases": [
+    "Direct real ZIP, published SHA256 and all-member CRC verification",
+    "Real ZIP in17-byte contiguous parts crossing local/central headers, UTF-8 names and member data",
+    "Unicode filenames and logical archive name containing spaces",
+    "Read/seek across part boundaries and from end of archive",
+    "Incorrect archive SHA256 rejected with per-part hashes retained",
+    "Damaged stored member rejected by CRC even after publishing matching archive SHA256",
+    "Missing numbered part rejected at discovery"
+  ],
+  "source_sha256": {
+    "tools/verify_split_zip.py": "afb83ee56f2217cbc71d32edfb34838b047f9bb9026ff66ad6a7fa0271b50936",
+    "tests/test_split_zip_verifier.py": "7bc8305510cadf262fb347df7fabe0f974895c0b183aa3e7b7777c9aadbd0a12"
+  },
+  "api": "verify_archive(logical_zip_path) returns JSON-compatible passed receipt or raises ArchiveVerificationError containing .report",
+  "cli": "python tools/verify_split_zip.py logical.zip --output verification.json",
+  "scope": "Focused verifier implementation test, not verification of the final Windows archive"
+}

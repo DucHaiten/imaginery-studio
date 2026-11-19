@@ -2,7 +2,7 @@
 
 Gói Imaginery_Studio_Linux_GPU_Update_v0.2.0.zip cập nhật bản Linux portable đang có. Gói chứa mã ứng dụng mới, pyluxcore 2.11.2, thư viện native đi kèm, NVRTC 12.8.93 và plugin B-spline được biên dịch cho cả LLVM CPU lẫn CUDA. Python 3.12, Mitsuba 3.9.1 và Dr.Jit 1.5.0 được dùng từ bản portable hiện tại.
 
-Bản native trong gói dành cho Linux x86-64, glibc từ 2.28 và CPU có AVX2/FMA3, theo cùng mức biên dịch Haswell của plugin trước đó.
+Bộ Linux portable đầy đủ hiện có đã được kiểm tra trên Linux x86-64, glibc 2.41 và CPU có AVX2/FMA3. Gói cập nhật dùng lại các thư viện native của bộ chạy này.
 
 ## Cài đặt
 

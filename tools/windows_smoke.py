@@ -7,14 +7,17 @@ CPU run does not mark a GPU vendor as tested. Reports retain OS and device facts
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
 import platform
+import shutil
 import subprocess
 import sys
 import time
 import traceback
+import zipfile
 
 
 def phase_core(root, out):
@@ -167,8 +170,39 @@ def phase_luxcore(root, out):
     return {"version": pyluxcore.Version(), "opencl_devices_reported": devices, "gpu_render_executed": False}
 
 
+def phase_restore(root, out):
+    script = out / "Restore-Windows.ps1"
+    shutil.copy2(root / "tools/Restore-Windows.ps1", script)
+    archive = out / "restore-test.zip"
+    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as package:
+        with package.open("Imaginery-Studio/marker.txt", "w", force_zip64=True) as member:
+            member.write("Verified Unicode restore: Tiếng Việt".encode("utf-8"))
+    data = archive.read_bytes()
+    archive.unlink()
+    for index, start in enumerate(range(0, len(data), 100), 1):
+        archive.with_name(archive.name + ".part" + str(index).zfill(3)).write_bytes(data[start:start + 100])
+    checksum = archive.with_suffix(".zip.sha256")
+    checksum.write_text(hashlib.sha256(data).hexdigest() + "  " + archive.name + "\n", encoding="utf-8")
+    installed = out / "restored"
+    command = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script), "-ArchiveName", archive.name, "-Destination", str(installed)]
+    completed = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+    if completed.returncode:
+        raise RuntimeError("Windows archive restore failed: " + completed.stdout + completed.stderr)
+    marker = installed / "Imaginery-Studio/marker.txt"
+    assert marker.read_text(encoding="utf-8") == "Verified Unicode restore: Tiếng Việt"
+    marker.write_text("Preserve existing edit", encoding="utf-8")
+    repeated = subprocess.run(command, capture_output=True, timeout=60)
+    assert repeated.returncode != 0 and marker.read_text(encoding="utf-8") == "Preserve existing edit"
+    checksum.write_text("0" * 64 + "  " + archive.name + "\n", encoding="utf-8")
+    bad_destination = out / "bad-checksum"
+    bad = subprocess.run(command[:-1] + [str(bad_destination)], capture_output=True, timeout=60)
+    assert bad.returncode != 0 and not (bad_destination / "Imaginery-Studio").exists()
+    return {"joined_parts": len(list(out.glob("*.part*"))), "zip64_member": True, "unicode_content": True,
+            "existing_project_preserved": True, "bad_checksum_rejected": True}
+
+
 PHASES = {"core": phase_core, "discovery": phase_discovery, "curve": phase_curve, "ui": phase_ui, "render": phase_render,
-          "workers": phase_workers, "video": phase_video, "luxcore": phase_luxcore}
+          "workers": phase_workers, "video": phase_video, "luxcore": phase_luxcore, "restore": phase_restore}
 
 
 def main():
