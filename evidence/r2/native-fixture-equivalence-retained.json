@@ -1,0 +1,1462 @@
+{
+  "status": "passed",
+  "scope": "Retained 128x80 native fixture comparison and in-memory negative controls only; no native scene or render executed",
+  "historical_ci_status": "The original failed CI runs and their records remain failed and unchanged",
+  "tool_sha256": "93cbf8cfe48ccc302cc602eec8485eb5c64c8804c64527f5a438e48a7b040062",
+  "video_test_sha256": "6f7d3ffa72f5cf07e11915d6ccd13959b2e09be18dc137019fd88a23e00d48ad",
+  "exact_state_test_sha256": "aa409917ec03330bca281f1f3eadf96bdfac87c4f3eabbef91fbaecd34a0fc3d",
+  "replay_script_sha256": "5acee8fdfbed5ba7f5c5c9cd05dff05ba1849080578b72cf58fce0f726850c11",
+  "tolerances": {
+    "raw_linear": {
+      "rtol": 1e-06,
+      "atol": 2e-07
+    },
+    "reconstructed_linear": {
+      "rtol": 0,
+      "atol": 3e-06
+    },
+    "png": {
+      "max_absolute_channel_delta_255": 1,
+      "max_changed_pixel_fraction": 0.001
+    }
+  },
+  "evidence_basis": {
+    "github_run": 44599236007,
+    "artifact": 14565294546,
+    "source_commit": "e4874cf67ded7d9830c2b0412d3fe03cbfe0706d",
+    "retained_report": "evidence/r2/windows-native-exit-run8.json"
+  },
+  "recorded_versions": {
+    "renderer": {
+      "name": "Mitsuba",
+      "version": "3.9.1",
+      "drjit_version": "1.5.0",
+      "implementation_sha256": "56c30b85e913066f4d09e0cd3c1056b88fe74d7b993fe62b9afebd43f033bee4",
+      "variant": "llvm_ad_rgb",
+      "device": "CPU \u00b7 Mitsuba LLVM/Embree",
+      "backend": "mitsuba",
+      "device_type": "cpu",
+      "device_selection": {
+        "id": "mitsuba:cpu",
+        "backend": "mitsuba",
+        "device": "cpu",
+        "device_type": "cpu",
+        "device_index": null,
+        "variant": "llvm_ad_rgb",
+        "label": "CPU \u00b7 Mitsuba LLVM/Embree",
+        "name": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "vendor": "CPU",
+        "available": true,
+        "hardware_render_verified": true,
+        "requested_backend": "mitsuba",
+        "requested_device": "cpu",
+        "automatic_cpu_selection": false
+      },
+      "native_curve_backend": null,
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "thread_count": 2
+    },
+    "r2_algorithm": "imaginery-r2-numpy-1",
+    "r2_implementation_sha256": "0419e30ec5d0537ea2e9e0239352882a46ed45d4febf7579c54cb98eee1547ea",
+    "spatial_resolver": {
+      "algorithm": "Intel Open Image Denoise RT",
+      "binding_version": "2.5.1.0",
+      "device": "CPU",
+      "quality": "high"
+    }
+  },
+  "comparison_versions": {
+    "numpy": "2.5.5",
+    "Pillow": "12.0.0",
+    "mitsuba": "3.9.1"
+  },
+  "cases": [
+    {
+      "case": "targeted-tests-3-failed-video",
+      "report": "github-publish/r2-release/ci-run8/native-equivalence-recovery/case-1.json",
+      "report_sha256": "f86332494680a0015b7e4699cd057d681704e755d3d2a2b8cc455e8c8c653415",
+      "exact_png": false,
+      "numerical_equivalence": true,
+      "exact_contracts": 258,
+      "max_raw_error": 1.1920928955078125e-07,
+      "max_reconstructed_error": 1.9073486328125e-06,
+      "max_png_delta": 1.0,
+      "max_png_changed_pixel_fraction": 9.765625e-05,
+      "frames": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "relation_to_resume": "before_resume",
+          "png_byte_identical": true,
+          "png_sha256": {
+            "resumed": "dabfc81d75474588cc058277689e2929c7e5a72c07762295be728b34a9a6f643",
+            "uninterrupted": "dabfc81d75474588cc058277689e2929c7e5a72c07762295be728b34a9a6f643"
+          },
+          "png": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "uint8",
+              "uint8"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0
+          },
+          "raw_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "7492c9b36cfc250b08d1919b3b17658a609837a9f18adab9ef242fac5e3a035a",
+              "uninterrupted": "7492c9b36cfc250b08d1919b3b17658a609837a9f18adab9ef242fac5e3a035a"
+            }
+          },
+          "reconstructed_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "314d0ac5b065141670fc14146d4ef49f31ef8653f06af787bfb154b731ddd294",
+              "uninterrupted": "314d0ac5b065141670fc14146d4ef49f31ef8653f06af787bfb154b731ddd294"
+            }
+          }
+        },
+        {
+          "index": 1,
+          "time": 0.16666666666666666,
+          "relation_to_resume": "before_resume",
+          "png_byte_identical": true,
+          "png_sha256": {
+            "resumed": "a9848358a2d921d6b84b991bee3192629c2efd892eff70216b908675ad129678",
+            "uninterrupted": "a9848358a2d921d6b84b991bee3192629c2efd892eff70216b908675ad129678"
+          },
+          "png": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "uint8",
+              "uint8"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0
+          },
+          "raw_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "3545c878f0fd9422aaeaaae28671124adec3e57923b7b0694208cb3dd46f0cfc",
+              "uninterrupted": "3545c878f0fd9422aaeaaae28671124adec3e57923b7b0694208cb3dd46f0cfc"
+            }
+          },
+          "reconstructed_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "a3020c7099eb9e78b4c0bf6dc87032070824e4f7248fb193c6ad302d9e93b3af",
+              "uninterrupted": "a3020c7099eb9e78b4c0bf6dc87032070824e4f7248fb193c6ad302d9e93b3af"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "time": 0.3333333333333333,
+          "relation_to_resume": "before_resume",
+          "png_byte_identical": true,
+          "png_sha256": {
+            "resumed": "add130e63d204716d961cfe921868cc032b17b28557f66a078938fbffa2e6ff3",
+            "uninterrupted": "add130e63d204716d961cfe921868cc032b17b28557f66a078938fbffa2e6ff3"
+          },
+          "png": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "uint8",
+              "uint8"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0
+          },
+          "raw_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "c950ed1bf38a76740cb74f36f51872e1a07055dda762a94c8ed92c9dd27f6659",
+              "uninterrupted": "c950ed1bf38a76740cb74f36f51872e1a07055dda762a94c8ed92c9dd27f6659"
+            }
+          },
+          "reconstructed_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "6c5cb1ad954efb75fa6961dc7908fdae600f6d972d0e3f8c4f2313d25cc10f8c",
+              "uninterrupted": "6c5cb1ad954efb75fa6961dc7908fdae600f6d972d0e3f8c4f2313d25cc10f8c"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "time": 0.5,
+          "relation_to_resume": "after_resume",
+          "png_byte_identical": true,
+          "png_sha256": {
+            "resumed": "aa9ae6a21f96dc2aa372bf597b9931de622eba297829a168a71c74c309a17bfe",
+            "uninterrupted": "aa9ae6a21f96dc2aa372bf597b9931de622eba297829a168a71c74c309a17bfe"
+          },
+          "png": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "uint8",
+              "uint8"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0
+          },
+          "raw_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "83703403887cd2f30d6f3e37c43f0fc403b8235d706e469b4c14d05e6230371b",
+              "uninterrupted": "83703403887cd2f30d6f3e37c43f0fc403b8235d706e469b4c14d05e6230371b"
+            }
+          },
+          "reconstructed_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "8c052fee873a74b9d32e7d5b1601fa4a9cd3831a6d1dc66ab5369a6cbf6f5c1d",
+              "uninterrupted": "8c052fee873a74b9d32e7d5b1601fa4a9cd3831a6d1dc66ab5369a6cbf6f5c1d"
+            }
+          }
+        },
+        {
+          "index": 4,
+          "time": 0.6666666666666666,
+          "relation_to_resume": "after_resume",
+          "png_byte_identical": true,
+          "png_sha256": {
+            "resumed": "1c1ed1b3e1295f912a137099582411d06e0e4519793982bda68b19eaca6b5708",
+            "uninterrupted": "1c1ed1b3e1295f912a137099582411d06e0e4519793982bda68b19eaca6b5708"
+          },
+          "png": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "uint8",
+              "uint8"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0
+          },
+          "raw_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "347a170d03287b70fc1c576f950fa81b0da085de63a6e74fd4bbf8843448f0a2",
+              "uninterrupted": "347a170d03287b70fc1c576f950fa81b0da085de63a6e74fd4bbf8843448f0a2"
+            }
+          },
+          "reconstructed_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "19be887de328d6838c5e57db91a66a79faf0fbad63b402b3f17e3fd9a0eacd43",
+              "uninterrupted": "19be887de328d6838c5e57db91a66a79faf0fbad63b402b3f17e3fd9a0eacd43"
+            }
+          }
+        },
+        {
+          "index": 5,
+          "time": 0.8333333333333334,
+          "relation_to_resume": "after_resume",
+          "png_byte_identical": false,
+          "png_sha256": {
+            "resumed": "c779295dc461374ee841049c1f892b1b635d1442a1ce14065727e9325527f7be",
+            "uninterrupted": "2aaa2dc042d7ffc2c4c04594bc208a8a459f4a1a2394968d86e60e6bf902dbd4"
+          },
+          "png": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "uint8",
+              "uint8"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": false,
+            "max_absolute_error": 1.0,
+            "mean_absolute_error": 3.255208333333333e-05,
+            "changed_channels": 1,
+            "changed_pixels": 1,
+            "changed_pixel_fraction": 9.765625e-05
+          },
+          "raw_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": false,
+            "max_absolute_error": 1.1920928955078125e-07,
+            "mean_absolute_error": 1.6492170592149098e-11,
+            "changed_channels": 8,
+            "changed_pixels": 4,
+            "changed_pixel_fraction": 0.000390625,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "84450fe8d0ff548f2ad12e903352d951dd51c7dcaebbf7d576f4d5834e2000ee",
+              "uninterrupted": "a965aaf4af69732e43257ac37627ad577e457b06c5c8e3a0af5b7fde9ed2a361"
+            }
+          },
+          "reconstructed_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": false,
+            "max_absolute_error": 1.9073486328125e-06,
+            "mean_absolute_error": 1.999171217903495e-07,
+            "changed_channels": 22524,
+            "changed_pixels": 9921,
+            "changed_pixel_fraction": 0.96884765625,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "488f6857aa4af5a3a0d339cfb335449c09bdfd6cf5be070c57fb87d44fb66e18",
+              "uninterrupted": "1c5451c9ad76f5910d11885cc4f7a65f041519d8127cb101abfbd1fe4b670fc6"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "targeted-tests-5-failed-video",
+      "report": "github-publish/r2-release/ci-run8/native-equivalence-recovery/case-2.json",
+      "report_sha256": "b31a5c0a7e4be2b8b7a350383ba868caf0eb6a2e341a338888f78bc32bf68ce5",
+      "exact_png": false,
+      "numerical_equivalence": true,
+      "exact_contracts": 258,
+      "max_raw_error": 5.960464477539063e-08,
+      "max_reconstructed_error": 2.0265579223632812e-06,
+      "max_png_delta": 1.0,
+      "max_png_changed_pixel_fraction": 0.0001953125,
+      "frames": [
+        {
+          "index": 0,
+          "time": 0.0,
+          "relation_to_resume": "before_resume",
+          "png_byte_identical": false,
+          "png_sha256": {
+            "resumed": "60e9f892e3249461e39f689e5d92be4e541af8fb9c8e6ececa22c6117eca0a73",
+            "uninterrupted": "dabfc81d75474588cc058277689e2929c7e5a72c07762295be728b34a9a6f643"
+          },
+          "png": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "uint8",
+              "uint8"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": false,
+            "max_absolute_error": 1.0,
+            "mean_absolute_error": 6.510416666666667e-05,
+            "changed_channels": 2,
+            "changed_pixels": 2,
+            "changed_pixel_fraction": 0.0001953125
+          },
+          "raw_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": false,
+            "max_absolute_error": 5.960464477539063e-08,
+            "mean_absolute_error": 6.790893773237864e-12,
+            "changed_channels": 4,
+            "changed_pixels": 3,
+            "changed_pixel_fraction": 0.00029296875,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "2ab77a276c3d85c0362b29c0584cab5b45626b4d73c827db171e8d1162d8a250",
+              "uninterrupted": "7492c9b36cfc250b08d1919b3b17658a609837a9f18adab9ef242fac5e3a035a"
+            }
+          },
+          "reconstructed_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": false,
+            "max_absolute_error": 1.6093254089355469e-06,
+            "mean_absolute_error": 2.030323230428621e-07,
+            "changed_channels": 22809,
+            "changed_pixels": 9979,
+            "changed_pixel_fraction": 0.97451171875,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "37dda7f9cc5edd70d672a2e7956f7e3c397b4cdd9faf089b0fbf3966cd5706a7",
+              "uninterrupted": "314d0ac5b065141670fc14146d4ef49f31ef8653f06af787bfb154b731ddd294"
+            }
+          }
+        },
+        {
+          "index": 1,
+          "time": 0.16666666666666666,
+          "relation_to_resume": "before_resume",
+          "png_byte_identical": true,
+          "png_sha256": {
+            "resumed": "a9848358a2d921d6b84b991bee3192629c2efd892eff70216b908675ad129678",
+            "uninterrupted": "a9848358a2d921d6b84b991bee3192629c2efd892eff70216b908675ad129678"
+          },
+          "png": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "uint8",
+              "uint8"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0
+          },
+          "raw_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "3545c878f0fd9422aaeaaae28671124adec3e57923b7b0694208cb3dd46f0cfc",
+              "uninterrupted": "3545c878f0fd9422aaeaaae28671124adec3e57923b7b0694208cb3dd46f0cfc"
+            }
+          },
+          "reconstructed_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "a3020c7099eb9e78b4c0bf6dc87032070824e4f7248fb193c6ad302d9e93b3af",
+              "uninterrupted": "a3020c7099eb9e78b4c0bf6dc87032070824e4f7248fb193c6ad302d9e93b3af"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "time": 0.3333333333333333,
+          "relation_to_resume": "before_resume",
+          "png_byte_identical": false,
+          "png_sha256": {
+            "resumed": "b0bc9b32c630ed4fcb60129964aa86fcbabf031508042255b7ac7d51843504f9",
+            "uninterrupted": "add130e63d204716d961cfe921868cc032b17b28557f66a078938fbffa2e6ff3"
+          },
+          "png": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "uint8",
+              "uint8"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": false,
+            "max_absolute_error": 1.0,
+            "mean_absolute_error": 3.255208333333333e-05,
+            "changed_channels": 1,
+            "changed_pixels": 1,
+            "changed_pixel_fraction": 9.765625e-05
+          },
+          "raw_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "c950ed1bf38a76740cb74f36f51872e1a07055dda762a94c8ed92c9dd27f6659",
+              "uninterrupted": "c950ed1bf38a76740cb74f36f51872e1a07055dda762a94c8ed92c9dd27f6659"
+            }
+          },
+          "reconstructed_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": false,
+            "max_absolute_error": 1.7881393432617188e-06,
+            "mean_absolute_error": 2.1114683477208018e-07,
+            "changed_channels": 23293,
+            "changed_pixels": 10103,
+            "changed_pixel_fraction": 0.98662109375,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "f6c869e33e4508a04d1a4f549a1ace8a66b453c828d32112bce4881fb1453187",
+              "uninterrupted": "6c5cb1ad954efb75fa6961dc7908fdae600f6d972d0e3f8c4f2313d25cc10f8c"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "time": 0.5,
+          "relation_to_resume": "after_resume",
+          "png_byte_identical": true,
+          "png_sha256": {
+            "resumed": "aa9ae6a21f96dc2aa372bf597b9931de622eba297829a168a71c74c309a17bfe",
+            "uninterrupted": "aa9ae6a21f96dc2aa372bf597b9931de622eba297829a168a71c74c309a17bfe"
+          },
+          "png": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "uint8",
+              "uint8"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0
+          },
+          "raw_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "83703403887cd2f30d6f3e37c43f0fc403b8235d706e469b4c14d05e6230371b",
+              "uninterrupted": "83703403887cd2f30d6f3e37c43f0fc403b8235d706e469b4c14d05e6230371b"
+            }
+          },
+          "reconstructed_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "8c052fee873a74b9d32e7d5b1601fa4a9cd3831a6d1dc66ab5369a6cbf6f5c1d",
+              "uninterrupted": "8c052fee873a74b9d32e7d5b1601fa4a9cd3831a6d1dc66ab5369a6cbf6f5c1d"
+            }
+          }
+        },
+        {
+          "index": 4,
+          "time": 0.6666666666666666,
+          "relation_to_resume": "after_resume",
+          "png_byte_identical": false,
+          "png_sha256": {
+            "resumed": "8398eebab624075d6a2fd70fb52ec10f3fdcf006b476349d1bf467d0dbb8db51",
+            "uninterrupted": "1c1ed1b3e1295f912a137099582411d06e0e4519793982bda68b19eaca6b5708"
+          },
+          "png": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "uint8",
+              "uint8"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": false,
+            "max_absolute_error": 1.0,
+            "mean_absolute_error": 3.255208333333333e-05,
+            "changed_channels": 1,
+            "changed_pixels": 1,
+            "changed_pixel_fraction": 9.765625e-05
+          },
+          "raw_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "347a170d03287b70fc1c576f950fa81b0da085de63a6e74fd4bbf8843448f0a2",
+              "uninterrupted": "347a170d03287b70fc1c576f950fa81b0da085de63a6e74fd4bbf8843448f0a2"
+            }
+          },
+          "reconstructed_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": false,
+            "max_absolute_error": 2.0265579223632812e-06,
+            "mean_absolute_error": 2.022881138448914e-07,
+            "changed_channels": 22776,
+            "changed_pixels": 9937,
+            "changed_pixel_fraction": 0.97041015625,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "0430bf6e4d2058113ed2cd57d51c2f6028574b57fca9c29af4c717bd3e493641",
+              "uninterrupted": "19be887de328d6838c5e57db91a66a79faf0fbad63b402b3f17e3fd9a0eacd43"
+            }
+          }
+        },
+        {
+          "index": 5,
+          "time": 0.8333333333333334,
+          "relation_to_resume": "after_resume",
+          "png_byte_identical": false,
+          "png_sha256": {
+            "resumed": "c779295dc461374ee841049c1f892b1b635d1442a1ce14065727e9325527f7be",
+            "uninterrupted": "2aaa2dc042d7ffc2c4c04594bc208a8a459f4a1a2394968d86e60e6bf902dbd4"
+          },
+          "png": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "uint8",
+              "uint8"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": false,
+            "max_absolute_error": 1.0,
+            "mean_absolute_error": 3.255208333333333e-05,
+            "changed_channels": 1,
+            "changed_pixels": 1,
+            "changed_pixel_fraction": 9.765625e-05
+          },
+          "raw_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": true,
+            "max_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "changed_channels": 0,
+            "changed_pixels": 0,
+            "changed_pixel_fraction": 0.0,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "a965aaf4af69732e43257ac37627ad577e457b06c5c8e3a0af5b7fde9ed2a361",
+              "uninterrupted": "a965aaf4af69732e43257ac37627ad577e457b06c5c8e3a0af5b7fde9ed2a361"
+            }
+          },
+          "reconstructed_linear": {
+            "shapes": [
+              [
+                80,
+                128,
+                3
+              ],
+              [
+                80,
+                128,
+                3
+              ]
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "shape_valid": true,
+            "all_finite": true,
+            "equivalent": true,
+            "exact_array_equal": false,
+            "max_absolute_error": 1.8477439880371094e-06,
+            "mean_absolute_error": 2.016673533944413e-07,
+            "changed_channels": 22766,
+            "changed_pixels": 9960,
+            "changed_pixel_fraction": 0.97265625,
+            "values_outside_tolerance": 0,
+            "sha256": {
+              "resumed": "8844c2ca4dda8192e4e1ad74f2c1a7f39139af02ed3f2ada1b461c004f8cb31b",
+              "uninterrupted": "1c5451c9ad76f5910d11885cc4f7a65f041519d8127cb101abfbd1fe4b670fc6"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "negative_controls": {
+    "raw_linear_100_micro_rejected": {
+      "rejected": true,
+      "metrics": {
+        "shapes": [
+          [
+            80,
+            128,
+            3
+          ],
+          [
+            80,
+            128,
+            3
+          ]
+        ],
+        "dtypes": [
+          "float32",
+          "float32"
+        ],
+        "shape_valid": true,
+        "all_finite": true,
+        "equivalent": false,
+        "exact_array_equal": false,
+        "max_absolute_error": 9.998679161071777e-05,
+        "mean_absolute_error": 3.254778372744719e-09,
+        "changed_channels": 1,
+        "changed_pixels": 1,
+        "changed_pixel_fraction": 9.765625e-05,
+        "values_outside_tolerance": 1,
+        "sha256": {
+          "resumed": "7492c9b36cfc250b08d1919b3b17658a609837a9f18adab9ef242fac5e3a035a",
+          "uninterrupted": "7492c9b36cfc250b08d1919b3b17658a609837a9f18adab9ef242fac5e3a035a"
+        }
+      }
+    },
+    "reconstructed_linear_100_micro_rejected": {
+      "rejected": true,
+      "metrics": {
+        "shapes": [
+          [
+            80,
+            128,
+            3
+          ],
+          [
+            80,
+            128,
+            3
+          ]
+        ],
+        "dtypes": [
+          "float32",
+          "float32"
+        ],
+        "shape_valid": true,
+        "all_finite": true,
+        "equivalent": false,
+        "exact_array_equal": false,
+        "max_absolute_error": 9.998679161071777e-05,
+        "mean_absolute_error": 3.254778372744719e-09,
+        "changed_channels": 1,
+        "changed_pixels": 1,
+        "changed_pixel_fraction": 9.765625e-05,
+        "values_outside_tolerance": 1,
+        "sha256": {
+          "resumed": "314d0ac5b065141670fc14146d4ef49f31ef8653f06af787bfb154b731ddd294",
+          "uninterrupted": "314d0ac5b065141670fc14146d4ef49f31ef8653f06af787bfb154b731ddd294"
+        }
+      }
+    },
+    "png_channel_delta_2_rejected": {
+      "rejected": true,
+      "metrics": {
+        "shapes": [
+          [
+            80,
+            128,
+            3
+          ],
+          [
+            80,
+            128,
+            3
+          ]
+        ],
+        "dtypes": [
+          "uint8",
+          "uint8"
+        ],
+        "shape_valid": true,
+        "all_finite": true,
+        "equivalent": false,
+        "exact_array_equal": false,
+        "max_absolute_error": 2.0,
+        "mean_absolute_error": 6.510416666666667e-05,
+        "changed_channels": 1,
+        "changed_pixels": 1,
+        "changed_pixel_fraction": 9.765625e-05
+      }
+    },
+    "png_11_changed_pixels_rejected": {
+      "rejected": true,
+      "metrics": {
+        "shapes": [
+          [
+            80,
+            128,
+            3
+          ],
+          [
+            80,
+            128,
+            3
+          ]
+        ],
+        "dtypes": [
+          "uint8",
+          "uint8"
+        ],
+        "shape_valid": true,
+        "all_finite": true,
+        "equivalent": false,
+        "exact_array_equal": false,
+        "max_absolute_error": 1.0,
+        "mean_absolute_error": 0.00035807291666666664,
+        "changed_channels": 11,
+        "changed_pixels": 11,
+        "changed_pixel_fraction": 0.00107421875
+      }
+    },
+    "changed_sample_budget_rejected": {
+      "rejected": true,
+      "contract_failures": [
+        {
+          "contract": "resumed.sequence.settings",
+          "details": null
+        }
+      ]
+    }
+  },
+  "retained_input_files": 306,
+  "all_retained_input_files_unchanged": true,
+  "retained_input_hash_manifest_sha256": "def54ea4f500b076073fa14b613d3e78cf5afc652bcf8a9c6e242215bda2263f",
+  "windows_shutdown_gate_changed": false,
+  "renderer_or_reconstruction_code_changed": false,
+  "production_film_qa_tolerances_changed": false
+}

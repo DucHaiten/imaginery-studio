@@ -62,6 +62,32 @@ static LONG CALLBACK fault_handler(EXCEPTION_POINTERS* exception) {
     text(",\"rdx\":"); hexadecimal(exception->ContextRecord->Rdx);
     finish();
     {
+        MEMORY_BASIC_INFORMATION memory;
+        SIZE_T size = VirtualQuery(exception->ExceptionRecord->ExceptionAddress,
+                                  &memory, sizeof(memory));
+        begin("fault.memory"); text(",\"query_bytes\":"); number(size);
+        if (size) {
+            text(",\"base\":"); hexadecimal((ULONGLONG)memory.BaseAddress);
+            text(",\"allocation_base\":"); hexadecimal((ULONGLONG)memory.AllocationBase);
+            text(",\"region_bytes\":"); number(memory.RegionSize);
+            text(",\"state\":"); hexadecimal(memory.State);
+            text(",\"protection\":"); hexadecimal(memory.Protect);
+            text(",\"type\":"); hexadecimal(memory.Type);
+        }
+        finish();
+    }
+    {
+        ULONG_PTR words[64]; SIZE_T read = 0, i;
+        BOOL success = ReadProcessMemory(GetCurrentProcess(),
+            (const void*)exception->ContextRecord->Rsp, words, sizeof(words), &read);
+        begin("fault.stack_read"); text(",\"success\":"); text(success ? "true" : "false");
+        text(",\"bytes\":"); number(read); finish();
+        for (i = 0; i < read / sizeof(words[0]); ++i) {
+            begin("fault.stack_word"); text(",\"index\":"); number(i);
+            text(",\"address\":"); hexadecimal(words[i]); finish();
+        }
+    }
+    {
         void* frames[64]; USHORT count = CaptureStackBackTrace(0, 64, frames, NULL); USHORT i;
         for (i = 0; i < count; ++i) {
             begin("handler.stack"); text(",\"index\":"); number(i);
@@ -97,6 +123,16 @@ __declspec(dllexport) DWORD WINAPI ImagineryInstallNativeFaultTrace(LPCWSTR path
         CloseHandle(snapshot);
     } else {
         begin("module.snapshot_error"); text(",\"win32_error\":"); number(GetLastError()); finish();
+    }
+    {
+        const char* names[] = { "RtlProcessFlsData", "LdrShutdownProcess",
+            "LdrShutdownThread", "RtlExitUserProcess", "RtlExitUserThread" };
+        unsigned i; HMODULE ntdll = GetModuleHandleW(L"ntdll.dll");
+        for (i = 0; i < sizeof(names) / sizeof(names[0]); ++i) {
+            FARPROC address = ntdll ? GetProcAddress(ntdll, names[i]) : NULL;
+            begin("ntdll.export"); text(",\"name\":"); json_string(names[i]);
+            text(",\"address\":"); hexadecimal((ULONGLONG)address); finish();
+        }
     }
     handler = AddVectoredExceptionHandler(1, fault_handler);
     begin("trace.installed"); text(",\"success\":"); text(handler ? "true" : "false"); finish();

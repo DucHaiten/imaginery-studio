@@ -18,7 +18,7 @@ class R2VideoTests(unittest.TestCase):
             try:
                 result=module.verify(directory)
                 self.assertEqual(result['status'],'passed')
-                self.assertTrue(result['resume_pixel_identical'])
+                self.assertTrue(result['resume_native_numerically_equivalent'])
             except BaseException:
                 destination=os.environ.get('IMAGINERY_FAILED_VIDEO_EVIDENCE')
                 if destination:

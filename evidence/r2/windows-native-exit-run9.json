@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "status": "failed_release_gate_preserved",
+  "source_commit": "70384c0a031fe666e62dd9a96fcf873edc796dd0",
+  "workflow_run": 44600366077,
+  "workflow_url": "https://github.com/DucHaiten/imaginery-studio/actions/runs/44600366077",
+  "source_report_sha256": "9a3c0eb4a6de7866717a7c24ee1627657c8a7362ea37ff6e8f13978c9cdf48a9",
+  "targeted_tests": {
+    "exit_code": 3221225477,
+    "tests": [
+      "test_temporal.py",
+      "test_motion_guides.py",
+      "test_video_r2.py",
+      "test_application_update_dependencies.py"
+    ],
+    "clean_exit_runs_required": 5,
+    "attempts": [
+      {
+        "attempt": 1,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true
+      },
+      {
+        "attempt": 2,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true
+      },
+      {
+        "attempt": 3,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true
+      },
+      {
+        "attempt": 4,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true
+      },
+      {
+        "attempt": 5,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true
+      }
+    ],
+    "lifecycle": "Explicit product native resource release before interpreter finalization"
+  },
+  "assertions_per_attempt": 32,
+  "all_assertions_passed": true,
+  "native_exception_capture": {
+    "scope": "Diagnostic only; original five-process gate failure is preserved",
+    "heap_request": "Standard Windows heap: _NO_DEBUG_HEAP=1 in observed children only",
+    "observer_sha256": "784b80cf9de9b15c27a355c9e543405d79e98898706c29c9f784f9e9ea06a877",
+    "captures": [
+      {
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "native_trace": "observed-native-exit-1.native.jsonl",
+        "exceptions": [],
+        "child_exits": [
+          {
+            "event": "process.exit",
+            "pid": 2276,
+            "exit_code": 0,
+            "exit_hex": "0x0"
+          }
+        ]
+      },
+      {
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "native_trace": "observed-native-exit-2.native.jsonl",
+        "exceptions": [],
+        "child_exits": [
+          {
+            "event": "process.exit",
+            "pid": 7088,
+            "exit_code": 0,
+            "exit_hex": "0x0"
+          }
+        ]
+      },
+      {
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "native_trace": "observed-native-exit-3.native.jsonl",
+        "exceptions": [],
+        "child_exits": [
+          {
+            "event": "process.exit",
+            "pid": 3156,
+            "exit_code": 0,
+            "exit_hex": "0x0"
+          }
+        ]
+      }
+    ]
+  },
+  "real_native_r2_exit_code": 0,
+  "real_entrypoints_exit_code": 0,
+  "lifecycle_traces": [
+    {
+      "file": "targeted-tests-2.lifecycle.jsonl",
+      "events": [
+        "atexit.registered",
+        "release.begin",
+        "release.synchronized",
+        "release.scene_cache_cleared",
+        "release.garbage_collected",
+        "release.complete",
+        "atexit.begin",
+        "release.begin",
+        "release.synchronized",
+        "release.scene_cache_cleared",
+        "release.garbage_collected",
+        "release.complete",
+        "atexit.complete"
+      ]
+    },
+    {
+      "file": "targeted-tests-3.lifecycle.jsonl",
+      "events": [
+        "atexit.registered",
+        "release.begin",
+        "release.synchronized",
+        "release.scene_cache_cleared",
+        "release.garbage_collected",
+        "release.complete",
+        "atexit.begin",
+        "release.begin",
+        "release.synchronized",
+        "release.scene_cache_cleared",
+        "release.garbage_collected",
+        "release.complete",
+        "atexit.complete"
+      ]
+    },
+    {
+      "file": "targeted-tests-4.lifecycle.jsonl",
+      "events": [
+        "atexit.registered",
+        "release.begin",
+        "release.synchronized",
+        "release.scene_cache_cleared",
+        "release.garbage_collected",
+        "release.complete",
+        "atexit.begin",
+        "release.begin",
+        "release.synchronized",
+        "release.scene_cache_cleared",
+        "release.garbage_collected",
+        "release.complete",
+        "atexit.complete"
+      ]
+    },
+    {
+      "file": "targeted-tests-5.lifecycle.jsonl",
+      "events": [
+        "atexit.registered",
+        "release.begin",
+        "release.synchronized",
+        "release.scene_cache_cleared",
+        "release.garbage_collected",
+        "release.complete",
+        "atexit.begin",
+        "release.begin",
+        "release.synchronized",
+        "release.scene_cache_cleared",
+        "release.garbage_collected",
+        "release.complete",
+        "atexit.complete"
+      ]
+    },
+    {
+      "file": "targeted-tests.lifecycle.jsonl",
+      "events": [
+        "atexit.registered",
+        "release.begin",
+        "release.synchronized",
+        "release.scene_cache_cleared",
+        "release.garbage_collected",
+        "release.complete",
+        "atexit.begin",
+        "release.begin",
+        "release.synchronized",
+        "release.scene_cache_cleared",
+        "release.garbage_collected",
+        "release.complete",
+        "atexit.complete"
+      ]
+    }
+  ],
+  "localization": "Imaginery atexit callback completed; earlier library callbacks and later module/DLL destruction were not yet distinguished. Debugger children exited 0. No matching Python Application Error event was returned.",
+  "assertion_reports": [
+    {
+      "file": "targeted-tests-2.xml",
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "targeted-tests-3.xml",
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "targeted-tests-4.xml",
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "targeted-tests-5.xml",
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "targeted-tests.xml",
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

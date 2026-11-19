@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "status": "failed_release_gate_preserved",
+  "source_commit": "12db3bff00b7c22a17eb7df1ad4e44fa9eec89ef",
+  "workflow_run": 44604194891,
+  "workflow_url": "https://github.com/DucHaiten/imaginery-studio/actions/runs/44604194891",
+  "targeted_tests": {
+    "exit_code": 3221225477,
+    "tests": [
+      "test_temporal.py",
+      "test_motion_guides.py",
+      "test_video_r2.py",
+      "test_application_update_dependencies.py"
+    ],
+    "clean_exit_runs_required": 5,
+    "attempts": [
+      {
+        "attempt": 1,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 2,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 3,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 4,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 5,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      }
+    ],
+    "lifecycle": "Explicit product native resource release before interpreter finalization"
+  },
+  "native_exception_capture": {
+    "scope": "CI-only read-only native callback in normal children after pytest returns; original failing gate is preserved",
+    "tracer_sha256": "b0e3a291958f59d5eb9e58c385951b382a971fa2a84ee2e6f7c58fcef5a12a3f",
+    "captures": [
+      {
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "native_trace": "traced-native-exit-1.native.jsonl",
+        "installed": true,
+        "exceptions": [
+          {
+            "event": "exception",
+            "pid": 2368,
+            "thread": 4992,
+            "code": "0xc0000005",
+            "address": "0x7ffc9c7ef2c0",
+            "operation": 8,
+            "referenced_address": "0x7ffc9c7ef2c0",
+            "rip": "0x7ffc9c7ef2c0",
+            "rsp": "0xecf29ef5d8",
+            "rax": "0x7ffc9c7ef2c0",
+            "rcx": "0x27e02a50058",
+            "rdx": "0xe"
+          }
+        ]
+      },
+      {
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "native_trace": "traced-native-exit-2.native.jsonl",
+        "installed": true,
+        "exceptions": []
+      },
+      {
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "native_trace": "traced-native-exit-3.native.jsonl",
+        "installed": true,
+        "exceptions": []
+      }
+    ]
+  },
+  "localized_faults": [
+    {
+      "event": "exception",
+      "pid": 2368,
+      "thread": 4992,
+      "code": "0xc0000005",
+      "address": "0x7ffc9c7ef2c0",
+      "operation": 8,
+      "referenced_address": "0x7ffc9c7ef2c0",
+      "rip": "0x7ffc9c7ef2c0",
+      "rsp": "0xecf29ef5d8",
+      "rax": "0x7ffc9c7ef2c0",
+      "rcx": "0x27e02a50058",
+      "rdx": "0xe",
+      "module_at_pre_shutdown_snapshot": "LLVM-C.dll",
+      "offset_in_snapshot_module": "0x64f2c0"
+    }
+  ],
+  "raw_trace_sha256": "7df524c56d1be24d3617e29d364afe9f3b570361c935c30ebc825da7b0b2b82d",
+  "last_python_atexit_marker": true,
+  "localization": "Execute access violation after the final registered Python atexit callback. Address belonged to LLVM-C.dll in the pre-shutdown snapshot. Whether its page was already unmapped requires the next memory-state capture.",
+  "real_native_r2_exit_code": 0,
+  "real_entrypoints_exit_code": 0
+}
