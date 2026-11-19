@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "source_commit": "e4874cf67ded7d9830c2b0412d3fe03cbfe0706d",
+  "workflow_run": "https://github.com/DucHaiten/imaginery-studio/actions/runs/44599236007",
+  "artifact_id": 14565294546,
+  "scope": "Diagnostic only, original release gate retained",
+  "combined_processes": [
+    {
+      "attempt": 1,
+      "exit_code": 3221225477,
+      "exit_hex": "0xc0000005",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true
+    },
+    {
+      "attempt": 2,
+      "exit_code": 3221225477,
+      "exit_hex": "0xc0000005",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true
+    },
+    {
+      "attempt": 3,
+      "exit_code": 3221225477,
+      "exit_hex": "0xc0000005",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true
+    },
+    {
+      "attempt": 4,
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true
+    },
+    {
+      "attempt": 5,
+      "exit_code": 1,
+      "exit_hex": "0x1",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true
+    }
+  ],
+  "debugger_capture": {
+    "scope": "Diagnostic only; original five-process gate failure is preserved",
+    "observer_sha256": "5c1988c1c7e451cfbb0c6851cc4f86613e101e68153a95bbc96d26a3984078bb",
+    "captures": [
+      {
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "native_trace": "observed-native-exit-1.native.jsonl",
+        "exceptions": [],
+        "child_exits": [
+          {
+            "event": "process.exit",
+            "pid": 2496,
+            "exit_code": 0,
+            "exit_hex": "0x0"
+          }
+        ]
+      },
+      {
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "native_trace": "observed-native-exit-2.native.jsonl",
+        "exceptions": [],
+        "child_exits": [
+          {
+            "event": "process.exit",
+            "pid": 5464,
+            "exit_code": 0,
+            "exit_hex": "0x0"
+          }
+        ]
+      },
+      {
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "native_trace": "observed-native-exit-3.native.jsonl",
+        "exceptions": [],
+        "child_exits": [
+          {
+            "event": "process.exit",
+            "pid": 7748,
+            "exit_code": 0,
+            "exit_hex": "0x0"
+          }
+        ]
+      }
+    ]
+  },
+  "actual_entrypoints_status": "passed",
+  "actual_entrypoints_exit_code": 0,
+  "png_difference_255": [
+    {
+      "case": "targeted-tests-3-failed-video",
+      "frames": [
+        {
+          "index": 0,
+          "png_byte_identical": true,
+          "different_channels": 0,
+          "different_pixels": 0,
+          "maximum_absolute_8bit_difference": 0,
+          "mean_absolute_8bit_difference": 0.0
+        },
+        {
+          "index": 1,
+          "png_byte_identical": true,
+          "different_channels": 0,
+          "different_pixels": 0,
+          "maximum_absolute_8bit_difference": 0,
+          "mean_absolute_8bit_difference": 0.0
+        },
+        {
+          "index": 2,
+          "png_byte_identical": true,
+          "different_channels": 0,
+          "different_pixels": 0,
+          "maximum_absolute_8bit_difference": 0,
+          "mean_absolute_8bit_difference": 0.0
+        },
+        {
+          "index": 3,
+          "png_byte_identical": true,
+          "different_channels": 0,
+          "different_pixels": 0,
+          "maximum_absolute_8bit_difference": 0,
+          "mean_absolute_8bit_difference": 0.0
+        },
+        {
+          "index": 4,
+          "png_byte_identical": true,
+          "different_channels": 0,
+          "different_pixels": 0,
+          "maximum_absolute_8bit_difference": 0,
+          "mean_absolute_8bit_difference": 0.0
+        },
+        {
+          "index": 5,
+          "png_byte_identical": false,
+          "different_channels": 1,
+          "different_pixels": 1,
+          "maximum_absolute_8bit_difference": 1,
+          "mean_absolute_8bit_difference": 3.255208333333333e-05
+        }
+      ]
+    },
+    {
+      "case": "targeted-tests-5-failed-video",
+      "frames": [
+        {
+          "index": 0,
+          "png_byte_identical": false,
+          "different_channels": 2,
+          "different_pixels": 2,
+          "maximum_absolute_8bit_difference": 1,
+          "mean_absolute_8bit_difference": 6.510416666666667e-05
+        },
+        {
+          "index": 1,
+          "png_byte_identical": true,
+          "different_channels": 0,
+          "different_pixels": 0,
+          "maximum_absolute_8bit_difference": 0,
+          "mean_absolute_8bit_difference": 0.0
+        },
+        {
+          "index": 2,
+          "png_byte_identical": false,
+          "different_channels": 1,
+          "different_pixels": 1,
+          "maximum_absolute_8bit_difference": 1,
+          "mean_absolute_8bit_difference": 3.255208333333333e-05
+        },
+        {
+          "index": 3,
+          "png_byte_identical": true,
+          "different_channels": 0,
+          "different_pixels": 0,
+          "maximum_absolute_8bit_difference": 0,
+          "mean_absolute_8bit_difference": 0.0
+        },
+        {
+          "index": 4,
+          "png_byte_identical": false,
+          "different_channels": 1,
+          "different_pixels": 1,
+          "maximum_absolute_8bit_difference": 1,
+          "mean_absolute_8bit_difference": 3.255208333333333e-05
+        },
+        {
+          "index": 5,
+          "png_byte_identical": false,
+          "different_channels": 1,
+          "different_pixels": 1,
+          "maximum_absolute_8bit_difference": 1,
+          "mean_absolute_8bit_difference": 3.255208333333333e-05
+        }
+      ]
+    }
+  ],
+  "exr_difference_linear": [
+    {
+      "case": "targeted-tests-3-failed-video",
+      "frames": [
+        {
+          "index": 5,
+          "files": {
+            "linear.exr": {
+              "shape": [
+                80,
+                128,
+                3
+              ],
+              "finite": true,
+              "different_values": 8,
+              "different_pixels": 4,
+              "maximum_absolute_difference": 1.1920928955078125e-07,
+              "mean_absolute_difference": 1.6492170592149098e-11,
+              "value_range": [
+                0.01712868921458721,
+                1.4757367372512817
+              ]
+            },
+            "aovs.exr": {
+              "shape": [
+                80,
+                128,
+                12
+              ],
+              "finite": true,
+              "different_values": 8,
+              "different_pixels": 4,
+              "maximum_absolute_difference": 1.1920928955078125e-07,
+              "mean_absolute_difference": 4.1230426480372746e-12,
+              "value_range": [
+                -0.9987160563468933,
+                15.51562213897705
+              ]
+            },
+            "reconstructed.exr": {
+              "shape": [
+                80,
+                128,
+                3
+              ],
+              "finite": true,
+              "different_values": 22524,
+              "different_pixels": 9921,
+              "maximum_absolute_difference": 1.9073486328125e-06,
+              "mean_absolute_difference": 1.999171217903495e-07,
+              "value_range": [
+                0.041769810020923615,
+                1.2284492254257202
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "targeted-tests-5-failed-video",
+      "frames": [
+        {
+          "index": 0,
+          "files": {
+            "linear.exr": {
+              "shape": [
+                80,
+                128,
+                3
+              ],
+              "finite": true,
+              "different_values": 4,
+              "different_pixels": 3,
+              "maximum_absolute_difference": 5.960464477539063e-08,
+              "mean_absolute_difference": 6.790893773237864e-12,
+              "value_range": [
+                0.006845829542726278,
+                1.3521445989608765
+              ]
+            },
+            "aovs.exr": {
+              "shape": [
+                80,
+                128,
+                12
+              ],
+              "finite": true,
+              "different_values": 4,
+              "different_pixels": 3,
+              "maximum_absolute_difference": 5.960464477539063e-08,
+              "mean_absolute_difference": 1.697723443309466e-12,
+              "value_range": [
+                -0.9987767338752747,
+                16.257984161376953
+              ]
+            },
+            "reconstructed.exr": {
+              "shape": [
+                80,
+                128,
+                3
+              ],
+              "finite": true,
+              "different_values": 22809,
+              "different_pixels": 9979,
+              "maximum_absolute_difference": 1.6093254089355469e-06,
+              "mean_absolute_difference": 2.030323230428621e-07,
+              "value_range": [
+                0.03830685093998909,
+                1.194694995880127
+              ]
+            }
+          }
+        },
+        {
+          "index": 2,
+          "files": {
+            "reconstructed.exr": {
+              "shape": [
+                80,
+                128,
+                3
+              ],
+              "finite": true,
+              "different_values": 23293,
+              "different_pixels": 10103,
+              "maximum_absolute_difference": 1.7881393432617188e-06,
+              "mean_absolute_difference": 2.1114683477208018e-07,
+              "value_range": [
+                0.037156373262405396,
+                1.1762003898620605
+              ]
+            }
+          }
+        },
+        {
+          "index": 4,
+          "files": {
+            "reconstructed.exr": {
+              "shape": [
+                80,
+                128,
+                3
+              ],
+              "finite": true,
+              "different_values": 22776,
+              "different_pixels": 9937,
+              "maximum_absolute_difference": 2.0265579223632812e-06,
+              "mean_absolute_difference": 2.022881138448914e-07,
+              "value_range": [
+                0.04204876720905304,
+                1.2033621072769165
+              ]
+            }
+          }
+        },
+        {
+          "index": 5,
+          "files": {
+            "reconstructed.exr": {
+              "shape": [
+                80,
+                128,
+                3
+              ],
+              "finite": true,
+              "different_values": 22766,
+              "different_pixels": 9960,
+              "maximum_absolute_difference": 1.8477439880371094e-06,
+              "mean_absolute_difference": 2.016673533944413e-07,
+              "value_range": [
+                0.041769810020923615,
+                1.2284492254257202
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "interpretation": "Mismatch includes frames0and2, before cancellation after frame2, and is therefore not evidence of a resume-specific seam. Native raw differences and reconstructed differences are measured; their cause has not been established. Exact equality assertion remains unchanged. Native shutdown fault remains unresolved because the observed debugger children did not reproduce it."
+}

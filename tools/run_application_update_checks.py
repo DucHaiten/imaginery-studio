@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import json
 import os
 from pathlib import Path
 import platform
+import shutil
 import subprocess
 import sys
 import time
@@ -63,7 +65,9 @@ def main():
     if not entrypoint_probe.is_file():
         raise FileNotFoundError(entrypoint_probe)
     started = time.monotonic()
+    started_utc = datetime.datetime.now(datetime.timezone.utc).isoformat()
     report = {"schema_version": 1, "status": "running", "platform": platform.platform(),
+              "started_utc": started_utc,
               "application_release": json.loads((root / "APPLICATION_RELEASE.json").read_text(encoding="utf-8")),
               "gpu_hardware_revalidated": False, "checks": {}}
     env = dict(os.environ, IMAGINERY_ROOT=str(root), PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1",
@@ -73,9 +77,10 @@ def main():
     env.pop("PYTHONPATH", None)
     if sys.platform.startswith("linux"):
         env["LD_LIBRARY_PATH"] = str(root / "runtime/lib") + (os.pathsep + env["LD_LIBRARY_PATH"] if env.get("LD_LIBRARY_PATH") else "")
-    def execute(command, label):
+    def execute(command, label, extra_env=None):
         process_env = dict(env, IMAGINERY_NATIVE_LIFECYCLE_TRACE=str(out / (label + ".lifecycle.jsonl")),
                            IMAGINERY_FAILED_VIDEO_EVIDENCE=str(out / (label + "-failed-video")))
+        process_env.update(extra_env or {})
         completed = subprocess.run(command, cwd=root, env=process_env, capture_output=True, text=True,
                                    encoding="utf-8", errors="replace", timeout=1200)
         (out / (label + ".stdout.txt")).write_text(completed.stdout, encoding="utf-8")
@@ -150,7 +155,8 @@ def main():
                         label = "observed-native-exit-" + str(index + 1)
                         trace = out / (label + ".native.jsonl")
                         result = execute([str(observer), "--log", str(trace), "--", *bootstrap,
-                                          *map(str, tests), "-q", "--junitxml=" + str(out / (label + ".xml"))], label)
+                                          *map(str, tests), "-q", "--junitxml=" + str(out / (label + ".xml"))], label,
+                                         {"_NO_DEBUG_HEAP": "1"})
                         records = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()] if trace.is_file() else []
                         observed.append({"exit_code": result.returncode,
                                          "exit_hex": hex(result.returncode & 0xFFFFFFFF),
@@ -159,6 +165,7 @@ def main():
                                          "child_exits": [r for r in records if r.get("event") == "process.exit"]})
                     report["checks"]["native_exception_capture"] = {
                         "scope": "Diagnostic only; original five-process gate failure is preserved",
+                        "heap_request": "Standard Windows heap: _NO_DEBUG_HEAP=1 in observed children only",
                         "observer_sha256": sha256(observer), "captures": observed}
         command = [str(python), "-I", "-B", "-X", "utf8", "-X", "faulthandler", str(probe),
                    "--output", str(out / "native-r2.json"), "--work-dir", str(out / "native-r2-work")]
@@ -176,6 +183,36 @@ def main():
         report["checks"]["native_entrypoints"] = {"exit_code": completed.returncode, "report": entrypoints}
         if completed.returncode or entrypoints.get("status") != "passed":
             failures.append("Real CLI, persistent render worker or Qt main did not release native state and exit successfully")
+        if sys.platform == "win32":
+            shell = shutil.which("pwsh") or shutil.which("powershell")
+            if shell:
+                script = r'''
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$since = [DateTimeOffset]::Parse($env:IMAGINERY_EVENT_START).LocalDateTime
+try {
+    $events = @(Get-WinEvent -FilterHashtable @{LogName='Application'; Id=1000,1001; StartTime=$since} -ErrorAction Stop |
+        Where-Object { $_.Message -match 'python(\.exe|312)' } |
+        ForEach-Object { @{id=$_.Id; provider=$_.ProviderName; time=$_.TimeCreated.ToUniversalTime().ToString('o'); message=$_.Message; xml=$_.ToXml()} })
+    @{status='collected'; events=$events} | ConvertTo-Json -Depth 6 -Compress
+} catch {
+    if ($_.FullyQualifiedErrorId -like 'NoMatchingEventsFound*') {
+        @{status='no_matching_events'; events=@()} | ConvertTo-Json -Compress
+    } else {
+        @{status='read_error'; error=$_.Exception.Message; events=@()} | ConvertTo-Json -Compress
+    }
+}
+'''
+                result = execute([shell, "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script],
+                                 "windows-application-events", {"IMAGINERY_EVENT_START": started_utc})
+                try:
+                    events = json.loads(result.stdout)
+                except ValueError:
+                    events = {"status": "invalid_response", "exit_code": result.returncode}
+                report["checks"]["windows_application_events"] = events
+                (out / "windows-application-events.json").write_text(json.dumps(events, indent=2) + "\n", encoding="utf-8")
+            else:
+                report["checks"]["windows_application_events"] = {"status": "powershell_unavailable"}
         report["checks"]["runtime_after"] = verify_runtime(root)
         if failures:
             raise RuntimeError("; ".join(failures) + "; see retained stdout/stderr")
