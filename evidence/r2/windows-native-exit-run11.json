@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "failed_release_gate_preserved",
+  "source_commit": "8266cca18ca2ac4409df63b2ff2ae50bb157431a",
+  "workflow_run": 44605239031,
+  "workflow_url": "https://github.com/DucHaiten/imaginery-studio/actions/runs/44605239031",
+  "targeted_tests": {
+    "exit_code": 3221225477,
+    "tests": [
+      "test_temporal.py",
+      "test_motion_guides.py",
+      "test_video_r2.py",
+      "test_application_update_dependencies.py"
+    ],
+    "clean_exit_runs_required": 5,
+    "attempts": [
+      {
+        "attempt": 1,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 2,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 3,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 4,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 5,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      }
+    ],
+    "lifecycle": "Explicit product native resource release before interpreter finalization"
+  },
+  "native_exception_capture": {
+    "scope": "CI-only read-only native callback in normal children after pytest returns; original failing gate is preserved",
+    "tracer_sha256": "0759e1a69d534f4b0b6d6c68bf814572bedb11848722cf7e8144e5655f6012b0",
+    "captures": [
+      {
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "native_trace": "traced-native-exit-1.native.jsonl",
+        "installed": true,
+        "exceptions": []
+      },
+      {
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "native_trace": "traced-native-exit-2.native.jsonl",
+        "installed": true,
+        "exceptions": []
+      },
+      {
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "native_trace": "traced-native-exit-3.native.jsonl",
+        "installed": true,
+        "exceptions": []
+      }
+    ]
+  },
+  "localization": "All three diagnostic children after the shared cache was warmed exited 0, so no fault-time memory state was captured. Original two native AV failures remain failed.",
+  "native_r2": {
+    "exit_code": 0,
+    "status": "passed"
+  },
+  "real_entrypoints_exit_code": 0
+}

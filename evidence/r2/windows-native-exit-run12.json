@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "status": "failed_release_gate_cause_localized",
+  "source_commit": "cb2effba45ca5af8e95f712a7d5b200180fba157",
+  "workflow_run": 44606101720,
+  "workflow_url": "https://github.com/DucHaiten/imaginery-studio/actions/runs/44606101720",
+  "targeted_tests": {
+    "exit_code": 3221225477,
+    "tests": [
+      "test_temporal.py",
+      "test_motion_guides.py",
+      "test_video_r2.py",
+      "test_application_update_dependencies.py"
+    ],
+    "clean_exit_runs_required": 5,
+    "attempts": [
+      {
+        "attempt": 1,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 2,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 3,
+        "exit_code": 3221225477,
+        "exit_hex": "0xc0000005",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 4,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 5,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      }
+    ],
+    "lifecycle": "Explicit product native resource release before interpreter finalization"
+  },
+  "diagnostic_cache": "Each of the three additional children started with a separate empty kernel cache. Original five-process gate unchanged.",
+  "observed_cause": "Windows RtlProcessFlsData invoked the former LLVM-C.dll callback address after its executable image was unmapped, after all registered Python atexit callbacks completed. All three cold diagnostic children reproduced this execute access violation.",
+  "memory_interpretation": "MEM_FREE=0x10000 is decisive; allocation/protection/type fields for a free region are not used to infer its old permissions. The exact DLL PE identifies the original RVA as executable .text.",
+  "llvm_pe": "windows-llvm-pe.json",
+  "captures": [
+    {
+      "trace": "windows-llvm-unmapped-1.jsonl",
+      "sha256": "c1f1cf640078f93b16151e56565c87715e4e817a8577efb6a9c63d7823017860",
+      "fault": {
+        "event": "exception",
+        "pid": 2340,
+        "thread": 708,
+        "code": "0xc0000005",
+        "address": "0x7ffabebff2c0",
+        "operation": 8,
+        "referenced_address": "0x7ffabebff2c0",
+        "rip": "0x7ffabebff2c0",
+        "rsp": "0xd3f5bef7f8",
+        "rax": "0x7ffabebff2c0",
+        "rcx": "0x23864020058",
+        "rdx": "0xe"
+      },
+      "memory": {
+        "event": "fault.memory",
+        "pid": 2340,
+        "thread": 708,
+        "query_bytes": 48,
+        "base": "0x7ffabebff000",
+        "allocation_base": "0x0",
+        "region_bytes": 67637248,
+        "state": "0x10000",
+        "protection": "0x1",
+        "type": "0x0"
+      },
+      "target_module_snapshot": {
+        "event": "module.snapshot",
+        "pid": 2340,
+        "thread": 708,
+        "base": "0x7ffabe5b0000",
+        "bytes": 74199040,
+        "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll"
+      },
+      "target_rva": "0x64f2c0",
+      "first_stack_return_address": "0x7ffafd94bab4",
+      "caller": "RtlProcessFlsData+0xf4",
+      "final_python_atexit_marker_completed": true
+    },
+    {
+      "trace": "windows-llvm-unmapped-2.jsonl",
+      "sha256": "4b740d2bd924eb7419a2f7bf4b8610d0404cbafe493a6cf84d46eb2c81e18cbf",
+      "fault": {
+        "event": "exception",
+        "pid": 5748,
+        "thread": 1656,
+        "code": "0xc0000005",
+        "address": "0x7ffabebff2c0",
+        "operation": 8,
+        "referenced_address": "0x7ffabebff2c0",
+        "rip": "0x7ffabebff2c0",
+        "rsp": "0x72e19efa28",
+        "rax": "0x7ffabebff2c0",
+        "rcx": "0x24d013d0058",
+        "rdx": "0xe"
+      },
+      "memory": {
+        "event": "fault.memory",
+        "pid": 5748,
+        "thread": 1656,
+        "query_bytes": 48,
+        "base": "0x7ffabebff000",
+        "allocation_base": "0x0",
+        "region_bytes": 67637248,
+        "state": "0x10000",
+        "protection": "0x1",
+        "type": "0x0"
+      },
+      "target_module_snapshot": {
+        "event": "module.snapshot",
+        "pid": 5748,
+        "thread": 1656,
+        "base": "0x7ffabe5b0000",
+        "bytes": 74199040,
+        "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll"
+      },
+      "target_rva": "0x64f2c0",
+      "first_stack_return_address": "0x7ffafd94bab4",
+      "caller": "RtlProcessFlsData+0xf4",
+      "final_python_atexit_marker_completed": true
+    },
+    {
+      "trace": "windows-llvm-unmapped-3.jsonl",
+      "sha256": "f8a9cb336e98c2c5288dc1a6a33633b039dd008d7f434d3fead70d89a5779b71",
+      "fault": {
+        "event": "exception",
+        "pid": 6568,
+        "thread": 5184,
+        "code": "0xc0000005",
+        "address": "0x7ffabebff2c0",
+        "operation": 8,
+        "referenced_address": "0x7ffabebff2c0",
+        "rip": "0x7ffabebff2c0",
+        "rsp": "0x1b40bef528",
+        "rax": "0x7ffabebff2c0",
+        "rcx": "0x19980000058",
+        "rdx": "0xe"
+      },
+      "memory": {
+        "event": "fault.memory",
+        "pid": 6568,
+        "thread": 5184,
+        "query_bytes": 48,
+        "base": "0x7ffabebff000",
+        "allocation_base": "0x0",
+        "region_bytes": 67637248,
+        "state": "0x10000",
+        "protection": "0x1",
+        "type": "0x0"
+      },
+      "target_module_snapshot": {
+        "event": "module.snapshot",
+        "pid": 6568,
+        "thread": 5184,
+        "base": "0x7ffabe5b0000",
+        "bytes": 74199040,
+        "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll"
+      },
+      "target_rva": "0x64f2c0",
+      "first_stack_return_address": "0x7ffafd94bab4",
+      "caller": "RtlProcessFlsData+0xf4",
+      "final_python_atexit_marker_completed": true
+    }
+  ],
+  "upstream_shutdown_source": {
+    "url": "https://github.com/mitsuba-renderer/drjit-core/blob/3b96411288b9938889045308654ba37d4ef24b71/src/llvm_api.cpp",
+    "git_blob": "090100bb9b261ec37d280248acc15ee832367398",
+    "observation": "jitc_llvm_api_shutdown calls FreeLibrary on the dynamically loaded LLVM module. This source path is consistent with the observed lost module lifetime."
+  },
+  "candidate_fix": {
+    "status": "implemented_pending_native_gate",
+    "file": "app/imaginery/runtime_paths.py",
+    "sha256": "8ab9c23aed5514c0fca396e8c2e4528bb17c8f00fe32ccea853c1c499f1a2579",
+    "policy": "Own the exact bundled LLVM mapping for the full Windows process lifetime via GetModuleHandleExW PIN|FROM_ADDRESS; normal cleanup, destructors and process exit remain active.",
+    "api_source": "https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexw"
+  },
+  "real_native_r2_exit_code": 0,
+  "real_entrypoints_exit_code": 0
+}

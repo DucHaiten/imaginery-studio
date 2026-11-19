@@ -11,6 +11,39 @@ _RUNTIME_DLLS = []
 _CONFIGURED = set()
 
 
+def _pin_windows_llvm(path):
+    """Keep the bundled compiler mapped until Windows finishes native exit callbacks.
+
+    Dr.Jit releases its LLVM LoadLibrary reference during shutdown. Windows
+    can still invoke LLVM-owned FLS callbacks after Python finalization, so
+    the application owns this module for the full process lifetime. PIN delays
+    unmapping, while normal resource cleanup and process exit remain active.
+    """
+    import ctypes
+
+    library = ctypes.WinDLL(str(path.resolve()), use_last_error=True)
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    filename = kernel.GetModuleFileNameW
+    filename.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_uint32]
+    filename.restype = ctypes.c_uint32
+    buffer = ctypes.create_unicode_buffer(32768)
+    size = filename(ctypes.c_void_p(library._handle), buffer, len(buffer))
+    if not size or size >= len(buffer):
+        raise ctypes.WinError(ctypes.get_last_error())
+    if not Path(buffer.value).samefile(path):
+        raise RuntimeError("Loaded LLVM module does not match the bundled compiler")
+    pin = kernel.GetModuleHandleExW
+    pin.argtypes = [ctypes.c_uint32, ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)]
+    pin.restype = ctypes.c_int
+    pinned = ctypes.c_void_p()
+    # PIN | FROM_ADDRESS: operate on this exact mapping, not a matching basename.
+    if not pin(0x00000001 | 0x00000004, ctypes.c_void_p(library._handle), ctypes.byref(pinned)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    if pinned.value != library._handle:
+        raise RuntimeError("Windows returned a different module while pinning bundled LLVM")
+    _RUNTIME_DLLS.append(library)
+
+
 def _windows_kernel_cache(root):
     """Keep compiled objects separate across shipped LLVM/core builds."""
     manifest = root / "runtime/WINDOWS_BUILD.json"
@@ -38,7 +71,6 @@ def configure_runtime(root=None):
     key = str(root)
     if key in _CONFIGURED:
         return root
-    _CONFIGURED.add(key)
     native, binaries, packages = root / "runtime/lib", root / "runtime/bin", root / "runtime/python"
     os.environ.setdefault("IMAGINERY_ROOT", key)
     os.environ.setdefault("PYTHONNOUSERSITE", "1")
@@ -106,4 +138,8 @@ def configure_runtime(root=None):
             # the bundled CRT that satisfies the newer renderer wheel.
             import ctypes
             _RUNTIME_DLLS.append(ctypes.WinDLL(str(current_msvcp)))
+        bundled_llvm = native / "LLVM-C.dll"
+        if bundled_llvm.is_file():
+            _pin_windows_llvm(bundled_llvm)
+    _CONFIGURED.add(key)
     return root
