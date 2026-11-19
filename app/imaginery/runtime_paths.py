@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 
 _DLL_HANDLES = []
+_RUNTIME_DLLS = []
 _CONFIGURED = set()
 
 
@@ -96,4 +97,13 @@ def configure_runtime(root=None):
         for directory in directories:
             # Handles must remain alive for delayed imports of native modules.
             _DLL_HANDLES.append(os.add_dll_directory(directory))
+    if windows:
+        current_msvcp = native / "msvcp140.dll"
+        if current_msvcp.is_file():
+            # Qt may otherwise load the older copy beside its .pyd first via
+            # LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR. The GUI subsequently imports
+            # Mitsuba while baking native EXR material fields, so both must use
+            # the bundled CRT that satisfies the newer renderer wheel.
+            import ctypes
+            _RUNTIME_DLLS.append(ctypes.WinDLL(str(current_msvcp)))
     return root

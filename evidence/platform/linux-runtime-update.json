@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "archive": "Imaginery_Studio_Linux_GPU_Update_v0.2.0.zip",
-  "archive_bytes": 207752130,
-  "archive_sha256": "e65a858967312dd1b95ef29a2c0f81fcd7eca94a376a58411d9052fde0ae8634",
+  "archive_bytes": 207753278,
+  "archive_sha256": "6992c45e64f3f66ce0521073115f73c39f1aec36a6ae8ccf2af257a558bee553",
   "payload_files": 164,
-  "payload_bytes": 406936093,
+  "payload_bytes": 406938897,
   "archive_crc_verified": true,
   "installer_transaction": {
     "status": "passed",
@@ -221,7 +221,7 @@
     "app/imaginery/recipes.py": "e4f0158173f7cdc252ab08aaffda94ae8000f75d2033456f822c7e8f5142d10b",
     "app/imaginery/render_worker.py": "e39cfb0273baa1206f5ec584b091e3c6047dad73cc57e4edb93ac47d8f6b2959",
     "app/imaginery/renderer.py": "e4ff38502b93eaf31ae15f774ef1880414b8a514ae4a26380204e4cef927d068",
-    "app/imaginery/runtime_paths.py": "dd54cd8b883eabc7feb1b97d609e542d5e2845e2b606d5ec1110e8caccbd763b",
+    "app/imaginery/runtime_paths.py": "5fac9137e3badd6ab35863f6cc340296741f586416349a96a099a092d37d6467",
     "app/imaginery/scene_builder.py": "faf7c9b82b65b9a525959c56b265d8817da761a74a5f9634a5b49d5ce73312f9",
     "app/imaginery/scene_builders/__init__.py": "693a0daa79a4541b0932e2342e4fca8d0c334811677cd28974e71df33831f74b",
     "app/imaginery/scene_builders/coast.py": "c89cbe06b5754eb4bda81f51e8932f5dacdfa4b52dd51ad61ba71d19d5265a7d",
@@ -242,5 +242,27 @@
     "claim": "Existing complete Linux portable runtime verified on Linux x86-64, glibc 2.41, AVX2/FMA3.",
     "scope": "Documentation only; all application and native binary bytes unchanged.",
     "reason": "glibc 2.28 is the added pyluxcore wheel floor, not the existing complete portable runtime compatibility floor."
+  },
+  "windows_only_source_sync": {
+    "file": "app/imaginery/runtime_paths.py",
+    "previous_sha256": "dd54cd8b883eabc7feb1b97d609e542d5e2845e2b606d5ec1110e8caccbd763b",
+    "sha256": "5fac9137e3badd6ab35863f6cc340296741f586416349a96a099a092d37d6467",
+    "scope": "Windows-only versioned JIT cache namespace and preload of the bundled msvcp140.dll. Linux execution branches are unchanged.",
+    "native_runtime_hashes_unchanged": true,
+    "prior_actual_linux_verification_retained": true,
+    "broad_native_tests_repeated": false,
+    "documentation_synced": [
+      "README.md",
+      "docs/WINDOWS.md",
+      "docs/GITHUB_DELIVERY.md",
+      "docs/RELEASE_v0.2.0.md",
+      "docs/NATIVE_RENDER_BACKENDS.md"
+    ],
+    "changed_payload_paths": [
+      "app/imaginery/runtime_paths.py",
+      "docs/GITHUB_DELIVERY.md",
+      "docs/RELEASE_v0.2.0.md",
+      "docs/WINDOWS.md"
+    ]
   }
 }

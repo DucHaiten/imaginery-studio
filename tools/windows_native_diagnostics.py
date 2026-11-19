@@ -35,6 +35,7 @@ def loaded_module(name):
 
 def child(root, llvm, phase, out, cache):
     faulthandler.enable(all_threads=True)
+    os.environ["IMAGINERY_ROOT"] = str(root)
     sys.path[:0] = [str(root / "runtime/python"), str(root / "app"), str(root / "tools")]
     from imaginery.runtime_paths import configure_runtime
     configure_runtime(root)

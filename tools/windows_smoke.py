@@ -84,6 +84,15 @@ def phase_ui(root, out):
     store = ProjectStore.create(out / "project", source=source)
     window = StudioWindow(store, auto_render=False)
     window.show()
+    # The real editor imports Qt before material-field baking imports Mitsuba.
+    # Exercise that exact shared-process DLL order as well as its render worker.
+    import mitsuba as mi
+    import numpy as np
+    mi.set_variant("llvm_ad_rgb")
+    qt_native_image = out / "qt-first-mitsuba.exr"
+    mi.Bitmap(np.full((8, 8, 3), .25, dtype=np.float32)).write(str(qt_native_image))
+    loaded = np.asarray(mi.Bitmap(str(qt_native_image)))
+    assert loaded.shape == (8, 8, 3) and np.allclose(loaded, .25)
     deadline = time.monotonic() + 90
     while True:
         app.processEvents()
@@ -116,7 +125,8 @@ def phase_ui(root, out):
     window.close()
     app.processEvents()
     return {"platform_plugin": app.platformName(), "window_size": [capture.width(), capture.height()], "screenshot": "ui.png", "font_family": raw_font.familyName(), "latin_vietnamese_glyphs": True,
-            "desktop_render_job": job_id, "desktop_render_status": job["status"], "frame_displayed": window.viewport.frame_path}
+            "desktop_render_job": job_id, "desktop_render_status": job["status"], "frame_displayed": window.viewport.frame_path,
+            "qt_first_mitsuba_exr_round_trip": True}
 
 
 def phase_render(root, out):
@@ -330,6 +340,8 @@ def main():
             shutil.rmtree(cache)
         cache.mkdir(parents=True, exist_ok=True)
         env = {**os.environ, "DRJIT_CACHE_DIR": str(cache)}
+        if phase == "ui":
+            env["QT_QPA_PLATFORM"] = "windows"
         completed = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace",
                                    timeout=900 if phase == "content" else 300, env=env)
         (evidence / (phase + ".stdout.txt")).write_text(completed.stdout, encoding="utf-8")

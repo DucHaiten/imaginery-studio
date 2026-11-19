@@ -31,7 +31,7 @@ Workflow Windows chạy trên Windows Server 2022 x64. Mục tiêu phân phối 
 
 Build host cần Python 3.12 x64, Visual Studio 2022 Build Tools với thành phần Desktop development with C++, và CMake. Chạy setup-windows.ps1. Script tạo build/windows/Imaginery-Studio, tải các bản phân phối và SDK có hash được pin, biên dịch các DLL rồi chạy bộ kiểm tra native với cache JIT riêng, mới cho từng phần. Dùng tham số -InPlace nếu muốn lắp bộ chạy trực tiếp vào source checkout. Tham số -ContentZip nhận gói nội dung dùng chung và giữ nguyên mesh/texture của các cảnh.
 
-Workflow Windows x64 portable studio tạo artifact tải được sau khi các kiểm tra đạt. Chạy workflow thủ công với include_content bật để tải toàn bộ nội dung của release. Push lên nhánh platform tạo bản ứng dụng cùng cảnh tự chứa để kiểm tra native; push lên main tạo gói đầy đủ và chỉ xuất bản release sau khi các kiểm tra Windows cùng SHA256 và CRC của toàn bộ ZIP đạt. Artifact có runtime/WINDOWS_BUILD.json ghi rõ content_included và commit nguồn của chính gói đó. Bản đã xuất bản không bị ghi đè khi chạy lại workflow.
+Workflow Windows x64 portable studio giữ báo cáo kiểm tra dưới dạng artifact. Chạy workflow thủ công với include_content bật để tải toàn bộ nội dung của release. Push lên nhánh platform biên dịch ứng dụng cùng cảnh tự chứa để kiểm tra native; push lên main tạo gói đầy đủ và chỉ tải trực tiếp lên GitHub Release sau khi các kiểm tra Windows cùng SHA256 và CRC của toàn bộ ZIP đạt. Gói đầy đủ có runtime/WINDOWS_BUILD.json ghi rõ content_included và commit nguồn. Bản đã xuất bản không bị ghi đè khi chạy lại workflow.
 
 ## Ghi chú triển khai
 

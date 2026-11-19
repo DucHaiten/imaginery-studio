@@ -1,0 +1,98 @@
+{
+  "scope": "Explicit LLVM A/B diagnostics; full Windows release checks are separate",
+  "candidates": [
+    {
+      "llvm": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\lib\\LLVM-C.dll",
+      "phases": {
+        "stock": {
+          "stock_vector_sum": 4194304.0,
+          "stock_cornell_render": "passed",
+          "dimensions": [
+            64,
+            36
+          ],
+          "status": "passed",
+          "expected_llvm": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\lib\\LLVM-C.dll",
+          "kernel_cache": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\evidence\\windows\\llvm-comparison\\1-cache-stock",
+          "loaded_llvm": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\lib\\LLVM-C.dll",
+          "loaded_msvcp": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\cpython\\MSVCP140.dll",
+          "loaded_vcruntime": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\cpython\\VCRUNTIME140.dll",
+          "loaded_tbb": null,
+          "exit_code": 0,
+          "exit_hex": "0x0"
+        },
+        "stock-warm": {
+          "stock_vector_sum": 4194304.0,
+          "stock_cornell_render": "passed",
+          "dimensions": [
+            64,
+            36
+          ],
+          "status": "passed",
+          "expected_llvm": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\lib\\LLVM-C.dll",
+          "kernel_cache": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\evidence\\windows\\llvm-comparison\\1-cache-stock",
+          "loaded_llvm": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\lib\\LLVM-C.dll",
+          "loaded_msvcp": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\cpython\\MSVCP140.dll",
+          "loaded_vcruntime": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\cpython\\VCRUNTIME140.dll",
+          "loaded_tbb": null,
+          "exit_code": 0,
+          "exit_hex": "0x0"
+        },
+        "curve": {
+          "status": "failed",
+          "error": "Traceback (most recent call last):\n  File \"D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\tools\\windows_native_diagnostics.py\", line 65, in child\n    result = selected(root, out)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\tools\\windows_smoke.py\", line 55, in phase_curve\n    raise RuntimeError(\"Native curve endpoint regression failed\")\nRuntimeError: Native curve endpoint regression failed\n",
+          "loaded_llvm": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\lib\\LLVM-C.dll",
+          "exit_code": 1,
+          "exit_hex": "0x1"
+        },
+        "app-render": {
+          "render_status": "completed",
+          "dimensions": [
+            64,
+            36
+          ],
+          "renderer": {
+            "name": "Mitsuba",
+            "version": "3.9.1",
+            "drjit_version": "1.5.0",
+            "implementation_sha256": "e4ff38502b93eaf31ae15f774ef1880414b8a514ae4a26380204e4cef927d068",
+            "variant": "llvm_ad_rgb",
+            "device": "CPU \u00b7 Mitsuba LLVM/Embree",
+            "backend": "mitsuba",
+            "device_type": "cpu",
+            "device_selection": {
+              "id": "mitsuba:cpu",
+              "backend": "mitsuba",
+              "device": "cpu",
+              "device_type": "cpu",
+              "device_index": null,
+              "variant": "llvm_ad_rgb",
+              "label": "CPU \u00b7 Mitsuba LLVM/Embree",
+              "name": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+              "vendor": "CPU",
+              "available": true,
+              "hardware_render_verified": true,
+              "requested_backend": "mitsuba",
+              "requested_device": "cpu",
+              "automatic_cpu_selection": false
+            },
+            "native_curve_backend": null,
+            "platform": "Windows-2022Server-10.0.20348-SP0",
+            "thread_count": 2
+          },
+          "frame": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\evidence\\windows\\llvm-comparison\\1-app-render\\frame\\frame.png",
+          "status": "passed",
+          "expected_llvm": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\lib\\LLVM-C.dll",
+          "kernel_cache": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\evidence\\windows\\llvm-comparison\\1-cache-app-render",
+          "loaded_llvm": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\lib\\LLVM-C.dll",
+          "loaded_msvcp": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\cpython\\MSVCP140.dll",
+          "loaded_vcruntime": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\cpython\\VCRUNTIME140.dll",
+          "loaded_tbb": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows\\Imaginery-Studio\\runtime\\python\\pyoidn\\oidn\\bin\\tbb12.dll",
+          "exit_code": 0,
+          "exit_hex": "0x0"
+        }
+      },
+      "status": "failed"
+    }
+  ]
+}

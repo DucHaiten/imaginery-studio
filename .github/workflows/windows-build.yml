@@ -43,6 +43,8 @@ jobs:
   windows-native:
     runs-on: windows-2022
     timeout-minutes: 90
+    permissions:
+      contents: write
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
@@ -51,6 +53,8 @@ jobs:
       IMAGINERY_WINDOWS_DIAGNOSTICS: ${{ github.ref != 'refs/heads/main' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12.10'
@@ -108,38 +112,14 @@ jobs:
             build/windows-cache/drjit-windows/build/CMakeFiles/CMakeConfigureLog.yaml
             build/windows-cache/vc-redist-install*.log
             build/windows-cache/msvc-runtime-discovery.json
+            !build/windows/Imaginery-Studio/evidence/windows/kernel-cache/**
+            !build/windows/Imaginery-Studio/evidence/windows/llvm-comparison/*cache*/**
           retention-days: 30
-      - name: Upload verified portable Windows package
-        uses: actions/upload-artifact@v4
-        with:
-          name: Imaginery-Studio-v0.2.0-Windows-x64
-          path: dist/*
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 30
-
-  publish-validated-release:
-    needs: windows-native
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.include_content)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    permissions:
-      contents: write
-      actions: read
-    env:
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12.10'
-      - uses: actions/download-artifact@v4
-        with:
-          name: Imaginery-Studio-v0.2.0-Windows-x64
-          path: dist
-      - uses: actions/download-artifact@v4
-        with:
-          name: Windows-native-evidence-${{ github.run_number }}
-          path: windows-evidence
       - name: Publish verified full package at the exact tested commit
-        run: python tools/publish_windows_release.py --dist dist --evidence windows-evidence --notes docs/RELEASE_v0.2.0.md
+        if: success() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.include_content)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/publish_windows_release.py --dist dist --evidence build/windows/Imaginery-Studio --notes docs/RELEASE_v0.2.0.md
+          if ($LASTEXITCODE -ne 0) { throw 'Validated Windows release publication failed' }
