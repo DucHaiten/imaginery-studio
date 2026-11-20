@@ -1050,12 +1050,29 @@ def _bilinear(image, u, v, channel=None):
     return (data[y0, x0] * (1 - fx) + data[y0, x1] * fx) * (1 - fy) + (data[y1, x0] * (1 - fx) + data[y1, x1] * fx) * fy
 
 
-def display_transform(linear_rgb, camera, seed=0):
-    """Camera display only. Raw linear EXR is never passed through this function."""
+def display_transform_float(linear_rgb, camera, seed=0, *, unwarped=False):
+    """Camera display in float [0,1], before quantization and final R2TAA.
+
+    Keeping this stage in float avoids quantizing the temporal resolve input.
+    The final display history remains independent of native radiance history.
+    """
     p = _profile(camera)
     x = np.maximum(np.asarray(linear_rgb, dtype=np.float32), 0) * (2.0 ** p["exposure_ev"])
     x = np.clip((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0, 1)
     x = np.where(x <= .0031308, 12.92 * x, 1.055 * np.power(x, 1 / 2.4) - .055)
+    if unwarped:
+        return np.ascontiguousarray(np.clip(x, 0, 1), dtype=np.float32)
+    return display_finish_float(x, camera, seed)
+
+
+def display_finish_float(display_rgb, camera, seed=0):
+    """Apply lens/display finishing after the unwarped geometric R2TAA stage.
+
+    Correspondence is defined on the native film. Distortion, chromatic lens
+    shifts and grain therefore happen after temporal resolve, exactly once.
+    """
+    p = _profile(camera)
+    x = np.asarray(display_rgb, dtype=np.float32).copy()
     h, w = x.shape[:2]
     if any(p[k] for k in ("distortion", "chromatic_aberration", "vignette")):
         out = np.empty_like(x)
@@ -1072,10 +1089,15 @@ def display_transform(linear_rgb, camera, seed=0):
     if p["grain"]:
         rng = np.random.default_rng(int(seed))
         x += rng.normal(0, p["grain"], (h, w, 1)).astype(np.float32)
-    return np.uint8(np.rint(np.clip(x, 0, 1) * 255))
+    return np.ascontiguousarray(np.clip(x, 0, 1), dtype=np.float32)
 
 
-def denoise_linear(linear_rgb, albedo=None, normal=None):
+def display_transform(linear_rgb, camera, seed=0):
+    """Quantized camera display. Existing still-image output stays unchanged."""
+    return np.uint8(np.rint(display_transform_float(linear_rgb, camera, seed) * 255))
+
+
+def denoise_linear(linear_rgb, albedo=None, normal=None, *, prefilter_aux=False):
     """Run native OIDN RT on CPU. Return a separate array and method metadata."""
     try:
         import pyoidn
@@ -1094,21 +1116,45 @@ def denoise_linear(linear_rgb, albedo=None, normal=None):
         device.set_int("numThreads", max(1, min(8, os.cpu_count() or 1)))
         device.commit()
         check(device)
+        # Noisy albedo and shading-normal AOVs can imprint sampling variation on
+        # the beauty result. Use OIDN's auxiliary-only filters before declaring
+        # cleanAux, as required by the native RT filter's API contract.
+        auxiliary = []
+        for name, value, lower in ((pyoidn.OIDN_IMAGE_ALBEDO, albedo, 0),
+                                   (pyoidn.OIDN_IMAGE_NORMAL, normal, -1)):
+            if value is None:
+                continue
+            array = np.ascontiguousarray(np.clip(value, lower, 1), dtype=np.float32)
+            if array.shape != color.shape or not np.isfinite(array).all():
+                raise RendererError("Open Image Denoise auxiliary must match the finite RGB image")
+            if prefilter_aux:
+                clean = np.empty_like(array)
+                aux_filter = pyoidn.Filter(device, pyoidn.OIDN_FILTER_TYPE_RT)
+                try:
+                    aux_filter.set_image(name, array, pyoidn.OIDN_FORMAT_FLOAT3)
+                    aux_filter.set_image(pyoidn.OIDN_IMAGE_OUTPUT, clean, pyoidn.OIDN_FORMAT_FLOAT3)
+                    aux_filter.set_int("maxMemoryMB", 1024)
+                    aux_filter.set_quality(pyoidn.OIDN_QUALITY_HIGH)
+                    aux_filter.commit()
+                    check(device)
+                    aux_filter.execute()
+                    check(device)
+                finally:
+                    aux_filter.release()
+                if not np.isfinite(clean).all():
+                    raise RendererError("Open Image Denoise auxiliary filter returned non-finite pixels")
+                array = np.ascontiguousarray(np.clip(clean, lower, 1))
+            auxiliary.append((name, array))
         filt = pyoidn.Filter(device, pyoidn.OIDN_FILTER_TYPE_RT)
         try:
             check(device)
             filt.set_image(pyoidn.OIDN_IMAGE_COLOR, color, pyoidn.OIDN_FORMAT_FLOAT3)
             # Keep these contiguous arrays alive through execute().
-            auxiliary = []
-            if albedo is not None:
-                auxiliary.append(np.ascontiguousarray(np.clip(albedo, 0, 1), dtype=np.float32))
-                filt.set_image(pyoidn.OIDN_IMAGE_ALBEDO, auxiliary[-1], pyoidn.OIDN_FORMAT_FLOAT3)
-            if normal is not None:
-                auxiliary.append(np.ascontiguousarray(np.clip(normal, -1, 1), dtype=np.float32))
-                filt.set_image(pyoidn.OIDN_IMAGE_NORMAL, auxiliary[-1], pyoidn.OIDN_FORMAT_FLOAT3)
+            for name, array in auxiliary:
+                filt.set_image(name, array, pyoidn.OIDN_FORMAT_FLOAT3)
             filt.set_image(pyoidn.OIDN_IMAGE_OUTPUT, output, pyoidn.OIDN_FORMAT_FLOAT3)
             filt.set_bool("hdr", True)
-            filt.set_bool("cleanAux", False)
+            filt.set_bool("cleanAux", bool(prefilter_aux and auxiliary))
             filt.set_int("maxMemoryMB", 1024)
             filt.set_quality(pyoidn.OIDN_QUALITY_HIGH)
             filt.commit()
@@ -1120,7 +1166,8 @@ def denoise_linear(linear_rgb, albedo=None, normal=None):
     if not np.isfinite(output).all():
         raise RendererError("Open Image Denoise returned non-finite pixels")
     return output, {"algorithm": "Intel Open Image Denoise RT", "binding_version": version("pyoidn"),
-                    "device": "CPU", "hdr": True, "quality": "high", "clean_aux": False,
+                    "device": "CPU", "hdr": True, "quality": "high", "clean_aux": bool(prefilter_aux and auxiliary),
+                    "auxiliary_prefilter": "OIDN RT auxiliary-only filters" if prefilter_aux and auxiliary else None,
                     "auxiliary": [name for name, value in (("albedo", albedo), ("normal", normal)) if value is not None],
                     "raw_linear_unchanged": True, "seconds_synchronized": time.perf_counter() - start,
                     "nature": "learned denoising postprocess; raw Monte Carlo radiance remains a separate file"}

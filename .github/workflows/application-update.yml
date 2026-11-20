@@ -27,9 +27,10 @@ on:
       - 'tests/test_motion_guides.py'
       - 'tests/test_video_r2.py'
       - 'tests/test_application_update_dependencies.py'
+      - 'tests/test_application_update_package.py'
       - 'tests/test_opaque_directional.py'
-      - 'docs/APPLICATION_UPDATE_v0.3.0.md'
-      - 'docs/RELEASE_v0.3.0.md'
+      - 'docs/APPLICATION_UPDATE_v*.md'
+      - 'docs/RELEASE_v*.md'
 
 permissions:
   contents: read
@@ -138,11 +139,11 @@ jobs:
             !build/application-validation/**/kernel-cache/**
             !build/application-validation/native-r2-work/**/cache/**
           retention-days: 30
-      - name: Attach the verified update to a draft v0.3.0 release
+      - name: Attach the verified application update to its versioned draft release
         if: success() && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish_draft
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python tools/publish_application_update.py --dist dist --validation build/application-validation/APPLICATION_UPDATE_VALIDATION.json --notes docs/RELEASE_v0.3.0.md
+          python tools/publish_application_update.py --dist dist --validation build/application-validation/APPLICATION_UPDATE_VALIDATION.json
           if ($LASTEXITCODE -ne 0) { throw 'Verified draft update publication failed' }

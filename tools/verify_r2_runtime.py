@@ -97,6 +97,7 @@ def compare_native_sequences(work_dir, resumed, uninterrupted, source, backend='
                          'frame_count': count, 'completed_frames': count, 'dimensions': [width, height],
                          'settings': expected_settings, 'source_start_seconds': 0,
                          'reconstruction': {'mode': 'r2', 'settings': {'spatial_iterations': 0, 'shutter_fraction': 0},
+                                            'final_resolve': {'shutter_fraction': 0},
                                             'warmup_frames': warmup, 'warmup_completed': warmup,
                                             'native_resolution': True, 'upscale': False}}
     for name, sequence in (('resumed', resumed), ('uninterrupted', uninterrupted)):
@@ -106,6 +107,12 @@ def compare_native_sequences(work_dir, resumed, uninterrupted, source, backend='
         check(f'{name}.sequence.motion_blur', blur.get('applied') is False and
               blur.get('shutter_seconds') == 0 and blur.get('temporal_samples') == 1)
         check(f'{name}.sequence.frame_records', len(sequence.get('frames', [])) == count)
+        for state_name in ('temporal_checkpoint', 'resolve_checkpoint'):
+            saved = sequence.get(state_name, {})
+            state_path = work / f'{name}-frames' / saved.get('path', 'missing-state')
+            check(f'{name}.sequence.{state_name}', saved.get('frame_index') == count-1
+                  and state_path.is_file()
+                  and hashlib.sha256(state_path.read_bytes()).hexdigest() == saved.get('sha256'))
     for key in ('render_identity', 'implementation', 'motion_blur'):
         check(f'sequence.{key}.unchanged', bool(resumed.get(key)) and resumed.get(key) == uninterrupted.get(key))
     check('sequence.resume_count', resumed.get('resume_count') == 1 and not uninterrupted.get('resume_count', 0))
@@ -154,6 +161,13 @@ def compare_native_sequences(work_dir, resumed, uninterrupted, source, backend='
                       result.get('frame_index') == index + warmup and result.get('raw_linear_unchanged') is True and
                       result.get('spatial', {}).get('passes') == 0 and
                       reconstruction.get('spatial_resolver', {}).get('history_feedback') is False)
+                final = reconstruction.get('final_resolve', {})
+                check(prefix + '.final_resolve', bool(final.get('algorithm')) and
+                      final.get('frame_index') == index + warmup)
+                check(prefix + '.auxiliary_prefilter',
+                      reconstruction.get('spatial_resolver', {}).get('clean_aux') is True and
+                      reconstruction.get('spatial_resolver', {}).get('auxiliary_prefilter') ==
+                      'OIDN RT auxiliary-only filters')
                 png = folder / f'frame_{index:06d}.png'
                 png_hashes.append(hashlib.sha256(png.read_bytes()).hexdigest())
                 check(prefix + '.png_sha256', png_hashes[-1] == record.get('sha256'))
@@ -176,6 +190,28 @@ def compare_native_sequences(work_dir, resumed, uninterrupted, source, backend='
             check(f'frame[{index}].spatial_resolver.unchanged',
                   {k: v for k, v in a['reconstruction']['spatial_resolver'].items() if k != 'seconds_synchronized'} ==
                   {k: v for k, v in b['reconstruction']['spatial_resolver'].items() if k != 'seconds_synchronized'})
+            final_a, final_b = a['reconstruction']['final_resolve'], b['reconstruction']['final_resolve']
+            # This is an observational float64 reduction of float32 weights,
+            # not state used to render. Retained cubic fixture frames 2 and 4
+            # differ by 0.000000000041 and 0.000000000024 here despite identical
+            # native/reconstructed buffers and unchanged pixel contracts.
+            # Compare at the weight buffer's actual precision; all invariant
+            # metadata, counts and other summaries remain exact comparisons.
+            observational = {'seconds_synchronized', 'seconds', 'mean_history_weight'}
+            check(f'frame[{index}].final_resolve.unchanged',
+                  {k: v for k, v in final_a.items() if k not in observational} ==
+                  {k: v for k, v in final_b.items() if k not in observational})
+            mean_a, mean_b = final_a.get('mean_history_weight'), final_b.get('mean_history_weight')
+            mean_valid = (isinstance(mean_a, (int, float)) and not isinstance(mean_a, bool)
+                          and isinstance(mean_b, (int, float)) and not isinstance(mean_b, bool)
+                          and np.isfinite(mean_a) and np.isfinite(mean_b)
+                          and 0 <= mean_a <= .900001 and 0 <= mean_b <= .900001)
+            mean_same = bool(mean_valid and np.float32(mean_a) == np.float32(mean_b))
+            mean_detail = {'resumed': mean_a, 'uninterrupted': mean_b,
+                           'absolute_difference': abs(mean_a - mean_b) if mean_valid else None,
+                           'equal_at_weight_buffer_float32_precision': mean_same}
+            check(f'frame[{index}].final_resolve.mean_weight_float32', mean_same, mean_detail)
+            frame['final_resolve_observational_mean_weight'] = mean_detail
             frame.update(seed=seed, snapshot_sha256=a['snapshot_sha256'],
                          png_sha256={'resumed': png_hashes[0], 'uninterrupted': png_hashes[1]},
                          png_byte_identical=png_hashes[0] == png_hashes[1], png=metrics(*pngs, png=True))
@@ -204,7 +240,7 @@ def compare_native_sequences(work_dir, resumed, uninterrupted, source, backend='
                             for key in ('raw_linear', 'reconstructed_linear', 'png')) for frame in frames)
     equivalent = bool(not failures and numeric_passed)
     identical = all(frame.get('png_byte_identical', False) for frame in frames)
-    return {'comparison_version': 'r2-native-fixture-equivalence-v1',
+    return {'comparison_version': 'r2-native-fixture-equivalence-v2',
             'comparison_tool_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             'status': 'passed' if equivalent else 'failed',
             'scope': 'Only the fixed 128x80, six-frame, 6 FPS, 12 SPP moving-sphere fixture with two warmups and resume after frame 2; not full-film QA or general renderer tolerances',
@@ -213,6 +249,7 @@ def compare_native_sequences(work_dir, resumed, uninterrupted, source, backend='
                                'source_commit': 'e4874cf67ded7d9830c2b0412d3fe03cbfe0706d',
                                'retained_report': 'evidence/r2/windows-native-exit-run8.json'},
             'tolerances': limits, 'reference_for_relative_error': 'uninterrupted linear RGB',
+            'observational_metadata_policy': 'Only final-resolve mean_history_weight is compared after float32 rounding, matching its source weight buffer. Timings are excluded; all invariant metadata/counts and all original native/pixel tolerances remain unchanged.',
             'exact_checkpoint_state_gate': 'tests/test_temporal.py::test_checkpoint_resume_matches_uninterrupted_numerical_history (np.array_equal, unchanged)',
             'recorded_versions': recorded_versions,
             'comparison_versions': {name: importlib.metadata.version(name) for name in ('numpy', 'Pillow', 'mitsuba')},
@@ -254,6 +291,7 @@ def verify(work_dir, backend='mitsuba', device='cpu'):
     assert all(f['reconstruction']['spatial_resolver']['history_feedback'] is False for f in resumed['frames'])
     assert all(f['reconstruction']['result']['spatial']['passes']==0 for f in resumed['frames'])
     assert max(f['accepted_pixels'] for f in statistics)>0,'No actual previous-frame contribution'
+    assert max(f['reconstruction']['final_resolve']['accepted_pixels'] for f in resumed['frames'])>0, 'Final R2TAA history did not contribute'
     assert max(f['maximum_history_weight'] for f in statistics)<=.900001
     assert digest(source)==before,'Export modified authored source'
     ffmpeg=os.environ.get('IMAGINERY_FFMPEG')
@@ -271,7 +309,7 @@ def verify(work_dir, backend='mitsuba', device='cpu'):
     report={'status':'passed','app_version':__version__,'platform':platform.platform(),
             'scope':'Actual native source motion, geometric guides, R2 reuse, cancel/checkpoint/resume, decoded MP4 RGB',
             'r2_version':VERSION,'r2_implementation_sha256':IMPLEMENTATION_SHA256,
-            'spatial_resolver':'OIDN after R2 geometric temporal accumulation; never fed into history',
+            'spatial_resolver':'OIDN with prefiltered auxiliary images after R2 radiance accumulation; independent post-OIDN R2TAA display history',
             'backend':resumed['frames'][0]['renderer'],'dimensions':[128,80],'fps':6,'frames':6,
             'source_unchanged':True,'cancelled_after':3,
             'resume_pixel_identical':comparison['resume_pixel_identical'],

@@ -6,7 +6,174 @@ import platform
 import numpy as np
 import pytest
 
-from imaginery.temporal import TemporalReconstructor, VERSION
+from imaginery.temporal import TemporalReconstructor, TemporalResolve, VERSION
+
+
+def test_broad_defocus_interior_keeps_history_beyond_eight_pixels():
+    guides = plane(48, 64)
+    guides['coc_radius'] = np.full((48, 64), 8.25, np.float32)
+    color = np.full((48, 64, 3), .5, np.float32)
+    reconstruction = TemporalReconstructor({'spatial_iterations': 0})
+    reconstruction.process(color, guides, 'broad-dof-plane', 0)
+    _, meta = reconstruction.process(color, guides, 'broad-dof-plane', 1)
+    assert meta['temporal']['accepted_pixels'] == 48 * 64
+    assert meta['temporal']['mean_history_weight'] == .5
+
+
+def test_sloped_surface_reprojection_retains_plane_and_rejects_parallel_occluder():
+    guides = plane(12, 20)
+    guides['world_position'][..., 2] = guides['world_position'][..., 0]
+    guides['normal'][...] = np.array([-1, 0, 1], np.float32) / np.sqrt(2)
+    guides['prev_normal'] = guides['normal'].copy()
+    guides['depth'][:] = 2 + np.arange(20, dtype=np.float32)[None, :] * .05
+    guides['prev_depth'][:] = guides['depth']
+    guides['prev_world_position'] = guides['world_position'].copy()
+    color = np.full((12, 20, 3), .5, np.float32)
+    reconstruction = TemporalReconstructor({'spatial_iterations': 0})
+    reconstruction.process(color, guides, 'sloping-plane', 0)
+    moved = {k: v.copy() for k, v in guides.items()}
+    moved['prev_uv'][..., 0] += .5
+    moved['prev_depth'] += .025
+    moved['prev_world_position'][..., 0] += .005
+    moved['prev_world_position'][..., 2] += .005
+    _, meta = reconstruction.process(color, moved, 'sloping-plane', 1)
+    assert meta['temporal']['accepted_pixels'] >= 12 * 19
+    occluded = {k: v.copy() for k, v in moved.items()}
+    occluded['prev_world_position'] += guides['normal'] * .2
+    _, rejected = reconstruction.process(color, occluded, 'sloping-plane', 2)
+    assert rejected['temporal']['accepted_pixels'] == 0
+    assert rejected['temporal']['tap_rejection']['depth_rejected_taps'] > 0
+
+
+def test_resolved_history_removes_stationary_flicker_and_rejects_light_change():
+    guides = plane(32, 48)
+    resolve = TemporalResolve()
+    rng = np.random.default_rng(912)
+    outputs, inputs = [], []
+    for index in range(24):
+        image = np.clip(.5 + rng.normal(0, .025, (32, 48, 3)), 0, 1).astype(np.float32)
+        original = image.copy()
+        actual, meta = resolve.process(image, guides, 'stable-scene', index)
+        assert np.array_equal(image, original)
+        if index >= 8:
+            outputs.append(actual); inputs.append(image)
+    assert np.std(outputs, axis=0).mean() < .4 * np.std(inputs, axis=0).mean()
+    assert abs(float(np.mean(outputs)) - .5) < .002
+    assert meta['maximum_history_weight'] <= .900001
+    changed = np.full((32, 48, 3), .95, np.float32)
+    actual, meta = resolve.process(changed, guides, 'stable-scene', 24)
+    assert np.array_equal(actual, changed)
+    assert meta['reactive_pixels'] == 32 * 48
+
+
+def test_resolved_history_follows_moving_sharp_pattern_without_trailing_or_softening():
+    # Integer source motion supplies an exact sampling oracle. Fine alternating
+    # stripes must remain distinct, while disoccluded pixels use current data.
+    h, w = 24, 60
+    resolve = TemporalResolve()
+    for index in range(12):
+        guides = plane(h, w)
+        start = 8 + index
+        guides['object_id'][5:19, start:start + 20] = 2
+        guides['depth'][5:19, start:start + 20] = 1
+        guides['prev_depth'][:] = guides['depth']
+        guides['prev_uv'][5:19, start:start + 20, 0] -= 1
+        image = np.full((h, w, 3), .1, np.float32)
+        image[5:19, start:start + 20] = .2
+        image[5:19, start:start + 20:2] = .85
+        actual, meta = resolve.process(image, guides, 'moving-stripes', index)
+        assert np.allclose(actual, image, atol=2e-6)
+        assert np.max(actual[5:19, :start]) <= .100001
+    assert meta['accepted_pixels'] > 0
+
+
+@pytest.mark.parametrize('period', [5, 10])
+@pytest.mark.parametrize('motion', [.25, .5])
+def test_fractional_camera_pan_preserves_known_texture_contrast(period, motion):
+    h, w = 20, 160
+    _, x = np.mgrid[:h, :w].astype(np.float32)
+    resolve = TemporalResolve()
+    for index in range(32):
+        guides = plane(h, w)
+        guides['prev_uv'][..., 0] -= motion
+        guides['motion_length'] = np.full((h, w), motion, np.float32)
+        truth = .5 + .2 * np.sin(2 * np.pi * (x - index * motion) / period)
+        image = np.repeat(truth[..., None], 3, axis=2).astype(np.float32)
+        actual, meta = resolve.process(image, guides, 'fractional-analytic-texture', index)
+    reference = truth[4:-4, 12:-12] - .5
+    resolved = actual[4:-4, 12:-12, 0] - .5
+    retained = np.sum(reference * resolved) / np.sum(reference * reference)
+    assert .9 <= retained <= 1.01, (period, motion, retained)
+    assert meta['cubic_history_pixels'] > h * (w - 6)
+
+
+def test_fractional_silhouette_uses_validated_fallback_without_ringing_or_trail():
+    h, w = 20, 80
+    _, x = np.mgrid[:h, :w].astype(np.float32)
+    resolve = TemporalResolve()
+    for index in range(24):
+        edge = 24 + index * .25
+        guides = plane(h, w)
+        foreground = x + .5 >= edge
+        guides['object_id'][foreground] = 2
+        guides['depth'][foreground] = 1
+        guides['prev_depth'][:] = guides['depth']
+        guides['prev_uv'][foreground, 0] -= .25
+        image = np.repeat((.1 + .8 * np.clip(x + 1 - edge, 0, 1))[..., None], 3, axis=2).astype(np.float32)
+        actual, meta = resolve.process(image, guides, 'fractional-silhouette', index)
+        assert np.max(np.abs(actual[x < edge - 2] - .1)) < 1e-5
+        # Bound edge resampling error below one final 8-bit RGB level. Floating
+        # history interpolation itself need not equal a constant analytically.
+        assert np.max(np.abs(actual[x > edge + 2] - .9)) < 1 / 255
+        assert actual.min() >= .1 - 1 / 255 and actual.max() <= .9 + 1 / 255
+    assert meta['tap_rejection']['identity_rejected_taps'] > 0
+
+
+def test_resolved_sky_history_uses_direction_map_and_never_crosses_geometry():
+    guides = plane(12, 18)
+    guides['geometry_valid'] = np.zeros((12, 18), bool)
+    guides['motion_valid'][:] = False
+    guides['object_id'][:] = 0
+    guides['depth'][:] = 0
+    guides['background_prev_uv'] = guides['prev_uv'].copy()
+    guides['background_motion_valid'] = np.ones((12, 18), bool)
+    resolve = TemporalResolve()
+    image = np.full((12, 18, 3), .5, np.float32)
+    resolve.process(image, guides, 'same-environment', 0)
+    _, meta = resolve.process(image, guides, 'same-environment', 1)
+    assert meta['sky_history_pixels'] == 12 * 18
+    now = plane(12, 18)
+    now['background_prev_uv'] = guides['prev_uv'].copy()
+    now['background_motion_valid'] = np.zeros((12, 18), bool)
+    bright = np.full_like(image, .7)
+    actual, meta = resolve.process(bright, now, 'same-environment', 2)
+    assert np.array_equal(actual, bright)
+    assert meta['accepted_pixels'] == 0
+    actual, meta = resolve.process(image, guides, 'changed-environment', 3)
+    assert np.array_equal(actual, image)
+    assert meta['reset_reason'] == 'scene_context_changed'
+
+
+def test_resolved_checkpoint_resume_and_invalid_input_are_exact(tmp_path):
+    guides = plane(10, 14)
+    resolve = TemporalResolve()
+    rng = np.random.default_rng(18)
+    for i in range(5):
+        resolve.process(rng.uniform(.4, .6, (10, 14, 3)).astype(np.float32), guides, 'resume', i)
+    state = tmp_path / 'resolved.npz'
+    receipt = resolve.save_state(state)
+    resumed = TemporalResolve()
+    assert resumed.load_state(state)['sha256'] == receipt['sha256']
+    image = rng.uniform(.4, .6, (10, 14, 3)).astype(np.float32)
+    expected, _ = resolve.process(image, guides, 'resume', 5)
+    actual, _ = resumed.process(image, guides, 'resume', 5)
+    assert np.array_equal(actual, expected)
+    invalid = image.copy(); invalid[0, 0, 0] = np.nan
+    with pytest.raises(ValueError):
+        resumed.process(invalid, guides, 'resume', 6)
+    assert resumed._frame_index == 5
+    with pytest.raises(ValueError, match='settings'):
+        TemporalResolve({'clamp_sigma': 2}).load_state(state)
 
 
 def native_filter_or_skip():

@@ -10,6 +10,8 @@ from pathlib import Path
 import subprocess
 import zipfile
 
+from install_application_update import validate_update_version
+
 
 def gh(*args, check=True):
     result = subprocess.run(["gh", *map(str, args)], capture_output=True, text=True, encoding="utf-8")
@@ -27,42 +29,50 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dist", type=Path, required=True)
     parser.add_argument("--validation", type=Path, required=True)
-    parser.add_argument("--notes", type=Path, default=Path("docs/RELEASE_v0.3.0.md"))
+    parser.add_argument("--notes", type=Path, help="Defaults to the release notes matching the validated application version")
     args = parser.parse_args()
     repository, commit = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_SHA"]
     if repository != "DucHaiten/imaginery-studio" or os.environ.get("GITHUB_REF") != "refs/heads/main":
         raise RuntimeError("Draft publication requires the authorized repository's main branch")
     report = json.loads(args.validation.read_text(encoding="utf-8"))
     application = report.get("application_release", {})
+    version = application.get("application_version")
+    validate_update_version(version)
+    notes = args.notes or Path(f"docs/RELEASE_v{version}.md")
+    if not notes.is_file():
+        raise FileNotFoundError("Matching release notes are missing: " + str(notes))
     if (report.get("status") != "passed" or application.get("source_commit") != commit or
-            application.get("application_version") != "0.3.0" or
             report.get("checks", {}).get("runtime_before", {}).get("status") != "unchanged" or
             report.get("checks", {}).get("runtime_after", {}).get("status") != "unchanged"):
         raise RuntimeError("Exact-source Windows application validation is required")
     package_report = json.loads((args.dist / "APPLICATION_UPDATE_PACKAGE.json").read_text(encoding="utf-8"))
-    archive = args.dist / "Imaginery_Studio_Application_Update_v0.3.0.zip"
-    if (package_report.get("source_commit") != commit or sha256(archive) != package_report.get("archive_sha256") or
+    archive = args.dist / f"Imaginery_Studio_Application_Update_v{version}.zip"
+    if (package_report.get("version") != version or package_report.get("source_commit") != commit or
+            sha256(archive) != package_report.get("archive_sha256") or
             package_report.get("application_payload_sha256") != application.get("application_payload_sha256")):
         raise RuntimeError("Update package identity does not match the tested source")
     with zipfile.ZipFile(archive) as stream:
         if stream.testzip():
             raise RuntimeError("Update ZIP CRC failed")
         manifest = json.loads(stream.read("UPDATE_MANIFEST.json"))
+        if (manifest.get("version") != version or manifest.get("source_commit") != commit or
+                manifest.get("application_payload_sha256") != application.get("application_payload_sha256")):
+            raise RuntimeError("Update ZIP manifest does not match the tested application identity")
         for item in manifest["files"]:
             data = stream.read("payload/" + item["path"])
             if len(data) != item["bytes"] or hashlib.sha256(data).hexdigest() != item["sha256"]:
                 raise RuntimeError("Update ZIP payload verification failed: " + item["path"])
-    tag = "v0.3.0"
+    tag = "v" + version
     existing = gh("release", "view", tag, "--repo", repository, "--json", "databaseId,isDraft,targetCommitish", check=False)
     if existing.returncode == 0:
         release = json.loads(existing.stdout)
         resolved = gh("api", f"repos/{repository}/commits/{tag}", "--jq", ".sha", check=False)
         matches = resolved.stdout.strip() == commit if resolved.returncode == 0 else release["isDraft"] and release["targetCommitish"] == commit
         if not release["isDraft"] or not matches:
-            raise RuntimeError("An existing published or different-source v0.3.0 release was left unchanged")
+            raise RuntimeError(f"An existing published or different-source {tag} release was left unchanged")
     else:
         gh("release", "create", tag, "--repo", repository, "--target", commit, "--draft",
-           "--title", "Imaginery Studio 0.3.0: temporal video reconstruction", "--notes-file", args.notes)
+           "--title", f"Imaginery Studio {version}: temporal video reconstruction", "--notes-file", notes)
         release = json.loads(gh("release", "view", tag, "--repo", repository, "--json", "databaseId,isDraft,targetCommitish").stdout)
     files = [archive, archive.with_suffix(".zip.sha256"), args.dist / "APPLICATION_UPDATE_PACKAGE.json", args.validation]
     endpoint = f"repos/{repository}/releases/{release['databaseId']}/assets?per_page=100"

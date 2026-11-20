@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "purpose": "Imaginery Studio v0.2.0 source, documentation and retained evidence; platform runtimes and authored content are distributed as release assets.",
-  "file_count": 1051,
-  "bytes": 55325849,
+  "purpose": "Imaginery Studio v0.3.1 source candidate, documentation and retained evidence; platform runtimes and authored content are distributed as release assets.",
+  "file_count": 1132,
+  "bytes": 56654392,
   "pelican_source_revision": 5,
   "excluded_from_git": [
     "Native runtime binaries and large bundled asset data, available in full release",
@@ -18,9 +18,14 @@
       "sha256": "9ff06b0026c687f08468c1f172c1fbfdce05a10ab434060570b78813bac5d475"
     },
     {
+      "path": ".github/workflows/application-update.yml",
+      "bytes": 7285,
+      "sha256": "a7e2c2a6111465b6efe5f84724193502d51230c1979eee9df2ab003dbb86c854"
+    },
+    {
       "path": ".github/workflows/windows-build.yml",
-      "bytes": 5419,
-      "sha256": "a0f707c7520e71eab979d608fa335ad09a1c32290e684202f04ea8ae1ce11641"
+      "bytes": 4963,
+      "sha256": "412fcbdf6712ab1c340b30f87f345aabaa5ff2ee96bcd64f26788525f4bd0535"
     },
     {
       "path": ".gitignore",
@@ -34,8 +39,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6831,
-      "sha256": "4ac268be9bdb7751980da249da6c370f60074da1c97180467ced01c328c4986d"
+      "bytes": 8559,
+      "sha256": "e3816a85c21aa41acdc92b37dc63f0aeb5de5dafc664207bf50e302c37e77cb6"
     },
     {
       "path": "RELEASE_STATUS.json",
@@ -45,7 +50,17 @@
     {
       "path": "app/imaginery/__init__.py",
       "bytes": 164,
-      "sha256": "b6ef667767bad226f4579fb1e0266c747eb193e2325c05bf1c88e8ff4a380aba"
+      "sha256": "6b35f052f51c8727ea6a19641effa669fbec2e3653b3e55db5b9758dcb9f3cf9"
+    },
+    {
+      "path": "app/imaginery/_r2_filter_linux.json",
+      "bytes": 1216,
+      "sha256": "f02a36fa55569e9e5729f47ad3bc59647cd79f42912bf62214be30950e99543c"
+    },
+    {
+      "path": "app/imaginery/_r2_filter_linux.so",
+      "bytes": 286864,
+      "sha256": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba"
     },
     {
       "path": "app/imaginery/assets.py",
@@ -59,8 +74,8 @@
     },
     {
       "path": "app/imaginery/cli.py",
-      "bytes": 3787,
-      "sha256": "38966c7d20c4763df43023106ac1bc7694b6325f9fa0d913ffa70e6d7437a6a8"
+      "bytes": 4004,
+      "sha256": "4cad6c30512698d2d09f66bdd584bf2e03851344a29cd559de230751a368f967"
     },
     {
       "path": "app/imaginery/devices.py",
@@ -84,8 +99,8 @@
     },
     {
       "path": "app/imaginery/jobs.py",
-      "bytes": 11316,
-      "sha256": "b60d9bc89fa36dab6f6b91fc7caff9ee3d680cc99e16aea3cf0b93d4e73b293e"
+      "bytes": 12359,
+      "sha256": "fc2ebb8d06ef1653dc7aaa9c9f2f9021d921e82d47a76ff85032e68bc69702df"
     },
     {
       "path": "app/imaginery/luxcore_backend.py",
@@ -96,6 +111,16 @@
       "path": "app/imaginery/meshes.py",
       "bytes": 4160,
       "sha256": "5e8d55d9f090afedc49c6018d05396f17d8f1caa95cf4b95bda095fdff00ccc3"
+    },
+    {
+      "path": "app/imaginery/motion_guides.py",
+      "bytes": 26242,
+      "sha256": "536b959819d8189e6f71963fe493a817b2ee710770389db7831f41ce69943950"
+    },
+    {
+      "path": "app/imaginery/opaque_directional.py",
+      "bytes": 8392,
+      "sha256": "a92e231620dbe6b9459f4cfa3fda7cef6b295a2244e5b2d0276d10097db0476c"
     },
     {
       "path": "app/imaginery/physics.py",
@@ -109,13 +134,23 @@
     },
     {
       "path": "app/imaginery/query_worker.py",
-      "bytes": 2608,
-      "sha256": "1d1f539d1741f7fe6cc02476233d6781001f784577ea9ed8fe51a45b7b1bdff4"
+      "bytes": 2846,
+      "sha256": "97d408ab4449f46f53c97713e1883b28ea3fe87d22c8fcbcd83b67f1df9f9cda"
+    },
+    {
+      "path": "app/imaginery/r2_filter.py",
+      "bytes": 5359,
+      "sha256": "81ac5a07b31a6c986209bd75b39dbc548e26c379e34796a9e04708c475640408"
+    },
+    {
+      "path": "app/imaginery/r2_filter_native.cpp",
+      "bytes": 8339,
+      "sha256": "76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2"
     },
     {
       "path": "app/imaginery/recipe_worker.py",
-      "bytes": 4954,
-      "sha256": "d16864540747379d2c8962e925d942914c830bf2f7cde81d8090cbcc0bd3bd0e"
+      "bytes": 5057,
+      "sha256": "afbb2103db0947b165d62c551020ed2cde60fcd79273b32b696427a1bed48f23"
     },
     {
       "path": "app/imaginery/recipes.py",
@@ -124,18 +159,18 @@
     },
     {
       "path": "app/imaginery/render_worker.py",
-      "bytes": 2249,
-      "sha256": "e39cfb0273baa1206f5ec584b091e3c6047dad73cc57e4edb93ac47d8f6b2959"
+      "bytes": 2417,
+      "sha256": "64835c5ad3a2ed2df22fac8bc90368d2643ae835634eeb9fef16ad1cb9e338d6"
     },
     {
       "path": "app/imaginery/renderer.py",
-      "bytes": 77300,
-      "sha256": "e4ff38502b93eaf31ae15f774ef1880414b8a514ae4a26380204e4cef927d068"
+      "bytes": 82447,
+      "sha256": "c103b00a4c57cc81bbb35fc8de416ce7440595248bf6d49a004e1c42c4442dfe"
     },
     {
       "path": "app/imaginery/runtime_paths.py",
-      "bytes": 5571,
-      "sha256": "5fac9137e3badd6ab35863f6cc340296741f586416349a96a099a092d37d6467"
+      "bytes": 7371,
+      "sha256": "8ab9c23aed5514c0fca396e8c2e4528bb17c8f00fe32ccea853c1c499f1a2579"
     },
     {
       "path": "app/imaginery/scene_builder.py",
@@ -179,8 +214,8 @@
     },
     {
       "path": "app/imaginery/service.py",
-      "bytes": 27013,
-      "sha256": "ebad4464a902802f7f3d57ba4d7b4ecab72f229dbefdd6bb0460c4db4fd0a78e"
+      "bytes": 27361,
+      "sha256": "90edb8ff30d10d87cd0a4a4cec084e68f65b433246783e954d1b94805ff37625"
     },
     {
       "path": "app/imaginery/snapshot.py",
@@ -189,18 +224,23 @@
     },
     {
       "path": "app/imaginery/store.py",
-      "bytes": 22821,
-      "sha256": "042cfd0ddace3b84060b10e0e06a642435b7c4fd40b53b7a7c2570dcf88f25cf"
+      "bytes": 22918,
+      "sha256": "e49808b60699a141a8a548b5aadb15d35cd865c7011f377004943cf554ef4b03"
+    },
+    {
+      "path": "app/imaginery/temporal.py",
+      "bytes": 55779,
+      "sha256": "c07368dfdfee33a09362c9105f61da4cc3cce7c613877760678d3de0eb7e7e3a"
     },
     {
       "path": "app/imaginery/ui.py",
-      "bytes": 108438,
-      "sha256": "7bf9a7c9a533a0ab45837050d090137878e33d6bdc8299b3891ad5e08ff7e42e"
+      "bytes": 110853,
+      "sha256": "a252ba6fa3bf2cc36f8c5bc94d40472d92bcf792ba9b1f03f82288b84cccb104"
     },
     {
       "path": "app/imaginery/video.py",
-      "bytes": 11008,
-      "sha256": "46dec335265100bfc211e5c6f678773af988bbd6e3a33cd34de28b0041ab9722"
+      "bytes": 27552,
+      "sha256": "59e95bc480bf476e93eb6875177d94f75274989042c6ae3d5bad4977d7a8a335"
     },
     {
       "path": "assets/fonts/DejaVu-LICENSE.txt",
@@ -263,14 +303,24 @@
       "sha256": "d6bc34b0b91a327e3abdfc35ac556852b9d720dd96c09dabc167367bad69efe4"
     },
     {
+      "path": "docs/APPLICATION_UPDATE_v0.3.0.md",
+      "bytes": 4447,
+      "sha256": "e9716869733964ead7b8d1c32d1068e798705de2daf328dab5be7ddeb93d3be5"
+    },
+    {
+      "path": "docs/APPLICATION_UPDATE_v0.3.1.md",
+      "bytes": 3442,
+      "sha256": "20e0e8f19203573222ed5d2f5a0c84bac476952c8e6d2f1e1e052390c2755347"
+    },
+    {
       "path": "docs/FUNCTIONAL_QA.md",
       "bytes": 14168,
       "sha256": "eff2f9fd4cfc1519314fa08fd41bd2fc1db63723359f33ab20e9efde31a82504"
     },
     {
       "path": "docs/GALLERY.md",
-      "bytes": 2870,
-      "sha256": "e22d5a518e21e3d9afe0a0df77bea6963669f75155ddbdd0ecad4cedaf6dec52"
+      "bytes": 3483,
+      "sha256": "54e5e7846d8bba97eb910589f149c88aae182183fb71ec4535a11e1649bffb05"
     },
     {
       "path": "docs/GITHUB_DELIVERY.md",
@@ -288,9 +338,19 @@
       "sha256": "a32d34c27209018bf76d76482cdd7ae0419fca6a8c36afeb8f5fad5a3a882ba5"
     },
     {
+      "path": "docs/NATIVE_LIFECYCLE.md",
+      "bytes": 10621,
+      "sha256": "9f3527d82c1dc8ba5a70b76c6242fc872d9ac77f4e8aa5b7dcead6d48bfc4f41"
+    },
+    {
       "path": "docs/NATIVE_RENDER_BACKENDS.md",
       "bytes": 7317,
       "sha256": "bd99d508ee92e95f13455b38ed730996e82a86384bd148087cab3cd9abfab276"
+    },
+    {
+      "path": "docs/R2_VIDEO.md",
+      "bytes": 3401,
+      "sha256": "d219021a262ae41269a0440478610a1928ed2003847ab3eeba7f627889266b46"
     },
     {
       "path": "docs/README_RELEASE_ORIGINAL.md",
@@ -313,6 +373,16 @@
       "sha256": "3d1854e59d4feaafc7dff2451ff5eeca70338f1d921be14351da5d2e933eb824"
     },
     {
+      "path": "docs/RELEASE_v0.3.0.md",
+      "bytes": 4331,
+      "sha256": "8d338ae8f3297909df6ecdc25330ae7f1c11a72de2e8af823a7827e130432fcc"
+    },
+    {
+      "path": "docs/RELEASE_v0.3.1.md",
+      "bytes": 3206,
+      "sha256": "aa60cd5488369109d5d767af0e59dfc5963b704ef1e374d3ca3e3af887c3e7db"
+    },
+    {
       "path": "docs/RUNNING.md",
       "bytes": 12682,
       "sha256": "50ad0c34abbecb460707ab8220f1367f7a9a07f1603772724d946c693832cbee"
@@ -329,8 +399,8 @@
     },
     {
       "path": "docs/WINDOWS.md",
-      "bytes": 5538,
-      "sha256": "8628cd9266be94c777c2c4561217013ad5b8c39d9418ab88f9ac56ba53f3a3d9"
+      "bytes": 5559,
+      "sha256": "b573dbe22c790992e405a84f51534756793b6374ffd7849cf405702f9189fc3a"
     },
     {
       "path": "docs/design/design-linked.html",
@@ -398,6 +468,11 @@
       "sha256": "e34b77415d9619b7ff08fa50cf6cea92318c2bbf24c3f34b0b9e44cd4080b6b5"
     },
     {
+      "path": "evidence/platform/luxcore-process-lifecycle-linux.json",
+      "bytes": 5635,
+      "sha256": "629e4c4804ddbedc63cb25f15e9b01af37bca1d76165a8ba57dd3ca9455fd767"
+    },
+    {
       "path": "evidence/platform/luxcore/cancellation-ui.log",
       "bytes": 1835,
       "sha256": "fc15be315dae13121db49f9fc7bcf33a1d3f31f40ed510dd3ba3de75337a71ea"
@@ -426,11 +501,6 @@
       "path": "evidence/platform/luxcore/temporal-native-reference.mp4",
       "bytes": 2405,
       "sha256": "92bd649f8ff0c8d103495a5ada9724b332c3dd4ae1d37a1b1f5f1fbc5751f8a9"
-    },
-    {
-      "path": "evidence/platform/luxcore-process-lifecycle-linux.json",
-      "bytes": 5635,
-      "sha256": "629e4c4804ddbedc63cb25f15e9b01af37bca1d76165a8ba57dd3ca9455fd767"
     },
     {
       "path": "evidence/platform/split-zip-verifier-tests.json",
@@ -538,6 +608,221 @@
       "sha256": "6ac78cac62f687e425f945a15fb9895f9402279b84475c6ffeab2c74545cfeb0"
     },
     {
+      "path": "evidence/r2/coast-b1-motion-comparison.json",
+      "bytes": 1947,
+      "sha256": "a3071815c4829a4681ad10007f4edc7168366f67e7e3c340d22b3a15a2da5446"
+    },
+    {
+      "path": "evidence/r2/coast-guide-cache-performance-v031.json",
+      "bytes": 1431,
+      "sha256": "704a37b838e2776759fcfde12cd89bab6b91ae0e6b25c549ad189f7ccb9877c3"
+    },
+    {
+      "path": "evidence/r2/film-delivery-gate-metadata-checks.json",
+      "bytes": 2598,
+      "sha256": "1bc8e67cb1eaa8724d8a1f070761ec701cddac9bc3523e44c8fe7a3acf4fde82"
+    },
+    {
+      "path": "evidence/r2/linux-application-update.json",
+      "bytes": 18138,
+      "sha256": "0dc0a01e46d1b06d9ee5ad58c169cc8241b1a4abd2b4a77f3a8daafdec43c993"
+    },
+    {
+      "path": "evidence/r2/linux-entrypoint-exit.json",
+      "bytes": 9451,
+      "sha256": "97e72a1b5fa9edb4c37d5a27774916b75c6323f631667c380948540d20131f60"
+    },
+    {
+      "path": "evidence/r2/linux-full-source-install-validation.json",
+      "bytes": 879,
+      "sha256": "4024d7b24ebe24608cd923491f217e02d1e6e815f85f636cd0694ec47f5a49e2"
+    },
+    {
+      "path": "evidence/r2/linux-shared-package-validation.json",
+      "bytes": 1117,
+      "sha256": "1bb4529ee4ee52100d9c31dbe0b221578462fcb790e953f1dbee481f8f441cea"
+    },
+    {
+      "path": "evidence/r2/linux-ui-check.py",
+      "bytes": 10241,
+      "sha256": "4ed4f8392c480111006e0fc6c922682267e748ea35b8cde264d1e089a6540d97"
+    },
+    {
+      "path": "evidence/r2/linux-ui-video-controls.png",
+      "bytes": 132024,
+      "sha256": "ffb015057d2bb03e85355fe2e3fee7e9d2f25ea9e052bd43dc562150d5ff34df"
+    },
+    {
+      "path": "evidence/r2/motion-guides-linux.json",
+      "bytes": 815,
+      "sha256": "e24a358ca5ea37c73ffec16fe0cd8cf69182d210231d0181d708bee514bbda90"
+    },
+    {
+      "path": "evidence/r2/motion-guides-linux.log",
+      "bytes": 1719,
+      "sha256": "9516a9691dab37e21613ff1c19c9a09c6a2addb3e87d07b3d60fcdfc19a7b69b"
+    },
+    {
+      "path": "evidence/r2/native-cubic-retained-recheck-v031.json",
+      "bytes": 34396,
+      "sha256": "1ee7ba6394591f13c30bc3a190f663f14c9169fc7fa15b71b0a045a263e7da61"
+    },
+    {
+      "path": "evidence/r2/native-directional-jit-diagnosis.json",
+      "bytes": 4988,
+      "sha256": "8d446b9edd92a26486bca2f1ef9b170d08926b32af730f41f40465838cfd66dd"
+    },
+    {
+      "path": "evidence/r2/native-export-linux.json",
+      "bytes": 2033,
+      "sha256": "b3793be4a3e2b037c9c4feac94459572089a96f35d807a567bdc5a305225669b"
+    },
+    {
+      "path": "evidence/r2/native-final-v031.json",
+      "bytes": 38859,
+      "sha256": "39f070f8c2066ff3499d947f8fd89ae52426f7f7d00ece4f3c5968727e964678"
+    },
+    {
+      "path": "evidence/r2/native-fixture-equivalence-retained.json",
+      "bytes": 43387,
+      "sha256": "433572b168dd6d6c629daf5d3f5dde753a5d0c4349b348f06de7cc5a2addebb5"
+    },
+    {
+      "path": "evidence/r2/native-lifecycle-linux.json",
+      "bytes": 3770,
+      "sha256": "e30836a68cb82dd4118a765f68b59e79caab0f1f02cd89ef9535de8103f8a5fd"
+    },
+    {
+      "path": "evidence/r2/native-product-lifecycle-linux.json",
+      "bytes": 4709,
+      "sha256": "e12dd12ced58a87390ff615f84873960ea90b623aff8ad433a80348ce38ac35c"
+    },
+    {
+      "path": "evidence/r2/native-texture-differentials-linux.json",
+      "bytes": 2485,
+      "sha256": "76a818c53126261fa479ff5c0d6eb780dbf7ac85d5b58714c9c7c5907017c368"
+    },
+    {
+      "path": "evidence/r2/native-texture-differentials-linux.log",
+      "bytes": 1070,
+      "sha256": "7956d36a9efaa1ebc1db0adb204c0240cb56a641bbd38b0cd9138cc14b1cf2ae"
+    },
+    {
+      "path": "evidence/r2/opaque-directional-linux.json",
+      "bytes": 17686,
+      "sha256": "e934c44868f5c44fcbf51887c8520d0095280e1c80a82d27ac07ce3b2fef48b0"
+    },
+    {
+      "path": "evidence/r2/pelican-first8-motion-comparison.json",
+      "bytes": 3404,
+      "sha256": "4e7235934905ac1ab494bb5f24d23ea34673299fb9b43e7b3ef6d90e26dc1f50"
+    },
+    {
+      "path": "evidence/r2/pelican-guide-normal-check.json",
+      "bytes": 3474,
+      "sha256": "b83f0edaec87e0f622c555e662bfce2b6906fde0fd836f5f943f9e4fcf6e3506"
+    },
+    {
+      "path": "evidence/r2/pelican-v2-first8-parity.json",
+      "bytes": 8736,
+      "sha256": "b7df9df68bfcc39b7620deee073e2a1b201f7d03f6d29758febff24bc907e190"
+    },
+    {
+      "path": "evidence/r2/subpixel-detail-v031.json",
+      "bytes": 2292,
+      "sha256": "8fabdf7f72b22f8179fb896cd85418dc592d272de3fc221744ac2327e39c1850"
+    },
+    {
+      "path": "evidence/r2/temporal-linux.json",
+      "bytes": 6079,
+      "sha256": "9961d018b3f940787a12e9cad2735391479829b8e434db2a212e6ea824a252f0"
+    },
+    {
+      "path": "evidence/r2/temporal-motion-v031.json",
+      "bytes": 1387,
+      "sha256": "2fc914bc113811ad98c325d93d9baeddd2c310aa254a05bf27c41a96a925a398"
+    },
+    {
+      "path": "evidence/r2/temporal-motion-v031.log",
+      "bytes": 209,
+      "sha256": "c27d0f4bef62d84308c7cc6d498f66c1011f166ff2883a2825d9551bc443e880"
+    },
+    {
+      "path": "evidence/r2/temporal-motion-v031.xml",
+      "bytes": 6595,
+      "sha256": "963d17aeee0d9185075e94344f4e47cad1aa1d85d90a1a0cb128890bbea1ac31"
+    },
+    {
+      "path": "evidence/r2/windows-full-source-validation.json",
+      "bytes": 55603,
+      "sha256": "4c1b3ee3ddfe3d20344c5e464e9917ec2e3c80bc412a6ed10ecb80b8028e41b7"
+    },
+    {
+      "path": "evidence/r2/windows-llvm-lifetime-fix-validation.json",
+      "bytes": 55086,
+      "sha256": "deb8b4c4e7b6bd08af1b6480a4cd844fb14cce460704f7378725cd3db32ab00d"
+    },
+    {
+      "path": "evidence/r2/windows-llvm-lifetime-independent-review.json",
+      "bytes": 3824,
+      "sha256": "cae7599f4938e18404b9089dc2b57484d30262b6dabdbfa237fa615262c4781f"
+    },
+    {
+      "path": "evidence/r2/windows-llvm-pe.json",
+      "bytes": 5368,
+      "sha256": "8e63ee8979c93ebcbe88184b2dfa4bf13450e43d3469dfadd6b482150d44e3fa"
+    },
+    {
+      "path": "evidence/r2/windows-llvm-unmapped-1.jsonl",
+      "bytes": 31449,
+      "sha256": "c1f1cf640078f93b16151e56565c87715e4e817a8577efb6a9c63d7823017860"
+    },
+    {
+      "path": "evidence/r2/windows-llvm-unmapped-2.jsonl",
+      "bytes": 31660,
+      "sha256": "4b740d2bd924eb7419a2f7bf4b8610d0404cbafe493a6cf84d46eb2c81e18cbf"
+    },
+    {
+      "path": "evidence/r2/windows-llvm-unmapped-3.jsonl",
+      "bytes": 31660,
+      "sha256": "f8a9cb336e98c2c5288dc1a6a33633b039dd008d7f434d3fead70d89a5779b71"
+    },
+    {
+      "path": "evidence/r2/windows-native-exit-run10.json",
+      "bytes": 3958,
+      "sha256": "322d402bf9b1f68861859829904888cbec347469749f91daf5f0758deb215473"
+    },
+    {
+      "path": "evidence/r2/windows-native-exit-run11.json",
+      "bytes": 2853,
+      "sha256": "d0eca2b19dacf0115435d4844814e46bf377827b2ae345dcb063a1c9cac31fab"
+    },
+    {
+      "path": "evidence/r2/windows-native-exit-run12.json",
+      "bytes": 7399,
+      "sha256": "c5eac876c81a2e0e0ea1500c1ab4c1a070552145d60707b23d25cceadc0b1f62"
+    },
+    {
+      "path": "evidence/r2/windows-native-exit-run7.json",
+      "bytes": 2744,
+      "sha256": "6132ddc6aa4b2e081cca25dbdba7fed34c1c0028ff23dd34b8ffbfe9aacd0185"
+    },
+    {
+      "path": "evidence/r2/windows-native-exit-run8.json",
+      "bytes": 11255,
+      "sha256": "22508bf24e703cea391bbc549dbb5df39fae40cdd5c5d6341796a7684f4c88f1"
+    },
+    {
+      "path": "evidence/r2/windows-native-exit-run9.json",
+      "bytes": 6470,
+      "sha256": "3fe5dea16c6959eda16b13e0dd1c75f4afde81fe04137264533c3e3f1d701a3b"
+    },
+    {
+      "path": "evidence/r2/windows-native-lifecycle-diagnostic.json",
+      "bytes": 6822,
+      "sha256": "99893730fbb65780dd8e63bff57fc02c6ae5146e3c98ce3d4308e45864f7edee"
+    },
+    {
       "path": "evidence/release/media-verification.json",
       "bytes": 3701,
       "sha256": "4ee225f0f432a3361ba44d9105d056b8ab774faeac78db23a2b74901d6177455"
@@ -591,6 +876,11 @@
       "path": "governance/HANDOFF.txt",
       "bytes": 1581,
       "sha256": "cb7389f96b3dd3ecf5d6a2f14424bebc9158fc7518467f5f89638dcd0670d3a7"
+    },
+    {
+      "path": "governance/R2_UPDATE_STATE.md",
+      "bytes": 8548,
+      "sha256": "d21abb195f42d3e72af19dbad767e86f7534237526076c3afd1b7134d565284a"
     },
     {
       "path": "governance/README.md",
@@ -819,8 +1109,8 @@
     },
     {
       "path": "launch.py",
-      "bytes": 1164,
-      "sha256": "5a1aaacdd79732a9c689254dab42f10687c5c74a2635900dd4684c3820e308c7"
+      "bytes": 1289,
+      "sha256": "5b7e0ef84c525d678620e3c13989c2535ec5037c356e5a8c9540b8422887f634"
     },
     {
       "path": "media/images/01_hallway.png",
@@ -933,6 +1223,16 @@
       "sha256": "6305c344d1d31e0e2ece79bb5088b7cd79486d6105f69174cbb13f6d7d7f58c7"
     },
     {
+      "path": "preflight/sources/RTXPT-Assets/.gitattributes",
+      "bytes": 1013,
+      "sha256": "ef7de22accae607bd14743fbf5d806d97799b9f9a2765110225f6fe4296caa27"
+    },
+    {
+      "path": "preflight/sources/RTXPT-Assets/tree.json",
+      "bytes": 493684,
+      "sha256": "bef0e6abec57d75367ec308059882519eb05ca5c3451d2311c431ebb83b5e261"
+    },
+    {
       "path": "preflight/sources/RTXPT/.gitmodules",
       "bytes": 1145,
       "sha256": "36f93c87f2f6c834b6f3a91c25176ad69ce61728994616ff9f52c4703d893826"
@@ -956,16 +1256,6 @@
       "path": "preflight/sources/RTXPT/tree.json",
       "bytes": 123092,
       "sha256": "29fe9a8a53ce4e7ab0366f791def311c52eefdc89751e0b2da04b24c8a25cfe5"
-    },
-    {
-      "path": "preflight/sources/RTXPT-Assets/.gitattributes",
-      "bytes": 1013,
-      "sha256": "ef7de22accae607bd14743fbf5d806d97799b9f9a2765110225f6fe4296caa27"
-    },
-    {
-      "path": "preflight/sources/RTXPT-Assets/tree.json",
-      "bytes": 493684,
-      "sha256": "bef0e6abec57d75367ec308059882519eb05ca5c3451d2311c431ebb83b5e261"
     },
     {
       "path": "preflight/sources/SOURCE_PREFLIGHT.md",
@@ -2048,6 +2338,11 @@
       "sha256": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6"
     },
     {
+      "path": "runtime/licenses/upstream-sources.json",
+      "bytes": 42014,
+      "sha256": "e641c45a770b20fc7249d1bf689288276c7ce3edc23b5ee5dc8ace872e705675"
+    },
+    {
       "path": "runtime/licenses/upstream/cython/COPYING.txt",
       "bytes": 756,
       "sha256": "e1eb1c49a8508e8173dac30157e4a6439a44ad8846194746c424fbc3fc2b95d7"
@@ -2058,14 +2353,14 @@
       "sha256": "9568a2b155e66ac3e0ba1fd80b52b827b9460e6cf6f233125e7cbca8e206ddc3"
     },
     {
-      "path": "runtime/licenses/upstream/drjit/LICENSE",
-      "bytes": 1521,
-      "sha256": "a855e7bff0b6ebbc4caffbe2050d220226b1cc25913975cbeda53cfb432f38c9"
-    },
-    {
       "path": "runtime/licenses/upstream/drjit-core/LICENSE",
       "bytes": 1521,
       "sha256": "8af37b72f1e71a251f16b943c1541293a2eb8ba7e2f8e741a6657c059c0b29f6"
+    },
+    {
+      "path": "runtime/licenses/upstream/drjit/LICENSE",
+      "bytes": 1521,
+      "sha256": "a855e7bff0b6ebbc4caffbe2050d220226b1cc25913975cbeda53cfb432f38c9"
     },
     {
       "path": "runtime/licenses/upstream/embree/LICENSE.txt",
@@ -2388,11 +2683,6 @@
       "sha256": "7960b6b1cc63e619abb77acaea5427159605afee8c8b362664f4effc7d7f7d15"
     },
     {
-      "path": "runtime/licenses/upstream-sources.json",
-      "bytes": 42014,
-      "sha256": "e641c45a770b20fc7249d1bf689288276c7ce3edc23b5ee5dc8ace872e705675"
-    },
-    {
       "path": "runtime/licenses/x264-COPYING.txt",
       "bytes": 17992,
       "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670"
@@ -2538,6 +2828,11 @@
       "sha256": "6ea312c803c355e85a4ce5fefda53e04edd37a9c0709f2ab0b7c882629992df2"
     },
     {
+      "path": "runtime/sources/imaginery-bsplinecurve/upstream-verification.json",
+      "bytes": 8793,
+      "sha256": "da948c20955efda1566abb03623eba51e8c31105b4f500ffe90dbf733ddb2882"
+    },
+    {
       "path": "runtime/sources/imaginery-bsplinecurve/upstream/bbox_reduce.h",
       "bytes": 1879,
       "sha256": "31005f81475f0406f27c36e972f7aa110020c166f312c84f15246f92e66a47f9"
@@ -2546,11 +2841,6 @@
       "path": "runtime/sources/imaginery-bsplinecurve/upstream/bsplinecurve.cpp",
       "bytes": 53880,
       "sha256": "c421954cb7e4391dfddbb84036f534ce84eda5a55d5a8b3357d80cf7f2b0819b"
-    },
-    {
-      "path": "runtime/sources/imaginery-bsplinecurve/upstream-verification.json",
-      "bytes": 8793,
-      "sha256": "da948c20955efda1566abb03623eba51e8c31105b4f500ffe90dbf733ddb2882"
     },
     {
       "path": "runtime/sources/x264-config.h",
@@ -2588,6 +2878,16 @@
       "sha256": "b290c8b2f3dd3b2c50c0b5d96ce8557ccd4e135435bd81e250e334c3eb5e319e"
     },
     {
+      "path": "tests/test_application_update_dependencies.py",
+      "bytes": 2595,
+      "sha256": "8ac8f08014e4f7dfabb9909201bdc2710b2ce32c2370e7d76f3b3af8a3ccb238"
+    },
+    {
+      "path": "tests/test_application_update_package.py",
+      "bytes": 7560,
+      "sha256": "1b1aad7a2c618fcf1eac6abe5b0daa962f8095e5c2244470cbcee7cc424dc931"
+    },
+    {
       "path": "tests/test_assets.py",
       "bytes": 9695,
       "sha256": "19053abd7b1023c16f3ddd14523328ba6bf196905a7c3b8bfdc148170265b75a"
@@ -2616,6 +2916,16 @@
       "path": "tests/test_luxcore_backend.py",
       "bytes": 6806,
       "sha256": "49fdb64e9ea7161fe42e0e1871eb6f2265db0efe5ac9a51dd6a0d15d3f786e3c"
+    },
+    {
+      "path": "tests/test_motion_guides.py",
+      "bytes": 18874,
+      "sha256": "5a4cf835aa2fbde2f98cfe96040a0906a67a18f38ca8e0672a33a5fc54007921"
+    },
+    {
+      "path": "tests/test_opaque_directional.py",
+      "bytes": 7358,
+      "sha256": "3b3d0e5ec01580e725517174af3e63fe2adad19bd1a14af734ebcd6f89fc5f8a"
     },
     {
       "path": "tests/test_physics.py",
@@ -2648,6 +2958,11 @@
       "sha256": "c078ba64ee9851cc0f1a5d6428fb64897d829ed7265cbc598202f76460e67090"
     },
     {
+      "path": "tests/test_temporal.py",
+      "bytes": 22066,
+      "sha256": "77821c466e9025b8ce985284e9f5e88fd57e6564c1fe60cd2ea769763989231c"
+    },
+    {
       "path": "tests/test_ui.py",
       "bytes": 42816,
       "sha256": "69a9a1744ff0089aafc97d7626fd73151ce9c50994d33ba9460c528ef039505a"
@@ -2656,6 +2971,21 @@
       "path": "tests/test_video.py",
       "bytes": 5117,
       "sha256": "0e09b456c8db90fb207136a0f43522c6ab576df6539fe1c117f1f37cf9543ec1"
+    },
+    {
+      "path": "tests/test_video_r2.py",
+      "bytes": 3042,
+      "sha256": "f41eaea375fc8b1d7612ac8b8025ce0328bd7fece93a6b330a1f0b0168142346"
+    },
+    {
+      "path": "tools/Install-Application-Update.cmd",
+      "bytes": 749,
+      "sha256": "1f4e3fd76077125b881099ee122223e0fc0afe128e20d732063d489a55178573"
+    },
+    {
+      "path": "tools/Install-Application-Update.ps1",
+      "bytes": 859,
+      "sha256": "5a53e31ad845d2d33f368f244bf9513753001928ec024ba3e0f99a745bd4aa40"
     },
     {
       "path": "tools/Restore-Windows.cmd",
@@ -2688,6 +3018,11 @@
       "sha256": "6dd09974a61c2920938289f15aee7daf4e9466bc812bfc533982b22780350b43"
     },
     {
+      "path": "tools/build_r2_filter.py",
+      "bytes": 4281,
+      "sha256": "8bfe88e66babd737db9888aa520035ee81d789a468d7b43edfd8820350ee1be7"
+    },
+    {
       "path": "tools/build_review_gallery.py",
       "bytes": 35415,
       "sha256": "23105608ba35857f359beb1d5b606d820419be79c6fb0c8a14cb38c076ea516c"
@@ -2708,9 +3043,24 @@
       "sha256": "c01a19f73adb0d2d732eb48a9cf88e5bf9b79994f2e6af151220f1121a152dbd"
     },
     {
+      "path": "tools/inspect_windows_llvm.py",
+      "bytes": 5176,
+      "sha256": "87a673e021575fd71fa0621556b2b25387fd591d9ee59bd389f3b20bac7b7bc0"
+    },
+    {
+      "path": "tools/install-application-update.sh",
+      "bytes": 677,
+      "sha256": "66c51420ce92240c9e248bb0d2865656b442a021a1cf25a64123319a430e094d"
+    },
+    {
       "path": "tools/install-linux-update.sh",
       "bytes": 507,
       "sha256": "cdf9a5163c9db0015d57a92f93962a75ada7366d9da4654d2d73590fc4c0006f"
+    },
+    {
+      "path": "tools/install_application_update.py",
+      "bytes": 17498,
+      "sha256": "589a9d698d8d39f46a5dd030bdc0346f9fe5d2b00f01da340b755f81f84aea61"
     },
     {
       "path": "tools/install_linux_update.py",
@@ -2723,6 +3073,11 @@
       "sha256": "9b095b5e6098010dd60763983fb6c41fe8c242bbf5523c0502702a878d584046"
     },
     {
+      "path": "tools/package_application_update.py",
+      "bytes": 7957,
+      "sha256": "ea34e1e6704d664280f681135a357bb11ac0325686c52c40dacdeab8f9438f31"
+    },
+    {
       "path": "tools/package_linux_update.py",
       "bytes": 5597,
       "sha256": "d1bdc407aa0b9a23b2372e90bbc6449f790f9771509c9f9cf161b48516f9d0ca"
@@ -2731,6 +3086,16 @@
       "path": "tools/package_release.py",
       "bytes": 15743,
       "sha256": "651d9d9e63cb9caa98b2695209a3a05b46aca821ec4e7beeaffc907a523c2c0d"
+    },
+    {
+      "path": "tools/prepare_windows_update_base.py",
+      "bytes": 4172,
+      "sha256": "a65e87dad96a50ff6c29d84e28f64472cf5bf96ec8872ef5e58cd1f9921dd367"
+    },
+    {
+      "path": "tools/publish_application_update.py",
+      "bytes": 5957,
+      "sha256": "41e66c13a1910d0a087d6e89bfd2dc603fae9c41e6d9e227958395ca508061aa"
     },
     {
       "path": "tools/publish_windows_release.py",
@@ -2748,6 +3113,11 @@
       "sha256": "e4eaeabe25e5fc7d3760be1c67210fe0ae8ff1076486fbc7f5f9e726598983d1"
     },
     {
+      "path": "tools/render_r2_film.py",
+      "bytes": 9294,
+      "sha256": "b823260b7702fc503b0739cdc912c1eff94c715593a810c0804fcbc18e417dd2"
+    },
+    {
       "path": "tools/render_review.py",
       "bytes": 1727,
       "sha256": "81b7ed46894340e432c4d27126309fa76d148bc02055869993618926dee0bbb1"
@@ -2763,6 +3133,16 @@
       "sha256": "5915e7aa4f86e0ffdff57c5f0e522c968c2f9e88d719fee09a636d00dd4dc03e"
     },
     {
+      "path": "tools/resolve_r2_sequence.py",
+      "bytes": 19450,
+      "sha256": "593a4c0f07b72490c4206231a20e0f7608ce39bc3e39afa995b9baecc82b7699"
+    },
+    {
+      "path": "tools/run_application_update_checks.py",
+      "bytes": 17588,
+      "sha256": "7b67b392fead38a82f3093e0ff064da0a9b1d815b273fcd7f3ccfa597b7a58ae"
+    },
+    {
       "path": "tools/run_functional_checks.py",
       "bytes": 3245,
       "sha256": "61e9bd7bf2ee4f5e43a05d65e92eccf0e41a4fbda96e4ff99151ec2428e82801"
@@ -2771,6 +3151,16 @@
       "path": "tools/summarize_functional_qa.py",
       "bytes": 27054,
       "sha256": "9f87482907f159f3f86f3c6aa6038db42be5b2c677afa43e30f9b10e496812dd"
+    },
+    {
+      "path": "tools/verify_application_exit.py",
+      "bytes": 15457,
+      "sha256": "9afbf02f879fffff9c9724ba71fae5188f22d2c2a75d8179a1db2945b053256b"
+    },
+    {
+      "path": "tools/verify_film_delivery.py",
+      "bytes": 25683,
+      "sha256": "c4e387fdae473b43a989c54f3c8e30668030e682e53d5150a064ef637e3d90d9"
     },
     {
       "path": "tools/verify_media_evidence.py",
@@ -2788,6 +3178,11 @@
       "sha256": "720f425c07414cb0259ffc62a12876f63593040726abdf2b29967bea2f683162"
     },
     {
+      "path": "tools/verify_r2_runtime.py",
+      "bytes": 24781,
+      "sha256": "470286f4445f4e4fee56d8502a0b2cd0653ca53a54fb3f27e97216e142265b6a"
+    },
+    {
       "path": "tools/verify_release_archive.py",
       "bytes": 8933,
       "sha256": "d0f6130cf4f45b6b869253cb6797640aaea3a12d835de381915a5755e4201c89"
@@ -2801,6 +3196,16 @@
       "path": "tools/windows_native_diagnostics.py",
       "bytes": 6054,
       "sha256": "bb672fa733f029b57fe5e335a4ca6555f794530f498eae814e63552bebf717e9"
+    },
+    {
+      "path": "tools/windows_native_exit_observer.cpp",
+      "bytes": 10626,
+      "sha256": "d029dc0eee2311efeea6a4ec682d9302ce3c62f6f7954f585ecff01a21d88975"
+    },
+    {
+      "path": "tools/windows_native_fault_trace.c",
+      "bytes": 7150,
+      "sha256": "0a4c0eaeff555e633a7a76d5b044fa8233df513411260e40a2f982876a839730"
     },
     {
       "path": "tools/windows_smoke.py",
@@ -5273,5 +5678,8 @@
   "manifest_excludes": [
     "SOURCE_TREE_MANIFEST.json",
     "SOURCE_TREE_SHA256SUMS"
-  ]
+  ],
+  "application_release": "0.3.1",
+  "base_source_commit": "a061dc40401ae7821f1b6d064e914cd522fc291b",
+  "source_selection": "Audited GitHub baseline plus explicitly selected v0.3.1 application files; unrelated untracked files are excluded."
 }

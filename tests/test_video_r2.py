@@ -10,6 +10,24 @@ import unittest
 
 
 class R2VideoTests(unittest.TestCase):
+    def test_display_history_resets_when_exposure_changes(self):
+        import copy
+        from imaginery.video import _history_key, _resolve_history_key
+        source = {'id': 'exposure-history', 'revision': 1,
+                  'camera': {'exposure': 0, 'fov': 50},
+                  'materials': {}, 'lights': [], 'environment': {}}
+        changed = copy.deepcopy(source)
+        changed['camera']['exposure'] = 1
+        # Exposure edits do not invalidate transport radiance, but they must
+        # invalidate the separate tone-mapped resolved-image history.
+        self.assertEqual(_history_key(source, [], {}), _history_key(changed, [], {}))
+        self.assertNotEqual(_resolve_history_key(source, [], {}),
+                            _resolve_history_key(changed, [], {}))
+        changed = copy.deepcopy(source)
+        changed['environment'] = {'strength': 2}
+        self.assertNotEqual(_resolve_history_key(source, [], {}),
+                            _resolve_history_key(changed, [], {}))
+
     def test_native_export_and_checkpoint_continuation(self):
         path=Path(__file__).resolve().parents[1]/'tools/verify_r2_runtime.py'
         spec=importlib.util.spec_from_file_location('verify_r2_runtime',path)

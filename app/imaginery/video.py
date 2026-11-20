@@ -124,6 +124,12 @@ def _history_key(snapshot, asset_basis, reconstruction_settings):
                    'settings': reconstruction_settings})
 
 
+def _resolve_history_key(snapshot, asset_basis, reconstruction_settings):
+    """Display history resets for exposure changes as well as scene edits."""
+    return digest({'scene': _history_key(snapshot, asset_basis, reconstruction_settings),
+                   'exposure_ev': float(snapshot.get('camera', {}).get('exposure', 0))})
+
+
 def _linear_frame(frame):
     import numpy as np
     import mitsuba as mi
@@ -169,6 +175,7 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
     if reconstruction not in ('r2','oidn','off'):
         raise ValueError('Video reconstruction must be r2, oidn or off')
     r2_settings = copy.deepcopy(opts.pop('r2', {}))
+    resolve_settings = copy.deepcopy(opts.pop('r2_resolve', {}))
     # Real film comparisons found that a partially blended a-trous result left
     # glossy/defocused fireflies behind. Accumulate native radiance using R2,
     # then resolve it once with the existing trained spatial denoiser. The
@@ -194,6 +201,7 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
     opts['denoise'] = reconstruction == 'oidn'
     if reconstruction == 'r2': opts['aov'] = True
     r2_settings['shutter_fraction'] = shutter * fps
+    resolve_settings['shutter_fraction'] = shutter * fps
     root=Path(os.environ.get('IMAGINERY_ROOT',Path(__file__).resolve().parents[2]))
     bundled=root/'runtime/bin'/('ffmpeg.exe' if os.name=='nt' else 'ffmpeg')
     ffmpeg=os.environ.get('IMAGINERY_FFMPEG') or (str(bundled) if bundled.is_file() else shutil.which('ffmpeg'))
@@ -208,13 +216,14 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
     assets = _asset_basis(source, project_dir)
     implementation = _implementation_basis()
     identity = digest({'source':digest(source),'assets':assets,'settings':opts,'reconstruction':reconstruction,
-                       'r2':r2_settings,'fps':fps,'duration':duration,'start':start,'shutter':shutter,
+                       'r2':r2_settings,'r2_resolve':resolve_settings,'fps':fps,'duration':duration,'start':start,'shutter':shutter,
                        'temporal_samples':temporal_samples,'warmup_frames':warmup_frames,'implementation':implementation})
     report={'status':'rendering','source_revision':source['revision'],'source_hash':digest(source),'fps':fps,
             'duration_seconds':duration,'frame_count':count,'completed_frames':0,
             'dimensions':[opts['width'],opts['height']],'settings':opts,'output_path':str(output_path),'frames':records,
             'render_identity':identity,'implementation':implementation,'source_start_seconds':start,
             'reconstruction':{'mode':reconstruction,'settings':r2_settings if reconstruction=='r2' else {},
+                              'final_resolve':resolve_settings if reconstruction=='r2' else None,
                               'warmup_frames':warmup_frames,'warmup_completed':0,
                               'native_resolution':True,'upscale':False},
             'motion_blur':{'applied':bool(shutter),'shutter_seconds':shutter,
@@ -222,10 +231,12 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
                            'sampling':'native temporal strata, linear integration' if shutter else 'instantaneous evaluated source'}}
     first = 0
     temporal = None
+    resolve = None
     previous_snapshot = None
     if reconstruction == 'r2':
-        from .temporal import TemporalReconstructor
+        from .temporal import TemporalReconstructor, TemporalResolve
         temporal = TemporalReconstructor(r2_settings)
+        resolve = TemporalResolve(resolve_settings)
     if resume and (frames/'sequence.json').is_file():
         previous_report = json.loads((frames/'sequence.json').read_text(encoding='utf-8'))
         if previous_report.get('render_identity') != identity:
@@ -244,6 +255,12 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
             if saved.get('frame_index') != first-1 or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != saved.get('sha256'):
                 raise ValueError('Cannot resume without the matching temporal checkpoint')
             temporal.load_state(path)
+            saved_resolve = previous_report.get('resolve_checkpoint', {})
+            resolve_path = frames/saved_resolve.get('path', 'missing-resolve-state.npz')
+            if (saved_resolve.get('frame_index') != first-1 or not resolve_path.is_file()
+                    or hashlib.sha256(resolve_path.read_bytes()).hexdigest() != saved_resolve.get('sha256')):
+                raise ValueError('Cannot resume without the matching final resolve checkpoint')
+            resolve.load_state(resolve_path)
             previous_snapshot = prepare_snapshot(source,project_dir,time=start+(first-1)/fps)
         report = previous_report
         report['status'] = 'rendering'
@@ -270,7 +287,7 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
             import numpy as np
             import mitsuba as mi
             from PIL import Image
-            from .renderer import display_transform, denoise_linear
+            from .renderer import display_transform, display_transform_float, display_finish_float, denoise_linear
             from .motion_guides import capture_guides
             raw, aov = _linear_frame(frame)
             guide_start=time.monotonic()
@@ -284,19 +301,29 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
                 'primary_normal_source':'Mitsuba native BSDF sh_normal AOV',
                 'reason':('matching native AOV contract' if beauty_backend=='mitsuba' else
                           'No established conversion from backend shading-normal AOV to Mitsuba BSDF frame; geometric normal and other guards remain active')}
-            if _camera_cut(previous_snapshot,compiled): temporal.reset('camera_cut')
+            if _camera_cut(previous_snapshot,compiled):
+                temporal.reset('camera_cut')
+                resolve.reset('camera_cut')
             filtered, temporal_meta=temporal.process(raw,guides,history_key=_history_key(compiled,assets,r2_settings),frame_index=index+warmup_frames)
-            filtered, resolver_meta=denoise_linear(filtered,aov[:,:,9:12],aov[:,:,4:7])
+            filtered, resolver_meta=denoise_linear(filtered,aov[:,:,9:12],aov[:,:,4:7],prefilter_aux=True)
             resolver_meta.update(input='R2 accumulated native linear radiance',
                                  history_feedback=False,
-                                 rationale='Film comparison: remove residual glossy/defocus noise without reusing spatially filtered history')
+                                 rationale='Spatial denoise with prefiltered native auxiliary images; independent final R2TAA resolves frame-local residual variation')
             if filtered.shape != raw.shape or not np.isfinite(filtered).all():
                 raise RuntimeError('R2 produced invalid output; raw radiance is retained')
             paths=frame['paths']
             paths['reconstructed_exr']=str(out/'reconstructed.exr')
             mi.Bitmap(np.ascontiguousarray(filtered,dtype=np.float32)).write(paths['reconstructed_exr'])
-            Image.fromarray(display_transform(filtered,compiled['camera'],int(source.get('seed',0)))).save(paths['png'])
+            displayed = display_transform_float(filtered,compiled['camera'],int(source.get('seed',0)),unwarped=True)
+            resolved, resolve_meta = resolve.process(displayed, guides,
+                history_key=_resolve_history_key(compiled,assets,{'raw':r2_settings,'resolve':resolve_settings}),
+                frame_index=index+warmup_frames)
+            finished = display_finish_float(resolved,compiled['camera'],int(source.get('seed',0)))
+            Image.fromarray(np.uint8(np.rint(finished*255))).save(paths['png'])
             if keep_comparison or index in retain_frames or index in comparison_frames:
+                paths['pre_resolve_png']=str(out/'pre_resolve.png')
+                before_resolve = display_finish_float(displayed,compiled['camera'],int(source.get('seed',0)))
+                Image.fromarray(np.uint8(np.rint(before_resolve*255))).save(paths['pre_resolve_png'])
                 paths['raw_png']=str(out/'raw.png')
                 paths['oidn_png']=str(out/'oidn.png')
                 Image.fromarray(display_transform(raw,compiled['camera'],int(source.get('seed',0)))).save(paths['raw_png'])
@@ -308,6 +335,7 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
                 np.savez_compressed(paths['motion_guides'],**{k:v for k,v in guides.items() if isinstance(v,np.ndarray)})
             frame['reconstruction']={'mode':'r2','result':temporal_meta,'guides':guide_meta,
                                      'spatial_resolver':resolver_meta,
+                                     'final_resolve':resolve_meta,
                                      'seconds':time.monotonic()-guide_start,
                                      'implementation':implementation,'input':'native linear radiance before display transform',
                                      'native_resolution':True,'frame_index':index,'history_step':index+warmup_frames}
@@ -350,8 +378,13 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
                 # interrupted after a new state is written but before its report.
                 state=frames/('temporal-state-'+str(i%2)+'.npz')
                 temporal.save_state(state)
-                report['temporal_checkpoint']={'path':state.name,'frame_index':i,
-                    'sha256':hashlib.sha256(state.read_bytes()).hexdigest()}
+                resolve_state=frames/('resolve-state-'+str(i%2)+'.npz')
+                resolve.save_state(resolve_state)
+                # Publish both receipts together only after both states exist.
+                report.update(temporal_checkpoint={'path':state.name,'frame_index':i,
+                    'sha256':hashlib.sha256(state.read_bytes()).hexdigest()},
+                    resolve_checkpoint={'path':resolve_state.name,'frame_index':i,
+                    'sha256':hashlib.sha256(resolve_state.read_bytes()).hexdigest()})
             discard_intermediates(frame,i)
             report['completed_frames']=i+1;report['elapsed_seconds']=time.monotonic()-began
             atomic_json(frames/'sequence.json',report)

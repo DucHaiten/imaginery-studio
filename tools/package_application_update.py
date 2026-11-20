@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package the v0.3 application overlay without copying runtimes or projects."""
+"""Package a versioned application overlay without copying runtimes or projects."""
 from __future__ import annotations
 
 import argparse
@@ -15,8 +15,6 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.3.0"
-NAME = "Imaginery_Studio_Application_Update_v0.3.0.zip"
 
 
 def sha256(path):
@@ -32,9 +30,13 @@ def runtime_dependencies_by_platform(dependencies):
 
 
 def build(source, output, source_commit=None):
-    from install_application_update import ALLOWED_ROOT, safe_path, app_version
-    if app_version(source) != VERSION:
-        raise RuntimeError("Application source must declare v0.3.0 before packaging")
+    from install_application_update import ALLOWED_ROOT, safe_path, app_version, validate_update_version
+    version = app_version(source)
+    version_parts = validate_update_version(version)
+    archive_name = f"Imaginery_Studio_Application_Update_v{version}.zip"
+    update_guide = source / f"docs/APPLICATION_UPDATE_v{version}.md"
+    if not update_guide.is_file():
+        raise FileNotFoundError("Versioned application update guide is missing: " + str(update_guide))
     if source_commit is not None and not re.fullmatch(r"[0-9a-f]{40}", source_commit):
         raise ValueError("Source commit must be a full 40-character Git SHA")
     dependencies = {}
@@ -46,7 +48,7 @@ def build(source, output, source_commit=None):
                 raise RuntimeError("Runtime requirements must remain exact pins: " + line)
             dependencies[match.group(1).lower().replace("_", "-")] = match.group(2)
     output.mkdir(parents=True, exist_ok=True)
-    archive_path = output / NAME
+    archive_path = output / archive_name
     if archive_path.exists():
         raise FileExistsError("Use a fresh output directory; update archive already exists")
     stage = Path(tempfile.mkdtemp(prefix="application-update-", dir=output))
@@ -73,7 +75,7 @@ def build(source, output, source_commit=None):
             target.chmod(target.stat().st_mode | 0o111)
         source_files.append({"path": relative, "bytes": path.stat().st_size, "sha256": sha256(path)})
     code_hash = hashlib.sha256(json.dumps(source_files, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
-    application = {"schema_version": 1, "application_version": VERSION, "source_commit": source_commit,
+    application = {"schema_version": 1, "application_version": version, "source_commit": source_commit,
                    "application_payload_sha256": code_hash,
                    "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                    "runtime_baseline": "0.2.0", "runtime_rebuilt": False, "runtime_files_replaced": 0,
@@ -86,9 +88,9 @@ def build(source, output, source_commit=None):
     files = [{"path": path.relative_to(payload).as_posix(), "bytes": path.stat().st_size,
               "sha256": sha256(path), "mode": 0o755 if path.suffix == ".sh" else 0o644}
              for path in sorted(payload.rglob("*")) if path.is_file()]
-    manifest = {"schema_version": 2, "kind": "application-only", "version": VERSION,
+    manifest = {"schema_version": 2, "kind": "application-only", "version": version,
                 "source_commit": source_commit, "application_payload_sha256": code_hash,
-                "compatible_application_versions": ["0.2.0", "0.3.0"],
+                "compatible_application_versions": ["0.2.0"] + [f"0.3.{patch}" for patch in range(version_parts[2] + 1)],
                 "runtime_baseline": "0.2.0", "runtime_dependencies": dependencies,
                 "runtime_dependencies_by_platform": runtime_dependencies_by_platform(dependencies),
                 "runtime_files_replaced": 0, "project_and_asset_files_replaced": 0,
@@ -97,7 +99,7 @@ def build(source, output, source_commit=None):
     for name in ("install_application_update.py", "Install-Application-Update.cmd", "Install-Application-Update.ps1", "install-application-update.sh"):
         shutil.copy2(source / "tools" / name, stage / name)
     (stage / "install-application-update.sh").chmod(0o755)
-    shutil.copy2(source / "docs/APPLICATION_UPDATE_v0.3.0.md", stage / "README_UPDATE.md")
+    shutil.copy2(update_guide, stage / "README_UPDATE.md")
     with zipfile.ZipFile(archive_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in sorted(stage.rglob("*")):
             if path.is_file():
@@ -114,8 +116,8 @@ def build(source, output, source_commit=None):
         if sha256(source / item["path"]) != item["sha256"]:
             raise RuntimeError("Source changed during packaging: " + item["path"])
     digest = sha256(archive_path)
-    archive_path.with_suffix(".zip.sha256").write_text(digest + "  " + NAME + "\n", encoding="utf-8")
-    report = {"schema_version": 1, "status": "packaged_and_integrity_verified", "version": VERSION,
+    archive_path.with_suffix(".zip.sha256").write_text(digest + "  " + archive_name + "\n", encoding="utf-8")
+    report = {"schema_version": 1, "status": "packaged_and_integrity_verified", "version": version,
               "source_commit": source_commit, "archive": str(archive_path), "archive_bytes": archive_path.stat().st_size,
               "archive_sha256": digest, "stage": str(stage), "payload_files": len(files),
               "payload_bytes": sum(item["bytes"] for item in files), "application_payload_sha256": code_hash,

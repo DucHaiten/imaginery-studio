@@ -15,7 +15,8 @@ import sys
 import time
 
 TARGET_TESTS = ["test_temporal.py", "test_motion_guides.py", "test_video_r2.py",
-                "test_application_update_dependencies.py", "test_opaque_directional.py"]
+                "test_application_update_dependencies.py", "test_application_update_package.py",
+                "test_opaque_directional.py"]
 CLEAN_EXIT_RUNS = 5
 
 

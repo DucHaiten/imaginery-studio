@@ -1,0 +1,1105 @@
+{
+  "status": "passed",
+  "app_version": "0.3.1",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "scope": "Actual native source motion, geometric guides, R2 reuse, cancel/checkpoint/resume, decoded MP4 RGB",
+  "r2_version": "imaginery-r2-numpy-2",
+  "r2_implementation_sha256": "c07368dfdfee33a09362c9105f61da4cc3cce7c613877760678d3de0eb7e7e3a",
+  "spatial_resolver": "OIDN with prefiltered auxiliary images after R2 radiance accumulation; independent post-OIDN R2TAA display history",
+  "backend": {
+    "name": "Mitsuba",
+    "version": "3.9.1",
+    "drjit_version": "1.5.0",
+    "implementation_sha256": "c103b00a4c57cc81bbb35fc8de416ce7440595248bf6d49a004e1c42c4442dfe",
+    "variant": "llvm_ad_rgb",
+    "device": "CPU · Mitsuba LLVM/Embree",
+    "backend": "mitsuba",
+    "device_type": "cpu",
+    "device_selection": {
+      "id": "mitsuba:cpu",
+      "backend": "mitsuba",
+      "device": "cpu",
+      "device_type": "cpu",
+      "device_index": null,
+      "variant": "llvm_ad_rgb",
+      "label": "CPU · Mitsuba LLVM/Embree",
+      "name": "x86_64",
+      "vendor": "CPU",
+      "available": true,
+      "hardware_render_verified": true,
+      "requested_backend": "mitsuba",
+      "requested_device": "cpu",
+      "automatic_cpu_selection": false
+    },
+    "native_curve_backend": null,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "thread_count": 2
+  },
+  "dimensions": [
+    128,
+    80
+  ],
+  "fps": 6,
+  "frames": 6,
+  "source_unchanged": true,
+  "cancelled_after": 3,
+  "resume_pixel_identical": false,
+  "resume_native_numerically_equivalent": true,
+  "native_equivalence": {
+    "comparison_version": "r2-native-fixture-equivalence-v2",
+    "comparison_tool_sha256": "470286f4445f4e4fee56d8502a0b2cd0653ca53a54fb3f27e97216e142265b6a",
+    "status": "passed",
+    "scope": "Only the fixed 128x80, six-frame, 6 FPS, 12 SPP moving-sphere fixture with two warmups and resume after frame 2; not full-film QA or general renderer tolerances",
+    "qualification": "PNG byte equality is observed separately. Independent native/OIDN renders can differ before resume; this comparison does not replace exact R2 checkpoint-state testing.",
+    "evidence_basis": {
+      "github_run": 44599236007,
+      "artifact": 14565294546,
+      "source_commit": "e4874cf67ded7d9830c2b0412d3fe03cbfe0706d",
+      "retained_report": "evidence/r2/windows-native-exit-run8.json"
+    },
+    "tolerances": {
+      "raw_linear": {
+        "rtol": 1e-06,
+        "atol": 2e-07
+      },
+      "reconstructed_linear": {
+        "rtol": 0,
+        "atol": 3e-06
+      },
+      "png": {
+        "max_absolute_channel_delta_255": 1,
+        "max_changed_pixel_fraction": 0.001
+      }
+    },
+    "reference_for_relative_error": "uninterrupted linear RGB",
+    "observational_metadata_policy": "Only final-resolve mean_history_weight is compared after float32 rounding, matching its source weight buffer. Timings are excluded; all invariant metadata/counts and all original native/pixel tolerances remain unchanged.",
+    "exact_checkpoint_state_gate": "tests/test_temporal.py::test_checkpoint_resume_matches_uninterrupted_numerical_history (np.array_equal, unchanged)",
+    "recorded_versions": {
+      "renderer": {
+        "name": "Mitsuba",
+        "version": "3.9.1",
+        "drjit_version": "1.5.0",
+        "implementation_sha256": "c103b00a4c57cc81bbb35fc8de416ce7440595248bf6d49a004e1c42c4442dfe",
+        "variant": "llvm_ad_rgb",
+        "device": "CPU · Mitsuba LLVM/Embree",
+        "backend": "mitsuba",
+        "device_type": "cpu",
+        "device_selection": {
+          "id": "mitsuba:cpu",
+          "backend": "mitsuba",
+          "device": "cpu",
+          "device_type": "cpu",
+          "device_index": null,
+          "variant": "llvm_ad_rgb",
+          "label": "CPU · Mitsuba LLVM/Embree",
+          "name": "x86_64",
+          "vendor": "CPU",
+          "available": true,
+          "hardware_render_verified": true,
+          "requested_backend": "mitsuba",
+          "requested_device": "cpu",
+          "automatic_cpu_selection": false
+        },
+        "native_curve_backend": null,
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "thread_count": 2
+      },
+      "r2_algorithm": "imaginery-r2-numpy-2",
+      "r2_implementation_sha256": "c07368dfdfee33a09362c9105f61da4cc3cce7c613877760678d3de0eb7e7e3a",
+      "spatial_resolver": {
+        "algorithm": "Intel Open Image Denoise RT",
+        "binding_version": "2.5.1.0",
+        "device": "CPU",
+        "quality": "high"
+      }
+    },
+    "comparison_versions": {
+      "numpy": "2.5.5",
+      "Pillow": "12.0.0",
+      "mitsuba": "3.9.1"
+    },
+    "source_hash": "406bdb75c808d4bb3db13a88b886dec307eb7edef34d5a5fd885db338ab77005",
+    "render_identity": "f2030e42e013117a39c1cc1a8e8ceec8df9f4cd64c09432d7a8ee6d480e83334",
+    "implementation_basis_sha256": "20d059fd50a95e1b48569dd2fc5bf7eb821153f4bef64ba9b4e7456108b8f5fd",
+    "source_time_sample_shape_contracts_unchanged": true,
+    "contracts": {
+      "resumed.sequence.status": true,
+      "resumed.sequence.source_revision": true,
+      "resumed.sequence.source_hash": true,
+      "resumed.sequence.fps": true,
+      "resumed.sequence.duration_seconds": true,
+      "resumed.sequence.frame_count": true,
+      "resumed.sequence.completed_frames": true,
+      "resumed.sequence.dimensions": true,
+      "resumed.sequence.settings": true,
+      "resumed.sequence.source_start_seconds": true,
+      "resumed.sequence.reconstruction": true,
+      "resumed.sequence.motion_blur": true,
+      "resumed.sequence.frame_records": true,
+      "resumed.sequence.temporal_checkpoint": true,
+      "resumed.sequence.resolve_checkpoint": true,
+      "uninterrupted.sequence.status": true,
+      "uninterrupted.sequence.source_revision": true,
+      "uninterrupted.sequence.source_hash": true,
+      "uninterrupted.sequence.fps": true,
+      "uninterrupted.sequence.duration_seconds": true,
+      "uninterrupted.sequence.frame_count": true,
+      "uninterrupted.sequence.completed_frames": true,
+      "uninterrupted.sequence.dimensions": true,
+      "uninterrupted.sequence.settings": true,
+      "uninterrupted.sequence.source_start_seconds": true,
+      "uninterrupted.sequence.reconstruction": true,
+      "uninterrupted.sequence.motion_blur": true,
+      "uninterrupted.sequence.frame_records": true,
+      "uninterrupted.sequence.temporal_checkpoint": true,
+      "uninterrupted.sequence.resolve_checkpoint": true,
+      "sequence.render_identity.unchanged": true,
+      "sequence.implementation.unchanged": true,
+      "sequence.motion_blur.unchanged": true,
+      "sequence.resume_count": true,
+      "resumed.frame[0].time": true,
+      "resumed.frame[0].source": true,
+      "resumed.frame[0].compiled_source": true,
+      "resumed.frame[0].metadata": true,
+      "resumed.frame[0].camera": true,
+      "resumed.frame[0].settings": true,
+      "resumed.frame[0].samples": true,
+      "resumed.frame[0].reconstruction": true,
+      "resumed.frame[0].final_resolve": true,
+      "resumed.frame[0].auxiliary_prefilter": true,
+      "resumed.frame[0].png_sha256": true,
+      "uninterrupted.frame[0].time": true,
+      "uninterrupted.frame[0].source": true,
+      "uninterrupted.frame[0].compiled_source": true,
+      "uninterrupted.frame[0].metadata": true,
+      "uninterrupted.frame[0].camera": true,
+      "uninterrupted.frame[0].settings": true,
+      "uninterrupted.frame[0].samples": true,
+      "uninterrupted.frame[0].reconstruction": true,
+      "uninterrupted.frame[0].final_resolve": true,
+      "uninterrupted.frame[0].auxiliary_prefilter": true,
+      "uninterrupted.frame[0].png_sha256": true,
+      "frame[0].snapshots.unchanged": true,
+      "frame[0].settings.unchanged": true,
+      "frame[0].sampling.unchanged": true,
+      "frame[0].renderer.unchanged": true,
+      "frame[0].display_profile.unchanged": true,
+      "frame[0].motion_blur.unchanged": true,
+      "frame[0].color.unchanged": true,
+      "frame[0].aov.unchanged": true,
+      "frame[0].scene_shapes_materials_lights.unchanged": true,
+      "frame[0].r2.algorithm.unchanged": true,
+      "frame[0].r2.implementation_sha256.unchanged": true,
+      "frame[0].r2.settings.unchanged": true,
+      "frame[0].r2.settings_sha256.unchanged": true,
+      "frame[0].r2.device.unchanged": true,
+      "frame[0].r2.history_key.unchanged": true,
+      "frame[0].r2.reset_reason.unchanged": true,
+      "frame[0].r2.scope.unchanged": true,
+      "frame[0].implementation.unchanged": true,
+      "frame[0].spatial_resolver.unchanged": true,
+      "frame[0].final_resolve.unchanged": true,
+      "frame[0].final_resolve.mean_weight_float32": true,
+      "frame[0].native_buffer_shapes_and_types": true,
+      "resumed.frame[1].time": true,
+      "resumed.frame[1].source": true,
+      "resumed.frame[1].compiled_source": true,
+      "resumed.frame[1].metadata": true,
+      "resumed.frame[1].camera": true,
+      "resumed.frame[1].settings": true,
+      "resumed.frame[1].samples": true,
+      "resumed.frame[1].reconstruction": true,
+      "resumed.frame[1].final_resolve": true,
+      "resumed.frame[1].auxiliary_prefilter": true,
+      "resumed.frame[1].png_sha256": true,
+      "uninterrupted.frame[1].time": true,
+      "uninterrupted.frame[1].source": true,
+      "uninterrupted.frame[1].compiled_source": true,
+      "uninterrupted.frame[1].metadata": true,
+      "uninterrupted.frame[1].camera": true,
+      "uninterrupted.frame[1].settings": true,
+      "uninterrupted.frame[1].samples": true,
+      "uninterrupted.frame[1].reconstruction": true,
+      "uninterrupted.frame[1].final_resolve": true,
+      "uninterrupted.frame[1].auxiliary_prefilter": true,
+      "uninterrupted.frame[1].png_sha256": true,
+      "frame[1].snapshots.unchanged": true,
+      "frame[1].settings.unchanged": true,
+      "frame[1].sampling.unchanged": true,
+      "frame[1].renderer.unchanged": true,
+      "frame[1].display_profile.unchanged": true,
+      "frame[1].motion_blur.unchanged": true,
+      "frame[1].color.unchanged": true,
+      "frame[1].aov.unchanged": true,
+      "frame[1].scene_shapes_materials_lights.unchanged": true,
+      "frame[1].r2.algorithm.unchanged": true,
+      "frame[1].r2.implementation_sha256.unchanged": true,
+      "frame[1].r2.settings.unchanged": true,
+      "frame[1].r2.settings_sha256.unchanged": true,
+      "frame[1].r2.device.unchanged": true,
+      "frame[1].r2.history_key.unchanged": true,
+      "frame[1].r2.reset_reason.unchanged": true,
+      "frame[1].r2.scope.unchanged": true,
+      "frame[1].implementation.unchanged": true,
+      "frame[1].spatial_resolver.unchanged": true,
+      "frame[1].final_resolve.unchanged": true,
+      "frame[1].final_resolve.mean_weight_float32": true,
+      "frame[1].native_buffer_shapes_and_types": true,
+      "resumed.frame[2].time": true,
+      "resumed.frame[2].source": true,
+      "resumed.frame[2].compiled_source": true,
+      "resumed.frame[2].metadata": true,
+      "resumed.frame[2].camera": true,
+      "resumed.frame[2].settings": true,
+      "resumed.frame[2].samples": true,
+      "resumed.frame[2].reconstruction": true,
+      "resumed.frame[2].final_resolve": true,
+      "resumed.frame[2].auxiliary_prefilter": true,
+      "resumed.frame[2].png_sha256": true,
+      "uninterrupted.frame[2].time": true,
+      "uninterrupted.frame[2].source": true,
+      "uninterrupted.frame[2].compiled_source": true,
+      "uninterrupted.frame[2].metadata": true,
+      "uninterrupted.frame[2].camera": true,
+      "uninterrupted.frame[2].settings": true,
+      "uninterrupted.frame[2].samples": true,
+      "uninterrupted.frame[2].reconstruction": true,
+      "uninterrupted.frame[2].final_resolve": true,
+      "uninterrupted.frame[2].auxiliary_prefilter": true,
+      "uninterrupted.frame[2].png_sha256": true,
+      "frame[2].snapshots.unchanged": true,
+      "frame[2].settings.unchanged": true,
+      "frame[2].sampling.unchanged": true,
+      "frame[2].renderer.unchanged": true,
+      "frame[2].display_profile.unchanged": true,
+      "frame[2].motion_blur.unchanged": true,
+      "frame[2].color.unchanged": true,
+      "frame[2].aov.unchanged": true,
+      "frame[2].scene_shapes_materials_lights.unchanged": true,
+      "frame[2].r2.algorithm.unchanged": true,
+      "frame[2].r2.implementation_sha256.unchanged": true,
+      "frame[2].r2.settings.unchanged": true,
+      "frame[2].r2.settings_sha256.unchanged": true,
+      "frame[2].r2.device.unchanged": true,
+      "frame[2].r2.history_key.unchanged": true,
+      "frame[2].r2.reset_reason.unchanged": true,
+      "frame[2].r2.scope.unchanged": true,
+      "frame[2].implementation.unchanged": true,
+      "frame[2].spatial_resolver.unchanged": true,
+      "frame[2].final_resolve.unchanged": true,
+      "frame[2].final_resolve.mean_weight_float32": true,
+      "frame[2].native_buffer_shapes_and_types": true,
+      "resumed.frame[3].time": true,
+      "resumed.frame[3].source": true,
+      "resumed.frame[3].compiled_source": true,
+      "resumed.frame[3].metadata": true,
+      "resumed.frame[3].camera": true,
+      "resumed.frame[3].settings": true,
+      "resumed.frame[3].samples": true,
+      "resumed.frame[3].reconstruction": true,
+      "resumed.frame[3].final_resolve": true,
+      "resumed.frame[3].auxiliary_prefilter": true,
+      "resumed.frame[3].png_sha256": true,
+      "uninterrupted.frame[3].time": true,
+      "uninterrupted.frame[3].source": true,
+      "uninterrupted.frame[3].compiled_source": true,
+      "uninterrupted.frame[3].metadata": true,
+      "uninterrupted.frame[3].camera": true,
+      "uninterrupted.frame[3].settings": true,
+      "uninterrupted.frame[3].samples": true,
+      "uninterrupted.frame[3].reconstruction": true,
+      "uninterrupted.frame[3].final_resolve": true,
+      "uninterrupted.frame[3].auxiliary_prefilter": true,
+      "uninterrupted.frame[3].png_sha256": true,
+      "frame[3].snapshots.unchanged": true,
+      "frame[3].settings.unchanged": true,
+      "frame[3].sampling.unchanged": true,
+      "frame[3].renderer.unchanged": true,
+      "frame[3].display_profile.unchanged": true,
+      "frame[3].motion_blur.unchanged": true,
+      "frame[3].color.unchanged": true,
+      "frame[3].aov.unchanged": true,
+      "frame[3].scene_shapes_materials_lights.unchanged": true,
+      "frame[3].r2.algorithm.unchanged": true,
+      "frame[3].r2.implementation_sha256.unchanged": true,
+      "frame[3].r2.settings.unchanged": true,
+      "frame[3].r2.settings_sha256.unchanged": true,
+      "frame[3].r2.device.unchanged": true,
+      "frame[3].r2.history_key.unchanged": true,
+      "frame[3].r2.reset_reason.unchanged": true,
+      "frame[3].r2.scope.unchanged": true,
+      "frame[3].implementation.unchanged": true,
+      "frame[3].spatial_resolver.unchanged": true,
+      "frame[3].final_resolve.unchanged": true,
+      "frame[3].final_resolve.mean_weight_float32": true,
+      "frame[3].native_buffer_shapes_and_types": true,
+      "resumed.frame[4].time": true,
+      "resumed.frame[4].source": true,
+      "resumed.frame[4].compiled_source": true,
+      "resumed.frame[4].metadata": true,
+      "resumed.frame[4].camera": true,
+      "resumed.frame[4].settings": true,
+      "resumed.frame[4].samples": true,
+      "resumed.frame[4].reconstruction": true,
+      "resumed.frame[4].final_resolve": true,
+      "resumed.frame[4].auxiliary_prefilter": true,
+      "resumed.frame[4].png_sha256": true,
+      "uninterrupted.frame[4].time": true,
+      "uninterrupted.frame[4].source": true,
+      "uninterrupted.frame[4].compiled_source": true,
+      "uninterrupted.frame[4].metadata": true,
+      "uninterrupted.frame[4].camera": true,
+      "uninterrupted.frame[4].settings": true,
+      "uninterrupted.frame[4].samples": true,
+      "uninterrupted.frame[4].reconstruction": true,
+      "uninterrupted.frame[4].final_resolve": true,
+      "uninterrupted.frame[4].auxiliary_prefilter": true,
+      "uninterrupted.frame[4].png_sha256": true,
+      "frame[4].snapshots.unchanged": true,
+      "frame[4].settings.unchanged": true,
+      "frame[4].sampling.unchanged": true,
+      "frame[4].renderer.unchanged": true,
+      "frame[4].display_profile.unchanged": true,
+      "frame[4].motion_blur.unchanged": true,
+      "frame[4].color.unchanged": true,
+      "frame[4].aov.unchanged": true,
+      "frame[4].scene_shapes_materials_lights.unchanged": true,
+      "frame[4].r2.algorithm.unchanged": true,
+      "frame[4].r2.implementation_sha256.unchanged": true,
+      "frame[4].r2.settings.unchanged": true,
+      "frame[4].r2.settings_sha256.unchanged": true,
+      "frame[4].r2.device.unchanged": true,
+      "frame[4].r2.history_key.unchanged": true,
+      "frame[4].r2.reset_reason.unchanged": true,
+      "frame[4].r2.scope.unchanged": true,
+      "frame[4].implementation.unchanged": true,
+      "frame[4].spatial_resolver.unchanged": true,
+      "frame[4].final_resolve.unchanged": true,
+      "frame[4].final_resolve.mean_weight_float32": true,
+      "frame[4].native_buffer_shapes_and_types": true,
+      "resumed.frame[5].time": true,
+      "resumed.frame[5].source": true,
+      "resumed.frame[5].compiled_source": true,
+      "resumed.frame[5].metadata": true,
+      "resumed.frame[5].camera": true,
+      "resumed.frame[5].settings": true,
+      "resumed.frame[5].samples": true,
+      "resumed.frame[5].reconstruction": true,
+      "resumed.frame[5].final_resolve": true,
+      "resumed.frame[5].auxiliary_prefilter": true,
+      "resumed.frame[5].png_sha256": true,
+      "uninterrupted.frame[5].time": true,
+      "uninterrupted.frame[5].source": true,
+      "uninterrupted.frame[5].compiled_source": true,
+      "uninterrupted.frame[5].metadata": true,
+      "uninterrupted.frame[5].camera": true,
+      "uninterrupted.frame[5].settings": true,
+      "uninterrupted.frame[5].samples": true,
+      "uninterrupted.frame[5].reconstruction": true,
+      "uninterrupted.frame[5].final_resolve": true,
+      "uninterrupted.frame[5].auxiliary_prefilter": true,
+      "uninterrupted.frame[5].png_sha256": true,
+      "frame[5].snapshots.unchanged": true,
+      "frame[5].settings.unchanged": true,
+      "frame[5].sampling.unchanged": true,
+      "frame[5].renderer.unchanged": true,
+      "frame[5].display_profile.unchanged": true,
+      "frame[5].motion_blur.unchanged": true,
+      "frame[5].color.unchanged": true,
+      "frame[5].aov.unchanged": true,
+      "frame[5].scene_shapes_materials_lights.unchanged": true,
+      "frame[5].r2.algorithm.unchanged": true,
+      "frame[5].r2.implementation_sha256.unchanged": true,
+      "frame[5].r2.settings.unchanged": true,
+      "frame[5].r2.settings_sha256.unchanged": true,
+      "frame[5].r2.device.unchanged": true,
+      "frame[5].r2.history_key.unchanged": true,
+      "frame[5].r2.reset_reason.unchanged": true,
+      "frame[5].r2.scope.unchanged": true,
+      "frame[5].implementation.unchanged": true,
+      "frame[5].spatial_resolver.unchanged": true,
+      "frame[5].final_resolve.unchanged": true,
+      "frame[5].final_resolve.mean_weight_float32": true,
+      "frame[5].native_buffer_shapes_and_types": true
+    },
+    "contract_failures": [],
+    "resume_pixel_identical": false,
+    "resume_native_numerically_equivalent": true,
+    "frames": [
+      {
+        "index": 0,
+        "time": 0.0,
+        "relation_to_resume": "before_resume",
+        "final_resolve_observational_mean_weight": {
+          "resumed": 0.6662637356581399,
+          "uninterrupted": 0.6662637356581399,
+          "absolute_difference": 0.0,
+          "equal_at_weight_buffer_float32_precision": true
+        },
+        "seed": 60218,
+        "snapshot_sha256": "a2348140e6cc91af466cb53f12de082887a04f15c9adc95ac7a1348f6203533b",
+        "png_sha256": {
+          "resumed": "06eb388155287ccb9b6d5308386e4725da2a1975f2532e48fc5ebcfaf2508041",
+          "uninterrupted": "06eb388155287ccb9b6d5308386e4725da2a1975f2532e48fc5ebcfaf2508041"
+        },
+        "png_byte_identical": true,
+        "png": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": true,
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "changed_channels": 0,
+          "changed_pixels": 0,
+          "changed_pixel_fraction": 0.0
+        },
+        "raw_linear": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "float32",
+            "float32"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": true,
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "changed_channels": 0,
+          "changed_pixels": 0,
+          "changed_pixel_fraction": 0.0,
+          "values_outside_tolerance": 0,
+          "sha256": {
+            "resumed": "c6b45a1daa1757d43b8fac107be137c90ebff9336f008c6bd70a42c289fae1df",
+            "uninterrupted": "c6b45a1daa1757d43b8fac107be137c90ebff9336f008c6bd70a42c289fae1df"
+          }
+        },
+        "reconstructed_linear": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "float32",
+            "float32"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": true,
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "changed_channels": 0,
+          "changed_pixels": 0,
+          "changed_pixel_fraction": 0.0,
+          "values_outside_tolerance": 0,
+          "sha256": {
+            "resumed": "9cafb590079752b6f60a3e79435321bdcd9101f16ca666582f32005a0bbfc963",
+            "uninterrupted": "9cafb590079752b6f60a3e79435321bdcd9101f16ca666582f32005a0bbfc963"
+          }
+        }
+      },
+      {
+        "index": 1,
+        "time": 0.16666666666666666,
+        "relation_to_resume": "before_resume",
+        "final_resolve_observational_mean_weight": {
+          "resumed": 0.7454558064171579,
+          "uninterrupted": 0.7454558059282135,
+          "absolute_difference": 4.889444404909682e-10,
+          "equal_at_weight_buffer_float32_precision": true
+        },
+        "seed": 164947,
+        "snapshot_sha256": "703d6d1b2a9df05e4e49264dad887c15a5c6e1aafb921eb598a4a9b5876d9a1c",
+        "png_sha256": {
+          "resumed": "5f8f169beb22307d36481fd6d66f165b8e75c7031c5718c1f6bf1224e8dff155",
+          "uninterrupted": "5f8f169beb22307d36481fd6d66f165b8e75c7031c5718c1f6bf1224e8dff155"
+        },
+        "png_byte_identical": true,
+        "png": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": true,
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "changed_channels": 0,
+          "changed_pixels": 0,
+          "changed_pixel_fraction": 0.0
+        },
+        "raw_linear": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "float32",
+            "float32"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": false,
+          "max_absolute_error": 5.960464477539063e-08,
+          "mean_absolute_error": 3.880510727564494e-12,
+          "changed_channels": 2,
+          "changed_pixels": 1,
+          "changed_pixel_fraction": 9.765625e-05,
+          "values_outside_tolerance": 0,
+          "sha256": {
+            "resumed": "10a42ec05e382911b5b2a1f848524e43c32bcf27eb3a334cc6423e1338815415",
+            "uninterrupted": "043a3dcab151bae6d5c7d00498c366aa460c1807c89dd3d7c6d39fe76cb6ff95"
+          }
+        },
+        "reconstructed_linear": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "float32",
+            "float32"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": false,
+          "max_absolute_error": 1.6093254089355469e-06,
+          "mean_absolute_error": 1.9950251347230127e-07,
+          "changed_channels": 22626,
+          "changed_pixels": 10052,
+          "changed_pixel_fraction": 0.981640625,
+          "values_outside_tolerance": 0,
+          "sha256": {
+            "resumed": "87a509dd8b6ab6ab956cb721228a08f83258730282b1bb23b97d6442466dcaa0",
+            "uninterrupted": "85d0e8ece3e412aed0d04f49929f29cbda8b0416c7b0e10e2e0759034c879107"
+          }
+        }
+      },
+      {
+        "index": 2,
+        "time": 0.3333333333333333,
+        "relation_to_resume": "before_resume",
+        "final_resolve_observational_mean_weight": {
+          "resumed": 0.7935114453750429,
+          "uninterrupted": 0.7935114526510005,
+          "absolute_difference": 7.275957614183426e-09,
+          "equal_at_weight_buffer_float32_precision": true
+        },
+        "seed": 269676,
+        "snapshot_sha256": "9b54d84daa38eecfabbe2d85a90b72908d3835956c941ce046077296e9af50fd",
+        "png_sha256": {
+          "resumed": "663171e540456a6a6d61de4beb01dfcd22c44cc2e84ccdb1532be2a223cd3978",
+          "uninterrupted": "663171e540456a6a6d61de4beb01dfcd22c44cc2e84ccdb1532be2a223cd3978"
+        },
+        "png_byte_identical": true,
+        "png": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": true,
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "changed_channels": 0,
+          "changed_pixels": 0,
+          "changed_pixel_fraction": 0.0
+        },
+        "raw_linear": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "float32",
+            "float32"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": true,
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "changed_channels": 0,
+          "changed_pixels": 0,
+          "changed_pixel_fraction": 0.0,
+          "values_outside_tolerance": 0,
+          "sha256": {
+            "resumed": "96fcbfe46b8eb8d0e069b957b157be2767f4f84aca41022ed34fdfd614e60c5d",
+            "uninterrupted": "96fcbfe46b8eb8d0e069b957b157be2767f4f84aca41022ed34fdfd614e60c5d"
+          }
+        },
+        "reconstructed_linear": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "float32",
+            "float32"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": false,
+          "max_absolute_error": 1.8477439880371094e-06,
+          "mean_absolute_error": 2.0049719751114026e-07,
+          "changed_channels": 22613,
+          "changed_pixels": 10035,
+          "changed_pixel_fraction": 0.97998046875,
+          "values_outside_tolerance": 0,
+          "sha256": {
+            "resumed": "b66bbccd0dc3156ba45bb2cf9ee05dfb70a094d76f42bf83391fa9836c34645f",
+            "uninterrupted": "6beaa41945dccf4c82130b0f71f0710e7791b1b0ae36dca32705ad799264d7f8"
+          }
+        }
+      },
+      {
+        "index": 3,
+        "time": 0.5,
+        "relation_to_resume": "after_resume",
+        "final_resolve_observational_mean_weight": {
+          "resumed": 0.8254823445604416,
+          "uninterrupted": 0.8254823447176023,
+          "absolute_difference": 1.5716072887528298e-10,
+          "equal_at_weight_buffer_float32_precision": true
+        },
+        "seed": 374405,
+        "snapshot_sha256": "9e20f111a467fc8ba2956e27dacc8ba462578107f29605429a4d400c4c447500",
+        "png_sha256": {
+          "resumed": "6dc9f8c9d0b872a69701ea02807e1bcf547d44a56ae6f3d4ad61b0c032198455",
+          "uninterrupted": "45ff1d95f176c337739cc6f564d98b4ac0c4438f4e53a386507f101e74b77042"
+        },
+        "png_byte_identical": false,
+        "png": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": false,
+          "max_absolute_error": 1.0,
+          "mean_absolute_error": 3.255208333333333e-05,
+          "changed_channels": 1,
+          "changed_pixels": 1,
+          "changed_pixel_fraction": 9.765625e-05
+        },
+        "raw_linear": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "float32",
+            "float32"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": true,
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "changed_channels": 0,
+          "changed_pixels": 0,
+          "changed_pixel_fraction": 0.0,
+          "values_outside_tolerance": 0,
+          "sha256": {
+            "resumed": "4b5b19f700a02b594593ea7e9a0d040d8258f788e17b769047c20716eb0a77b7",
+            "uninterrupted": "4b5b19f700a02b594593ea7e9a0d040d8258f788e17b769047c20716eb0a77b7"
+          }
+        },
+        "reconstructed_linear": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "float32",
+            "float32"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": true,
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "changed_channels": 0,
+          "changed_pixels": 0,
+          "changed_pixel_fraction": 0.0,
+          "values_outside_tolerance": 0,
+          "sha256": {
+            "resumed": "1b107574bd36aa060ad9e027334603d55bb992357f6977e73e31cdca4df2355f",
+            "uninterrupted": "1b107574bd36aa060ad9e027334603d55bb992357f6977e73e31cdca4df2355f"
+          }
+        }
+      },
+      {
+        "index": 4,
+        "time": 0.6666666666666666,
+        "relation_to_resume": "after_resume",
+        "final_resolve_observational_mean_weight": {
+          "resumed": 0.8483537704363698,
+          "uninterrupted": 0.8483537705353228,
+          "absolute_difference": 9.895295693951311e-11,
+          "equal_at_weight_buffer_float32_precision": true
+        },
+        "seed": 479134,
+        "snapshot_sha256": "04abb4b5d24077a608832444e2c681360ab310c46662625f25b261ab538a6cb3",
+        "png_sha256": {
+          "resumed": "317a264ad3ef65f3db8caaa1d0e4584686588e29210d59efa26b56513e3f73ae",
+          "uninterrupted": "c092334953b4c291bd80ece8c70a8f7134fec8046ed4ac09deb06b3cd503b85f"
+        },
+        "png_byte_identical": false,
+        "png": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": false,
+          "max_absolute_error": 1.0,
+          "mean_absolute_error": 3.255208333333333e-05,
+          "changed_channels": 1,
+          "changed_pixels": 1,
+          "changed_pixel_fraction": 9.765625e-05
+        },
+        "raw_linear": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "float32",
+            "float32"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": false,
+          "max_absolute_error": 5.960464477539063e-08,
+          "mean_absolute_error": 3.880510727564494e-12,
+          "changed_channels": 2,
+          "changed_pixels": 1,
+          "changed_pixel_fraction": 9.765625e-05,
+          "values_outside_tolerance": 0,
+          "sha256": {
+            "resumed": "2d9cc2d4deb77dfd283ba2972b26149d01ebdafe5f3fb23559d04ab75c0ce936",
+            "uninterrupted": "1b9c8bba0657cb11a0b7535cae687a23e35b64a2fa9962da06ccfc9f2df9ccd4"
+          }
+        },
+        "reconstructed_linear": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "float32",
+            "float32"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": true,
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "changed_channels": 0,
+          "changed_pixels": 0,
+          "changed_pixel_fraction": 0.0,
+          "values_outside_tolerance": 0,
+          "sha256": {
+            "resumed": "ebc99f26ee6532cca52f1b428277b7931bbb22f25c782a8499be73192c2e141e",
+            "uninterrupted": "ebc99f26ee6532cca52f1b428277b7931bbb22f25c782a8499be73192c2e141e"
+          }
+        }
+      },
+      {
+        "index": 5,
+        "time": 0.8333333333333334,
+        "relation_to_resume": "after_resume",
+        "final_resolve_observational_mean_weight": {
+          "resumed": 0.8653485408169217,
+          "uninterrupted": 0.8653485408169217,
+          "absolute_difference": 0.0,
+          "equal_at_weight_buffer_float32_precision": true
+        },
+        "seed": 583863,
+        "snapshot_sha256": "16dce3a801a1f679f283f93fe86ff28362a6cb043dab7dc0fea07d41dff033b8",
+        "png_sha256": {
+          "resumed": "a49cb4239920051ea9ae8cfb70c1a1faef9945e33af6afb6003e73f28a8aae7b",
+          "uninterrupted": "a49cb4239920051ea9ae8cfb70c1a1faef9945e33af6afb6003e73f28a8aae7b"
+        },
+        "png_byte_identical": true,
+        "png": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": true,
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "changed_channels": 0,
+          "changed_pixels": 0,
+          "changed_pixel_fraction": 0.0
+        },
+        "raw_linear": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "float32",
+            "float32"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": true,
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "changed_channels": 0,
+          "changed_pixels": 0,
+          "changed_pixel_fraction": 0.0,
+          "values_outside_tolerance": 0,
+          "sha256": {
+            "resumed": "1fdd7fa0197bc5a8aa327f641a199f9c9d8c1a3042f5bf97a864c2b0c917be4d",
+            "uninterrupted": "1fdd7fa0197bc5a8aa327f641a199f9c9d8c1a3042f5bf97a864c2b0c917be4d"
+          }
+        },
+        "reconstructed_linear": {
+          "shapes": [
+            [
+              80,
+              128,
+              3
+            ],
+            [
+              80,
+              128,
+              3
+            ]
+          ],
+          "dtypes": [
+            "float32",
+            "float32"
+          ],
+          "shape_valid": true,
+          "all_finite": true,
+          "equivalent": true,
+          "exact_array_equal": true,
+          "max_absolute_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "changed_channels": 0,
+          "changed_pixels": 0,
+          "changed_pixel_fraction": 0.0,
+          "values_outside_tolerance": 0,
+          "sha256": {
+            "resumed": "9b1ca85a1748c0b3749e00d743a33bb7c6820db2e7561af0ec14c18150ce8c5b",
+            "uninterrupted": "9b1ca85a1748c0b3749e00d743a33bb7c6820db2e7561af0ec14c18150ce8c5b"
+          }
+        }
+      }
+    ]
+  },
+  "accepted_history_pixels": [
+    7881,
+    7857,
+    7862,
+    7858,
+    7864,
+    7864
+  ],
+  "maximum_history_weight": 0.8750000596046448,
+  "decoded_frame_mae_255": [
+    1.7375977039337158,
+    1.7375324964523315,
+    1.7397786378860474,
+    1.7307943105697632,
+    1.7220052480697632,
+    1.7467122077941895
+  ],
+  "video": "/workspace/scratch/985d6cd83181/diagnostics/native-r2-v031-contract-final/resumed.mp4",
+  "sha256": "4b14476329117151d2ddade0f9c54bf5c53365ec5732c53bc02d7585daac9ebe",
+  "elapsed_seconds": 4.980652250989806
+}

@@ -35,6 +35,57 @@ def write_plane(path):
 
 
 class MotionGuideTests(unittest.TestCase):
+    def test_resolve_only_preserves_geometry_and_samples_mapped_roughness(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            Image.fromarray(np.full((8, 8), 170, np.uint8)).save(Path(tmp) / 'rough.png')
+            source = plane_fixture()
+            source['materials']['floor'] = {'type': 'principled', 'base_color': [.4, .5, .6],
+                'roughness': .2, 'textures': {'roughness': {'path': 'rough.png', 'color_space': 'linear'}},
+                'texture_factors': {'roughness': .5}}
+            full = capture_guides(source, source, tmp, 48, 32)
+            resolved = capture_guides(source, source, tmp, 48, 32, resolve_only=True)
+            for key in ['world_position', 'prev_world_position', 'normal', 'prev_normal', 'depth',
+                        'prev_depth', 'object_id', 'material_id', 'geometry_valid', 'motion_valid', 'prev_uv']:
+                np.testing.assert_array_equal(full[key], resolved[key])
+            np.testing.assert_allclose(resolved['roughness'], 170 / 255 * .5, atol=1e-6)
+            self.assertEqual(resolved['_meta']['primary_intersections_per_pixel'], 1)
+            self.assertFalse(resolved['albedo'].any())
+            # The same final image must reconstruct identically whether guides
+            # arrive with fresh beauty AOVs or from native-frame replay. Those
+            # stochastic AOVs belong to raw history/denoise, not final R2TAA.
+            from imaginery.temporal import TemporalResolve
+            full['spatial_albedo'] = np.zeros_like(full['albedo'])
+            full['spatial_normal'] = -full['normal']
+            a, b = TemporalResolve(), TemporalResolve()
+            rng = np.random.default_rng(14)
+            for i in range(5):
+                display = rng.uniform(.35, .65, (32, 48, 3)).astype(np.float32)
+                image_a, _ = a.process(display, full, 'same-native-frame', i)
+                image_b, _ = b.process(display, resolved, 'same-native-frame', i)
+                np.testing.assert_array_equal(image_a, image_b)
+            source['materials']['floor']['texture_factors']['roughness'] = .25
+            changed = capture_guides(source, source, tmp, 48, 32, resolve_only=True)
+            np.testing.assert_allclose(changed['roughness'], 170 / 255 * .25, atol=1e-6)
+
+    def test_sky_direction_reprojection_ignores_translation_and_retains_zero_geometry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            previous = plane_fixture()
+            previous['entities'][0]['params']['size'] = [1, 1]
+            current = copy.deepcopy(previous)
+            current['camera']['position'] = [1, 0, 4]
+            current['camera']['target'] = [1, 0, 0]
+            guides = capture_guides(current, previous, tmp, 48, 32, resolve_only=True)
+            sky = guides['background_motion_valid']
+            self.assertGreater(int(sky.sum()), 1000)
+            y, x = np.indices((32, 48))
+            expected = np.stack((x + .5, y + .5), axis=-1)
+            np.testing.assert_allclose(guides['background_prev_uv'][sky], expected[sky], atol=1e-4)
+            self.assertFalse(guides['world_position'][sky].any())
+            self.assertFalse(guides['depth'][sky].any())
+            self.assertFalse(guides['geometry_valid'][sky].any())
+            self.assertFalse(guides['motion_valid'][sky].any())
+
     def test_vertical_fov_pixel_centres_and_camera_origin_depth(self):
         with tempfile.TemporaryDirectory() as tmp:
             for width, height in [(96, 64), (64, 96)]:

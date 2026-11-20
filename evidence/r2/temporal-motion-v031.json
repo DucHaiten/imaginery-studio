@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "recorded_at": "2026-11-20T02:58:36.012871+00:00",
+  "command": [
+    "/workspace/scratch/88f8658824c9/github-publish/linux-runtime-update/install-test/runtime/cpython/bin/python3.12",
+    "-m",
+    "pytest",
+    "/workspace/scratch/985d6cd83181/imaginery-studio/tests/test_temporal.py",
+    "/workspace/scratch/985d6cd83181/imaginery-studio/tests/test_motion_guides.py",
+    "-q",
+    "--junitxml=/workspace/scratch/985d6cd83181/imaginery-studio/evidence/r2/temporal-motion-v031.xml"
+  ],
+  "output": ".........................................                                [100%]\n- generated xml file: /workspace/scratch/985d6cd83181/imaginery-studio/evidence/r2/temporal-motion-v031.xml -\n41 passed in 3.24s\n",
+  "source_sha256": {
+    "app/imaginery/temporal.py": "c07368dfdfee33a09362c9105f61da4cc3cce7c613877760678d3de0eb7e7e3a",
+    "app/imaginery/motion_guides.py": "536b959819d8189e6f71963fe493a817b2ee710770389db7831f41ce69943950",
+    "tests/test_temporal.py": "77821c466e9025b8ce985284e9f5e88fd57e6564c1fe60cd2ea769763989231c",
+    "tests/test_motion_guides.py": "5a4cf835aa2fbde2f98cfe96040a0906a67a18f38ca8e0672a33a5fc54007921"
+  },
+  "scope": "29 temporal and12 nativeguide tests; includes fractional texture motion, disocclusion/step edges, final TAA and full/resolve-only exact parity; not production-film quality proof"
+}

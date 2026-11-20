@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "method": "32 noise-free source frames of analytic sinusoid amplitude0.2 mean0.5, same-surface exact fractional reprojection; projected amplitude against analytic finalframe on interiorROI",
+  "scope": "Numerical resampling/detail regression; not a full-film visual verdict",
+  "baseline": "Same R2TAA operators with bilinear-only history interpolation and detail-history cap disabled, matching prototype mechanism",
+  "final": "Validated Catmull-Rom support plus detail-aware history cap",
+  "source_sha256": "c07368dfdfee33a09362c9105f61da4cc3cce7c613877760678d3de0eb7e7e3a",
+  "results": [
+    {
+      "motion_pixels_per_frame": 0.25,
+      "texture_period_pixels": 5,
+      "results": {
+        "bilinear_prototype": {
+          "contrast_retained": 0.4367712736129761,
+          "max_absolute_error_rgb01": 0.11257410049438477
+        },
+        "final_cubic_detail": {
+          "contrast_retained": 0.9556655287742615,
+          "max_absolute_error_rgb01": 0.021094322204589844
+        }
+      }
+    },
+    {
+      "motion_pixels_per_frame": 0.25,
+      "texture_period_pixels": 10,
+      "results": {
+        "bilinear_prototype": {
+          "contrast_retained": 0.7564793229103088,
+          "max_absolute_error_rgb01": 0.047470271587371826
+        },
+        "final_cubic_detail": {
+          "contrast_retained": 0.9686638116836548,
+          "max_absolute_error_rgb01": 0.00769573450088501
+        }
+      }
+    },
+    {
+      "motion_pixels_per_frame": 0.5,
+      "texture_period_pixels": 5,
+      "results": {
+        "bilinear_prototype": {
+          "contrast_retained": 0.36791661381721497,
+          "max_absolute_error_rgb01": 0.12056082487106323
+        },
+        "final_cubic_detail": {
+          "contrast_retained": 0.9528706073760986,
+          "max_absolute_error_rgb01": 0.008344054222106934
+        }
+      }
+    },
+    {
+      "motion_pixels_per_frame": 0.5,
+      "texture_period_pixels": 10,
+      "results": {
+        "bilinear_prototype": {
+          "contrast_retained": 0.7235718965530396,
+          "max_absolute_error_rgb01": 0.05237758159637451
+        },
+        "final_cubic_detail": {
+          "contrast_retained": 0.9368189573287964,
+          "max_absolute_error_rgb01": 0.017950356006622314
+        }
+      }
+    }
+  ]
+}

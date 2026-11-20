@@ -108,12 +108,28 @@ def update_lock(root):
                 fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
 
 
+def parse_application_version(value):
+    """Return a stable release version without executing application source."""
+    if not isinstance(value, str) or not re.fullmatch(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", value):
+        raise RuntimeError("Expected an application version in major.minor.patch form")
+    return tuple(int(part) for part in value.split("."))
+
+
+def validate_update_version(value):
+    version = parse_application_version(value)
+    if version[:2] != (0, 3):
+        raise RuntimeError("This installer supports application-only 0.3.x packages on the v0.2.0 runtime")
+    return version
+
+
 def app_version(root):
     source = (root / "app/imaginery/__init__.py").read_text(encoding="utf-8")
     match = re.search(r'(?m)^__version__\s*=\s*[\"\x27]([^\"\x27]+)[\"\x27]', source)
     if not match:
         raise RuntimeError("Existing application version is missing")
-    return match.group(1)
+    value = match.group(1)
+    parse_application_version(value)
+    return value
 
 
 def validate_interpreter(root):
@@ -188,8 +204,11 @@ def validate_package(package):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("schema_version") != 2 or manifest.get("kind") != "application-only":
         raise RuntimeError("Unsupported application update manifest")
-    if manifest.get("version") != "0.3.0" or manifest.get("runtime_files_replaced") != 0:
-        raise RuntimeError("This installer requires an application-only v0.3.0 package")
+    validate_update_version(manifest.get("version"))
+    if (manifest.get("runtime_baseline") != "0.2.0" or
+            manifest.get("runtime_files_replaced") != 0 or
+            manifest.get("project_and_asset_files_replaced") != 0):
+        raise RuntimeError("This installer requires an application-only package preserving the v0.2.0 runtime and user content")
     paths = [item["path"] for item in manifest["files"]]
     if len({p.casefold() for p in paths}) != len(paths):
         raise RuntimeError("Duplicate or case-colliding update paths")
