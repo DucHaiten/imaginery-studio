@@ -46,7 +46,9 @@ Hình dáng nhân vật và bề mặt lông còn lộ chất CG. Bản này ch�
 
 ![Bồ nông đạp xe](../media/images/Pelican_Bicycle_Imaginery_Frame.png)
 
-https://github.com/user-attachments/assets/80aa3090-cef5-4d58-a20d-a29c03c55d45
+**Video R2 v0.3.0:** 1920 × 1080, 24 fps, 3 giây. Ảnh phía trên là khung hình của bản đời trước.
+
+https://github.com/user-attachments/assets/80d64ef1-d40d-4f5c-83ce-7be7e018565d
 
 [Tải MP4 gốc của clip bồ nông](../media/videos/Pelican_Bicycle_Imaginery_3s.mp4?raw=true)
 
@@ -60,7 +62,7 @@ https://github.com/user-attachments/assets/59ef12c8-98ec-4cf5-9838-6fef85d77f6c
 
 [Tải MP4 gốc của video thao tác](../media/videos/functional-walkthrough.mp4?raw=true)
 
-### Bờ biển
+### Bờ biển (bản đời trước, chưa dùng R2)
 
 960 × 540, 30 fps, 450 frame, 15 giây. Đây là chuỗi render chức năng đã hoàn thành; mục tiêu video gốc 3840 × 2160 cho toàn bộ sáu cảnh chưa được xác nhận đạt.
 
@@ -68,4 +70,4 @@ https://github.com/user-attachments/assets/8635753d-d00f-4182-a9e5-4e7ead3e2c96
 
 [Tải MP4 gốc của video bờ biển](../media/videos/coast-15s.mp4?raw=true)
 
-Các video được mã hóa từ frame thật. Báo cáo nguồn và lịch sử kiểm nằm trong evidence/ của gói phát hành. Việc sửa trình phát GitHub giữ nguyên tệp MP4, không render hoặc mã hóa lại video.
+Clip bờ biển R2 chưa được đính kèm. Xem gói cập nhật và video bồ nông R2 tại [Releases → v0.3.0](https://github.com/DucHaiten/imaginery-studio/releases/tag/v0.3.0).

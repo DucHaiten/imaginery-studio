@@ -4,19 +4,25 @@ Studio 3D chỉnh sửa được với bộ chạy Windows x64 và Linux x86_64,
 
 [Tải bản đóng gói](https://github.com/DucHaiten/imaginery-studio/releases) · [Windows](docs/WINDOWS.md) · [Cập nhật Linux](docs/LINUX_GPU_UPDATE.md) · [Thiết bị render](docs/NATIVE_RENDER_BACKENDS.md) · [Ảnh và video thử nghiệm](docs/GALLERY.md) · [Hướng dẫn sử dụng](docs/RUNNING.md)
 
+## Bản mới nhất: v0.3.0 R2
+
+[Phát hành v0.3.0](https://github.com/DucHaiten/imaginery-studio/releases/tag/v0.3.0) · [Tải ZIP cập nhật cho Windows x64 / Linux x86-64](https://github.com/DucHaiten/imaginery-studio/releases/download/v0.3.0/Imaginery_Studio_Application_Update_v0.3.0.zip) · [SHA-256](https://github.com/DucHaiten/imaginery-studio/releases/download/v0.3.0/Imaginery_Studio_Application_Update_v0.3.0.zip.sha256) · [Cách cài và khôi phục](docs/APPLICATION_UPDATE_v0.3.0.md)
+
+Cài gói này lên Studio v0.2.0 đã có. R2 dùng dữ liệu hình học và chuyển động để giảm nhiễu và nhấp nháy giữa khung hình, rồi lọc không gian bằng OIDN. Bản này không bật R2UPSCALE và không thay runtime, dự án hay tài nguyên.
+
 ## Video thử nghiệm
 
 ### Bồ nông đạp xe
 
-1920 × 1080, 24 fps, 3 giây. Video giữ nguyên bản render 3D đã giao.
+Bản R2 mới: 1920 × 1080, 24 fps, 3 giây.
 
-https://github.com/user-attachments/assets/80aa3090-cef5-4d58-a20d-a29c03c55d45
+https://github.com/user-attachments/assets/80d64ef1-d40d-4f5c-83ce-7be7e018565d
 
-[Tải MP4 gốc](media/videos/Pelican_Bicycle_Imaginery_3s.mp4?raw=true)
+[Tải MP4 đời trước để đối chiếu](media/videos/Pelican_Bicycle_Imaginery_3s.mp4?raw=true)
 
-### Bờ biển
+### Bờ biển (bản đời trước, chưa dùng R2)
 
-960 × 540, 30 fps, 15 giây.
+960 × 540, 30 fps, 15 giây. Clip R2 chưa được đính kèm.
 
 https://github.com/user-attachments/assets/8635753d-d00f-4182-a9e5-4e7ead3e2c96
 
@@ -30,7 +36,7 @@ https://github.com/user-attachments/assets/59ef12c8-98ec-4cf5-9838-6fef85d77f6c
 
 [Tải MP4 gốc](media/videos/functional-walkthrough.mp4?raw=true)
 
-## Bản dùng được
+## Runtime nền v0.2.0
 
 Bản v0.2.0 bổ sung runtime Windows riêng, đường render NVIDIA CUDA/OptiX và LuxCore OpenCL cho thiết bị AMD, Intel, NVIDIA có driver tương thích. Tab Render / Render device liệt kê thiết bị được runtime phát hiện. Chọn thiết bị rồi bấm Apply render settings; lựa chọn được lưu vào dự án và dùng cho ảnh, preview, video. Cấu hình Automatic ưu tiên GPU khả dụng, rồi dùng CPU nếu không có GPU. Yêu cầu GPU cụ thể báo lỗi nếu thiết bị không sử dụng được.
 
@@ -56,7 +62,7 @@ Thư mục mã nguồn của GitHub không chứa toàn bộ thư viện native,
 
 ## Bằng chứng hiện có
 
-Đợt nâng cấp v0.2.0 có kiểm tra mới trong evidence/platform, tests/test_devices.py và tests/test_luxcore_backend.py. Bộ dựng Windows lưu kết quả thực thi tại evidence/windows/report.json trong từng archive; runtime/WINDOWS_BUILD.json ghi commit nguồn và hệ điều hành. Kết quả CPU và kết quả dò GPU được ghi riêng. Các clip minh họa bên trên là clip gốc, không được render lại để làm bằng chứng cho GPU.
+Đợt nâng cấp v0.2.0 có kiểm tra mới trong evidence/platform, tests/test_devices.py và tests/test_luxcore_backend.py. Bộ dựng Windows lưu kết quả thực thi tại evidence/windows/report.json trong từng archive; runtime/WINDOWS_BUILD.json ghi commit nguồn và hệ điều hành. Kết quả CPU và kết quả dò GPU được ghi riêng. Tài liệu v0.3.0: [kiểm thử Windows](evidence/r2/windows-full-source-validation.json) và [cài đúng cùng ZIP trên Linux](evidence/r2/linux-shared-package-validation.json). Clip bồ nông R2 không phải bằng chứng đã thử GPU vật lý.
 
 Build ứng dụng: vm-cpu-db41a6aa079a8038. Báo cáo đã có ghi 59/59 phép kiểm chức năng và 21 lệnh kiểm trên gói đã di chuyển. Những kết quả này thuộc các lượt đã lưu trong evidence/release, không phải một lượt kiểm mới khi chuyển lên GitHub.
 
@@ -75,4 +81,4 @@ Mức hình ảnh ngang Bodycam/GTA VI, toàn bộ quy trình 107 bước và l�
 - docs: hướng dẫn sử dụng, API, bằng chứng chức năng, hồ sơ và gallery.
 - governance: mục tiêu và hồ sơ quy trình gốc; đọc README trong thư mục để phân biệt giai đoạn preflight với trạng thái bản CPU.
 
-[API agent](docs/AGENT_API.md) · [API recipe](docs/RECIPE_API.md) · [Ghi chú v0.2.0](docs/RELEASE_v0.2.0.md) · [Ghi chú v0.1.0](docs/RELEASE_NOTES.md) · [Kiểm tra chức năng](docs/FUNCTIONAL_QA.md) · [Nguồn và giấy phép](docs/LICENSING.md)
+[API agent](docs/AGENT_API.md) · [API recipe](docs/RECIPE_API.md) · [Ghi chú v0.3.0](docs/RELEASE_v0.3.0.md) · [Ghi chú v0.2.0](docs/RELEASE_v0.2.0.md) · [Ghi chú v0.1.0](docs/RELEASE_NOTES.md) · [Kiểm tra chức năng](docs/FUNCTIONAL_QA.md) · [Nguồn và giấy phép](docs/LICENSING.md)

@@ -34,4 +34,4 @@ Nếu quá trình cài bị gián đoạn, receipt giữ danh sách file đã x�
 
 ## Bằng chứng phát hành
 
-APPLICATION_UPDATE_PACKAGE.json ghi identity của ZIP và payload. APPLICATION_UPDATE_VALIDATION.json ghi lượt kiểm trên runtime Windows cũ với mã ứng dụng mới. Báo cáo Linux và các clip mới được đính kèm riêng trong release. Việc tạo ZIP không tự ghi một phép kiểm hoặc mức chất lượng hình ảnh là đạt.
+APPLICATION_UPDATE_PACKAGE.json ghi identity của ZIP và payload. APPLICATION_UPDATE_VALIDATION.json ghi lượt kiểm trên runtime Windows cũ với mã ứng dụng mới. Tải ZIP và SHA-256 tại [Releases → v0.3.0](https://github.com/DucHaiten/imaginery-studio/releases/tag/v0.3.0). Xem [kết quả xác minh cài đặt Linux](../evidence/r2/linux-shared-package-validation.json) và [báo cáo Windows](../evidence/r2/windows-full-source-validation.json). Video bồ nông R2 nằm trên trang phát hành. Việc tạo ZIP không tự ghi một phép kiểm hoặc mức chất lượng hình ảnh là đạt.
