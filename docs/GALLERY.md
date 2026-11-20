@@ -50,7 +50,7 @@ Hình dáng nhân vật và bề mặt lông còn lộ chất CG. Bản này ch�
 
 https://github.com/user-attachments/assets/80d64ef1-d40d-4f5c-83ce-7be7e018565d
 
-[Tải MP4 gốc của clip bồ nông](../media/videos/Pelican_Bicycle_Imaginery_3s.mp4?raw=true)
+[MP4 đời trước](../media/videos/Pelican_Bicycle_Imaginery_3s.mp4?raw=true)
 
 ## Video chức năng
 
@@ -62,6 +62,14 @@ https://github.com/user-attachments/assets/59ef12c8-98ec-4cf5-9838-6fef85d77f6c
 
 [Tải MP4 gốc của video thao tác](../media/videos/functional-walkthrough.mp4?raw=true)
 
+### Bờ biển R2 v0.3.0
+
+960 × 540, 30 fps, 426 khung hình, 14,2 giây, source revision 7, 32 samples/pixel. Clip dùng 426 khung đầu đã render, theo yêu cầu chốt thời lượng ở 14,2 giây. Đã kiểm tra toàn bộ khung nguồn, dữ liệu mẫu render native và MP4 giải mã; không thêm khung nội suy hoặc lặp khung.
+
+https://github.com/user-attachments/assets/12e0e9ea-0d03-4daa-b08b-25a648582146
+
+[Tải MP4 R2 bờ biển](https://github.com/DucHaiten/imaginery-studio/releases/download/v0.3.0/Imaginery_Studio_Coast_R2_14p2s_30fps.mp4)
+
 ### Bờ biển (bản đời trước, chưa dùng R2)
 
 960 × 540, 30 fps, 450 frame, 15 giây. Đây là chuỗi render chức năng đã hoàn thành; mục tiêu video gốc 3840 × 2160 cho toàn bộ sáu cảnh chưa được xác nhận đạt.
@@ -70,4 +78,4 @@ https://github.com/user-attachments/assets/8635753d-d00f-4182-a9e5-4e7ead3e2c96
 
 [Tải MP4 gốc của video bờ biển](../media/videos/coast-15s.mp4?raw=true)
 
-Clip bờ biển R2 chưa được đính kèm. Xem gói cập nhật và video bồ nông R2 tại [Releases → v0.3.0](https://github.com/DucHaiten/imaginery-studio/releases/tag/v0.3.0).
+Xem gói cập nhật và hai video R2 tại [Releases → v0.3.0](https://github.com/DucHaiten/imaginery-studio/releases/tag/v0.3.0).

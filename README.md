@@ -8,7 +8,9 @@ Studio 3D chỉnh sửa được với bộ chạy Windows x64 và Linux x86_64,
 
 [Phát hành v0.3.0](https://github.com/DucHaiten/imaginery-studio/releases/tag/v0.3.0) · [Tải ZIP cập nhật cho Windows x64 / Linux x86-64](https://github.com/DucHaiten/imaginery-studio/releases/download/v0.3.0/Imaginery_Studio_Application_Update_v0.3.0.zip) · [SHA-256](https://github.com/DucHaiten/imaginery-studio/releases/download/v0.3.0/Imaginery_Studio_Application_Update_v0.3.0.zip.sha256) · [Cách cài và khôi phục](docs/APPLICATION_UPDATE_v0.3.0.md)
 
-Cài gói này lên Studio v0.2.0 đã có. R2 dùng dữ liệu hình học và chuyển động để giảm nhiễu và nhấp nháy giữa khung hình, rồi lọc không gian bằng OIDN. Bản này không bật R2UPSCALE và không thay runtime, dự án hay tài nguyên.
+Cài gói này lên Studio v0.2.0 đã có. R2 dùng dữ liệu hình học và chuyển động để giảm nhiễu và nhấp nháy giữa khung hình, rồi lọc không gian bằng OIDN. Gói cập nhật thay mã ứng dụng và đường xử lý video; các thư viện native trong runtime v0.2.0 tiếp tục được sử dụng, còn dự án, model, texture và tài nguyên của bản cài được giữ nguyên.
+
+R2UPSCALE chưa được triển khai trong v0.3.0. Phần R2 hiện có xử lý lịch sử giữa các khung ở độ phân giải render gốc. [Phạm vi đã triển khai và hai video](docs/R2_VIDEO.md).
 
 ## Video thử nghiệm
 
@@ -20,13 +22,13 @@ https://github.com/user-attachments/assets/80d64ef1-d40d-4f5c-83ce-7be7e018565d
 
 [Tải MP4 đời trước để đối chiếu](media/videos/Pelican_Bicycle_Imaginery_3s.mp4?raw=true)
 
-### Bờ biển (bản đời trước, chưa dùng R2)
+### Bờ biển R2
 
-960 × 540, 30 fps, 15 giây. Clip R2 chưa được đính kèm.
+960 × 540, 30 fps, 14,2 giây, 426 khung hình. Clip dùng đúng 426 khung đầu đã render bằng R2, với 32 samples/pixel; không nội suy hoặc lặp khung để kéo dài.
 
-https://github.com/user-attachments/assets/8635753d-d00f-4182-a9e5-4e7ead3e2c96
+https://github.com/user-attachments/assets/12e0e9ea-0d03-4daa-b08b-25a648582146
 
-[Tải MP4 gốc](media/videos/coast-15s.mp4?raw=true)
+[Tải MP4 R2](https://github.com/DucHaiten/imaginery-studio/releases/download/v0.3.0/Imaginery_Studio_Coast_R2_14p2s_30fps.mp4) · [MP4 đời trước, 15 giây, để đối chiếu](media/videos/coast-15s.mp4?raw=true)
 
 ### Thao tác giao diện Studio
 
@@ -66,7 +68,7 @@ Thư mục mã nguồn của GitHub không chứa toàn bộ thư viện native,
 
 Build ứng dụng: vm-cpu-db41a6aa079a8038. Báo cáo đã có ghi 59/59 phép kiểm chức năng và 21 lệnh kiểm trên gói đã di chuyển. Những kết quả này thuộc các lượt đã lưu trong evidence/release, không phải một lượt kiểm mới khi chuyển lên GitHub.
 
-Ảnh chân dung đã render native 3840 × 2160 ở 256 samples. Clip bờ biển dài 15 giây ở 960 × 540, 30 fps. Clip bồ nông dài 3 giây ở 1920 × 1080, 24 fps, gồm 72 frame render 3D riêng.
+Ảnh chân dung đã render native 3840 × 2160 ở 256 samples. Clip bờ biển bản gốc dài 15 giây; bản R2 mới dài 14,2 giây với 426 khung ở 960 × 540, 30 fps. Clip bồ nông dài 3 giây ở 1920 × 1080, 24 fps, gồm 72 frame render 3D riêng.
 
 Mức hình ảnh ngang Bodycam/GTA VI, toàn bộ quy trình 107 bước và lợi thế model trong đối chứng A/B/C chưa được xác lập. Clip bồ nông còn lộ hình dáng và bề mặt lông CG, chưa đạt yêu cầu siêu chân thực. Studio kết nối model bên ngoài qua CLI/MCP; gói không chứa trọng số language model.
 
