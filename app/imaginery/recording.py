@@ -22,6 +22,7 @@ import time
 import uuid
 
 from .file_lock import exclusive_file_lock
+from .file_io import open_shared, read_text
 from .provenance import file_sha256, source_basis
 from .store import atomic_json, digest
 
@@ -60,16 +61,16 @@ class RecordingSession:
 
     def _active_id(self):
         try:
-            return json.loads((self.root/'active.json').read_text())['session_id']
+            return json.loads(read_text(self.root/'active.json'))['session_id']
         except FileNotFoundError:
             return None
 
     def _state(self, session_id):
-        return json.loads((self._folder(session_id)/'session.json').read_text())
+        return json.loads(read_text(self._folder(session_id)/'session.json'))
 
     def _captures(self, session_id):
         path=self._folder(session_id)/'captures.jsonl'
-        return [json.loads(line) for line in path.read_text().splitlines()] if path.is_file() else []
+        return [json.loads(line) for line in read_text(path).splitlines()] if path.is_file() else []
 
     def start(self, request=None):
         from .jobs import _process_identity
@@ -256,6 +257,7 @@ class RecordingSession:
             atomic_json(folder/'session.json', state)
 
     def _dashboard_capture(self, session_id):
+        import io
         from PIL import Image, ImageDraw, ImageOps
         state = self._state(session_id)
         width, height = state['width'], state['height']
@@ -267,7 +269,7 @@ class RecordingSession:
         latest_job = None
         for path in (self.store.project_dir/'renders').glob('*/job.json'):
             try:
-                job = json.loads(path.read_text())
+                job = json.loads(read_text(path))
                 if job.get('created_at',0) < state['started_at']:
                     continue
                 if latest_job is None or job.get('created_at',0)>latest_job.get('created_at',0):
@@ -284,10 +286,13 @@ class RecordingSession:
             draw.text((16,52), f"Native job {latest_job['id']} | {latest_job['status']} | revision {latest_job['revision']}", fill=(114,203,178))
             if path.is_file():
                 try:
-                    with Image.open(path) as native:
+                    with open_shared(path, 'rb') as stream:
+                        encoded = stream.read()
+                        modified = os.fstat(stream.fileno()).st_mtime
+                    with Image.open(io.BytesIO(encoded)) as native:
                         viewport=ImageOps.contain(native.convert('RGB'), (width-32,height-180), Image.Resampling.LANCZOS)
                     image.paste(viewport, ((width-viewport.width)//2,80+(height-180-viewport.height)//2))
-                    provenance['native_frame']={'path':str(path),'sha256':file_sha256(path),'mtime':path.stat().st_mtime}
+                    provenance['native_frame']={'path':str(path),'sha256':hashlib.sha256(encoded).hexdigest(),'mtime':modified}
                 except OSError:
                     draw.text((16,90), 'Native frame write in progress', fill=(156,173,194))
             else:
@@ -421,7 +426,7 @@ class RecordingSession:
         if required_provider is not None:required_provider=canonical_provider(required_provider)
         state=self.status(session_id);folder=self._folder(session_id)
         previous='0'*64;events=[];open_operations={}
-        for line in (folder/'events.jsonl').read_text().splitlines():
+        for line in read_text(folder/'events.jsonl').splitlines():
             event=json.loads(line);expected=event.pop('hash')
             if event['previous_hash']!=previous or digest(event)!=expected or event['sequence']!=len(events):
                 raise ValueError('Recording event sequence or hash chain was altered')
@@ -429,7 +434,7 @@ class RecordingSession:
                 raise ValueError('Recording timestamps moved backwards')
             if event.get('source_path'):
                 path=Path(event['source_path'])
-                if file_sha256(path)!=event['source_file_sha256'] or digest(json.loads(path.read_text()))!=event['source_hash']:
+                if file_sha256(path)!=event['source_file_sha256'] or digest(json.loads(read_text(path)))!=event['source_hash']:
                     raise ValueError('Recording source-state bytes changed')
             if event['event']=='operation.begin':open_operations[event['payload']['operation_id']]=event
             if event['event']=='operation.end':
@@ -491,7 +496,7 @@ class RecordingSession:
 
 def _capture_service(folder):
     from .store import ProjectStore
-    folder=Path(folder).resolve();state=json.loads((folder/'session.json').read_text())
+    folder=Path(folder).resolve();state=json.loads(read_text(folder/'session.json'))
     deadline=time.monotonic()+30
     while not (folder/'start.request').exists():
         if time.monotonic()>deadline:raise RuntimeError('Recording owner handoff did not complete')

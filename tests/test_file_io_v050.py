@@ -27,7 +27,7 @@ def test_atomic_publication_retries_windows_reader_conflicts(tmp_path, monkeypat
     target = tmp_path / 'progress.json'
     atomic_json(target, {'generation': 1})
     original = target.read_bytes()
-    actual_replace = os.replace
+    actual_replace = file_io._replace_once
     attempts = []
 
     def conflict(source, destination):
@@ -38,7 +38,7 @@ def test_atomic_publication_retries_windows_reader_conflicts(tmp_path, monkeypat
             raise _windows_error(code)
         return actual_replace(source, destination)
 
-    monkeypatch.setattr(file_io.os, 'replace', conflict)
+    monkeypatch.setattr(file_io, '_replace_once', conflict)
     _json_write(target, {'generation': 2})
     assert len(attempts) == 3
     assert len(set(attempts)) == 1
@@ -56,7 +56,7 @@ def test_permanent_windows_denial_stops_at_deadline_and_preserves_target(tmp_pat
         attempts.append(time.monotonic())
         raise _windows_error(5)
 
-    monkeypatch.setattr(file_io.os, 'replace', denied)
+    monkeypatch.setattr(file_io, '_replace_once', denied)
     start = time.monotonic()
     with pytest.raises(PermissionError):
         file_io.replace_file(source, target, timeout=.03)
@@ -81,7 +81,7 @@ def test_permission_and_encoding_errors_preserve_existing_json_and_clean_temp(tm
         attempts.append(args)
         raise PermissionError(errno.EACCES, 'Permanent filesystem permission denied')
 
-    monkeypatch.setattr(file_io.os, 'replace', denied)
+    monkeypatch.setattr(file_io, '_replace_once', denied)
     with pytest.raises(PermissionError):
         writer(target, {'replacement': True})
     assert len(attempts) == 1
@@ -212,7 +212,7 @@ def test_windows_reader_without_delete_sharing_releases_pending_publication(tmp_
     handle = kernel.CreateFileW(str(target), 0x80000000, 1 | 2, None, 3, 0x80, None)
     assert handle != ctypes.c_void_p(-1).value, ctypes.get_last_error()
     blocked = threading.Event()
-    actual_replace = os.replace
+    actual_replace = file_io._replace_once
 
     def observed_replace(source, destination):
         try:
@@ -222,7 +222,7 @@ def test_windows_reader_without_delete_sharing_releases_pending_publication(tmp_
             blocked.set()
             raise
 
-    monkeypatch.setattr(file_io.os, 'replace', observed_replace)
+    monkeypatch.setattr(file_io, '_replace_once', observed_replace)
     with ThreadPoolExecutor(max_workers=1) as pool:
         if writer == 'preview_png':
             future = pool.submit(_png_write, target, np.full((9, 13, 3), 71, dtype=np.uint8))

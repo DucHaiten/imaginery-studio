@@ -14,9 +14,12 @@ def test_runtime_reasserts_supported_preinit_opt_out(monkeypatch, tmp_path):
     monkeypatch.setenv("ORT_DISABLE_TELEMETRY", "0")
     monkeypatch.setitem(sys.modules, "onnxruntime", SimpleNamespace(
         disable_telemetry_events=lambda: calls.append(os.environ["ORT_DISABLE_TELEMETRY"])))
-    runtime_paths.configure_runtime(tmp_path)
+    # Exercise the actual initialized runtime. An empty temporary directory is
+    # not a second valid native LLVM installation on Windows.
+    root = Path(os.environ.get('IMAGINERY_ROOT') or Path(__file__).resolve().parents[1])
+    runtime_paths.configure_runtime(root)
     monkeypatch.setenv("ORT_DISABLE_TELEMETRY", "0")
-    runtime_paths.configure_runtime(tmp_path)
+    runtime_paths.configure_runtime(root)
     assert calls == ["1", "1"]
     assert os.environ["ORT_DISABLE_TELEMETRY"] == "1"
 
