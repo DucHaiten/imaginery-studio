@@ -71,7 +71,10 @@ def bundle_project(store, output_path, expected_basis=None):
     temporary = None
     try:
         with tempfile.TemporaryDirectory(prefix='imaginery-bundle-') as directory:
-            virtual_root = Path(directory) / 'portable'
+            # TEMP can use a Windows short-path alias. Keep both sides of
+            # relocation and containment in the same resolved namespace.
+            temporary_root = Path(directory).resolve()
+            virtual_root = temporary_root / 'portable'
             mapping, names = {}, {}
             for key, record in closure.records.items():
                 path = Path(key)
@@ -117,9 +120,10 @@ def bundle_project(store, output_path, expected_basis=None):
             verify_bundle(temporary)
             # Actual independent filesystem consumer: extract, reopen source and
             # history, and resolve their complete closure solely inside the ZIP.
-            extracted = Path(directory) / 'reopened'
+            extracted = temporary_root / 'reopened'
             with zipfile.ZipFile(temporary) as archive:
                 archive.extractall(extracted)
+            extracted = extracted.resolve(strict=True)
             reopened = ProjectStore.open(extracted)
             consumed = DependencyClosure({'source': reopened.snapshot(), 'history': {'undo': reopened.history, 'redo': reopened.redo_stack}}, extracted)
             if any(not Path(key).is_relative_to(extracted) for key in consumed.records):

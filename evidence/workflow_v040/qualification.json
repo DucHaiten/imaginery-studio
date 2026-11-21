@@ -3,18 +3,18 @@
   "status": "passed_for_declared_local_scope",
   "application_version": "0.4.0",
   "git_base_commit": "a061dc40401ae7821f1b6d064e914cd522fc291b",
-  "created_utc": "2026-11-21T04:27:41.611279+00:00",
+  "created_utc": "2026-11-21T04:42:50.361651+00:00",
   "command": "PYTHONPATH=app QT_QPA_PLATFORM=offscreen IMAGINERY_RENDER_THREADS=2 IMAGINERY_UI_EVIDENCE=<evidence>/ui-qualified <runtime-python> -m pytest tests -q --tb=short --deselect=tests/test_ui.py::NativeStudioUITests::test_imported_source_mesh_transform_and_offline_pbr_picker --junitxml=<evidence>/qualification.xml",
   "pytest": {
-    "passed": 239,
+    "passed": 244,
     "failed": 0,
     "errors": 0,
     "skipped": 5,
     "deselected": 1,
     "subtests_passed": 8,
-    "elapsed_seconds": 96.364,
+    "elapsed_seconds": 97.11,
     "exit_code": 0,
-    "junit_total_including_subtests": 252
+    "junit_total_including_subtests": 257
   },
   "skips": [
     {
@@ -69,10 +69,23 @@
     "r2_filter_sha256": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba"
   },
   "source_identity": {
-    "manifest": "qualification_source_before.json",
+    "before_manifest": "qualification_source_before.json",
+    "after_manifest": "qualification_source_after.json",
     "files": 124,
-    "manifest_sha256": "21b68154c6370748ad44e94e156ddf0055939ecce7bc804ef0cda413cfff5e14",
-    "all_recorded_files_unchanged_after_tests": true
+    "app_and_test_files_unchanged_after_tests": true,
+    "changes_to_non_executed_ci_harness": [
+      {
+        "path": ".github/workflows/application-update.yml",
+        "before_sha256": "c1b0dc9620f3dc73640f0cd2eba35ecff59b944771cf1f6bc0236bfc95af032a",
+        "after_sha256": "76fd9e2589eccd4ab7ecdbcf952b91e2959438580f7f5357d1e0e2c8ca31f3cf"
+      },
+      {
+        "path": "tools/run_application_update_checks.py",
+        "before_sha256": "6431991a36f2cdda3e124aab494f3db546c889bbde00294f543295571c17e19a",
+        "after_sha256": "ad297f575c49bb34848aa1638e85ff909d2ca214d7dda8129337dd87b215229d"
+      }
+    ],
+    "scope": "The local pytest command does not invoke the Windows CI runner or workflow. These two harness files were extended after source identity capture and are validated separately by control-flow probes and the next actual Windows CI run. Application modules, tests, native verifier and package/installer source were unchanged."
   },
   "integration_corrections_after_review": [
     {
@@ -88,6 +101,13 @@
       "issue": "R2 verifier still expected compiler v1",
       "evidence": "r2_regression_diagnosis.json",
       "change": "Explicitly verify compiler v2 derived metadata; numeric tolerances unchanged."
+    },
+    {
+      "issue": "Actual Windows CI exposed canonical temporary path aliases and absent POSIX O_ACCMODE",
+      "evidence": "windows_portability_recipe_fix.json",
+      "regression_cases_added": 5,
+      "scoped_local_passed": 33,
+      "full_local_after_fix_passed": 244
     }
   ],
   "qualification_boundaries": [
@@ -110,5 +130,18 @@
       "ui/qtest-report.json",
       "ui/recipe-ui-report.json"
     ]
+  },
+  "windows_validation": {
+    "first_run": "https://github.com/DucHaiten/imaginery-studio/actions/runs/44866359605",
+    "first_commit": "f5eb3e9d8a1d7671f9018f41d9478df830e0ca00",
+    "first_status": "failed",
+    "first_assertion_results": {
+      "passed": 154,
+      "failed": 15,
+      "skipped": 2
+    },
+    "first_process_exit_code": 3221225477,
+    "first_failure_preserved": true,
+    "next_run": "Pending source publication; three connected fresh processes with native fault traces and unchanged failure gate."
   }
 }

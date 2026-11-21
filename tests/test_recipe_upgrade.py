@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import threading
@@ -13,7 +14,7 @@ import pytest
 from imaginery.assets import _read_ply
 from imaginery.portability import bundle_project
 from imaginery.provenance import DependencyClosure, file_sha256
-from imaginery.recipe_worker import execute_recipe
+from imaginery.recipe_worker import execute_recipe, _record_python_reads
 from imaginery.store import ProjectStore, RevisionConflict, digest
 
 
@@ -22,6 +23,41 @@ def recipe(store, text, name='cloth'):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
     return path
+
+
+def test_os_open_read_audit_does_not_require_posix_o_accmode(tmp_path, monkeypatch):
+    # Windows exposes the individual access flags, but not O_ACCMODE.
+    monkeypatch.delattr(os, 'O_ACCMODE', raising=False)
+    read_only, read_write, write_only = [tmp_path/name for name in ['read.bin', 'update.bin', 'write.bin']]
+    for path in (read_only, read_write, write_only):
+        path.write_bytes(b'actual bytes')
+    with _record_python_reads() as observed:
+        for path, flags in [(read_only, os.O_RDONLY), (read_write, os.O_RDWR),
+                            (write_only, os.O_WRONLY | os.O_APPEND)]:
+            fd = os.open(path, flags | getattr(os, 'O_BINARY', 0))
+            try:
+                if path != write_only:
+                    assert os.read(fd, 6) == b'actual'
+                else:
+                    os.write(fd, b' appended')
+            finally:
+                os.close(fd)
+    assert str(read_only.resolve()) in observed
+    assert str(read_write.resolve()) in observed
+    assert str(write_only.resolve()) not in observed
+
+
+@pytest.mark.parametrize('access_flag', ['O_RDONLY', 'O_RDWR'])
+def test_raw_undeclared_recipe_read_remains_rejected_without_o_accmode(tmp_path, monkeypatch, access_flag):
+    monkeypatch.delattr(os, 'O_ACCMODE', raising=False)
+    data = tmp_path/'hidden.bin'
+    data.write_bytes(b'external input')
+    store = ProjectStore.create(tmp_path/'project')
+    path = recipe(store, "import os\ndef build(scene):\n    fd = os.open(" + repr(str(data)) + ", os." + access_flag + ")\n    try:\n        data = os.read(fd, 14)\n    finally:\n        os.close(fd)\n    scene.box('box', [1, 1, 1], 'default')\n")
+    with pytest.raises(ValueError, match='Undeclared recipe input read'):
+        execute_recipe(store.project_dir, path)
+    store.refresh()
+    assert store.source['revision'] == 0 and not store.source['entities']
 
 
 def test_failed_cloth_rerun_cannot_change_committed_geometry(tmp_path):

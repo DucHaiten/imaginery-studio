@@ -1,5 +1,6 @@
 """Relocated ZIPs and repeated retained captures use actual file consumers."""
 import copy
+import contextlib
 import hashlib
 import json
 import os
@@ -22,6 +23,59 @@ def extract(path, target):
     with zipfile.ZipFile(path) as archive:
         archive.extractall(target)
     return ProjectStore.open(target)
+
+
+def test_bundle_reopens_when_temp_directory_has_a_filesystem_alias(tmp_path, monkeypatch):
+    from imaginery import portability
+    real_temporary_directory = portability.tempfile.TemporaryDirectory
+
+    @contextlib.contextmanager
+    def aliased_temporary_directory(*args, **kwargs):
+        with real_temporary_directory(*args, **kwargs) as directory:
+            base = Path(directory)
+            (base/'alias-parent').mkdir()
+            # This is an actual path to the same directory, with a distinct
+            # lexical spelling, like a Windows short-path TEMP alias.
+            yield str(base/'alias-parent'/'..')
+
+    monkeypatch.setattr(portability.tempfile, 'TemporaryDirectory', aliased_temporary_directory)
+    original = tmp_path/'external.bin'
+    original.write_bytes(b'portable dependency through canonical root')
+    expected_hash = hashlib.sha256(original.read_bytes()).hexdigest()
+    source = empty_project()
+    source['assets'] = [{'path': str(original)}]
+    store = ProjectStore.create(tmp_path/'project', source=source)
+    report = bundle_project(store, tmp_path/'portable.zip')
+    original.unlink()
+    reopened = extract(report['path'], tmp_path/'relocated')
+    retained = reopened.resolve(reopened.source['assets'][0]['path'])
+    assert hashlib.sha256(retained.read_bytes()).hexdigest() == expected_hash
+    assert report['dependency_closure_verified'] and report['reopen_verified']
+    assert all(Path(key).is_relative_to(reopened.project_dir.resolve())
+               for key in DependencyClosure(reopened.snapshot(), reopened.project_dir).records)
+
+
+def test_bundle_reopen_still_rejects_a_real_dependency_outside_archive(tmp_path, monkeypatch):
+    from imaginery import portability
+    original = tmp_path/'external.bin'
+    original.write_bytes(b'must not remain an external consumption')
+    source = empty_project()
+    source['assets'] = [{'path': str(original)}]
+    store = ProjectStore.create(tmp_path/'project', source=source)
+    output = tmp_path/'previous.zip'
+    output.write_bytes(b'previous accepted artifact')
+    rewrite = portability.RelocationPlan.rewrite
+
+    def retain_external_path(self, value, parent_key=None):
+        result = rewrite(self, value, parent_key)
+        if isinstance(result, dict) and 'entities' in result and result.get('assets'):
+            result['assets'][0]['path'] = str(original)
+        return result
+
+    monkeypatch.setattr(portability.RelocationPlan, 'rewrite', retain_external_path)
+    with pytest.raises(ValueError, match='outside the extracted archive'):
+        bundle_project(store, output)
+    assert output.read_bytes() == b'previous accepted artifact'
 
 
 def test_simple_texture_string_is_declared_and_missing_bundle_cannot_publish(tmp_path):

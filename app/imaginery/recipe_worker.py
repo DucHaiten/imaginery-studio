@@ -37,7 +37,10 @@ def _observe_python_reads(event, args):
         return
     mode = args[1] if len(args) > 1 else None
     flags = args[2] if len(args) > 2 else 0
-    reading = ('r' in mode or '+' in mode) if isinstance(mode, str) else (int(flags or 0) & os.O_ACCMODE) != os.O_WRONLY
+    # Windows exposes the access flags without the POSIX O_ACCMODE constant.
+    # O_RDONLY is zero; O_RDWR must still be observed as an input read.
+    access_mask = os.O_WRONLY | os.O_RDWR
+    reading = ('r' in mode or '+' in mode) if isinstance(mode, str) else (int(flags or 0) & access_mask) != os.O_WRONLY
     if reading:
         events.add(str(Path(os.fsdecode(args[0])).resolve()))
 

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "status": "targeted_linux_regressions_passed_windows_rerun_pending",
+  "original_windows_failure": {
+    "run_url": "https://github.com/DucHaiten/imaginery-studio/actions/runs/44866359605",
+    "job_id": 136730816531,
+    "source_commit": "f5eb3e9d8a1d7671f9018f41d9478df830e0ca00",
+    "status": "failed",
+    "junit_sha256": "67aa5f76fa641d66937439ae915510fbb7ea0fcbf29be0f8d4fb092470af1730",
+    "validation_sha256": "285868632d0fa30793cebcf690c2850d8399da727bf84aa55ffaf99badbdc023",
+    "connected_workflow_failures": [
+      {
+        "name": "test_external_gltf_relocates_nested_and_absolute_uris_and_reopens[escaped-relative]",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "name": "test_external_obj_mtl_texture_relationships_survive_delete_and_reimport",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "name": "test_original_gltf_is_opaque_by_metadata_before_asset_traversal",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "name": "test_history_dependency_is_closed_after_current_source_removes_it",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "name": "test_nested_retained_receipt_is_portable_and_verifiable",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "name": "test_bundle_compares_actual_producer_basis_before_publication",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "name": "test_failed_cloth_rerun_cannot_change_committed_geometry",
+        "message": "AttributeError: module 'os' has no attribute 'O_ACCMODE'"
+      },
+      {
+        "name": "test_successful_rerun_and_undo_keep_old_mesh_bytes",
+        "message": "AttributeError: module 'os' has no attribute 'O_ACCMODE'"
+      },
+      {
+        "name": "test_cancel_after_generated_write_has_no_committed_asset_side_effect",
+        "message": "AttributeError: module 'os' has no attribute 'O_ACCMODE'"
+      },
+      {
+        "name": "test_revision_conflict_after_generation_does_not_mutate_old_mesh",
+        "message": "AttributeError: module 'os' has no attribute 'O_ACCMODE'"
+      },
+      {
+        "name": "test_declared_recipe_input_survives_bundle_and_isolated_archive_rebuild",
+        "message": "AttributeError: module 'os' has no attribute 'O_ACCMODE'"
+      },
+      {
+        "name": "test_observed_undeclared_external_python_read_is_not_called_reproducible",
+        "message": "AttributeError: module 'os' has no attribute 'O_ACCMODE'"
+      },
+      {
+        "name": "test_mesh_source_and_bundle_roundtrip",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "name": "test_import_record_bundle_keeps_canonical_source_and_reopens_independently",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "name": "test_recipe_source_atomic_undo_and_repeat_stable_ids",
+        "message": "assert False"
+      }
+    ],
+    "failure_count": 15,
+    "preserved_evidence": "work/studio_v040_20261121/evidence/windows-ci-first/extracted/build/application-validation"
+  },
+  "fixes": [
+    {
+      "module": "app/imaginery/portability.py",
+      "change": "Resolve the actual TemporaryDirectory root before relocation mapping; resolve the extracted root strictly after extraction. Closure records and the containment root now use the same canonical filesystem spelling. The existing every-record containment rejection remains unchanged.",
+      "regression": "Use a real temporary-directory alias containing an existing parent followed by dot-dot. Package, delete original dependency, extract and reopen, compare retained SHA-256. A fault-injected external reference must still fail containment and preserve the prior output."
+    },
+    {
+      "module": "app/imaginery/recipe_worker.py",
+      "change": "Replace unavailable Windows os.O_ACCMODE with the portable access mask os.O_WRONLY | os.O_RDWR. O_RDONLY and O_RDWR remain reads; write-only flags remain nonreads.",
+      "regression": "Remove O_ACCMODE from the host os module and exercise actual os.open/read/write calls. Also execute recipes reading undeclared external bytes through O_RDONLY and O_RDWR, requiring rejection before source commit."
+    }
+  ],
+  "pre_fix_regression_result": {
+    "failed": 4,
+    "passed": 1,
+    "deselected": 20,
+    "scope": "Five added cases run against old app code: alias and three O_ACCMODE cases failed; real-outside dependency remained blocked."
+  },
+  "post_fix_validation": {
+    "command": "PYTHONPATH=app <runtime-python> -m pytest tests/test_provenance_upgrade.py tests/test_portability_upgrade.py tests/test_recipe_upgrade.py tests/test_recipes.py -q",
+    "passed": 33,
+    "failed": 0,
+    "elapsed_seconds": 4.45,
+    "output": "evidence/workflow_v040/windows_portability_recipe_fix_tests.txt",
+    "output_sha256": "acecf341f377d92558a52921b3e01bc52a4b29f779b602ea8fc1a42b5cc48e6f",
+    "platform": "Linux",
+    "windows_rerun_status": "pending; this receipt does not claim the Windows CI failures are cleared"
+  },
+  "changed_files": [
+    {
+      "path": "app/imaginery/portability.py",
+      "sha256": "f67612f49880b2a52098fb423fdc09470714411259d0536d0e361f13a0b6e54d"
+    },
+    {
+      "path": "app/imaginery/recipe_worker.py",
+      "sha256": "f33cd7635fcf0bafa2dc1428eb1e455ab25edc7b838d90f9b9ec26ab8ec04bb6"
+    },
+    {
+      "path": "tests/test_portability_upgrade.py",
+      "sha256": "49ec26333f387299ea68f6e0e4b02cc7ff1af4ac5b8823ef27f103eeefec54e7"
+    },
+    {
+      "path": "tests/test_recipe_upgrade.py",
+      "sha256": "a87c09d64b884226c2c5bd2a67a854fa2101edf7302b8513058212ccc8986513"
+    }
+  ],
+  "scope": "Only the two production modules and their targeted test files were edited for this repair. No test was removed or skipped; no containment or undeclared-input requirement was widened."
+}

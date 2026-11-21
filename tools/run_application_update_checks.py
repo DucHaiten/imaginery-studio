@@ -23,6 +23,7 @@ UPGRADE_TESTS = ["test_assets_upgrade.py", "test_geometry_upgrade.py", "test_pro
                  "test_geometry.py", "test_physics.py", "test_bindings.py", "test_recipes.py",
                  "test_animation_pipeline.py"]
 CLEAN_EXIT_RUNS = 5
+UPGRADE_CLEAN_EXIT_RUNS = 3
 
 
 def sha256(path):
@@ -103,7 +104,15 @@ def main():
 
     def lifecycle_order(label, require_last_marker=False):
         path = out / (label + ".lifecycle.jsonl")
-        events = [json.loads(line)["event"] for line in path.read_text(encoding="utf-8").splitlines()] if path.is_file() else []
+        records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.is_file() else []
+        if require_last_marker:
+            # Connected tests launch native workers which inherit this trace
+            # path. A worker's successful release cannot prove that pytest's
+            # own process released its native state before finalization.
+            owners = {record["pid"] for record in records
+                      if record["event"] in ("bootstrap.begin", "bootstrap.atexit.last")}
+            records = [record for record in records if record.get("pid") in owners] if len(owners) == 1 else []
+        events = [record["event"] for record in records]
         first_atexit = events.index("atexit.begin") if "atexit.begin" in events else len(events)
         result = {"explicit_release_before_atexit": "release.complete" in events[:first_atexit],
                   "atexit_completed": "atexit.complete" in events}
@@ -118,11 +127,16 @@ def main():
                 "def bootstrap_last_atexit(path=os.environ['IMAGINERY_NATIVE_LIFECYCLE_TRACE'], line=json.dumps({'event':'bootstrap.atexit.last','pid':os.getpid()})+'\\n'):\n"
                 "    with open(path, 'a', encoding='utf-8') as stream: stream.write(line)\n"
                 "atexit.register(bootstrap_last_atexit)\n"
+                "def bootstrap_event(event, **details):\n"
+                "    with open(os.environ['IMAGINERY_NATIVE_LIFECYCLE_TRACE'], 'a', encoding='utf-8') as stream:\n"
+                "        stream.write(json.dumps({'event':event, 'pid':os.getpid(), **details})+'\\n')\n"
+                "bootstrap_event('bootstrap.begin')\n"
                 "from imaginery.runtime_paths import configure_runtime;configure_runtime(root);"
                 "import pytest, os\n"
                 "try:\n"
                 "    result = pytest.main(sys.argv[3:])\n"
                 "finally:\n"
+                "    bootstrap_event('bootstrap.pytest.returned', result=locals().get('result'))\n"
                 "    if sys.platform == 'win32' and os.environ.get('IMAGINERY_NATIVE_FAULT_TRACER_DLL'):\n"
                 "        import ctypes\n"
                 "        native_tracer = ctypes.WinDLL(os.environ['IMAGINERY_NATIVE_FAULT_TRACER_DLL'])\n"
@@ -209,14 +223,70 @@ def main():
                         "scope": "Diagnostic only; original five-process gate failure is preserved",
                         "heap_request": "Standard Windows heap: _NO_DEBUG_HEAP=1 in observed children only",
                         "observer_sha256": sha256(observer), "captures": observed}
-        label = "connected-workflow-tests"
-        completed = execute([*bootstrap, *map(str, upgrade_tests), "-q", "--junitxml=" + str(out / (label + ".xml"))], label)
-        lifecycle = lifecycle_order(label, require_last_marker=True)
-        report["checks"]["connected_workflow"] = {"exit_code": completed.returncode,
-            "tests": UPGRADE_TESTS, **lifecycle,
+        tracer = None
+        if sys.platform == "win32" and args.native_fault_tracer:
+            tracer = args.native_fault_tracer.resolve()
+            if not tracer.is_file():
+                raise FileNotFoundError(tracer)
+        connected_attempts = []
+        connected_first_failure = None
+        connected_cache = out / "connected-workflow-kernel-cache"
+        connected = report["checks"]["connected_workflow"] = {
+            "status": "running", "tests": UPGRADE_TESTS,
+            "clean_exit_runs_required": UPGRADE_CLEAN_EXIT_RUNS,
+            "cache_policy": "Separate fresh cache for the first connected process, retained unchanged for the next two fresh processes",
+            "kernel_cache": str(connected_cache), "attempts": connected_attempts,
             "scope": "Actual import/export, geometry, closure, job ownership, media, goal and accepted-state regressions"}
-        if completed.returncode or not all(lifecycle.values()):
-            failures.append("Connected workflow regression process failed or native release ordering was not verified")
+        for index in range(UPGRADE_CLEAN_EXIT_RUNS):
+            label = "connected-workflow-tests" if index == 0 else "connected-workflow-tests-" + str(index + 1)
+            connected_env = {"DRJIT_CACHE_DIR": str(connected_cache)}
+            if tracer is not None:
+                trace = out / (label + ".native.jsonl")
+                connected_env.update(IMAGINERY_NATIVE_FAULT_TRACER_DLL=str(tracer),
+                                     IMAGINERY_NATIVE_FAULT_TRACE=str(trace))
+            completed = execute([*bootstrap, *map(str, upgrade_tests), "-q", "--junitxml=" + str(out / (label + ".xml"))], label,
+                                connected_env)
+            lifecycle = lifecycle_order(label, require_last_marker=True)
+            attempt = {"attempt": index + 1, "label": label, "exit_code": completed.returncode,
+                       "exit_hex": hex(completed.returncode & 0xFFFFFFFF), **lifecycle,
+                       "failure_reasons": []}
+            if tracer is not None:
+                records, malformed = [], []
+                if trace.is_file():
+                    for number, line in enumerate(trace.read_text(encoding="utf-8").splitlines(), 1):
+                        try:
+                            records.append(json.loads(line))
+                        except ValueError:
+                            malformed.append({"line": number, "text": line})
+                installed = any(record.get("event") == "trace.installed" and record.get("success") for record in records)
+                attempt["native_exception_capture"] = {
+                    "scope": "CI-only read-only native callback installed after pytest returns and before explicit native release; no exit override, recovery or exception handling",
+                    "tracer_sha256": sha256(tracer), "native_trace": trace.name,
+                    "installed": installed,
+                    "module_snapshots": sum(record.get("event") == "module.snapshot" for record in records),
+                    "exceptions": [record for record in records if record.get("event") == "exception"],
+                    "malformed_lines": malformed}
+                if not installed or malformed:
+                    attempt["failure_reasons"].append("Native fault recorder did not produce a valid installation trace")
+            if completed.returncode:
+                attempt["failure_reasons"].append("Connected workflow process returned " + attempt["exit_hex"])
+            if not all(lifecycle.values()):
+                attempt["failure_reasons"].append("Parent native release ordering was not verified")
+            attempt["status"] = "failed" if attempt["failure_reasons"] else "passed"
+            connected_attempts.append(attempt)
+            if attempt["failure_reasons"] and connected_first_failure is None:
+                connected_first_failure = attempt
+        representative = connected_first_failure or connected_attempts[-1]
+        connected.update(status="failed" if connected_first_failure else "passed",
+                         exit_code=representative["exit_code"], exit_hex=representative["exit_hex"],
+                         first_failure_attempt=connected_first_failure["attempt"] if connected_first_failure else None,
+                         representative_attempt=representative["attempt"])
+        connected.update({key: all(attempt[key] for attempt in connected_attempts) for key in lifecycle})
+        if tracer is not None:
+            connected["native_exception_capture"] = representative["native_exception_capture"]
+        if connected_first_failure is not None:
+            failures.append("Connected workflow clean-exit gate failed in attempt " +
+                            str(connected_first_failure["attempt"]) + "; later attempts cannot erase this failure")
         command = [str(python), "-I", "-B", "-X", "utf8", "-X", "faulthandler", str(probe),
                    "--output", str(out / "native-r2.json"), "--work-dir", str(out / "native-r2-work")]
         completed = execute(command, "native-r2")

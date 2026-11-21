@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-21T04:42:01.990557+00:00",
+  "status": "three_process_gate_wiring_verified_pending_actual_windows_run",
+  "reason": "The first connected-workflow Windows process exited 0xC0000005 after its own release and final Python atexit markers; require repeat clean process exits for this concrete remaining shutdown risk.",
+  "prior_evidence": "windows_shutdown_first_ci.json",
+  "modified_source": "tools/run_application_update_checks.py",
+  "source_sha256": "ad297f575c49bb34848aa1638e85ff909d2ca214d7dda8129337dd87b215229d",
+  "baseline_clean_exit_runs": 5,
+  "connected_clean_exit_runs": 3,
+  "process_policy": "Three separate subprocess.run calls with identical ordered test lists; all attempts run even when an earlier completed process fails.",
+  "cache_policy": "First connected run uses a separate initially absent connected-workflow-kernel-cache directory. The next two fresh processes use that same directory without clearing it. Baseline R2 cache stays separate.",
+  "evidence_policy": "Each attempt has distinct stdout, stderr, JUnit, lifecycle and native trace files. Native trace is enabled for every connected Windows attempt when the supplied tracer option is present.",
+  "gate_policy": "All three parent-PID lifecycle checks and process exits must pass, as must requested tracer installation. First failing attempt stays the representative result; every attempt and raw exit code remains in the report. A later success never erases an earlier failure.",
+  "no_application_changes": true,
+  "local_verification": {
+    "status": "passed",
+    "scope": "Simulated subprocess control flow only, not Windows/native qualification",
+    "runner_sha256": "ad297f575c49bb34848aa1638e85ff909d2ca214d7dda8129337dd87b215229d",
+    "checks": [
+      {
+        "scenario": "passed_with_trace",
+        "status": "passed",
+        "runner_result": 0,
+        "representative_exit_code": 0,
+        "attempt_exit_codes": [
+          0,
+          0,
+          0
+        ],
+        "first_failure_attempt": null,
+        "trace_installed": true,
+        "parent_release_verified": true
+      },
+      {
+        "scenario": "av_after_atexit",
+        "status": "passed",
+        "runner_result": 1,
+        "representative_exit_code": 3221225477,
+        "attempt_exit_codes": [
+          3221225477,
+          0,
+          0
+        ],
+        "first_failure_attempt": 1,
+        "trace_installed": true,
+        "parent_release_verified": true
+      },
+      {
+        "scenario": "av_on_last_attempt",
+        "status": "passed",
+        "runner_result": 1,
+        "representative_exit_code": 3221225477,
+        "attempt_exit_codes": [
+          0,
+          0,
+          3221225477
+        ],
+        "first_failure_attempt": 3,
+        "trace_installed": true,
+        "parent_release_verified": true
+      },
+      {
+        "scenario": "assertion_then_av_then_pass",
+        "status": "passed",
+        "runner_result": 1,
+        "representative_exit_code": 1,
+        "attempt_exit_codes": [
+          1,
+          3221225477,
+          0
+        ],
+        "first_failure_attempt": 1,
+        "trace_installed": true,
+        "parent_release_verified": true
+      },
+      {
+        "scenario": "worker_cannot_supply_parent_release",
+        "status": "passed",
+        "runner_result": 1,
+        "representative_exit_code": 0,
+        "attempt_exit_codes": [
+          0,
+          0,
+          0
+        ],
+        "first_failure_attempt": 1,
+        "trace_installed": true,
+        "parent_release_verified": false
+      },
+      {
+        "scenario": "missing_installation",
+        "status": "passed",
+        "runner_result": 1,
+        "representative_exit_code": 0,
+        "attempt_exit_codes": [
+          0,
+          0,
+          0
+        ],
+        "first_failure_attempt": 1,
+        "trace_installed": false,
+        "parent_release_verified": true
+      }
+    ]
+  },
+  "limitations": [
+    "Local checks simulate subprocess outcomes on Linux and compile the generated bootstrap; they do not execute a Windows DLL.",
+    "Actual Windows native shutdown remains unqualified until the next CI result."
+  ]
+}

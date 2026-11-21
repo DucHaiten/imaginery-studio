@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-21T04:39:14.579530+00:00",
+  "status": "native_shutdown_cause_unresolved_instrumentation_ready",
+  "first_ci": {
+    "exit_code": 3221225477,
+    "exit_hex": "0xc0000005",
+    "pytest": {
+      "tests": 171,
+      "failed": 15,
+      "skipped": 2,
+      "passed": 154,
+      "elapsed_seconds": 70.201
+    },
+    "stderr_bytes": 0,
+    "native_trace_available": false,
+    "windows_application_events": {
+      "status": "no_matching_events",
+      "events": []
+    },
+    "parent_pid": 7396,
+    "parent_events_in_recorded_order": [
+      "atexit.registered",
+      "release.begin",
+      "release.synchronized",
+      "release.scene_cache_cleared",
+      "release.garbage_collected",
+      "release.complete",
+      "release.begin",
+      "release.synchronized",
+      "release.scene_cache_cleared",
+      "release.garbage_collected",
+      "release.complete",
+      "atexit.begin",
+      "release.begin",
+      "release.synchronized",
+      "release.scene_cache_cleared",
+      "release.garbage_collected",
+      "release.complete",
+      "atexit.complete",
+      "bootstrap.atexit.last"
+    ],
+    "all_markers_from_same_parent_pid": true,
+    "baseline_targeted_clean_runs": [
+      {
+        "attempt": 1,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 2,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 3,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 4,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      {
+        "attempt": 5,
+        "exit_code": 0,
+        "exit_hex": "0x0",
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      }
+    ],
+    "test_file_order_from_junit": [
+      "tests.test_assets_upgrade",
+      "tests.test_geometry_upgrade",
+      "tests.test_provenance_upgrade",
+      "tests.test_portability_upgrade",
+      "tests.test_recipe_upgrade",
+      "tests.test_job_upgrade",
+      "tests.test_video_upgrade",
+      "tests.test_workflow_upgrade",
+      "tests.test_narrative_upgrade",
+      "tests.test_service_upgrade",
+      "tests.test_review_upgrade",
+      "tests.test_store",
+      "tests.test_service",
+      "tests.test_assets.AssetTests",
+      "tests.test_geometry.GeometryTests",
+      "tests.test_geometry.MaterialFieldTests",
+      "tests.test_physics",
+      "tests.test_bindings",
+      "tests.test_recipes",
+      "tests.test_animation_pipeline"
+    ],
+    "assertion_failures": [
+      {
+        "classname": "tests.test_portability_upgrade",
+        "name": "test_external_gltf_relocates_nested_and_absolute_uris_and_reopens[escaped-relative]",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "classname": "tests.test_portability_upgrade",
+        "name": "test_external_obj_mtl_texture_relationships_survive_delete_and_reimport",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "classname": "tests.test_portability_upgrade",
+        "name": "test_original_gltf_is_opaque_by_metadata_before_asset_traversal",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "classname": "tests.test_portability_upgrade",
+        "name": "test_history_dependency_is_closed_after_current_source_removes_it",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "classname": "tests.test_portability_upgrade",
+        "name": "test_nested_retained_receipt_is_portable_and_verifiable",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "classname": "tests.test_portability_upgrade",
+        "name": "test_bundle_compares_actual_producer_basis_before_publication",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "classname": "tests.test_recipe_upgrade",
+        "name": "test_failed_cloth_rerun_cannot_change_committed_geometry",
+        "message": "AttributeError: module 'os' has no attribute 'O_ACCMODE'"
+      },
+      {
+        "classname": "tests.test_recipe_upgrade",
+        "name": "test_successful_rerun_and_undo_keep_old_mesh_bytes",
+        "message": "AttributeError: module 'os' has no attribute 'O_ACCMODE'"
+      },
+      {
+        "classname": "tests.test_recipe_upgrade",
+        "name": "test_cancel_after_generated_write_has_no_committed_asset_side_effect",
+        "message": "AttributeError: module 'os' has no attribute 'O_ACCMODE'"
+      },
+      {
+        "classname": "tests.test_recipe_upgrade",
+        "name": "test_revision_conflict_after_generation_does_not_mutate_old_mesh",
+        "message": "AttributeError: module 'os' has no attribute 'O_ACCMODE'"
+      },
+      {
+        "classname": "tests.test_recipe_upgrade",
+        "name": "test_declared_recipe_input_survives_bundle_and_isolated_archive_rebuild",
+        "message": "AttributeError: module 'os' has no attribute 'O_ACCMODE'"
+      },
+      {
+        "classname": "tests.test_recipe_upgrade",
+        "name": "test_observed_undeclared_external_python_read_is_not_called_reproducible",
+        "message": "AttributeError: module 'os' has no attribute 'O_ACCMODE'"
+      },
+      {
+        "classname": "tests.test_service",
+        "name": "test_mesh_source_and_bundle_roundtrip",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "classname": "tests.test_service",
+        "name": "test_import_record_bundle_keeps_canonical_source_and_reopens_independently",
+        "message": "ValueError: Portable project still consumes a path outside the extracted archive"
+      },
+      {
+        "classname": "tests.test_recipes",
+        "name": "test_recipe_source_atomic_undo_and_repeat_stable_ids",
+        "message": "assert False"
+      }
+    ]
+  },
+  "conclusions": [
+    "The parent process reached explicit app resource release, its native release atexit callback, and the last registered Python atexit marker before the access violation.",
+    "Worker lifecycle events share the log, but these three observed markers also belong to the failing parent PID itself.",
+    "Those markers show app-owned cache cleanup and Python atexit completion, not successful completion of all native DLL/static/TLS/FLS teardown.",
+    "No fault address, module mapping or Windows application event was retained for this first connected run; assigning the fault to Qt, Mitsuba, LLVM, FCL, or a specific test is not supported.",
+    "The provided tracer had previously been passed only to diagnostic repetitions after a baseline R2 failure. All five baseline runs passed, so no connected-workflow trace was installed."
+  ],
+  "instrumentation_change": {
+    "path": "tools/run_application_update_checks.py",
+    "sha256": "6431991a36f2cdda3e124aab494f3db546c889bbde00294f543295571c17e19a",
+    "connected_run": "Provided Windows fault tracer is now passed directly to the connected-workflow process, even when baseline R2 passes.",
+    "installation_stage": "After pytest returns, before explicit native release. The pinned native callback remains mapped through interpreter/module teardown.",
+    "additional_markers": [
+      "bootstrap.begin with parent PID",
+      "bootstrap.pytest.returned with pytest result"
+    ],
+    "lifecycle_filter": "Bootstrap gates now use only their unique parent PID; child release/atexit markers cannot satisfy the parent gate.",
+    "retained_output": [
+      "connected-workflow-tests.native.jsonl",
+      "installed flag",
+      "module snapshot count",
+      "native exception records",
+      "exit_hex",
+      "malformed trace lines"
+    ],
+    "gate": "Original child return code and lifecycle gate unchanged. A requested but absent/malformed tracer installation also fails. No os._exit, AV acceptance, exception recovery, or renderer/runtime change.",
+    "ci_command_already_provides_tracer": true
+  },
+  "control_flow_verification": {
+    "status": "passed",
+    "scope": "Simulated subprocess control flow only, not Windows/native qualification",
+    "runner_sha256": "6431991a36f2cdda3e124aab494f3db546c889bbde00294f543295571c17e19a",
+    "checks": [
+      {
+        "scenario": "passed_with_trace",
+        "status": "passed",
+        "runner_result": 0,
+        "child_exit_code": 0,
+        "trace_installed": true,
+        "parent_release_verified": true
+      },
+      {
+        "scenario": "av_after_atexit",
+        "status": "passed",
+        "runner_result": 1,
+        "child_exit_code": 3221225477,
+        "trace_installed": true,
+        "parent_release_verified": true
+      },
+      {
+        "scenario": "worker_cannot_supply_parent_release",
+        "status": "passed",
+        "runner_result": 1,
+        "child_exit_code": 0,
+        "trace_installed": true,
+        "parent_release_verified": false
+      },
+      {
+        "scenario": "missing_installation",
+        "status": "passed",
+        "runner_result": 1,
+        "child_exit_code": 0,
+        "trace_installed": false,
+        "parent_release_verified": true
+      }
+    ]
+  },
+  "original_artifact_sha256": {
+    "APPLICATION_UPDATE_VALIDATION.json": "285868632d0fa30793cebcf690c2850d8399da727bf84aa55ffaf99badbdc023",
+    "connected-workflow-tests.xml": "67aa5f76fa641d66937439ae915510fbb7ea0fcbf29be0f8d4fb092470af1730",
+    "connected-workflow-tests.stdout.txt": "3e1650af8fc15b5feb4ae349d146c0c0931198bd4ca42b57b052b7ba685277b7",
+    "connected-workflow-tests.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "connected-workflow-tests.lifecycle.jsonl": "69f8a2681c1e8c4c13cfbf82652179986c35a88f09f24be8d62ae3d6d0a71ea4"
+  },
+  "limitations": [
+    "Instrumentation control-flow verification uses simulated subprocess results on Linux. It is not a Windows native run.",
+    "The actual Windows access violation remains unresolved until a fresh native run or fault capture supplies evidence.",
+    "The separate 15 assertion failures are being handled by the portability/recipe owner; this report does not claim their repair fixes native shutdown."
+  ]
+}
