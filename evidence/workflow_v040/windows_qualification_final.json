@@ -1,0 +1,1775 @@
+{
+  "schema_version": 2,
+  "status": "qualified_on_actual_windows_runtime",
+  "source_commit": "afba555d6be800bff228e779047ed4d15ef16aee",
+  "run_id": 44869951501,
+  "ci_url": "https://github.com/DucHaiten/imaginery-studio/actions/runs/44869951501",
+  "archive_bytes": 3265242,
+  "archive_sha256": "b9c87d7c3748ef9d46cd58159c2897b4b830fe73f2bea79b9ad860bc6eb8afd2",
+  "application_payload_sha256": "56b921857e25f13f448c7d83089e65ff1ec72f2655c42eae2bf4dd3136998c0a",
+  "payload_files": 176,
+  "runtime_files_replaced": 0,
+  "project_and_asset_files_replaced": 0,
+  "baseline_clean_processes": 5,
+  "connected_clean_processes": 5,
+  "connected_cold_caches": 3,
+  "application_native_core": {
+    "installation_mode": "application_overlay",
+    "manifest_path": "app/imaginery/_native/windows/DRJIT_WINDOWS.json",
+    "manifest_sha256": "fd76b1ecf1d81f43fe0795e6f411632de96fe2268dcb9e05cbc607029953d110",
+    "rebuilt": true,
+    "core_commit": "3b96411288b9938889045308654ba37d4ef24b71",
+    "llvm": {
+      "version": "22.1.0",
+      "dll_sha256": "5cb0d5c6dbc716c9236e0daf84c592eaaebac8cf093912565b93ad184e68fb41",
+      "headers": [
+        {
+          "path": "llvm/Config/llvm-config.h",
+          "sha256": "d13df15ed2630a7e334891f86f688aa054bde542940caeb5fe34fc9ff6df96db"
+        },
+        {
+          "path": "llvm/Config/abi-breaking.h",
+          "sha256": "a77a47f20cc1c368cabcc7716467013f42dcff4728ae39aa249b0cd619ea2f78"
+        },
+        {
+          "path": "llvm/ExecutionEngine/Orc/RTDyldObjectLinkingLayer.h",
+          "sha256": "aaf3e7239930a235bf3d420b43d097698acf2fdc977fb17895601bca11d530d8"
+        },
+        {
+          "path": "llvm/ExecutionEngine/Orc/Layer.h",
+          "sha256": "9e0d576cde962d435446190ffb0b194510b04bc1533ddcf659929aab18053fd9"
+        }
+      ]
+    },
+    "llvm_context_ownership": "drjit",
+    "llvm_global_context_used": false,
+    "dlls": [
+      {
+        "name": "drjit-core.dll",
+        "original_sha256": "5895f956e2e46af34cdb8c78310b397a075e99e03cbda9d14584e043ae62e628",
+        "sha256": "ddf0e1ca36c4b3fd5fec6345904fb5c69493166f1649eaad6169a187483cc9e3",
+        "bytes": 1733632,
+        "export_count": 313,
+        "exports_sha256": "f2a7188c1d022e778eaea09071c17d5f26998dde40cfa5e7eeeb2dca245959c8",
+        "export_names_preserved": true
+      },
+      {
+        "name": "nanothread.dll",
+        "original_sha256": "001e179af8a8ba5344f3bc8f7cf4e4f3a5991e3c2266ca91207e48057d5276bb",
+        "sha256": "1098fa80be5c2ec940c0361c4565875c63a04b2c37de2a71d9e9fa8a61253772",
+        "bytes": 27136,
+        "export_count": 18,
+        "exports_sha256": "ee86db84caef770ebd342b7d29a014b4ab940ee213c5b38700025fc12640220f",
+        "export_names_preserved": true
+      }
+    ]
+  },
+  "native_exceptions_recorded": 0,
+  "native_trace_sha256": {
+    "connected-workflow-tests.native.jsonl": "7d03af967fcd3aef48a6fa671e6bf799528d0709f644c472636a9c789190fdd8",
+    "connected-workflow-tests-2.native.jsonl": "87dcc8d17ce0e5b584fc0a2c9828ec0894cd84289726379494e6f72b88a8e73f",
+    "connected-workflow-tests-3.native.jsonl": "597775e2934e3b5710cbaf7c552683dcfb22ebe7834e95bbe687bfa635cccd6c",
+    "connected-workflow-tests-4.native.jsonl": "1c485e39303bc0bc4c187068af02827c263bd1d31e28048d71094a362dac3acd",
+    "connected-workflow-tests-5.native.jsonl": "d88760b7933f5f1ebaa2f671b06ca5e6c5cb679e8e5c803f97fab08d3e466aea"
+  },
+  "gpu_hardware_revalidated": false,
+  "artifact_sha256": "6e016a438b4d05422f770ea7116e3687feab92b7e2769c52f8ce8284f254551f",
+  "validation_sha256": "a252330c4d04f08d88848edc31510c22ab3f8805bc82074e9354d89e0e427f98",
+  "installation_receipt_sha256": "ba34412eb01193f54c623e8905f9f1a9abb704545319ee8046cac9e473292d3f",
+  "application_archive": "Imaginery_Studio_Application_Update_v0.4.0.zip",
+  "artifact_id": 14692993913,
+  "artifact_bytes": 10303912,
+  "github_run_conclusion": "success",
+  "artifact_head_sha": "afba555d6be800bff228e779047ed4d15ef16aee",
+  "qualification_elapsed_seconds": 640.6089999999999,
+  "baseline_assertions_per_process": 36,
+  "connected_assertions_per_process": 192,
+  "connected_skips_per_process": 2,
+  "connected_skip_reasons": [
+    {
+      "test": "tests.test_portability_upgrade::test_external_gltf_relocates_nested_and_absolute_uris_and_reopens[posix-absolute]",
+      "reason": "Windows drive-letter paths are not supported glTF URIs"
+    },
+    {
+      "test": "tests.test_assets.AssetTests::test_actual_head_corner_uvs",
+      "reason": "Curated source head is not included in this checkout"
+    }
+  ],
+  "native_r2": {
+    "exit_code": 0,
+    "report": {
+      "status": "passed",
+      "app_version": "0.4.0",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "scope": "Actual native source motion, geometric guides, R2 reuse, cancel/checkpoint/resume, decoded MP4 RGB",
+      "r2_version": "imaginery-r2-numpy-1",
+      "r2_implementation_sha256": "0419e30ec5d0537ea2e9e0239352882a46ed45d4febf7579c54cb98eee1547ea",
+      "spatial_resolver": "OIDN after R2 geometric temporal accumulation; never fed into history",
+      "backend": {
+        "name": "Mitsuba",
+        "version": "3.9.1",
+        "drjit_version": "1.5.0",
+        "implementation_sha256": "94ec394940f64419acc8521149a83575153eeb01d7120e1d29ee6dd08df2ea03",
+        "native_core_identity": {
+          "installation_mode": "application_overlay",
+          "llvm_context_ownership": "drjit",
+          "llvm_global_context_used": false,
+          "manifest_sha256": "fd76b1ecf1d81f43fe0795e6f411632de96fe2268dcb9e05cbc607029953d110",
+          "dlls": [
+            {
+              "name": "nanothread.dll",
+              "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\nanothread.dll",
+              "sha256": "1098fa80be5c2ec940c0361c4565875c63a04b2c37de2a71d9e9fa8a61253772"
+            },
+            {
+              "name": "drjit-core.dll",
+              "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\drjit-core.dll",
+              "sha256": "ddf0e1ca36c4b3fd5fec6345904fb5c69493166f1649eaad6169a187483cc9e3"
+            }
+          ]
+        },
+        "variant": "llvm_ad_rgb",
+        "device": "CPU · Mitsuba LLVM/Embree",
+        "backend": "mitsuba",
+        "device_type": "cpu",
+        "device_selection": {
+          "id": "mitsuba:cpu",
+          "backend": "mitsuba",
+          "device": "cpu",
+          "device_type": "cpu",
+          "device_index": null,
+          "variant": "llvm_ad_rgb",
+          "label": "CPU · Mitsuba LLVM/Embree",
+          "name": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+          "vendor": "CPU",
+          "available": true,
+          "hardware_render_verified": true,
+          "requested_backend": "mitsuba",
+          "requested_device": "cpu",
+          "automatic_cpu_selection": false,
+          "required_features": [],
+          "feature_rejections": []
+        },
+        "native_curve_backend": null,
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "thread_count": 2
+      },
+      "dimensions": [
+        128,
+        80
+      ],
+      "fps": 6,
+      "frames": 6,
+      "source_unchanged": true,
+      "cancelled_after": 3,
+      "resume_pixel_identical": true,
+      "resume_native_numerically_equivalent": true,
+      "native_equivalence": {
+        "comparison_version": "r2-native-fixture-equivalence-v2",
+        "comparison_tool_sha256": "72b10d1f708d66a981e709b66a245b14fca61fc510847b44f1f32cd89e02d255",
+        "status": "passed",
+        "scope": "Only the fixed 128x80, six-frame, 6 FPS, 12 SPP moving-sphere fixture with two warmups and resume after frame 2; not full-film QA or general renderer tolerances",
+        "qualification": "PNG byte equality is observed separately. Independent native/OIDN renders can differ before resume; this comparison does not replace exact R2 checkpoint-state testing.",
+        "evidence_basis": {
+          "github_run": 44599236007,
+          "artifact": 14565294546,
+          "source_commit": "e4874cf67ded7d9830c2b0412d3fe03cbfe0706d",
+          "retained_report": "evidence/r2/windows-native-exit-run8.json"
+        },
+        "tolerances": {
+          "raw_linear": {
+            "rtol": 1e-06,
+            "atol": 2e-07
+          },
+          "reconstructed_linear": {
+            "rtol": 0,
+            "atol": 3e-06
+          },
+          "png": {
+            "max_absolute_channel_delta_255": 1,
+            "max_changed_pixel_fraction": 0.001
+          }
+        },
+        "reference_for_relative_error": "uninterrupted linear RGB",
+        "exact_checkpoint_state_gate": "tests/test_temporal.py::test_checkpoint_resume_matches_uninterrupted_numerical_history (np.array_equal, unchanged)",
+        "recorded_versions": {
+          "renderer": {
+            "name": "Mitsuba",
+            "version": "3.9.1",
+            "drjit_version": "1.5.0",
+            "implementation_sha256": "94ec394940f64419acc8521149a83575153eeb01d7120e1d29ee6dd08df2ea03",
+            "native_core_identity": {
+              "installation_mode": "application_overlay",
+              "llvm_context_ownership": "drjit",
+              "llvm_global_context_used": false,
+              "manifest_sha256": "fd76b1ecf1d81f43fe0795e6f411632de96fe2268dcb9e05cbc607029953d110",
+              "dlls": [
+                {
+                  "name": "nanothread.dll",
+                  "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\nanothread.dll",
+                  "sha256": "1098fa80be5c2ec940c0361c4565875c63a04b2c37de2a71d9e9fa8a61253772"
+                },
+                {
+                  "name": "drjit-core.dll",
+                  "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\drjit-core.dll",
+                  "sha256": "ddf0e1ca36c4b3fd5fec6345904fb5c69493166f1649eaad6169a187483cc9e3"
+                }
+              ]
+            },
+            "variant": "llvm_ad_rgb",
+            "device": "CPU · Mitsuba LLVM/Embree",
+            "backend": "mitsuba",
+            "device_type": "cpu",
+            "device_selection": {
+              "id": "mitsuba:cpu",
+              "backend": "mitsuba",
+              "device": "cpu",
+              "device_type": "cpu",
+              "device_index": null,
+              "variant": "llvm_ad_rgb",
+              "label": "CPU · Mitsuba LLVM/Embree",
+              "name": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+              "vendor": "CPU",
+              "available": true,
+              "hardware_render_verified": true,
+              "requested_backend": "mitsuba",
+              "requested_device": "cpu",
+              "automatic_cpu_selection": false,
+              "required_features": [],
+              "feature_rejections": []
+            },
+            "native_curve_backend": null,
+            "platform": "Windows-2022Server-10.0.20348-SP0",
+            "thread_count": 2
+          },
+          "r2_algorithm": "imaginery-r2-numpy-1",
+          "r2_implementation_sha256": "0419e30ec5d0537ea2e9e0239352882a46ed45d4febf7579c54cb98eee1547ea",
+          "spatial_resolver": {
+            "algorithm": "Intel Open Image Denoise RT",
+            "binding_version": "2.5.1.0",
+            "device": "CPU",
+            "quality": "high"
+          }
+        },
+        "comparison_versions": {
+          "numpy": "2.5.5",
+          "Pillow": "12.0.0",
+          "mitsuba": "3.9.1"
+        },
+        "source_hash": "406bdb75c808d4bb3db13a88b886dec307eb7edef34d5a5fd885db338ab77005",
+        "render_identity": "098340dedb58253ef642568c9de8d952b63a348294116cb793b00bfcb4462be3",
+        "implementation_basis_sha256": "caf15dfd71efef1e80fdf2a632d31c0200f2dd4e231d56d468932e3308a9a85f",
+        "source_time_sample_shape_contracts_unchanged": true,
+        "numeric_buffers_equivalent": true,
+        "contracts": {
+          "resumed.sequence.status": true,
+          "resumed.sequence.source_revision": true,
+          "resumed.sequence.source_hash": true,
+          "resumed.sequence.fps": true,
+          "resumed.sequence.duration_seconds": true,
+          "resumed.sequence.frame_count": true,
+          "resumed.sequence.completed_frames": true,
+          "resumed.sequence.dimensions": true,
+          "resumed.sequence.settings": true,
+          "resumed.sequence.source_start_seconds": true,
+          "resumed.sequence.reconstruction": true,
+          "resumed.sequence.motion_blur": true,
+          "resumed.sequence.frame_records": true,
+          "uninterrupted.sequence.status": true,
+          "uninterrupted.sequence.source_revision": true,
+          "uninterrupted.sequence.source_hash": true,
+          "uninterrupted.sequence.fps": true,
+          "uninterrupted.sequence.duration_seconds": true,
+          "uninterrupted.sequence.frame_count": true,
+          "uninterrupted.sequence.completed_frames": true,
+          "uninterrupted.sequence.dimensions": true,
+          "uninterrupted.sequence.settings": true,
+          "uninterrupted.sequence.source_start_seconds": true,
+          "uninterrupted.sequence.reconstruction": true,
+          "uninterrupted.sequence.motion_blur": true,
+          "uninterrupted.sequence.frame_records": true,
+          "sequence.render_identity.unchanged": true,
+          "sequence.implementation.unchanged": true,
+          "sequence.motion_blur.unchanged": true,
+          "sequence.resume_count": true,
+          "resumed.frame[0].time": true,
+          "resumed.frame[0].source": true,
+          "resumed.frame[0].compiled_source": true,
+          "resumed.frame[0].compiler_identity": true,
+          "resumed.frame[0].geometry_checks": true,
+          "resumed.frame[0].metadata": true,
+          "resumed.frame[0].camera": true,
+          "resumed.frame[0].settings": true,
+          "resumed.frame[0].samples": true,
+          "resumed.frame[0].reconstruction": true,
+          "resumed.frame[0].png_sha256": true,
+          "uninterrupted.frame[0].time": true,
+          "uninterrupted.frame[0].source": true,
+          "uninterrupted.frame[0].compiled_source": true,
+          "uninterrupted.frame[0].compiler_identity": true,
+          "uninterrupted.frame[0].geometry_checks": true,
+          "uninterrupted.frame[0].metadata": true,
+          "uninterrupted.frame[0].camera": true,
+          "uninterrupted.frame[0].settings": true,
+          "uninterrupted.frame[0].samples": true,
+          "uninterrupted.frame[0].reconstruction": true,
+          "uninterrupted.frame[0].png_sha256": true,
+          "frame[0].snapshots.unchanged": true,
+          "frame[0].settings.unchanged": true,
+          "frame[0].sampling.unchanged": true,
+          "frame[0].renderer.unchanged": true,
+          "frame[0].display_profile.unchanged": true,
+          "frame[0].motion_blur.unchanged": true,
+          "frame[0].color.unchanged": true,
+          "frame[0].aov.unchanged": true,
+          "frame[0].scene_shapes_materials_lights.unchanged": true,
+          "frame[0].r2.algorithm.unchanged": true,
+          "frame[0].r2.implementation_sha256.unchanged": true,
+          "frame[0].r2.settings.unchanged": true,
+          "frame[0].r2.settings_sha256.unchanged": true,
+          "frame[0].r2.device.unchanged": true,
+          "frame[0].r2.history_key.unchanged": true,
+          "frame[0].r2.reset_reason.unchanged": true,
+          "frame[0].r2.scope.unchanged": true,
+          "frame[0].implementation.unchanged": true,
+          "frame[0].spatial_resolver.unchanged": true,
+          "frame[0].native_buffer_shapes_and_types": true,
+          "resumed.frame[1].time": true,
+          "resumed.frame[1].source": true,
+          "resumed.frame[1].compiled_source": true,
+          "resumed.frame[1].compiler_identity": true,
+          "resumed.frame[1].geometry_checks": true,
+          "resumed.frame[1].metadata": true,
+          "resumed.frame[1].camera": true,
+          "resumed.frame[1].settings": true,
+          "resumed.frame[1].samples": true,
+          "resumed.frame[1].reconstruction": true,
+          "resumed.frame[1].png_sha256": true,
+          "uninterrupted.frame[1].time": true,
+          "uninterrupted.frame[1].source": true,
+          "uninterrupted.frame[1].compiled_source": true,
+          "uninterrupted.frame[1].compiler_identity": true,
+          "uninterrupted.frame[1].geometry_checks": true,
+          "uninterrupted.frame[1].metadata": true,
+          "uninterrupted.frame[1].camera": true,
+          "uninterrupted.frame[1].settings": true,
+          "uninterrupted.frame[1].samples": true,
+          "uninterrupted.frame[1].reconstruction": true,
+          "uninterrupted.frame[1].png_sha256": true,
+          "frame[1].snapshots.unchanged": true,
+          "frame[1].settings.unchanged": true,
+          "frame[1].sampling.unchanged": true,
+          "frame[1].renderer.unchanged": true,
+          "frame[1].display_profile.unchanged": true,
+          "frame[1].motion_blur.unchanged": true,
+          "frame[1].color.unchanged": true,
+          "frame[1].aov.unchanged": true,
+          "frame[1].scene_shapes_materials_lights.unchanged": true,
+          "frame[1].r2.algorithm.unchanged": true,
+          "frame[1].r2.implementation_sha256.unchanged": true,
+          "frame[1].r2.settings.unchanged": true,
+          "frame[1].r2.settings_sha256.unchanged": true,
+          "frame[1].r2.device.unchanged": true,
+          "frame[1].r2.history_key.unchanged": true,
+          "frame[1].r2.reset_reason.unchanged": true,
+          "frame[1].r2.scope.unchanged": true,
+          "frame[1].implementation.unchanged": true,
+          "frame[1].spatial_resolver.unchanged": true,
+          "frame[1].native_buffer_shapes_and_types": true,
+          "resumed.frame[2].time": true,
+          "resumed.frame[2].source": true,
+          "resumed.frame[2].compiled_source": true,
+          "resumed.frame[2].compiler_identity": true,
+          "resumed.frame[2].geometry_checks": true,
+          "resumed.frame[2].metadata": true,
+          "resumed.frame[2].camera": true,
+          "resumed.frame[2].settings": true,
+          "resumed.frame[2].samples": true,
+          "resumed.frame[2].reconstruction": true,
+          "resumed.frame[2].png_sha256": true,
+          "uninterrupted.frame[2].time": true,
+          "uninterrupted.frame[2].source": true,
+          "uninterrupted.frame[2].compiled_source": true,
+          "uninterrupted.frame[2].compiler_identity": true,
+          "uninterrupted.frame[2].geometry_checks": true,
+          "uninterrupted.frame[2].metadata": true,
+          "uninterrupted.frame[2].camera": true,
+          "uninterrupted.frame[2].settings": true,
+          "uninterrupted.frame[2].samples": true,
+          "uninterrupted.frame[2].reconstruction": true,
+          "uninterrupted.frame[2].png_sha256": true,
+          "frame[2].snapshots.unchanged": true,
+          "frame[2].settings.unchanged": true,
+          "frame[2].sampling.unchanged": true,
+          "frame[2].renderer.unchanged": true,
+          "frame[2].display_profile.unchanged": true,
+          "frame[2].motion_blur.unchanged": true,
+          "frame[2].color.unchanged": true,
+          "frame[2].aov.unchanged": true,
+          "frame[2].scene_shapes_materials_lights.unchanged": true,
+          "frame[2].r2.algorithm.unchanged": true,
+          "frame[2].r2.implementation_sha256.unchanged": true,
+          "frame[2].r2.settings.unchanged": true,
+          "frame[2].r2.settings_sha256.unchanged": true,
+          "frame[2].r2.device.unchanged": true,
+          "frame[2].r2.history_key.unchanged": true,
+          "frame[2].r2.reset_reason.unchanged": true,
+          "frame[2].r2.scope.unchanged": true,
+          "frame[2].implementation.unchanged": true,
+          "frame[2].spatial_resolver.unchanged": true,
+          "frame[2].native_buffer_shapes_and_types": true,
+          "resumed.frame[3].time": true,
+          "resumed.frame[3].source": true,
+          "resumed.frame[3].compiled_source": true,
+          "resumed.frame[3].compiler_identity": true,
+          "resumed.frame[3].geometry_checks": true,
+          "resumed.frame[3].metadata": true,
+          "resumed.frame[3].camera": true,
+          "resumed.frame[3].settings": true,
+          "resumed.frame[3].samples": true,
+          "resumed.frame[3].reconstruction": true,
+          "resumed.frame[3].png_sha256": true,
+          "uninterrupted.frame[3].time": true,
+          "uninterrupted.frame[3].source": true,
+          "uninterrupted.frame[3].compiled_source": true,
+          "uninterrupted.frame[3].compiler_identity": true,
+          "uninterrupted.frame[3].geometry_checks": true,
+          "uninterrupted.frame[3].metadata": true,
+          "uninterrupted.frame[3].camera": true,
+          "uninterrupted.frame[3].settings": true,
+          "uninterrupted.frame[3].samples": true,
+          "uninterrupted.frame[3].reconstruction": true,
+          "uninterrupted.frame[3].png_sha256": true,
+          "frame[3].snapshots.unchanged": true,
+          "frame[3].settings.unchanged": true,
+          "frame[3].sampling.unchanged": true,
+          "frame[3].renderer.unchanged": true,
+          "frame[3].display_profile.unchanged": true,
+          "frame[3].motion_blur.unchanged": true,
+          "frame[3].color.unchanged": true,
+          "frame[3].aov.unchanged": true,
+          "frame[3].scene_shapes_materials_lights.unchanged": true,
+          "frame[3].r2.algorithm.unchanged": true,
+          "frame[3].r2.implementation_sha256.unchanged": true,
+          "frame[3].r2.settings.unchanged": true,
+          "frame[3].r2.settings_sha256.unchanged": true,
+          "frame[3].r2.device.unchanged": true,
+          "frame[3].r2.history_key.unchanged": true,
+          "frame[3].r2.reset_reason.unchanged": true,
+          "frame[3].r2.scope.unchanged": true,
+          "frame[3].implementation.unchanged": true,
+          "frame[3].spatial_resolver.unchanged": true,
+          "frame[3].native_buffer_shapes_and_types": true,
+          "resumed.frame[4].time": true,
+          "resumed.frame[4].source": true,
+          "resumed.frame[4].compiled_source": true,
+          "resumed.frame[4].compiler_identity": true,
+          "resumed.frame[4].geometry_checks": true,
+          "resumed.frame[4].metadata": true,
+          "resumed.frame[4].camera": true,
+          "resumed.frame[4].settings": true,
+          "resumed.frame[4].samples": true,
+          "resumed.frame[4].reconstruction": true,
+          "resumed.frame[4].png_sha256": true,
+          "uninterrupted.frame[4].time": true,
+          "uninterrupted.frame[4].source": true,
+          "uninterrupted.frame[4].compiled_source": true,
+          "uninterrupted.frame[4].compiler_identity": true,
+          "uninterrupted.frame[4].geometry_checks": true,
+          "uninterrupted.frame[4].metadata": true,
+          "uninterrupted.frame[4].camera": true,
+          "uninterrupted.frame[4].settings": true,
+          "uninterrupted.frame[4].samples": true,
+          "uninterrupted.frame[4].reconstruction": true,
+          "uninterrupted.frame[4].png_sha256": true,
+          "frame[4].snapshots.unchanged": true,
+          "frame[4].settings.unchanged": true,
+          "frame[4].sampling.unchanged": true,
+          "frame[4].renderer.unchanged": true,
+          "frame[4].display_profile.unchanged": true,
+          "frame[4].motion_blur.unchanged": true,
+          "frame[4].color.unchanged": true,
+          "frame[4].aov.unchanged": true,
+          "frame[4].scene_shapes_materials_lights.unchanged": true,
+          "frame[4].r2.algorithm.unchanged": true,
+          "frame[4].r2.implementation_sha256.unchanged": true,
+          "frame[4].r2.settings.unchanged": true,
+          "frame[4].r2.settings_sha256.unchanged": true,
+          "frame[4].r2.device.unchanged": true,
+          "frame[4].r2.history_key.unchanged": true,
+          "frame[4].r2.reset_reason.unchanged": true,
+          "frame[4].r2.scope.unchanged": true,
+          "frame[4].implementation.unchanged": true,
+          "frame[4].spatial_resolver.unchanged": true,
+          "frame[4].native_buffer_shapes_and_types": true,
+          "resumed.frame[5].time": true,
+          "resumed.frame[5].source": true,
+          "resumed.frame[5].compiled_source": true,
+          "resumed.frame[5].compiler_identity": true,
+          "resumed.frame[5].geometry_checks": true,
+          "resumed.frame[5].metadata": true,
+          "resumed.frame[5].camera": true,
+          "resumed.frame[5].settings": true,
+          "resumed.frame[5].samples": true,
+          "resumed.frame[5].reconstruction": true,
+          "resumed.frame[5].png_sha256": true,
+          "uninterrupted.frame[5].time": true,
+          "uninterrupted.frame[5].source": true,
+          "uninterrupted.frame[5].compiled_source": true,
+          "uninterrupted.frame[5].compiler_identity": true,
+          "uninterrupted.frame[5].geometry_checks": true,
+          "uninterrupted.frame[5].metadata": true,
+          "uninterrupted.frame[5].camera": true,
+          "uninterrupted.frame[5].settings": true,
+          "uninterrupted.frame[5].samples": true,
+          "uninterrupted.frame[5].reconstruction": true,
+          "uninterrupted.frame[5].png_sha256": true,
+          "frame[5].snapshots.unchanged": true,
+          "frame[5].settings.unchanged": true,
+          "frame[5].sampling.unchanged": true,
+          "frame[5].renderer.unchanged": true,
+          "frame[5].display_profile.unchanged": true,
+          "frame[5].motion_blur.unchanged": true,
+          "frame[5].color.unchanged": true,
+          "frame[5].aov.unchanged": true,
+          "frame[5].scene_shapes_materials_lights.unchanged": true,
+          "frame[5].r2.algorithm.unchanged": true,
+          "frame[5].r2.implementation_sha256.unchanged": true,
+          "frame[5].r2.settings.unchanged": true,
+          "frame[5].r2.settings_sha256.unchanged": true,
+          "frame[5].r2.device.unchanged": true,
+          "frame[5].r2.history_key.unchanged": true,
+          "frame[5].r2.reset_reason.unchanged": true,
+          "frame[5].r2.scope.unchanged": true,
+          "frame[5].implementation.unchanged": true,
+          "frame[5].spatial_resolver.unchanged": true,
+          "frame[5].native_buffer_shapes_and_types": true
+        },
+        "contract_failures": [],
+        "resume_pixel_identical": true,
+        "resume_native_numerically_equivalent": true,
+        "frames": [
+          {
+            "index": 0,
+            "time": 0.0,
+            "relation_to_resume": "before_resume",
+            "seed": 60218,
+            "snapshot_sha256": "daa3a965a639130e15468cf55487d5cdd01567908c2a3f5e8c53fb8fe29fcf4e",
+            "png_sha256": {
+              "resumed": "dabfc81d75474588cc058277689e2929c7e5a72c07762295be728b34a9a6f643",
+              "uninterrupted": "dabfc81d75474588cc058277689e2929c7e5a72c07762295be728b34a9a6f643"
+            },
+            "png_byte_identical": true,
+            "png": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "uint8",
+                "uint8"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0
+            },
+            "raw_linear": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0,
+              "values_outside_tolerance": 0,
+              "sha256": {
+                "resumed": "7492c9b36cfc250b08d1919b3b17658a609837a9f18adab9ef242fac5e3a035a",
+                "uninterrupted": "7492c9b36cfc250b08d1919b3b17658a609837a9f18adab9ef242fac5e3a035a"
+              }
+            },
+            "reconstructed_linear": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0,
+              "values_outside_tolerance": 0,
+              "sha256": {
+                "resumed": "314d0ac5b065141670fc14146d4ef49f31ef8653f06af787bfb154b731ddd294",
+                "uninterrupted": "314d0ac5b065141670fc14146d4ef49f31ef8653f06af787bfb154b731ddd294"
+              }
+            }
+          },
+          {
+            "index": 1,
+            "time": 0.16666666666666666,
+            "relation_to_resume": "before_resume",
+            "seed": 164947,
+            "snapshot_sha256": "626b44c436d83c2de8c1d2ac8c48a061eb2e7b4ac62805f5c68c76abbabc4002",
+            "png_sha256": {
+              "resumed": "a9848358a2d921d6b84b991bee3192629c2efd892eff70216b908675ad129678",
+              "uninterrupted": "a9848358a2d921d6b84b991bee3192629c2efd892eff70216b908675ad129678"
+            },
+            "png_byte_identical": true,
+            "png": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "uint8",
+                "uint8"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0
+            },
+            "raw_linear": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0,
+              "values_outside_tolerance": 0,
+              "sha256": {
+                "resumed": "3545c878f0fd9422aaeaaae28671124adec3e57923b7b0694208cb3dd46f0cfc",
+                "uninterrupted": "3545c878f0fd9422aaeaaae28671124adec3e57923b7b0694208cb3dd46f0cfc"
+              }
+            },
+            "reconstructed_linear": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0,
+              "values_outside_tolerance": 0,
+              "sha256": {
+                "resumed": "a3020c7099eb9e78b4c0bf6dc87032070824e4f7248fb193c6ad302d9e93b3af",
+                "uninterrupted": "a3020c7099eb9e78b4c0bf6dc87032070824e4f7248fb193c6ad302d9e93b3af"
+              }
+            }
+          },
+          {
+            "index": 2,
+            "time": 0.3333333333333333,
+            "relation_to_resume": "before_resume",
+            "seed": 269676,
+            "snapshot_sha256": "a0d510a25bcaac9550cc7d5198590734b0c22fbd22f8b24d09870717858894b3",
+            "png_sha256": {
+              "resumed": "add130e63d204716d961cfe921868cc032b17b28557f66a078938fbffa2e6ff3",
+              "uninterrupted": "add130e63d204716d961cfe921868cc032b17b28557f66a078938fbffa2e6ff3"
+            },
+            "png_byte_identical": true,
+            "png": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "uint8",
+                "uint8"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0
+            },
+            "raw_linear": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0,
+              "values_outside_tolerance": 0,
+              "sha256": {
+                "resumed": "c950ed1bf38a76740cb74f36f51872e1a07055dda762a94c8ed92c9dd27f6659",
+                "uninterrupted": "c950ed1bf38a76740cb74f36f51872e1a07055dda762a94c8ed92c9dd27f6659"
+              }
+            },
+            "reconstructed_linear": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0,
+              "values_outside_tolerance": 0,
+              "sha256": {
+                "resumed": "6c5cb1ad954efb75fa6961dc7908fdae600f6d972d0e3f8c4f2313d25cc10f8c",
+                "uninterrupted": "6c5cb1ad954efb75fa6961dc7908fdae600f6d972d0e3f8c4f2313d25cc10f8c"
+              }
+            }
+          },
+          {
+            "index": 3,
+            "time": 0.5,
+            "relation_to_resume": "after_resume",
+            "seed": 374405,
+            "snapshot_sha256": "fe4a068370dec1a8ce5cddab7f31f365b5dbe2db6409b41a8107cc2904aa98ed",
+            "png_sha256": {
+              "resumed": "aa9ae6a21f96dc2aa372bf597b9931de622eba297829a168a71c74c309a17bfe",
+              "uninterrupted": "aa9ae6a21f96dc2aa372bf597b9931de622eba297829a168a71c74c309a17bfe"
+            },
+            "png_byte_identical": true,
+            "png": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "uint8",
+                "uint8"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0
+            },
+            "raw_linear": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0,
+              "values_outside_tolerance": 0,
+              "sha256": {
+                "resumed": "83703403887cd2f30d6f3e37c43f0fc403b8235d706e469b4c14d05e6230371b",
+                "uninterrupted": "83703403887cd2f30d6f3e37c43f0fc403b8235d706e469b4c14d05e6230371b"
+              }
+            },
+            "reconstructed_linear": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0,
+              "values_outside_tolerance": 0,
+              "sha256": {
+                "resumed": "8c052fee873a74b9d32e7d5b1601fa4a9cd3831a6d1dc66ab5369a6cbf6f5c1d",
+                "uninterrupted": "8c052fee873a74b9d32e7d5b1601fa4a9cd3831a6d1dc66ab5369a6cbf6f5c1d"
+              }
+            }
+          },
+          {
+            "index": 4,
+            "time": 0.6666666666666666,
+            "relation_to_resume": "after_resume",
+            "seed": 479134,
+            "snapshot_sha256": "9e0021e4bb63e6d1e313f0cbdf2ba4135fb590a069cca72a7f691b7fe67e5dc1",
+            "png_sha256": {
+              "resumed": "1c1ed1b3e1295f912a137099582411d06e0e4519793982bda68b19eaca6b5708",
+              "uninterrupted": "1c1ed1b3e1295f912a137099582411d06e0e4519793982bda68b19eaca6b5708"
+            },
+            "png_byte_identical": true,
+            "png": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "uint8",
+                "uint8"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0
+            },
+            "raw_linear": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0,
+              "values_outside_tolerance": 0,
+              "sha256": {
+                "resumed": "347a170d03287b70fc1c576f950fa81b0da085de63a6e74fd4bbf8843448f0a2",
+                "uninterrupted": "347a170d03287b70fc1c576f950fa81b0da085de63a6e74fd4bbf8843448f0a2"
+              }
+            },
+            "reconstructed_linear": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0,
+              "values_outside_tolerance": 0,
+              "sha256": {
+                "resumed": "19be887de328d6838c5e57db91a66a79faf0fbad63b402b3f17e3fd9a0eacd43",
+                "uninterrupted": "19be887de328d6838c5e57db91a66a79faf0fbad63b402b3f17e3fd9a0eacd43"
+              }
+            }
+          },
+          {
+            "index": 5,
+            "time": 0.8333333333333334,
+            "relation_to_resume": "after_resume",
+            "seed": 583863,
+            "snapshot_sha256": "1d575e3a14ed3bd1342d797c3d202805ff9b4ef5489690eb5fec486e942e99ed",
+            "png_sha256": {
+              "resumed": "2aaa2dc042d7ffc2c4c04594bc208a8a459f4a1a2394968d86e60e6bf902dbd4",
+              "uninterrupted": "2aaa2dc042d7ffc2c4c04594bc208a8a459f4a1a2394968d86e60e6bf902dbd4"
+            },
+            "png_byte_identical": true,
+            "png": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "uint8",
+                "uint8"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0
+            },
+            "raw_linear": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0,
+              "values_outside_tolerance": 0,
+              "sha256": {
+                "resumed": "a965aaf4af69732e43257ac37627ad577e457b06c5c8e3a0af5b7fde9ed2a361",
+                "uninterrupted": "a965aaf4af69732e43257ac37627ad577e457b06c5c8e3a0af5b7fde9ed2a361"
+              }
+            },
+            "reconstructed_linear": {
+              "shapes": [
+                [
+                  80,
+                  128,
+                  3
+                ],
+                [
+                  80,
+                  128,
+                  3
+                ]
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "shape_valid": true,
+              "all_finite": true,
+              "equivalent": true,
+              "exact_array_equal": true,
+              "max_absolute_error": 0.0,
+              "mean_absolute_error": 0.0,
+              "changed_channels": 0,
+              "changed_pixels": 0,
+              "changed_pixel_fraction": 0.0,
+              "values_outside_tolerance": 0,
+              "sha256": {
+                "resumed": "1c5451c9ad76f5910d11885cc4f7a65f041519d8127cb101abfbd1fe4b670fc6",
+                "uninterrupted": "1c5451c9ad76f5910d11885cc4f7a65f041519d8127cb101abfbd1fe4b670fc6"
+              }
+            }
+          }
+        ]
+      },
+      "accepted_history_pixels": [
+        7881,
+        7850,
+        7858,
+        7852,
+        7862,
+        7860
+      ],
+      "maximum_history_weight": 0.8750000596046448,
+      "decoded_frame_mae_255": [
+        1.153906226158142,
+        1.1458659172058105,
+        1.1635416746139526,
+        1.1614583730697632,
+        1.1612955331802368,
+        1.1696940660476685
+      ],
+      "video": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-r2-work\\resumed.mp4",
+      "sha256": "66b0df05ad60be0efed8c1833e919635ea91afb9d83c10a9531bab96b3a47832",
+      "elapsed_seconds": 6.125
+    },
+    "explicit_release_before_atexit": true,
+    "atexit_completed": true
+  },
+  "native_entrypoints": {
+    "exit_code": 0,
+    "report": {
+      "schema_version": 1,
+      "status": "passed",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "root": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio",
+      "work_dir": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work",
+      "scope": "Actual 32x24 CPU native renders through CLI, stdin-EOF worker and Qt main; explicit cleanup before interpreter finalization",
+      "gpu_hardware_revalidated": false,
+      "checks": {
+        "cli": {
+          "exit_code": 0,
+          "exit_hex": "0x0",
+          "pid": 2184,
+          "timed_out": false,
+          "elapsed_seconds": 2.812000000000012,
+          "stdout": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\cli.stdout.txt",
+          "stderr": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\cli.stderr.txt",
+          "lifecycle": {
+            "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\cli.lifecycle.jsonl",
+            "native_processes": 1,
+            "processes": [
+              {
+                "pid": 2792,
+                "native_initialized": true,
+                "explicit_release_before_atexit": true,
+                "atexit_completed": true,
+                "events": [
+                  "atexit.registered",
+                  "release.begin",
+                  "release.synchronized",
+                  "release.scene_cache_cleared",
+                  "release.garbage_collected",
+                  "release.complete",
+                  "atexit.begin",
+                  "release.begin",
+                  "release.synchronized",
+                  "release.scene_cache_cleared",
+                  "release.garbage_collected",
+                  "release.complete",
+                  "atexit.complete"
+                ],
+                "passed": true
+              },
+              {
+                "pid": 2184,
+                "native_initialized": false,
+                "explicit_release_before_atexit": false,
+                "atexit_completed": false,
+                "events": [
+                  "release.begin",
+                  "release.no_runtime"
+                ],
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          "status": "passed",
+          "frame": {
+            "dimensions": [
+              32,
+              24
+            ],
+            "samples_per_pixel": 2,
+            "png": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\project\\renders\\render_930f4d03e96a\\frame.png",
+            "linear_exr": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\project\\renders\\render_930f4d03e96a\\linear.exr",
+            "backend": "mitsuba",
+            "variant": "llvm_ad_rgb",
+            "scene_cache_hit": false
+          },
+          "expected_native_pids": [
+            2792
+          ]
+        },
+        "worker": {
+          "exit_code": 0,
+          "exit_hex": "0x0",
+          "pid": 2844,
+          "timed_out": false,
+          "elapsed_seconds": 1.7970000000000255,
+          "stdout": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\worker.stdout.txt",
+          "stderr": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\worker.stderr.txt",
+          "lifecycle": {
+            "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\worker.lifecycle.jsonl",
+            "native_processes": 1,
+            "processes": [
+              {
+                "pid": 2844,
+                "native_initialized": true,
+                "explicit_release_before_atexit": true,
+                "atexit_completed": true,
+                "events": [
+                  "atexit.registered",
+                  "release.begin",
+                  "release.synchronized",
+                  "release.scene_cache_cleared",
+                  "release.garbage_collected",
+                  "release.complete",
+                  "atexit.begin",
+                  "release.begin",
+                  "release.synchronized",
+                  "release.scene_cache_cleared",
+                  "release.garbage_collected",
+                  "release.complete",
+                  "atexit.complete"
+                ],
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          "status": "passed",
+          "frames": [
+            {
+              "dimensions": [
+                32,
+                24
+              ],
+              "samples_per_pixel": 2,
+              "png": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\worker-frame-0\\frame.png",
+              "linear_exr": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\worker-frame-0\\linear.exr",
+              "backend": "mitsuba",
+              "variant": "llvm_ad_rgb",
+              "scene_cache_hit": false
+            },
+            {
+              "dimensions": [
+                32,
+                24
+              ],
+              "samples_per_pixel": 2,
+              "png": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\worker-frame-1\\frame.png",
+              "linear_exr": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\worker-frame-1\\linear.exr",
+              "backend": "mitsuba",
+              "variant": "llvm_ad_rgb",
+              "scene_cache_hit": true
+            }
+          ],
+          "normal_exit_trigger": "stdin EOF after both requests",
+          "expected_native_pids": [
+            2844
+          ]
+        },
+        "ui": {
+          "exit_code": 0,
+          "exit_hex": "0x0",
+          "pid": 2712,
+          "timed_out": false,
+          "elapsed_seconds": 4.3279999999999745,
+          "stdout": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\ui.stdout.txt",
+          "stderr": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\ui.stderr.txt",
+          "lifecycle": {
+            "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\ui.lifecycle.jsonl",
+            "native_processes": 2,
+            "processes": [
+              {
+                "pid": 2732,
+                "native_initialized": true,
+                "explicit_release_before_atexit": true,
+                "atexit_completed": true,
+                "events": [
+                  "atexit.registered",
+                  "release.begin",
+                  "release.synchronized",
+                  "release.scene_cache_cleared",
+                  "release.garbage_collected",
+                  "release.complete",
+                  "atexit.begin",
+                  "release.begin",
+                  "release.synchronized",
+                  "release.scene_cache_cleared",
+                  "release.garbage_collected",
+                  "release.complete",
+                  "atexit.complete"
+                ],
+                "passed": true
+              },
+              {
+                "pid": 2712,
+                "native_initialized": true,
+                "explicit_release_before_atexit": true,
+                "atexit_completed": true,
+                "events": [
+                  "atexit.registered",
+                  "release.begin",
+                  "release.synchronized",
+                  "release.scene_cache_cleared",
+                  "release.garbage_collected",
+                  "release.complete",
+                  "atexit.begin",
+                  "release.begin",
+                  "release.synchronized",
+                  "release.scene_cache_cleared",
+                  "release.garbage_collected",
+                  "release.complete",
+                  "atexit.complete"
+                ],
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          "status": "passed",
+          "ui": {
+            "status": "passed",
+            "exit_method": "QApplication.exit(0), without window.close()",
+            "worker_frame": {
+              "dimensions": [
+                32,
+                24
+              ],
+              "samples_per_pixel": 2,
+              "png": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\project\\renders\\render_f72721175b04\\frame.png",
+              "linear_exr": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\project\\renders\\render_f72721175b04\\linear.exr",
+              "backend": "mitsuba",
+              "variant": "llvm_ad_rgb",
+              "scene_cache_hit": false
+            },
+            "worker_pid": 2732,
+            "gui_process_frame": {
+              "dimensions": [
+                32,
+                24
+              ],
+              "samples_per_pixel": 2,
+              "png": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\ui-parent-native-frame\\frame.png",
+              "linear_exr": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\native-entrypoints-work\\ui-parent-native-frame\\linear.exr",
+              "backend": "mitsuba",
+              "variant": "llvm_ad_rgb",
+              "scene_cache_hit": false
+            },
+            "native_gui_pid": 2712,
+            "main_exit_code": 0,
+            "window_shutdown_complete": true,
+            "manager_worker_released": true,
+            "worker_exit_code": 0
+          },
+          "expected_native_pids": [
+            2712,
+            2732
+          ]
+        }
+      },
+      "source_sha256": {
+        "renderer.py": "94ec394940f64419acc8521149a83575153eeb01d7120e1d29ee6dd08df2ea03",
+        "jobs.py": "a7700148c6d05772f998483eb3212b8d0c0915c3b8e9290f99853dd4ee7b9c10",
+        "cli.py": "2b49ea634edf7d7dab854cd921d3b6576cef92db39880773b9a3a4cf239ee986",
+        "ui.py": "e06e1d2e69f6bc0aeea684474a6e67b2f240f47b8afa41cefb855e4c55cc8571",
+        "render_worker.py": "64835c5ad3a2ed2df22fac8bc90368d2643ae835634eeb9fef16ad1cb9e338d6"
+      },
+      "verifier_sha256": "9afbf02f879fffff9c9724ba71fae5188f22d2c2a75d8179a1db2945b053256b",
+      "elapsed_seconds": 8.937000000000012
+    }
+  },
+  "baseline_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "native_core_identity_verified": true
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "native_core_identity_verified": true
+    },
+    {
+      "attempt": 3,
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "native_core_identity_verified": true
+    },
+    {
+      "attempt": 4,
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "native_core_identity_verified": true
+    },
+    {
+      "attempt": 5,
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "native_core_identity_verified": true
+    }
+  ],
+  "connected_attempts": [
+    {
+      "attempt": 1,
+      "label": "connected-workflow-tests",
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "native_core_identity_verified": true,
+      "cache_mode": "cold",
+      "kernel_cache": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\connected-workflow-kernel-cache",
+      "kernel_cache_files_before": 0,
+      "kernel_cache_files_after": 37,
+      "failure_reasons": [],
+      "native_exception_capture": {
+        "scope": "CI-only read-only native callback installed after pytest returns and before explicit native release; no exit override, recovery or exception handling",
+        "tracer_sha256": "6b4a179e3742fb26815d9e6df4e870b1d41397ba2dba3d2af735f718b0a89c9e",
+        "native_trace": "connected-workflow-tests.native.jsonl",
+        "installed": true,
+        "module_snapshots": 222,
+        "exceptions": [],
+        "malformed_lines": []
+      },
+      "native_core_modules": {
+        "drjit-core.dll": {
+          "module_count": 1,
+          "paths": [
+            "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\drjit-core.dll"
+          ]
+        },
+        "nanothread.dll": {
+          "module_count": 1,
+          "paths": [
+            "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\nanothread.dll"
+          ]
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "attempt": 2,
+      "label": "connected-workflow-tests-2",
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "native_core_identity_verified": true,
+      "cache_mode": "warm",
+      "kernel_cache": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\connected-workflow-kernel-cache",
+      "kernel_cache_files_before": 37,
+      "kernel_cache_files_after": 38,
+      "failure_reasons": [],
+      "native_exception_capture": {
+        "scope": "CI-only read-only native callback installed after pytest returns and before explicit native release; no exit override, recovery or exception handling",
+        "tracer_sha256": "6b4a179e3742fb26815d9e6df4e870b1d41397ba2dba3d2af735f718b0a89c9e",
+        "native_trace": "connected-workflow-tests-2.native.jsonl",
+        "installed": true,
+        "module_snapshots": 221,
+        "exceptions": [],
+        "malformed_lines": []
+      },
+      "native_core_modules": {
+        "drjit-core.dll": {
+          "module_count": 1,
+          "paths": [
+            "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\drjit-core.dll"
+          ]
+        },
+        "nanothread.dll": {
+          "module_count": 1,
+          "paths": [
+            "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\nanothread.dll"
+          ]
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "attempt": 3,
+      "label": "connected-workflow-tests-3",
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "native_core_identity_verified": true,
+      "cache_mode": "warm",
+      "kernel_cache": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\connected-workflow-kernel-cache",
+      "kernel_cache_files_before": 38,
+      "kernel_cache_files_after": 40,
+      "failure_reasons": [],
+      "native_exception_capture": {
+        "scope": "CI-only read-only native callback installed after pytest returns and before explicit native release; no exit override, recovery or exception handling",
+        "tracer_sha256": "6b4a179e3742fb26815d9e6df4e870b1d41397ba2dba3d2af735f718b0a89c9e",
+        "native_trace": "connected-workflow-tests-3.native.jsonl",
+        "installed": true,
+        "module_snapshots": 221,
+        "exceptions": [],
+        "malformed_lines": []
+      },
+      "native_core_modules": {
+        "drjit-core.dll": {
+          "module_count": 1,
+          "paths": [
+            "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\drjit-core.dll"
+          ]
+        },
+        "nanothread.dll": {
+          "module_count": 1,
+          "paths": [
+            "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\nanothread.dll"
+          ]
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "attempt": 4,
+      "label": "connected-workflow-tests-4",
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "native_core_identity_verified": true,
+      "cache_mode": "cold",
+      "kernel_cache": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\connected-workflow-tests-4-cold\\kernel-cache",
+      "kernel_cache_files_before": 0,
+      "kernel_cache_files_after": 36,
+      "failure_reasons": [],
+      "native_exception_capture": {
+        "scope": "CI-only read-only native callback installed after pytest returns and before explicit native release; no exit override, recovery or exception handling",
+        "tracer_sha256": "6b4a179e3742fb26815d9e6df4e870b1d41397ba2dba3d2af735f718b0a89c9e",
+        "native_trace": "connected-workflow-tests-4.native.jsonl",
+        "installed": true,
+        "module_snapshots": 221,
+        "exceptions": [],
+        "malformed_lines": []
+      },
+      "native_core_modules": {
+        "drjit-core.dll": {
+          "module_count": 1,
+          "paths": [
+            "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\drjit-core.dll"
+          ]
+        },
+        "nanothread.dll": {
+          "module_count": 1,
+          "paths": [
+            "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\nanothread.dll"
+          ]
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "attempt": 5,
+      "label": "connected-workflow-tests-5",
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "explicit_release_before_atexit": true,
+      "atexit_completed": true,
+      "last_bootstrap_atexit_completed": true,
+      "native_core_identity_verified": true,
+      "cache_mode": "cold",
+      "kernel_cache": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\application-validation\\connected-workflow-tests-5-cold\\kernel-cache",
+      "kernel_cache_files_before": 0,
+      "kernel_cache_files_after": 37,
+      "failure_reasons": [],
+      "native_exception_capture": {
+        "scope": "CI-only read-only native callback installed after pytest returns and before explicit native release; no exit override, recovery or exception handling",
+        "tracer_sha256": "6b4a179e3742fb26815d9e6df4e870b1d41397ba2dba3d2af735f718b0a89c9e",
+        "native_trace": "connected-workflow-tests-5.native.jsonl",
+        "installed": true,
+        "module_snapshots": 221,
+        "exceptions": [],
+        "malformed_lines": []
+      },
+      "native_core_modules": {
+        "drjit-core.dll": {
+          "module_count": 1,
+          "paths": [
+            "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\drjit-core.dll"
+          ]
+        },
+        "nanothread.dll": {
+          "module_count": 1,
+          "paths": [
+            "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\app\\imaginery\\_native\\windows\\nanothread.dll"
+          ]
+        }
+      },
+      "status": "passed"
+    }
+  ],
+  "native_overlay": {
+    "status": "passed",
+    "manifest_sha256": "fd76b1ecf1d81f43fe0795e6f411632de96fe2268dcb9e05cbc607029953d110",
+    "application_native_core": {
+      "installation_mode": "application_overlay",
+      "manifest_path": "app/imaginery/_native/windows/DRJIT_WINDOWS.json",
+      "manifest_sha256": "fd76b1ecf1d81f43fe0795e6f411632de96fe2268dcb9e05cbc607029953d110",
+      "rebuilt": true,
+      "core_commit": "3b96411288b9938889045308654ba37d4ef24b71",
+      "llvm": {
+        "version": "22.1.0",
+        "dll_sha256": "5cb0d5c6dbc716c9236e0daf84c592eaaebac8cf093912565b93ad184e68fb41",
+        "headers": [
+          {
+            "path": "llvm/Config/llvm-config.h",
+            "sha256": "d13df15ed2630a7e334891f86f688aa054bde542940caeb5fe34fc9ff6df96db"
+          },
+          {
+            "path": "llvm/Config/abi-breaking.h",
+            "sha256": "a77a47f20cc1c368cabcc7716467013f42dcff4728ae39aa249b0cd619ea2f78"
+          },
+          {
+            "path": "llvm/ExecutionEngine/Orc/RTDyldObjectLinkingLayer.h",
+            "sha256": "aaf3e7239930a235bf3d420b43d097698acf2fdc977fb17895601bca11d530d8"
+          },
+          {
+            "path": "llvm/ExecutionEngine/Orc/Layer.h",
+            "sha256": "9e0d576cde962d435446190ffb0b194510b04bc1533ddcf659929aab18053fd9"
+          }
+        ]
+      },
+      "llvm_context_ownership": "drjit",
+      "llvm_global_context_used": false,
+      "dlls": [
+        {
+          "name": "drjit-core.dll",
+          "original_sha256": "5895f956e2e46af34cdb8c78310b397a075e99e03cbda9d14584e043ae62e628",
+          "sha256": "ddf0e1ca36c4b3fd5fec6345904fb5c69493166f1649eaad6169a187483cc9e3",
+          "bytes": 1733632,
+          "export_count": 313,
+          "exports_sha256": "f2a7188c1d022e778eaea09071c17d5f26998dde40cfa5e7eeeb2dca245959c8",
+          "export_names_preserved": true
+        },
+        {
+          "name": "nanothread.dll",
+          "original_sha256": "001e179af8a8ba5344f3bc8f7cf4e4f3a5991e3c2266ca91207e48057d5276bb",
+          "sha256": "1098fa80be5c2ec940c0361c4565875c63a04b2c37de2a71d9e9fa8a61253772",
+          "bytes": 27136,
+          "export_count": 18,
+          "exports_sha256": "ee86db84caef770ebd342b7d29a014b4ab940ee213c5b38700025fc12640220f",
+          "export_names_preserved": true
+        }
+      ]
+    },
+    "processes_verified": 10,
+    "processes_required": 10,
+    "scope": "Actual loaded module paths checked before and after pytest; connected tracer also requires exactly one mapping of each owned DLL"
+  },
+  "runtime_before": {
+    "status": "unchanged",
+    "files": 7228,
+    "baseline_source_commit": "7b748b1a653c41fc7c723fde4602f3a6eecd279d"
+  },
+  "runtime_after": {
+    "status": "unchanged",
+    "files": 7228,
+    "baseline_source_commit": "7b748b1a653c41fc7c723fde4602f3a6eecd279d"
+  },
+  "validation_scope": "Five baseline and five connected fresh processes on the installed portable Windows application; three independent empty kernel caches plus two warm processes; actual CLI, persistent worker, Qt and native video checks.",
+  "prior_failed_runs_preserved": [
+    44866359605,
+    44867487848
+  ],
+  "delivery_verifier_sha256": "55f1e6955b0df4ad7ae2da7a932fdd596831158089f6e3ce54005f9aedb4a6ff",
+  "qualification_boundaries": [
+    "No hardware GPU rendering revalidated.",
+    "Two connected test skips are recorded, not counted as passed.",
+    "This qualifies the implemented scope, not all 841 design steps or complete photo-to-3D reconstruction."
+  ]
+}

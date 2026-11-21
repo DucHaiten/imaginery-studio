@@ -3,7 +3,7 @@
   "base_commit": "a061dc40401ae7821f1b6d064e914cd522fc291b",
   "target_version": "0.4.0",
   "source_plan": "../studio_upgrade_20261121/deliverables/implementation_plan.json",
-  "status": "local_262_passes_native_windows_qualification_pending",
+  "status": "implemented_scope_qualified_and_delivered",
   "steps": [
     {
       "id": "I01",
@@ -77,7 +77,8 @@
         "I07"
       ],
       "check": "changes preserved, update installation verified, commit and artifacts accessible",
-      "status": "in_progress"
+      "status": "verified_in_declared_scope",
+      "evidence": "windows_qualification_final.json"
     }
   ],
   "acceptance": [
@@ -89,7 +90,7 @@
     "No release or merge until implementation and verification complete; source branch and draft PR remain reviewable."
   ],
   "qualification": "evidence/workflow_v040/qualification.json",
-  "remaining_gate": "Qualify the exact application-owned native core on preserved Windows runtime files: five baseline processes, five connected processes including three independent empty kernel caches; then verify and retain the tested installer artifact.",
+  "remaining_gate": null,
   "native_lifecycle_remediation": {
     "reason": "Actual Windows connected tests passed assertions but first cold process failed during LLVM global-context destruction.",
     "evidence": [
@@ -98,5 +99,9 @@
     ],
     "implementation": "Pinned Dr.Jit source owns and disposes LLVM context; application overlay preloads one verified core; baseline runtime files are unchanged.",
     "validation": "Three distinct cold caches and two warm processes plus existing five-process R2 gate; no exit suppression or warm-cache replacement."
-  }
+  },
+  "qualified_application_source_commit": "afba555d6be800bff228e779047ed4d15ef16aee",
+  "windows_qualification": "evidence/workflow_v040/windows_qualification_final.json",
+  "installer_sha256": "b9c87d7c3748ef9d46cd58159c2897b4b830fe73f2bea79b9ad860bc6eb8afd2",
+  "implementation_scope": "First executable tranche of the whole-engine design. Audit48 dispositions and unimplemented design units remain explicit."
 }
