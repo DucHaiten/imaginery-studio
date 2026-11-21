@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "id": "project_c3892daa6dce",
+  "name": "Recipe UI verification",
+  "revision": 2,
+  "seed": 27183,
+  "units": "m",
+  "up_axis": "Z",
+  "entities": [
+    {
+      "id": "recipe_box",
+      "name": "Recipe Box",
+      "kind": "mesh",
+      "visible": true,
+      "position": [
+        0,
+        0,
+        0.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": "recipe_metal",
+      "params": {},
+      "geometry": {
+        "path": "/tmp/imaginery-ui-recipe-hg1mnr3g/project/renders/render_3abaa4683a89/compiled-input/files/790f8994a7e15ed9d6f1/ade1da7d98e207c7-rounded-2230e350641156eb.ply",
+        "authoring": {
+          "type": "rounded_box",
+          "size": [
+            1.1,
+            0.5,
+            0.6
+          ],
+          "bevel_m": 0.02
+        }
+      },
+      "tags": [],
+      "parent": null
+    }
+  ],
+  "materials": {
+    "default": {
+      "id": "default",
+      "name": "Neutral plaster",
+      "type": "principled",
+      "base_color": [
+        0.65,
+        0.64,
+        0.59
+      ],
+      "roughness": 0.65,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "recipe_metal": {
+      "id": "recipe_metal",
+      "name": "Recipe Metal",
+      "type": "principled",
+      "base_color": [
+        0.12,
+        0.3,
+        0.2
+      ],
+      "roughness": 0.5,
+      "metallic": 0.6,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    }
+  },
+  "lights": [],
+  "environment": {
+    "type": "constant",
+    "color": [
+      0.5,
+      0.62,
+      0.8
+    ],
+    "strength": 0.5
+  },
+  "camera": {
+    "position": [
+      1.6,
+      -2.4,
+      1.2
+    ],
+    "target": [
+      0,
+      0,
+      0.3
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 48,
+    "near_clip": 0.02,
+    "far_clip": 1000,
+    "aperture_radius": 0,
+    "focus_distance": 10,
+    "exposure": 0,
+    "profile": "neutral",
+    "distortion": 0,
+    "chromatic_aberration": 0,
+    "grain": 0,
+    "shutter": 0
+  },
+  "render": {
+    "width": 960,
+    "height": 540,
+    "spp": 32,
+    "seed": 1,
+    "max_depth": 12,
+    "integrator": "path",
+    "denoise": false,
+    "batch_spp": 8,
+    "tile_size": 512
+  },
+  "timeline": {
+    "duration": 15,
+    "fps": 30,
+    "time": 0,
+    "tracks": []
+  },
+  "assets": [
+    {
+      "id": "recipe/authored/file/ade1da7d98e207c7c722",
+      "path": "/tmp/imaginery-ui-recipe-hg1mnr3g/project/renders/render_3abaa4683a89/compiled-input/files/790f8994a7e15ed9d6f1/ade1da7d98e207c7-rounded-2230e350641156eb.ply",
+      "sha256": "cd76f352fd933aa351122f29a2f3176c6a291e9d07ce2c6777e8c943bb7af899",
+      "bytes": 20234,
+      "hash_policy": "required",
+      "kind": "recipe-generated",
+      "recipe_id": "authored"
+    }
+  ],
+  "references": [],
+  "selection": [],
+  "exports": {
+    "image_width": 3840,
+    "image_height": 2160,
+    "image_spp": 256,
+    "video_width": 3840,
+    "video_height": 2160,
+    "video_spp": 256,
+    "fps": 30,
+    "duration": 15,
+    "video_reconstruction": "r2",
+    "video_temporal_samples": 4,
+    "video_warmup_frames": 4
+  },
+  "annotations": [],
+  "recipes": [
+    {
+      "id": "authored",
+      "name": "authored.py",
+      "path": "/tmp/imaginery-ui-recipe-hg1mnr3g/project/renders/render_3abaa4683a89/compiled-input/files/efb2388304bd83a4a17a/9417c16eae5618bfbc4b430adb3ea69daec0a826895cf44f2e128af808c80643.py",
+      "working_path": "recipes/authored.py",
+      "sha256": "9417c16eae5618bfbc4b430adb3ea69daec0a826895cf44f2e128af808c80643",
+      "hash_policy": "required",
+      "language": "python",
+      "entrypoint": "build(scene)",
+      "input_files": {},
+      "output_entity_ids": [
+        "recipe_box"
+      ],
+      "output_light_ids": [],
+      "generated_entity_state": {
+        "recipe_box": {
+          "position": [
+            0,
+            0,
+            0.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "material": "recipe_metal",
+          "visible": true,
+          "parent": null
+        }
+      },
+      "preserved_manual_overrides": {},
+      "reproducibility": {
+        "declared_inputs": "retained",
+        "python_file_reads": "checked against declared closure",
+        "hidden_native_io": "unverified",
+        "network_environment_determinism": "unverified",
+        "isolated_rebuild": "not_executed",
+        "observed_python_reads": 1
+      },
+      "generated_asset_ids": [
+        "recipe/authored/file/ade1da7d98e207c7c722"
+      ],
+      "output_closure_id": "953824e22fdd378d60de201fb7067b709513a6c439d8e283c83c3afeea200c2d",
+      "output_hashes": {
+        "assets/recipe-generated/953824e22fdd378d60de201fb7067b70/ade1da7d98e207c7-rounded-2230e350641156eb.ply": "cd76f352fd933aa351122f29a2f3176c6a291e9d07ce2c6777e8c943bb7af899"
+      }
+    }
+  ],
+  "geometry_diagnostics": [],
+  "geometry_requirements_status": "not_requested",
+  "geometry_requirements_report": {
+    "status": "not_requested",
+    "checks": []
+  },
+  "compiler_identity": {
+    "schema_version": 1,
+    "scope": "python-native-only",
+    "sha256": "74b2033189d66c4e38491510ff5d5b1a9043c66a3acdfee3e68df031a55cd110"
+  },
+  "source_hash": "669e55d3ead742126f0dbf50d4b123c4f886cc426b16a988e9b8ae9919cd3a46",
+  "compiled_revision": 2,
+  "compiler": "Imaginery source compiler v2",
+  "compiler_hash": "74b2033189d66c4e38491510ff5d5b1a9043c66a3acdfee3e68df031a55cd110"
+}

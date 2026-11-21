@@ -44,6 +44,12 @@ Video dùng cùng đường job ở UI, CLI và MCP. Resume kiểm checkpoint v�
 
 Không có số đo tăng tốc tổng thể hoặc kết luận chất lượng tái tạo chân dung chỉ từ các regression kỹ thuật. Các sửa này xử lý các nguyên nhân mất dữ liệu, bỏ bước và nhận nhầm trạng thái đã được tái hiện; chất lượng hình ảnh cuối vẫn cần evaluator phù hợp mục tiêu.
 
+## Quyền sở hữu native trên Windows
+
+Nhóm kiểm mở rộng đã làm lộ lỗi AV khi đóng tiến trình có biên dịch LLVM mới, dù các assertion Python đều đạt. Đối chiếu đúng DLL đã phát hành xác định đường lỗi qua destructor của LLVM global context. Bản sửa core chuyển sang context do Dr.Jit tạo và hủy, dùng cùng context trong cả ORCv2 và MCJIT, rồi giải phóng trước khi đóng API LLVM. Lỗi này được kiểm riêng với cache trống và cache đã có.
+
+Core mới được đặt trong thư mục ứng dụng và nạp trước native renderer. Baseline runtime trên đĩa được giữ nguyên; đây vẫn là một thay đổi ở implementation native đang chạy. Biên bản build giữ commit nguồn, patch, hash DLL, danh sách export và giấy phép. Cache kernel, fingerprint triển khai và frame receipt ghi nhận implementation này. Đường gọi CUDA tường minh dùng cùng core đã chọn; bản cập nhật chưa có bằng chứng render lại trên phần cứng GPU.
+
 ## Bằng chứng
 
 Các test mới nằm trong tests/test_*_upgrade.py. Hồ sơ evidence/workflow_v040 liên kết 48 mục audit với phạm vi xử lý và kiểm chạy thực tế. Bộ hiện tại dùng file GLB, OBJ, PLY, texture, native frame và MP4 được tạo trong lúc kiểm; các trường hợp không có dữ liệu hoặc runtime được ghi skipped cùng lý do.

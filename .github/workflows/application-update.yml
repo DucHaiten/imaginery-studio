@@ -18,6 +18,9 @@ on:
       - 'tools/Install-Application-Update.*'
       - 'tools/prepare_windows_update_base.py'
       - 'tools/build_r2_filter.py'
+      - 'tools/build_application_native.py'
+      - 'tools/build_drjit_windows.py'
+      - 'tools/build_windows.py'
       - 'tools/verify_r2_runtime.py'
       - 'tools/verify_application_exit.py'
       - 'tools/windows_native_exit_observer.cpp'
@@ -93,6 +96,23 @@ jobs:
         run: |
           python tools/build_r2_filter.py --root .
           if ($LASTEXITCODE -ne 0) { throw 'App-local R2 helper build failed' }
+      - name: Restore the exact LLVM SDK for the application-owned core
+        id: llvm-sdk
+        uses: actions/cache/restore@v4
+        with:
+          path: build/application-llvm-sdk/llvm-22.1.0-sdk
+          key: windows-llvm-sdk-22.1.0-2dd6a6c990865f98766dec58cce1cbfba48e5affc0098e5b1fff96c2f1d23e81
+      - name: Build the application-owned LLVM context core
+        shell: pwsh
+        run: |
+          python tools/build_application_native.py --baseline-root build/windows-studio --source-root . --build-dir build/application-native-core --sdk-cache build/application-llvm-sdk
+          if ($LASTEXITCODE -ne 0) { throw 'Application-owned native context core build failed' }
+      - name: Retain the verified exact LLVM SDK
+        if: steps.llvm-sdk.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: build/application-llvm-sdk/llvm-22.1.0-sdk
+          key: windows-llvm-sdk-22.1.0-2dd6a6c990865f98766dec58cce1cbfba48e5affc0098e5b1fff96c2f1d23e81
       - name: Build the isolated native exit diagnostic observer
         shell: pwsh
         run: |
@@ -106,7 +126,7 @@ jobs:
       - name: Package and install the exact application commit
         shell: pwsh
         run: |
-          python tools/package_application_update.py --output-dir dist --source-commit $env:GITHUB_SHA
+          python tools/package_application_update.py --output-dir dist --source-commit $env:GITHUB_SHA --require-windows-native
           if ($LASTEXITCODE -ne 0) { throw 'Application update packaging failed' }
           $package = Get-Content dist/APPLICATION_UPDATE_PACKAGE.json -Raw | ConvertFrom-Json
           $python = Join-Path $PWD 'build/windows-studio/runtime/cpython/python.exe'
@@ -129,6 +149,10 @@ jobs:
             dist/INSTALLATION_RECEIPT.json
             app/imaginery/_r2_filter_windows.json
             build/native-diagnostic/llvm-pe.json
+            build/application-native-core/drjit-windows-build.log
+            build/application-native-core/drjit-windows-build.json
+            build/application-native-core/context-lifetime.patch
+            app/imaginery/_native/windows/DRJIT_WINDOWS.json
             build/application-validation/
             !build/application-validation/kernel-cache/**
             !build/application-validation/connected-workflow-kernel-cache/**

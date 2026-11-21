@@ -21,9 +21,9 @@ UPGRADE_TESTS = ["test_assets_upgrade.py", "test_geometry_upgrade.py", "test_pro
                  "test_video_upgrade.py", "test_workflow_upgrade.py", "test_narrative_upgrade.py",
                  "test_service_upgrade.py", "test_review_upgrade.py", "test_store.py", "test_service.py", "test_assets.py",
                  "test_geometry.py", "test_physics.py", "test_bindings.py", "test_recipes.py",
-                 "test_animation_pipeline.py"]
+                 "test_animation_pipeline.py", "test_runtime_overlay.py", "test_runtime_provenance.py"]
 CLEAN_EXIT_RUNS = 5
-UPGRADE_CLEAN_EXIT_RUNS = 3
+UPGRADE_CLEAN_EXIT_RUNS = 5
 
 
 def sha256(path):
@@ -80,6 +80,7 @@ def main():
               "started_utc": started_utc,
               "application_release": json.loads((root / "APPLICATION_RELEASE.json").read_text(encoding="utf-8")),
               "gpu_hardware_revalidated": False, "checks": {}}
+    expected_core = report["application_release"].get("application_native_core") if sys.platform == "win32" else None
     env = dict(os.environ, IMAGINERY_ROOT=str(root), PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1",
                PYTHONUTF8="1", PYTHONFAULTHANDLER="1", QT_QPA_PLATFORM="offscreen", IMAGINERY_RENDER_THREADS="2",
                DRJIT_CACHE_DIR=str(out / "kernel-cache"))
@@ -118,10 +119,20 @@ def main():
                   "atexit_completed": "atexit.complete" in events}
         if require_last_marker:
             result["last_bootstrap_atexit_completed"] = "bootstrap.atexit.last" in events
+            if expected_core:
+                identities = [record.get("identity") for record in records if record["event"] == "bootstrap.native_core"]
+                expected_dlls = {item["name"]: item["sha256"] for item in expected_core["dlls"]}
+                result["native_core_identity_verified"] = len(identities) == 2 and all(
+                    isinstance(identity, dict) and identity.get("manifest_sha256") == expected_core["manifest_sha256"] and
+                    identity.get("llvm_context_ownership") == "drjit" and identity.get("llvm_global_context_used") is False and
+                    {item["name"]: item["sha256"] for item in identity.get("dlls", [])} == expected_dlls
+                    for identity in identities)
         return result
 
     try:
         report["checks"]["runtime_before"] = verify_runtime(root)
+        if sys.platform == "win32" and not expected_core:
+            raise RuntimeError("Windows qualification requires the application native overlay identity")
         code = ("import sys, os, atexit, json;from pathlib import Path;root=Path(sys.argv[1]);"
                 "sys.path[:0]=[sys.argv[2],str(root/'runtime/python'),str(root/'app')]\n"
                 "def bootstrap_last_atexit(path=os.environ['IMAGINERY_NATIVE_LIFECYCLE_TRACE'], line=json.dumps({'event':'bootstrap.atexit.last','pid':os.getpid()})+'\\n'):\n"
@@ -131,12 +142,14 @@ def main():
                 "    with open(os.environ['IMAGINERY_NATIVE_LIFECYCLE_TRACE'], 'a', encoding='utf-8') as stream:\n"
                 "        stream.write(json.dumps({'event':event, 'pid':os.getpid(), **details})+'\\n')\n"
                 "bootstrap_event('bootstrap.begin')\n"
-                "from imaginery.runtime_paths import configure_runtime;configure_runtime(root);"
+                "from imaginery.runtime_paths import configure_runtime, native_core_identity;configure_runtime(root);"
+                "bootstrap_event('bootstrap.native_core', identity=native_core_identity());"
                 "import pytest, os\n"
                 "try:\n"
                 "    result = pytest.main(sys.argv[3:])\n"
                 "finally:\n"
                 "    bootstrap_event('bootstrap.pytest.returned', result=locals().get('result'))\n"
+                "    bootstrap_event('bootstrap.native_core', identity=native_core_identity())\n"
                 "    if sys.platform == 'win32' and os.environ.get('IMAGINERY_NATIVE_FAULT_TRACER_DLL'):\n"
                 "        import ctypes\n"
                 "        native_tracer = ctypes.WinDLL(os.environ['IMAGINERY_NATIVE_FAULT_TRACER_DLL'])\n"
@@ -234,12 +247,17 @@ def main():
         connected = report["checks"]["connected_workflow"] = {
             "status": "running", "tests": UPGRADE_TESTS,
             "clean_exit_runs_required": UPGRADE_CLEAN_EXIT_RUNS,
-            "cache_policy": "Separate fresh cache for the first connected process, retained unchanged for the next two fresh processes",
+            "cache_policy": "Five fresh processes: cold, warm, warm, cold, cold. Cold processes use three independent initially empty caches.",
             "kernel_cache": str(connected_cache), "attempts": connected_attempts,
             "scope": "Actual import/export, geometry, closure, job ownership, media, goal and accepted-state regressions"}
         for index in range(UPGRADE_CLEAN_EXIT_RUNS):
             label = "connected-workflow-tests" if index == 0 else "connected-workflow-tests-" + str(index + 1)
-            connected_env = {"DRJIT_CACHE_DIR": str(connected_cache)}
+            cache = connected_cache if index < 3 else out / (label + "-cold") / "kernel-cache"
+            cache_mode = "cold" if index == 0 or index >= 3 else "warm"
+            cache_files_before = sum(p.is_file() for p in cache.rglob("*")) if cache.is_dir() else 0
+            if cache_mode == "cold" and cache_files_before:
+                raise RuntimeError("Cold native qualification cache was not empty: " + str(cache))
+            connected_env = {"DRJIT_CACHE_DIR": str(cache)}
             if tracer is not None:
                 trace = out / (label + ".native.jsonl")
                 connected_env.update(IMAGINERY_NATIVE_FAULT_TRACER_DLL=str(tracer),
@@ -249,6 +267,9 @@ def main():
             lifecycle = lifecycle_order(label, require_last_marker=True)
             attempt = {"attempt": index + 1, "label": label, "exit_code": completed.returncode,
                        "exit_hex": hex(completed.returncode & 0xFFFFFFFF), **lifecycle,
+                       "cache_mode": cache_mode, "kernel_cache": str(cache),
+                       "kernel_cache_files_before": cache_files_before,
+                       "kernel_cache_files_after": sum(p.is_file() for p in cache.rglob("*")) if cache.is_dir() else 0,
                        "failure_reasons": []}
             if tracer is not None:
                 records, malformed = [], []
@@ -268,6 +289,20 @@ def main():
                     "malformed_lines": malformed}
                 if not installed or malformed:
                     attempt["failure_reasons"].append("Native fault recorder did not produce a valid installation trace")
+                if attempt["native_exception_capture"]["exceptions"]:
+                    attempt["failure_reasons"].append("Native exception recorded during normal shutdown")
+                if expected_core:
+                    observed = {}
+                    for item in expected_core["dlls"]:
+                        matches = [record for record in records if record.get("event") == "module.snapshot" and
+                                   Path(record.get("path", "")).name.lower() == item["name"]]
+                        wanted = root / "app/imaginery/_native/windows" / item["name"]
+                        observed[item["name"]] = {"module_count": len(matches), "paths": [record["path"] for record in matches]}
+                        if len(matches) != 1 or not Path(matches[0]["path"]).samefile(wanted):
+                            attempt["failure_reasons"].append("Process did not use exactly one application-owned " + item["name"])
+                    attempt["native_core_modules"] = observed
+            if cache_mode == "cold" and not attempt["kernel_cache_files_after"]:
+                attempt["failure_reasons"].append("Cold process did not produce any retained JIT kernel cache evidence")
             if completed.returncode:
                 attempt["failure_reasons"].append("Connected workflow process returned " + attempt["exit_hex"])
             if not all(lifecycle.values()):
@@ -287,6 +322,17 @@ def main():
         if connected_first_failure is not None:
             failures.append("Connected workflow clean-exit gate failed in attempt " +
                             str(connected_first_failure["attempt"]) + "; later attempts cannot erase this failure")
+        if expected_core:
+            core_processes = attempts + connected_attempts
+            report["checks"]["native_overlay"] = {
+                "status": "passed" if all(a.get("native_core_identity_verified") for a in core_processes) else "failed",
+                "manifest_sha256": expected_core["manifest_sha256"],
+                "application_native_core": expected_core,
+                "processes_verified": sum(bool(a.get("native_core_identity_verified")) for a in core_processes),
+                "processes_required": len(core_processes),
+                "scope": "Actual loaded module paths checked before and after pytest; connected tracer also requires exactly one mapping of each owned DLL"}
+            if report["checks"]["native_overlay"]["status"] != "passed":
+                failures.append("Application-owned native implementation was not verified in every qualification process")
         command = [str(python), "-I", "-B", "-X", "utf8", "-X", "faulthandler", str(probe),
                    "--output", str(out / "native-r2.json"), "--work-dir", str(out / "native-r2-work")]
         completed = execute(command, "native-r2")

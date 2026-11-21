@@ -4,6 +4,8 @@
 
 Gói Imaginery_Studio_Application_Update_v0.4.0.zip cập nhật ứng dụng trên bản cài 0.2.0 hoặc 0.3.0 dùng runtime nền 0.2.0. Nó cũng nhận bản ứng dụng 0.4.0 khi cần áp lại đúng payload. Runtime, dự án và thư viện asset của bản cài không nằm trong payload. Điều kiện tương thích được đối chiếu bằng manifest và checksum trước khi thay file.
 
+Trên Windows, ứng dụng có hai DLL Dr.Jit và nanothread đặt riêng trong app/imaginery/_native/windows. Core Dr.Jit được biên dịch từ đúng commit nền với bản sửa quyền sở hữu context LLVM, giữ nguyên export ABI. Loader kiểm hash LLVM, hash core nền và bản sửa, rồi nạp đúng hai DLL này trước renderer. DLL trong runtime nền vẫn giữ nguyên trên đĩa. APPLICATION_RELEASE.json ghi riêng application_native_core và baseline_runtime_rebuilt; runtime_rebuilt có giá trị true khi gói có core ứng dụng được biên dịch lại.
+
 ## Cài đặt
 
 Trên Windows, đóng Studio, giải nén gói vào một thư mục riêng và mở Install-Application-Update.cmd. Nhập thư mục bản cài hiện tại có run-studio.cmd. Launcher dùng Python đã đi kèm bản cài. Tham số --check-only chỉ kiểm điều kiện và payload.
@@ -30,5 +32,7 @@ Chạy lại launcher của gói với --rollback. Receipt lưu từng file đã
 Việc đóng ZIP chứng minh CRC, danh sách file và SHA-256 của payload. Nó không tự chứng minh đã cài hoặc chạy trên Windows/GPU. Hồ sơ kiểm chạy được lưu riêng trong evidence/workflow_v040 và artifact của workflow Application update on preserved Windows runtime.
 
 Workflow CI giữ phép kiểm R2 và native shutdown hiện có, đồng thời chạy thêm regression importer, geometry, dependency, recipe, bundle, job, video, workflow và NCL trên bản cài dùng runtime Windows đã phát hành. Chỉ một lượt CI thành công đúng commit mới là bằng chứng cho commit đó.
+
+Nhóm nâng cấp chạy trong năm tiến trình mới theo thứ tự cache trống, cache đã có, cache đã có, cache trống, cache trống. Ba lượt cache trống dùng thư mục độc lập. Mọi lượt phải qua assertion, xác nhận đúng DLL đang nạp, hoàn tất cleanup và thoát 0. Exception native hoặc một lượt thất bại vẫn làm toàn bộ gate thất bại. Xem [chẩn đoán vòng đời native](NATIVE_LIFECYCLE.md).
 
 Xem [phạm vi triển khai](RELEASE_v0.4.0.md), [hợp đồng quy trình](WORKFLOW_v0.4.0.md) và [API agent](AGENT_API.md).

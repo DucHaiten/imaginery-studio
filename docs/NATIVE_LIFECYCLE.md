@@ -47,3 +47,15 @@ Trong [core Dr.Jit đang dùng](https://github.com/mitsuba-renderer/drjit-core/b
 Việc tải hoặc pin thất bại phát lỗi ngay; configure_runtime chỉ ghi trạng thái thành công sau khi hoàn tất. Candidate này phải qua lại đủ năm tiến trình combined bình thường, native video và CLI/worker/Qt. Kết quả của child có tracer không thay thế gate đó.
 
 [Nghiệm thu lifetime trên Windows](../evidence/r2/windows-llvm-lifetime-fix-validation.json) của commit c7bcd35184d1e142c9e9f8a6ac45bc3739fc679b đã đạt: cả năm tiến trình combined, mỗi tiến trình 32 test, thoát 0 với đủ marker lifecycle. Native video, CLI, worker nhận EOF và Qt main đều đạt và thoát 0. Runtime trước và sau kiểm tra giữ nguyên SHA của từng file. Lượt đạt này không chạy child có tracer. Source candidate tích hợp adapter directional và bốn test parity tiếp tục có receipt riêng; các lần thất bại trước đó giữ nguyên trạng thái.
+
+## Context LLVM trong bản nâng cấp 0.4.0
+
+[Lượt CI thứ hai của nhóm nâng cấp](../evidence/workflow_v040/windows_shutdown_second_ci.json) đạt 174 assertion và bỏ qua 2 case ở cả ba tiến trình. Tiến trình cache trống vẫn lỗi đọc 0x1888 tại LLVM-C.dll+0x64f8df sau bootstrap.atexit.last; hai tiến trình tiếp dùng cache đã có thoát 0. Vùng mã còn MEM_COMMIT và PAGE_EXECUTE_READ, nên đây không phải lỗi module bị gỡ mapping đã sửa bằng PIN.
+
+[Đối chiếu binary và nguồn](../evidence/workflow_v040/windows_context_lifetime_diagnosis.json) dùng DLL có SHA khớp CI. Fault nằm trong vòng duyệt heap của rpmalloc và stack đi qua LLVMContext destructor. LLVMGetGlobalContext đăng ký destructor cho một static C++ thông thường, không thuộc ManagedStatic được LLVMShutdown giải phóng. Vì vậy ứng dụng không thêm một hook LLVMShutdown thiếu điều kiện sở hữu.
+
+tools/build_drjit_windows.py vá đúng nguồn Dr.Jit đã pin: thêm LLVMContextCreate và LLVMContextDispose, tạo module MCJIT bằng LLVMModuleCreateWithNameInContext, hủy các engine trước context và hủy context trước FreeLibrary. Cleanup cũng xử lý context trong lần khởi tạo dở dang. API export của DLL phải giữ nguyên; LLVM-C.dll vẫn là bản đã phát hành.
+
+Đường cập nhật ứng dụng xây core trong app/imaginery/_native/windows, kiểm cả hash baseline và DLL mới, rồi preload nanothread và Dr.Jit trước import renderer. Nếu một core khác đã được nạp, cấu hình báo lỗi trước khi tạo thêm core thứ hai. Cache kernel có namespace theo manifest core mới; lời gọi CUDA trực tiếp dùng cùng đường DLL. Hash byte implementation và frame receipt cũng chứa identity native.
+
+Gate mới giữ năm tiến trình R2 và bổ sung năm tiến trình nhóm nâng cấp, trong đó ba lượt có cache trống riêng. Tracer chỉ ghi nhận exception rồi chuyển nguyên về Windows. Mỗi lượt phải xác minh đúng một mapping cho từng DLL ứng dụng, đúng identity trước và sau pytest, hoàn tất lifecycle và thoát 0. Build receipt hoặc syntax check không thay thế lượt CI đạt trên Windows.

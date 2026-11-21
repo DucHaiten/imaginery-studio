@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import shlex
 from urllib.parse import quote, unquote, urlparse
 
@@ -26,13 +27,41 @@ def file_sha256(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def _native_implementation_files(module):
+    """Identify selected native payloads without loading a second backend.
+
+    Bytes are read again for each basis. A verified load receipt does not make
+    a later file replacement invisible to an accepted workflow receipt.
+    """
+    from .runtime_paths import active_drjit_core_path, native_core_identity
+    files = []
+    identity = native_core_identity()
+    if identity is not None:
+        core = active_drjit_core_path()
+        if core is None:
+            raise RuntimeError('Verified native core identity has no active library path')
+        files.append(('native/drjit/DRJIT_WINDOWS.json', Path(core).parent / 'DRJIT_WINDOWS.json'))
+        for item in sorted(identity['dlls'], key=lambda value: value['name']):
+            files.append(('native/drjit/' + item['name'], Path(item['path'])))
+    if platform.machine().lower() in {'x86_64', 'amd64'}:
+        name = ('_r2_filter_windows.dll' if os.name == 'nt' else
+                '_r2_filter_linux.so' if platform.system() == 'Linux' else None)
+        if name:
+            library = module / name
+            for path in (library, library.with_suffix('.json'), module / 'r2_filter_native.cpp'):
+                if path.is_file():
+                    files.append(('native/r2/' + path.name, path))
+    return files
+
+
 def implementation_hash():
     module = Path(__file__).resolve().parent
-    files = sorted(module.glob('*.py'))
+    files = [(p.name, p) for p in sorted(module.glob('*.py'))]
     worker = module.parents[1] / 'vendor/ink/worker.cjs'
     if worker.is_file():
-        files.append(worker)
-    return digest([(p.name, file_sha256(p)) for p in files])
+        files.append(('worker.cjs', worker))
+    files.extend(_native_implementation_files(module))
+    return digest([(name, file_sha256(path)) for name, path in files])
 
 
 def _resolve(value, root):

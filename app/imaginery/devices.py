@@ -40,9 +40,11 @@ def _drjit_cuda_api():
     import drjit
     folder = Path(drjit.__file__).resolve().parent
     names = ("drjit-core.dll", "libdrjit-core.dll") if os.name == "nt" else ("libdrjit-core.so", "libdrjit-core.dylib")
+    from .runtime_paths import active_drjit_core_path
+    selected = active_drjit_core_path()
+    paths = [selected] if selected is not None else [folder / name for name in names]
     errors = []
-    for name in names:
-        path = folder / name
+    for path in paths:
         if not path.is_file():
             continue
         try:

@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "passed_for_declared_local_scope",
+  "application_version": "0.4.0",
+  "git_base_commit": "a061dc40401ae7821f1b6d064e914cd522fc291b",
+  "created_utc": "2026-11-21T04:42:50.361651+00:00",
+  "command": "PYTHONPATH=app QT_QPA_PLATFORM=offscreen IMAGINERY_RENDER_THREADS=2 IMAGINERY_UI_EVIDENCE=<evidence>/ui-qualified <runtime-python> -m pytest tests -q --tb=short --deselect=tests/test_ui.py::NativeStudioUITests::test_imported_source_mesh_transform_and_offline_pbr_picker --junitxml=<evidence>/qualification.xml",
+  "pytest": {
+    "passed": 244,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 5,
+    "deselected": 1,
+    "subtests_passed": 8,
+    "elapsed_seconds": 97.11,
+    "exit_code": 0,
+    "junit_total_including_subtests": 257
+  },
+  "skips": [
+    {
+      "test": "tests.test_assets.AssetTests::test_actual_head_corner_uvs",
+      "reason": "Curated source head is not included in this checkout"
+    },
+    {
+      "test": "tests.test_luxcore_backend.LuxCoreNativeTests::test_cancellation_preflight_and_active_native_session",
+      "reason": "pinned pyluxcore wheel is not installed"
+    },
+    {
+      "test": "tests.test_luxcore_backend.LuxCoreNativeTests::test_hair_rejected_and_gpu_mask_excludes_cpu",
+      "reason": "pinned pyluxcore wheel is not installed"
+    },
+    {
+      "test": "tests.test_luxcore_backend.LuxCoreNativeTests::test_native_radiance_optics_aovs_and_metadata",
+      "reason": "pinned pyluxcore wheel is not installed"
+    },
+    {
+      "test": "tests.test_luxcore_backend.LuxCoreNativeTests::test_texture_uv_factors_normal_bump_and_volume_are_native",
+      "reason": "pinned pyluxcore wheel is not installed"
+    }
+  ],
+  "deselected": [
+    {
+      "test": "tests/test_ui.py::NativeStudioUITests::test_imported_source_mesh_transform_and_offline_pbr_picker",
+      "reason": "Licensed offline Lee Perry-Smith head and PBR library payload are absent from this source-only checkout. Original test assertion remains unchanged; this case is not claimed qualified."
+    }
+  ],
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "packages": {
+      "mitsuba": "3.9.1",
+      "drjit": "1.5.0",
+      "numpy": "2.3.5",
+      "Pillow": "13.0.0",
+      "PySide6-Essentials": "6.10.1",
+      "python-fcl": "0.7.0.8",
+      "trimesh": "4.8.3",
+      "scipy": "1.17.0",
+      "pygltflib": "1.16.5",
+      "pyoidn": "2.5.1.0",
+      "pytest": "9.2.0"
+    },
+    "qt_platform": "offscreen",
+    "native_backend": "Mitsuba LLVM CPU",
+    "render_threads": 2,
+    "ffmpeg_path": "/usr/bin/ffmpeg",
+    "ffmpeg_sha256": "e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a",
+    "curve_plugin": "Local native plugin from the prior verified studio runtime; linked into runtime/native for this qualification",
+    "r2_filter_sha256": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba"
+  },
+  "source_identity": {
+    "before_manifest": "qualification_source_before.json",
+    "after_manifest": "qualification_source_after.json",
+    "files": 124,
+    "app_and_test_files_unchanged_after_tests": true,
+    "changes_to_non_executed_ci_harness": [
+      {
+        "path": ".github/workflows/application-update.yml",
+        "before_sha256": "c1b0dc9620f3dc73640f0cd2eba35ecff59b944771cf1f6bc0236bfc95af032a",
+        "after_sha256": "76fd9e2589eccd4ab7ecdbcf952b91e2959438580f7f5357d1e0e2c8ca31f3cf"
+      },
+      {
+        "path": "tools/run_application_update_checks.py",
+        "before_sha256": "6431991a36f2cdda3e124aab494f3db546c889bbde00294f543295571c17e19a",
+        "after_sha256": "ad297f575c49bb34848aa1638e85ff909d2ca214d7dda8129337dd87b215229d"
+      }
+    ],
+    "scope": "The local pytest command does not invoke the Windows CI runner or workflow. These two harness files were extended after source identity capture and are validated separately by control-flow probes and the next actual Windows CI run. Application modules, tests, native verifier and package/installer source were unchanged."
+  },
+  "integration_corrections_after_review": [
+    {
+      "issue": "UI preview pose marked immediately stale against unchanged authored timeline",
+      "change": "Keep timeline_override in the job request, compile cache key and resume while preserving authored source basis. Actual compiled snapshot retains pose for workflow validation.",
+      "regressions": [
+        "tests/test_job_upgrade.py::test_render_playhead_request_preserves_source_basis_and_resume_pose",
+        "tests/test_ui.py::NativeStudioUITests::test_real_editor_source_render_pick_walk_and_exports",
+        "tests/test_workflow_upgrade.py::test_native_camera_track_override_pose_change_and_retained_input_tamper"
+      ]
+    },
+    {
+      "issue": "R2 verifier still expected compiler v1",
+      "evidence": "r2_regression_diagnosis.json",
+      "change": "Explicitly verify compiler v2 derived metadata; numeric tolerances unchanged."
+    },
+    {
+      "issue": "Actual Windows CI exposed canonical temporary path aliases and absent POSIX O_ACCMODE",
+      "evidence": "windows_portability_recipe_fix.json",
+      "regression_cases_added": 5,
+      "scoped_local_passed": 33,
+      "full_local_after_fix_passed": 244
+    }
+  ],
+  "qualification_boundaries": [
+    "Local runtime package versions are recorded; this is not validation of the exact portable Windows runtime pins.",
+    "Windows update validation is a separate CI gate on the published source commit.",
+    "No native GPU or native LuxCore execution in this environment.",
+    "Native observation coverage is not likeness or complete surface quality. Video decode/timing is not flicker or motion quality.",
+    "No claim that all 841 design steps or 48 full capabilities are implemented."
+  ],
+  "evidence": {
+    "junit": "qualification.xml",
+    "log": "qualification.log",
+    "independent_review": "independent_review.json",
+    "audit48": "audit48_disposition.json",
+    "package_transaction": "package_review.json",
+    "ui_reports": [
+      "ui/clip-ui-report.json",
+      "ui/inspector-ui-report.json",
+      "ui/project-isolation-ui-report.json",
+      "ui/qtest-report.json",
+      "ui/recipe-ui-report.json"
+    ]
+  },
+  "windows_validation": {
+    "first_run": "https://github.com/DucHaiten/imaginery-studio/actions/runs/44866359605",
+    "first_commit": "f5eb3e9d8a1d7671f9018f41d9478df830e0ca00",
+    "first_status": "failed",
+    "first_assertion_results": {
+      "passed": 154,
+      "failed": 15,
+      "skipped": 2
+    },
+    "first_process_exit_code": 3221225477,
+    "first_failure_preserved": true,
+    "next_run": "Pending source publication; three connected fresh processes with native fault traces and unchanged failure gate."
+  }
+}

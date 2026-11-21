@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the pinned Dr.Jit Windows core with its LLVM COFF layer correction.
+"""Build the pinned Dr.Jit Windows core with its LLVM lifetime/COFF corrections.
 
 The caller owns LLVM SDK acquisition and app packaging. This tool only rebuilds
 the exact Dr.Jit 1.5.0 core/dependencies and installs verified ABI-compatible DLLs.
@@ -34,6 +34,10 @@ DEPENDENCIES = [
 EXPECTED_BLOBS = {
     "CMakeLists.txt": "fd4a174b8e8f861f67e2f804b9ac7c2f7cc0d5c5",
     "src/llvm_orcv2.cpp": "485cc68127571a86ad1be7e325b9ba2e98404db4",
+    "src/llvm_core.cpp": "ef2c6ade584e71c513ab763ea06ba659f9a2393b",
+    "src/llvm_api.h": "71ee94529d1df838fa3d86b9b6a3d85b03834590",
+    "src/llvm_api.cpp": "090100bb9b261ec37d280248acc15ee832367398",
+    "src/llvm_mcjit.cpp": "b6680a6991eb0d9e47459f5cc746c0db0bbae894",
     "include/drjit-core/jit.h": "dc577580144ca6b22a53591e521b7ef2ca230597",
     "LICENSE": "5f6e3350a03af3cbec092fa2772d6af46139c7bd",
 }
@@ -152,6 +156,82 @@ extern "C" void imaginery_orc_configure_coff(void *opaque_layer);
     return text.replace(ending, replacement_end, 1)
 
 
+def patched_context_lifetime(relative, original):
+    """Give this core an owned context, without constructing LLVM's static one.
+
+    LLVM 22.1.0's Windows global context is a CRT-static object. Its late
+    destructor can free rpmalloc allocations after allocator TLS teardown.
+    Dispose the private context while LLVM's API and allocator are still live.
+    All source replacements are guarded by the pinned upstream Git blob.
+    """
+    expected = EXPECTED_BLOBS.get(relative)
+    if expected is None or git_blob_sha(original.encode("utf-8")) != expected:
+        raise RuntimeError("Unexpected Dr.Jit context source identity: " + relative)
+
+    def replace_once(text, before, after):
+        if text.count(before) != 1:
+            raise RuntimeError("Unexpected context ownership anchor in " + relative)
+        return text.replace(before, after, 1)
+
+    text = original
+    if relative == "src/llvm_api.h":
+        text = replace_once(text, "DR_LLVM_SYM(LLVMContextRef (*LLVMGetGlobalContext)());",
+                            "DR_LLVM_SYM(LLVMContextRef (*LLVMContextCreate)());\n"
+                            "DR_LLVM_SYM(void (*LLVMContextDispose)(LLVMContextRef));")
+        text = replace_once(text, "DR_LLVM_SYM(LLVMModuleRef (*LLVMModuleCreateWithName)(const char *));",
+                            "DR_LLVM_SYM(LLVMModuleRef (*LLVMModuleCreateWithNameInContext)(const char *, LLVMContextRef));")
+    elif relative == "src/llvm_api.cpp":
+        for operation, category in (("LOAD", "core, "), ("CLEAR", "")):
+            text = replace_once(text, f"    {operation}({category}LLVMGetGlobalContext);",
+                                f"    {operation}({category}LLVMContextCreate);\n"
+                                f"    {operation}({category}LLVMContextDispose);")
+        text = text.replace("LLVMModuleCreateWithName", "LLVMModuleCreateWithNameInContext")
+    elif relative == "src/llvm_core.cpp":
+        # Internal C++ linkage is shared with MCJIT, not added to the DLL ABI.
+        text = replace_once(text, "static LLVMContextRef jitc_llvm_context = nullptr;",
+                            "LLVMContextRef jitc_llvm_context = nullptr;")
+        text = replace_once(text, "    if (LLVMLinkInMCJIT)\n", """    // Own this context from first resource acquisition until backend shutdown.
+    // Do not instantiate LLVM's CRT-static global context on Windows.
+    jitc_llvm_context = LLVMContextCreate();
+    if (!jitc_llvm_context) {
+        jitc_log(Warn, "jit_llvm_init(): could not create an owned LLVM context");
+        jitc_llvm_api_shutdown();
+        return false;
+    }
+
+    if (LLVMLinkInMCJIT)
+""")
+        text = replace_once(text, "    jitc_llvm_context = LLVMGetGlobalContext();\n", "")
+        text = replace_once(text, "void jitc_llvm_shutdown() {\n    if (!jitc_llvm_init_success)\n",
+                            "void jitc_llvm_shutdown() {\n    if (!jitc_llvm_init_success && !jitc_llvm_context)\n")
+        text = replace_once(text, "    jitc_llvm_mcjit_shutdown();\n", """    jitc_llvm_mcjit_shutdown();
+
+    // Execution engines own modules that reference this context. Destroy them
+    // first, then the context, before jitc_llvm_api_shutdown clears the API.
+    if (jitc_llvm_context) {
+        LLVMContextDispose(jitc_llvm_context);
+        jitc_llvm_context = nullptr;
+    }
+""")
+        text = replace_once(text, "    jitc_llvm_target_cpu = nullptr;\n",
+                            "    jitc_llvm_target_triple = nullptr;\n    jitc_llvm_target_cpu = nullptr;\n")
+        text = replace_once(text, "    jitc_llvm_vector_width = 0;\n    jitc_llvm_context = nullptr;\n",
+                            "    jitc_llvm_vector_width = 0;\n")
+        # A partial-init cleanup must not continue through cleared API pointers.
+        text = replace_once(text, "        jitc_llvm_shutdown();\n    }\n\n    if (jitc_llvm_api_has_orcv2()",
+                            "        jitc_llvm_shutdown();\n        return false;\n    }\n\n    if (jitc_llvm_api_has_orcv2()")
+    elif relative == "src/llvm_mcjit.cpp":
+        text = replace_once(text, "extern LLVMTargetMachineRef jitc_llvm_tm;\n",
+                            "extern LLVMTargetMachineRef jitc_llvm_tm;\nextern LLVMContextRef jitc_llvm_context;\n")
+        text = replace_once(text, 'LLVMModuleCreateWithName("drjit")',
+                            'LLVMModuleCreateWithNameInContext("drjit", jitc_llvm_context)')
+    else:
+        raise ValueError("Not a context ownership source: " + relative)
+    if "LLVMGetGlobalContext" in text or re.search(r"\bLLVMModuleCreateWithName\b", text):
+        raise RuntimeError("An implicit global context remains in " + relative)
+    return text
+
+
 def read_exports(dll, log):
     output = run(["dumpbin", "/nologo", "/exports", dll], log).stdout
     names = []
@@ -188,14 +268,21 @@ def check_sdk(sdk, bundled_dll):
             "headers": [{"path": name, "sha256": sha(include / name)} for name in required]}
 
 
-def build_core(package_root, build_dir, llvm_sdk_dir):
-    """Return build receipt; replace DLLs only after all source/export checks pass."""
+def build_core(package_root, build_dir, llvm_sdk_dir, *, output_dir=None):
+    """Build verified DLLs, optionally as an app overlay without changing runtime."""
     if os.name != "nt" or sys.maxsize < 4_000_000_000:
         raise RuntimeError("Dr.Jit Windows compatibility build requires Windows x64")
     for executable in ("cl", "cmake", "dumpbin"):
         if not shutil.which(executable):
             raise RuntimeError("Native build tool is missing from the developer shell: " + executable)
     package_root, build_dir, sdk = map(lambda p: Path(p).resolve(), (package_root, build_dir, llvm_sdk_dir))
+    overlay = Path(output_dir).resolve() if output_dir is not None else None
+    if overlay is not None:
+        # Application-only CI reads the installed baseline under build/ but
+        # writes the source checkout's app overlay before packaging the update.
+        if overlay.is_relative_to(package_root / "runtime") or tuple(overlay.parts[-4:]) != (
+                "app", "imaginery", "_native", "windows"):
+            raise RuntimeError("The native overlay must target app/imaginery/_native/windows outside the baseline runtime")
     build_dir.mkdir(parents=True, exist_ok=True)
     packages = package_root / "runtime/python"
     versions = {d.metadata["Name"].lower(): d.version for d in importlib.metadata.distributions(path=[str(packages)])
@@ -205,14 +292,17 @@ def build_core(package_root, build_dir, llvm_sdk_dir):
     wheel_header = verify_wheel_header(packages / "drjit/include/drjit-core/jit.h")
     llvm = check_sdk(sdk, package_root / "runtime/lib/LLVM-C.dll")
     source = build_dir / "upstream"
-    # Every invocation extracts pristine archives before applying the one patch.
+    source_assets = RETAINED if RETAINED.is_dir() else package_root / "runtime/sources/drjit-windows"
+    if not (source_assets / "llvm_coff_layer.cpp").is_file():
+        raise RuntimeError("Retained Dr.Jit COFF helper source is missing")
+    # Every invocation extracts pristine archives before applying pinned patches.
     if source.exists():
         shutil.rmtree(source)
     archives = build_dir / "downloads"
     archives.mkdir(parents=True, exist_ok=True)
     records = []
     for spec in DEPENDENCIES:
-        archive, record = source_archive(spec, archives, RETAINED)
+        archive, record = source_archive(spec, archives, source_assets)
         extract_source(archive, source / spec["directory"])
         records.append(record)
     for relative, expected in EXPECTED_BLOBS.items():
@@ -225,8 +315,20 @@ def build_core(package_root, build_dir, llvm_sdk_dir):
     patch = "".join(difflib.unified_diff(original.splitlines(True), modified.splitlines(True),
                                        fromfile="a/src/llvm_orcv2.cpp", tofile="b/src/llvm_orcv2.cpp"))
     (build_dir / "coff-layer.patch").write_text(patch, encoding="utf-8", newline="\n")
+    context_patch = ""
+    context_sources = []
+    for relative in ("src/llvm_api.h", "src/llvm_api.cpp", "src/llvm_core.cpp", "src/llvm_mcjit.cpp"):
+        file = source / relative
+        original = file.read_text(encoding="utf-8")
+        modified = patched_context_lifetime(relative, original)
+        file.write_text(modified, encoding="utf-8", newline="\n")
+        context_patch += "".join(difflib.unified_diff(original.splitlines(True), modified.splitlines(True),
+                                                    fromfile="a/" + relative, tofile="b/" + relative))
+        context_sources.append({"path": relative, "upstream_git_blob": EXPECTED_BLOBS[relative],
+                                "patched_sha256": sha(file)})
+    (build_dir / "context-lifetime.patch").write_text(context_patch, encoding="utf-8", newline="\n")
     helper = build_dir / "llvm_coff_layer.cpp"
-    shutil.copy2(RETAINED / "llvm_coff_layer.cpp", helper)
+    shutil.copy2(source_assets / "llvm_coff_layer.cpp", helper)
     # A wrapper CMake project adds one TU without altering upstream build settings.
     cmake = '''cmake_minimum_required(VERSION 3.18)
 project(imaginery_drjit_windows LANGUAGES C CXX)
@@ -269,20 +371,22 @@ target_compile_definitions(drjit-core PRIVATE _ITERATOR_DEBUG_LEVEL=0)
                 raise RuntimeError("Native ABI export set changed for " + name + ": " +
                                    json.dumps({"removed": sorted(set(before) - set(after)),
                                                "added": sorted(set(after) - set(before))}))
-            replacements.append((built, original_dll, {"name": name, "original_sha256": sha(original_dll),
+            target = overlay / name if overlay is not None else original_dll
+            replacements.append((built, target, {"name": name, "original_sha256": sha(original_dll),
                 "sha256": sha(built), "bytes": built.stat().st_size, "export_count": len(after),
                 "exports_sha256": hashlib.sha256("\n".join(after).encode("utf-8")).hexdigest(),
                 "export_names_preserved": True}))
-    retained = package_root / "runtime/sources/drjit-windows"
+    retained = overlay / "sources" if overlay is not None else package_root / "runtime/sources/drjit-windows"
     retained.mkdir(parents=True, exist_ok=True)
     (retained / "upstream").mkdir(exist_ok=True)
     for record in records:
         shutil.copy2(archives / record["archive"], retained / "upstream" / record["archive"])
     for name in ("llvm_coff_layer.cpp", "README.md", "LICENSE"):
-        if (RETAINED / name).resolve() != (retained / name).resolve():
-            shutil.copy2(RETAINED / name, retained / name)
+        if (source_assets / name).resolve() != (retained / name).resolve():
+            shutil.copy2(source_assets / name, retained / name)
     shutil.copy2(build_dir / "coff-layer.patch", retained / "coff-layer.patch")
-    notices = package_root / "runtime/licenses/windows/drjit-core-patched"
+    shutil.copy2(build_dir / "context-lifetime.patch", retained / "context-lifetime.patch")
+    notices = overlay / "licenses" if overlay is not None else package_root / "runtime/licenses/windows/drjit-core-patched"
     notices.mkdir(parents=True, exist_ok=True)
     for record in records:
         directory = source / record["directory"]
@@ -293,20 +397,28 @@ target_compile_definitions(drjit-core PRIVATE _ITERATOR_DEBUG_LEVEL=0)
     originals.mkdir(exist_ok=True)
     for built, target, _ in replacements:
         if not (originals / target.name).exists():
-            shutil.copy2(target, originals / target.name)
+            shutil.copy2(packages / "drjit" / target.name, originals / target.name)
+        target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(built, target)
     report = {"schema_version": 1, "status": "built", "platform": "Windows x64",
         "drjit": "1.5.0", "mitsuba": "3.9.1", "core_commit": CORE_COMMIT,
-        "correction": "Configure existing custom RTDyld layer with LLVM's two public COFF responsibility setters",
+        "correction": "Configure the custom COFF layer and explicitly own/dispose the LLVM context before API shutdown",
+        "installation_mode": "application_overlay" if overlay is not None else "bundled_runtime",
+        "output_directory": (overlay.relative_to(package_root).as_posix() if overlay is not None and overlay.is_relative_to(package_root)
+                             else str(overlay) if overlay is not None else "runtime/python/drjit"),
+        "output_directory_base": "absolute" if overlay is not None and not overlay.is_relative_to(package_root) else "package_root",
+        "llvm_context_ownership": "drjit", "llvm_global_context_used": False,
+        "partial_init_context_cleanup": True, "mcjit_context_explicit": True,
         "compiled_code_capture_preserved": True, "native_shutdown_preserved": True,
         "llvm": llvm, "wheel_header": wheel_header, "sources": records, "dlls": [item[2] for item in replacements],
         "compiler": compiler.strip(), "generator": generator, "build_type": "Release /MD",
         "enabled_backends": ["LLVM", "CUDA", "OptiX"],
         "helper_sha256": sha(helper), "patch_sha256": sha(build_dir / "coff-layer.patch"),
+        "context_patch_sha256": sha(build_dir / "context-lifetime.patch"), "context_sources": context_sources,
         "build_tool_sha256": sha(Path(__file__)), "log_sha256": sha(log_path),
         "native_runtime_tests_executed": False, "gpu_hardware_render_verified": False,
         "built_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat()}
-    native = package_root / "runtime/native"
+    native = overlay if overlay is not None else package_root / "runtime/native"
     native.mkdir(parents=True, exist_ok=True)
     (native / "DRJIT_WINDOWS.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     shutil.copy2(log_path, native / "DRJIT_WINDOWS_BUILD.log")
@@ -319,8 +431,10 @@ def main():
     parser.add_argument("--package-root", type=Path, required=True)
     parser.add_argument("--build-dir", type=Path, required=True)
     parser.add_argument("--llvm-sdk-dir", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path,
+                        help="Write an application-local overlay and leave the baseline runtime unchanged")
     args = parser.parse_args()
-    print(json.dumps(build_core(args.package_root, args.build_dir, args.llvm_sdk_dir), indent=2))
+    print(json.dumps(build_core(args.package_root, args.build_dir, args.llvm_sdk_dir, output_dir=args.output_dir), indent=2))
 
 
 if __name__ == "__main__":

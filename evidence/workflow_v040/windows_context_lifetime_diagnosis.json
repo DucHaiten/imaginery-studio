@@ -1,0 +1,556 @@
+{
+  "schema_version": 1,
+  "status": "source_remedy_implemented_windows_requalification_pending",
+  "observation": {
+    "python_test_results": [
+      "174 passed, 2 skipped",
+      "174 passed, 2 skipped",
+      "174 passed, 2 skipped"
+    ],
+    "process_returncodes": [
+      3221225477,
+      0,
+      0
+    ],
+    "first_failure_preserved": true,
+    "fault": {
+      "event": "exception",
+      "pid": 6884,
+      "thread": 6344,
+      "code": "0xc0000005",
+      "address": "0x7ff91090f8df",
+      "operation": 0,
+      "referenced_address": "0x1888",
+      "rip": "0x7ff91090f8df",
+      "rsp": "0xa050fef480",
+      "rax": "0x0",
+      "rcx": "0x0",
+      "rdx": "0x7ff914698c50"
+    },
+    "fault_mapping": {
+      "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+      "base": "0x7ff9102c0000",
+      "rva": "0x64f8df"
+    },
+    "memory": {
+      "event": "fault.memory",
+      "pid": 6884,
+      "thread": 6344,
+      "query_bytes": 48,
+      "base": "0x7ff91090f000",
+      "allocation_base": "0x7ff9102c0000",
+      "region_bytes": 37593088,
+      "state": "0x1000",
+      "protection": "0x20",
+      "type": "0x1000000"
+    },
+    "module_counts": [
+      217,
+      216,
+      216
+    ],
+    "cold_only_modules": [
+      "c:\\windows\\system32\\apphelp.dll"
+    ],
+    "warm_only_modules": [],
+    "unwind": [
+      {
+        "index": 0,
+        "address": "0x7ff92baf1ea2",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\native-diagnostic\\fault-trace.dll",
+          "base": "0x7ff92baf0000",
+          "rva": "0x1ea2"
+        }
+      },
+      {
+        "index": 1,
+        "address": "0x7ff94bb7bfc2",
+        "module": {
+          "path": "C:\\Windows\\SYSTEM32\\ntdll.dll",
+          "base": "0x7ff94bb00000",
+          "rva": "0x7bfc2"
+        }
+      },
+      {
+        "index": 2,
+        "address": "0x7ff94bb31732",
+        "module": {
+          "path": "C:\\Windows\\SYSTEM32\\ntdll.dll",
+          "base": "0x7ff94bb00000",
+          "rva": "0x31732"
+        }
+      },
+      {
+        "index": 3,
+        "address": "0x7ff94bba42ce",
+        "module": {
+          "path": "C:\\Windows\\SYSTEM32\\ntdll.dll",
+          "base": "0x7ff94bb00000",
+          "rva": "0xa42ce"
+        }
+      },
+      {
+        "index": 4,
+        "address": "0x7ff91090f8df",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+          "base": "0x7ff9102c0000",
+          "rva": "0x64f8df"
+        }
+      },
+      {
+        "index": 5,
+        "address": "0x7ff91220c646",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+          "base": "0x7ff9102c0000",
+          "rva": "0x1f4c646"
+        }
+      },
+      {
+        "index": 6,
+        "address": "0x7ff9125fe1d2",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+          "base": "0x7ff9102c0000",
+          "rva": "0x233e1d2"
+        }
+      },
+      {
+        "index": 7,
+        "address": "0x7ff912325735",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+          "base": "0x7ff9102c0000",
+          "rva": "0x2065735"
+        }
+      },
+      {
+        "index": 8,
+        "address": "0x7ff9121f13f2",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+          "base": "0x7ff9102c0000",
+          "rva": "0x1f313f2"
+        }
+      },
+      {
+        "index": 9,
+        "address": "0x7ff9121f14e1",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+          "base": "0x7ff9102c0000",
+          "rva": "0x1f314e1"
+        }
+      },
+      {
+        "index": 10,
+        "address": "0x7ff9121f11a1",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+          "base": "0x7ff9102c0000",
+          "rva": "0x1f311a1"
+        }
+      },
+      {
+        "index": 11,
+        "address": "0x7ff9121f0cca",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+          "base": "0x7ff9102c0000",
+          "rva": "0x1f30cca"
+        }
+      },
+      {
+        "index": 12,
+        "address": "0x7ff9121f0d41",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+          "base": "0x7ff9102c0000",
+          "rva": "0x1f30d41"
+        }
+      },
+      {
+        "index": 13,
+        "address": "0x7ff9121f0c23",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+          "base": "0x7ff9102c0000",
+          "rva": "0x1f30c23"
+        }
+      },
+      {
+        "index": 14,
+        "address": "0x7ff9121df1d7",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+          "base": "0x7ff9102c0000",
+          "rva": "0x1f1f1d7"
+        }
+      },
+      {
+        "index": 15,
+        "address": "0x7ff9121de3cd",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+          "base": "0x7ff9102c0000",
+          "rva": "0x1f1e3cd"
+        }
+      },
+      {
+        "index": 16,
+        "address": "0x7ff9121de53d",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\lib\\LLVM-C.dll",
+          "base": "0x7ff9102c0000",
+          "rva": "0x1f1e53d"
+        }
+      },
+      {
+        "index": 17,
+        "address": "0x7ff94bb273c7",
+        "module": {
+          "path": "C:\\Windows\\SYSTEM32\\ntdll.dll",
+          "base": "0x7ff94bb00000",
+          "rva": "0x273c7"
+        }
+      },
+      {
+        "index": 18,
+        "address": "0x7ff94bb6b91a",
+        "module": {
+          "path": "C:\\Windows\\SYSTEM32\\ntdll.dll",
+          "base": "0x7ff94bb00000",
+          "rva": "0x6b91a"
+        }
+      },
+      {
+        "index": 19,
+        "address": "0x7ff94bb6b6cd",
+        "module": {
+          "path": "C:\\Windows\\SYSTEM32\\ntdll.dll",
+          "base": "0x7ff94bb00000",
+          "rva": "0x6b6cd"
+        }
+      },
+      {
+        "index": 20,
+        "address": "0x7ff94a2ddfab",
+        "module": {
+          "path": "C:\\Windows\\System32\\KERNEL32.DLL",
+          "base": "0x7ff94a2c0000",
+          "rva": "0x1dfab"
+        }
+      },
+      {
+        "index": 21,
+        "address": "0x7ff9490e9eec",
+        "module": {
+          "path": "C:\\Windows\\System32\\ucrtbase.dll",
+          "base": "0x7ff9490d0000",
+          "rva": "0x19eec"
+        }
+      },
+      {
+        "index": 22,
+        "address": "0x7ff9490e9fc1",
+        "module": {
+          "path": "C:\\Windows\\System32\\ucrtbase.dll",
+          "base": "0x7ff9490d0000",
+          "rva": "0x19fc1"
+        }
+      },
+      {
+        "index": 23,
+        "address": "0x7ff916fc8c7d",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\cpython\\python312.dll",
+          "base": "0x7ff916e40000",
+          "rva": "0x188c7d"
+        }
+      },
+      {
+        "index": 24,
+        "address": "0x7ff916fc8ac3",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\cpython\\python312.dll",
+          "base": "0x7ff916e40000",
+          "rva": "0x188ac3"
+        }
+      },
+      {
+        "index": 25,
+        "address": "0x7ff916fc8900",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\cpython\\python312.dll",
+          "base": "0x7ff916e40000",
+          "rva": "0x188900"
+        }
+      },
+      {
+        "index": 26,
+        "address": "0x7ff916fc8899",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\cpython\\python312.dll",
+          "base": "0x7ff916e40000",
+          "rva": "0x188899"
+        }
+      },
+      {
+        "index": 27,
+        "address": "0x7ff916fc87ff",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\cpython\\python312.dll",
+          "base": "0x7ff916e40000",
+          "rva": "0x1887ff"
+        }
+      },
+      {
+        "index": 28,
+        "address": "0x7ff916e68ee2",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\cpython\\python312.dll",
+          "base": "0x7ff916e40000",
+          "rva": "0x28ee2"
+        }
+      },
+      {
+        "index": 29,
+        "address": "0x7ff916e68700",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\cpython\\python312.dll",
+          "base": "0x7ff916e40000",
+          "rva": "0x28700"
+        }
+      },
+      {
+        "index": 30,
+        "address": "0x7ff916e686e3",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\cpython\\python312.dll",
+          "base": "0x7ff916e40000",
+          "rva": "0x286e3"
+        }
+      },
+      {
+        "index": 31,
+        "address": "0x7ff6a9331230",
+        "module": {
+          "path": "D:\\a\\imaginery-studio\\imaginery-studio\\build\\windows-studio\\runtime\\cpython\\python.exe",
+          "base": "0x7ff6a9330000",
+          "rva": "0x1230"
+        }
+      },
+      {
+        "index": 32,
+        "address": "0x7ff94a2d4f80",
+        "module": {
+          "path": "C:\\Windows\\System32\\KERNEL32.DLL",
+          "base": "0x7ff94a2c0000",
+          "rva": "0x14f80"
+        }
+      },
+      {
+        "index": 33,
+        "address": "0x7ff94bb7edcb",
+        "module": {
+          "path": "C:\\Windows\\SYSTEM32\\ntdll.dll",
+          "base": "0x7ff94bb00000",
+          "rva": "0x7edcb"
+        }
+      }
+    ],
+    "junit_counts_verified": [
+      {
+        "tests": 176,
+        "passed": 174,
+        "skipped": 2,
+        "failed": 0,
+        "errors": 0
+      },
+      {
+        "tests": 176,
+        "passed": 174,
+        "skipped": 2,
+        "failed": 0,
+        "errors": 0
+      },
+      {
+        "tests": 176,
+        "passed": 174,
+        "skipped": 2,
+        "failed": 0,
+        "errors": 0
+      }
+    ]
+  },
+  "binary_identity": {
+    "file": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/windows_native_shutdown/llvm22/LLVM-C.dll",
+    "bytes": 71933440,
+    "sha256": "5cb0d5c6dbc716c9236e0daf84c592eaaebac8cf093912565b93ad184e68fb41",
+    "official_release": "llvmorg-22.1.0",
+    "matches_ci_binary": true,
+    "ci_pe_report_sha256": "8e63ee8979c93ebcbe88184b2dfa4bf13450e43d3469dfadd6b482150d44e3fa",
+    "preferred_image_base": "0x180000000"
+  },
+  "verified_findings": [
+    "Faulting code is still committed/executable in the exact pinned LLVM-C.dll, not an unmapped callback.",
+    "RVA 0x64f8df is mov rax, [rax+0x1888] in rpmalloc _rpmalloc_heap_global_finalize; rax is zero.",
+    "Offset 0x1888 is heap_t.next_heap. The code searches the 47-bucket _memory_heaps chain for the heap being finalized, but the list pointer is null.",
+    "The unwind includes LLVMContext destruction at RVA 0x2065720 and LLVMContextImpl destruction/deallocation.",
+    "LLVMGetGlobalContext registers destructor RVA 0x665620, which loads the static context object RVA 0x4563520 and jumps to destructor RVA 0x2065720.",
+    "Pinned LLVM Core.cpp creates an ordinary function-static GlobalContext; LLVMShutdown only calls llvm_shutdown and does not dispose this object.",
+    "Pinned Dr.Jit instantiates that static context and only nulls its borrowed pointer at shutdown. Its MCJIT empty module constructor also implicitly uses the global context.",
+    "Pinned rpmalloc registers process-detach finalization through its TLS callback; the observed late destructor frees into allocator finalization state."
+  ],
+  "inference": {
+    "supported_mechanism": "LLVM's late CRT-static context destruction interacts with rpmalloc teardown; a context allocation is freed after its heap is no longer reachable in the expected bucket chain.",
+    "not_directly_instrumented": "The exact earlier operation that removed this particular heap was not logged. No full memory dump or allocator-operation trace was captured.",
+    "cold_warm_interpretation": "Cold compilation exercises LLVM IR/context allocations that warm code-cache loading can bypass; warm success is not accepted as cold-process qualification."
+  },
+  "remedy": {
+    "file": "tools/build_drjit_windows.py",
+    "sha256": "7c298b685c388ca0886e76fdb95b162b01e71b5638170050e23bf82cea771ddf",
+    "core_commit": "3b96411288b9938889045308654ba37d4ef24b71",
+    "actions": [
+      "Create a Dr.Jit-owned LLVMContext before backend resources.",
+      "Use LLVMModuleCreateWithNameInContext for MCJIT fallback modules.",
+      "Destroy ORCv2 and MCJIT modules/engines before LLVMContextDispose.",
+      "Dispose the context before clearing LLVM API pointers or calling FreeLibrary.",
+      "Clean owned resources on partial initialization failures and stop after no-ISA failure.",
+      "Build an application-local native overlay, leaving baseline runtime DLLs intact.",
+      "Require exact upstream blob identities, pinned SDK identity and unchanged DLL exports."
+    ],
+    "llvm_dll_modified": false,
+    "binary_hooks_used": false,
+    "forced_exit_used": false,
+    "shared_runtime_architecture_preserved": true,
+    "context_patch_sha256": "946aeca92f584b111003ce92065ac20687f91e8e7ff2eb36ee903916f2d657be"
+  },
+  "local_verification": {
+    "source_and_overlay": {
+      "status": "passed",
+      "scope": "Pinned source transforms and mocked build/real overlay file writes",
+      "windows_runtime_qualified": false,
+      "source_guards": [
+        {
+          "path": "src/llvm_api.h",
+          "upstream_blob": "71ee94529d1df838fa3d86b9b6a3d85b03834590",
+          "guard_rejected_changed_source": true
+        },
+        {
+          "path": "src/llvm_api.cpp",
+          "upstream_blob": "090100bb9b261ec37d280248acc15ee832367398",
+          "guard_rejected_changed_source": true
+        },
+        {
+          "path": "src/llvm_core.cpp",
+          "upstream_blob": "ef2c6ade584e71c513ab763ea06ba659f9a2393b",
+          "guard_rejected_changed_source": true
+        },
+        {
+          "path": "src/llvm_mcjit.cpp",
+          "upstream_blob": "b6680a6991eb0d9e47459f5cc746c0db0bbae894",
+          "guard_rejected_changed_source": true
+        }
+      ],
+      "baseline_files_unchanged": 5,
+      "runtime_output_rejected": true,
+      "separate_source_checkout_overlay_verified": true,
+      "overlay_file_count": 17,
+      "builder_sha256": "7c298b685c388ca0886e76fdb95b162b01e71b5638170050e23bf82cea771ddf",
+      "context_patch_sha256": "946aeca92f584b111003ce92065ac20687f91e8e7ff2eb36ee903916f2d657be"
+    },
+    "syntax": {
+      "scope": "Linux C++ syntax check of patched private context sources, not Windows runtime qualification",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "-DDRJIT_DYNAMIC_LLVM=1",
+        "-DDRJIT_DYNAMIC_CUDA=1",
+        "-DDRJIT_ENABLE_CUDA=1",
+        "-DDRJIT_ENABLE_OPTIX=1",
+        "-DDRJIT_BUILD=1",
+        "-I/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/windows_native_shutdown/syntax-core/include",
+        "-I/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/windows_native_shutdown/syntax-core/src",
+        "-I/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/windows_native_shutdown/syntax-core/ext/robin_map/include",
+        "-I/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/runtime_env/lib/python3.12/site-packages/drjit/include",
+        "-I/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/windows_native_shutdown/syntax-core/ext/lz4",
+        "-I/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/windows_native_shutdown/syntax-core"
+      ],
+      "results": [
+        {
+          "file": "llvm_core.cpp",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "file": "llvm_api.cpp",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "file": "llvm_mcjit.cpp",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    "scope": "Local checks qualify source transforms and build wiring only; actual Windows clean exit must be rerun."
+  },
+  "sources": [
+    {
+      "file": "upstream/LLVM-Core.cpp",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.0/llvm/lib/IR/Core.cpp",
+      "sha256": "a744ef5c418e139b955510247e0170a928063455c36659c1be6b8fb0a94731a0"
+    },
+    {
+      "file": "upstream/rpmalloc.c",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.0/llvm/lib/Support/rpmalloc/rpmalloc.c",
+      "sha256": "9621630a6b375b7cd12d041f0e68ad09b492033ff0a42019941e031ecc0e087f"
+    },
+    {
+      "file": "drjit-core/src/llvm_core.cpp",
+      "url": "https://github.com/mitsuba-renderer/drjit-core/blob/3b96411288b9938889045308654ba37d4ef24b71/src/llvm_core.cpp",
+      "sha256": "53838d7ae2c953076ee8c47973602b993a9472f012cccfe3cd9055f687d48d63"
+    },
+    {
+      "file": "drjit-core/src/llvm_mcjit.cpp",
+      "url": "https://github.com/mitsuba-renderer/drjit-core/blob/3b96411288b9938889045308654ba37d4ef24b71/src/llvm_mcjit.cpp",
+      "sha256": "a7a63919bc36dc8649c35407be99ae5d22d9aea291d2abd97d979da719a522d1"
+    },
+    {
+      "file": "drjit-core/src/llvm_api.cpp",
+      "url": "https://github.com/mitsuba-renderer/drjit-core/blob/3b96411288b9938889045308654ba37d4ef24b71/src/llvm_api.cpp",
+      "sha256": "cf5974070fe17dca931b9dcd37257efd6bf0ded6cd79ebc40a2f7b2025b75ec2"
+    },
+    {
+      "file": "drjit-core/src/llvm_api.h",
+      "url": "https://github.com/mitsuba-renderer/drjit-core/blob/3b96411288b9938889045308654ba37d4ef24b71/src/llvm_api.h",
+      "sha256": "6207a8f70c5ea17b818defd8efa17fa25f51420280418804715296b95bf8420d"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/windows-ci-second/extracted/build/application-validation/connected-workflow-tests.native.jsonl",
+      "sha256": "db830a40513662eb649a0440c410646264cb232556b03211258198335f4b36c4"
+    },
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/windows-ci-second/extracted/build/application-validation/connected-workflow-tests-2.native.jsonl",
+      "sha256": "834311d956c378d603f9c447236fd49d0cbe465cd83c7961609668dd8857dc35"
+    },
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/windows-ci-second/extracted/build/application-validation/connected-workflow-tests-3.native.jsonl",
+      "sha256": "888129df59e4ec4d72e39b631376f0b39b1df2df5facb60f47f0bc0d2b9331f5"
+    },
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/windows_native_shutdown/context-fault-disassembly.json",
+      "sha256": "7eedd9c3d61d254857e1ef3d6de886371fe2b3de2be4adb5ebfd67ab0a045584"
+    }
+  ]
+}

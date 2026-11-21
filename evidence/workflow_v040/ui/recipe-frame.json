@@ -1,0 +1,237 @@
+{
+  "status": "completed",
+  "revision": 2,
+  "source_id": "project_c3892daa6dce",
+  "snapshot_sha256": "32b551dcb4b83ad89ad677f2bae19b0777936219f377d281b921984f65571ee8",
+  "camera": {
+    "position": [
+      1.6,
+      -2.4,
+      1.2
+    ],
+    "target": [
+      0,
+      0,
+      0.3
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 48,
+    "near_clip": 0.02,
+    "far_clip": 1000,
+    "aperture_radius": 0,
+    "focus_distance": 10,
+    "exposure": 0,
+    "profile": "neutral",
+    "distortion": 0,
+    "chromatic_aberration": 0,
+    "grain": 0,
+    "shutter": 0
+  },
+  "display_profile": {
+    "distortion": 0.0,
+    "chromatic_aberration": 0.0,
+    "grain": 0.0,
+    "vignette": 0.0,
+    "contrast": 1.0,
+    "name": "neutral",
+    "exposure_ev": 0.0,
+    "view_transform": "fixed ACES fitted RGB curve then sRGB OETF",
+    "auto_exposure": false,
+    "lens_crop_scale": 1,
+    "lens_edge_policy": "inscribed lens crop; no stretched edge pixels"
+  },
+  "dimensions": [
+    320,
+    180
+  ],
+  "width": 320,
+  "height": 180,
+  "settings": {
+    "width": 320,
+    "height": 180,
+    "spp": 8,
+    "seed": 1,
+    "max_depth": 12,
+    "integrator": "path",
+    "denoise": true,
+    "batch_spp": 4,
+    "tile_size": 512,
+    "aov": true,
+    "release_native_before_postprocess": "auto",
+    "backend": "auto",
+    "device": "auto"
+  },
+  "paths": {
+    "snapshot": "/tmp/imaginery-ui-recipe-hg1mnr3g/project/renders/render_3abaa4683a89/snapshot.json",
+    "metadata": "/tmp/imaginery-ui-recipe-hg1mnr3g/project/renders/render_3abaa4683a89/frame.json",
+    "preview": "/tmp/imaginery-ui-recipe-hg1mnr3g/project/renders/render_3abaa4683a89/preview.png",
+    "progress": "/tmp/imaginery-ui-recipe-hg1mnr3g/project/renders/render_3abaa4683a89/progress.json",
+    "linear_exr": "/tmp/imaginery-ui-recipe-hg1mnr3g/project/renders/render_3abaa4683a89/linear.exr",
+    "png": "/tmp/imaginery-ui-recipe-hg1mnr3g/project/renders/render_3abaa4683a89/frame.png",
+    "denoised_exr": "/tmp/imaginery-ui-recipe-hg1mnr3g/project/renders/render_3abaa4683a89/denoised.exr",
+    "raw_png": "/tmp/imaginery-ui-recipe-hg1mnr3g/project/renders/render_3abaa4683a89/raw.png",
+    "aov_exr": "/tmp/imaginery-ui-recipe-hg1mnr3g/project/renders/render_3abaa4683a89/aovs.exr"
+  },
+  "renderer": {
+    "name": "Mitsuba",
+    "version": "3.9.1",
+    "drjit_version": "1.5.0",
+    "implementation_sha256": "94ec394940f64419acc8521149a83575153eeb01d7120e1d29ee6dd08df2ea03",
+    "native_core_identity": null,
+    "variant": "llvm_ad_rgb",
+    "device": "CPU · Mitsuba LLVM/Embree",
+    "backend": "mitsuba",
+    "device_type": "cpu",
+    "device_selection": {
+      "id": "mitsuba:cpu",
+      "backend": "mitsuba",
+      "device": "cpu",
+      "device_type": "cpu",
+      "device_index": null,
+      "variant": "llvm_ad_rgb",
+      "label": "CPU · Mitsuba LLVM/Embree",
+      "name": "x86_64",
+      "vendor": "CPU",
+      "available": true,
+      "hardware_render_verified": true,
+      "requested_backend": "auto",
+      "requested_device": "auto",
+      "automatic_cpu_selection": true,
+      "required_features": [],
+      "feature_rejections": []
+    },
+    "native_curve_backend": null,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "thread_count": 2
+  },
+  "scene_audit": {
+    "materials": {
+      "recipe_metal": {
+        "source_type": "principled",
+        "source_id": "recipe_metal",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      }
+    },
+    "shapes": {
+      "[\"recipe_box\",null]": {
+        "entity_id": "recipe_box",
+        "part_id": null,
+        "material_id": "recipe_metal",
+        "source_path": "/tmp/imaginery-ui-recipe-hg1mnr3g/project/renders/render_3abaa4683a89/compiled-input/files/790f8994a7e15ed9d6f1/ade1da7d98e207c7-rounded-2230e350641156eb.ply",
+        "native_type": "ply"
+      }
+    },
+    "lights": {},
+    "coordinate_system": "metres, right handed, Z up",
+    "rotation_order": "local X then Y then Z, degrees",
+    "camera_fov_axis": "vertical",
+    "integrator_selection": {
+      "requested": "path",
+      "native": "path",
+      "has_participating_media": false,
+      "reason": "surface path transport is physically equivalent when no participating medium exists"
+    },
+    "unused_source_materials_not_loaded": [
+      "default"
+    ],
+    "directional_emitters": [],
+    "shape_index_mapping": [
+      {
+        "index": 1,
+        "native_id": "[\"recipe_box\",null]"
+      }
+    ],
+    "shape_index_warning": "AOV indices may mix under partial pixel coverage; exact selection uses a native camera ray and source IDs.",
+    "unique_native_bitmap_objects": 0,
+    "scene_cache": {
+      "hit": false,
+      "content_sha256": "ba2a8e270ae965179b58b59bd53c9f4a5b9529028c5273932f95c598a453b3fd",
+      "camera_pose_updated": true,
+      "key_excludes": "camera pose, display controls, source revision, sampling count and random seed",
+      "asset_validation": "resolved path, byte size and modification timestamp"
+    }
+  },
+  "color": {
+    "raw_exr": "linear RGB scene radiance, no exposure or lens effects",
+    "png": "fixed camera exposure + ACES fitted + sRGB + selected display profile"
+  },
+  "motion_blur": {
+    "applied": false,
+    "shutter_seconds_requested": 0,
+    "method": "instantaneous source snapshot; timeline motion blur requires external temporal supersampling"
+  },
+  "memory": {
+    "released_before_postprocess": false,
+    "release_native_before_postprocess_policy": "auto",
+    "automatic_release_pixel_threshold": 8000000,
+    "peak_rss_bytes": 358977536,
+    "scope": "this native worker process"
+  },
+  "sampling": {
+    "requested_spp": 8,
+    "max_wavefront_samples_per_batch": 1048576,
+    "tile_size": 512,
+    "complete_pixel_samples": 460800,
+    "tile_mapping": "opaque tile coordinates delegated to the unchanged native full-frame camera; no upscaling",
+    "native_batches": 2
+  },
+  "timing": {
+    "build_seconds": 0.019248560987762176,
+    "render_seconds_synchronized": 0.0440622589958366,
+    "total_seconds": 0.23681016999762505
+  },
+  "denoise": {
+    "algorithm": "Intel Open Image Denoise RT",
+    "binding_version": "2.5.1.0",
+    "device": "CPU",
+    "hdr": true,
+    "quality": "high",
+    "clean_aux": false,
+    "auxiliary": [
+      "albedo",
+      "normal"
+    ],
+    "raw_linear_unchanged": true,
+    "seconds_synchronized": 0.05351860000519082,
+    "nature": "learned denoising postprocess; raw Monte Carlo radiance remains a separate file"
+  },
+  "aov": {
+    "channels": [
+      "radiance.R",
+      "radiance.G",
+      "radiance.B",
+      "depth.T",
+      "normal.X",
+      "normal.Y",
+      "normal.Z",
+      "shape.I",
+      "primitive.I",
+      "albedo.R",
+      "albedo.G",
+      "albedo.B"
+    ],
+    "space": "unwarped native camera, source metres",
+    "index_semantics": "sample-averaged native indices; use pick for stable geometric identity",
+    "background_depth_sentinel": 0,
+    "sampled_surface_present": "shape.I > 0"
+  },
+  "finite": true,
+  "mean_linear_rgb": [
+    0.23623481392860413,
+    0.29608914256095886,
+    0.38007259368896484
+  ]
+}

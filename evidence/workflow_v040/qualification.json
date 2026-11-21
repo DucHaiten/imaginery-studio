@@ -3,18 +3,18 @@
   "status": "passed_for_declared_local_scope",
   "application_version": "0.4.0",
   "git_base_commit": "a061dc40401ae7821f1b6d064e914cd522fc291b",
-  "created_utc": "2026-11-21T04:42:50.361651+00:00",
-  "command": "PYTHONPATH=app QT_QPA_PLATFORM=offscreen IMAGINERY_RENDER_THREADS=2 IMAGINERY_UI_EVIDENCE=<evidence>/ui-qualified <runtime-python> -m pytest tests -q --tb=short --deselect=tests/test_ui.py::NativeStudioUITests::test_imported_source_mesh_transform_and_offline_pbr_picker --junitxml=<evidence>/qualification.xml",
+  "created_utc": "2026-11-21T05:13:41.570278+00:00",
+  "command": "PYTHONPATH=app QT_QPA_PLATFORM=offscreen IMAGINERY_RENDER_THREADS=2 IMAGINERY_UI_EVIDENCE=<evidence>/ui-native-final <runtime-python> -m pytest tests -q --tb=short --deselect=tests/test_ui.py::NativeStudioUITests::test_imported_source_mesh_transform_and_offline_pbr_picker --junitxml=<evidence>/qualification-native.xml",
   "pytest": {
-    "passed": 244,
+    "passed": 262,
     "failed": 0,
     "errors": 0,
     "skipped": 5,
     "deselected": 1,
     "subtests_passed": 8,
-    "elapsed_seconds": 97.11,
+    "elapsed_seconds": 94.75,
     "exit_code": 0,
-    "junit_total_including_subtests": 257
+    "junit_total_including_subtests": 275
   },
   "skips": [
     {
@@ -71,21 +71,10 @@
   "source_identity": {
     "before_manifest": "qualification_source_before.json",
     "after_manifest": "qualification_source_after.json",
-    "files": 124,
+    "files": 118,
+    "all_recorded_source_files_unchanged_after_tests": true,
     "app_and_test_files_unchanged_after_tests": true,
-    "changes_to_non_executed_ci_harness": [
-      {
-        "path": ".github/workflows/application-update.yml",
-        "before_sha256": "c1b0dc9620f3dc73640f0cd2eba35ecff59b944771cf1f6bc0236bfc95af032a",
-        "after_sha256": "76fd9e2589eccd4ab7ecdbcf952b91e2959438580f7f5357d1e0e2c8ca31f3cf"
-      },
-      {
-        "path": "tools/run_application_update_checks.py",
-        "before_sha256": "6431991a36f2cdda3e124aab494f3db546c889bbde00294f543295571c17e19a",
-        "after_sha256": "ad297f575c49bb34848aa1638e85ff909d2ca214d7dda8129337dd87b215229d"
-      }
-    ],
-    "scope": "The local pytest command does not invoke the Windows CI runner or workflow. These two harness files were extended after source identity capture and are validated separately by control-flow probes and the next actual Windows CI run. Application modules, tests, native verifier and package/installer source were unchanged."
+    "scope": "Python, native source and CI source byte identities were unchanged for this exact local run. This Linux run does not execute the Windows DLL build/loader or Windows CI harness."
   },
   "integration_corrections_after_review": [
     {
@@ -108,6 +97,13 @@
       "regression_cases_added": 5,
       "scoped_local_passed": 33,
       "full_local_after_fix_passed": 244
+    },
+    {
+      "issue": "Cold Windows process fault in LLVM global-context destruction after all assertions pass",
+      "evidence": "windows_context_lifetime_diagnosis.json",
+      "change": "Owned LLVM context in pinned Dr.Jit core, app-local verified preload, effective implementation fingerprints, and explicit five-process cold/warm native gate.",
+      "new_local_binding_and_provenance_cases": 18,
+      "windows_native_fix_qualified_by_this_local_run": false
     }
   ],
   "qualification_boundaries": [
@@ -142,6 +138,19 @@
     },
     "first_process_exit_code": 3221225477,
     "first_failure_preserved": true,
-    "next_run": "Pending source publication; three connected fresh processes with native fault traces and unchanged failure gate."
+    "next_run": "Owned LLVM context source patch and verified app-local DLL overlay await native Windows CI: five connected processes with three independent cold caches, two warm processes, unchanged five baseline process gate.",
+    "second_run": "https://github.com/DucHaiten/imaginery-studio/actions/runs/44867487848",
+    "second_commit": "14d6a8eccf035a63971076db196701fa89fcf10b",
+    "second_status": "failed",
+    "second_assertion_results_per_process": {
+      "passed": 174,
+      "failed": 0,
+      "skipped": 2
+    },
+    "second_process_exit_codes": [
+      3221225477,
+      0,
+      0
+    ]
   }
 }

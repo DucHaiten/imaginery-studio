@@ -1243,6 +1243,8 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
         return render_luxcore(snapshot, project_dir, output_dir, s,
                               cancel_path=cancel_path, progress=_PROGRESS)
     mi, dr = _runtime(selection)
+    from .runtime_paths import native_core_identity
+    core_identity = native_core_identity()
     from PIL import Image
     output_dir = Path(output_dir).resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -1271,6 +1273,7 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
               "dimensions": [s["width"], s["height"]], "width": s["width"], "height": s["height"],
               "settings": s, "paths": paths, "renderer": {"name": "Mitsuba", "version": mi.__version__,
               "drjit_version": dr.__version__, "implementation_sha256": _IMPLEMENTATION_SHA256,
+              "native_core_identity": core_identity,
               "variant": mi.variant(), "device": selection["label"],
               "backend": "mitsuba", "device_type": selection["device_type"],
               "device_selection": selection,

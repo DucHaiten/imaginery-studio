@@ -165,6 +165,10 @@ def validate_base(root, manifest):
                 "validated_runtime_pins": expected,
                 "curve_manifest_sha256": sha256(curve_path), "curve_binary_sha256": sha256(binary)}
     if windows:
+        overlay = manifest.get("application_native_core")
+        if (not isinstance(overlay, dict) or overlay.get("installation_mode") != "application_overlay" or
+                overlay.get("llvm_context_ownership") != "drjit" or overlay.get("llvm_global_context_used") is not False):
+            raise RuntimeError("This Windows update requires its application-owned LLVM context core")
         build_path = root / "runtime/WINDOWS_BUILD.json"
         build = json.loads(build_path.read_text(encoding="utf-8"))
         if build.get("version") != "0.2.0" or build.get("hardware_validation", {}).get("windows_cpu") != "passed":
@@ -178,6 +182,14 @@ def validate_base(root, manifest):
             dll = safe_path(root, "runtime/python/drjit/" + entry["name"], payload=False)
             if sha256(dll) != entry["sha256"]:
                 raise RuntimeError("Existing Windows Dr.Jit identity mismatch: " + entry["name"])
+        if sha256(llvm) != overlay["llvm"]["dll_sha256"]:
+            raise RuntimeError("Application native overlay requires a different LLVM baseline")
+        for entry in overlay["dlls"]:
+            if entry.get("name") not in {"drjit-core.dll", "nanothread.dll"}:
+                raise RuntimeError("Unexpected application native overlay DLL")
+            dll = root / "runtime/python/drjit" / entry["name"]
+            if sha256(dll) != entry["original_sha256"]:
+                raise RuntimeError("Application native overlay requires a different baseline core: " + entry["name"])
         identity.update(windows_build_sha256=sha256(build_path), drjit_manifest_sha256=sha256(drjit_path),
                         baseline_runtime_source_commit=build.get("source_commit"))
     return identity
@@ -204,6 +216,14 @@ def validate_package(package):
     application = json.loads((package / "payload/APPLICATION_RELEASE.json").read_text(encoding="utf-8"))
     if application.get("application_version") != manifest["version"] or application.get("source_commit") != manifest.get("source_commit"):
         raise RuntimeError("Payload release identity does not match the update manifest")
+    if (application.get("application_payload_sha256") != manifest.get("application_payload_sha256") or
+            application.get("application_native_core") != manifest.get("application_native_core")):
+        raise RuntimeError("Payload implementation identity does not match the update manifest")
+    overlay = manifest.get("application_native_core")
+    if overlay:
+        native_path = safe_path(package / "payload", overlay["manifest_path"])
+        if sha256(native_path) != overlay["manifest_sha256"]:
+            raise RuntimeError("Application native core receipt does not match its payload identity")
     return manifest
 
 

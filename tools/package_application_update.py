@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -31,12 +32,33 @@ def runtime_dependencies_by_platform(dependencies):
     return {"Windows": dict(dependencies), "Linux": dict(dependencies, pycparser="3.0")}
 
 
-def build(source, output, source_commit=None):
+def application_native_core(source):
+    # Read the same pure manifest validator without importing the application
+    # package or loading its backend in this packaging process.
+    specification = importlib.util.spec_from_file_location("_imaginery_package_runtime_paths", source / "app/imaginery/runtime_paths.py")
+    module = importlib.util.module_from_spec(specification)
+    specification.loader.exec_module(module)
+    native = module.windows_native_overlay_manifest(source)
+    if native is None:
+        return None
+    relative = "app/imaginery/_native/windows/DRJIT_WINDOWS.json"
+    return {"installation_mode": "application_overlay", "manifest_path": relative,
+            "manifest_sha256": sha256(source / relative), "rebuilt": True,
+            "core_commit": native["core_commit"], "llvm": native["llvm"],
+            "llvm_context_ownership": native["llvm_context_ownership"],
+            "llvm_global_context_used": native["llvm_global_context_used"],
+            "dlls": native["dlls"]}
+
+
+def build(source, output, source_commit=None, *, require_windows_native=False):
     from install_application_update import ALLOWED_ROOT, safe_path, app_version
     if app_version(source) != VERSION:
         raise RuntimeError("Application source must declare v" + VERSION + " before packaging")
     if source_commit is not None and not re.fullmatch(r"[0-9a-f]{40}", source_commit):
         raise ValueError("Source commit must be a full 40-character Git SHA")
+    native = application_native_core(source)
+    if require_windows_native and native is None:
+        raise RuntimeError("The Windows application update requires its verified owned-context native overlay")
     dependencies = {}
     for line in (source / "requirements-runtime.txt").read_text(encoding="utf-8").splitlines():
         line = line.strip()
@@ -76,8 +98,10 @@ def build(source, output, source_commit=None):
     application = {"schema_version": 1, "application_version": VERSION, "source_commit": source_commit,
                    "application_payload_sha256": code_hash,
                    "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                   "runtime_baseline": "0.2.0", "runtime_rebuilt": False, "runtime_files_replaced": 0,
-                   "platforms": ["Windows x64", "Linux x86_64"],
+                   "runtime_baseline": "0.2.0", "baseline_runtime_rebuilt": False,
+                   "runtime_rebuilt": native is not None, "runtime_files_replaced": 0,
+                   "application_native_core": native,
+                   "platforms": ["Windows x64", "Linux x86_64"] if native else ["Linux x86_64"],
                    "renderer_backends_preserved": ["mitsuba_cpu", "mitsuba_cuda", "luxcore_cpu", "luxcore_opencl"],
                    "runtime_build_record": "Existing runtime/WINDOWS_BUILD.json or Linux runtime manifests remain the baseline record.",
                    "gpu_hardware_revalidated_by_this_package": False,
@@ -90,6 +114,7 @@ def build(source, output, source_commit=None):
                 "source_commit": source_commit, "application_payload_sha256": code_hash,
                 "compatible_application_versions": ["0.2.0", "0.3.0", "0.4.0"],
                 "runtime_baseline": "0.2.0", "runtime_dependencies": dependencies,
+                "application_native_core": native,
                 "runtime_dependencies_by_platform": runtime_dependencies_by_platform(dependencies),
                 "runtime_files_replaced": 0, "project_and_asset_files_replaced": 0,
                 "files": files}
@@ -120,6 +145,7 @@ def build(source, output, source_commit=None):
               "archive_sha256": digest, "stage": str(stage), "payload_files": len(files),
               "payload_bytes": sum(item["bytes"] for item in files), "application_payload_sha256": code_hash,
               "zip_crc_verified": True, "payload_hashes_verified": True, "source_unchanged": True,
+              "application_native_core": native,
               "runtime_files_replaced": 0, "project_and_asset_files_replaced": 0}
     (output / "APPLICATION_UPDATE_PACKAGE.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
@@ -130,8 +156,10 @@ def main():
     parser.add_argument("--source-root", type=Path, default=ROOT)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--source-commit", default=os.environ.get("GITHUB_SHA"))
+    parser.add_argument("--require-windows-native", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(build(args.source_root.resolve(), args.output_dir.resolve(), args.source_commit), indent=2))
+    print(json.dumps(build(args.source_root.resolve(), args.output_dir.resolve(), args.source_commit,
+                           require_windows_native=args.require_windows_native), indent=2))
 
 
 if __name__ == "__main__":

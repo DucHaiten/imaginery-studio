@@ -3,7 +3,7 @@
   "base_commit": "a061dc40401ae7821f1b6d064e914cd522fc291b",
   "target_version": "0.4.0",
   "source_plan": "../studio_upgrade_20261121/deliverables/implementation_plan.json",
-  "status": "local_requalified_after_windows_fixes_remote_revalidation_pending",
+  "status": "local_262_passes_native_windows_qualification_pending",
   "steps": [
     {
       "id": "I01",
@@ -86,8 +86,17 @@
     "No final acceptance from self-written manual PASS",
     "Preserve renderer/R2 and existing Windows/device paths",
     "All48audit dispositions linked to actual evidence or explicit remaining work; unimplemented841units not silently closed",
-    "No publish/merge until implementation and verification complete"
+    "No release or merge until implementation and verification complete; source branch and draft PR remain reviewable."
   ],
   "qualification": "evidence/workflow_v040/qualification.json",
-  "remaining_gate": "Run patched source through preserved-runtime Windows checks including three connected processes; retain tested update and reviewable code."
+  "remaining_gate": "Qualify the exact application-owned native core on preserved Windows runtime files: five baseline processes, five connected processes including three independent empty kernel caches; then verify and retain the tested installer artifact.",
+  "native_lifecycle_remediation": {
+    "reason": "Actual Windows connected tests passed assertions but first cold process failed during LLVM global-context destruction.",
+    "evidence": [
+      "windows_shutdown_second_ci.json",
+      "windows_context_lifetime_diagnosis.json"
+    ],
+    "implementation": "Pinned Dr.Jit source owns and disposes LLVM context; application overlay preloads one verified core; baseline runtime files are unchanged.",
+    "validation": "Three distinct cold caches and two warm processes plus existing five-process R2 gate; no exit suppression or warm-cache replacement."
+  }
 }

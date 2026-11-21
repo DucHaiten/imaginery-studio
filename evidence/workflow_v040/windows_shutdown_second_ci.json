@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "status": "failed_not_release_qualification",
+  "source_commit": "14d6a8eccf035a63971076db196701fa89fcf10b",
+  "ci_run_id": 44867487848,
+  "ci_url": "https://github.com/DucHaiten/imaginery-studio/actions/runs/44867487848",
+  "artifact_id": 14692767595,
+  "artifact_sha256": "54d93ed1873461696d805d619df4b001b5415ce7eb27799a56b2c4d2c9affb6e",
+  "validation_sha256": "d3506622e1b8b3943122501de347b238ebbdfb30c820685d8a1d61d453cc19e2",
+  "connected_attempts": [
+    {
+      "attempt": 1,
+      "pytest_counts": {
+        "tests": 176,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 2
+      },
+      "exit_code": 3221225477,
+      "exit_hex": "0xc0000005",
+      "status": "failed",
+      "parent_lifecycle_markers": {
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      "native_exception_capture": {
+        "scope": "CI-only read-only native callback installed after pytest returns and before explicit native release; no exit override, recovery or exception handling",
+        "tracer_sha256": "aa99228933c0c087de3b5a798cf5d83c7f69f8f5f6f07f5cfebd593d51236239",
+        "native_trace": "connected-workflow-tests.native.jsonl",
+        "installed": true,
+        "module_snapshots": 217,
+        "exceptions": [
+          {
+            "event": "exception",
+            "pid": 6884,
+            "thread": 6344,
+            "code": "0xc0000005",
+            "address": "0x7ff91090f8df",
+            "operation": 0,
+            "referenced_address": "0x1888",
+            "rip": "0x7ff91090f8df",
+            "rsp": "0xa050fef480",
+            "rax": "0x0",
+            "rcx": "0x0",
+            "rdx": "0x7ff914698c50"
+          }
+        ],
+        "malformed_lines": []
+      }
+    },
+    {
+      "attempt": 2,
+      "pytest_counts": {
+        "tests": 176,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 2
+      },
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "status": "passed",
+      "parent_lifecycle_markers": {
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      "native_exception_capture": {
+        "scope": "CI-only read-only native callback installed after pytest returns and before explicit native release; no exit override, recovery or exception handling",
+        "tracer_sha256": "aa99228933c0c087de3b5a798cf5d83c7f69f8f5f6f07f5cfebd593d51236239",
+        "native_trace": "connected-workflow-tests-2.native.jsonl",
+        "installed": true,
+        "module_snapshots": 216,
+        "exceptions": [],
+        "malformed_lines": []
+      }
+    },
+    {
+      "attempt": 3,
+      "pytest_counts": {
+        "tests": 176,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 2
+      },
+      "exit_code": 0,
+      "exit_hex": "0x0",
+      "status": "passed",
+      "parent_lifecycle_markers": {
+        "explicit_release_before_atexit": true,
+        "atexit_completed": true,
+        "last_bootstrap_atexit_completed": true
+      },
+      "native_exception_capture": {
+        "scope": "CI-only read-only native callback installed after pytest returns and before explicit native release; no exit override, recovery or exception handling",
+        "tracer_sha256": "aa99228933c0c087de3b5a798cf5d83c7f69f8f5f6f07f5cfebd593d51236239",
+        "native_trace": "connected-workflow-tests-3.native.jsonl",
+        "installed": true,
+        "module_snapshots": 216,
+        "exceptions": [],
+        "malformed_lines": []
+      }
+    }
+  ],
+  "observed_fault": {
+    "module": "LLVM-C.dll",
+    "module_sha256": "5cb0d5c6dbc716c9236e0daf84c592eaaebac8cf093912565b93ad184e68fb41",
+    "instruction_rva": "0x64f8df",
+    "operation": "read",
+    "referenced_address": "0x1888",
+    "mapping_state": "MEM_COMMIT",
+    "mapping_protection": "PAGE_EXECUTE_READ",
+    "observed_phase": "after parent bootstrap.atexit.last, in native process shutdown",
+    "difference_from_v030_fault": "The earlier LLVM+0x64f2c0 execute fault was MEM_FREE; this mapping remains present."
+  },
+  "baseline_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "runtime_before": {
+    "status": "unchanged",
+    "files": 7228,
+    "baseline_source_commit": "7b748b1a653c41fc7c723fde4602f3a6eecd279d"
+  },
+  "runtime_after": {
+    "status": "unchanged",
+    "files": 7228,
+    "baseline_source_commit": "7b748b1a653c41fc7c723fde4602f3a6eecd279d"
+  },
+  "inference_not_yet_fix": "The observed cold-versus-warm difference and mapped LLVM null read require native allocator or global-state lifetime diagnosis. No cause is assigned to FCL, Qt, or scene cache from this trace alone.",
+  "publication_decision": "Do not deliver this installer as qualified; retain first failure even though subsequent processes pass."
+}
