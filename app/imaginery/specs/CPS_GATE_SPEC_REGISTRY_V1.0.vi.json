@@ -1,0 +1,1613 @@
+{
+  "registry_id": "CPS-GATE-SPEC-REGISTRY-V1.0",
+  "version": "1.0",
+  "canonical_bundle_id": "CPS-V1.0-LOCKED-2026-08-08",
+  "status": "V1_0_CANONICAL_LOCKED",
+  "gate_count": 25,
+  "gates": [
+    {
+      "gate_id": "GATE-ACTIVATION",
+      "title": "Kích hoạt CPS",
+      "requirement_ids": [
+        "D-P013"
+      ],
+      "scope": [
+        "SKILL",
+        "ENGINE"
+      ],
+      "inputs": [
+        "UserUtterance",
+        "ActiveCreativeSession",
+        "ActivationPolicy"
+      ],
+      "preconditions": [
+        "Input available"
+      ],
+      "pass_condition": [
+        "Explicit CPS request, active CreativeSession, or at least one enumerated creative-intent trigger and no explicit disable"
+      ],
+      "fail_condition": [
+        "Explicit disable, or task is factual/translation/faithful-summary/fixed-format with no request for new direction"
+      ],
+      "undetermined_condition": [
+        "Signals conflict or task class cannot be determined within one classification pass"
+      ],
+      "error_condition": [
+        "Input unavailable or policy schema invalid"
+      ],
+      "budget": {
+        "max_model_turns": 1,
+        "timeout_seconds": 30
+      },
+      "checker": "ActivationPolicy boolean classifier",
+      "evidence_output": [
+        "ActivationRecord"
+      ],
+      "state_mutation": {
+        "pass": "CPS_ACTIVE",
+        "fail": "CPS_INACTIVE",
+        "undetermined": "CPS_LITE_ROUTER_UNCERTAIN"
+      },
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "M0",
+        "effective_assurance": "COMPOSITE_LIMITED"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [
+        {
+          "input_id": "ActivationIntentClassification",
+          "source_role": "IntentInterpreter",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        }
+      ],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-PROFILE-ROUTE",
+      "title": "Chọn Lite hoặc Full",
+      "requirement_ids": [
+        "D-P004",
+        "D-P028",
+        "D-P030"
+      ],
+      "scope": [
+        "S0",
+        "S1"
+      ],
+      "inputs": [
+        "ActivationRecord",
+        "TaskFeatures",
+        "ExecutionProfilePolicy"
+      ],
+      "preconditions": [
+        "CPS active"
+      ],
+      "pass_condition": [
+        "Any Full trigger enumerated in Master §10.1 is true"
+      ],
+      "fail_condition": [
+        "No Full trigger is true"
+      ],
+      "undetermined_condition": [
+        "Required task feature is unknown and downstream error cost is declared high"
+      ],
+      "error_condition": [
+        "Router policy invalid"
+      ],
+      "budget": {
+        "max_model_turns": 1,
+        "timeout_seconds": 30
+      },
+      "checker": "ProfileRouter rule engine",
+      "evidence_output": [
+        "ProfileSelectionRecord",
+        "RouterUncertaintyRecord"
+      ],
+      "state_mutation": {
+        "pass": "SELECT_FULL",
+        "fail": "SELECT_LITE",
+        "undetermined": "SELECT_LITE_WITH_ESCALATION_WATCH"
+      },
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "M0",
+        "effective_assurance": "COMPOSITE_LIMITED"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [
+        {
+          "input_id": "TaskComplexityClassification",
+          "source_role": "ProfileRouter",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-28",
+          "source_role": "EvaluationHarness",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        }
+      ],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-S0-INTAKE",
+      "title": "S0 Intake",
+      "requirement_ids": [
+        "CPS-S00"
+      ],
+      "scope": [
+        "LITE",
+        "FULL"
+      ],
+      "inputs": [
+        "SourceUtteranceLog",
+        "ActivationRecord",
+        "ProfileSelectionRecord"
+      ],
+      "preconditions": [
+        "CPS active"
+      ],
+      "pass_condition": [
+        "At least one relevant utterance is logged and enough source exists to create initial IntentField"
+      ],
+      "fail_condition": [
+        "User retracts creative request or DataPolicy forbids required storage and no ephemeral mode is allowed"
+      ],
+      "undetermined_condition": [
+        "Intent relevance remains ambiguous after budget"
+      ],
+      "error_condition": [
+        "Source log write or version check fails"
+      ],
+      "budget": {
+        "max_model_turns": 1,
+        "timeout_seconds": 60
+      },
+      "checker": "schema and policy checker",
+      "evidence_output": "IntentInputRecord",
+      "state_mutation": "ENTER_S1",
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "M0",
+        "effective_assurance": "COMPOSITE_LIMITED"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [
+        {
+          "input_id": "IntentRelevanceClassification",
+          "source_role": "IntentInterpreter",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        }
+      ],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-S1-INTENT",
+      "title": "S1 Intent Formation",
+      "requirement_ids": [
+        "CPS-S01"
+      ],
+      "scope": [
+        "LITE",
+        "FULL"
+      ],
+      "inputs": [
+        "SourceUtteranceLog",
+        "IntentField",
+        "InterpretationDelta",
+        "DistinctiveSignalSet with SignalClass and EpistemicStatus"
+      ],
+      "preconditions": [
+        "S0 passed"
+      ],
+      "pass_condition": [
+        "Direct schema and source-span checks pass; all material non-propositional signals carry EpistemicStatus; assumptions are marked; unresolved semantic judgments are flagged or assurance-limited."
+      ],
+      "fail_condition": [
+        "IntentField lacks source trace, contradicts explicit user rejection, or an INFERRED/UNCERTAIN signal is committed as CONFIRMED without authority."
+      ],
+      "undetermined_condition": [
+        "Core desired effect cannot be distinguished within ParticipationPolicy budget"
+      ],
+      "error_condition": [
+        "Object schema or version invalid"
+      ],
+      "budget": {
+        "max_model_turns": 3,
+        "timeout_seconds": 180
+      },
+      "checker": "schema checker plus intent consistency review",
+      "evidence_output": "IntentGateRecord",
+      "state_mutation": "ENTER_S2",
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "M0",
+        "effective_assurance": "COMPOSITE_LIMITED"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [
+        {
+          "input_id": "IntentConsistencyReview",
+          "source_role": "IntentInterpreter",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-04",
+          "source_role": "CoreAuditor",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-30",
+          "source_role": "IntentInterpreter",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_PRELOCK_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-31",
+          "source_role": "IntentInterpreter",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_PRELOCK_ONLY"
+        }
+      ],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-S2-DESIGN-SPACE",
+      "title": "S2 Design Space",
+      "requirement_ids": [
+        "CPS-S02"
+      ],
+      "scope": [
+        "LITE",
+        "FULL"
+      ],
+      "inputs": [
+        "ConstraintSet",
+        "ParticipationPolicy",
+        "ExplorationAxes"
+      ],
+      "preconditions": [
+        "S1 passed"
+      ],
+      "pass_condition": [
+        "ConstraintSet classifies immediate, deferred and expression constraints and at least one exploration axis exists"
+      ],
+      "fail_condition": [
+        "Hard constraints are mutually contradictory and no resolution policy exists"
+      ],
+      "undetermined_condition": [
+        "Conflict may be intentional but is not classified"
+      ],
+      "error_condition": [
+        "Constraint schema invalid"
+      ],
+      "budget": {
+        "max_model_turns": 1,
+        "timeout_seconds": 60
+      },
+      "checker": "constraint consistency checker",
+      "evidence_output": "DesignSpaceGateRecord",
+      "state_mutation": "ENTER_S3",
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "M0",
+        "effective_assurance": "COMPOSITE_LIMITED"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [
+        {
+          "input_id": "IntentionalConflictClassification",
+          "source_role": "ConstraintAnalyst",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        }
+      ],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-S3-FAMILIARITY",
+      "title": "S3 Familiarity Mapping",
+      "requirement_ids": [
+        "CPS-S03"
+      ],
+      "scope": [
+        "LITE",
+        "FULL"
+      ],
+      "inputs": [
+        "FamiliarityEvidenceBundle",
+        "FamiliarityMap",
+        "CapabilityManifest",
+        "BaselineQuarantinePolicy"
+      ],
+      "preconditions": [
+        "S2 passed"
+      ],
+      "pass_condition": [
+        "At least one evidence source exists; every entry has provenance, layer and scope; exposure and coverage are declared"
+      ],
+      "fail_condition": [
+        "Map has unprovenance entries, or hard quarantine is claimed after exposure without I3"
+      ],
+      "undetermined_condition": [
+        "Coverage is limited but explicitly declared"
+      ],
+      "error_condition": [
+        "Capture or synthesis failed"
+      ],
+      "budget": {
+        "max_model_turns": 4,
+        "timeout_seconds": 240
+      },
+      "checker": "schema, exposure and coverage checker",
+      "evidence_output": "FamiliarityGateRecord",
+      "state_mutation": "ENTER_S4",
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "M0",
+        "effective_assurance": "COMPOSITE_LIMITED"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [
+        {
+          "input_id": "CPS-METRIC-26",
+          "source_role": "FamiliarityAnalyst",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        }
+      ],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-S4-DIVERGENCE",
+      "title": "S4 Divergence",
+      "requirement_ids": [
+        "CPS-S04"
+      ],
+      "scope": [
+        "LITE",
+        "FULL"
+      ],
+      "inputs": [
+        "PreVerificationSeeds",
+        "SeedBudget",
+        "DomainProvenanceRecords",
+        "ImportedDomainEvents",
+        "DistanceAnnotationRecords when present"
+      ],
+      "preconditions": [
+        "S3 passed"
+      ],
+      "pass_condition": [
+        "Direct seed schema, budget and prohibited-content checks pass; every seed has DomainProvenance; seed producer did not self-certify novelty for gate passage; required branch-family claim is either structurally demonstrated by another role or marked diagnostic-only; no final artifact or feasibility verdict is present."
+      ],
+      "fail_condition": [
+        "Final artifact or feasibility verdict entered protected generation; verifier wrote seed content; DomainProvenance missing; seed self-novelty or self-distance claim was used as hard pass evidence; provenance operation failed."
+      ],
+      "undetermined_condition": [
+        "M0/M1 reviewer flags same-family or surface variants; DistanceAnnotation is absent or M0; DomainProvenance UNKNOWN; budget exhausted before structural separation and no user selection."
+      ],
+      "error_condition": [
+        "Seed generation or provenance failed"
+      ],
+      "budget": {
+        "max_model_turns": 8,
+        "timeout_seconds": 600
+      },
+      "checker": "seed schema, provenance and prohibited-content checker plus diagnostic branch-family flags",
+      "evidence_output": "DivergenceGateRecord",
+      "state_mutation": "ENTER_S5",
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "M0",
+        "effective_assurance": "COMPOSITE_LIMITED"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [
+        {
+          "input_id": "CPS-METRIC-08",
+          "source_role": "DivergenceReviewer",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-05",
+          "source_role": "DivergenceReviewer",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        }
+      ],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-S5-INCUBATION",
+      "title": "S5 Protected Incubation",
+      "requirement_ids": [
+        "CPS-S05"
+      ],
+      "scope": [
+        "LITE",
+        "FULL"
+      ],
+      "inputs": [
+        "IdeaBranches",
+        "ProtectedHypotheses",
+        "MinimumDevelopmentContract"
+      ],
+      "preconditions": [
+        "S4 passed"
+      ],
+      "pass_condition": [
+        "At least one branch meets MinimumDevelopmentContract and has a CoreClaim candidate"
+      ],
+      "fail_condition": [
+        "All branches collapse by internal contradiction and no representable branch remains"
+      ],
+      "undetermined_condition": [
+        "Budget ends with branches preserved but not mature"
+      ],
+      "error_condition": [
+        "Branch lineage or protection state invalid"
+      ],
+      "budget": {
+        "max_model_turns": 8,
+        "timeout_seconds": 600
+      },
+      "checker": "development contract checker",
+      "evidence_output": "IncubationGateRecord",
+      "state_mutation": "ENTER_S6_OR_S8",
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "M0",
+        "effective_assurance": "COMPOSITE_LIMITED"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [
+        {
+          "input_id": "BranchMaturityJudgment",
+          "source_role": "Incubator",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        }
+      ],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-S6-EXPANSION",
+      "title": "S6 Structural Expansion",
+      "requirement_ids": [
+        "CPS-S06"
+      ],
+      "scope": [
+        "LITE",
+        "FULL"
+      ],
+      "inputs": [
+        "ConsequenceGraph",
+        "DomainProvenanceRecords",
+        "ImportedDomainEvents",
+        "FamiliarityMap"
+      ],
+      "preconditions": [
+        "S5 passed and S6 required by OptionalStatePolicy"
+      ],
+      "pass_condition": [
+        "Graph has typed relations; every branch DomainProvenance is reconciled; required familiarity extensions are EXTENDED or COVERAGE_LIMIT_DECLARED"
+      ],
+      "fail_condition": [
+        "Typed relation schema missing; required extension remains EXTENSION_REQUIRED; DomainProvenance absent; reconciliation operation failed"
+      ],
+      "undetermined_condition": [
+        "M0/M1 judgment flags graph as only renaming or surface decoration; provenance remains UNKNOWN with declared coverage limit; branch scope is narrow but classified"
+      ],
+      "error_condition": [
+        "Graph or extension operation failed"
+      ],
+      "budget": {
+        "max_model_turns": 6,
+        "timeout_seconds": 480
+      },
+      "checker": "graph schema, domain provenance and coverage checker plus diagnostic novelty flags",
+      "evidence_output": "ExpansionGateRecord",
+      "state_mutation": "ENTER_S7_OR_S8",
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "M0",
+        "effective_assurance": "COMPOSITE_LIMITED"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [
+        {
+          "input_id": "CPS-METRIC-05",
+          "source_role": "ConsequenceAnalyst",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-06",
+          "source_role": "ConsequenceAnalyst",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-09",
+          "source_role": "ConsequenceAnalyst",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        }
+      ],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-S7-VERIFICATION",
+      "title": "S7 Verification Annotation",
+      "requirement_ids": [
+        "CPS-S07"
+      ],
+      "scope": [
+        "LITE",
+        "FULL"
+      ],
+      "inputs": [
+        "VerificationEligibility",
+        "VerificationRecord",
+        "DerivativeBranches"
+      ],
+      "preconditions": [
+        "S7 required by OptionalStatePolicy"
+      ],
+      "pass_condition": [
+        "Target eligible or user explicitly requests verification; record is complete; mechanism changes occur only in derivative branch"
+      ],
+      "fail_condition": [
+        "Verifier mutates source core or deletes source branch"
+      ],
+      "undetermined_condition": [
+        "Required evidence or tool unavailable and status is NotCurrentlyTestable or Unsupported"
+      ],
+      "error_condition": [
+        "Verification tool or provenance fails"
+      ],
+      "budget": {
+        "max_model_turns": 6,
+        "timeout_seconds": 600
+      },
+      "checker": "permission and record checker",
+      "evidence_output": "VerificationGateRecord",
+      "state_mutation": "ENTER_S8",
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "NONE",
+        "effective_assurance": "DIRECT_ONLY"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-S8-CONVERGENCE",
+      "title": "S8 Convergence",
+      "requirement_ids": [
+        "CPS-S08"
+      ],
+      "scope": [
+        "LITE",
+        "FULL"
+      ],
+      "inputs": [
+        "SynthesisCandidate",
+        "FamiliarityMap",
+        "PreLockCheckpointRecord",
+        "SignalConfrontationRecord"
+      ],
+      "preconditions": [
+        "Required prior states passed"
+      ],
+      "pass_condition": [
+        "Candidate declares sources, kept and removed elements; exact protected IDs and lineage are present; no required familiarity extension remains; triggered PreLock completed; every material INFERRED/UNCERTAIN pragmatic or affective signal was confronted or explicitly assurance-limited; unresolved semantic core flags follow decision-strength policy."
+      ],
+      "fail_condition": [
+        "Exact protected ID or lineage missing; mandatory PreLock skipped; an unconfirmed signal was hard-locked; direct averaging without lineage; version or permission violation."
+      ],
+      "undetermined_condition": [
+        "M0/M1 judgment flags semantic core loss, familiarity leakage or branch averaging not decidable by exact structure; evidence-dependent choice unresolved within budget"
+      ],
+      "error_condition": [
+        "Candidate build or version write fails"
+      ],
+      "budget": {
+        "max_model_turns": 5,
+        "timeout_seconds": 420
+      },
+      "checker": "lineage, core and checkpoint checker",
+      "evidence_output": "ConvergenceGateRecord",
+      "state_mutation": "ENTER_S9",
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "M0",
+        "effective_assurance": "COMPOSITE_LIMITED"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [
+        {
+          "input_id": "CPS-METRIC-04",
+          "source_role": "CoreAuditor",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-07",
+          "source_role": "FamiliarityAnalyst",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-10",
+          "source_role": "CoreAuditor",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-30",
+          "source_role": "IntentInterpreter",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_PRELOCK_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-31",
+          "source_role": "IntentInterpreter",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_PRELOCK_ONLY"
+        }
+      ],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-S9-CORE-CONTRACT",
+      "title": "S9 Core Audit and Contract Build",
+      "requirement_ids": [
+        "CPS-S09"
+      ],
+      "scope": [
+        "LITE",
+        "FULL"
+      ],
+      "inputs": [
+        "SynthesisCandidate",
+        "CreativeCore",
+        "OutputContract",
+        "ContractConsistencyRecord"
+      ],
+      "preconditions": [
+        "S8 passed"
+      ],
+      "pass_condition": [
+        "Direct core IDs and locked relations survive; OutputContract consistency gate passes; semantic audit inputs meet required readiness or are recorded as diagnostic-only with assurance limit"
+      ],
+      "fail_condition": [
+        "Direct core substitution, missing locked relation or proven contract conflict exists"
+      ],
+      "undetermined_condition": [
+        "Semantic core, familiarity or distinctive-signal concern relies on judgment below hard-decision readiness"
+      ],
+      "error_condition": [
+        "Audit or contract build fails"
+      ],
+      "budget": {
+        "max_model_turns": 4,
+        "timeout_seconds": 360
+      },
+      "checker": "core invariant and contract checker",
+      "evidence_output": "CoreContractGateRecord",
+      "state_mutation": "ENTER_S10",
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "M0",
+        "effective_assurance": "COMPOSITE_LIMITED"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [
+        {
+          "input_id": "CPS-METRIC-04",
+          "source_role": "CoreAuditor",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-07",
+          "source_role": "FamiliarityAnalyst",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-10",
+          "source_role": "CoreAuditor",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        }
+      ],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-S10-RENDER",
+      "title": "S10 Render, Audit and Repair",
+      "requirement_ids": [
+        "CPS-S10"
+      ],
+      "scope": [
+        "LITE",
+        "FULL"
+      ],
+      "inputs": [
+        "Artifact",
+        "ViolationSet",
+        "AppliedPatch",
+        "RetryPolicy",
+        "ProtectedSpanRecheck",
+        "RelativeDriftByLayer"
+      ],
+      "preconditions": [
+        "S9 passed"
+      ],
+      "pass_condition": [
+        "Direct OutputContract and version checks pass; every committed local patch passed RepairScopeGate; every full-render repair has virtual AppliedPatch, protected-span recheck and per-layer drift record; semantic audit inputs meet readiness or are recorded with assurance limit"
+      ],
+      "fail_condition": [
+        "A direct core or contract violation persists after an available repair or rollback attempt; a patch violates scope; full-render repair lacks required revalidation record"
+      ],
+      "undetermined_condition": [
+        "Semantic audit flag is below hard-decision readiness; RetryPolicy exhausted and best artifact plus diagnosis are available; artifact adapter cannot map protected spans reliably"
+      ],
+      "error_condition": [
+        "Renderer, audit or patch adapter fails"
+      ],
+      "budget": {
+        "max_model_turns": 10,
+        "timeout_seconds": 900
+      },
+      "checker": "render direct audit, repair-scope checker, full-render revalidation checker and diagnostic semantic audit",
+      "evidence_output": "RenderGateRecord",
+      "state_mutation": "ENTER_S11_OR_RETURN_BEST",
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "M0",
+        "effective_assurance": "COMPOSITE_LIMITED"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [
+        {
+          "input_id": "CPS-METRIC-04",
+          "source_role": "CoreAuditor",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-07",
+          "source_role": "FamiliarityAnalyst",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-10",
+          "source_role": "CoreAuditor",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        },
+        {
+          "input_id": "CPS-METRIC-13",
+          "source_role": "CoreAuditor",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        }
+      ],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-S11-USER",
+      "title": "S11 User Judgment",
+      "requirement_ids": [
+        "CPS-S11"
+      ],
+      "scope": [
+        "LITE",
+        "FULL"
+      ],
+      "inputs": [
+        "UserFeedback",
+        "FeedbackInterpretation"
+      ],
+      "preconditions": [
+        "Artifact delivered or checkpoint requested"
+      ],
+      "pass_condition": [
+        "User accepts, or feedback is classified and applied to correct object"
+      ],
+      "fail_condition": [
+        "Feedback is knowingly applied to wrong layer or explicit user rejection is overwritten"
+      ],
+      "undetermined_condition": [
+        "No user response and ParticipationPolicy permits default action"
+      ],
+      "error_condition": [
+        "Feedback write or version conflict fails"
+      ],
+      "budget": {
+        "max_user_interactions": 1,
+        "timeout_seconds": 0
+      },
+      "checker": "feedback provenance checker",
+      "evidence_output": "UserJudgmentRecord",
+      "state_mutation": "ENTER_S12_OR_REVISION",
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "M0",
+        "effective_assurance": "COMPOSITE_LIMITED"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [
+        {
+          "input_id": "FeedbackLayerClassification",
+          "source_role": "FeedbackInterpreter",
+          "current_readiness": "M0",
+          "required_readiness_for_hard_decision": "M2",
+          "allowed_effect_at_current_readiness": "FLAG_OR_UNDETERMINED_ONLY"
+        }
+      ],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-S12-CLOSE",
+      "title": "S12 Revision or Archive",
+      "requirement_ids": [
+        "CPS-S12"
+      ],
+      "scope": [
+        "LITE",
+        "FULL"
+      ],
+      "inputs": [
+        "Snapshot",
+        "ArchiveRecord",
+        "PurgeRecord",
+        "RevisionBranch"
+      ],
+      "preconditions": [
+        "S11 resolved or ephemeral close requested"
+      ],
+      "pass_condition": [
+        "One valid close action completes with policy compliance"
+      ],
+      "fail_condition": [
+        "Close action violates DataPolicy or loses required lineage"
+      ],
+      "undetermined_condition": [
+        "External storage unavailable and ephemeral close is allowed"
+      ],
+      "error_condition": [
+        "Persistence operation fails"
+      ],
+      "budget": {
+        "max_model_turns": 1,
+        "timeout_seconds": 120
+      },
+      "checker": "state and data policy checker",
+      "evidence_output": "CloseGateRecord",
+      "state_mutation": "CLOSE_OR_REOPEN",
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "NONE",
+        "effective_assurance": "DIRECT_ONLY"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-VERIFICATION-ELIGIBILITY",
+      "title": "Cho phép verifier nhận target",
+      "requirement_ids": [
+        "CPS-R013"
+      ],
+      "scope": [
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "inputs": [
+        "ProtectedHypothesis",
+        "MinimumDevelopmentContract",
+        "UserRequest"
+      ],
+      "preconditions": [
+        "Target exists"
+      ],
+      "pass_condition": [
+        "MinimumDevelopmentContract met or user explicitly requests early verification"
+      ],
+      "fail_condition": [
+        "Protected target has not matured and no user override"
+      ],
+      "undetermined_condition": [
+        "Maturity is ambiguous because contract fields are missing"
+      ],
+      "error_condition": [
+        "Target version invalid"
+      ],
+      "budget": {
+        "max_model_turns": 0,
+        "timeout_seconds": 5
+      },
+      "checker": "deterministic state checker",
+      "evidence_output": [
+        "VerificationEligibilityRecord"
+      ],
+      "state_mutation": {
+        "pass": "ELIGIBLE",
+        "fail": "NOT_YET_ELIGIBLE",
+        "undetermined": "SCHEMA_REPAIR_REQUIRED"
+      },
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "NONE",
+        "effective_assurance": "DIRECT_ONLY"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-CONTRACT-CONSISTENCY",
+      "title": "Kiểm OutputContract hữu hạn",
+      "requirement_ids": [
+        "D-P005"
+      ],
+      "scope": [
+        "S9"
+      ],
+      "inputs": [
+        "OutputContract",
+        "OutputFormatBudget"
+      ],
+      "preconditions": [
+        "Contract built"
+      ],
+      "pass_condition": [
+        "No pair of required fields is mutually exclusive within declared format and budget"
+      ],
+      "fail_condition": [
+        "At least one hard conflict is proven by rule or solver"
+      ],
+      "undetermined_condition": [
+        "Checker cannot decide within budget"
+      ],
+      "error_condition": [
+        "Contract schema or checker error"
+      ],
+      "budget": {
+        "max_model_turns": 1,
+        "timeout_seconds": 120
+      },
+      "checker": "rule checker plus bounded solver",
+      "evidence_output": [
+        "ContractConsistencyRecord"
+      ],
+      "state_mutation": {
+        "pass": "CONTRACT_VALID",
+        "fail": "RETURN_CONTRACT_BUILDER",
+        "undetermined": "HUMAN_OR_BUILDER_REVIEW"
+      },
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "NONE",
+        "effective_assurance": "DIRECT_ONLY"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-REPAIR-SCOPE",
+      "title": "Từ chối patch ngoài scope",
+      "requirement_ids": [
+        "D-P026",
+        "CPS-R027"
+      ],
+      "scope": [
+        "S10"
+      ],
+      "inputs": [
+        "RepairContract",
+        "AppliedPatch",
+        "BaseArtifact"
+      ],
+      "preconditions": [
+        "Patch model exists for artifact type"
+      ],
+      "pass_condition": [
+        "Every edit target and operation lies inside PatchScope; base version matches; stable fields unchanged"
+      ],
+      "fail_condition": [
+        "Any edit lies outside scope, operation type is not allowed, version mismatches, or stable field changes"
+      ],
+      "undetermined_condition": [
+        "Artifact adapter cannot create exact target diff"
+      ],
+      "error_condition": [
+        "Patch parse or diff checker error"
+      ],
+      "budget": {
+        "max_model_turns": 0,
+        "timeout_seconds": 30
+      },
+      "checker": "deterministic patch and structural diff checker",
+      "evidence_output": [
+        "RepairScopeGateRecord"
+      ],
+      "state_mutation": {
+        "pass": "COMMIT_PATCH",
+        "fail": "REJECT_PATCH",
+        "undetermined": "USE_FULL_RENDER_PATH"
+      },
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "NONE",
+        "effective_assurance": "DIRECT_ONLY"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-CORE-RELEASE",
+      "title": "Cho phép release protected core",
+      "requirement_ids": [
+        "D-P019"
+      ],
+      "scope": [
+        "S5",
+        "S8",
+        "S9",
+        "S10",
+        "S12"
+      ],
+      "inputs": [
+        "CoreChangeProposal",
+        "CreativeCore",
+        "ActorAuthority",
+        "ExpectedVersion"
+      ],
+      "preconditions": [
+        "Core is locked above L0"
+      ],
+      "pass_condition": [
+        "Authority valid; version matches; reason and impact present; source branch preserved; new version and AuditEvent prepared"
+      ],
+      "fail_condition": [
+        "Unauthorized actor, missing proposal, lost source branch, or silent mutation"
+      ],
+      "undetermined_condition": [
+        "Authority or user decision is required but unavailable"
+      ],
+      "error_condition": [
+        "Version or audit write fails"
+      ],
+      "budget": {
+        "max_user_interactions": 1,
+        "timeout_seconds": 0
+      },
+      "checker": "permission and version checker",
+      "evidence_output": [
+        "CoreReleaseRecord"
+      ],
+      "state_mutation": {
+        "pass": "CREATE_NEW_CORE_VERSION",
+        "fail": "KEEP_CORE_LOCKED",
+        "undetermined": "PENDING_AUTHORITY"
+      },
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "NONE",
+        "effective_assurance": "DIRECT_ONLY"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-QUARANTINE-ASSURANCE",
+      "title": "Tính guarantee sau exposure",
+      "requirement_ids": [
+        "D-P016",
+        "D-P027"
+      ],
+      "scope": [
+        "ALL_PHASES"
+      ],
+      "inputs": [
+        "CapabilityManifest",
+        "ExposureChanges",
+        "ViewContract"
+      ],
+      "preconditions": [
+        "Capability data available"
+      ],
+      "pass_condition": [
+        "Claimed guarantee is no stronger than isolation and recorded exposure permit"
+      ],
+      "fail_condition": [
+        "Hard quarantine claimed below I3 after exposure, or exposure omitted"
+      ],
+      "undetermined_condition": [
+        "Exposure channel cannot be reconstructed"
+      ],
+      "error_condition": [
+        "Manifest invalid"
+      ],
+      "budget": {
+        "max_model_turns": 0,
+        "timeout_seconds": 10
+      },
+      "checker": "deterministic capability policy checker",
+      "evidence_output": [
+        "QuarantineAssuranceRecord"
+      ],
+      "state_mutation": {
+        "pass": "KEEP_ASSURANCE",
+        "fail": "LOWER_ASSURANCE",
+        "undetermined": "MARK_ASSURANCE_UNKNOWN"
+      },
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "NONE",
+        "effective_assurance": "DIRECT_ONLY"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-METRIC-PROMOTION",
+      "title": "Thăng MeasurementReadiness",
+      "requirement_ids": [
+        "D-P029",
+        "CPS-R033"
+      ],
+      "scope": [
+        "EVALUATION"
+      ],
+      "inputs": [
+        "MetricSpec",
+        "CalibrationRecord",
+        "IndependentApproval"
+      ],
+      "preconditions": [
+        "Metric at M0, M1 or M2"
+      ],
+      "pass_condition": [
+        "All precommitted promotion criteria pass on held-out data and independent approver signs exact artifacts"
+      ],
+      "fail_condition": [
+        "Any required criterion fails or approver rejects"
+      ],
+      "undetermined_condition": [
+        "Run valid but insufficient resolution or cross-domain coverage"
+      ],
+      "error_condition": [
+        "Protocol changed after data, record invalid, or artifact hash mismatch"
+      ],
+      "budget": {
+        "defined_by": "MetricSpec.PromotionProcedure"
+      },
+      "checker": "precommitted calibration checker",
+      "evidence_output": [
+        "MetricPromotionRecord"
+      ],
+      "state_mutation": {
+        "pass": "PROMOTE_ONE_LEVEL",
+        "fail": "KEEP_OR_DEMOTE",
+        "undetermined": "KEEP_CURRENT_LEVEL"
+      },
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "NONE",
+        "effective_assurance": "DIRECT_ONLY"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-METRIC-HARD-USE",
+      "title": "Cho metric làm hard gate",
+      "requirement_ids": [
+        "D-P010",
+        "D-P029",
+        "CPS-R022"
+      ],
+      "scope": [
+        "RUNTIME",
+        "EVALUATION"
+      ],
+      "inputs": [
+        "MetricSpec",
+        "GateSpec",
+        "GateSpec.judgment_inputs"
+      ],
+      "preconditions": [
+        "Metric referenced by a gate"
+      ],
+      "pass_condition": [
+        "Every metric, role flag and judgment input used for a hard decision meets required readiness for exact domain, model and artifact scope"
+      ],
+      "fail_condition": [
+        "Any hard-decision input is below required readiness or scope mismatch exists"
+      ],
+      "undetermined_condition": [
+        "Scope mapping, judgment-input provenance or readiness version is incomplete"
+      ],
+      "error_condition": [
+        "Metric version missing"
+      ],
+      "budget": {
+        "max_model_turns": 0,
+        "timeout_seconds": 10
+      },
+      "checker": "registry scope checker",
+      "evidence_output": [
+        "MetricGateEligibilityRecord"
+      ],
+      "state_mutation": {
+        "pass": "ENABLE_HARD_DECISION_FOR_ELIGIBLE_INPUTS",
+        "fail": "DIAGNOSTIC_ONLY",
+        "undetermined": "DIAGNOSTIC_ONLY"
+      },
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "NONE",
+        "effective_assurance": "DIRECT_ONLY"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-COMPLETION-DELIVERY",
+      "title": "Cho phép giao artifact như engine-confirmed",
+      "requirement_ids": [
+        "D-P003",
+        "CPS-R017"
+      ],
+      "scope": [
+        "S10",
+        "DELIVERY"
+      ],
+      "inputs": [
+        "CapabilityManifest",
+        "RenderGateRecord",
+        "PassTicket"
+      ],
+      "preconditions": [
+        "Artifact exists"
+      ],
+      "pass_condition": [
+        "CompletionGate capability true and exact artifact passed required audits"
+      ],
+      "fail_condition": [
+        "Audit failed or capability does not permit blocking delivery"
+      ],
+      "undetermined_condition": [
+        "Host may deliver despite engine verdict"
+      ],
+      "error_condition": [
+        "Ticket or artifact hash mismatch"
+      ],
+      "budget": {
+        "max_model_turns": 0,
+        "timeout_seconds": 10
+      },
+      "checker": "capability and hash checker",
+      "evidence_output": [
+        "CompletionGateRecord"
+      ],
+      "state_mutation": {
+        "pass": "DELIVER_ENGINE_CONFIRMED",
+        "fail": "WITHHOLD_WHEN_ENFORCEABLE",
+        "undetermined": "DELIVER_WITH_BEST_EFFORT_LABEL"
+      },
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "NONE",
+        "effective_assurance": "DIRECT_ONLY"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-G2-AUDIT-CLEAN",
+      "title": "Đánh giá một G2 audit package",
+      "requirement_ids": [
+        "D-P022",
+        "CPS-HP09"
+      ],
+      "scope": [
+        "G2"
+      ],
+      "inputs": [
+        "AuditYieldRecord",
+        "CoverageManifest",
+        "BundleHash"
+      ],
+      "preconditions": [
+        "Auditor independent and exact bundle identified"
+      ],
+      "pass_condition": [
+        "Coverage complete for locked scope and no open A0 or A1"
+      ],
+      "fail_condition": [
+        "Any open A0 or A1, hash mismatch, or independence failure"
+      ],
+      "undetermined_condition": [
+        "Coverage incomplete or untested area remains"
+      ],
+      "error_condition": [
+        "Audit record invalid"
+      ],
+      "budget": {
+        "defined_by": "CoverageManifest"
+      },
+      "checker": "independence, coverage and finding-status checker",
+      "evidence_output": [
+        "G2AuditDecisionRecord"
+      ],
+      "state_mutation": {
+        "pass": "G2_CLEAN_FOR_HASH",
+        "fail": "REVISE_AND_REAUDIT",
+        "undetermined": "AUDIT_INCOMPLETE"
+      },
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "NONE",
+        "effective_assurance": "DIRECT_ONLY"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    },
+    {
+      "gate_id": "GATE-G6-RELEASE-LOCK",
+      "title": "Khóa V1.0",
+      "requirement_ids": [
+        "D-P020",
+        "D-P021",
+        "D-P022",
+        "D-P023"
+      ],
+      "scope": [
+        "G6"
+      ],
+      "inputs": [
+        "V0.9RCBundle",
+        "FinalAuditYieldRecord",
+        "NormativeElementRegistry",
+        "GateSpecRegistry",
+        "ExperimentDecisionRecords",
+        "MeasurementReadiness",
+        "BundleIntegrityReport",
+        "DeferredEffectRegister"
+      ],
+      "preconditions": [
+        "Exact V0.9-RC bundle identified and G5 audit record targets the same payload hash."
+      ],
+      "pass_condition": [
+        "All ten canonical conditions in Master §41 and Hardening Protocol G6 are true, including judgment_inputs hidden inside gates"
+      ],
+      "fail_condition": [
+        "Any condition 1 to 10 is false"
+      ],
+      "undetermined_condition": [
+        "Any required experiment is INVALID or UNDETERMINED without conservative deferred effect; coverage incomplete; or judgment-input readiness cannot be resolved"
+      ],
+      "error_condition": [
+        "Bundle hash, registry or audit record invalid"
+      ],
+      "budget": {
+        "max_model_turns": 0,
+        "timeout_seconds": 300
+      },
+      "checker": "release bundle validator",
+      "evidence_output": [
+        "ReleaseLockRecord"
+      ],
+      "state_mutation": {
+        "pass": "LOCK_V1_0",
+        "fail": "RETURN_G4_OR_G5",
+        "undetermined": "DEFER_WITH_EFFECT_OR_RETURN_G3"
+      },
+      "measurement_readiness": {
+        "mechanics": "DIRECT_INVARIANT",
+        "judgment_ceiling": "NONE",
+        "effective_assurance": "DIRECT_ONLY"
+      },
+      "decision_status": "AGREED",
+      "judgment_inputs": [],
+      "decision_strength_policy": "Direct checks may hard pass/fail. Judgment inputs below required readiness only FLAG, UNDETERMINED or PASS_WITH_ASSURANCE_LIMIT.",
+      "assurance_effect": {
+        "unresolved_judgment": "DOWNGRADE_SEMANTIC_ASSURANCE",
+        "direct_violation": "HARD_FAIL_ALLOWED",
+        "direct_pass_only": "NO_SEMANTIC_GUARANTEE"
+      }
+    }
+  ],
+  "schema": {
+    "measurement_readiness": {
+      "mechanics": "DIRECT_INVARIANT or declared lower capability",
+      "judgment_ceiling": "NONE, M0, M1, M2 or M3",
+      "effective_assurance": "DIRECT_ONLY, COMPOSITE_LIMITED or COMPOSITE_ELIGIBLE"
+    },
+    "judgment_input": {
+      "required_fields": [
+        "input_id",
+        "source_role",
+        "current_readiness",
+        "required_readiness_for_hard_decision",
+        "allowed_effect_at_current_readiness"
+      ]
+    },
+    "decision_strength_policy": "Judgment input below required readiness cannot alone cause hard PASS or hard FAIL."
+  }
+}

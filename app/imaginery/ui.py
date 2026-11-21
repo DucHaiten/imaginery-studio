@@ -254,6 +254,7 @@ class StudioWindow(QMainWindow):
         self.bridge.walkFinished.connect(self._walk_finished)
         self.bridge.devicesFinished.connect(self._devices_finished)
         self.manager.subscribe(self.bridge.jobChanged.emit); self._bind_store(store)
+        from .service import StudioService
         self.preview_timer=QTimer(self);self.preview_timer.setSingleShot(True);self.preview_timer.timeout.connect(self._auto_preview)
         self.poll_timer=QTimer(self);self.poll_timer.setInterval(750);self.poll_timer.timeout.connect(self._poll);self.poll_timer.start()
         self.play_timer=QTimer(self);self.play_timer.setInterval(33);self.play_timer.timeout.connect(self._play_tick)
@@ -291,6 +292,7 @@ class StudioWindow(QMainWindow):
         view_bar=QHBoxLayout();self.frame_badge=QLabel('No retained frame');self.frame_badge.setObjectName('frameBadge');view_bar.addWidget(self.frame_badge)
         view_bar.addStretch();self.follow=QCheckBox('Follow latest');self.follow.setChecked(True);view_bar.addWidget(self.follow)
         self.navigation_mode=QComboBox();self.navigation_mode.addItems(['Fly','Walk']);self.navigation_mode.setObjectName('navigationMode');self.navigation_mode.setToolTip('Fly: free camera. Walk: capsule sweep against actual scene geometry.');self.navigation_mode.setMaximumWidth(80);view_bar.addWidget(self.navigation_mode)
+        self.input_owner=QComboBox();self.input_owner.addItems(['Authoring','Observer','ManualPlay']);self.input_owner.setObjectName('inputOwner');self.input_owner.setToolTip('Observer moves only the viewing camera. ManualPlay owns an isolated physical world.');view_bar.addWidget(self.input_owner);self.input_owner.currentTextChanged.connect(self._input_owner_changed)
         view_bar.addWidget(button('Fit image',lambda:self.viewport.fit_image()));view_bar.addWidget(button('Frame selection',self.frame_selection));cv.addLayout(view_bar)
         self.center_split=QSplitter(Qt.Vertical);self.viewport=RenderViewport();self.center_split.addWidget(self.viewport)
         self.viewport.pixelClicked.connect(self.pick_pixel);self.viewport.navigate.connect(self.navigate_camera);self.viewport.focusRequested.connect(self.frame_selection)
@@ -566,7 +568,13 @@ class StudioWindow(QMainWindow):
         dialog=QDialog(self);dialog.setWindowTitle('Imaginery Recipe API');dialog.resize(850,650);layout=QVBoxLayout(dialog);text=QTextBrowser();text.setMarkdown(path.read_text(encoding='utf-8'));layout.addWidget(text);layout.addWidget(button('Close',dialog.close));dialog.show();self.recipe_help_window=dialog
 
     def _bind_store(self,store):
+        if hasattr(self,'service'):self.service.session.close()
+        if hasattr(self,'service') and self.service.recording.status().get('status')=='recording':
+            self.service.recording.stop()
         self.store=store
+        from .service import StudioService
+        self.service=StudioService(store,self.manager)
+        self.service.recording.attach_widget(self)
         store.subscribe(lambda e,sid=store.source['id']:self.bridge.sourceChanged.emit({**e,'project_id':sid}))
         self.manager.attach_project(store.project_dir)
         self.manager.set_current_revision(store.source['revision'],store.source['id'])
@@ -942,7 +950,7 @@ class StudioWindow(QMainWindow):
     def remove_key(self):self.command('timeline.key',{'target':self.key_target.currentData(),'property':self.key_property.currentText(),'time':self.playhead,'remove':True})
 
     def _auto_preview(self):
-        if not self.live.isChecked():return
+        if not self.live.isChecked() or self.isMinimized() or not self.isVisible():return
         if self.preview_job:
             try:
                 if self.manager.status(self.preview_job)['status'] not in TERMINAL:self.manager.cancel(self.preview_job)
@@ -950,7 +958,7 @@ class StudioWindow(QMainWindow):
         self.render_scene('preview')
 
     def render_scene(self,quality='render'):
-        source=self.store.snapshot();timeline_override={'time':self.playhead}
+        source=self.service.session.snapshot()['source'] if self.service.session.mode!='authoring' else self.store.snapshot();timeline_override={'time':self.playhead}
         if self._timeline_preview or 'evaluate' in source['timeline']:
             timeline_override['evaluate']=self._timeline_preview
         settings={}
@@ -1091,6 +1099,12 @@ class StudioWindow(QMainWindow):
         self.statusBar().showMessage('Selected retained source '+str(eid),6000)
 
     def navigate_camera(self,mode,dx,dy):
+        if self.service.session.mode!='authoring':
+            try:
+                self.service.call('session.input',{'kind':mode,'x':dx,'y':dy})
+                self.preview_timer.start(150)
+            except Exception as exc:self.report_error('View input',exc)
+            return
         if self.navigation_mode.currentText()=='Walk':
             self._walk_navigation(mode,dx,dy);return
         c=copy.deepcopy(self.store.source['camera']);p=c['position'];t=c['target'];delta=[p[i]-t[i] for i in range(3)];distance=max(.02,math.sqrt(sum(v*v for v in delta)))
@@ -1105,6 +1119,23 @@ class StudioWindow(QMainWindow):
             else:shift=[(right[i]*dx+forward[i]*dy)*max(.1,distance*.04) for i in range(3)]
             p=[p[i]+shift[i] for i in range(3)];t=[t[i]+shift[i] for i in range(3)]
         self.command('camera.set',{'patch':{'position':p,'target':t}})
+
+    def _input_owner_changed(self,text):
+        if not hasattr(self,'service'):return
+        mode={'Authoring':'authoring','Observer':'observer','ManualPlay':'play'}[text]
+        try:
+            self.service.call('session.mode',{'mode':mode})
+            self.inspector_tabs.setEnabled(mode!='play');self.navigation_mode.setEnabled(mode=='authoring')
+            self.statusBar().showMessage(text+' input active',4000);self.preview_timer.start(100)
+        except Exception as exc:
+            with QSignalBlocker(self.input_owner):self.input_owner.setCurrentText('Authoring')
+            self.report_error('Input mode',exc)
+
+    def changeEvent(self,event):
+        super().changeEvent(event)
+        if hasattr(self,'preview_timer'):
+            if self.isMinimized():self.preview_timer.stop()
+            elif self.isVisible() and hasattr(self,'live') and self.live.isChecked():self.preview_timer.start(250)
 
     def frame_selection(self):
         e=next((e for e in self.store.source['entities'] if e['id']==self._selected_id),None)
@@ -1122,7 +1153,7 @@ class StudioWindow(QMainWindow):
                 from .service import StudioService
                 if name in ['export.glb','export.video','project.bundle','recipe.run']:
                     result={'job_id':self.start_export(name,data.get('args',{}))}
-                else:result=StudioService(self.store,self.manager).call(name,data.get('args',{}))
+                else:result=self.service.call(name,data.get('args',{}))
             self.log(result)
         except Exception as exc:self.report_error('Run command',exc)
 
@@ -1237,7 +1268,7 @@ class StudioWindow(QMainWindow):
         """Isolated export process keeps native rendering off the GUI thread."""
         if name=='export.video':
             from .service import StudioService
-            result=StudioService(self.store,manager=self.manager).call(name,{**copy.deepcopy(args),'wait':False})
+            result=self.service.call(name,{**copy.deepcopy(args),'wait':False})
             jid=result['id'];self.export_jobs[jid]={**result,'_shared_service':True}
             self.bottom_tabs.setCurrentIndex(1);self.statusBar().showMessage('Started '+name+' · '+jid)
             self._refresh_jobs();return jid
@@ -1369,6 +1400,8 @@ class StudioWindow(QMainWindow):
         if getattr(self,'_shutdown_failure',None):raise RuntimeError(self._shutdown_failure)
         if getattr(self,'_shutdown_complete',False):return
         self.poll_timer.stop();self.play_timer.stop();self.preview_timer.stop()
+        self.service.session.close()
+        if self.service.recording.status().get('status')=='recording':self.service.recording.stop()
         for job in self.manager.jobs.values():
             if not job.get('detached') and job['status'] not in TERMINAL:self.manager.cancel(job['id'])
         failure=None

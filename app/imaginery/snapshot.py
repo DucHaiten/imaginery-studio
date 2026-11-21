@@ -6,7 +6,7 @@ from .store import atomic_json, digest, evaluate_timeline
 
 PROCEDURAL_KINDS={'wall','terrain','stairs','frame','arch','rock','boolean'}
 MODULE=Path(__file__).resolve().parent
-COMPILER_HASH=hashlib.sha256(b''.join((MODULE/name).read_bytes() for name in ['snapshot.py','meshes.py','geometry.py','fields.py','bindings.py','physics.py'])).hexdigest()
+COMPILER_HASH=hashlib.sha256(b''.join((MODULE/name).read_bytes() for name in ['snapshot.py','meshes.py','geometry.py','fields.py','bindings.py','physics.py','geometry_v050.py','actors.py'])).hexdigest()
 
 def prepare_snapshot(source, project_dir, time=None, progress=None):
     project_dir=Path(project_dir).resolve();project_dir.mkdir(parents=True,exist_ok=True)
@@ -32,6 +32,8 @@ def prepare_snapshot(source, project_dir, time=None, progress=None):
     from .bindings import resolve_opening_bindings,resolve_field_bindings
     resolve_opening_bindings(snapshot)
     resolve_field_bindings(snapshot)
+    from .geometry_v050 import prepare_geometry_sources
+    prepare_geometry_sources(snapshot)
     dirty=[e for e in snapshot['entities'] if e.get('visible',True) and (e['kind'] in PROCEDURAL_KINDS or e.get('params',{}).get('source_mesh') or e.get('params',{}).get('source_rounded_box'))]
     from .geometry import compile_entity,compiler_identity
     identity=compiler_identity() if any(e['kind'] in PROCEDURAL_KINDS for e in dirty) else None
@@ -78,6 +80,10 @@ def prepare_snapshot(source, project_dir, time=None, progress=None):
                 native_diagnostics.append({'entity_id':entity['id'],'type':'native_geometry_validation','status':'unknown',
                                            'reason':'Native renderer owns this format; triangle topology/collider adapter unavailable'})
             elif reason:raise ValueError('Native mesh has no valid compiled representation: '+entity['id'])
+    from .geometry_v050 import prepare_geometry_operations
+    prepare_geometry_operations(snapshot,project_dir)
+    from .actors import prepare_actor_geometry
+    prepare_actor_geometry(snapshot,project_dir)
     for mid,material in list(snapshot['materials'].items()):
         if not material.get('fields'):continue
         from .fields import bake_field_material,field_input_fingerprint,validate_baked_field_material

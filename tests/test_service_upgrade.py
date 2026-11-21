@@ -86,7 +86,7 @@ def test_mesh_api_validates_before_writing_or_committing(service, faces, uv):
     assert set((service.store.project_dir / 'geometry').iterdir()) == files
 
 
-def test_retimed_import_is_not_silently_exported_as_original_clip_library(service, tmp_path):
+def test_retimed_import_exports_actual_scene_time_clip(service, tmp_path):
     from test_assets import fixture
     model = tmp_path / 'animated.glb'
     fixture(model, animated=True)
@@ -95,9 +95,23 @@ def test_retimed_import_is_not_silently_exported_as_original_clip_library(servic
     service.call('timeline.clip', {'id': binding['id'], 'patch': {'speed': 2}})
     target = tmp_path / 'animation.glb'
     target.write_bytes(b'previous approved artifact')
-    with pytest.raises(RuntimeError, match='composed-animation'):
-        service.call('export.glb', {'path': str(target)})
-    assert target.read_bytes() == b'previous approved artifact'
+    service.call('export.glb', {'path': str(target)})
+    from imaginery.assets import _read_gltf, _read_ply, _entity_matrix, import_model, evaluate_imported_clip
+    from imaginery.snapshot import prepare_snapshot
+    doc, buffers, _ = _read_gltf(target)
+    assert len(doc['animations']) == 1
+    # The retimed skeleton must reach the source half-second pose at .25 s.
+    posed = prepare_snapshot(service.store.snapshot(), service.store.project_dir, time=.25)
+    consumer = tmp_path / 'consumer'
+    imported = import_model(target, consumer, asset_id='consumer')
+    replay = evaluate_imported_clip(imported, consumer, .25, clip=0, loop=False)
+    import numpy as np
+    expected_entity = next(entity for entity in posed['entities'] if entity.get('params', {}).get('import', {}).get('asset_id') == 'actor')
+    expected = _read_ply(service.store.project_dir / expected_entity['geometry']['path'])[0]
+    matrix = _entity_matrix(expected_entity)
+    expected = expected @ matrix[:3, :3].T + matrix[:3, 3]
+    actual = _read_ply(consumer / replay['entities'][0]['geometry']['path'])[0]
+    assert np.allclose(actual, expected, atol=.00004)
 
 
 def test_mcp_advertised_narrative_and_repair_arguments_execute(service):
@@ -115,7 +129,7 @@ def test_mcp_advertised_narrative_and_repair_arguments_execute(service):
     output = io.StringIO()
     serve_mcp(service, io.StringIO('\n'.join(json.dumps(r) for r in requests)), output)
     responses = [json.loads(line) for line in output.getvalue().splitlines()]
-    assert responses[0]['result']['serverInfo']['version'] == '0.4.0'
+    assert responses[0]['result']['serverInfo']['version'] == '0.5.0'
     assert not responses[1]['result']['isError'], responses[1]
     assert not responses[2]['result']['isError'], responses[2]
     replay = json.loads(responses[2]['result']['content'][0]['text'])['result']

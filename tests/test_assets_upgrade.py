@@ -275,10 +275,11 @@ def test_builder_registers_clips_and_preserves_two_placed_instances(tmp_path, mo
     output = tmp_path / "instances.glb"
     report = export_glb(builder.source, builder.project_dir, output)
     doc, _, _ = _read_gltf(output)
-    assert report["skins"] == report["animations"] == 2
-    wrappers = {node["name"]: node for node in doc["nodes"] if node.get("extras", {}).get("imaginery_source_animation_preserved")}
-    assert wrappers["first"]["matrix"][12] == 2
-    assert wrappers["second"]["matrix"][12] == -2
+    assert report['skins']==2 and report['animations']==1
+    assert len(report['composed_animation'])==2
+    wrappers = {node["name"]: node for node in doc["nodes"] if node.get("extras", {}).get("imaginery_composed_instance")}
+    assert wrappers["first"]["translation"][0] == 2
+    assert wrappers["second"]["translation"][0] == -2
 
 
 def test_skin_and_morph_are_preserved_without_clips(tmp_path):
@@ -316,13 +317,17 @@ def test_native_translation_and_scale_tracks_have_correct_endpoints(tmp_path):
     assert doc["nodes"][0]["translation"] == [0, 0, 0]
 
 
-def test_unsupported_native_rotation_cannot_silently_publish_static(tmp_path):
+def test_native_rotation_exports_animation_and_static_remains_explicit(tmp_path):
     source = scene(kind="box")
     source["timeline"]["tracks"] = [{"target": "surface", "property": "rotation", "keyframes": [{"time": 0, "value": [0, 0, 0]}, {"time": 1, "value": [90, 0, 0]}]}]
     output = tmp_path / "rotation.glb"
-    with pytest.raises(AssetError, match="unsupported native track surface.rotation"):
-        export_glb(source, tmp_path, output)
-    assert not output.exists()
+    report=export_glb(source, tmp_path, output)
+    doc,buffers,_=_read_gltf(output)
+    assert report['native_animation_tracks']==1
+    channel=doc['animations'][0]['channels'][0]
+    assert channel['target']['path']=='rotation'
+    values=_accessor(doc,buffers,doc['animations'][0]['samplers'][0]['output'])
+    assert np.allclose(np.linalg.norm(values,axis=1),1)
     source["timeline"]["time"] = .75
     report, (doc, _, _) = read_export(tmp_path, source, export_mode="static_snapshot")
     assert report["export_mode"] == "static_snapshot" and report["pose_time"] == .75

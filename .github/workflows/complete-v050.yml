@@ -1,0 +1,168 @@
+name: Complete v0.5 Windows runtime and application
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'upgrade/**']
+    paths:
+      - '.github/workflows/complete-v050.yml'
+      - 'app/**'
+      - 'launch.py'
+      - 'requirements-runtime-v050*'
+      - 'tools/**'
+      - 'tests/**'
+      - 'vendor/**'
+      - 'runtime/models/**'
+      - 'docs/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: complete-v050-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  application-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: version
+        run: |
+          python - <<'PY'
+          import ast, os
+          from pathlib import Path
+          tree = ast.parse(Path('app/imaginery/__init__.py').read_text())
+          version = next(ast.literal_eval(node.value) for node in tree.body
+                         if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == '__version__' for target in node.targets))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
+              stream.write('version=' + version + '\n')
+          PY
+  windows-complete:
+    needs: application-version
+    if: needs.application-version.outputs.version == '0.5.0'
+    runs-on: windows-2022
+    timeout-minutes: 150
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      PYTHONDONTWRITEBYTECODE: '1'
+      QT_QPA_PLATFORM: offscreen
+      IMAGINERY_RENDER_THREADS: '2'
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+      - name: Restore the verified released native baseline
+        id: baseline
+        uses: actions/cache/restore@v4
+        with:
+          path: build/runtime-base
+          key: windows-runtime-v0.2.0-7b748b1a653c41fc7c723fde4602f3a6eecd279d-r2-v1
+      - name: Acquire and verify the baseline when absent
+        if: steps.baseline.outputs.cache-hit != 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force build/baseline-download | Out-Null
+          gh release download v0.2.0 --repo $env:GITHUB_REPOSITORY --pattern 'Imaginery_Studio_v0.2.0_Windows_x64.zip*' --dir build/baseline-download
+          if ($LASTEXITCODE -ne 0) { throw 'Released baseline download failed' }
+          python tools/prepare_windows_update_base.py --archive build/baseline-download/Imaginery_Studio_v0.2.0_Windows_x64.zip --destination build/runtime-base --delete-parts-after-extract
+          if ($LASTEXITCODE -ne 0) { throw 'Released baseline identity verification failed' }
+      - name: Retain the verified native baseline
+        if: steps.baseline.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: build/runtime-base
+          key: windows-runtime-v0.2.0-7b748b1a653c41fc7c723fde4602f3a6eecd279d-r2-v1
+      - name: Copy the baseline and install pinned build tools
+        shell: pwsh
+        run: |
+          python -c "import shutil; shutil.copytree('build/runtime-base', 'build/windows-v050')"
+          if ($LASTEXITCODE -ne 0) { throw 'Isolated baseline copy failed' }
+          python -m pip install --disable-pip-version-check setuptools==80.9.0 wheel==0.46.3 Cython==3.3.1 numpy==2.5.5 packaging==26.3 zstandard==0.25.0
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned build tools failed to install' }
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Build the existing app-local R2 helper
+        shell: pwsh
+        run: |
+          python tools/build_r2_filter.py --root .
+          if ($LASTEXITCODE -ne 0) { throw 'App-local R2 build failed' }
+      - name: Restore the verified owned-context DrJit application core
+        id: native-core
+        uses: actions/cache/restore@v4
+        with:
+          path: app/imaginery/_native/windows
+          key: windows-owned-context-drjit150-v050-${{ hashFiles('tools/build_drjit_windows.py', 'tools/build_application_native.py') }}
+      - name: Restore the exact LLVM SDK if the core needs building
+        if: steps.native-core.outputs.cache-hit != 'true'
+        id: llvm-sdk
+        uses: actions/cache/restore@v4
+        with:
+          path: build/application-llvm-sdk/llvm-22.1.0-sdk
+          key: windows-llvm-sdk-22.1.0-2dd6a6c990865f98766dec58cce1cbfba48e5affc0098e5b1fff96c2f1d23e81
+      - name: Build the already qualified native ownership fix
+        if: steps.native-core.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          python tools/build_application_native.py --baseline-root build/windows-v050 --source-root . --build-dir build/application-native-core --sdk-cache build/application-llvm-sdk
+          if ($LASTEXITCODE -ne 0) { throw 'Application native ownership fix failed to build' }
+      - name: Retain the exact LLVM SDK
+        if: steps.native-core.outputs.cache-hit != 'true' && steps.llvm-sdk.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: build/application-llvm-sdk/llvm-22.1.0-sdk
+          key: windows-llvm-sdk-22.1.0-2dd6a6c990865f98766dec58cce1cbfba48e5affc0098e5b1fff96c2f1d23e81
+      - name: Retain the verified application native overlay
+        if: steps.native-core.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: app/imaginery/_native/windows
+          key: windows-owned-context-drjit150-v050-${{ hashFiles('tools/build_drjit_windows.py', 'tools/build_application_native.py') }}
+      - name: Add exact v0.5 Python, native, speech and reference dependencies
+        shell: pwsh
+        run: |
+          python tools/prepare_windows_v050.py --root build/windows-v050 --cache build/v050-downloads --source-commit $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Complete v0.5 runtime assembly failed' }
+      - name: Run actual packaged native, model, media and application checks
+        shell: pwsh
+        run: |
+          python tools/run_v050_checks.py --root build/windows-v050 --output build/v050-validation
+          if ($LASTEXITCODE -ne 0) { throw 'Actual Windows v0.5 qualification failed' }
+      - name: Package the complete verified Windows application
+        shell: pwsh
+        run: |
+          python tools/package_v050.py --root build/windows-v050 --output dist/v050 --source-commit $env:GITHUB_SHA --validation build/v050-validation/VALIDATION.json
+          if ($LASTEXITCODE -ne 0) { throw 'Full Windows v0.5 package integrity verification failed' }
+      - name: Retain the full package and actual execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Imaginery-Studio-v050-Windows-${{ github.run_number }}
+          path: |
+            dist/v050/**
+            build/v050-downloads/build.log
+            build/windows-v050/runtime/v050-build/**
+            build/windows-v050/runtime/PACKAGE_MANIFEST_v050.json
+            build/windows-v050/FULL_PACKAGE_MANIFEST_v050.json
+            build/windows-v050/APPLICATION_RELEASE.json
+            app/imaginery/_native/windows/DRJIT_WINDOWS.json
+            app/imaginery/_r2_filter_windows.json
+            build/application-native-core/drjit-windows-build.log
+            build/v050-validation/**
+            !build/v050-validation/**/kernel-cache/**
+            !build/v050-validation/*kernel-cache*/**
+            !build/v050-validation/**/cache/**
+          retention-days: 30

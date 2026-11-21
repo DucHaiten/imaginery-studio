@@ -86,6 +86,7 @@ if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==expected){fs.mkdirSy
     files=[{'file':str(p),'sha256':_hash_file(p)} for p in sorted(selected)]
     result={'schema_version':1,'adapter_version':ADAPTER_VERSION,'worker':str(worker),'node':str(Path(node).resolve()),
             'node_sha256':_hash_file(Path(node).resolve()),'geometry_python_sha256':_GEOMETRY_SOURCE_HASH,
+            'geometry_producers_sha256':_hash_file(Path(__file__).with_name('geometry_v050.py')),
             'upstream_reference':INK_COMMIT,'dependency_policy':'code-tree-and-static-relative-imports-plus-declared-files','files':files}
     result['sha256']=hashlib.sha256(_canonical(result)).hexdigest()
     return result
@@ -168,8 +169,6 @@ def compile_entity(entity: dict, project_dir: str | Path, seed: int = 0, *, comp
     if kind not in COMPILED_KINDS:raise GeometryError(f'Unsupported geometry kind: {kind}')
     if type(seed) is not int:raise GeometryError('Geometry seed must be an integer')
     params=entity.get('params',{})
-    if any(k in params for k in ('simplify','targetTriangles','target_triangles')):
-        raise GeometryError('Ink Studio recipe route does not implement mesh simplification; use geometry_requirements.max_triangles to measure an output budget')
     identity=compiler or compiler_identity();worker=Path(identity['worker']);node=identity['node']
     source={'id':entity['id'],'kind':kind,'params':copy.deepcopy(params),'material':entity.get('material','default')}
     try:digest=hashlib.sha256(_canonical({'source':source,'seed':seed&0xFFFFFFFF,'compiler_identity':identity['sha256']})).hexdigest()
@@ -192,7 +191,9 @@ def compile_entity(entity: dict, project_dir: str | Path, seed: int = 0, *, comp
         # Detect a changed selected implementation during the worker operation.
         for item in identity['files']:
             if not Path(item['file']).is_file() or _hash_file(item['file'])!=item['sha256']:raise GeometryError('Compiler dependency changed during geometry generation')
-        manifest=_validate_output(json.loads(completed.stdout),temporary,entity,identity,generated=True)
+        from .geometry_v050 import simplify_compiled_manifest
+        manifest=simplify_compiled_manifest(json.loads(completed.stdout),temporary,entity)
+        manifest=_validate_output(manifest,temporary,entity,identity,generated=True)
         (temporary/'manifest.json').write_text(json.dumps(manifest,indent=2,allow_nan=False))
         try:temporary.rename(output)
         except OSError:

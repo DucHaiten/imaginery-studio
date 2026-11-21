@@ -453,7 +453,7 @@ def _material_native(material, project_dir, texture_cache=None):
         raise UnsupportedFeature(f"Material {material.get('id')} has unevaluated procedural fields. Bake fields before rendering.")
     if material.get("layers") or material.get("displacement"):
         raise UnsupportedFeature("Custom material layers and true displacement require a compiled adapter; they are not silently flattened")
-    known_textures = {"base_color", "roughness", "normal", "bump", "opacity", "metallic", "emission"}
+    known_textures = {"base_color", "roughness", "normal", "bump", "opacity", "metallic", "emission", "sigma_a"}
     unknown = set(material.get("textures", {})) - known_textures
     if unknown:
         raise UnsupportedFeature(f"Unsupported material texture layers: {sorted(unknown)}")
@@ -466,7 +466,7 @@ def _material_native(material, project_dir, texture_cache=None):
     native = material.get("native", {})
     native_allowed = {"clearcoat_gloss", "sheen_tint", "spec_tint", "specular", "bump_scale", "two_sided",
                       "eumelanin", "pheomelanin", "longitudinal_roughness", "azimuthal_roughness",
-                      "scale_tilt", "sigma_a", "ext_ior", "diff_trans", "emission_strength", "epidermal_weight"}
+                      "scale_tilt", "sigma_a", "absorption_scale", "ext_ior", "diff_trans", "emission_strength", "epidermal_weight"}
     if set(native) - native_allowed:
         raise UnsupportedFeature(f"Unsupported native material properties: {sorted(set(native) - native_allowed)}")
     param = lambda k, default: native.get(k, material.get(k, default))
@@ -546,7 +546,13 @@ def _material_native(material, project_dir, texture_cache=None):
                 "azimuthal_roughness": _number(param("azimuthal_roughness", roughness), "azimuthal hair roughness", .001, 1),
                 "scale_tilt": _number(param("scale_tilt", 2), "hair scale tilt", -90, 90)}
         sigma_a = param("sigma_a", None)
-        if sigma_a is not None:
+        if material.get('textures', {}).get('sigma_a'):
+            bsdf.update(sigma_a=texture('sigma_a', None),
+                        scale=_number(param('absorption_scale', 1), 'hair absorption scale', 0))
+            audit['hair_absorption_mapping'] = {'source': 'textures.sigma_a', 'working_units': 'inverse metres',
+                'color_conversion': 'none; coefficient texture is linear data',
+                'coordinate_domain': 'native curve surface UV', 'scale': bsdf['scale']}
+        elif sigma_a is not None:
             sigma = np.asarray(_vec(sigma_a, name="hair sigma_a"))
             if np.min(sigma) < 0:
                 raise RendererError("hair sigma_a must be nonnegative inverse metres")
@@ -555,8 +561,9 @@ def _material_native(material, project_dir, texture_cache=None):
         else:
             bsdf.update(eumelanin=_number(param("eumelanin", 1.3), "eumelanin", 0),
                         pheomelanin=_number(param("pheomelanin", .2), "pheomelanin", 0))
-        if material.get("textures"):
-            raise UnsupportedFeature("Native hair uses pigment or absorption coefficients; texture surface adapters are not implemented for curves")
+        unknown_hair = set(material.get('textures', {})) - {'sigma_a'}
+        if unknown_hair:
+            raise UnsupportedFeature('Native hair texture channels must describe absorption in inverse metres: '+str(sorted(unknown_hair)))
     else:
         raise UnsupportedFeature(f"Unsupported material type: {kind}")
     if kind not in {"glass", "water", "skin"} and material.get("medium"):
@@ -571,7 +578,9 @@ def _material_native(material, project_dir, texture_cache=None):
             emission = {"type": "area", "radiance": _rgb(radiance, reflectance=False)}
         else:
             audit["emission_mapping"] = "zero radiance: no native emitter attached"
-    consumed = {"base_color", "normal", "bump", "opacity", "emission"}
+    if kind != 'hair' and material.get('textures', {}).get('sigma_a'):
+        raise UnsupportedFeature('textures.sigma_a is a native hair coefficient; volume absorption belongs to medium.sigma_a')
+    consumed = {'sigma_a'} if kind == 'hair' else {"base_color", "normal", "bump", "opacity", "emission"}
     if kind not in {"diffuse", "emissive"}:
         consumed.add("roughness")
     if kind in {"principled", "metal"}:
@@ -664,7 +673,10 @@ def _settings(snapshot, settings=None):
 
 
 def _camera_sensor(camera, settings):
-    mi, _ = _runtime()
+    mi, dr = _runtime()
+    if 'world_to_camera' in camera or any(key in camera for key in ('fx', 'fy', 'cx', 'cy')) or camera.get('projection') == 'orthographic':
+        from .calibrated_camera import calibrated_sensor
+        return calibrated_sensor(camera, settings, mi, dr)
     pos = _vec(camera.get("position"), name="camera position", default=[5, -7, 3])
     target = _vec(camera.get("target"), name="camera target", default=[0, 0, 1])
     up = _vec(camera.get("up"), name="camera up", default=[0, 0, 1])
@@ -1165,6 +1177,10 @@ def _render_cache_key(snapshot, project_dir, settings):
 
 def _update_opaque_camera(scene, camera):
     mi, dr = _runtime()
+    if hasattr(scene.sensors()[0], 'calibration'):
+        # Calibrated extrinsics and intrinsics are already part of the scene
+        # cache key; standard look-at defaults must not overwrite them.
+        return
     pos = _vec(camera.get("position"), name="camera position", default=[5, -7, 3])
     target = _vec(camera.get("target"), name="camera target", default=[0, 0, 1])
     up = _vec(camera.get("up"), name="camera up", default=[0, 0, 1])

@@ -17,7 +17,8 @@ from urllib.parse import quote, unquote, urlparse
 from .store import atomic_json, digest
 
 PATH_KEYS = frozenset({'path', 'source_path', 'original_path', 'import_record',
-                       'texture_path', 'mesh_path', 'filename', 'hdr_path'})
+                       'texture_path', 'mesh_path', 'filename', 'hdr_path',
+                       'manifest','alignment_path','recipe_path','preview','input_manifest'})
 PATH_COLLECTIONS = frozenset({'textures', 'input_files', 'dependencies'})
 OPTIONAL_PROVENANCE_KEYS = frozenset({'working_path', 'source_file', 'original_source_file'})
 

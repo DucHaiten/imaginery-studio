@@ -70,7 +70,7 @@ def test_declared_topology_parts_budget_and_unknown_methods(tmp_path):
     assert failed['geometry_requirements_status']=='fail'
     assert any(c.get('part_id')=='neck' and c['status']=='fail' for c in failed['geometry_diagnostics'])
     source['geometry_requirements']={'entities':{'sheet':{'self_intersection':False}}}
-    assert prepare_snapshot(source,tmp_path)['geometry_requirements_status']=='unknown'
+    assert prepare_snapshot(source,tmp_path)['geometry_requirements_status']=='pass'
     source=scene(entity('box'));source['geometry_requirements']={'entities':{'box':{'max_triangles':1}}}
     budget=prepare_snapshot(source,tmp_path)['geometry_requirements_report']['checks'][0]
     assert budget['status']=='fail' and budget['observed']==12 and 'not_invoked' in budget['solver']
@@ -88,12 +88,14 @@ def test_actual_fcl_contact_threshold_changes_acceptance(tmp_path):
 
 def test_terrain_sampling_diagnostic_is_consumed_by_declared_requirement(tmp_path):
     terrain=entity('ground','terrain',{'size':[1,1],'resolution':[4,4],'microdetail':{'amplitude':0.01,'wavelength':0.1}})
-    source=scene(terrain);source['geometry_requirements']={'entities':{'ground':{'sampling_sufficient':True}}}
+    source=scene(terrain)
     low=prepare_snapshot(source,tmp_path)
-    assert low['geometry_requirements_status']=='fail'
+    assert low['geometry_requirements_status']=='not_requested'
     assert any(item.get('type')=='undersampled_microdetail' for item in low['geometry_diagnostics'])
-    terrain['params']['resolution']=[32,32]
-    assert prepare_snapshot(source,tmp_path)['geometry_requirements_status']=='pass'
+    source['geometry_requirements']={'entities':{'ground':{'sampling_sufficient':True}}}
+    repaired=prepare_snapshot(source,tmp_path)
+    assert repaired['geometry_requirements_status']=='pass'
+    assert repaired['geometry_sampling_resolutions'][0]['status']=='resolved'
 
 
 def test_bound_wall_field_uses_one_mask_chart_and_does_not_double_normal(tmp_path):
@@ -140,7 +142,11 @@ def test_geometry_cache_repairs_changed_part_payload_and_sdf_is_measured_closed(
     repeated=compile_entity(rock,tmp_path,seed=7)
     assert repeated['cache_key']==result['cache_key'] and path.read_bytes()==original
     rock['params']['simplify']={'targetTriangles':40}
-    with pytest.raises(GeometryError,match='does not implement mesh simplification'):compile_entity(rock,tmp_path)
+    simplified=compile_entity(rock,tmp_path)
+    report=simplified['features']['geometry_operations'][0]
+    assert report['requested_triangles']==40
+    assert report['achieved_triangles']==simplified['triangle_count']
+    assert report['status'] in {'ok','constrained','budget'}
 
 
 def test_original_surface_nets_two_sphere_nonmanifold_fixture_is_rejected(tmp_path):

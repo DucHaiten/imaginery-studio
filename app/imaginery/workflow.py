@@ -25,7 +25,7 @@ DEFAULT_CRITERIA = [
     {'id':'source.geometry','kind':'geometry','required':True},
 ]
 KINDS = {'structure','dependencies','geometry','parts','views','temporal',
-         'likeness','recording','ncl','custom'}
+         'likeness','recording','ncl','custom','convergence','surface','cps'}
 EFFECTS = {
     'geometry':{'geometry','uv','skin_binding','collider','lod','observation','render','export'},
     'material':{'material','observation','render','export'},
@@ -35,6 +35,8 @@ EFFECTS = {
     'assets':{'assets','geometry','material','observation','render','export'},
     'contract':{'acceptance'},
     'ncl':{'ncl'},
+    'reference':{'reference','observation','acceptance'},
+    'media':{'media','timing','observation','render','export'},
 }
 
 
@@ -52,6 +54,9 @@ def effect_report(before, after):
                 if before.get('materials',{}).get(mid,{}).get('fields') != after.get('materials',{}).get(mid,{}).get('fields'):
                     changed.add('geometry')
     if before.get('seed')!=after.get('seed'):changed.update({'geometry','material'})
+    if before.get('actors')!=after.get('actors'):changed.update({'geometry','motion'})
+    if before.get('reference_pipeline')!=after.get('reference_pipeline'):changed.add('reference')
+    if before.get('media_assets')!=after.get('media_assets'):changed.add('media')
     for fields, domain in [(('lights','environment'),'light'),(('camera',),'camera'),
                            (('timeline',),'motion'),(('assets','references'),'assets')]:
         if any(before.get(k)!=after.get(k) for k in fields):changed.add(domain)
@@ -106,6 +111,8 @@ def configure(source, request):
                               'semantic_judgment':'diagnostic_not_hard_oracle'})
     if request.get('cps') is not None:
         cps=copy.deepcopy(request['cps'])
+        if current.get('cps',{}).get('kernel') and cps!=current['cps']:
+            raise ValueError('Use cps.apply to revise versioned CPS state')
         if cps.get('host_mode','INTERACTIVE_PULL_ONLY') not in {'INTERACTIVE_PULL_ONLY','CONTINUOUS_OWNED_HOST'}:
             raise ValueError('Unknown host execution capability')
         current['cps']=cps
@@ -157,7 +164,7 @@ def _leaf_changes(a,b,prefix=''):
 
 def check_repair_scope(before, after, action):
     repair=before.get('workflow',{}).get('active_repair')
-    if not repair or action in {'repair.begin','repair.end','workflow.configure'}:return
+    if not repair or action in {'repair.begin','repair.end','workflow.configure','cps.apply'}:return
     # A repair contract is tied to a specific starting revision. Each accepted
     # mutation advances expected_revision through the same transaction path.
     if before['revision']!=repair.get('expected_revision',repair['base_revision']):
@@ -408,7 +415,7 @@ class ProjectWorkflow:
             kind=criterion['kind'];outcome='UNKNOWN';measurement={}
             try:
                 supported={'id','kind','required','label','description'}|{'parts':{'parts'},'temporal':{'provider','fps','duration_seconds','interval','observed_intervals'},
-                    'custom':set(criterion),'likeness':set(criterion),'recording':set(criterion)}.get(kind,set())
+                    'custom':set(criterion),'likeness':set(criterion),'recording':set(criterion),'convergence':set(criterion),'surface':set(criterion),'cps':set(criterion)}.get(kind,set())
                 unsupported=set(criterion)-supported
                 if unsupported:
                     measurement={'reason':'Evaluator does not implement these criterion parameters','unsupported_parameters':sorted(unsupported)}
@@ -446,8 +453,30 @@ class ProjectWorkflow:
                     data=source.get('workflow',{}).get('ncl',{})
                     if data:measurement=validate_narrative(data,project_id=source['id']);outcome='PASS'
                     else:measurement={'reason':'No accepted narrative state exists','model_calls':0}
-                elif kind=='likeness':measurement={'reason':'No calibrated reference-fidelity evaluator is installed','required_provider':'reference_fidelity','raw_reference_requirement_retained':True}
-                elif kind=='recording':measurement={'reason':'No completed session-capture provider receipt','required_provider':'session_capture'}
+                elif kind in {'likeness','surface'}:
+                    from .reference import evaluate_reference
+                    measurement=evaluate_reference(source,self.store.project_dir,criterion)
+                    outcome=measurement.get('status','UNKNOWN')
+                elif kind=='recording':
+                    from .recording import RecordingSession
+                    recorder=RecordingSession(self.store)
+                    sid=criterion.get('session_id') or recorder._active_id()
+                    if sid:
+                        measurement=recorder.verify(sid,required_provider=criterion.get('provider'),required_source_id=source['id'],minimum_revision=criterion.get('minimum_revision'))
+                        outcome='PASS' if measurement.get('passed') or measurement.get('status') in {'PASS','passed','completed'} else 'FAIL'
+                    else:measurement={'reason':'Recording has not been started for this goal'}
+                elif kind=='convergence':
+                    from .convergence import ConvergenceRunner
+                    if criterion.get('run_id'):
+                        measurement=ConvergenceRunner(self.store).verify(criterion['run_id'])
+                        outcome=measurement.get('status','UNKNOWN')
+                    else:measurement={'reason':'Convergence run has not yet been produced'}
+                elif kind=='cps':
+                    from .cps import validate_kernel,check_gate,evidence_basis
+                    cps=source.get('workflow',{}).get('cps',{});validate_kernel(cps)
+                    session=cps.get('kernel',{});decision=check_gate(session,criterion.get('gate_id','GATE-S10-RENDER'),evidence_basis(source,self.store.project_dir)) if session else {}
+                    outcome='PASS' if decision.get('status') in {'PASS','PASS_WITH_ASSURANCE_LIMIT'} else 'FAIL' if decision.get('status')=='FAIL' else 'UNKNOWN'
+                    measurement={'decision':decision,'semantic_readiness':'M0','scope':'kernel mechanical enforcement, diagnostic semantic judgment'}
                 else:measurement={'reason':'Missing qualified evaluator','required_provider':criterion.get('provider',criterion['id'])}
             except Exception as exc:outcome='FAIL';measurement={'error':type(exc).__name__,'message':str(exc)}
             results.append({'id':criterion['id'],'kind':kind,'required':criterion.get('required',True),'criterion_hash':digest(criterion),'outcome':outcome,'measurement':measurement})

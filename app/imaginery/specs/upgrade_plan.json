@@ -1,0 +1,2649 @@
+{
+  "schema": "imaginery.upgrade.implementation-plan.v1",
+  "date": "2026-11-21",
+  "status": "DESIGN_WITH_FINITE_REFERENCE_CODE_NOT_ENGINE_RELEASE",
+  "baseline_commit": "a061dc40401ae7821f1b6d064e914cd522fc291b",
+  "user_goal": "Tự nối toàn bộ chức năng Studio qua normal route, giảm phụ thuộc prompt thủ công, kế thừa v1.5/CPS/NCL và các lỗi thực tế.",
+  "authority": {
+    "project": "One v1.5 Project Coordinator; existing native ProjectStore remains source bridge.",
+    "world": "EngineHost owns actual physical/runtime outcomes within its implemented domain.",
+    "CPS": "Canonical CPS schema/state/MCP/GateSpec owners; versioned profile/reference mapping only.",
+    "NCL": "Accepted canon/subjective state in its namespace; host performs semantic interpretation.",
+    "cross_store": "Idempotent outbox/inbox and explicit pending projection; no fictitious distributed atomic commit."
+  },
+  "mandatory_lifecycle": [
+    "Goal and applicable obligations before inventory",
+    "Typed producer resolution or visible missing need",
+    "Stage mutation and exact revision/scope/structural validation",
+    "Commit source and propagate actual effects",
+    "Compute admission: available prerequisites, feature/resource/input compatibility",
+    "Execute on retained candidate; output remains candidate",
+    "Observe/check consumer and affected protected scopes",
+    "Repair from violations and exact base; recheck affected domains",
+    "Publication admission: all current required criteria AND exact candidate identity",
+    "Persist receipts, delivery status and resume basis"
+  ],
+  "light_operation_policy": "Queries, selection, metadata, draft saves and previews keep necessary structural guards. Expensive checks run by actual impact and before the relevant final criterion can pass.",
+  "capability_states": [
+    "DESIGN_ONLY",
+    "BODY_IMPLEMENTED",
+    "BODY_QUALIFIED",
+    "SCOPED_ROUTABLE_PENDING_REUSE",
+    "QUALIFIED_NORMAL_REUSE",
+    "PRODUCT_QUALIFIED",
+    "TARGET_QUALIFIED"
+  ],
+  "state_rule": "Each state requires its own evidence and domain. Names are not sufficient; product/target claims retain all inherited predicate obligations.",
+  "full_scope": {
+    "families": 16,
+    "cases": 57,
+    "units": 83,
+    "baseline_steps": 841,
+    "audit_findings": 48,
+    "native_commands": 42,
+    "reusable_scripts": 25
+  },
+  "work_packages": [
+    {
+      "id": "W00",
+      "title": "Giữ baseline, nguồn và phạm vi",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [],
+      "input_requirements": [
+        "v1.5 nguyên bản",
+        "source commit và tree",
+        "48 audit",
+        "bằng chứng hai vòng dựng",
+        "CPS khóa và nguồn NCL"
+      ],
+      "actions": [
+        "Giữ nguyên 841 ID và cả hai graph phụ thuộc; bảo toàn 57 case và 83 unit.",
+        "Phân biệt trạng thái lịch sử, source đã đọc, cơ chế đã chạy và capability mới chỉ đề xuất.",
+        "Ghi input lịch sử chưa materialize thành prerequisite còn thiếu trước khi bước đó đủ điều kiện chạy."
+      ],
+      "outputs": [
+        "BaselineRegister",
+        "SourceIdentityRegister",
+        "UnresolvedPrerequisiteRegister"
+      ],
+      "closure_conditions": [
+        "Tập ID không thiếu hoặc trùng; metadata kế thừa đúng nguyên nguồn.",
+        "Không dùng qualified lịch sử làm proof runtime hiện tại."
+      ],
+      "integration_hook_ids": [],
+      "audit_mechanisms": [],
+      "audit_ids": [],
+      "scope": "Upgrade implementation/qualification package; not a replacement for inherited atomic steps.",
+      "source_hook_refs": [],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W01",
+      "title": "Authority, mục tiêu và hợp đồng đầu ra",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W00"
+      ],
+      "input_requirements": [
+        "Yêu cầu người dùng",
+        "30 record v1.5",
+        "nguồn project và quyền hiện có"
+      ],
+      "actions": [
+        "Bổ sung profile có version trong authority hiện có, không lập project store thứ hai.",
+        "Dựng RequiredGraph từ mục tiêu trước khi nhìn inventory; tách required, conditional, optional và unresolved.",
+        "Phân biệt thông tin người dùng xác nhận, quan sát, prior và giả định model."
+      ],
+      "outputs": [
+        "Goal/Need profiles",
+        "Criterion/applicability contract",
+        "record migration"
+      ],
+      "closure_conditions": [
+        "Cùng ý định ngắn/dài giữ cùng nghĩa vụ bắt buộc.",
+        "Thiếu chức năng không làm biến mất nghĩa vụ.",
+        "Query và lưu draft không bị ép chạy quality pipeline cuối."
+      ],
+      "integration_hook_ids": [
+        "H01",
+        "H02",
+        "H14"
+      ],
+      "audit_mechanisms": [
+        "M00",
+        "M01"
+      ],
+      "audit_ids": [
+        "01",
+        "06"
+      ],
+      "scope": "Upgrade implementation/qualification package; not a replacement for inherited atomic steps.",
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/0",
+        "research/integration_hooks.json#/hooks/1",
+        "research/integration_hooks.json#/hooks/13"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W02",
+      "title": "Dependency, cache và hiệu lực bằng chứng",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01"
+      ],
+      "input_requirements": [
+        "Source revision",
+        "asset bytes",
+        "producer input/output",
+        "implementation/backend identity"
+      ],
+      "actions": [
+        "Thu dependency theo tài sản và subresource dùng thật, có cả delayed state và temporal history.",
+        "Đóng băng candidate và asset closure cho job; đổi input làm dirty downstream chính xác.",
+        "Tái sử dụng hoặc rebind receipt theo support đã kiểm; không chỉ tin revision hoặc tên file."
+      ],
+      "outputs": [
+        "Effect/dependency records",
+        "content fingerprints",
+        "candidate snapshot",
+        "support rebind protocol"
+      ],
+      "closure_conditions": [
+        "Đổi topology làm UV/bake/skin/collider phụ thuộc hết hiệu lực.",
+        "Đổi material không làm dựng lại rig không phụ thuộc.",
+        "Cùng tên asset nhưng bytes khác không dùng cache/proof cũ.",
+        "Rebind có counterexample dependency ẩn."
+      ],
+      "integration_hook_ids": [
+        "H03",
+        "H04",
+        "H05",
+        "H15"
+      ],
+      "audit_mechanisms": [
+        "M07",
+        "M08"
+      ],
+      "audit_ids": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "scope": "Upgrade implementation/qualification package; not a replacement for inherited atomic steps.",
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/2",
+        "research/integration_hooks.json#/hooks/3",
+        "research/integration_hooks.json#/hooks/4",
+        "research/integration_hooks.json#/hooks/14"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W03",
+      "title": "Normal route, Resolver và Factory",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02"
+      ],
+      "input_requirements": [
+        "RequiredGraph",
+        "registry năng lực thật",
+        "input có kiểu",
+        "capability và cost profiles"
+      ],
+      "actions": [
+        "Gắn vào entrypoint chung UI/CLI/MCP/Builder, giữ các producer đã tự chạy trong prepare_snapshot.",
+        "Tự gọi producer thiếu khi điều kiện áp dụng là TRUE; FALSE cần căn cứ, UNKNOWN giữ nhu cầu mở.",
+        "Cho Factory phát triển/ghép body có thiếu, qualify rồi mở scoped route và kiểm lần dùng lại thứ hai."
+      ],
+      "outputs": [
+        "ResolvedRequest",
+        "provider graph",
+        "missing-body work item",
+        "normal reuse receipt"
+      ],
+      "closure_conditions": [
+        "Thiếu producer được phát hiện, không tạo initialized stub rồi pass.",
+        "BODY_QUALIFIED tới SCOPED_ROUTABLE_PENDING_REUSE tới QUALIFIED_NORMAL_REUSE có witness riêng.",
+        "Đổi frontend không vượt qua guard."
+      ],
+      "integration_hook_ids": [
+        "H01",
+        "H02",
+        "H05",
+        "H16"
+      ],
+      "audit_mechanisms": [
+        "M00"
+      ],
+      "audit_ids": [
+        "06"
+      ],
+      "scope": "Upgrade implementation/qualification package; not a replacement for inherited atomic steps.",
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/0",
+        "research/integration_hooks.json#/hooks/1",
+        "research/integration_hooks.json#/hooks/4",
+        "research/integration_hooks.json#/hooks/15"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W04",
+      "title": "Quan sát toàn đối tượng, thời gian và nghiệm thu",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02"
+      ],
+      "input_requirements": [
+        "Mục tiêu và criterion",
+        "target occurrence",
+        "geometry/state/time",
+        "ảnh quan sát hoặc kết quả runtime thật"
+      ],
+      "actions": [
+        "Sinh coverage theo vùng cần thấy, normal/occlusion, trạng thái, thời gian, tiếp xúc và hành vi.",
+        "Chạy probe rẻ như silhouette, clay, AOV, contact hoặc event trước final compute.",
+        "Dùng evaluator đã qualify; phân biệt PASS/FAIL/UNKNOWN/NA và nhận định ngữ nghĩa chưa hiệu chuẩn.",
+        "Giữ view/state chưa dùng để sửa cho các phép đánh giá độc lập phù hợp."
+      ],
+      "outputs": [
+        "CoverageContract profile",
+        "Observation/ViolationSet",
+        "current evidence receipts"
+      ],
+      "closure_conditions": [
+        "Thiếu góc đối diện, vùng khuất có nghĩa vụ, khoảng thời gian hoặc state không được completed.",
+        "Video orbit không tự thay topology, motion, collision hoặc gameplay proof.",
+        "Manual review được ghi đúng là quan sát người/agent thực hiện, không tự điền PASS bằng script."
+      ],
+      "integration_hook_ids": [
+        "H07",
+        "H08",
+        "H12",
+        "H17"
+      ],
+      "audit_mechanisms": [
+        "M02",
+        "M03",
+        "M18"
+      ],
+      "audit_ids": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "scope": "Upgrade implementation/qualification package; not a replacement for inherited atomic steps.",
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/6",
+        "research/integration_hooks.json#/hooks/7",
+        "research/integration_hooks.json#/hooks/11",
+        "research/integration_hooks.json#/hooks/16"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W05",
+      "title": "Sửa có phạm vi và transaction",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W02",
+        "W04"
+      ],
+      "input_requirements": [
+        "ViolationSet",
+        "base revision",
+        "AllowedTargetIDs",
+        "stable fields",
+        "affected neighbors"
+      ],
+      "actions": [
+        "Dựng repair theo nguyên nhân; giữ phần ngoài phạm vi bằng structural diff.",
+        "Kiểm exact base và mutation scope trước commit; structural invariant luôn chạy.",
+        "Đưa phần ảnh hưởng tới recheck; full repair dùng virtual AppliedPatch và protected-element/drift checks."
+      ],
+      "outputs": [
+        "RepairContract adapter",
+        "AppliedPatch",
+        "effect report",
+        "recheck queue"
+      ],
+      "closure_conditions": [
+        "Sai revision hoặc vượt scope bị từ chối.",
+        "Sửa một góc phải kiểm các vùng/state cùng bị ảnh hưởng.",
+        "WIP lưu được khi quality pending; pending không được final promotion."
+      ],
+      "integration_hook_ids": [
+        "H03",
+        "H04",
+        "H12",
+        "H16"
+      ],
+      "audit_mechanisms": [
+        "M04",
+        "M17"
+      ],
+      "audit_ids": [
+        "07",
+        "08",
+        "48"
+      ],
+      "scope": "Upgrade implementation/qualification package; not a replacement for inherited atomic steps.",
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/2",
+        "research/integration_hooks.json#/hooks/3",
+        "research/integration_hooks.json#/hooks/11",
+        "research/integration_hooks.json#/hooks/15"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W06",
+      "title": "Job bền, device và render",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W02",
+        "W03"
+      ],
+      "input_requirements": [
+        "ResolvedRequest",
+        "retained candidate",
+        "backend feature matrix",
+        "host execution capability"
+      ],
+      "actions": [
+        "Chọn device theo compatibility rồi chi phí; dùng default/override có nguồn rõ.",
+        "Thống nhất job owner/status/cancel/resume qua process và UI/CLI/MCP.",
+        "Compute admission chỉ đòi prerequisite có trước compute; giữ terminal job tách goal acceptance.",
+        "Host pull-only trả WAIT_HOST_PULL thay vì hứa chạy nền không có owner."
+      ],
+      "outputs": [
+        "Durable job record",
+        "resolved render request",
+        "resume protocol",
+        "device admission report"
+      ],
+      "closure_conditions": [
+        "Queued export không đổi input theo scene đang mở.",
+        "CLI async owner không đóng trước job.",
+        "Restart và retry giữ đúng job/candidate; stale completion không thành current proof.",
+        "Scene không hỗ trợ backend được xử lý trước khi tính."
+      ],
+      "integration_hook_ids": [
+        "H05",
+        "H06",
+        "H07",
+        "H13"
+      ],
+      "audit_mechanisms": [
+        "M12",
+        "M13"
+      ],
+      "audit_ids": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "43"
+      ],
+      "scope": "Upgrade implementation/qualification package; not a replacement for inherited atomic steps.",
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/4",
+        "research/integration_hooks.json#/hooks/5",
+        "research/integration_hooks.json#/hooks/6",
+        "research/integration_hooks.json#/hooks/12"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W07",
+      "title": "Xuất, consumer và package",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W02",
+        "W04",
+        "W06"
+      ],
+      "input_requirements": [
+        "Candidate đã đóng băng",
+        "export intent",
+        "format/consumer contract",
+        "dependency closure"
+      ],
+      "actions": [
+        "Tạo output candidate trước, sau đó chạy consumer và kiểm semantics thực.",
+        "Giữ primitive/mesh/UV/material/rig/morph/animation đúng hoặc ghi loss có kiểu.",
+        "Resolve assets, URI, units và binary/model dependencies; mở lại ở nơi khác.",
+        "Final publication kiểm tất cả nghĩa vụ áp dụng trên đúng output; không yêu cầu output proof trước compute."
+      ],
+      "outputs": [
+        "Export candidate",
+        "semantic retention/loss report",
+        "consumer receipt",
+        "relocatable package"
+      ],
+      "closure_conditions": [
+        "Textured mesh thiếu UV không âm thầm pass.",
+        "Static export không đóng animation goal.",
+        "Bundle thiếu dependency hoặc relocation hỏng không completed.",
+        "Proof của candidate khác bị từ chối."
+      ],
+      "integration_hook_ids": [
+        "H09",
+        "H11",
+        "H15"
+      ],
+      "audit_mechanisms": [
+        "M09",
+        "M10",
+        "M11",
+        "M15"
+      ],
+      "audit_ids": [
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "44",
+        "45",
+        "46"
+      ],
+      "scope": "Upgrade implementation/qualification package; not a replacement for inherited atomic steps.",
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/8",
+        "research/integration_hooks.json#/hooks/10",
+        "research/integration_hooks.json#/hooks/14"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W08",
+      "title": "Media và quay toàn phiên",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W06",
+        "W07"
+      ],
+      "input_requirements": [
+        "Video/recording obligations",
+        "frames và timestamps",
+        "capture provider"
+      ],
+      "actions": [
+        "Tự gắn capture vào lifecycle khi goal yêu cầu quay, ghi khoảng coverage và gap thật.",
+        "Giữ video quá trình và turntable là hai output riêng.",
+        "Finalize container, decode, frame count/PTS/duration và audio sync khi áp dụng.",
+        "Trả recording partial/incomplete theo dữ liệu thực nếu có khoảng gián đoạn."
+      ],
+      "outputs": [
+        "Capture session manifest",
+        "finalized media candidate",
+        "decode/temporal report"
+      ],
+      "closure_conditions": [
+        "File tồn tại không đủ chứng minh video đọc được.",
+        "Capture chưa bắt đầu không được giả thành đã quay từ đầu.",
+        "Hủy và retry không tráo thứ tự/timestamp; codec lỗi không completed."
+      ],
+      "integration_hook_ids": [
+        "H10",
+        "H13",
+        "H18"
+      ],
+      "audit_mechanisms": [
+        "M14",
+        "M16"
+      ],
+      "audit_ids": [
+        "42",
+        "47"
+      ],
+      "scope": "Upgrade implementation/qualification package; not a replacement for inherited atomic steps.",
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/9",
+        "research/integration_hooks.json#/hooks/12",
+        "research/integration_hooks.json#/hooks/17"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W09",
+      "title": "Adapter CPS theo canonical contract",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W03",
+        "W05"
+      ],
+      "input_requirements": [
+        "CPS schema/state/MCP/GateSpec V1.0",
+        "IntentField",
+        "OutputContract",
+        "host capability"
+      ],
+      "actions": [
+        "Giữ activation riêng với Lite/Full; deterministic edit vẫn dùng normal guards không bắt phân kỳ.",
+        "Map canonical records bằng versioned reference/profile vào authority Studio; không đổi owner schema.",
+        "Chỉ signal được CONFIRMED thành user hard constraint; M0/M1 semantic judgment giữ diagnostic.",
+        "Giữ repair scope, virtual AppliedPatch, protected elements và drift cho fallback."
+      ],
+      "outputs": [
+        "CPS capability manifest",
+        "activation/contract adapter",
+        "repair/gate adapter",
+        "25-gate conformance mapping"
+      ],
+      "closure_conditions": [
+        "Fidelity reconstruction không bị tự thêm novelty goal.",
+        "Skill-only không được công bố engine-enforced.",
+        "Lite còn đủ semantic state theo bản khóa.",
+        "Contract và quyền trong phiên được giữ, không hỏi lại routine edits đã được giao."
+      ],
+      "integration_hook_ids": [
+        "H01",
+        "H03",
+        "H04",
+        "H16"
+      ],
+      "audit_mechanisms": [],
+      "audit_ids": [],
+      "scope": "Upgrade implementation/qualification package; not a replacement for inherited atomic steps.",
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/0",
+        "research/integration_hooks.json#/hooks/2",
+        "research/integration_hooks.json#/hooks/3",
+        "research/integration_hooks.json#/hooks/15"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W10",
+      "title": "Adapter Narrative Canon Layer",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W05",
+        "W06"
+      ],
+      "input_requirements": [
+        "NCL overview 1.3 và CCA 1.4 design",
+        "project/branch/version",
+        "accepted world events",
+        "actor subjective state"
+      ],
+      "actions": [
+        "Chỉ kích hoạt khi có nghĩa vụ canon/narrative/actor continuity.",
+        "Tách accepted subjective reaction khỏi physical outcome do Studio/world authority xác lập.",
+        "Dùng outbox/inbox, event ID idempotent và delivery state nếu hai store không có transaction chung.",
+        "Replay accepted delta bằng reducer/rule version, không gọi lại model; giữ COW branch ancestry."
+      ],
+      "outputs": [
+        "NCL project binding",
+        "event/intent adapter",
+        "outbox/inbox delivery",
+        "replay and branch receipts"
+      ],
+      "closure_conditions": [
+        "Đối thoại không tự thay physical state nếu chưa có action/outcome.",
+        "Retry không tạo hai event hoặc chạy lại physics.",
+        "Save/reopen, stale write, project isolation, branch conflict và replay đúng.",
+        "Không tự merge divergent canon."
+      ],
+      "integration_hook_ids": [
+        "H01",
+        "H03",
+        "H04",
+        "H13"
+      ],
+      "audit_mechanisms": [],
+      "audit_ids": [],
+      "scope": "Upgrade implementation/qualification package; not a replacement for inherited atomic steps.",
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/0",
+        "research/integration_hooks.json#/hooks/2",
+        "research/integration_hooks.json#/hooks/3",
+        "research/integration_hooks.json#/hooks/12"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W11",
+      "title": "Qualify thành phần ngoài và mã tái sử dụng",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "25 script nguyên bytes",
+        "candidate providers có pin",
+        "input/output contracts",
+        "target hardware/OS"
+      ],
+      "actions": [
+        "Tách task constants và dựng adapter cho các cơ chế thật sự dùng lại được.",
+        "Giữ surgery 14/216 faces làm fixture và record visual review làm lịch sử.",
+        "Benchmark candidates theo cùng quality, dữ liệu, hardware và full pipeline cost.",
+        "Provider Linux đi worker adapter nếu target Windows; chỉ công bố target đã có run thực."
+      ],
+      "outputs": [
+        "Generalized providers có contract",
+        "dependency/license manifest",
+        "benchmark and reuse receipts"
+      ],
+      "closure_conditions": [
+        "Không thay body đang đạt chỉ vì tên model mới.",
+        "Code/weights/dependency license ghi riêng.",
+        "Model output không tự coi là measured geometry hoặc likeness proof.",
+        "Provider thất bại giữ RequiredFrontier và diagnostic."
+      ],
+      "integration_hook_ids": [
+        "H02",
+        "H05",
+        "H06",
+        "H15",
+        "H16"
+      ],
+      "audit_mechanisms": [],
+      "audit_ids": [],
+      "scope": "Upgrade implementation/qualification package; not a replacement for inherited atomic steps.",
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/1",
+        "research/integration_hooks.json#/hooks/4",
+        "research/integration_hooks.json#/hooks/5",
+        "research/integration_hooks.json#/hooks/14",
+        "research/integration_hooks.json#/hooks/15"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C01",
+      "title": "Quan sát ảnh và dựng nội dung chỉnh sửa được",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Ảnh/video thô, nhiều góc hoặc correspondence được cấp"
+      ],
+      "actions": [
+        "Nhận ảnh tự yêu cầu producer mask/camera/hình học còn thiếu; giữ raw/structured/prior và ambiguity riêng",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "Mask, camera/gauge, correspondence, hình học/parts, nguồn quan sát",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "Heldout view, parallax degeneracy, missing scale; 2.5D không đáp ứng asset 3D độc lập",
+        "Actual unprepared input produces independently editable geometry/parts/camera and requested observation; held-out views/time segments are evaluated.",
+        "Remove supplied masks/depth/rig answers, swap identical objects, remove parallax/scale cues and conflict timestamps. Preserve ambiguity and unresolved needs.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C01",
+      "current_capability_refs": [
+        "CAP12",
+        "CAP18",
+        "CAP21"
+      ],
+      "integration_hook_ids": [
+        "H01",
+        "H05",
+        "H07",
+        "H08",
+        "H15"
+      ],
+      "baseline_case_ids": [
+        "UC-C01-01",
+        "UC-C01-02",
+        "UC-C01-03",
+        "UC-C01-04"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-UC-C01-01-WIRE",
+        "N-ROUTE-UC-C01-01-Q",
+        "N-ROUTE-UC-C01-02-WIRE",
+        "N-ROUTE-UC-C01-02-Q",
+        "N-ROUTE-UC-C01-03-WIRE",
+        "N-ROUTE-UC-C01-03-Q",
+        "N-ROUTE-UC-C01-04-WIRE",
+        "N-ROUTE-UC-C01-04-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/0",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s2",
+      "audit_ids": [
+        "02",
+        "03"
+      ],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/0",
+        "research/integration_hooks.json#/hooks/4",
+        "research/integration_hooks.json#/hooks/6",
+        "research/integration_hooks.json#/hooks/7",
+        "research/integration_hooks.json#/hooks/14"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C02",
+      "title": "Thế giới có công năng và liên thông toàn cục",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Programme, site, room count, capacity, geometry hoặc bản vẽ"
+      ],
+      "actions": [
+        "Sửa đường/cửa tự kích hoạt geometry, collider, nav, kiểm hành trình; expected slots sinh trước inventory",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "Phân cấp site/building/floor/room/detail; portal và route liên thông thật",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "Một phòng bắt buộc chưa được sinh; từng phòng đúng nhưng cầu thang không nối",
+        "Ordinary scene request produces all required spaces; actual actor traverses required origin-destination routes after edits.",
+        "Withhold one required room, leave staircase disconnected or make door visually open but collider blocked.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C02",
+      "current_capability_refs": [
+        "CAP06",
+        "CAP07",
+        "CAP16"
+      ],
+      "integration_hook_ids": [
+        "H03",
+        "H04",
+        "H05",
+        "H17"
+      ],
+      "baseline_case_ids": [
+        "UC-C02-01",
+        "UC-C02-02",
+        "UC-C02-03"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-UC-C02-01-WIRE",
+        "N-ROUTE-UC-C02-01-Q",
+        "N-ROUTE-UC-C02-02-WIRE",
+        "N-ROUTE-UC-C02-02-Q",
+        "N-ROUTE-UC-C02-03-WIRE",
+        "N-ROUTE-UC-C02-03-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/1",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s3",
+      "audit_ids": [
+        "09",
+        "10",
+        "11",
+        "13",
+        "14",
+        "25"
+      ],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/2",
+        "research/integration_hooks.json#/hooks/3",
+        "research/integration_hooks.json#/hooks/4",
+        "research/integration_hooks.json#/hooks/16"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C03",
+      "title": "Solid, chia phần, UV, LOD và xuất asset",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Mesh, bề mặt tham số, field hoặc contour với vai trò solid/sheet"
+      ],
+      "actions": [
+        "Consumer tự đòi NONEMPTY/solid theo mục đích; export phải close và mở bằng consumer độc lập",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "Cut/cap/thickness, topology, UV/tangent, LOD, collider, asset xuất độc lập",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "Self-intersection, UV flip/stretch, Hausdorff bề mặt hai chiều; exact predicates không tự bảo đảm Float32 output",
+        "Each requested operation produces typed geometry with required surface/correspondence and actual consumer outputs.",
+        "Self-intersections, empty boolean result with a required nonempty role, mirrored UV and Float32 degradation must have correct dispositions.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C03",
+      "current_capability_refs": [
+        "CAP04",
+        "CAP05",
+        "CAP08",
+        "CAP24"
+      ],
+      "integration_hook_ids": [
+        "H03",
+        "H05",
+        "H09",
+        "H15"
+      ],
+      "baseline_case_ids": [
+        "UC-C03-01",
+        "UC-C03-02",
+        "UC-C03-03",
+        "UC-C03-04"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-UC-C03-01-WIRE",
+        "N-ROUTE-UC-C03-01-Q",
+        "N-ROUTE-UC-C03-02-WIRE",
+        "N-ROUTE-UC-C03-02-Q",
+        "N-ROUTE-UC-C03-03-WIRE",
+        "N-ROUTE-UC-C03-03-Q",
+        "N-ROUTE-UC-C03-04-WIRE",
+        "N-ROUTE-UC-C03-04-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/2",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s4",
+      "audit_ids": [
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "20",
+        "21",
+        "23",
+        "24",
+        "25"
+      ],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/2",
+        "research/integration_hooks.json#/hooks/4",
+        "research/integration_hooks.json#/hooks/8",
+        "research/integration_hooks.json#/hooks/14"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C04",
+      "title": "Tự dựng actor, rig, rest frame và skin",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Raw mesh, actor tham số hoặc rig đã có"
+      ],
+      "actions": [
+        "Import actor tự gọi producer còn thiếu; raw rig và prepared rig có nghĩa vụ riêng",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "Joint/hierarchy/roles/rest/roll/weights/limits cùng bind và pose đúng",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "Heldout pose, double transform, missing joint, rest/pose frame mismatch",
+        "Raw mesh route creates a usable rig and skin; held-out poses deform correctly and survive consumer export. Prepared rig route preserves provided meaning.",
+        "Missing joints, double transform, wrong rest/pose frame and degenerate weights cannot pass by importing a prepared answer.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C04",
+      "current_capability_refs": [
+        "CAP13",
+        "CAP15"
+      ],
+      "integration_hook_ids": [
+        "H03",
+        "H05",
+        "H09",
+        "H15"
+      ],
+      "baseline_case_ids": [
+        "UC-C04-01",
+        "UC-C04-02",
+        "UC-C04-03"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-UC-C04-01-WIRE",
+        "N-ROUTE-UC-C04-01-Q",
+        "N-ROUTE-UC-C04-02-WIRE",
+        "N-ROUTE-UC-C04-02-Q",
+        "N-ROUTE-UC-C04-03-WIRE",
+        "N-ROUTE-UC-C04-03-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/3",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s5",
+      "audit_ids": [
+        "31",
+        "32",
+        "33",
+        "34"
+      ],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/2",
+        "research/integration_hooks.json#/hooks/4",
+        "research/integration_hooks.json#/hooks/8",
+        "research/integration_hooks.json#/hooks/14"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C05",
+      "title": "Motion, IK, gait và thích nghi khuôn mặt",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Raw video/motion, target rig, support và clocks"
+      ],
+      "actions": [
+        "Motion/pose/face consumer đòi producers đúng; writer order và state checkpoint được áp dụng",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "Retarget, IK, root/contact/gait, face map, timeline và deformation",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "FK achieved độc lập, reach/convergence/limit/contact riêng; state/expression cache dependency",
+        "Actual source motion/video drives target actor; FK independently checks achieved goals, limits and contact over time.",
+        "Reachable but unconverged, converged with joint violation, lost foot support or stale expression cache are separate failed outcomes.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C05",
+      "current_capability_refs": [
+        "CAP14",
+        "CAP15",
+        "CAP24"
+      ],
+      "integration_hook_ids": [
+        "H04",
+        "H05",
+        "H07",
+        "H09",
+        "H10"
+      ],
+      "baseline_case_ids": [
+        "UC-C05-01",
+        "UC-C05-02",
+        "UC-C05-03",
+        "UC-C05-04"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-UC-C05-01-WIRE",
+        "N-ROUTE-UC-C05-01-Q",
+        "N-ROUTE-UC-C05-02-WIRE",
+        "N-ROUTE-UC-C05-02-Q",
+        "N-ROUTE-UC-C05-03-WIRE",
+        "N-ROUTE-UC-C05-03-Q",
+        "N-ROUTE-UC-C05-04-WIRE",
+        "N-ROUTE-UC-C05-04-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/4",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s6",
+      "audit_ids": [
+        "31",
+        "32",
+        "33",
+        "34"
+      ],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/3",
+        "research/integration_hooks.json#/hooks/4",
+        "research/integration_hooks.json#/hooks/6",
+        "research/integration_hooks.json#/hooks/8",
+        "research/integration_hooks.json#/hooks/9"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C06",
+      "title": "Vật lý sống, CCD và thế giới ghép",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Geometry role, density/priors, joints, vật liệu và state"
+      ],
+      "actions": [
+        "Play/simulation chọn đúng profile; chỉ một writer vật lý cho một interacting world",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "World rigid hoặc coupled state; contact, CCD, cloth/deform/fluid",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "Thin rotating object CCD, neighbor overflow, complete checkpoint retry, event từ accepted step",
+        "Required actual solver bodies run with unit-aware state, contact and reproducible checkpoints; consumers observe those outputs.",
+        "Fast thin-obstacle collision, unstable step, unsupported collider or mismatched solver state cannot be masked by a static mesh.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C06",
+      "current_capability_refs": [
+        "CAP16",
+        "CAP17",
+        "CAP29"
+      ],
+      "integration_hook_ids": [
+        "H03",
+        "H04",
+        "H06",
+        "H17"
+      ],
+      "baseline_case_ids": [
+        "K05-C06-01",
+        "K05-C06-02",
+        "K05-C06-03"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-K05-C06-01-WIRE",
+        "N-ROUTE-K05-C06-01-Q",
+        "N-ROUTE-K05-C06-02-WIRE",
+        "N-ROUTE-K05-C06-02-Q",
+        "N-ROUTE-K05-C06-03-WIRE",
+        "N-ROUTE-K05-C06-03-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/5",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s7",
+      "audit_ids": [
+        "09",
+        "10",
+        "11",
+        "13",
+        "14",
+        "25"
+      ],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/2",
+        "research/integration_hooks.json#/hooks/3",
+        "research/integration_hooks.json#/hooks/5",
+        "research/integration_hooks.json#/hooks/16"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C07",
+      "title": "Trường vật liệu, footprint và light transport",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Material/texture/field, metric frame, lights/medium/camera"
+      ],
+      "actions": [
+        "Render thường tự yêu cầu closure/field/texture/producers; inverse fit sau forward thật",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "Closure, sample weights, BSDF/transport, footprint và image/history",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "Offscreen occluder, temporal context, PDF measures, material/light ambiguity, heldout inverse fit",
+        "Same declared field/domain drives required channels consistently; native images and required exports preserve supported meaning.",
+        "Double normal/color conversion, wrong medium units, texture substituted for geometric relief, unsupported hair/backend mapping are distinguished.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C07",
+      "current_capability_refs": [
+        "CAP08",
+        "CAP09",
+        "CAP10",
+        "CAP11"
+      ],
+      "integration_hook_ids": [
+        "H04",
+        "H05",
+        "H06",
+        "H09",
+        "H15"
+      ],
+      "baseline_case_ids": [
+        "K05-C07-01",
+        "K05-C07-02",
+        "K05-C07-03"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-K05-C07-01-WIRE",
+        "N-ROUTE-K05-C07-01-Q",
+        "N-ROUTE-K05-C07-02-WIRE",
+        "N-ROUTE-K05-C07-02-Q",
+        "N-ROUTE-K05-C07-03-WIRE",
+        "N-ROUTE-K05-C07-03-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/6",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s8",
+      "audit_ids": [
+        "12",
+        "22",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30"
+      ],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/3",
+        "research/integration_hooks.json#/hooks/4",
+        "research/integration_hooks.json#/hooks/5",
+        "research/integration_hooks.json#/hooks/8",
+        "research/integration_hooks.json#/hooks/14"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C08",
+      "title": "Compiler, GPU bulk kernels và tài nguyên",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Sealed source, operator graph, SceneIR, sample plan, device profile"
+      ],
+      "actions": [
+        "Capture/delta theo actual reads/query; invalidation tách topology/attribute/pose/material/device",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "Lowering, buffers, kernels, GPU traversal/render, leases và retirement",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "Removal negative, real fence/readback, path survival, narrow integer and buffer bounds",
+        "Real CPU and available required GPU/native routes execute actual kernels under declared budgets; reused outputs match valid dependency bases.",
+        "Force unsupported device/feature, stale input bytes or interrupted compile; no silent backend change or completed marker without output.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C08",
+      "current_capability_refs": [
+        "CAP19",
+        "CAP20",
+        "CAP23"
+      ],
+      "integration_hook_ids": [
+        "H05",
+        "H06",
+        "H13"
+      ],
+      "baseline_case_ids": [
+        "K05-C08-01",
+        "K05-C08-02",
+        "K05-C08-03"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-K05-C08-01-WIRE",
+        "N-ROUTE-K05-C08-01-Q",
+        "N-ROUTE-K05-C08-02-WIRE",
+        "N-ROUTE-K05-C08-02-Q",
+        "N-ROUTE-K05-C08-03-WIRE",
+        "N-ROUTE-K05-C08-03-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/7",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s9",
+      "audit_ids": [
+        "39"
+      ],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/4",
+        "research/integration_hooks.json#/hooks/5",
+        "research/integration_hooks.json#/hooks/12"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C09",
+      "title": "Navigation, game state, save và network",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Solid/opening/door pose, actor profile, world/ECS state"
+      ],
+      "actions": [
+        "Play/interaction/save/network routes dùng world thật; unreachable route không giả reached",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "Path/controller/actions/state, coherent save, actual network khi cần",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "Closed door after planning, hidden-state omission, packet base/sequence/auth evidence",
+        "Actual input -> game logic/simulation -> rendering/audio -> persistent state is exercised; required network peers converge according to declared model.",
+        "Disconnected nav path, stale collider, lost save state, out-of-order network event and unsupported runtime target cannot pass through a preview video.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C09",
+      "current_capability_refs": [
+        "CAP16",
+        "CAP22",
+        "CAP28"
+      ],
+      "integration_hook_ids": [
+        "H03",
+        "H04",
+        "H12",
+        "H13",
+        "H17"
+      ],
+      "baseline_case_ids": [
+        "K05-C09-01",
+        "K05-C09-02",
+        "K05-C09-03",
+        "K05-C09-04"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-K05-C09-01-WIRE",
+        "N-ROUTE-K05-C09-01-Q",
+        "N-ROUTE-K05-C09-02-WIRE",
+        "N-ROUTE-K05-C09-02-Q",
+        "N-ROUTE-K05-C09-03-WIRE",
+        "N-ROUTE-K05-C09-03-Q",
+        "N-ROUTE-K05-C09-04-WIRE",
+        "N-ROUTE-K05-C09-04-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/8",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s10",
+      "audit_ids": [],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/2",
+        "research/integration_hooks.json#/hooks/3",
+        "research/integration_hooks.json#/hooks/11",
+        "research/integration_hooks.json#/hooks/12",
+        "research/integration_hooks.json#/hooks/16"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C10",
+      "title": "Vector, sprite, đường cong và particle",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Curve/vector, mesh/raster/raw video với lineage và time"
+      ],
+      "actions": [
+        "Import/generate/export kích hoạt curation theo domain; stateful seek cần replay/checkpoint",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "Contours/mesh/raster conversion, curves, sprite atlas, temporal composition, particles",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "Accessory preservation, alpha/anchor/frame durations, stale curation, hidden particle state",
+        "Actual editable vector/curve/sprite/particle source produces requested resolution, animation and export; consumer sees the same identities.",
+        "Rasterized placeholder cannot satisfy editable vector/curve output; dead particle state or packed-frame offsets are detected.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C10",
+      "current_capability_refs": [
+        "CAP04",
+        "CAP17",
+        "CAP29"
+      ],
+      "integration_hook_ids": [
+        "H03",
+        "H05",
+        "H07",
+        "H10"
+      ],
+      "baseline_case_ids": [
+        "K05-C10-01",
+        "K05-C10-02",
+        "K05-C10-03",
+        "K05-C10-04"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-K05-C10-01-WIRE",
+        "N-ROUTE-K05-C10-01-Q",
+        "N-ROUTE-K05-C10-02-WIRE",
+        "N-ROUTE-K05-C10-02-Q",
+        "N-ROUTE-K05-C10-03-WIRE",
+        "N-ROUTE-K05-C10-03-Q",
+        "N-ROUTE-K05-C10-04-WIRE",
+        "N-ROUTE-K05-C10-04-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/9",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s11",
+      "audit_ids": [],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/2",
+        "research/integration_hooks.json#/hooks/4",
+        "research/integration_hooks.json#/hooks/6",
+        "research/integration_hooks.json#/hooks/9"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C11",
+      "title": "Âm thanh, giọng nói và face performance",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Raw audio/text/reference voice/face target"
+      ],
+      "actions": [
+        "Consumer giữ đúng speech stem, clock và filter/model state; không tự tải mọi model khi chỉ cần beat",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "PCM/features/alignment/speakers/voice/face/DSP/mix/codec",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "PCM thay sau alignment, long-form overlap, DSP seam, codec sample/PTS/independent decode",
+        "Actual audio/model output and actor motion are generated, aligned by declared PTS/sample clock and independently played.",
+        "Missing audio, desynchronization, fabricated inference receipt or silence substituted for requested speech cannot satisfy the case.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C11",
+      "current_capability_refs": [
+        "CAP14",
+        "CAP15",
+        "CAP28"
+      ],
+      "integration_hook_ids": [
+        "H04",
+        "H07",
+        "H10",
+        "H13"
+      ],
+      "baseline_case_ids": [
+        "K05-C11-01",
+        "K05-C11-02",
+        "K05-C11-03",
+        "K05-C11-04"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-K05-C11-01-WIRE",
+        "N-ROUTE-K05-C11-01-Q",
+        "N-ROUTE-K05-C11-02-WIRE",
+        "N-ROUTE-K05-C11-02-Q",
+        "N-ROUTE-K05-C11-03-WIRE",
+        "N-ROUTE-K05-C11-03-Q",
+        "N-ROUTE-K05-C11-04-WIRE",
+        "N-ROUTE-K05-C11-04-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/10",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s12",
+      "audit_ids": [],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/3",
+        "research/integration_hooks.json#/hooks/6",
+        "research/integration_hooks.json#/hooks/9",
+        "research/integration_hooks.json#/hooks/12"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C12",
+      "title": "Thư viện semantic và thích nghi nội dung",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Goal clause, asset/recipe/method với version/type/units/frame/clock/state/effect/proof"
+      ],
+      "actions": [
+        "Normal entry tự kiểm eligibility, conversion và missing producer; EMPTY lookup tạo query dependency",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "Applicable candidates, composition plan, COW variants và dependency closure",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "Project thứ hai, meaning mismatch dù same units, newly matching provider, UNKNOWN/incomplete closure",
+        "Library candidate is selected by real need/domain and adapted using actual target constraints; provenance and retained support are correct.",
+        "Same type label with incompatible geometry/state/rights cannot pass; prepared item consumption cannot replace required adaptation.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C12",
+      "current_capability_refs": [
+        "CAP02",
+        "CAP03",
+        "CAP13",
+        "CAP29"
+      ],
+      "integration_hook_ids": [
+        "H02",
+        "H15",
+        "H16"
+      ],
+      "baseline_case_ids": [
+        "K05-C12-01",
+        "K05-C12-02",
+        "K05-C12-03"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-K05-C12-01-WIRE",
+        "N-ROUTE-K05-C12-01-Q",
+        "N-ROUTE-K05-C12-02-WIRE",
+        "N-ROUTE-K05-C12-02-Q",
+        "N-ROUTE-K05-C12-03-WIRE",
+        "N-ROUTE-K05-C12-03-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/11",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s13",
+      "audit_ids": [],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/1",
+        "research/integration_hooks.json#/hooks/14",
+        "research/integration_hooks.json#/hooks/15"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C13",
+      "title": "Factory tạo implementation và dùng lại lần hai",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "TypedNeed/ToolSpec với predicate/input information/domain/effect/check"
+      ],
+      "actions": [
+        "Dispatcher gọi Factory khi thiếu body; không cần AI nhớ helper; một coordinator giữ promotion",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "Body source/IR thật, qualification, scoped canary rồi reuse qua normal route",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "BODY_QUALIFIED rồi SCOPED_ROUTABLE_PENDING_REUSE rồi QUALIFIED_NORMAL_REUSE; removal negative và actual second use",
+        "Missing actual operation causes typed implementation creation, build/run/qualification and a second independent use with held-out input.",
+        "Hardcoded target answers, source-only mock, fixture injection or unit-only pass cannot close native/model/runtime obligations.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C13",
+      "current_capability_refs": [
+        "CAP02",
+        "CAP03",
+        "CAP29"
+      ],
+      "integration_hook_ids": [
+        "H02",
+        "H05",
+        "H16"
+      ],
+      "baseline_case_ids": [
+        "CASE-C13-CREATE",
+        "CASE-C13-REPAIR",
+        "CASE-C13-RESOLVE-REUSE"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-CASE-C13-CREATE-WIRE",
+        "N-ROUTE-CASE-C13-CREATE-Q",
+        "N-ROUTE-CASE-C13-REPAIR-WIRE",
+        "N-ROUTE-CASE-C13-REPAIR-Q",
+        "N-ROUTE-CASE-C13-RESOLVE-REUSE-WIRE",
+        "N-ROUTE-CASE-C13-RESOLVE-REUSE-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/12",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s14",
+      "audit_ids": [],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/1",
+        "research/integration_hooks.json#/hooks/4",
+        "research/integration_hooks.json#/hooks/15"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C14",
+      "title": "Driver theo mục tiêu, fairness và sửa theo nhân quả",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Raw goal spans, observations, changes, missing capability, feedback"
+      ],
+      "actions": [
+        "Goal expansion trước inventory; trigger theo change/goal/feedback có nghĩa, không mỗi frame; all-current-required AND",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "RequiredGraph, ready WorkItems, causal repair, current proof và remaining",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "Old feasible mandatory resource job không đói; hidden oracle prohibition; affected+heldout+parent recheck",
+        "A short product request yields applicable requirements and executable producers; actual feedback causes root-cause repair while all current goals are reconciled.",
+        "Missing producer cannot mark its need NA; ledger/manual review script cannot fabricate visual pass; one local goal cannot close a conjunction of required goals.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C14",
+      "current_capability_refs": [
+        "CAP02",
+        "CAP23",
+        "CAP26",
+        "CAP27"
+      ],
+      "integration_hook_ids": [
+        "H01",
+        "H02",
+        "H04",
+        "H07",
+        "H13",
+        "H16"
+      ],
+      "baseline_case_ids": [
+        "CASE-C14-GOAL-DISCOVERY",
+        "CASE-C14-OBSERVE-REPAIR",
+        "CASE-C14-PARALLEL-WORK",
+        "CASE-C14-RESUME-CONTINUE",
+        "CASE-C14-GLOBAL-ACCEPTANCE"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-CASE-C14-GOAL-DISCOVERY-WIRE",
+        "N-ROUTE-CASE-C14-GOAL-DISCOVERY-Q",
+        "N-ROUTE-CASE-C14-OBSERVE-REPAIR-WIRE",
+        "N-ROUTE-CASE-C14-OBSERVE-REPAIR-Q",
+        "N-ROUTE-CASE-C14-PARALLEL-WORK-WIRE",
+        "N-ROUTE-CASE-C14-PARALLEL-WORK-Q",
+        "N-ROUTE-CASE-C14-RESUME-CONTINUE-WIRE",
+        "N-ROUTE-CASE-C14-RESUME-CONTINUE-Q",
+        "N-ROUTE-CASE-C14-GLOBAL-ACCEPTANCE-WIRE",
+        "N-ROUTE-CASE-C14-GLOBAL-ACCEPTANCE-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/13",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s15",
+      "audit_ids": [
+        "05"
+      ],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/0",
+        "research/integration_hooks.json#/hooks/1",
+        "research/integration_hooks.json#/hooks/3",
+        "research/integration_hooks.json#/hooks/6",
+        "research/integration_hooks.json#/hooks/12",
+        "research/integration_hooks.json#/hooks/15"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C15",
+      "title": "Studio, ROI đúng frame và Play cách ly",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Raw owner feedback/ROI, presented occurrence và manual input"
+      ],
+      "actions": [
+        "Pin đúng frame trước overlay; direct edit nhanh qua shared guards; inferred repair qua C14",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "ContextPacket/feedback anchors, correct source mapping, separate Play/view state",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "Stale shown frame, DPI/crop mapping, ambiguous reflection, focus-loss key release, independent Play namespace",
+        "Real OS input edits source via common API; pick maps to the displayed frame/camera, undo works and Play cannot overwrite authoring state.",
+        "Stale frame, resized/cropped screen, incorrect projection mapping and concurrent edit conflict cannot produce wrong-source mutation.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C15",
+      "current_capability_refs": [
+        "CAP01",
+        "CAP12",
+        "CAP21",
+        "CAP22"
+      ],
+      "integration_hook_ids": [
+        "H01",
+        "H03",
+        "H04",
+        "H08",
+        "H12",
+        "H14"
+      ],
+      "baseline_case_ids": [
+        "K05-C15-01",
+        "K05-C15-02",
+        "K05-C15-03",
+        "K05-C15-04"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-K05-C15-01-WIRE",
+        "N-ROUTE-K05-C15-01-Q",
+        "N-ROUTE-K05-C15-02-WIRE",
+        "N-ROUTE-K05-C15-02-Q",
+        "N-ROUTE-K05-C15-03-WIRE",
+        "N-ROUTE-K05-C15-03-Q",
+        "N-ROUTE-K05-C15-04-WIRE",
+        "N-ROUTE-K05-C15-04-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/14",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s16",
+      "audit_ids": [],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/0",
+        "research/integration_hooks.json#/hooks/2",
+        "research/integration_hooks.json#/hooks/3",
+        "research/integration_hooks.json#/hooks/7",
+        "research/integration_hooks.json#/hooks/11",
+        "research/integration_hooks.json#/hooks/13"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W-C16",
+      "title": "Runtime native, inference và package độc lập",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "input_requirements": [
+        "Reachable entries/handlers, native/code/assets/providers và required states"
+      ],
+      "actions": [
+        "Package closure từ all reachable routes; optional authoring AI bị bỏ chỉ khi unreachable được chứng minh",
+        "Thực hiện đủ nguyên tử và wire/qualification của miền theo baseline, dùng normal route và counterexample gốc.",
+        "Body thiếu được giữ là work item; source inspection hoặc prototype không đóng runtime/model/native/GPU obligation."
+      ],
+      "outputs": [
+        "Closed player package, actual model/runtime effects, state continuation",
+        "Current producer-consumer and normal-route qualification receipts"
+      ],
+      "closure_conditions": [
+        "Unseen runtime input/model requirement, dynamic unknown call, missing hidden state, independent bootstrap",
+        "Fresh target environment opens package and exercises required runtime/model/native/media paths without hidden workspace dependencies.",
+        "Missing binary/weights/license/dependency, changed model input or fake success marker cannot close an actual execution predicate.",
+        "Mọi predicate và required domain của các case được dẫn dưới đây đều đạt trên target tương ứng."
+      ],
+      "family_id": "C16",
+      "current_capability_refs": [
+        "CAP19",
+        "CAP23",
+        "CAP25",
+        "CAP28"
+      ],
+      "integration_hook_ids": [
+        "H06",
+        "H09",
+        "H11",
+        "H13"
+      ],
+      "baseline_case_ids": [
+        "K05-C16-01",
+        "K05-C16-02",
+        "K05-C16-03"
+      ],
+      "baseline_wire_and_qualification_ids": [
+        "N-ROUTE-K05-C16-01-WIRE",
+        "N-ROUTE-K05-C16-01-Q",
+        "N-ROUTE-K05-C16-02-WIRE",
+        "N-ROUTE-K05-C16-02-Q",
+        "N-ROUTE-K05-C16-03-WIRE",
+        "N-ROUTE-K05-C16-03-Q"
+      ],
+      "qualification_scenario_ref": "research/qualification_scenarios.json#/family_scenarios/15",
+      "cross_domain_dependencies": "Use exact conditional prerequisites and both inherited dependency graphs. Do not union conditional branches into unconditional job requirements.",
+      "source_basis": "inputs/read_CO_LOI_THUAT_TOAN.html#s17",
+      "audit_ids": [
+        "44",
+        "45",
+        "46"
+      ],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/5",
+        "research/integration_hooks.json#/hooks/8",
+        "research/integration_hooks.json#/hooks/10",
+        "research/integration_hooks.json#/hooks/12"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    },
+    {
+      "id": "W99",
+      "title": "Nghiệm thu tích hợp và benchmark toàn Studio",
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "depends_on": [
+        "W00",
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W-C01",
+        "W-C02",
+        "W-C03",
+        "W-C04",
+        "W-C05",
+        "W-C06",
+        "W-C07",
+        "W-C08",
+        "W-C09",
+        "W-C10",
+        "W-C11",
+        "W-C12",
+        "W-C13",
+        "W-C14",
+        "W-C15",
+        "W-C16"
+      ],
+      "input_requirements": [
+        "Current receipts cho tất cả nghĩa vụ áp dụng",
+        "Products from normal UI/CLI/MCP routes",
+        "Frozen benchmark cases"
+      ],
+      "actions": [
+        "Chạy đủ 57 case v1.5,48 regression audit và10 regression portrait theo đúng predicate, không gộp thành một ảnh đẹp.",
+        "Đo prompt ngắn/dài cùng ý định, cold/warm, ảnh/state chưa dùng để sửa, wall-clock và chi phí đầy đủ.",
+        "Thử rollback, resume, target OS/device, independent consumer, package relocation và NCL/CPS khi áp dụng.",
+        "Chỉ công bố phạm vi đã đủ proof; giữ miền thiếu thành RequiredFrontier."
+      ],
+      "outputs": [
+        "Whole-upgrade acceptance report",
+        "Measured quality/cost comparison",
+        "Release candidate manifest"
+      ],
+      "closure_conditions": [
+        "Tất cả nghĩa vụ nguồn đã áp dụng đạt đúng miền, không lấy runtime video thay native behavior.",
+        "2 đến 3 lần nhanh hơn chỉ được ghi khi số đo cùng tiêu chí xác nhận; không phải release preclaim.",
+        "Mỗi claim truy được candidate, implementation, input, criterion và witness."
+      ],
+      "integration_hook_ids": [
+        "H09",
+        "H10",
+        "H11",
+        "H13"
+      ],
+      "audit_ids": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48"
+      ],
+      "source_hook_refs": [
+        "research/integration_hooks.json#/hooks/8",
+        "research/integration_hooks.json#/hooks/9",
+        "research/integration_hooks.json#/hooks/10",
+        "research/integration_hooks.json#/hooks/12"
+      ],
+      "execution_note": "Coarse work-package dependencies order integration work. The original 841-step execution graph remains authoritative for inherited work; package grouping neither erases prerequisites nor makes conditional branches unconditional."
+    }
+  ],
+  "audit_work_package_map": [
+    {
+      "audit_id": "01",
+      "original_codes": [
+        "G01"
+      ],
+      "mechanism_id": "M01",
+      "owner_work_packages": [
+        "W01"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/0",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "02",
+      "original_codes": [
+        "V05"
+      ],
+      "mechanism_id": "M02",
+      "owner_work_packages": [
+        "W04",
+        "W-C01"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/1",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "03",
+      "original_codes": [
+        "V07"
+      ],
+      "mechanism_id": "M02",
+      "owner_work_packages": [
+        "W04",
+        "W-C01"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/2",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "04",
+      "original_codes": [
+        "V08"
+      ],
+      "mechanism_id": "M03",
+      "owner_work_packages": [
+        "W04"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/3",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "05",
+      "original_codes": [
+        "G04"
+      ],
+      "mechanism_id": "M18",
+      "owner_work_packages": [
+        "W04",
+        "W-C14"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/4",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "06",
+      "original_codes": [
+        "V09"
+      ],
+      "mechanism_id": "M00",
+      "owner_work_packages": [
+        "W01",
+        "W03"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/5",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "07",
+      "original_codes": [
+        "G02"
+      ],
+      "mechanism_id": "M04",
+      "owner_work_packages": [
+        "W05"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/6",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "08",
+      "original_codes": [
+        "G03"
+      ],
+      "mechanism_id": "M04",
+      "owner_work_packages": [
+        "W05"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/7",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "09",
+      "original_codes": [
+        "A04",
+        "V02"
+      ],
+      "mechanism_id": "M05",
+      "owner_work_packages": [
+        "W-C02",
+        "W-C03",
+        "W-C06"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/8",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "10",
+      "original_codes": [
+        "V01"
+      ],
+      "mechanism_id": "M05",
+      "owner_work_packages": [
+        "W-C02",
+        "W-C03",
+        "W-C06"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/9",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "11",
+      "original_codes": [
+        "A22",
+        "V06"
+      ],
+      "mechanism_id": "M05",
+      "owner_work_packages": [
+        "W-C02",
+        "W-C03",
+        "W-C06"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/10",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "12",
+      "original_codes": [
+        "A21"
+      ],
+      "mechanism_id": "M06",
+      "owner_work_packages": [
+        "W-C03",
+        "W-C07"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/11",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "13",
+      "original_codes": [
+        "V03"
+      ],
+      "mechanism_id": "M05",
+      "owner_work_packages": [
+        "W-C02",
+        "W-C03",
+        "W-C06"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/12",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "14",
+      "original_codes": [
+        "V04"
+      ],
+      "mechanism_id": "M05",
+      "owner_work_packages": [
+        "W-C02",
+        "W-C03",
+        "W-C06"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/13",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "15",
+      "original_codes": [
+        "A01"
+      ],
+      "mechanism_id": "M07",
+      "owner_work_packages": [
+        "W02"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/14",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "16",
+      "original_codes": [
+        "A02"
+      ],
+      "mechanism_id": "M07",
+      "owner_work_packages": [
+        "W02"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/15",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "17",
+      "original_codes": [
+        "V10"
+      ],
+      "mechanism_id": "M07",
+      "owner_work_packages": [
+        "W02"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/16",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "18",
+      "original_codes": [
+        "A03"
+      ],
+      "mechanism_id": "M08",
+      "owner_work_packages": [
+        "W02"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/17",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "19",
+      "original_codes": [
+        "R03"
+      ],
+      "mechanism_id": "M08",
+      "owner_work_packages": [
+        "W02"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/18",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "20",
+      "original_codes": [
+        "A05"
+      ],
+      "mechanism_id": "M09",
+      "owner_work_packages": [
+        "W07",
+        "W-C03"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/19",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "21",
+      "original_codes": [
+        "A06"
+      ],
+      "mechanism_id": "M09",
+      "owner_work_packages": [
+        "W07",
+        "W-C03"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/20",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "22",
+      "original_codes": [
+        "A07"
+      ],
+      "mechanism_id": "M10",
+      "owner_work_packages": [
+        "W07",
+        "W-C07"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/21",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "23",
+      "original_codes": [
+        "A08"
+      ],
+      "mechanism_id": "M09",
+      "owner_work_packages": [
+        "W07",
+        "W-C03"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/22",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "24",
+      "original_codes": [
+        "A24"
+      ],
+      "mechanism_id": "M09",
+      "owner_work_packages": [
+        "W07",
+        "W-C03"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/23",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "25",
+      "original_codes": [
+        "A23"
+      ],
+      "mechanism_id": "M05",
+      "owner_work_packages": [
+        "W-C02",
+        "W-C03",
+        "W-C06"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/24",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "26",
+      "original_codes": [
+        "A09"
+      ],
+      "mechanism_id": "M10",
+      "owner_work_packages": [
+        "W07",
+        "W-C07"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/25",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "27",
+      "original_codes": [
+        "A10"
+      ],
+      "mechanism_id": "M10",
+      "owner_work_packages": [
+        "W07",
+        "W-C07"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/26",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "28",
+      "original_codes": [
+        "A11"
+      ],
+      "mechanism_id": "M10",
+      "owner_work_packages": [
+        "W07",
+        "W-C07"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/27",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "29",
+      "original_codes": [
+        "A12"
+      ],
+      "mechanism_id": "M10",
+      "owner_work_packages": [
+        "W07",
+        "W-C07"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/28",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "30",
+      "original_codes": [
+        "A13"
+      ],
+      "mechanism_id": "M10",
+      "owner_work_packages": [
+        "W07",
+        "W-C07"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/29",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "31",
+      "original_codes": [
+        "A14"
+      ],
+      "mechanism_id": "M11",
+      "owner_work_packages": [
+        "W07",
+        "W-C04",
+        "W-C05"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/30",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "32",
+      "original_codes": [
+        "A15"
+      ],
+      "mechanism_id": "M11",
+      "owner_work_packages": [
+        "W07",
+        "W-C04",
+        "W-C05"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/31",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "33",
+      "original_codes": [
+        "A16"
+      ],
+      "mechanism_id": "M11",
+      "owner_work_packages": [
+        "W07",
+        "W-C04",
+        "W-C05"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/32",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "34",
+      "original_codes": [
+        "A17"
+      ],
+      "mechanism_id": "M11",
+      "owner_work_packages": [
+        "W07",
+        "W-C04",
+        "W-C05"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/33",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "35",
+      "original_codes": [
+        "R01"
+      ],
+      "mechanism_id": "M12",
+      "owner_work_packages": [
+        "W06"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/34",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "36",
+      "original_codes": [
+        "R02"
+      ],
+      "mechanism_id": "M12",
+      "owner_work_packages": [
+        "W06"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/35",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "37",
+      "original_codes": [
+        "R04"
+      ],
+      "mechanism_id": "M12",
+      "owner_work_packages": [
+        "W06"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/36",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "38",
+      "original_codes": [
+        "R05"
+      ],
+      "mechanism_id": "M12",
+      "owner_work_packages": [
+        "W06"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/37",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "39",
+      "original_codes": [
+        "R06"
+      ],
+      "mechanism_id": "M13",
+      "owner_work_packages": [
+        "W06",
+        "W-C08"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/38",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "40",
+      "original_codes": [
+        "R07"
+      ],
+      "mechanism_id": "M12",
+      "owner_work_packages": [
+        "W06"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/39",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "41",
+      "original_codes": [
+        "R08"
+      ],
+      "mechanism_id": "M12",
+      "owner_work_packages": [
+        "W06"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/40",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "42",
+      "original_codes": [
+        "R09"
+      ],
+      "mechanism_id": "M14",
+      "owner_work_packages": [
+        "W08"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/41",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "43",
+      "original_codes": [
+        "R10"
+      ],
+      "mechanism_id": "M12",
+      "owner_work_packages": [
+        "W06"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/42",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "44",
+      "original_codes": [
+        "A18"
+      ],
+      "mechanism_id": "M15",
+      "owner_work_packages": [
+        "W07",
+        "W-C16"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/43",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "45",
+      "original_codes": [
+        "A19"
+      ],
+      "mechanism_id": "M15",
+      "owner_work_packages": [
+        "W07",
+        "W-C16"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/44",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "46",
+      "original_codes": [
+        "A20"
+      ],
+      "mechanism_id": "M15",
+      "owner_work_packages": [
+        "W07",
+        "W-C16"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/45",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "47",
+      "original_codes": [
+        "G06"
+      ],
+      "mechanism_id": "M16",
+      "owner_work_packages": [
+        "W08"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/46",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    },
+    {
+      "audit_id": "48",
+      "original_codes": [
+        "G05"
+      ],
+      "mechanism_id": "M17",
+      "owner_work_packages": [
+        "W05",
+        "W99"
+      ],
+      "audit_ref": "research/audit48_mapping.json#/items/47",
+      "state": "DESIGN_LINKED_NOT_REMEDIATED"
+    }
+  ],
+  "baseline_ownership_ref": "research/baseline_ownership.json",
+  "examples": [
+    {
+      "request": "Dựng lại nhân vật này đủ đầu, cổ và áo từ các ảnh, quay quá trình.",
+      "implied_obligations": [
+        "required parts",
+        "camera/reference consistency",
+        "geometry and material fidelity",
+        "multi-region coverage",
+        "native/export agreement",
+        "session recording"
+      ],
+      "route_families": [
+        "C01",
+        "C03",
+        "C07",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16"
+      ],
+      "conditional_families": [
+        "C04/C05 only if rig/motion requested",
+        "NCL only if canon/continuity is part of goal"
+      ],
+      "note": "Hair/collar/ear fixtures derive from history; the exact old vertex/face indices are not general algorithms."
+    },
+    {
+      "request": "Tạo căn phòng có cửa mở được để đi qua và lưu thành project dùng lại.",
+      "implied_obligations": [
+        "room/opening relations",
+        "door state",
+        "collision and traversability",
+        "lighting affected by door",
+        "save/reload",
+        "relocation closure"
+      ],
+      "route_families": [
+        "C02",
+        "C03",
+        "C06",
+        "C07",
+        "C09",
+        "C14",
+        "C15",
+        "C16"
+      ],
+      "note": "An orbit render cannot close functional traversal or save-state acceptance."
+    },
+    {
+      "request": "Cho nhân vật tiếp tục cuộc gặp ở căn phòng trước, nói và phản ứng rồi lưu game.",
+      "implied_obligations": [
+        "accepted canon retrieval",
+        "actor knowledge and subjective state",
+        "world-authorized action outcome",
+        "pose/voice clock",
+        "game save/replay"
+      ],
+      "route_families": [
+        "C04",
+        "C05",
+        "C09",
+        "C11",
+        "C14",
+        "C15",
+        "C16"
+      ],
+      "conditional_modules": [
+        "CPS when creative intent is active",
+        "NCL for narrative continuity"
+      ],
+      "note": "A line of generated dialogue is not proof that a door moved or a game state changed."
+    }
+  ],
+  "qualification": {
+    "inheritance": "Preserve all original case predicates and actual CPU/native/GPU/model domains; reference fixtures do not close them.",
+    "axes": [
+      "structural correctness",
+      "geometry and appearance fidelity",
+      "behavior and temporal continuity",
+      "runtime/consumer semantics",
+      "reproducibility",
+      "full cost"
+    ],
+    "bench_protocol": "research/qualification_scenarios.json#/performance_protocol",
+    "performance_claim_status": "No engine-wide speedup or provider-quality improvement measured in this design task.",
+    "reference_test_status": "Finite Python reference implementation tested separately; no Studio rendering or NCL runtime execution."
+  },
+  "required_missing_inputs_before_specific_execution": [
+    "Historical external prerequisites must resolve to real source/body/data, not provenance path alone.",
+    "Each selected target requires actual OS/device/toolchain/model/consumer access.",
+    "Semantic thresholds not established by source need calibrated measurements or explicit evaluation authority; no arbitrary universal likeness or FPS gate."
+  ]
+}

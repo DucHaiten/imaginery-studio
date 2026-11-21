@@ -1524,6 +1524,7 @@ def _merge_source_animation(builder, doc, buffers, images, material_indices, wra
     wrapper = {"name": name, "children": [i+offsets["nodes"] for i in root_nodes], "matrix": wrapper_matrix.T.ravel().tolist(), "extras": {"imaginery_source_animation_preserved": True}}
     builder.doc["nodes"].append(wrapper)
     builder.doc["scenes"][0]["nodes"].append(len(builder.doc["nodes"])-1)
+    return {"node_offset": offsets["nodes"], "wrapper_node": len(builder.doc["nodes"])-1}
 
 
 def _matrix_quaternion(matrix):
@@ -1551,12 +1552,127 @@ def _node_trs(entity):
     return {"translation": matrix[:3, 3].tolist(), "rotation": _matrix_quaternion(matrix[:3, :3] / scale), "scale": scale.tolist()}
 
 
+def _sample_animation_channel(evaluate, times, path, tolerance=0.00001):
+    """Adaptive sampler verified at quarter points in every accepted interval.
+
+    glTF LINEAR rotation uses quaternion slerp, whereas authored Euler curves
+    interpolate Euler components.  The actual source evaluator drives this
+    adapter; conversion of endpoints alone would lose multi-axis rotations.
+    """
+    times = sorted(set(float(np.float32(t)) for t in times if t >= 0))
+    values = {}
+    def value(t):
+        if t not in values:
+            values[t] = np.asarray(evaluate(t), dtype=float)
+            if not np.isfinite(values[t]).all():raise AssetError('Animation evaluator returned nonfinite values')
+            if path=='rotation':values[t] /= np.linalg.norm(values[t])
+        return values[t]
+    def interpolate(a,b,f):
+        return _slerp(a,b,f) if path=='rotation' else a*(1-f)+b*f
+    def error(a,b):
+        if path=='rotation':return 2*math.acos(float(np.clip(abs(a@b),0,1)))
+        return float(np.max(np.abs(a-b)))
+    output=[];maximum_error=0.0
+    def segment(a,b,depth=0):
+        nonlocal maximum_error
+        av,bv=value(a),value(b)
+        # Adjacent float32 times encode an authored step discontinuity. There
+        # is no representable glTF timestamp between these two samples.
+        if np.nextafter(np.float32(a),np.float32(np.inf)) >= np.float32(b):
+            output.append(a);return
+        probes=[a+(b-a)*f for f in (.25,.5,.75)]
+        errors=[error(value(t),interpolate(av,bv,f)) for t,f in zip(probes,(.25,.5,.75))]
+        if max(errors)>tolerance:
+            if depth>=18:raise AssetError('Animation sampling could not meet the declared interpolation error')
+            middle=float(np.float32((a+b)*.5))
+            if middle<=a or middle>=b:raise AssetError('Animation temporal precision exhausted before tolerance')
+            segment(a,middle,depth+1);segment(middle,b,depth+1)
+        else:
+            maximum_error=max(maximum_error,max(errors));output.append(a)
+    for a,b in zip(times,times[1:]):segment(a,b)
+    output.append(times[-1])
+    samples=np.asarray([value(t) for t in output])
+    if path=='rotation':
+        for i in range(1,len(samples)):
+            if samples[i-1]@samples[i]<0:samples[i]*=-1
+    return np.asarray(output),samples,maximum_error
+
+
+def _composed_imported_animation(builder, doc, buffers, node_offset, bindings, duration):
+    """Compile selected, scheduled and looping source clips into scene time."""
+    metadata=_clip_metadata(doc,buffers)
+    applicable=[];targets=set();times={0.,float(duration)}
+    for binding in bindings:
+        if not binding.get('enabled',True):continue
+        speed=float(binding.get('speed',1));start=float(binding.get('start',0))
+        if not math.isfinite(speed) or speed<=0 or not math.isfinite(start) or start<0:
+            raise AssetError('Clip composition requires positive finite speed and nonnegative start')
+        clip=binding.get('clip',0)
+        if isinstance(clip,str):clip=next((i for i,a in enumerate(doc.get('animations',[])) if a.get('name')==clip),-1)
+        if type(clip) is not int or not 0<=clip<len(metadata):raise AssetError('Selected imported clip does not exist')
+        animation=doc['animations'][clip];info=metadata[clip]
+        entry={**binding,'clip':clip,'start':start,'speed':speed};applicable.append(entry)
+        for channel in animation.get('channels',[]):targets.add((channel['target']['node'],channel['target']['path']))
+        if start<=duration:
+            times.add(start)
+            if start>0:
+                times.add(float(np.nextafter(np.float32(start),np.float32(-np.inf))))
+                times.add(float(np.nextafter(np.float32(start),np.float32(np.inf))))
+        period=info['duration']/speed
+        cycles=range(max(1,int(math.ceil(max(0,duration-start)/period))+1)) if binding.get('loop',True) and period>0 else range(1)
+        if len(cycles)>100000:raise AssetError('Clip repetition exceeds the declared export sampling budget')
+        for cycle in cycles:
+            offset=start+cycle*period
+            if cycle and offset<=duration:
+                times.add(offset);times.add(float(np.nextafter(np.float32(offset),np.float32(-np.inf))))
+                times.add(float(np.nextafter(np.float32(offset),np.float32(np.inf))))
+            for sampler in animation.get('samplers',[]):
+                for value in _accessor(doc,buffers,sampler['input']).ravel():
+                    point=offset+(float(value)-info['start'])/speed
+                    if 0<=point<=duration:
+                        times.add(point)
+                        if sampler.get('interpolation','LINEAR')=='STEP' and point>0:
+                            times.add(float(np.nextafter(np.float32(point),np.float32(-np.inf))))
+                            times.add(float(np.nextafter(np.float32(point),np.float32(np.inf))))
+    if not applicable:return {'channels':0,'max_error':0,'scheduled_bindings':len(bindings)}
+    # This grid also separates quaternion windings before adaptive refinement.
+    times.update(np.linspace(0,duration,max(2,int(math.ceil(duration*30))+1)).tolist())
+    cache={}
+    def nodes_at(t):
+        if t not in cache:
+            nodes=doc['nodes']
+            for binding in applicable:
+                if t>=binding['start']:
+                    nodes=_animated_nodes(doc,buffers,(t-binding['start'])*binding['speed'],binding['clip'],binding.get('loop',True))[0]
+            cache[t]=nodes
+        return cache[t]
+    animation={'name':'Imaginery composed source timeline','samplers':[],'channels':[]}
+    maximum_error=0
+    for node,path in sorted(targets):
+        defaults={'translation':[0,0,0],'rotation':[0,0,0,1],'scale':[1,1,1]}
+        def at(t,node=node,path=path):
+            item=nodes_at(t)[node]
+            if path=='weights':return item.get('weights',doc['meshes'][item['mesh']].get('weights',[0]*len(doc['meshes'][item['mesh']]['primitives'][0].get('targets',[]))))
+            return item.get(path,defaults[path])
+        sampled,values,error=_sample_animation_channel(at,times,path)
+        maximum_error=max(maximum_error,error)
+        sampler=len(animation['samplers'])
+        animation['samplers'].append({'input':builder.accessor(sampled,'SCALAR',bounds=True),
+                                     'output':builder.accessor(values,'SCALAR' if path=='weights' else 'VEC4' if path=='rotation' else 'VEC3'),
+                                     'interpolation':'LINEAR'})
+        animation['channels'].append({'sampler':sampler,'target':{'node':node_offset+node,'path':path}})
+    builder.doc.setdefault('animations',[]).append(animation)
+    return {'channels':len(animation['channels']),'max_error':maximum_error,'tolerance':0.00001,
+            'scheduled_bindings':len(applicable),'time_domain_seconds':[0,duration],
+            'discontinuities':'adjacent float32 keys retain clip starts, loops and STEP boundaries'}
+
+
 def _export_tracks(source, entity_ids):
     result, seen = [], set()
     for track in source.get("timeline", {}).get("tracks", []):
         target, prop = track.get("target"), track.get("property")
-        if target not in entity_ids or prop not in {"position", "scale"}:
-            raise AssetError(f"Animated GLB preflight: unsupported native track {target}.{prop}; only entity position/scale have exact adapters; select static_snapshot to flatten deliberately")
+        if target not in entity_ids or prop not in {"position", "scale", "rotation"}:
+            raise AssetError(f"Animated GLB preflight: unsupported native track {target}.{prop}; expected an entity transform track")
         interpolation = str(track.get("interpolation", "linear")).upper()
         if interpolation not in {"LINEAR", "STEP"}:
             raise AssetError(f"Animated GLB preflight: unsupported interpolation {interpolation} for {target}.{prop}")
@@ -1572,8 +1688,23 @@ def _export_tracks(source, entity_ids):
             raise AssetError(f"Animated GLB preflight: invalid time/value samples for {target}.{prop}")
         if prop == "scale" and np.any(values <= 0):
             raise AssetError(f"Animated GLB preflight: nonpositive scale for {target}")
-        output = values @ Z_TO_Y[:3, :3].T if prop == "position" else values[:, [0, 2, 1]]
-        result.append({"target": target, "path": "translation" if prop == "position" else "scale", "times": times, "values": output, "interpolation": interpolation})
+        if prop=='rotation':
+            def rotation_at(t):
+                angle=[np.interp(t,times,values[:,i]) for i in range(3)]
+                return _node_trs({'id':target,'rotation':angle})['rotation']
+            if interpolation=='STEP':
+                output=np.asarray([_node_trs({'id':target,'rotation':v})['rotation'] for v in values])
+                sampled=times
+            else:
+                samples=set(times.tolist())
+                for i in range(len(times)-1):
+                    count=max(1,int(math.ceil(np.max(np.abs(values[i+1]-values[i]))/20)))
+                    samples.update(np.linspace(times[i],times[i+1],count+1).tolist())
+                sampled,output,error=_sample_animation_channel(rotation_at,samples,'rotation')
+            result.append({'target':target,'path':'rotation','times':sampled,'values':output,'interpolation':interpolation})
+        else:
+            output = values @ Z_TO_Y[:3, :3].T if prop == "position" else values[:, [0, 2, 1]]
+            result.append({"target": target, "path": "translation" if prop == "position" else "scale", "times": times, "values": output, "interpolation": interpolation})
     return result
 
 
@@ -1582,7 +1713,9 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
     """Export a preflighted candidate with explicit source/animated/static intent.
 
     source retains compatible imported skins, morphs and clips. animated also
-    serializes exact native position/scale tracks. static_snapshot consumes the
+    serializes native translation/scale and adaptively sampled Euler tracks.
+    Native authored rigs retain local rest geometry, skin bindings and clips.
+    static_snapshot consumes the
     evaluated input geometry and declares its pose time. Unsupported animated
     properties and incompatible channel packing fail before any output write.
     """
@@ -1590,7 +1723,7 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
     project = Path(project_dir).resolve()
     authored = source_snapshot if source_snapshot is not None else compiled_snapshot
     timeline = authored.get("timeline", {})
-    mode = export_mode or ("static_snapshot" if not preserve_animation else "animated" if timeline.get("tracks") else "source")
+    mode = export_mode or ("static_snapshot" if not preserve_animation else "animated" if timeline.get("tracks") or timeline.get("clips") else "source")
     if mode not in {"source", "animated", "static_snapshot"}:
         raise AssetError(f"Unknown GLB export_mode: {mode}")
     if not preserve_animation and mode != "static_snapshot":
@@ -1609,6 +1742,15 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
     if len(by_id) != len(entities):
         raise AssetError("Export preflight: duplicate entity IDs")
     tracks = _export_tracks(authored, by_id) if mode == "animated" else []
+    actor_by_entity = {actor['entity_id']: actor for actor in authored.get('actors', {}).values()} if mode != 'static_snapshot' else {}
+    preserved_transforms = set(actor_by_entity)
+    for eid in list(preserved_transforms):
+        parent = by_id[eid].get('parent')
+        while parent:
+            if parent in preserved_transforms:
+                break
+            preserved_transforms.add(parent)
+            parent = by_id[parent].get('parent')
     matrices, visible = {}, {}
     def world(eid, stack=()):
         if eid in matrices:
@@ -1639,7 +1781,9 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
     for entity in entities:
         if not shown(entity["id"]):
             continue
-        parts = active_geometry_parts(entity)
+        actor = actor_by_entity.get(entity['id'])
+        parts = copy.deepcopy(actor['rest_mesh'].get('parts') or [{'id': entity['id'], 'material': entity.get('material', 'default'),
+            'vertex_start': 0, 'vertex_count': len(actor['rest_mesh']['vertices']), 'face_start': 0, 'face_count': len(actor['rest_mesh']['faces'])}]) if actor else active_geometry_parts(entity)
         parts_by_entity[entity["id"]] = parts
         for part in parts:
             source = part.get("path")
@@ -1653,8 +1797,11 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
     builder = _GLB()
     material_indices = {mid: _export_material(builder, dict(material, id=mid), project) for mid, material in materials.items()}
     skipped, preserved, deformation_assets = set(), [], []
+    node_indices, composed_reports, native_actor_reports = {}, [], []
     records = {}
     for entity in entities:
+        if entity['id'] in actor_by_entity:
+            continue
         path = entity.get("geometry", {}).get("import_record")
         if path:
             instance = entity.get("params", {}).get("import", {}).get("instance_id")
@@ -1699,31 +1846,55 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
             while parent:
                 ancestors.add(parent)
                 parent = by_id[parent].get("parent")
-        if any(track["target"] in ancestors for track in tracks):
-            raise AssetError(f"Animated GLB preflight: native tracks affecting imported hierarchy {instance or meta['asset_id']} need a composed-animation adapter")
-        if mode == "animated":
-            for binding in timeline.get("clips", []):
-                if binding.get("import_record") == path and (not binding.get("enabled", True) or binding.get("start", 0) != 0 or binding.get("speed", 1) != 1 or binding.get("clip", 0) != 0):
-                    raise AssetError("Animated GLB preflight: retimed or selected imported clip needs a composed-animation adapter")
         mapping = [material_indices.get(mid, next(iter(material_indices.values()))) for mid in meta["material_order"]]
         primitive_materials = {identity: material_indices[effective_material_id(authored_ids.get(e["id"], e), active_geometry_parts(authored_ids.get(e["id"], e))[0])] for identity, e in current.items()}
         conversion = Y_TO_Z if meta["source_up_axis"] == "Y" else np.eye(4)
         wrapper = Z_TO_Y @ common @ conversion
-        _merge_source_animation(builder, doc, buffers, images, mapping, wrapper, instance or meta["asset_id"], primitive_materials)
+        if mode=='animated':
+            parents={entity.get('parent') for entity in imported}
+            locals_equal=all(np.allclose(_entity_matrix(entity),_entity_matrix(imported[0]),rtol=0,atol=1e-10) for entity in imported)
+            if len(parents)!=1 or not locals_equal:
+                raise AssetError('An imported animated instance must share its authored transform and parent across primitives')
+            bindings=[binding for binding in timeline.get('clips',[]) if binding.get('import_record')==path and
+                      (not binding.get('entity_ids') or set(binding['entity_ids']) & {e['id'] for e in imported})]
+            if any(binding.get('entity_ids') and not {e['id'] for e in imported}<=set(binding['entity_ids']) for binding in bindings):
+                raise AssetError('A source-rig clip must cover its complete imported instance')
+            if not bindings and doc.get('animations'):
+                bindings=[{'clip':0,'start':0,'speed':1,'loop':False,'enabled':True}]
+            copy_doc=copy.deepcopy(doc);copy_doc['animations']=[]
+            merged=_merge_source_animation(builder,copy_doc,buffers,images,mapping,Z_TO_Y@conversion,instance or meta['asset_id'],primitive_materials)
+            inner=merged['wrapper_node']
+            builder.doc['scenes'][0]['nodes'].remove(inner)
+            outer={'name':instance or meta['asset_id'],'children':[inner],**_node_trs(imported[0]),
+                   'extras':{'imaginery_entity_ids':[e['id'] for e in imported],'imaginery_composed_instance':True}}
+            outer_index=len(builder.doc['nodes']);builder.doc['nodes'].append(outer)
+            for entity in imported:node_indices[entity['id']]=outer_index
+            report=_composed_imported_animation(builder,doc,buffers,merged['node_offset'],bindings,float(timeline.get('duration',15)))
+            composed_reports.append({'asset':instance or meta['asset_id'],**report})
+        else:
+            _merge_source_animation(builder, doc, buffers, images, mapping, wrapper, instance or meta["asset_id"], primitive_materials)
         if any("KHR_materials_variants" in p.get("extensions", {}) for m in doc.get("meshes", []) for p in m.get("primitives", [])):
             limits.append({"asset": meta["asset_id"], "feature": "KHR_materials_variants", "status": "current assigned materials preserved; alternative variants remain in source bundle"})
         skipped.update(e["id"] for e in imported)
         deformation_assets.append(instance or meta["asset_id"])
         if doc.get("animations"):
             preserved.append(instance or meta["asset_id"])
-    triangles, node_indices = 0, {}
+    triangles = 0
     for entity in entities:
         if entity["id"] in skipped or not shown(entity["id"]):
             continue
         geometry, primitives = entity.get("geometry", {}), []
+        actor = actor_by_entity.get(entity['id'])
         for part in parts_by_entity[entity["id"]]:
             source = part.get("path")
-            if entity.get("kind") == "curves" or source and Path(source).suffix.lower() in {".curves", ".hair"}:
+            if actor:
+                rest = actor['rest_mesh']; start = part['vertex_start']; end = start+part['vertex_count']
+                face_start = part['face_start']; face_end = face_start+part['face_count']
+                vertices = np.asarray(rest['vertices'])[start:end]
+                faces = np.asarray(rest['faces'], dtype=int)[face_start:face_end]-start
+                normals = np.asarray(rest['normals'])[start:end] if rest.get('normals') is not None else None
+                uv = np.asarray(rest['uv'])[start:end] if rest.get('uv') is not None else None
+            elif entity.get("kind") == "curves" or source and Path(source).suffix.lower() in {".curves", ".hair"}:
                 vertices, faces, normals, uv = _curve_tubes(project / source)
                 limits.append({"entity": entity["id"], "feature": "native_hair_curves", "status": "cubic B-spline tessellated to 8-sided tubes, 8 samples per span"})
             else:
@@ -1736,7 +1907,7 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
                 if require_material_fidelity:
                     raise AssetError("Material fidelity preflight failed: " + _json(diagnostic))
                 limits.append(diagnostic)
-            matrix = Z_TO_Y if mode == "animated" else Z_TO_Y @ world(entity["id"])
+            matrix = Z_TO_Y if mode == "animated" or entity['id'] in preserved_transforms else Z_TO_Y @ world(entity["id"])
             vertices = np.asarray(vertices) @ matrix[:3, :3].T + matrix[:3, 3]
             normals = _vertex_normals(vertices, faces) if normals is None else _normalise(np.asarray(normals) @ np.linalg.inv(matrix[:3, :3]))
             if np.linalg.det(matrix[:3, :3]) < 0:
@@ -1745,15 +1916,23 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
             if uv is not None:
                 attributes["TEXCOORD_0"] = builder.accessor(uv, "VEC2", target=34962)
             primitives.append({"attributes": attributes, "indices": builder.accessor(faces.ravel(), "SCALAR", 5125, target=34963), "mode": 4, "material": material_indices[mid], "extras": {"source_entity_id": entity["id"], "source_part_id": part.get("id")}})
+            if actor:
+                primitives[-1]['extras']['imaginery_actor_vertex_start'] = part['vertex_start']
             triangles += len(faces)
         builder.doc["meshes"].append({"name": entity.get("name", entity["id"]), "primitives": primitives})
         node = {"name": entity.get("name", entity["id"]), "mesh": len(builder.doc["meshes"])-1, "extras": {"imaginery_entity_id": entity["id"]}}
-        if mode == "animated":
+        if mode == "animated" or entity['id'] in preserved_transforms:
             node.update(_node_trs(entity))
         node_indices[entity["id"]] = len(builder.doc["nodes"])
         builder.doc["nodes"].append(node)
+        if actor:
+            from .actors import export_binding
+            native_actor_reports.append(export_binding(builder, actor, node_indices[entity['id']], Z_TO_Y))
+    attached=set()
     for eid, index in node_indices.items():
-        parent = by_id[eid].get("parent") if mode == "animated" else None
+        if index in attached:continue
+        attached.add(index)
+        parent = by_id[eid].get("parent") if mode == "animated" or eid in preserved_transforms else None
         if parent in node_indices:
             builder.doc["nodes"][node_indices[parent]].setdefault("children", []).append(index)
         else:
@@ -1762,22 +1941,48 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
             builder.doc["scenes"][0]["nodes"].append(index)
     if tracks:
         animation = {"name": "Imaginery native timeline", "samplers": [], "channels": []}
+        seen_channels={}
         for track in tracks:
+            identity=(node_indices[track['target']],track['path'])
+            if identity in seen_channels:
+                prior=seen_channels[identity]
+                if prior['interpolation']!=track['interpolation'] or not np.array_equal(prior['times'],track['times']) or not np.allclose(prior['values'],track['values'],rtol=0,atol=1e-10):
+                    raise AssetError('Imported instance primitives have conflicting transform animation')
+                continue
+            seen_channels[identity]=track
             sampler = len(animation["samplers"])
-            animation["samplers"].append({"input": builder.accessor(track["times"], "SCALAR", bounds=True), "output": builder.accessor(track["values"], "VEC3"), "interpolation": track["interpolation"]})
+            animation["samplers"].append({"input": builder.accessor(track["times"], "SCALAR", bounds=True), "output": builder.accessor(track["values"], "VEC4" if track['path']=='rotation' else "VEC3"), "interpolation": track["interpolation"]})
             animation["channels"].append({"sampler": sampler, "target": {"node": node_indices[track["target"]], "path": track["path"]}})
         builder.doc.setdefault("animations", []).append(animation)
+    if mode=='animated' and len(builder.doc.get('animations',[]))>1:
+        # A consumer plays one scene-time clip; separate simultaneous clips
+        # would not preserve native wrapper motion and imported skin motion.
+        combined={'name':'Imaginery scene timeline','samplers':[],'channels':[]}
+        library = [animation for animation in builder.doc['animations'] if animation.get('extras', {}).get('imaginery_motion_id')]
+        for animation in builder.doc['animations']:
+            if animation in library:
+                continue
+            offset=len(combined['samplers']);combined['samplers'].extend(animation['samplers'])
+            for channel in animation['channels']:
+                value=copy.deepcopy(channel);value['sampler']+=offset;combined['channels'].append(value)
+        builder.doc['animations'] = [combined] if combined['channels'] else []
+        for animation in library:
+            copy_animation = copy.deepcopy(animation)
+            offset = len(copy_animation['samplers']); copy_animation['samplers'].extend(copy.deepcopy(combined['samplers']))
+            for channel in combined['channels']:
+                value = copy.deepcopy(channel); value['sampler'] += offset; copy_animation['channels'].append(value)
+            builder.doc['animations'].append(copy_animation)
     if require_material_fidelity and any(item.get("material") for item in limits):
         raise AssetError("Material fidelity preflight failed: " + _json(limits))
     extras = {"imaginery_revision": compiled_snapshot.get("revision"), "source_units": "m", "source_up_axis": "Z", "export_up_axis": "Y", "export_mode": mode,
               "preserved_animation_assets": preserved, "preserved_deformation_assets": deformation_assets,
-              "native_animation_tracks": len(tracks), "export_limitations": limits}
+              "native_animation_tracks": len(tracks), "composed_animation": composed_reports, "native_actor_bindings": native_actor_reports, "export_limitations": limits}
     if mode == "static_snapshot":
         extras["pose_time"] = compiled_snapshot.get("timeline", {}).get("time", 0)
     builder.doc["extras"] = extras
     report = builder.save(output_path)
     report.update(triangle_count_static=triangles, preserved_animation_assets=preserved, preserved_deformation_assets=deformation_assets,
-                  native_animation_tracks=len(tracks), export_mode=mode, limitations=limits, source_revision=compiled_snapshot.get("revision"))
+                  native_animation_tracks=len(tracks), composed_animation=composed_reports, native_actor_bindings=native_actor_reports, export_mode=mode, limitations=limits, source_revision=compiled_snapshot.get("revision"))
     if mode == "static_snapshot":
         report["pose_time"] = extras["pose_time"]
     Path(output_path).with_suffix(".export.json").write_text(json.dumps(report, indent=2))

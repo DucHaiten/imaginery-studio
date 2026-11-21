@@ -27,15 +27,39 @@ EXTRA_TOOLS={
  'scene.validate':'Check the source and enumerate physical scene and asset counts.',
  'studio.capabilities':'Read supported operations, renderer/device and material/geometry semantics.'}
 
+from .extension_routes import TOOLS as V050_TOOLS
+EXTRA_TOOLS.update(V050_TOOLS)
+
 class StudioService:
     def __init__(self,store,manager=None):
         self.store=store;self.manager=manager or RenderManager()
         self.manager.attach_project(self.store.project_dir)
         from .workflow import ProjectWorkflow
         self.workflow=ProjectWorkflow(self.store)
+        from .recording import RecordingSession
+        self.recording=RecordingSession(self.store)
+        self.recording.attach_manager(self.manager)
+        from .session_modes import SessionController
+        self.session=SessionController(self)
+        self.store.subscribe(self.recording.record_state_change)
         self.store.subscribe(lambda e:self.manager.set_current_revision(e['revision']))
 
     def call(self,name,args=None,*,_external=False):
+        if _external:return self._call(name,args,_external=True)
+        request=dict(args or {})
+        if name=='workflow.configure' and request.get('goal',{}).get('record_process'):
+            if self.recording.status().get('status') not in {'recording','finalizing'}:
+                self.recording.start({'provider':'service_timeline'})
+        token=None if name.startswith('recording.') else self.recording.begin_operation(name,request,source=self.store.snapshot())
+        try:
+            result=self._call(name,request)
+        except Exception as exc:
+            if token:self.recording.end_operation(token,error={'type':type(exc).__name__,'message':str(exc)},source=self.store.snapshot())
+            raise
+        if token:self.recording.end_operation(token,result=result,source=self.store.snapshot())
+        return result
+
+    def _call(self,name,args=None,*,_external=False):
         args=dict(args or {})
         self.store.refresh()
         expected=args.get('expected_revision');expected_basis=args.get('expected_basis')
@@ -73,6 +97,9 @@ class StudioService:
         if expected is not None and expected!=self.store.source['revision']:
             from .store import RevisionConflict
             raise RevisionConflict(f'Expected revision {expected}; current is {self.store.source["revision"]}')
+        if name in V050_TOOLS:
+            from .extension_routes import dispatch
+            return dispatch(self,name,args)
         if name=='workflow.status':return self.workflow.status()
         if name=='workflow.check':
             if args.get('observe',True):self.workflow.ensure_observations(self.manager)
@@ -80,7 +107,7 @@ class StudioService:
         if name=='studio.capabilities':
             from .devices import device_report
             from . import __version__
-            return {'version':__version__,'platform':platform.platform(),'renderer':'Mitsuba LLVM/Embree and CUDA/OptiX; LuxCore PATHCPU and OpenCL PATHOCL','devices':device_report(),'source_units':'metres Z up','geometry':'Ink pre-pixel mesh, native primitives and imported GLB/glTF/OBJ/PLY','materials':['principled','metal','glass','water','skin','hair','leaf','emissive'],'ai':'External agent through MCP stdio or CLI; no bundled language-model weights','commands':{**COMMANDS,**EXTRA_TOOLS},'render_modes':['native CPU/GPU path tracing','native final PNG and linear EXR','R2 geometry-guided temporal video reconstruction'],'picking':'Primary geometric hit in retained source revision; reflections and shadow causes require additional inspection','workflow':{'automatic':['structural guard','dependency closure','geometry requirements','retained job inputs','final output checks'],'goal_profiles':['generic','asset','reference_asset'],'cps':'native scoped repair and goal contracts; creative reasoning remains in external host','ncl':'accepted delta storage, isolated branches and deterministic replay; physical outcome/model adapters not bundled','unimplemented_providers':['calibrated reference fidelity','general reconstruction inference','full CCA world-outcome adapter','full CPS execution kernel','raw radiance convergence executor','session_capture'],'completion':'render completion is separate from current goal acceptance'}}
+            return {'version':__version__,'platform':platform.platform(),'renderer':'Mitsuba LLVM/Embree and CUDA/OptiX; LuxCore PATHCPU and OpenCL PATHOCL','devices':device_report(),'source_units':'metres Z up','geometry':'Ink pre-pixel mesh, native primitives and imported GLB/glTF/OBJ/PLY','materials':['principled','metal','glass','water','skin','hair','leaf','emissive'],'ai':'External agent through MCP stdio or CLI; no bundled language-model weights','commands':{**COMMANDS,**EXTRA_TOOLS},'render_modes':['native CPU/GPU path tracing','native final PNG and linear EXR','R2 geometry-guided temporal video reconstruction'],'picking':'Primary geometric hit in retained source revision; reflections and shadow causes require additional inspection','workflow':{'automatic':['structural guard','dependency closure','geometry requirements','retained job inputs','final output checks'],'goal_profiles':['generic','asset','reference_asset'],'cps':'canonical versioned state/gate/core kernel; semantic inference owned by connected host','ncl':'accepted deltas and deterministic branches; EngineHost owns physical outcomes','implementation_registry':self.call('capability.list'),'completion':'render completion is separate from current goal acceptance'}}
         if name=='render.devices':
             from .devices import device_report
             return device_report(refresh=bool(args.get('refresh',False)))
@@ -277,6 +304,9 @@ def tool_definitions():
      'mesh.create':({'id':id,'name':id,'vertices':{'type':'array','items':vec},'faces':{'type':'array','items':{'type':'array','items':{'type':'integer'},'minItems':3,'maxItems':3}},'uv':{'type':'array','items':{'type':'array','items':number,'minItems':2,'maxItems':2}},'normals':{'type':'array','items':vec},'material':id,'position':vec,'rotation':vec,'scale':vec},['vertices','faces']),
      'export.glb':({'path':id,'export_mode':{'enum':['source','animated','static_snapshot']},'time':number,'require_material_fidelity':{'type':'boolean','default':False}},[]),'project.bundle':({'path':id},[]),'export.video':({'path':id,'settings':settings,'cancel_path':id,'wait':{'type':'boolean','default':True},'timeout':number},[]),
      'physics.sweep':({'start':vec,'end':vec,'radius':number,'height':number,'max_step':number},['start','end'])}
+    from .tool_schemas_v050 import schemas as v050_schemas
+    schemas.update(v050_schemas())
+    for name in V050_TOOLS:schemas.setdefault(name,({},[]))
     definitions=[]
     for name,description in {**COMMANDS,**EXTRA_TOOLS}.items():
         props,required=schemas.get(name,({},[]));props=dict(props)

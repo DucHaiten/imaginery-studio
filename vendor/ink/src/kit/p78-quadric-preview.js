@@ -23,22 +23,23 @@
   const normal=(points,a,b,c)=>V.cross(V.sub(points[b].p,points[a].p),V.sub(points[c].p,points[a].p));
 
   function simplifyQEM(source,{
-    target, ratio=0.5, groups=source?.groupsByFace, locked=[], preserveBoundary=true, preserveSeams=true,
+    target, ratio=0.5, groups=source?.groupsByFace, locked=[], preserveBoundary=true, preserveSeams=true, preserveUV=true,
     maxError=Infinity, minNormal=0.08, maxPairs=1700000
   }={}){
-    const verts=source?.points,tris=source?.triangles;
+    const verts=source?.points,tris=source?.triangles,tex=source?.uv;
     if(!Array.isArray(verts)||verts.length>260000||!Array.from(verts).every(vector)||
       !Array.isArray(tris)||tris.length>500000||
       (groups!==undefined&&(!Array.isArray(groups)||groups.length!==tris.length))||
       !Array.isArray(locked)||locked.length>verts.length||!locked.every(i=>integer(i,0,verts.length-1))||
-      typeof preserveBoundary!=='boolean'||typeof preserveSeams!=='boolean'||
+      typeof preserveBoundary!=='boolean'||typeof preserveSeams!=='boolean'||typeof preserveUV!=='boolean'||
+      (tex!==undefined&&(!Array.isArray(tex)||tex.length!==verts.length||!tex.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))))||
       !Number.isFinite(ratio)||ratio<0||ratio>1||
       (target!==undefined&&!integer(target,0,tris.length))||
       (typeof maxError!=='number'||!(maxError>=0))||!Number.isFinite(minNormal)||minNormal<0||minNormal>=1||
       !integer(maxPairs,1,8000000)) throw new Error('QEM needs indexed triangles and bounded collapse controls');
     const goal=target??Math.floor(tris.length*ratio), center=verts.length ?
       V.mul(verts.reduce((p,q)=>V.add(p,q),[0,0,0]),1/verts.length) : [0,0,0],
-      nodes=verts.map((p,id)=>({id,p:V.sub(p,center),q:new Float64Array(10),mass:0,faces:new Set(),version:0,parent:-1,locked:false})),
+      nodes=verts.map((p,id)=>({id,p:V.sub(p,center),uv:tex?.[id]?.slice(),q:new Float64Array(10),mass:0,faces:new Set(),version:0,parent:-1,locked:false})),
       faces=[], edges=new Map(), names=new Map(), originals=new Set(), work={pairs:0,collapsed:0,rejected:0,maxError:0};
     function group(raw) {
       const value=typeof raw==='string'?{material:raw}:P.data.clone(raw??{}),
@@ -92,7 +93,9 @@
         const e=Math.max(0,quadratic(q,p))/mass;
         if(e<error){error=e;point=p;}
       }
-      if(error<=maxError*maxError)heap.push({a,b,av:A.version,bv:B.version,error,point,q,mass});
+      const edge=V.sub(B.p,A.p),length2=V.dot(edge,edge),t=length2?Math.max(0,Math.min(1,V.dot(V.sub(point,A.p),edge)/length2)):0.5,
+        uv=tex?A.uv.map((x,i)=>x+(B.uv[i]-x)*t):undefined;
+      if(error<=maxError*maxError)heap.push({a,b,av:A.version,bv:B.version,error,point,q,mass,uv});
     }
     function neighbors(node){
       const output=new Set();
@@ -112,6 +115,11 @@
           old=names.get(key), [x,y,z]=ids.map(i=>i===a.id?item.point:nodes[i].p),
           cross=V.cross(V.sub(y,x),V.sub(z,x)), len=V.len(cross);
         if(keys.has(key)||(old!==undefined&&!incident.has(old))||len<EPS||V.dot(f.n,cross)<minNormal*len)return false;
+        if(tex&&preserveUV){
+          const signed=([u,v,w])=>(v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0]),
+            before=signed(f.ids.map(i=>nodes[i].uv)),after=signed(ids.map(i=>i===a.id?item.uv:nodes[i].uv));
+          if(Math.abs(before)>1e-14&&(before*after<=0||Math.abs(after)<Math.abs(before)*1e-8))return false;
+        }
         next.push({f,ids,n:V.mul(cross,1/len),key});
         keys.add(key);
       }
@@ -128,6 +136,7 @@
         for(const i of ids)nodes[i].faces.add(f.id);
       }
       a.p=item.point;
+      a.uv=item.uv;
       a.q=item.q;
       a.mass=item.mass;
       b.parent=a.id;
@@ -154,11 +163,12 @@
       if(a.parent>=0||b.parent>=0||a.version!==item.av||b.version!==item.bv)continue;
       if(!collapse(item))work.rejected++;
     }
-    const points=[],normals=[],triangles=[],groupsByFace=[], ids=new Map();
+    const points=[],normals=[],uv=tex?[]:undefined,triangles=[],groupsByFace=[], ids=new Map();
     for(const n of nodes){
       if(n.parent>=0)continue;
       ids.set(n.id,points.length);
       points.push(V.add(n.p,center));
+      if(uv)uv.push(n.uv);
       const sum=[...n.faces].reduce((p,i)=>V.add(p,faces[i].n),[0,0,0]);
       normals.push(V.len(sum)>EPS?V.norm(sum):[0,1,0]);
     }
@@ -172,7 +182,7 @@
       return ids.get(id);
     });
     const status=active<=goal?'ok':capped?'budget':'constrained';
-    return P.data.freeze({status,points,normals,triangles,groupsByFace,pointMap,work,
+    return P.data.freeze({status,points,normals,uv,triangles,groupsByFace,pointMap,work,
       mesh(metadata){
         const builder=G.builder();
         for(const [i,face] of triangles.entries())builder.triangle(...face.map(j=>points[j]),

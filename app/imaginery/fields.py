@@ -336,6 +336,8 @@ def bake_field_material(material, project_dir, seed=0, resolution=1024, size_m=(
     Original material source is not modified, and its fields remain recoverable.
     """
     result = copy.deepcopy(material)
+    if material.get('_geometry_field_binding'):
+        seed = material['_geometry_field_binding'].get('seed', seed)
     fields = material.get("fields", {})
     if not fields:
         return result
@@ -434,8 +436,9 @@ def bake_field_material(material, project_dir, seed=0, resolution=1024, size_m=(
             # remaining field heights belong in the tangent normal texture.
             residual = h_all
             binding = material.get("_geometry_field_binding", {})
-            if binding.get("field") == "peel":
-                represented = sample_fields({"peel": fields["peel"]}, xx, yy, seed=seed, size_m=size_m)["height_m"]
+            represented_fields = binding.get('fields', [binding['field']] if binding.get('field') else [])
+            if represented_fields:
+                represented = sample_fields({name: fields[name] for name in represented_fields}, xx, yy, seed=seed, size_m=size_m)["height_m"] * binding.get('scale', 1)
                 residual = h_all - represented
             dhdy = (residual[2:] - residual[:-2]) / (2 * dy)
             dhdx = np.gradient(residual[1:-1], dx, axis=1)
@@ -532,7 +535,7 @@ def bake_field_material(material, project_dir, seed=0, resolution=1024, size_m=(
         if binding:
             manifest["geometry_displaced"] = True
             manifest["geometry_binding"] = copy.deepcopy(binding)
-            manifest["normal"]["excluded_geometry_fields"] = [binding["field"]]
+            manifest["normal"]["excluded_geometry_fields"] = binding.get('fields', [binding['field']] if binding.get('field') else [])
         manifest["artifact_hashes"] = {path.name: _file_hash(path) for path in sorted(temporary.iterdir()) if path.is_file()}
         manifest["compiled_material_sha256"] = _canonical_hash(result)
         (temporary / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")

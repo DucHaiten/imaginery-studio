@@ -1,0 +1,77 @@
+{
+  "schema": "imaginery.model-package.v1",
+  "provider": "semantic_portrait",
+  "files": {
+    "humanforge_faceMap.ts": {
+      "sha256": "68729961cab3fba52d40554a6f6c5626b5dcd6f35e802055ca42f559df9b57d5",
+      "bytes": 17864,
+      "url": "https://raw.githubusercontent.com/abdulrehman043/humanforge/9275f72ec4a6dec010d8c862773733ad4f6eff96/src/human/faceMap.ts",
+      "revision": "9275f72ec4a6dec010d8c862773733ad4f6eff96"
+    },
+    "face_landmarker.task": {
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "bytes": 3758596,
+      "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+    },
+    "MAKEHUMAN_CC0.md": {
+      "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c",
+      "bytes": 6962,
+      "url": "https://raw.githubusercontent.com/makehumancommunity/makehuman/bd0dafc0e7389de15a9aed9a442b34e17c063a2c/LICENSE.ASSETS.md",
+      "revision": "bd0dafc0e7389de15a9aed9a442b34e17c063a2c"
+    },
+    "MEDIAPIPE_LICENSE": {
+      "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+      "bytes": 12331,
+      "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe/ce3cd94f457970502adb855fc723d2d13ae47980/LICENSE",
+      "revision": "ce3cd94f457970502adb855fc723d2d13ae47980"
+    },
+    "face_map.json": {
+      "sha256": "f8248d7423ea456151e9e873072ace782d409cc06a8db5c7e274390e6050f554",
+      "bytes": 19309,
+      "url": null,
+      "derived_from": "humanforge_faceMap.ts",
+      "derivation": "Parse vertex, weight, contour, reference typed-array literals; int for vertex/contour, float for weight/reference; json.dumps with default separators."
+    },
+    "selfie_multiclass.tflite": {
+      "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+      "bytes": 16371837,
+      "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite"
+    },
+    "makehuman_base.obj": {
+      "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+      "bytes": 1749303,
+      "url": "https://raw.githubusercontent.com/makehumancommunity/makehuman/3c701a8e52f09e69922e8b598d23be2d7dfc49e3/makehuman/data/3dobjs/base.obj",
+      "revision": "3c701a8e52f09e69922e8b598d23be2d7dfc49e3"
+    },
+    "HUMANFORGE_LICENSE": {
+      "sha256": "06a96cd7061792a724da54b6b5b8435ea7328d4a241301092f9acd7e72d6db90",
+      "bytes": 1080,
+      "url": "https://raw.githubusercontent.com/abdulrehman043/humanforge/856bf007258a6b01d968768e5c6c79467bb5a60a/LICENSE",
+      "revision": "856bf007258a6b01d968768e5c6c79467bb5a60a"
+    }
+  },
+  "sources": [
+    {
+      "name": "MakeHuman base mesh",
+      "url": "https://github.com/makehumancommunity/makehuman",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "HumanForge landmark correspondence data",
+      "url": "https://github.com/abdulrehman043/humanforge/blob/main/src/human/faceMap.ts",
+      "license": "MIT; generated mapping includes Apache-2.0 canonical face data"
+    },
+    {
+      "name": "MediaPipe Face Landmarker float16 version 1",
+      "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MediaPipe Selfie Multiclass float32 version 1",
+      "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite",
+      "license": "Apache-2.0"
+    }
+  ],
+  "world_coordinates": "metres; X image right, Y rear, Z up",
+  "shape_priors": "generic neutral anatomy only; no portrait-specific repairs or fitted vertices"
+}

@@ -89,6 +89,8 @@ def validate_source(source):
             validate_mesh_arrays(mesh['vertices'],mesh['faces'],mesh.get('normals'),mesh.get('uv'))
     from .workflow import validate_contract
     validate_contract(source.get('workflow',{}))
+    from .cps import validate_kernel
+    validate_kernel(source.get('workflow',{}).get('cps',{}))
     if source.get('workflow',{}).get('ncl'):
         from .narrative import validate_narrative
         validate_narrative(source['workflow']['ncl'],project_id=source['id'])
@@ -249,6 +251,12 @@ class ProjectStore:
                     if self.source.get('workflow',{}).get('active_repair'):raise ValueError('Finish the active repair before changing its goal contract')
                     from .workflow import configure
                     self.source['workflow']=configure(self.source,args);changed=['workflow']
+                elif name=='cps.apply':
+                    from .workflow import configure
+                    from .cps import apply
+                    workflow=self.source.setdefault('workflow',configure(self.source,{}))
+                    workflow['cps']=apply(workflow.get('cps',{}),args,self.source,self.project_dir)
+                    changed=['cps'];result={'session':workflow['cps']}
                 elif name=='repair.begin':
                     if expected_revision is None:raise ValueError('repair.begin requires expected_revision')
                     if self.source.get('workflow',{}).get('active_repair'):raise ValueError('A repair is already active')
@@ -419,6 +427,7 @@ def evaluate_timeline(snapshot, seconds):
     return source
 
 COMMANDS={
+ 'cps.apply':'Execute a versioned CPS state/record/gate/core transition on the canonical project transaction',
  'workflow.configure':'Bind the current user goal, required parts, observation views and criteria to the canonical project source',
  'repair.begin':'Begin a scoped CPS repair at expected_revision; all ordinary edits and recipes obey its allowed fields and protected targets',
  'repair.end':'Finish the active scoped repair at expected_revision; quality remains pending until actual checks run',

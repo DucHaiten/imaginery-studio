@@ -187,6 +187,21 @@ def evaluate_geometry_requirements(snapshot,project_dir):
                     enough=not features['undersampled_microdetail']
                     entry.update(observed=enough,status='pass' if not limit or enough else 'fail',sampling_spacing_m=features.get('sampling_spacing_m'))
                 else:entry.update(status='unknown',reason='sampling estimator unavailable for this route')
+            elif name=='self_intersection':
+                if type(limit) is not bool:raise ValueError('self_intersection requires a boolean')
+                from .geometry_v050 import surface_intersections
+                measured=surface_intersections(v,f)
+                present=measured['intersections']>0
+                entry.update(observed=present,measurement=measured,status='unknown' if not measured['complete'] and not present else 'pass' if present==limit else 'fail')
+            elif name in {'min_volume_m3','max_volume_m3'}:
+                if isinstance(limit,bool) or not isinstance(limit,(int,float)) or not math.isfinite(limit) or limit<0:raise ValueError('Volume limit requires a finite nonnegative number')
+                topology=topology or topology_report(v,f)
+                if not topology['closed']:
+                    entry.update(status='unknown',reason='Solid volume requires closed consistently oriented geometry')
+                else:
+                    world=v.astype(float)@transforms[eid][:3,:3].T+transforms[eid][:3,3]
+                    volume=abs(float(np.einsum('ij,ij->i',world[f[:,0]],np.cross(world[f[:,1]],world[f[:,2]])).sum()/6))
+                    entry.update(observed=volume,status='pass' if (volume>=limit if name=='min_volume_m3' else volume<=limit) else 'fail',method='signed triangle tetrahedron sum in the world metric frame')
             else:entry.update(status='unknown',reason='no supported measurement for this requirement')
             checks.append(entry)
     required=requirements.get('required_parts',[])

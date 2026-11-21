@@ -150,7 +150,24 @@ def _cleanup_worker(holder,graceful=False):
         if stream:
             try:stream.close()
             except Exception:pass
+    lease=getattr(process,'_resource_lease',None)
+    if lease is not None:lease.release();process._resource_lease=None
     if failure:raise RuntimeError(failure)
+
+def _idle_resource_monitor(reference,stop):
+    while not stop.wait(.1):
+        manager=reference()
+        if manager is None:return
+        if manager.render_lock.acquire(blocking=False):
+            try:
+                process=manager._worker_holder[0];lease=getattr(process,'_resource_lease',None)
+                if lease is not None:
+                    record=lease.record()
+                    if record is None or record.get('evict_requested'):
+                        _cleanup_worker(manager._worker_holder,graceful=True);manager._compiled_source_key=None
+            except Exception as exc:manager.resource_cleanup_error=str(exc)
+            finally:manager.render_lock.release()
+        del manager
 
 class RenderManager:
     def __init__(self,project_dir=None):
@@ -158,6 +175,8 @@ class RenderManager:
         self.project_dirs=set();self.project_dir=None;self._external_slot=None
         if project_dir is not None:self.attach_project(project_dir)
         self._finalizer=weakref.finalize(self,_cleanup_worker,self._worker_holder)
+        self._resource_stop=threading.Event()
+        threading.Thread(target=_idle_resource_monitor,args=(weakref.ref(self),self._resource_stop),daemon=True).start()
     def attach_project(self,project_dir):
         self.project_dir=Path(project_dir).resolve();self.project_dirs.add(str(self.project_dir));return self
     def begin_external_job(self,blocking=False):
@@ -180,14 +199,19 @@ class RenderManager:
     def external_job(self):
         self.begin_external_job(blocking=True)
         try:
-            with project_native_slot(self.project_dir) if self.project_dir else contextlib.nullcontext():yield
+            from .resource_pool import admitted
+            with project_native_slot(self.project_dir) if self.project_dir else contextlib.nullcontext():
+                with admitted({'cpu':1,'ram_bytes':256000000},label='asset-export'):yield
         finally:self.end_external_job()
-    def _ensure_worker(self):
+    def _ensure_worker(self,resource_lease=None):
         process=self._worker_holder[0]
         if process is not None and process.poll() is None:return process,True
         _cleanup_worker(self._worker_holder)
         env=dict(os.environ);paths=[str(Path(__file__).resolve().parents[1])]+[p for p in sys.path if p];env['PYTHONPATH']=os.pathsep.join(dict.fromkeys(paths))
+        if resource_lease is not None:
+            cpus=resource_lease.record()['resources']['cpu'];env['IMAGINERY_RENDER_THREADS']=str(cpus);env['OMP_NUM_THREADS']=str(cpus)
         process=subprocess.Popen([sys.executable,'-X','utf8','-m','imaginery.render_worker','--serve'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',bufsize=1,env=env,**process_group_options())
+        process._resource_lease=resource_lease;process._resource_cpu=int(env.get('IMAGINERY_RENDER_THREADS',8))
         self._worker_holder[0]=process;return process,False
     def subscribe(self,callback):self.listeners.append(callback)
     def _notify(self,job):
@@ -214,9 +238,9 @@ class RenderManager:
              'input_basis':retained['basis'],'retained_source_manifest':retained['manifest_path'],
              'input_manifest':retained['manifest_path'],'detached':bool(detached),
              'owner_pid':None if detached else os.getpid(),'owner_identity':None if detached else _process_identity(os.getpid()),
-             'resource_policy':'one active native computation per project; process-local idle cache; no global memory-budget claim',
+             'resource_policy':'FIFO CPU/RAM/VRAM reservations shared by processes and projects; measured worker RSS bound; resident idle cache remains accounted and evictable',
              '_done':threading.Event()}
-        content={k:original.get(k) for k in ['id','entities','materials','lights','environment','seed']}
+        content={k:original.get(k) for k in ['id','entities','materials','lights','environment','seed','actors']}
         content['assets']=retained['basis']['assets'];content['implementation']=retained['basis']['implementation_hash']
         timeline=original.get('timeline',{})
         if timeline.get('clips') or any(t.get('target')!='camera' for t in timeline.get('tracks',[])):content['timeline']=timeline
@@ -273,7 +297,7 @@ class RenderManager:
             return self.submit_export(source,job['project_dir'],job['request']['path'],{**job['settings'],'resume':True},detached=detached)
         return self.submit(source,job['project_dir'],job['settings'],detached=detached,camera_override=job.get('camera_override'),timeline_override=job.get('timeline_override'))
     def _run(self,jid,source):
-        job=self.jobs[jid];out=Path(job['output_dir']);process=None;acquired=False;slot=None
+        job=self.jobs[jid];out=Path(job['output_dir']);process=None;acquired=False;slot=None;lease=None;monitor_stop=threading.Event()
         def cancelled():
             if (out/'cancel.request').exists():job['cancel_requested']=True
             return job['cancel_requested']
@@ -307,6 +331,14 @@ class RenderManager:
                 job['released_idle_cache_before_compile']=self._worker_holder[0] is not None
                 _cleanup_worker(self._worker_holder,graceful=True)
             self._compiled_source_key=key
+            from .resource_pool import ResourcePool,native_request,resident_bytes
+            resources=native_request(source,job['settings']);cached=self._worker_holder[0]
+            retained=getattr(cached,'_resource_lease',None);old=retained.record() if retained else None
+            if retained and (not old or old.get('evict_requested') or old['resources']['ram_bytes']<resources['ram_bytes'] or old['resources']['vram_bytes']!=resources['vram_bytes'] or getattr(cached,'_resource_cpu',resources['cpu'])!=resources['cpu']):
+                _cleanup_worker(self._worker_holder,graceful=True);retained=None
+            job['status']='waiting_resources';self._notify(job)
+            lease=ResourcePool().acquire(resources,label='render:'+jid,cancel=cancelled,retained=retained)
+            job['resource_admission']=lease.record();job['status']='compiling';self._notify(job)
             from .snapshot import prepare_snapshot
             from .provenance import freeze_source,verify_retained
             verify_retained(job['input_manifest'])
@@ -317,7 +349,17 @@ class RenderManager:
             retained=freeze_source(compiled,job['project_dir'],out/'compiled-input')
             compiled=retained['source'];job['compiled_manifest']=retained['manifest_path'];job['retained_compiled_manifest']=retained['manifest_path'];verify_retained(job['compiled_manifest'])
             atomic_json(out/'snapshot.json',compiled);atomic_json(out/'settings.json',job['settings'])
-            process,reused=self._ensure_worker();job['_process']=process;job['worker_pid']=process.pid;job['worker_reused']=reused
+            process,reused=self._ensure_worker(lease);process._resource_lease=lease;job['_process']=process;job['worker_pid']=process.pid;job['worker_reused']=reused
+            def measure_memory():
+                peak=0
+                while not monitor_stop.wait(.05):
+                    rss=resident_bytes(process.pid)
+                    if rss is None:return
+                    peak=max(peak,rss);job['peak_worker_rss_bytes']=peak
+                    if rss>resources['ram_bytes']:
+                        job['resource_violation']={'resource':'ram_bytes','measured':rss,'admitted':resources['ram_bytes']}
+                        terminate_process_tree(process);return
+            threading.Thread(target=measure_memory,daemon=True).start()
             request={'job_id':jid,'snapshot':str(out/'snapshot.json'),'project_dir':job['project_dir'],'output_dir':str(out),'settings':str(out/'settings.json'),'cancel_path':str(out/'cancel.request')}
             process.stdin.write(json.dumps(request,ensure_ascii=False)+'\n');process.stdin.flush();job['status']='rendering';self._notify(job)
             lines=[];stdout_eof=True
@@ -365,6 +407,14 @@ class RenderManager:
                 if job['status']=='completed':self._latest=copy.deepcopy(job['result']);self._latest['job_id']=jid;self._latest['output_dir']=str(out)
         except Exception as exc:job['status']='cancelled' if cancelled() else 'failed';job['error']=str(exc) if job['status']=='failed' else None
         finally:
+            monitor_stop.set()
+            if lease is not None:
+                if process is not None:lease.measured(pid=process.pid,peak_rss_bytes=job.get('peak_worker_rss_bytes',0))
+                if self._worker_holder[0] is not None and job.get('status') in {'completed','completed_stale'}:
+                    lease.idle()
+                else:
+                    if self._worker_holder[0] is not None:_cleanup_worker(self._worker_holder)
+                    lease.release()
             job['finished_at']=time.time();job.pop('_process',None)
             if job.get('_detached_owner'):
                 job['_terminal_status']=job['status'];job['status']='finalizing'
@@ -449,6 +499,7 @@ class RenderManager:
         self.current_revision=revision
         if source_id is not None:self.current_source_id=source_id
     def close(self):
+        self._resource_stop.set()
         for job in list(self.jobs.values()):
             if not job.get('detached') and job['status'] not in TERMINAL:self.cancel(job['id'])
         idle=self.render_lock.acquire(blocking=False)

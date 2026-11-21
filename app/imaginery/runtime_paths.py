@@ -236,11 +236,13 @@ def configure_runtime(root=None):
             break
     if (root / "assets/fonts").is_dir():
         os.environ.setdefault("QT_QPA_FONTDIR", str(root / "assets/fonts"))
+    if (root / "runtime/cairo/fonts.conf").is_file():
+        os.environ.setdefault("FONTCONFIG_FILE", str(root / "runtime/cairo/fonts.conf"))
     if sys.platform.startswith("linux") and not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     directories = [binaries, native]
     if windows:
-        directories += [root / "runtime/cpython", packages, packages / "mitsuba", packages / "drjit",
+        directories += [root / "runtime/cpython", root / "runtime/cairo/bin", packages, packages / "mitsuba", packages / "drjit",
                         qt, qt / "Qt/bin", packages / "shiboken6", packages / "pyluxcore",
                         packages / "pyoidn", packages / "pyoidn/bin", packages / "pyoidn/lib", packages / "pyoidn/libs",
                         packages / "pyoidn/oidn/bin", packages / "nvidia/cuda_nvrtc/bin", packages / "bin"]
