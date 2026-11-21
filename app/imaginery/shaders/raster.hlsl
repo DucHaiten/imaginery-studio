@@ -78,8 +78,8 @@ struct VertexOutput {
 };
 VertexOutput VertexMain(VertexInput input) {
     VertexOutput output;
-    float4 point=float4(input.position,1);
-    float4 world=float4(dot(input.model0,point),dot(input.model1,point),dot(input.model2,point),dot(input.model3,point));
+    float4 localPosition=float4(input.position,1);
+    float4 world=float4(dot(input.model0,localPosition),dot(input.model1,localPosition),dot(input.model2,localPosition),dot(input.model3,localPosition));
     output.position=mul(ViewProjection,world);
     output.world=world.xyz;
     output.normal=float3(dot(input.normal0.xyz,input.normal),dot(input.normal1.xyz,input.normal),dot(input.normal2.xyz,input.normal));

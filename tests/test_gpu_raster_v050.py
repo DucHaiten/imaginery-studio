@@ -95,6 +95,31 @@ def test_draw_groups_preserve_actual_single_and_multi_material_semantics():
     assert checked['draws'] == [(3, 3, 0, 1)] and checked['lineage'][0]['material'] == 1
 
 
+def grouped_box():
+    return {'semantic_id': 'box', 'positions': [[-.5, -.5, -.5], [.5, -.5, -.5], [.5, .5, -.5], [-.5, .5, -.5],
+                                               [-.5, -.5, .5], [.5, -.5, .5], [.5, .5, .5], [-.5, .5, .5]],
+            'faces': [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4],
+                      [3, 7, 6], [3, 6, 2], [0, 4, 7], [0, 7, 3], [1, 2, 6], [1, 6, 5]],
+            'material': 0, 'groups': [{'start': face * 6, 'count': 6, 'material_index': face} for face in range(6)]}
+
+
+def test_single_material_grouped_box_uses_complete_geometry_and_defined_corner_normals():
+    request = scene(); request['meshes'] = [grouped_box()]
+    checked = prepare(request)
+    assert checked['draws'] == [(0, 36, 0, 1)]
+    assert checked['indices'].size == 36 and len(checked['vertices']) == 8
+    corners = np.asarray(request['meshes'][0]['positions'])
+    request['meshes'][0]['normals'] = (corners / np.linalg.norm(corners, axis=1)[:, None]).tolist()
+    checked = prepare(request)
+    normals = checked['vertices'][:, 3:6].astype(float)
+    face = checked['indices'].reshape(-1, 3)
+    assert np.any(np.einsum('tc,tc->t', normals[face[:, 0]], normals[face[:, 2]]) < 0)
+    np.testing.assert_allclose(np.linalg.norm(normals, axis=1), np.ones(8), rtol=0, atol=1e-7)
+    broken = scene(); broken['meshes'][0]['normals'] = [[1, 0, 0], [-.5, np.sqrt(.75), 0], [-.5, -np.sqrt(.75), 0]]
+    with pytest.raises(ValueError, match='nonzero hemisphere'):
+        prepare(broken)
+
+
 def test_semantic_tokens_survive_mesh_reorder_and_packed_transforms():
     request = scene(); request['meshes'] = [triangle('z'), triangle('a')]
     transform = np.eye(4); transform[0, 0] = -2; transform[1, 1] = 3
@@ -147,7 +172,7 @@ def test_material_intermediate_overflow_rejects_before_shader_execution():
 
 
 @native
-def test_actual_d3d12_triangle_depth_normal_id_hdr_and_reflection(tmp_path):
+def test_actual_d3d12_triangle_depth_normal_id_hdr_and_reflection(tmp_path, record_property):
     result = execute(scene(), ROOT, output_dir=tmp_path / 'native-raster')
     assert result['status'] == 'completed'
     color = np.asarray(result['color']); nd = np.asarray(result['normal_depth']); ids = np.asarray(result['object_ids'])
@@ -164,6 +189,7 @@ def test_actual_d3d12_triangle_depth_normal_id_hdr_and_reflection(tmp_path):
     assert reflection['VertexMain']['constant_buffers'][0]['bytes'] == 144
     frame = {x['name']: x for x in reflection['VertexMain']['constant_buffers'][0]['variables']}
     assert frame['Frame']['offset'] == 112 and frame['Background']['offset'] == 128
+    record_property('native_warp_raster_execution', json.dumps(result['receipt'], sort_keys=True))
 
 
 @native
@@ -293,3 +319,19 @@ def test_physical_adapter_request_cannot_accept_warp_identity():
         request = scene(); request['backend'] = 'd3d12'
         with pytest.raises(RuntimeError, match='No physical'):
             execute(request, ROOT)
+
+
+@native
+def test_actual_physical_gpu_triangle_readback_positive(tmp_path, record_property):
+    adapters = probe(ROOT)['adapters']
+    if not any(adapter['hardware_gpu'] for adapter in adapters):
+        pytest.skip('Required physical GPU substrate is absent; WARP does not satisfy this positive domain')
+    request = scene(); request['backend'] = 'd3d12'
+    result = execute(request, ROOT, output_dir=tmp_path / 'physical-gpu-raster')
+    assert result['status'] == 'completed' and result['receipt']['native']['hardware_gpu'] is True
+    assert 'gpu' in result['receipt']['proof_domains']
+    inside, outside = strict_triangle_masks(32, 32)
+    color = np.asarray(result['color']); ids = np.asarray(result['object_ids'])
+    np.testing.assert_allclose(color[inside], np.broadcast_to([2, .25, .125, 1], (inside.sum(), 4)), atol=2e-6, rtol=0)
+    assert np.all(ids[inside] == 1) and np.all(ids[outside] == 0)
+    record_property('physical_gpu_raster_execution', json.dumps(result['receipt'], sort_keys=True))

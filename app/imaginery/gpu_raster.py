@@ -326,10 +326,14 @@ def prepare(request):
         if np.any(lengths <= 1e-12):
             raise ValueError('An actual mesh normal is undefined')
         normal = (normal / lengths[:, None]).astype('<f4')
-        # A convex interpolation of an admitted face's normals must stay defined.
-        for a, b in ((0, 1), (1, 2), (2, 0)):
-            if np.any(np.sum(normal[faces[:, a]] * normal[faces[:, b]], axis=1) <= 0):
-                raise ValueError('Face normals cross the unsupported zero-interpolation domain')
+        # One separating direction proves that every barycentric interpolation
+        # is nonzero. Pairwise positive dot products would incorrectly exclude
+        # valid shared corner normals on a box, whose face diagonals may differ
+        # by more than 90 degrees while keeping the same outward component.
+        face_direction = geometric / np.linalg.norm(geometric, axis=1)[:, None]
+        projection = np.einsum('tvc,tc->tv', normal[faces].astype(float), face_direction)
+        if np.any(~(np.all(projection > 1e-8, axis=1) | np.all(projection < -1e-8, axis=1))):
+            raise ValueError('Face normal interpolation has no admitted nonzero hemisphere witness')
         uv = _float_array(mesh.get('uv', np.zeros((len(position), 2))), (len(position), 2), 'UV')
         matrix = _matrix(mesh.get('transform', np.eye(4)), 'instance transform', affine=True)
         normal_matrix = np.linalg.inv(matrix[:3, :3].astype(float)).T.astype('<f4')
@@ -444,6 +448,7 @@ def execute(request, root, *, output_dir=None):
                                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, **process_group_options())
             deadline = time.monotonic() + timeout
             try:
+                lease.bind_process(worker.pid, owns_process_group=True)
                 while True:
                     resident = resident_bytes(worker.pid); peak = max(peak, resident or 0)
                     if resident is not None and resident > budget: raise MemoryError('Native raster exceeded its admitted RAM')

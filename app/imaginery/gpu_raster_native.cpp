@@ -95,6 +95,8 @@ struct Input {
             const float* p=vertex+8*a;const float* q=vertex+8*b;const float* r=vertex+8*c;
             double ux=double(q[0])-p[0],uy=double(q[1])-p[1],uz=double(q[2])-p[2],vx=double(r[0])-p[0],vy=double(r[1])-p[1],vz=double(r[2])-p[2];
             double cx=uy*vz-uz*vy,cy=uz*vx-ux*vz,cz=ux*vy-uy*vx;require(cx*cx+cy*cy+cz*cz>1e-24,"Packed triangle is degenerate");
+            double norm=std::sqrt(cx*cx+cy*cy+cz*cz),pa=(p[3]*cx+p[4]*cy+p[5]*cz)/norm,pb=(q[3]*cx+q[4]*cy+q[5]*cz)/norm,pc=(r[3]*cx+r[4]*cy+r[5]*cz)/norm;
+            require((pa>1e-8&&pb>1e-8&&pc>1e-8)||(pa< -1e-8&&pb< -1e-8&&pc< -1e-8),"Packed normal interpolation has no nonzero hemisphere witness");
         }
         for(uint32_t i=0;i<draw_count;++i) {
             const float* instance=reinterpret_cast<const float*>(bytes.data()+instance_offset+128ull*i);
