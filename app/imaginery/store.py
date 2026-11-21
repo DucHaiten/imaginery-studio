@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy, hashlib, json, math, os, shutil, threading, time, uuid
 from pathlib import Path
 from .file_lock import exclusive_file_lock
+from .file_io import atomic_output
 
 SCHEMA_VERSION = 1
 EXPORT_DEFAULTS={'image_width':3840,'image_height':2160,'image_spp':256,
@@ -13,11 +14,9 @@ def new_id(prefix='entity'): return prefix+'_'+uuid.uuid4().hex[:12]
 def clone(value): return copy.deepcopy(value)
 def digest(value): return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 def atomic_json(path, value):
-    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
-    temp=path.with_name(path.name+'.tmp-'+uuid.uuid4().hex[:8])
-    with temp.open('w',encoding='utf-8') as f:
-        json.dump(value,f,ensure_ascii=False,indent=2,allow_nan=False);f.flush();os.fsync(f.fileno())
-    os.replace(temp,path)
+    with atomic_output(path) as temp:
+        with temp.open('w',encoding='utf-8') as f:
+            json.dump(value,f,ensure_ascii=False,indent=2,allow_nan=False);f.flush();os.fsync(f.fileno())
 
 def empty_project(name='Untitled scene'):
     return {'schema_version':1,'id':new_id('project'),'name':name,'revision':0,'seed':27183,'units':'m','up_axis':'Z',

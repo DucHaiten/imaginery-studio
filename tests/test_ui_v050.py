@@ -106,7 +106,7 @@ def test_recorded_task_runs_across_native_window_and_background_process(window):
         deadline = time.monotonic() + 90
         while job['status'] not in TERMINAL and time.monotonic() < deadline:
             app.processEvents();QTest.qWait(10)
-        assert job['status'] == 'completed', job
+        assert job['status'] == 'completed', json.dumps(job, indent=2, default=str)
         assert job['result']['status'] == 'completed'
         assert job['result']['acceptance']['status'] == 'accepted'
         assert len(pulses) >= 2
@@ -119,4 +119,57 @@ def test_recorded_task_runs_across_native_window_and_background_process(window):
         timer.stop()
         if job['status'] not in TERMINAL:view.cancel_export(job['id'])
         if view.service.recording.status().get('status') in {'recording','finalizing'}:view.service.recording.stop()
+
+
+def test_pick_pins_pixels_that_were_presented_before_a_new_frame_or_release(window):
+    app, view = window
+    view.follow.setChecked(False)
+    for name, x in [('shown_subject', 0), ('next_subject', 2)]:
+        view.store.execute('entity.add', {'entity': {'id': name, 'kind': 'sphere',
+            'position': [x, 0, .5], 'params': {'radius': .35}}})
+    view.store.execute('camera.set', {'patch': {'position': [0, -3, .5],
+        'target': [0, 0, .5], 'fov': 40}})
+    settings = {'width': 80, 'height': 64, 'spp': 2, 'denoise': False}
+    first = view.manager.wait(view.manager.submit(view.store.snapshot(), view.store.project_dir, settings), timeout=60)
+    assert first['status'] == 'completed', first
+    view.store.execute('entity.update', {'id': 'shown_subject', 'patch': {'position': [2, 0, .5]}})
+    view.store.execute('entity.update', {'id': 'next_subject', 'patch': {'position': [0, 0, .5]}})
+    second = view.manager.wait(view.manager.submit(view.store.snapshot(), view.store.project_dir, settings), timeout=60)
+    assert second['status'] == 'completed', second
+    first_png = Path(first['output_dir']) / 'frame.png'
+    second_png = Path(second['output_dir']) / 'frame.png'
+
+    def show_first():
+        assert view._present(first, first_png)
+        app.processEvents();QTest.qWait(20)
+        assert view.frame_record['id'] == first['id']
+        view.last_pick = None
+        return view.viewport.image_rect.center().toPoint()
+
+    def expect_first_pick():
+        deadline = time.monotonic() + 30
+        while view.last_pick is None and time.monotonic() < deadline:
+            app.processEvents();QTest.qWait(10)
+        assert view.last_pick is not None, 'The pinned native pick was lost when the producer advanced'
+        assert view.last_pick['hit'] and view.last_pick['entity_id'] == 'shown_subject', view.last_pick
+        assert view.last_pick['job_id'] == first['id']
+
+    point = show_first()
+    # set_frame queues a paint. Until that paint happens the owner's displayed
+    # pixels, dimensions and source must remain the first native frame.
+    view.viewport.setUpdatesEnabled(False)
+    try:
+        assert view._present(second, second_png)
+        QTest.mouseClick(view.viewport, Qt.LeftButton, pos=point)
+        expect_first_pick()
+    finally:
+        view.viewport.setUpdatesEnabled(True);app.processEvents()
+
+    point = show_first()
+    QTest.mousePress(view.viewport, Qt.LeftButton, pos=point)
+    assert view._present(second, second_png)
+    app.processEvents();QTest.qWait(20)
+    assert view.frame_record['id'] == second['id']
+    QTest.mouseRelease(view.viewport, Qt.LeftButton, pos=point)
+    expect_first_pick()
 

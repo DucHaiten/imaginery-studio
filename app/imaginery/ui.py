@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import json
 import math
 import os
@@ -203,6 +204,8 @@ class Bridge(QObject):
 
 class RenderViewport(QWidget):
     pixelClicked=Signal(int,int,int,int)
+    boundPixelClicked=Signal(object)
+    framePresented=Signal(object)
     navigate=Signal(str,float,float)
     focusRequested=Signal()
 
@@ -210,48 +213,74 @@ class RenderViewport(QWidget):
         super().__init__(parent); self.setObjectName('renderViewport')
         self.setMinimumSize(360,240); self.setFocusPolicy(Qt.StrongFocus); self.setMouseTracking(True)
         self.pixmap=QPixmap(); self.frame_path=None; self.image_rect=QRectF()
+        self._pending_presentation=None;self._presentation=None;self._presentation_serial=0;self._press_presentation=None
         self.zoom=1.0; self.offset=QPointF(); self.down=None; self.drag_button=None; self.drag_mode=None
         self.caption='No rendered frame yet'; self.subcaption='Render a preview to inspect the scene.'
         self.setToolTip('Click: select a rendered surface. Right drag: orbit. Middle drag: pan. Wheel: dolly. Alt + wheel: image zoom. WASD: move camera. F: frame selection.')
 
-    def set_frame(self,path,caption=''):
-        pix=QPixmap(str(path))
+    def set_frame(self,path,caption='',binding=None):
+        try:encoded=Path(path).read_bytes()
+        except OSError:return False
+        pix=QPixmap();pix.loadFromData(encoded)
         if pix.isNull(): return False
-        self.pixmap=pix; self.frame_path=str(path); self.caption=caption; self.update(); return True
+        self._presentation_serial+=1
+        self._pending_presentation={'pixmap':pix,'frame_path':str(path),'caption':caption,
+            'binding':binding,'generation':self._presentation_serial,'encoded':encoded,
+            'sha256':hashlib.sha256(encoded).hexdigest(),'width':pix.width(),'height':pix.height()}
+        self.update();return True
 
     def clear(self):
-        self.pixmap=QPixmap(); self.frame_path=None; self.update()
+        self.pixmap=QPixmap();self.frame_path=None;self._pending_presentation=None;self._presentation=None;self._press_presentation=None;self.image_rect=QRectF();self.update()
 
     def fit_image(self): self.zoom=1.0; self.offset=QPointF(); self.update()
 
     def paintEvent(self,event):
         p=QPainter(self); p.fillRect(self.rect(),QColor('#0a1017'))
-        if self.pixmap.isNull():
+        pending=self._pending_presentation
+        pixmap=pending['pixmap'] if pending is not None else self.pixmap
+        if pixmap.isNull():
             p.setPen(QColor('#b3c4d8')); p.setFont(QFont('DejaVu Sans',15,QFont.Weight.Medium))
             p.drawText(self.rect().adjusted(20,-15,-20,0),Qt.AlignCenter,self.caption)
             p.setFont(QFont('DejaVu Sans',10)); p.setPen(QColor('#647b95'))
             p.drawText(self.rect().adjusted(20,50,-20,0),Qt.AlignCenter,self.subcaption)
             self.image_rect=QRectF(); return
-        scale=min((self.width()-24)/self.pixmap.width(),(self.height()-24)/self.pixmap.height())*self.zoom
-        w,h=self.pixmap.width()*scale,self.pixmap.height()*scale
+        scale=min((self.width()-24)/pixmap.width(),(self.height()-24)/pixmap.height())*self.zoom
+        w,h=pixmap.width()*scale,pixmap.height()*scale
         self.image_rect=QRectF((self.width()-w)/2+self.offset.x(),(self.height()-h)/2+self.offset.y(),w,h)
         p.setRenderHint(QPainter.SmoothPixmapTransform,True)
-        p.drawPixmap(self.image_rect,self.pixmap,QRectF(self.pixmap.rect()))
+        p.drawPixmap(self.image_rect,pixmap,QRectF(pixmap.rect()))
         p.setPen(QPen(QColor('#364957'),1)); p.drawRect(self.image_rect)
+        p.end()
+        if pending is not None:
+            self.pixmap=pixmap;self.frame_path=pending['frame_path'];self.caption=pending['caption']
+            self._presentation={k:v for k,v in pending.items() if k not in {'pixmap','caption'}}
+            self._pending_presentation=None
+            self.framePresented.emit(self._presentation)
 
     def mousePressEvent(self,event):
         self.setFocus(); self.down=event.position(); self.drag_button=event.button()
         self.drag_mode='orbit' if event.button()==Qt.RightButton or (event.button()==Qt.LeftButton and event.modifiers()&Qt.AltModifier) else 'pan' if event.button()==Qt.MiddleButton else 'pick'
+        self._press_presentation=None
+        if self.drag_mode=='pick' and self._presentation and self.image_rect.contains(event.position()):
+            self._press_presentation={**self._presentation,'image_rect':QRectF(self.image_rect),
+                'press_position':[event.position().x(),event.position().y()],
+                'device_pixel_ratio':self.devicePixelRatioF()}
 
     def mouseReleaseEvent(self,event):
         if self.down is None:return
-        delta=event.position()-self.down; mode=self.drag_mode; self.down=None
+        delta=event.position()-self.down;mode=self.drag_mode;self.down=None
+        presentation=self._press_presentation;self._press_presentation=None
         if mode in ('orbit','pan') and delta.manhattanLength()>2:
             self.navigate.emit(mode,delta.x(),delta.y()); return
-        if mode=='pick' and delta.manhattanLength()<5 and self.image_rect.contains(event.position()) and not self.pixmap.isNull():
-            x=int((event.position().x()-self.image_rect.left())/self.image_rect.width()*self.pixmap.width())
-            y=int((event.position().y()-self.image_rect.top())/self.image_rect.height()*self.pixmap.height())
-            self.pixelClicked.emit(min(self.pixmap.width()-1,max(0,x)),min(self.pixmap.height()-1,max(0,y)),self.pixmap.width(),self.pixmap.height())
+        if mode=='pick' and delta.manhattanLength()<5 and presentation:
+            rect=presentation.pop('image_rect');px,py=presentation['press_position']
+            x=(px-rect.left())/rect.width()*presentation['width']
+            y=(py-rect.top())/rect.height()*presentation['height']
+            if not (0<=x<presentation['width'] and 0<=y<presentation['height']):return
+            presentation.update(pixel=[int(x),int(y)],image_rect=[rect.left(),rect.top(),rect.width(),rect.height()],
+                release_position=[event.position().x(),event.position().y()])
+            self.boundPixelClicked.emit(presentation)
+            self.pixelClicked.emit(int(x),int(y),presentation['width'],presentation['height'])
 
     def wheelEvent(self,event):
         steps=event.angleDelta().y()/120
@@ -274,7 +303,8 @@ class StudioWindow(QMainWindow):
         super().__init__(); self.store=store; self.manager=manager or RenderManager()
         self.bridge=Bridge(); self._updating=False; self._selected_id=None; self._selected_kind=None
         self._inspector_base_revision=None;self._displayed_revision=store.source['revision']
-        self.frame_snapshot=None; self.frame_record=None; self.last_pick=None; self.preview_job=None
+        self.frame_snapshot=None;self.frame_record=None;self.last_pick=None;self.preview_job=None;self._pick_request_serial=0
+        self._query_threads=[];self._query_cancel=threading.Event()
         self.playhead=float(store.source.get('timeline',{}).get('time',0)); self.playing=False
         self._timeline_preview=bool(store.source.get('timeline',{}).get('evaluate',False));self.history_jobs={}
         self._last_progress_image={}; self._smoke_path=None; self._smoke_result=None; self._external_error=None
@@ -336,7 +366,8 @@ class StudioWindow(QMainWindow):
         self.input_owner=QComboBox();self.input_owner.addItems(['Authoring','Observer','ManualPlay']);self.input_owner.setObjectName('inputOwner');self.input_owner.setToolTip('Observer moves only the viewing camera. ManualPlay owns an isolated physical world.');view_bar.addWidget(self.input_owner);self.input_owner.currentTextChanged.connect(self._input_owner_changed)
         view_bar.addWidget(button('Fit image',lambda:self.viewport.fit_image()));view_bar.addWidget(button('Frame selection',self.frame_selection));cv.addLayout(view_bar)
         self.center_split=QSplitter(Qt.Vertical);self.viewport=RenderViewport();self.center_split.addWidget(self.viewport)
-        self.viewport.pixelClicked.connect(self.pick_pixel);self.viewport.navigate.connect(self.navigate_camera);self.viewport.focusRequested.connect(self.frame_selection)
+        self.viewport.boundPixelClicked.connect(self.pick_presented_pixel);self.viewport.framePresented.connect(self._frame_presented)
+        self.viewport.navigate.connect(self.navigate_camera);self.viewport.focusRequested.connect(self.frame_selection)
         self.bottom_tabs=QTabWidget();self.bottom_tabs.addTab(self._timeline_panel(),'Timeline');self.bottom_tabs.addTab(self._jobs_panel(),'Render queue');self.bottom_tabs.addTab(self._console_panel(),'Commands');self.bottom_tabs.addTab(self._references_panel(),'References')
         self.recipe_panel=self._recipe_panel();self.bottom_tabs.addTab(self.recipe_panel,'Recipes');self.bottom_tabs.currentChanged.connect(self._bottom_tab_changed)
         self.center_split.addWidget(self.bottom_tabs);self.center_split.setStretchFactor(0,5);self.center_split.setStretchFactor(1,1);self.center_split.setSizes([600,210]);cv.addWidget(self.center_split,1)
@@ -1068,9 +1099,14 @@ class StudioWindow(QMainWindow):
         try:retained=json.loads(snapshot.read_text(encoding='utf-8'))
         except (OSError,json.JSONDecodeError):return False
         if retained.get('id')!=self.store.source['id']:return False
-        if not self.viewport.set_frame(image_path):return False
+        return self.viewport.set_frame(image_path,binding={'snapshot':retained,'job':copy.deepcopy(job)})
+
+    def _frame_presented(self,presentation):
+        binding=presentation.get('binding') or {};job=binding.get('job');snapshot=binding.get('snapshot')
+        if not job or not snapshot or not self._job_in_current_project(job):return
+        if snapshot.get('id')!=self.store.source['id']:return
         if not self.frame_record or job['id']!=self.frame_record['id']:self.pick_info.setText('Click a rendered surface to inspect its retained source.');self.progress.setFormat('%p%')
-        self.frame_snapshot=retained;self.frame_record=copy.deepcopy(job);self._sync_badges();return True
+        self.frame_snapshot=snapshot;self.frame_record=job;self._sync_badges()
 
     def show_job(self,jid,manual=True):
         if jid in self.export_jobs:
@@ -1113,21 +1149,51 @@ class StudioWindow(QMainWindow):
                 if path and self._present(job,path):return
             except (OSError,json.JSONDecodeError):continue
 
-    def pick_pixel(self,x,y,width,height):
-        if not self.frame_snapshot or not self.frame_record or not self._job_in_current_project(self.frame_record):return
-        snapshot=copy.deepcopy(self.frame_snapshot);job=copy.deepcopy(self.frame_record);self.statusBar().showMessage('Inspecting retained geometry…')
+    def pick_presented_pixel(self,presentation):
+        self.pick_pixel(*presentation['pixel'],presentation['width'],presentation['height'],presentation=presentation)
+
+    def pick_pixel(self,x,y,width,height,*,presentation=None):
+        if self._query_cancel.is_set():return
+        presentation=presentation or self.viewport._presentation
+        binding=(presentation or {}).get('binding') or {}
+        source=binding.get('snapshot',self.frame_snapshot);record=binding.get('job',self.frame_record)
+        if not source or not record or not self._job_in_current_project(record):return
+        if source.get('id')!=self.store.source['id']:return
+        snapshot=copy.deepcopy(source);job=copy.deepcopy(record);self.statusBar().showMessage('Inspecting retained geometry…')
+        self._pick_request_serial+=1;request_id=self._pick_request_serial
         def work():
             try:
                 from .query_worker import run_native_query
-                result=run_native_query({'operation':'pick','snapshot':snapshot,'x':x,'y':y,'width':width,'height':height},job['project_dir'],manager=self.manager);result.update(job_id=job['id'],project_dir=job['project_dir'],project_id=snapshot['id']);self.bridge.pickFinished.emit({'ok':True,'result':result})
-            except Exception as exc:self.bridge.pickFinished.emit({'ok':False,'error':str(exc)})
-        threading.Thread(target=work,daemon=True).start()
+                sample=None
+                if presentation:
+                    encoded=presentation['encoded'];image_hash=hashlib.sha256(encoded).hexdigest()
+                    if image_hash!=presentation['sha256']:raise ValueError('Presented image bytes changed before selection')
+                    directory=Path(job['project_dir'])/'observations'/'presented';directory.mkdir(parents=True,exist_ok=True)
+                    image_path=directory/(image_hash+'.png')
+                    if image_path.exists():
+                        if hashlib.sha256(image_path.read_bytes()).hexdigest()!=image_hash:raise ValueError('Retained presented image bytes changed')
+                    else:
+                        temporary=directory/(image_hash+'.'+new_id()+'.tmp');temporary.write_bytes(encoded);os.replace(temporary,image_path)
+                    sample={k:presentation[k] for k in ['generation','sha256','width','height','image_rect','press_position','release_position','device_pixel_ratio'] if k in presentation}
+                    sample.update(path=str(image_path),input_space='Qt logical widget coordinates',pixel=[x,y],
+                        sample_kind='native_final' if Path(presentation['frame_path']).name=='frame.png' else 'native_preview')
+                result=run_native_query({'operation':'pick','snapshot':snapshot,'x':x,'y':y,'width':width,'height':height},job['project_dir'],manager=self.manager,cancel_event=self._query_cancel)
+                result.update(job_id=job['id'],project_dir=job['project_dir'],project_id=snapshot['id'],selection_request_id=request_id,presentation=sample)
+                self.bridge.pickFinished.emit({'ok':True,'result':result})
+            except Exception as exc:
+                if not self._query_cancel.is_set():self.bridge.pickFinished.emit({'ok':False,'error':str(exc)})
+        self._query_threads=[worker for worker in self._query_threads if worker.is_alive()]
+        worker=threading.Thread(target=work,daemon=True);self._query_threads.append(worker);worker.start()
 
     def _pick_finished(self,payload):
+        if self._query_cancel.is_set():return
         if not payload.get('ok'):self.report_error('Pick surface',payload.get('error'));return
         result=payload['result']
-        if not self.frame_record or result['job_id']!=self.frame_record['id'] or not self._job_in_current_project(self.frame_record):return
+        if not self.frame_record or not self._job_in_current_project(self.frame_record):return
         if result.get('project_dir',str(self.store.project_dir))!=str(self.store.project_dir) or result.get('project_id',self.store.source['id'])!=self.store.source['id']:return
+        if result.get('selection_request_id') is not None:
+            if result['selection_request_id']!=self._pick_request_serial:return
+        elif result['job_id']!=self.frame_record['id']:return
         self.last_pick=result
         if not result.get('hit'):self.pick_info.setText('The clicked ray did not hit scene geometry.');return
         eid=result.get('entity_id') or result.get('source_id') or result.get('id');ids={e['id'] for e in self.store.source['entities']+self.store.source['lights']}
@@ -1453,13 +1519,12 @@ class StudioWindow(QMainWindow):
         if getattr(self,'_shutdown_failure',None):raise RuntimeError(self._shutdown_failure)
         if getattr(self,'_shutdown_complete',False):return
         self.poll_timer.stop();self.play_timer.stop();self.preview_timer.stop()
+        self._query_cancel.set()
         self.service.session.close()
         if self.service.recording.status().get('status')=='recording':self.service.recording.stop()
         for job in self.manager.jobs.values():
             if not job.get('detached') and job['status'] not in TERMINAL:self.manager.cancel(job['id'])
         failure=None
-        try:self.manager.close()
-        except Exception as exc:failure=exc
         for job in self.export_jobs.values():
             if job['status'] not in TERMINAL and not job.get('_shared_service'):
                 self.cancel_export(job['id']);process=job.get('_process')
@@ -1472,6 +1537,12 @@ class StudioWindow(QMainWindow):
             if worker is not None and worker is not threading.current_thread():
                 worker.join(timeout=15)
                 if worker.is_alive():failure=failure or RuntimeError('Background operation did not retire: '+job['id'])
+        try:self.manager.close()
+        except Exception as exc:failure=failure or exc
+        for worker in self._query_threads:
+            if worker is not threading.current_thread():
+                worker.join(timeout=15)
+                if worker.is_alive():failure=failure or RuntimeError('Native selection operation did not retire')
         if failure is not None:
             # A Qt closeEvent exception must remain visible when main's
             # finally runs; it cannot turn a failed child exit into success.

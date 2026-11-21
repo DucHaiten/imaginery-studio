@@ -49,6 +49,9 @@ class StudioService:
     def call(self,name,args=None,*,_external=False):
         if _external:return self._call(name,args,_external=True)
         request=dict(args or {})
+        from .operation_proofs import invocation,invocation_end
+        self.store.refresh();before=self.store.snapshot()
+        proof_started=self.workflow.operations.begin(name,request,before)
         if name=='workflow.configure' and request.get('goal',{}).get('record_process'):
             if self.recording.status().get('status') not in {'recording','finalizing'}:
                 self.recording.start()
@@ -57,20 +60,28 @@ class StudioService:
         # represent that orchestration as a marker rather than an open producer.
         task_session=self.recording._active_id() if name=='task.run' else None
         if task_session:self.recording._append(task_session,'task.run.begin',request,source=self.store.snapshot())
-        token=None if name.startswith('recording.') or name=='task.run' else self.recording.begin_operation(name,request,source=self.store.snapshot())
+        token=None if name.startswith('recording.') or name=='task.run' else self.recording.begin_operation(name,request,source=before)
+        dispatch_token=invocation(self.store.project_dir,name)
         try:
             result=self._call(name,request)
         except Exception as exc:
-            if token:self.recording.end_operation(token,error={'type':type(exc).__name__,'message':str(exc)},source=self.store.snapshot())
-            if task_session:self.recording._append(task_session,'task.run.error',{'task_id':request.get('task_id'),'type':type(exc).__name__,'message':str(exc)},source=self.store.snapshot())
+            try:
+                if token:self.recording.end_operation(token,error={'type':type(exc).__name__,'message':str(exc)},source=self.store.snapshot())
+                if task_session:self.recording._append(task_session,'task.run.error',{'task_id':request.get('task_id'),'type':type(exc).__name__,'message':str(exc)},source=self.store.snapshot())
+            finally:invocation_end(dispatch_token)
             raise
-        if token:self.recording.end_operation(token,result=result,source=self.store.snapshot())
-        if task_session:self.recording._append(task_session,'task.run.return',{'task_id':request.get('task_id'),'status':result.get('status')},source=self.store.snapshot())
+        try:
+            if token:self.recording.end_operation(token,result=result,source=self.store.snapshot())
+            if task_session:self.recording._append(task_session,'task.run.return',{'task_id':request.get('task_id'),'status':result.get('status')},source=self.store.snapshot())
+            self.workflow.operations.record(name,request,result,before=before,started=proof_started)
+        finally:invocation_end(dispatch_token)
         return result
 
     def _call(self,name,args=None,*,_external=False):
         args=dict(args or {})
         self.store.refresh()
+        if not _external and name in {'export.glb','export.video','project.bundle','workflow.publish'}:
+            self.workflow.operations.resolve_pending(self.call)
         expected=args.get('expected_revision');expected_basis=args.get('expected_basis')
         if expected is not None and expected!=self.store.source['revision']:
             from .store import RevisionConflict
@@ -109,7 +120,9 @@ class StudioService:
         if name in V050_TOOLS:
             from .extension_routes import dispatch
             return dispatch(self,name,args)
-        if name=='workflow.status':return self.workflow.status()
+        if name=='workflow.status':
+            self.workflow.operations.resolve_pending(self.call)
+            return self.workflow.status()
         if name=='workflow.observe':
             jobs=self.workflow.ensure_observations(self.manager,cancel_path=args.get('cancel_path'))
             return {'status':'completed','job_ids':jobs,'revision':self.store.source['revision'],
@@ -149,6 +162,7 @@ class StudioService:
                     self.manager._notify(job)
             return published
         if name=='workflow.check':
+            self.workflow.operations.resolve_pending(self.call)
             if args.get('observe',True):self.workflow.ensure_observations(self.manager)
             return self.workflow.evaluate()
         if name=='studio.capabilities':

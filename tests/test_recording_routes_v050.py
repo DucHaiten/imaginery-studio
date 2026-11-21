@@ -89,3 +89,38 @@ def test_recorded_content_basis_detects_external_asset_changes_without_a_revisio
     evidence = studio.recording.verify(stopped['id'], required_content_fingerprint=changed)
     assert evidence['passed'] is False and 'required_content_not_recorded' in evidence['reasons']
     assert studio.recording.verify(stopped['id'])['passed'] is True
+
+
+def test_finalization_retains_events_committed_by_another_owner(studio, monkeypatch):
+    """A late GUI observer callback must survive a background encoder commit."""
+    from PySide6.QtWidgets import QApplication, QLabel
+    from imaginery.recording import RecordingSession
+    import imaginery.video as video
+
+    app = QApplication.instance() or QApplication([])
+    widget = QLabel('Recording a real window');widget.resize(320,240);widget.show();app.processEvents()
+    studio.recording.attach_widget(widget)
+    started = studio.call('recording.start', {'provider':'qt_widget','width':320,'height':240,'fps':2})
+    peer = RecordingSession(ProjectStore.open(studio.store.project_dir))
+    actual_validation = video.validate_encoded_video
+    committed = []
+
+    def validate_then_observe(*args, **kwargs):
+        result = actual_validation(*args, **kwargs)
+        if Path(args[0]).name == 'session.candidate.mp4':
+            assert peer.status(started['id'])['status'] == 'finalizing'
+            committed.append(peer.record_state_change({'kind':'external_observer_refresh'}))
+        return result
+
+    monkeypatch.setattr(video, 'validate_encoded_video', validate_then_observe)
+    try:
+        stopped = studio.call('recording.stop')
+        assert stopped['status'] == 'completed', stopped
+        assert len(committed) == 1 and committed[0] is not None
+        events = [json.loads(line) for line in
+                  (Path(stopped['manifest_path']).parent/'events.jsonl').read_text().splitlines()]
+        assert events[-1]['hash'] == committed[0]['hash'] == stopped['event_chain']
+        assert len(events) == stopped['event_count']
+        assert studio.call('recording.verify', {'session_id':started['id']})['passed']
+    finally:
+        widget.close();app.processEvents()

@@ -237,7 +237,7 @@ class RecordingSession:
         folder = self._folder(session_id)
         with exclusive_file_lock(folder/'session.lock'):
             state = self._state(session_id)
-            if state['status'] not in {'recording', 'finalizing'}:
+            if state['status'] != 'recording':
                 return
             elapsed = max(0.0, (time.monotonic_ns()-state['started_monotonic_ns'])/1e9)
             image = ImageOps.pad(image.convert('RGB'), (state['width'],state['height']), method=Image.Resampling.LANCZOS, color=(17,20,26))
@@ -393,7 +393,25 @@ class RecordingSession:
                 state['audio']={'present':False,'reason':'Neither configured capture provider supplies audio; this is a silent task recording'}
             except Exception as exc:
                 state.update(status='failed',error=str(exc),finished_at=time.time())
-            atomic_json(folder/'session.json',state)
+            # Event callbacks may continue while the encoder owns the closed
+            # capture set. Do not overwrite their committed hash-chain tail
+            # with the manifest read before encoding. Only finalization fields
+            # belong to this writer; the event/capture counters remain owned by
+            # the corresponding append transactions.
+            final_fields = ('status', 'media', 'captured_duration_seconds',
+                            'finished_at', 'error', 'audio', 'stopped_at',
+                            'stopped_elapsed')
+            outcome = {key: state[key] for key in final_fields if key in state}
+            with exclusive_file_lock(folder/'session.lock'):
+                current = self._state(session_id)
+                current.update(outcome)
+                current['gaps'] = list(current.get('gaps', []))
+                for gap in state.get('gaps', []):
+                    if gap not in current['gaps']:
+                        current['gaps'].append(gap)
+                if current['status'] == 'completed' and (current['gaps'] or current['open_operations']):
+                    current['status'] = 'partial'
+                atomic_json(folder/'session.json',current)
             return self.status(session_id,include_captures=True)
 
     def verify(self, session_id, *, required_provider=None, required_source_id=None, minimum_revision=None,

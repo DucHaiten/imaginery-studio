@@ -1,0 +1,87 @@
+{
+  "schema": "imaginery.completion-work-plan/1",
+  "original_scope": "app/imaginery/specs/upgrade_scope_v050.json.gz",
+  "constraints": [
+    "Preserve original acceptance criteria and required source scope",
+    "Do not tune against withheld evaluation inputs",
+    "No target-specific implementation or fixture-dependent success",
+    "Keep failed evidence and exact tested source identity",
+    "Only executed target-domain witnesses may close a requirement"
+  ],
+  "work": [
+    {
+      "id": "F01",
+      "goal": "Atomic platform file publication and cross-drive reference retention",
+      "owner": "windows_platform",
+      "status": "implementation_tested_linux",
+      "depends_on": []
+    },
+    {
+      "id": "F02",
+      "goal": "Recording task completion with consistent concurrent capture/event chains",
+      "owner": "root",
+      "status": "verification_running",
+      "depends_on": []
+    },
+    {
+      "id": "F03",
+      "goal": "Continuous reconstructable anatomy and appearance with independent validation",
+      "owner": "reconstruction",
+      "status": "diagnosis_and_implementation",
+      "depends_on": []
+    },
+    {
+      "id": "F04",
+      "goal": "Typed bounded synthesis with seal-before-withheld qualification",
+      "owner": "scope_synthesis",
+      "status": "implementation",
+      "depends_on": []
+    },
+    {
+      "id": "F05",
+      "goal": "Reusable semantic adaptation and versioned dependent migration",
+      "owner": "windows_platform",
+      "status": "implementation",
+      "depends_on": [
+        "F04"
+      ]
+    },
+    {
+      "id": "F06",
+      "goal": "Criterion-level source-scope closure using actual normal-route witnesses",
+      "owner": "root_and_scope",
+      "status": "gap_inventory",
+      "depends_on": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05"
+      ]
+    },
+    {
+      "id": "F07",
+      "goal": "Qualify frozen source/runtime on Linux and Windows plus actual advertised GPU domains",
+      "owner": "root",
+      "status": "pending",
+      "depends_on": [
+        "F06"
+      ]
+    },
+    {
+      "id": "F08",
+      "goal": "Package, verify relocation and persist exact qualified code and deliverables",
+      "owner": "root",
+      "status": "pending",
+      "depends_on": [
+        "F07"
+      ]
+    }
+  ],
+  "observed_environment": {
+    "linux_cpu": true,
+    "gpu_device_nodes": false,
+    "windows_runner": "GitHub Windows 2022 native runner"
+  },
+  "qualification_claim": "No full-scope completion claim at this checkpoint"
+}

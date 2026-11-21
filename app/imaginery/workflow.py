@@ -24,7 +24,7 @@ DEFAULT_CRITERIA = [
     {'id':'source.dependencies','kind':'dependencies','required':True},
     {'id':'source.geometry','kind':'geometry','required':True},
 ]
-KINDS = {'structure','dependencies','geometry','parts','views','temporal',
+KINDS = {'structure','dependencies','geometry','parts','views','temporal','operations',
          'likeness','recording','ncl','custom','convergence','surface','cps'}
 EFFECTS = {
     'geometry':{'geometry','uv','skin_binding','collider','lod','observation','render','export'},
@@ -77,6 +77,7 @@ def configure(source, request):
     goal={} if request.get('new_goal') else copy.deepcopy(current.get('goal',{}));goal.update(copy.deepcopy(supplied))
     if 'intent' in goal and not isinstance(goal['intent'],str):raise ValueError('Intent must retain the user text')
     goal.setdefault('profile','generic')
+    if request.get('new_goal') or not current.get('goal_id'):current['goal_id']=secrets.token_hex(16)
     if current.get('goal') and not request.get('new_goal'):
         old=current['goal']
         for key in ('intent','profile'):
@@ -241,6 +242,8 @@ class ProjectWorkflow:
             except FileExistsError:pass
             self._key=key.read_bytes()
         if len(self._key)!=32:raise ValueError('Workflow receipt key is incomplete')
+        from .operation_proofs import OperationProofs
+        self.operations=OperationProofs(self)
 
     def _seal(self,path,record):
         value=copy.deepcopy(record);value['signature']=hmac.new(self._key,digest(record).encode(),hashlib.sha256).hexdigest();atomic_json(path,value)
@@ -254,6 +257,9 @@ class ProjectWorkflow:
     def criteria(self,source=None):
         source=self.store.source if source is None else source
         criteria=copy.deepcopy(source.get('workflow',{}).get('criteria',DEFAULT_CRITERIA))
+        if source.get('workflow',{}).get('goal',{}).get('required_operations'):
+            criteria=[c for c in criteria if c.get('id')!='goal.operations']
+            criteria.append({'id':'goal.operations','kind':'operations','required':True})
         cps=source.get('workflow',{}).get('cps',{})
         if cps.get('activation')=='active':
             # Activation is a normal-route obligation. A caller cannot remove
@@ -458,6 +464,8 @@ class ProjectWorkflow:
                     validate_source(source);outcome='PASS';measurement={'revision':source['revision'],'entities':len(source['entities'])}
                 elif kind=='dependencies':
                     basis=source_basis(source,self.store.project_dir);outcome='PASS';measurement={'files':len(basis['assets']),'fingerprint':basis['fingerprint']}
+                elif kind=='operations':
+                    outcome,measurement=self.operations.evaluate(source)
                 elif kind in {'geometry','parts'}:
                     if compiled is None:
                         from .snapshot import prepare_snapshot
@@ -567,6 +575,9 @@ class ProjectWorkflow:
         if record['basis'].get('fingerprint')!=current['fingerprint'] or record['contract_hash']!=digest(self.criteria()):
             return {'status':'pending','reason':'source_assets_implementation_or_contract_changed','previous_revision':record['revision'],'revision':self.store.source['revision'],'criteria':self.criteria()}
         try:
+            if self.store.source.get('workflow',{}).get('goal',{}).get('required_operations'):
+                outcome,measurement=self.operations.evaluate(self.store.snapshot(),preflight=False)
+                if outcome!='PASS':return {'status':'pending','reason':'required_operation_evidence_changed','operations':measurement}
             for result in record['criteria']:
                 measurement=result['measurement']
                 for observation in measurement.get('observations',[]):self._verify_artifacts(observation)
@@ -601,6 +612,7 @@ class ProjectWorkflow:
                 if media.get('encoded_sha256')!=actual:raise ValueError('Video candidate has no matching native decoder witness')
                 if not stale:temporal=self._record_temporal(path,observed_validation,input_basis)
             candidate=None if stale else {'kind':kind,'artifact':{'path':str(path),'sha256':actual}}
+            operation=self.operations.native(kind,path,actual,input_basis,observed_validation) if not stale else None
             report=self.evaluate(artifact_sha256=actual if kind=='video' else None,_candidate=candidate)
             try:fresh=source_basis(self.store.snapshot(),self.store.project_dir)
             except Exception as exc:fresh={'fingerprint':None,'error':str(exc)}
@@ -617,6 +629,10 @@ class ProjectWorkflow:
                 for result in report['criteria']:
                     recorded=result['measurement'].get('observation')
                     if recorded and recorded.get('artifact',{}).get('sha256')==actual:recorded['artifact']['path']=str(path)
+                    for observation in result['measurement'].get('observations',[]):
+                        for artifact in observation.get('artifacts',[]):
+                            if artifact.get('sha256')==actual:artifact['path']=str(path)
+                self.operations.relocate_native(operation,path)
                 self._seal(self.folder/'latest.json',report)
             if completed:
                 for result in report['criteria']:
@@ -625,6 +641,7 @@ class ProjectWorkflow:
                         observation['created_at']=time.time()
                         self._seal(self.folder/('cps-delivery-'+actual[:24]+'.json'),observation)
                 self._seal(self.folder/'latest.json',report)
+                self.operations.record('workflow.check',{},report)
             acceptance=copy.deepcopy(report)
             if stale:acceptance.update(status='stale',reason='candidate_source_basis_does_not_match_current_project',evaluated_current_status=report['status'])
             artifact_receipt={'kind':kind,'path':str(path),'sha256':actual,'bytes':path.stat().st_size,'validation':copy.deepcopy(observed_validation),

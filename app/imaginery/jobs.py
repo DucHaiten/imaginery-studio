@@ -172,7 +172,7 @@ def _idle_resource_monitor(reference,stop):
 class RenderManager:
     def __init__(self,project_dir=None):
         self.jobs={};self.lock=threading.RLock();self.render_lock=threading.Lock();self.current_revision=None;self.current_source_id=None;self._latest=None;self.listeners=[];self._worker_holder=[None];self._external_active=False;self._compiled_source_key=None
-        self.project_dirs=set();self.project_dir=None;self._external_slot=None
+        self.project_dirs=set();self.project_dir=None;self._external_slot=None;self._closing=threading.Event()
         if project_dir is not None:self.attach_project(project_dir)
         self._finalizer=weakref.finalize(self,_cleanup_worker,self._worker_holder)
         self._resource_stop=threading.Event()
@@ -186,9 +186,11 @@ class RenderManager:
         Running renders finish normally. UI callers poll with blocking=False;
         a separate export process can then use the same VM memory budget.
         """
+        if self._closing.is_set():raise RuntimeError('Native manager is closing')
         acquired=self.render_lock.acquire(blocking=blocking)
         if not acquired:return False
         try:
+            if self._closing.is_set():raise RuntimeError('Native manager is closing')
             _cleanup_worker(self._worker_holder,graceful=True);self._external_active=True
             return True
         except Exception:
@@ -514,6 +516,7 @@ class RenderManager:
         self.current_revision=revision
         if source_id is not None:self.current_source_id=source_id
     def close(self):
+        self._closing.set()
         self._resource_stop.set()
         local=[job for job in list(self.jobs.values()) if not job.get('detached')]
         for job in local:
@@ -535,6 +538,9 @@ class RenderManager:
             done=job.get('_done')
             if done is not None and not done.wait(timeout=15):
                 failure=failure or RuntimeError('Local native job did not retire: '+job['id'])
+        acquired=self.render_lock.acquire(timeout=15)
+        if acquired:self.render_lock.release()
+        else:failure=failure or RuntimeError('External native operation did not retire')
         if failure is not None:raise failure
     def wait(self,jid,timeout=300):
         # Do not let a short-lived CLI exit between setting the terminal status

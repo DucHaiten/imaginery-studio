@@ -189,19 +189,17 @@ def _native_curve_backend():
 
 
 def _json_write(path: Path, value: dict):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
-    os.replace(tmp, path)
+    from .file_io import atomic_output
+    with atomic_output(path) as temporary:
+        temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
 
 
 def _png_write(path, pixels):
     """Publish a complete PNG so the editor never reads a partial encoder stream."""
     from PIL import Image
-    path = Path(path)
-    tmp = path.with_name(path.name + ".tmp")
-    Image.fromarray(pixels).save(tmp, format="PNG")
-    os.replace(tmp, path)
+    from .file_io import atomic_output
+    with atomic_output(path) as temporary:
+        Image.fromarray(pixels).save(temporary, format="PNG")
 
 
 def _resident_rss_bytes():

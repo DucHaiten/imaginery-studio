@@ -225,6 +225,10 @@ class ToolFactory:
         if provider.get('kind')!='factory':raise ValueError('Factory execution requires a qualified implementation body')
         path=self.store.resolve(provider['path'])
         if file_sha256(path)!=provider['implementation_hash']:raise ValueError('Factory body changed since qualification')
+        from .workflow import ProjectWorkflow
+        workflow=ProjectWorkflow(self.store);before=self.store.snapshot()
+        started=workflow.operations.begin(provider['id'],arguments,before)
+        if started is not None:started['files'][str(path.resolve())]=provider['implementation_hash']
         value,receipt=self._run(path,arguments,provider.get('timeout',60),provider.get('resources'),cancel)
         if provider.get('output_checks') and not all(_check_result(value,x) for x in provider['output_checks']):raise ValueError('Factory normal-route output predicate failed')
         if receipt['input_hash'] in {x['input_hash'] for x in provider['qualification']}:
@@ -237,7 +241,9 @@ class ToolFactory:
             independent={x['input_hash'] for x in current['uses'] if x.get('reuse_kind')=='independent_normal_route'}
             if len(independent)>=2:current['state']='QUALIFIED_NORMAL_REUSE'
             atomic_json(self.registry.path,r)
-        return {'output':value,'receipt':receipt,'provider_state':current['state']}
+        result={'output':value,'receipt':receipt,'provider_state':current['state']}
+        workflow.operations.record(provider['id'],arguments,result,before=before,started=started)
+        return result
 
 class TaskDriver:
     def __init__(self,service):
@@ -330,12 +336,21 @@ class TaskDriver:
                 path=self.store.resolve(value)
                 if path.is_file():files[str(path)]=file_sha256(path)
         collect(args);collect(step.get('input_files',[]),'input_files');collect(observed)
+        external={}
+        if step['operation'] in {'library.query','library.list','library.verify','library.instantiate'}:
+            from .semantic_assets import SemanticLibrary
+            from .store import ProjectStore
+            library_store=ProjectStore.open(args['source_project']) if args.get('source_project') else self.store
+            entry_id=args.get('id') if step['operation'] in {'library.verify','library.instantiate'} and not args.get('query_basis') else None
+            try:external['semantic_library']=SemanticLibrary(library_store).dependency_basis(entry_id=entry_id,include_uses=step['operation']=='library.list')
+            except (OSError,ValueError,KeyError,TypeError) as exc:
+                external['semantic_library']={'integrity':'invalid','error':type(exc).__name__+': '+str(exc)}
         # A public provider delegates to other app modules and native payloads.
         # The dispatch file alone cannot certify those consumed implementations.
         runtime_hash=implementation_hash()
         return {'scope_hash':digest(observed),'args_hash':digest(args),'files':files,
                 'implementation_hash':provider.get('implementation_hash') or runtime_hash,
-                'runtime_implementation_hash':runtime_hash}
+                'runtime_implementation_hash':runtime_hash,'external_dependencies':external}
 
     def _artifacts(self,result):
         files={}
@@ -372,7 +387,10 @@ class TaskDriver:
         if not receipt_path:return None
         record=self.service.workflow._read_sealed(receipt_path)
         failures=[c for c in record.get('acceptance',{}).get('criteria',[]) if c.get('required',True) and c.get('outcome')!='PASS']
-        if record.get('kind')!=kinds[operation] or record.get('status')!='candidate' or record.get('stale') or not failures or any(c['kind']!='recording' for c in failures):return None
+        def pending_recording_check(criterion):
+            if criterion['kind']=='recording':return True
+            return criterion['kind']=='operations' and set(criterion.get('measurement',{}).get('missing_operations',[]))<= {'workflow.observe','recording.stop','recording.verify','workflow.check'}
+        if record.get('kind')!=kinds[operation] or record.get('status')!='candidate' or record.get('stale') or not failures or not all(pending_recording_check(c) for c in failures):return None
         target=args.get('path') or result.get('requested_path') or nested.get('requested_output_path') or result.get('requested_output_path')
         if not target:raise ValueError('Native candidate has no requested publication destination')
         return {'receipt_path':receipt_path,'path':str(target),**({'job_id':result['id']} if operation=='export.video' else {})}
@@ -416,6 +434,7 @@ class TaskDriver:
                           'convergence.run':('convergence.status','convergence.cancel','run_id'),'convergence.resume':('convergence.status','convergence.cancel','run_id'),
                           'material.fit':('material.fit_status','material.fit_cancel','run_id'),'material.fit_resume':('material.fit_status','material.fit_cancel','run_id')}
             invoked={**args,'wait':False} if operation in async_routes else {**args,'cancel_path':str(cancel)} if operation=='workflow.observe' else args
+            producer_before=self.store.snapshot()
             result=self.service.call(operation,invoked)
             if operation in async_routes:
                 status_op,cancel_op,key=async_routes[operation];rid=result.get('id',result.get(key));deadline=time.monotonic()+float(step.get('timeout_seconds',7200))
@@ -425,6 +444,7 @@ class TaskDriver:
                         raise InterruptedError('Task producer cancelled') if cancel.exists() else TimeoutError('Task producer deadline exceeded')
                     time.sleep(.05);result=self.service.call(status_op,{key:rid})
                 if operation=='material.fit' and args.get('apply',True) and result.get('status')=='converged':result['application']=self.service.call('material.fit_apply',{'run_id':rid})
+                self.service.workflow.operations.record(operation,args,result,before=producer_before)
         from .operation_status import result_exit_code
         code=result_exit_code(result,allow_pending=False)
         if code==2 and provider['kind']!='factory':
@@ -484,7 +504,14 @@ class TaskDriver:
                     # compared against this exact continuation boundary.
                     for step in p['steps']:
                         item=p['items'][step['id']]
-                        if item['status'] in {'completed','produced_pending_delivery'}:item['resume_basis']=self._basis(step,_resolve_values(step.get('args',{}),p['results']),item['resolution']['provider'])
+                        if item['status'] in {'completed','produced_pending_delivery'}:
+                            refreshed=self._basis(step,_resolve_values(step.get('args',{}),p['results']),item['resolution']['provider'])
+                            # A later capture/use is not a new observation by
+                            # an earlier query. Preserve its actual read basis.
+                            if step['operation'] in {'library.query','library.list','library.verify'}:
+                                prior=item.get('resume_basis',item['attempts'][-1]['input_basis'])
+                                refreshed['external_dependencies']=copy.deepcopy(prior.get('external_dependencies',{}))
+                            item['resume_basis']=refreshed
                     atomic_json(path,p)
                     if p['status'] in {'needs_repair','cancelled'}:break
             required=[s for s in p['steps'] if s.get('required',True)]

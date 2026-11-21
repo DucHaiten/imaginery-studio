@@ -3,23 +3,29 @@ from __future__ import annotations
 import argparse,contextlib,json,os,subprocess,sys,time,uuid
 from pathlib import Path
 from .store import atomic_json
+from .process_utils import process_group_options, terminate_process_tree
 
 
-def run_native_query(request, project_dir, manager=None, timeout=180):
+def run_native_query(request, project_dir, manager=None, timeout=180, cancel_event=None):
     project_dir=Path(project_dir).resolve()
     folder=project_dir/'query-jobs'/('query_'+uuid.uuid4().hex[:12]);folder.mkdir(parents=True)
     request=dict(request,project_dir=str(project_dir));atomic_json(folder/'request.json',request)
     env=dict(os.environ);env['PYTHONPATH']=os.pathsep.join(dict.fromkeys([str(Path(__file__).resolve().parents[1])]+[str(p) for p in sys.path if p]))
     context=manager.external_job() if manager is not None else contextlib.nullcontext()
     with context:
+        if cancel_event is not None and cancel_event.is_set():raise RuntimeError('Native query cancelled')
         with (folder/'worker.log').open('w') as log:
-            process=subprocess.Popen([sys.executable,'-m','imaginery.query_worker','--request',str(folder/'request.json'),'--result',str(folder/'result.json')],stdout=log,stderr=subprocess.STDOUT,env=env)
-            try:code=process.wait(timeout=timeout)
-            except subprocess.TimeoutExpired:
-                process.terminate()
-                try:process.wait(timeout=3)
-                except subprocess.TimeoutExpired:process.kill();process.wait()
-                raise TimeoutError('Native query exceeded '+str(timeout)+' seconds')
+            process=subprocess.Popen([sys.executable,'-m','imaginery.query_worker','--request',str(folder/'request.json'),'--result',str(folder/'result.json')],stdout=log,stderr=subprocess.STDOUT,env=env,**process_group_options())
+            started=time.monotonic()
+            try:
+                while True:
+                    if cancel_event is not None and cancel_event.is_set():raise RuntimeError('Native query cancelled')
+                    if time.monotonic()-started>=timeout:raise TimeoutError('Native query exceeded '+str(timeout)+' seconds')
+                    try:code=process.wait(timeout=.1);break
+                    except subprocess.TimeoutExpired:pass
+            except BaseException:
+                if process.poll() is None:terminate_process_tree(process)
+                raise
     if not (folder/'result.json').is_file():raise RuntimeError('Native query exited '+str(code)+': '+(folder/'worker.log').read_text()[-3000:])
     result=json.loads((folder/'result.json').read_text())
     if code!=0:raise RuntimeError('Native query exited '+str(code)+': '+result.get('error',(folder/'worker.log').read_text()[-3000:]))

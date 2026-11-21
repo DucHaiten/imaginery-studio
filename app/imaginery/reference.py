@@ -18,6 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from .store import atomic_json, digest
+from .file_io import relative_or_absolute_path
 from .reconstruction import (camera_model, calibrate_camera, project_points,
     rasterize_mesh, silhouette_metrics, silhouette_boundary, depth_to_mesh,
     fit_mesh_multiview, triangulate_correspondences)
@@ -63,7 +64,7 @@ def _array(value, root, *, image=False):
 
 def _asset(path,root):
     path=Path(path).resolve();root=Path(root).resolve()
-    return {'path':os.path.relpath(path,root),'sha256':_sha(path)}
+    return {'path':relative_or_absolute_path(path,root),'sha256':_sha(path)}
 
 
 def _persist_array(array,root,label):

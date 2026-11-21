@@ -106,7 +106,7 @@ def test_reference_task_keeps_target_identity_and_measured_criteria(studio):
         'images':images,'args':{'provider':'object','resolution':32,'bounds':[[-.6,-.45,-.8],[.6,.45,.8]],
                               'criteria':{'min_silhouette_iou':.8,'max_boundary_p95_px':4}}})
     done=studio.call('task.run',{'task_id':task['id']})
-    assert done['status']=='completed',done
+    assert done['status']=='completed',json.dumps(done,indent=2,default=str)
     assert done['results']['reconstruct']['entity_id']=='chosen_target'
     assert studio.store.source['reference_pipeline']['criteria']=={'min_silhouette_iou':.8,'max_boundary_p95_px':4}
     assert done['results']['evaluate']['status']=='PASS'
