@@ -25,6 +25,13 @@
 using Microsoft::WRL::ComPtr;
 using Clock=std::chrono::steady_clock;
 
+// DXGI documents a second Basic Render display adapter whose SOFTWARE flag
+// can be clear. Its defined PCI identity still denotes WARP, not hardware.
+// https://learn.microsoft.com/windows/win32/direct3ddxgi/d3d10-graphics-programming-guide-dxgi
+static bool software_adapter(const DXGI_ADAPTER_DESC1& desc) {
+    return (desc.Flags&DXGI_ADAPTER_FLAG_SOFTWARE)!=0 || (desc.VendorId==0x1414&&desc.DeviceId==0x8c);
+}
+
 static void check(HRESULT value,const char* operation) {
     if(FAILED(value)) { std::ostringstream out; out<<operation<<" failed (HRESULT 0x"<<std::hex<<uint32_t(value)<<")"; throw std::runtime_error(out.str()); }
 }
@@ -54,15 +61,31 @@ struct Input {
         require(h[0]==1&&h[8]==0&&h[9]==0,"Unsupported input ABI");
         n=h[1];t=h[2];b=h[3];inf=h[4];morph=h[5];adj=h[6];tangent=h[7];
         require(n>0&&n<=4000000&&t>0&&t<=4000000&&b>0&&b<=65536&&inf>0&&inf<=4000000&&morph<=4000000&&adj<=12000000&&tangent<=1,"Input counts exceed bounds");
+        require(adj==3ull*t,"Normal adjacency omits actual incident faces");
         std::array<uint64_t,10> counts={n,uint64_t(n)+1,inf,4ull*b,uint64_t(n)+1,morph,t,n,uint64_t(n)+1,adj};
         size_t offset=48;for(size_t i=0;i<10;++i) { offsets[i]=offset;sizes[i]=size_t(counts[i]*strides[i]);offset+=sizes[i]; }
         require(offset==bytes.size(),"Complete input table sizes do not match the actual file");
+        uint64_t input_allocations=0;for(size_t i=0;i<10;++i)input_allocations+=std::max<size_t>(sizes[i],strides[i]);
+        uint64_t native_bytes=bytes.size()+2*input_allocations+16*(6ull*n+3ull*t+4ull*((n+255)/256))+64;
+        require(native_bytes+128000000<=512000000,"Native buffers exceed the worker allocation budget");
         auto u=[&](size_t table)->const uint32_t* {return reinterpret_cast<const uint32_t*>(bytes.data()+offsets[table]);};
         auto f=[&](size_t table)->const float* {return reinterpret_cast<const float*>(bytes.data()+offsets[table]);};
         for(size_t table:{size_t(0),size_t(3),size_t(7)})for(size_t i=0;i<sizes[table]/4;++i)require(std::isfinite(f(table)[i]),"Nonfinite floating input");
+        for(uint32_t i=0;i<b;++i) {
+            const float* m=f(3)+16*i;require(m[12]==0&&m[13]==0&&m[14]==0&&m[15]==1,"Palette is not affine");
+            double det=double(m[0])*(double(m[5])*m[10]-double(m[6])*m[9])-double(m[1])*(double(m[4])*m[10]-double(m[6])*m[8])+double(m[2])*(double(m[4])*m[9]-double(m[5])*m[8]);
+            require(std::isfinite(det)&&det!=0,"Packed palette is singular");
+        }
         for(uint32_t i=0;i<inf;++i)require(u(2)[2*i]<b&&std::isfinite(f(2)[2*i+1])&&f(2)[2*i+1]>=0,"Invalid late influence");
         for(uint32_t i=0;i<morph;++i) {for(int k=0;k<4;++k)require(std::isfinite(f(5)[8*i+k]),"Nonfinite morph");require(u(5)[8*i+4]<=1,"Invalid morph convention");}
-        for(uint32_t i=0;i<t;++i)for(int k=0;k<3;++k)require(u(6)[4*i+k]<n,"Invalid late triangle index");
+        for(uint32_t i=0;i<t;++i) {
+            for(int k=0;k<3;++k)require(u(6)[4*i+k]<n,"Invalid late triangle index");
+            auto a=u(6)[4*i],b0=u(6)[4*i+1],c=u(6)[4*i+2];require(a!=b0&&a!=c&&b0!=c,"Triangle repeats a vertex");
+            if(tangent) {
+                float ux=f(7)[2*b0]-f(7)[2*a],uy=f(7)[2*b0+1]-f(7)[2*a+1],vx=f(7)[2*c]-f(7)[2*a],vy=f(7)[2*c+1]-f(7)[2*a+1];
+                float det=ux*vy-uy*vx;require(std::isfinite(det)&&std::abs(det)>1e-12f,"Required packed UV tangent map is degenerate");
+            }
+        }
         for(size_t table:{size_t(1),size_t(4),size_t(8)}) {
             uint32_t count=table==1?inf:table==4?morph:adj;
             require(u(table)[0]==0&&u(table)[n]==count,"CSR does not cover complete data");
@@ -96,14 +119,15 @@ static ComPtr<IDXGIAdapter1> select_adapter(IDXGIFactory4* factory,bool warp) {
     if(warp) {check(factory->EnumWarpAdapter(IID_PPV_ARGS(&adapter)),"EnumWarpAdapter");return adapter;}
     for(UINT index=0;factory->EnumAdapters1(index,adapter.ReleaseAndGetAddressOf())!=DXGI_ERROR_NOT_FOUND;++index) {
         DXGI_ADAPTER_DESC1 desc{};check(adapter->GetDesc1(&desc),"GetDesc1");
-        if(!(desc.Flags&DXGI_ADAPTER_FLAG_SOFTWARE)&&SUCCEEDED(D3D12CreateDevice(adapter.Get(),D3D_FEATURE_LEVEL_11_0,__uuidof(ID3D12Device),nullptr)))return adapter;
+        if(!software_adapter(desc)&&SUCCEEDED(D3D12CreateDevice(adapter.Get(),D3D_FEATURE_LEVEL_11_0,__uuidof(ID3D12Device),nullptr)))return adapter;
     }
     throw std::runtime_error("No physical Direct3D 12 adapter is available; software substitution is not permitted");
 }
 static std::string adapter_json(IDXGIAdapter1* adapter) {
     DXGI_ADAPTER_DESC1 desc{};check(adapter->GetDesc1(&desc),"GetDesc1");
     std::ostringstream out;out<<"{\"description\":"<<json_string(utf8(desc.Description))<<",\"vendor_id\":"<<desc.VendorId<<",\"device_id\":"<<desc.DeviceId
-        <<",\"hardware_gpu\":"<<((desc.Flags&DXGI_ADAPTER_FLAG_SOFTWARE)?"false":"true")<<",\"dedicated_video_bytes\":"<<desc.DedicatedVideoMemory
+        <<",\"hardware_gpu\":"<<(software_adapter(desc)?"false":"true")<<",\"software_flag\":"<<((desc.Flags&DXGI_ADAPTER_FLAG_SOFTWARE)?"true":"false")
+        <<",\"basic_render_identity\":"<<((desc.VendorId==0x1414&&desc.DeviceId==0x8c)?"true":"false")<<",\"dedicated_video_bytes\":"<<desc.DedicatedVideoMemory
         <<",\"luid_low\":"<<desc.AdapterLuid.LowPart<<",\"luid_high\":"<<desc.AdapterLuid.HighPart<<"}";return out.str();
 }
 static void run(const Input& input,const std::filesystem::path& output,const std::filesystem::path& shader,bool warp) {
@@ -181,7 +205,7 @@ static void run(const Input& input,const std::filesystem::path& output,const std
     std::ofstream file(output,std::ios::binary|std::ios::trunc);require(bool(file),"Could not retain output");file.write("IMDOUT01",8);
     uint32_t header[]={1,input.n,input.t,groups};file.write(reinterpret_cast<char*>(header),sizeof(header));file.write(static_cast<char*>(data),std::streamsize(output_bytes));file.close();require(bool(file),"Output write failed");
     D3D12_RANGE not_written{0,0};readback->Unmap(0,&not_written);
-    std::cout<<"{\"adapter\":"<<adapter_json(adapter.Get())<<",\"hardware_gpu\":"<<((description.Flags&DXGI_ADAPTER_FLAG_SOFTWARE)?"false":"true")
+    std::cout<<"{\"adapter\":"<<adapter_json(adapter.Get())<<",\"hardware_gpu\":"<<(software_adapter(description)?"false":"true")
         <<",\"backend\":"<<json_string(warp?"d3d12_warp":"d3d12")<<",\"fence_submitted\":1,\"fence_completed\":"<<fence->GetCompletedValue()
         <<",\"timestamp_frequency\":"<<frequency<<",\"dispatch_count\":4,\"uav_barriers\":4,\"readback_after_fence\":true,\"upload_and_compile_seconds\":"
         <<std::chrono::duration<double>(before_submit-started).count()<<",\"submit_and_wait_seconds\":"<<std::chrono::duration<double>(after_fence-before_submit).count()<<"}\n";

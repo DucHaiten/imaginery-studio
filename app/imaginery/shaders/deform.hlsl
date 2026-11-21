@@ -26,17 +26,19 @@ RWStructuredBuffer<float4> Bounds : register(u6);
 [numthreads(128,1,1)]
 void Deform(uint3 thread : SV_DispatchThreadID) {
     uint v=thread.x; if(v>=vertexCount) return;
-    precise float3 p=Rest[v].xyz;
+    precise float3 p=Rest[v].xyz,morphError=0;
     for(uint m=MorphOffsets[v];m<MorphOffsets[v+1];++m) {
         Morph value=Morphs[m];
         precise float3 delta=value.value-(value.absolute!=0 ? Rest[v].xyz : float3(0,0,0));
-        p=p+value.weight*delta;
+        precise float3 y=value.weight*delta-morphError,next=p+y;
+        morphError=(next-p)-y;p=next;
     }
-    precise float3 outPosition=float3(0,0,0);
+    precise float3 outPosition=float3(0,0,0),sumError=0;
     for(uint k=InfluenceOffsets[v];k<InfluenceOffsets[v+1];++k) {
         Influence inf=Influences[k]; uint row=4*inf.joint; float4 h=float4(p,1);
         precise float3 transformed=float3(dot(PaletteRows[row],h),dot(PaletteRows[row+1],h),dot(PaletteRows[row+2],h));
-        outPosition=outPosition+inf.weight*transformed;
+        precise float3 y=inf.weight*transformed-sumError,next=outPosition+y;
+        sumError=(next-outPosition)-y;outPosition=next;
     }
     Position[v]=float4(outPosition,1);
 }
@@ -60,10 +62,12 @@ void Triangles(uint3 thread : SV_DispatchThreadID) {
 [numthreads(128,1,1)]
 void Gather(uint3 thread : SV_DispatchThreadID) {
     uint v=thread.x; if(v>=vertexCount) return;
-    precise float3 n=0,t=0,b=0;
+    precise float3 n=0,t=0,b=0,ne=0,te=0,be=0;
     for(uint k=AdjacencyOffsets[v];k<AdjacencyOffsets[v+1];++k) {
-        uint face=Adjacency[k]; n=n+FaceNormal[face].xyz;
-        t=t+FaceTangent[face].xyz; b=b+FaceBitangent[face].xyz;
+        uint face=Adjacency[k];
+        precise float3 ny=FaceNormal[face].xyz-ne,nn=n+ny;ne=(nn-n)-ny;n=nn;
+        precise float3 ty=FaceTangent[face].xyz-te,nt=t+ty;te=(nt-t)-ty;t=nt;
+        precise float3 by=FaceBitangent[face].xyz-be,nb=b+by;be=(nb-b)-by;b=nb;
     }
     float nl=length(n); n=nl>0 ? n/nl : float3(0,0,0);
     t=t-n*dot(n,t); float tl=length(t); t=tl>0 ? t/tl : float3(0,0,0);

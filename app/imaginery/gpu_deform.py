@@ -88,6 +88,8 @@ def prepare(request):
     mp=_affine(request.get('mesh_pose_world',np.eye(4)),'mesh_pose_world')
     bind=np.array([_affine(x,'bone_rest_world') for x in bind]);pose=np.array([_affine(x,'bone_pose_world') for x in pose])
     palettes=np.array([np.linalg.inv(mp)@p@np.linalg.inv(r)@mr for r,p in zip(bind,pose)])
+    packed_palette=_float32(palettes,'palette')
+    for matrix in packed_palette:_affine(matrix.astype(float),'actual float32 palette')
     influence=request['influences'];joints=_indices(influence['joints'],len(influence['joints']),'joint indices')
     if not len(joints) or len(joints)>MAX_ELEMENTS or np.any(joints>=b):raise ValueError('Influence joint index is outside the complete palette')
     weights=_array(influence['weights'],(len(joints),),'weights')
@@ -113,12 +115,14 @@ def prepare(request):
     for entries in morph_rows:
         for value in entries:
             morph[row]['value']=_float32(value[:3],'morph');morph[row]['weight']=_float32(value[3],'morph weight');morph[row]['absolute']=value[4];row+=1
-    uv=_array(request.get('uv',np.zeros((n,2))),(n,2),'uv')
+    uv=_float32(_array(request.get('uv',np.zeros((n,2))),(n,2),'uv'),'uv')
     tangent=bool(request.get('require_tangents',False))
     if tangent:
         if 'uv' not in request:raise ValueError('Required tangent map has no UV coordinates')
         du=uv[faces[:,1]]-uv[faces[:,0]];dv=uv[faces[:,2]]-uv[faces[:,0]]
-        if np.any(np.abs(du[:,0]*dv[:,1]-du[:,1]*dv[:,0])<=1e-12):
+        with np.errstate(over='ignore',invalid='ignore'):
+            determinant=du[:,0]*dv[:,1]-du[:,1]*dv[:,0]
+        if not np.isfinite(determinant).all() or np.any(np.abs(determinant)<=1e-12):
             raise ValueError('Required tangent map is degenerate')
     # Separate seam vertices retain separate adjacency, even at the same point.
     rows=[[] for _ in range(n)]
@@ -130,14 +134,20 @@ def prepare(request):
     influences=np.zeros(len(joints),dtype=[('joint','<u4'),('weight','<f4')]);influences['joint']=joints;influences['weight']=_float32(weights,'weights')
     packed_rest=np.ones((n,4),dtype='<f4');packed_rest[:,:3]=_float32(rest,'positions')
     packed_faces=np.zeros((t,4),dtype='<u4');packed_faces[:,:3]=faces
-    arrays=[packed_rest,offsets,influences,_float32(palettes,'palette'),morph_offsets.astype('<u4'),morph,
-            packed_faces,_float32(uv,'uv'),adjacency_offsets.astype('<u4'),adjacency]
+    arrays=[packed_rest,offsets,influences,packed_palette,morph_offsets.astype('<u4'),morph,
+            packed_faces,uv,adjacency_offsets.astype('<u4'),adjacency]
     header=INPUT_MAGIC+struct.pack('<10I',1,n,t,b,len(joints),len(morph),len(adjacency),int(tangent),0,0)
     payload=header+b''.join(x.tobytes() for x in arrays)
-    if len(payload)>512000000:raise ValueError('Deformation input exceeds its finite byte budget')
+    groups=(n+255)//256
+    native_bytes=len(payload)+2*sum(max(array.nbytes,array.dtype.itemsize) for array in arrays)+16*(6*n+3*t+4*groups)+64
+    resource_contract={'worker_reserved_ram_bytes':512000000,'known_native_allocation_bytes':native_bytes,
+                       'driver_and_compiler_allowance_bytes':128000000,'resident_monitor':'sampled, not an OS allocation guarantee'}
+    if native_bytes+resource_contract['driver_and_compiler_allowance_bytes']>resource_contract['worker_reserved_ram_bytes']:
+        raise ValueError('Deformation tables and native copies exceed the admitted worker memory budget')
     return {'payload':payload,'arrays':arrays,'vertex_count':n,'triangle_count':t,'bone_count':b,
             'bounds_groups':(n+255)//256,'input_sha256':hashlib.sha256(payload).hexdigest(),
             'quantization':'IEEE754 float32 input; row-major affine matrices acting on column vectors',
+            'resource_contract':resource_contract,
             'generation':{'mesh':request['mesh_generation'],'palette':request['palette_generation']},
             'require_tangents':tangent}
 
@@ -185,12 +195,21 @@ def execute(request,root,*,output_dir=None):
     with tempfile.TemporaryDirectory(prefix='imaginery-deform-') as folder:
         folder=Path(folder);input_path=folder/'input.bin';output_path=folder/'output.bin';input_path.write_bytes(checked['payload'])
         from .process_utils import process_group_options,terminate_process_tree
-        from .resource_pool import admitted
-        with admitted({'cpu':1,'ram_bytes':512000000},label='native:gpu.deform'):
+        from .resource_pool import admitted,resident_bytes
+        budget=checked['resource_contract']['worker_reserved_ram_bytes'];peak=0
+        with admitted({'cpu':1,'ram_bytes':budget},label='native:gpu.deform') as lease:
             worker=subprocess.Popen([str(path),str(input_path),str(output_path),str(shader),backend],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,**process_group_options())
-            try:stdout,stderr=worker.communicate(timeout=float(request.get('timeout_seconds',120)))
+            deadline=time.monotonic()+float(request.get('timeout_seconds',120))
+            try:
+                while True:
+                    resident=resident_bytes(worker.pid);peak=max(peak,resident or 0)
+                    if resident is not None and resident>budget:raise MemoryError('Native deformation exceeded its admitted resident RAM')
+                    if time.monotonic()>deadline:raise TimeoutError('Native deformation exceeded its execution deadline')
+                    try:stdout,stderr=worker.communicate(timeout=.025);break
+                    except subprocess.TimeoutExpired:continue
             except BaseException:
                 terminate_process_tree(worker);worker.communicate();raise
+            finally:lease.measured(pid=worker.pid,peak_rss_bytes=peak)
         if worker.returncode or not output_path.is_file():raise RuntimeError('Native deformation failed: '+stderr[-2000:])
         native=json.loads(stdout);raw=output_path.read_bytes()
     n=checked['vertex_count'];t=checked['triangle_count'];groups=checked['bounds_groups']
@@ -205,6 +224,9 @@ def execute(request,root,*,output_dir=None):
     lower=bounds[:,0].min(axis=0);upper=bounds[:,1].max(axis=0)
     if np.any(positions<lower) or np.any(positions>upper):raise ValueError('Readback bounds do not enclose every actual vertex')
     hardware=native.get('hardware_gpu') is True
+    adapter=native.get('adapter',{})
+    if hardware and (adapter.get('software_flag') or (adapter.get('vendor_id')==0x1414 and adapter.get('device_id')==0x8c)):
+        raise ValueError('Native adapter identity contradicts a physical GPU claim')
     if backend=='d3d12' and not hardware:raise ValueError('Physical GPU request was replaced by a software adapter')
     if native.get('fence_completed',0)<native.get('fence_submitted',1):raise ValueError('Output became visible before its native fence')
     timestamps=struct.unpack_from('<8Q',raw,len(raw)-64);frequency=native['timestamp_frequency']
@@ -217,6 +239,7 @@ def execute(request,root,*,output_dir=None):
                 'proof_domains':['actualCPU','native']+(['gpu'] if hardware else []),
                 'all_influences_consumed':len(checked['arrays'][2]),'generation':checked['generation'],
                 'quantization':checked['quantization'],'stage_seconds':dict(zip(('deformation','triangles','gather','bounds'),durations)),
+                'resource_contract':checked['resource_contract'],'peak_worker_rss_bytes':peak,
                 'wall_seconds':time.perf_counter()-started,'input_bytes':len(checked['payload']),'readback_bytes':len(raw)}}
     if output_dir is not None:
         output_dir=Path(output_dir);output_dir.mkdir(parents=True,exist_ok=True)

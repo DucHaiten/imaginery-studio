@@ -8,6 +8,7 @@ on:
       - 'app/imaginery/shaders/deform.hlsl'
       - 'tools/build_gpu_deform.py'
       - 'tests/test_gpu_deform_v050.py'
+      - 'tests/test_gpu_deform_boundaries_v050.py'
       - '.github/workflows/gpu-deform-v050.yml'
 permissions:
   contents: read
@@ -36,7 +37,7 @@ jobs:
           $env:PYTHONPATH = Join-Path $pwd 'app'
           $env:IMAGINERY_ROOT = "$pwd"
           New-Item -ItemType Directory -Force evidence/gpu-deform | Out-Null
-          python -m pytest tests/test_gpu_deform_v050.py -v --tb=short --basetemp=evidence/gpu-deform/work --junitxml=evidence/gpu-deform/native.xml
+          python -m pytest tests/test_gpu_deform_v050.py tests/test_gpu_deform_boundaries_v050.py -v --tb=short --basetemp=evidence/gpu-deform/work --junitxml=evidence/gpu-deform/native.xml
           if ($LASTEXITCODE -ne 0) { throw 'Actual native deformation did not satisfy its checks' }
       - name: Retain actual execution and adapter evidence
         if: always()
