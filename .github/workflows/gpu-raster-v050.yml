@@ -1,0 +1,50 @@
+name: Actual Direct3D12 raster implementation checks
+on:
+  workflow_dispatch:
+  push:
+    branches: ['upgrade/**', 'verification/**']
+    paths:
+      - 'app/imaginery/gpu_raster*'
+      - 'app/imaginery/shaders/raster.hlsl'
+      - 'tools/build_gpu_raster.py'
+      - 'tests/test_gpu_raster_v050.py'
+      - '.github/workflows/gpu-raster-v050.yml'
+permissions:
+  contents: read
+jobs:
+  native-raster:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Build actual native raster worker
+        shell: pwsh
+        run: |
+          python tools/build_gpu_raster.py --root .
+          if ($LASTEXITCODE -ne 0) { throw 'Native raster worker failed to build' }
+      - name: Execute graphics PSO, fragment capture and independent pixel oracles
+        shell: pwsh
+        run: |
+          python -m pip install numpy==2.5.5 pillow==13.0.0 pytest==9.0.2
+          if ($LASTEXITCODE -ne 0) { throw 'Test dependencies failed to install' }
+          $env:PYTHONPATH = Join-Path $pwd 'app'
+          $env:IMAGINERY_ROOT = "$pwd"
+          $env:ORT_DISABLE_TELEMETRY = '1'
+          New-Item -ItemType Directory -Force evidence/gpu-raster | Out-Null
+          python -m pytest tests/test_gpu_raster_v050.py -v --tb=short --basetemp=evidence/gpu-raster/work --junitxml=evidence/gpu-raster/native.xml
+          if ($LASTEXITCODE -ne 0) { throw 'Actual native raster did not satisfy its checks' }
+      - name: Retain actual raster and adapter evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Imaginery-v050-D3D12-raster-evidence
+          path: |
+            evidence/gpu-raster
+            runtime/bin/imaginery-gpu-raster.exe
+            runtime/bin/imaginery-gpu-raster.json
