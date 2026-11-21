@@ -1,0 +1,26 @@
+--- a/app/imaginery/physics.py
++++ b/app/imaginery/physics.py
+@@ -51,7 +51,10 @@
+             if not path.is_file():raise ValueError(f"Geometry is missing: {part['path']}")
+             if path.suffix.lower() in {'.serialized','.hair','.curves'}:
+                 return [],'unsupported_native_mesh_collider'
+-            mesh=trimesh.load(path,force='mesh',process=False)
++            # PLY texture repair reindexes rows even when process=False.
++            # Preserve correspondence with the authored raw normals and UV.
++            load_options={'fix_texture':False} if path.suffix.lower()=='.ply' else {}
++            mesh=trimesh.load(path,force='mesh',process=False,**load_options)
+             if not isinstance(mesh,trimesh.Trimesh):raise ValueError('Geometry did not load as a triangle mesh')
+             normals=None
+             raw=mesh.metadata.get('_ply_raw',{}).get('vertex',{}).get('data')
+@@ -61,6 +64,11 @@
+                 if not normal_names.issubset(names):raise ValueError('PLY normals require nx, ny and nz')
+                 normals=np.column_stack([raw[name] for name in ('nx','ny','nz')])
+             uv=getattr(mesh.visual,'uv',None)
++            for u_name,v_name in (('u','v'),('s','t'),('texture_u','texture_v')):
++                if u_name in names and v_name in names:
++                    # Trimesh fills unused-row UV with zero; validate the authored values.
++                    uv=np.column_stack([raw[u_name],raw[v_name]])
++                    break
+             checked=validate_mesh_arrays(mesh.vertices,mesh.faces,normals,uv)
+             scope='triangle_mesh'
+         elif entity['kind'] in {'box','sphere','cylinder','rectangle','disk'}:
