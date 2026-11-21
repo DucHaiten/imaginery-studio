@@ -163,7 +163,45 @@ static Compiled compile(const std::filesystem::path& path,const char* entry,cons
     std::ostringstream report;report<<"{\"entry\":"<<quote(entry)<<",\"target\":"<<quote(target)<<",\"constant_buffers\":[";
     for(UINT i=0;i<desc.ConstantBuffers;++i) {
         auto constant=reflect->GetConstantBufferByIndex(i);D3D12_SHADER_BUFFER_DESC cb{};check(constant->GetDesc(&cb),"Constant buffer reflection");
-        require(std::string(cb.Name)=="FrameConstants"&&cb.Size==144,"Reflected CBV layout differs from packed frame bytes");
+        // Reflection also returns D3D_CT_RESOURCE_BIND_INFO for structured
+        // elements. They describe UAV element layouts, not a second b0 CBV.
+        // Verify them against both the actual binding and the packed host ABI.
+        if(cb.Type==D3D_CT_RESOURCE_BIND_INFO) {
+            D3D12_SHADER_INPUT_BIND_DESC binding{};
+            check(reflect->GetResourceBindingDescByName(cb.Name,&binding),"Structured element binding reflection");
+            const std::string name=cb.Name;
+            UINT stride=name=="Fragments"?48:(name=="ResolvedColor"||name=="ResolvedNormalDepth")?16:
+                (name=="Heads"||name=="Counts"||name=="ResolvedToken")?4:0;
+            require(stride>0&&binding.Type==D3D_SIT_UAV_RWSTRUCTURED&&binding.NumSamples==stride,
+                    "Reflected structured element stride differs from actual host allocation");
+            require(cb.Size==stride&&cb.Variables==1,"Reflected structured resource has an unexpected element layout");
+            auto element=constant->GetVariableByIndex(0);D3D12_SHADER_VARIABLE_DESC variable{};
+            check(element->GetDesc(&variable),"Structured element descriptor reflection");
+            require(variable.StartOffset==0&&variable.Size==stride,"Reflected structured element byte range mismatch");
+            D3D12_SHADER_TYPE_DESC type{};check(element->GetType()->GetDesc(&type),"Structured element type reflection");
+            if(name=="Fragments") {
+                require(type.Class==D3D_SVC_STRUCT&&type.Members==3,"Fragment structure differs from the packed 48-byte node");
+                const std::array<const char*,3> members={"color","normalDepth","link"};
+                for(UINT member=0;member<3;++member) {
+                    D3D12_SHADER_TYPE_DESC field{};check(element->GetType()->GetMemberTypeByIndex(member)->GetDesc(&field),"Fragment member reflection");
+                    require(std::string(element->GetType()->GetMemberTypeName(member))==members[member]&&field.Offset==member*16&&
+                            field.Class==D3D_SVC_VECTOR&&field.Rows==1&&field.Columns==4&&field.Elements==0&&
+                            field.Type==(member==2?D3D_SVT_UINT:D3D_SVT_FLOAT),"Reflected fragment member layout mismatch");
+                }
+            } else {
+                require(type.Elements==0&&type.Rows==1&&type.Columns==(stride==16?4:1)&&
+                        type.Type==(stride==16?D3D_SVT_FLOAT:D3D_SVT_UINT)&&
+                        type.Class==(stride==16?D3D_SVC_VECTOR:D3D_SVC_SCALAR),"Reflected structured scalar/vector type mismatch");
+            }
+            if(i)report<<',';
+            report<<"{\"name\":"<<quote(name)<<",\"kind\":\"structured_element\",\"bytes\":"<<stride<<",\"variables\":[]}";
+            continue;
+        }
+        if(cb.Type!=D3D_CT_CBUFFER||std::string(cb.Name)!="FrameConstants"||cb.Size!=144) {
+            std::ostringstream error;error<<"Reflected CBV layout differs from packed frame bytes: entry="<<entry
+                <<", name="<<cb.Name<<", type="<<int(cb.Type)<<", bytes="<<cb.Size<<", variables="<<cb.Variables;
+            throw std::runtime_error(error.str());
+        }
         if(i)report<<',';report<<"{\"name\":"<<quote(cb.Name)<<",\"bytes\":"<<cb.Size<<",\"variables\":[";
         const std::array<const char*,6> names={"ViewProjection","LightDirection","LightRadiance","CameraAmbient","Frame","Background"};
         const std::array<UINT,6> offsets={0,64,80,96,112,128};const std::array<UINT,6> sizes={64,16,16,16,16,16};
