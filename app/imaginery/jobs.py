@@ -228,8 +228,12 @@ class RenderManager:
             except Exception:pass
     def _prepare_job(self,snapshot,project_dir,settings,kind,detached):
         from .provenance import freeze_source,verify_retained
+        from .resource_pool import ResourcePool,current_lineage
         self.attach_project(project_dir)
         jid=('render_' if kind=='render' else 'export_')+uuid.uuid4().hex[:12]
+        parent=current_lineage();pool=ResourcePool()
+        scope=parent['owner_scope'] if parent else 'native-job:'+str(self.project_dir)
+        lineage=pool.new_lineage(scope,jid,parent_lineage=parent['lineage_id'] if parent else None)
         out=self.project_dir/('renders' if kind=='render' else 'exports')/jid;out.mkdir(parents=True)
         original=copy.deepcopy(snapshot);atomic_json(out/'requested_source.json',original)
         retained=freeze_source(original,project_dir,out/'input');verify_retained(retained['manifest_path'])
@@ -240,7 +244,7 @@ class RenderManager:
              'started_at':None,'finished_at':None,'settings':copy.deepcopy(settings or {}),'progress':{},
              'error':None,'result':None,'cancel_requested':False,'basis':retained['basis'],
              'input_basis':retained['basis'],'retained_source_manifest':retained['manifest_path'],
-             'input_manifest':retained['manifest_path'],'detached':bool(detached),
+             'input_manifest':retained['manifest_path'],'detached':bool(detached),'resource_lineage':lineage,
              'owner_pid':None if detached else os.getpid(),'owner_identity':None if detached else _process_identity(os.getpid()),
              'resource_policy':'FIFO CPU/RAM/VRAM reservations shared by processes and projects; measured worker RSS bound; resident idle cache remains accounted and evictable',
              '_done':threading.Event()}
@@ -297,9 +301,11 @@ class RenderManager:
         source=json.loads(read_text(Path(job['project_dir'])/'project.json'))
         if source_basis(source,job['project_dir'])['fingerprint']!=job['basis']['fingerprint']:
             raise ValueError('Cannot resume: original source, assets or implementation changed')
-        if job.get('kind')=='export.video':
-            return self.submit_export(source,job['project_dir'],job['request']['path'],{**job['settings'],'resume':True},detached=detached)
-        return self.submit(source,job['project_dir'],job['settings'],detached=detached,camera_override=job.get('camera_override'),timeline_override=job.get('timeline_override'))
+        from .resource_pool import resource_lineage
+        with resource_lineage(job.get('resource_lineage')):
+            if job.get('kind')=='export.video':
+                return self.submit_export(source,job['project_dir'],job['request']['path'],{**job['settings'],'resume':True},detached=detached)
+            return self.submit(source,job['project_dir'],job['settings'],detached=detached,camera_override=job.get('camera_override'),timeline_override=job.get('timeline_override'))
     def _run(self,jid,source):
         job=self.jobs[jid];out=Path(job['output_dir']);process=None;acquired=False;slot=None;lease=None;monitor_stop=threading.Event()
         def cancelled():
@@ -341,7 +347,9 @@ class RenderManager:
             if retained and (not old or old.get('evict_requested') or old['resources']['ram_bytes']<resources['ram_bytes'] or old['resources']['vram_bytes']!=resources['vram_bytes'] or getattr(cached,'_resource_cpu',resources['cpu'])!=resources['cpu']):
                 _cleanup_worker(self._worker_holder,graceful=True);retained=None
             job['status']='waiting_resources';self._notify(job)
-            lease=ResourcePool().acquire(resources,label='render:'+jid,cancel=cancelled,retained=retained)
+            lineage=job.get('resource_lineage') or {}
+            lease=ResourcePool().acquire(resources,label='render:'+jid,cancel=cancelled,retained=retained,
+                                         lineage_id=lineage.get('lineage_id'),lineage_scope=lineage.get('owner_scope'))
             job['resource_admission']=lease.record();job['status']='compiling';self._notify(job)
             from .snapshot import prepare_snapshot
             from .provenance import freeze_source,verify_retained
@@ -442,6 +450,11 @@ class RenderManager:
             try:self._notify(job)
             finally:job['_done'].set()
     def _run_export(self,jid,source):
+        from .resource_pool import resource_lineage
+        with resource_lineage(self.jobs[jid].get('resource_lineage')):
+            return self._run_export_owned(jid,source)
+
+    def _run_export_owned(self,jid,source):
         job=self.jobs[jid];out=Path(job['output_dir']);cancel=Path(job['request']['cancel_path'])
         try:
             from .provenance import source_basis,verify_retained

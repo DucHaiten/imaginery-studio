@@ -24,12 +24,12 @@ from .store import atomic_json, digest
 from .file_lock import exclusive_file_lock
 
 SCHEMA = 'imaginery.typed-synthesis/1'
-IR_SCHEMA = 'imaginery.finite-arithmetic-ir/1'
+IR_SCHEMA = 'imaginery.finite-arithmetic-ir/2'
 DIMENSIONS = ('mass', 'length', 'time', 'current', 'temperature', 'amount', 'luminosity')
 DIM_ALIASES = {'M':'mass', 'L':'length', 'T':'time', 'I':'current', 'K':'temperature',
                'N':'amount', 'J':'luminosity'}
 CONSTANTS = {'zero':0.0, 'one':1.0, 'minus_one':-1.0, 'two':2.0, 'half':0.5, 'pi':math.pi}
-ARITIES = {'add':2, 'sub':2, 'mul':2, 'div':2, 'neg':1, 'dot':2}
+ARITIES = {'add':2, 'sub':2, 'mul':2, 'div':2, 'neg':1, 'dot':2, 'select_lt':4, 'norm':1}
 
 
 class DomainError(ValueError):
@@ -125,6 +125,15 @@ def _merge_identity(a, b, name):
 
 
 def combine_type(op, types):
+    if op == 'select_lt':
+        left,right,yes,no=types
+        if left!=right or left.size!=1 or left.role!='scalar':
+            raise DomainError('Conditional comparison requires scalar operands with the same units, frame and clock')
+        if yes!=no:raise DomainError('Conditional branches require identical output type, units, frame and clock')
+        return yes
+    if op == 'norm':
+        if types[0].size==1 or types[0].role!='vector':raise DomainError('Native norm requires an explicit finite vector')
+        return ValueType(1,types[0].dimensions,None,types[0].clock,'scalar')
     if op == 'neg':
         if types[0].role == 'point':
             raise DomainError('An affine point cannot be negated')
@@ -170,6 +179,14 @@ def combine_type(op, types):
 
 
 def combine_interval(op, bounds):
+    if op == 'select_lt':
+        return tuple((min(a[0],b[0]),max(a[1],b[1])) for a,b in zip(bounds[2],bounds[3]))
+    if op == 'norm':
+        minimum=math.sqrt(math.fsum((0 if lo<=0<=hi else min(abs(lo),abs(hi)))**2 for lo,hi in bounds[0]))
+        maximum=math.sqrt(math.fsum(max(abs(lo),abs(hi))**2 for lo,hi in bounds[0]))
+        if not math.isfinite(maximum):raise DomainError('Native norm can overflow in the admitted public domain')
+        error=math.ulp(1.0)*8*len(bounds[0])
+        return ((max(0,minimum*(1-error)),math.nextafter(maximum*(1+error),math.inf)),)
     if op == 'neg':
         return tuple((-hi,-lo) for lo,hi in bounds[0])
     a,b = bounds
@@ -217,6 +234,8 @@ def _public_input(spec, values):
 
 
 def _calculate(op, values):
+    if op == 'select_lt':return copy.deepcopy(values[2] if values[0]<values[1] else values[3])
+    if op == 'norm':return _native_norm({'vector':values[0]})
     if op == 'neg':
         a = values[0]
         return [-x for x in a] if isinstance(a,list) else -a
@@ -264,7 +283,8 @@ def normalize_spec(spec):
     limits=spec.setdefault('limits',{})
     for name,default,maximum in [('max_nodes',9,19),('max_candidates',200000,2000000),
         ('fuel',10000,1000000),('max_stack',512,100000),('max_array_elements',4096,1000000),
-        ('max_allocation_bytes',1000000,100000000),('max_output_bytes',100000,10000000)]:
+        ('max_allocation_bytes',1000000,100000000),('max_output_bytes',100000,10000000),
+        ('max_branches',32,100000),('max_branch_depth',16,128),('max_host_calls',32,10000)]:
         limits[name]=_integer(limits.get(name,default),name,1,maximum)
     timeout=_finite(limits.get('max_seconds',15),'search time budget')
     if not 0 < timeout <= 300:raise ValueError('Search time budget must be positive and at most 300 seconds')
@@ -335,9 +355,12 @@ def compile_ir(ast,spec):
     def lower(node):
         args=[lower(child) for child in node.get('args',[])]
         typ,bounds,dependencies=infer_ast(node,spec)
-        instruction={'op':node['op'],'args':args,'type':typ.record(),
+        instruction={'op':'host_call' if node['op']=='norm' else node['op'],'args':args,'type':typ.record(),
                      'domain':[list(x) for x in bounds],'dependencies':sorted(dependencies)}
         if 'name' in node:instruction['name']=node['name']
+        if node['op']=='norm':
+            instruction['host_operation']='vector.norm'
+            instruction['implementation_identity']=host_body_identity(_native_norm,_native_norm_dependencies())
         index=len(instructions);instructions.append(instruction);return index
     output=lower(ast)
     if len(instructions)>spec['limits']['max_nodes']:raise BudgetError('AST exceeds admitted node budget')
@@ -356,12 +379,15 @@ def _verify_ir(program):
     if digest(payload)!=program.get('program_sha256'):raise ValueError('Finite IR bytes changed since compilation')
     spec=normalize_spec(program['spec'])
     if digest(spec)!=program['spec_sha256']:raise ValueError('Finite IR ToolSpec changed')
+    if not isinstance(program.get('instructions'),list) or not 1<=len(program['instructions'])<=spec['limits']['max_nodes']:
+        raise BudgetError('Finite IR exceeds the sealed instruction bound')
     nodes=[]
     for index,instruction in enumerate(program['instructions']):
         op=instruction['op'];refs=instruction.get('args',[])
         if not isinstance(refs,list) or any(type(x) is not int or not 0<=x<index for x in refs):
             raise ValueError('Finite IR has forward references, cycles or invalid stack indices')
-        node={'op':op}
+        if op=='host_call' and instruction.get('host_operation')!='vector.norm':raise ValueError('IR names an unadmitted native host body')
+        node={'op':'norm' if op=='host_call' else op}
         if op in {'input','constant'}:
             if refs:raise ValueError('Terminal IR instruction has arguments')
             node['name']=instruction.get('name')
@@ -377,7 +403,40 @@ def _verify_ir(program):
 
 
 def execute_ir(program, inputs, *, limits=None):
-    """Execute checked pure IR with fuel and actual allocation/output bounds."""
+    """Synchronous owner entry for the checked conditional/async-host interpreter."""
+    try:asyncio.get_running_loop()
+    except RuntimeError:return asyncio.run(execute_ir_async(program,inputs,limits=limits))
+    raise RuntimeError('An async owner must await execute_ir_async rather than nest an event loop')
+
+
+def _native_norm(values):
+    import numpy as np
+    return float(np.linalg.norm(values['vector']))
+
+
+def _native_norm_dependencies():
+    import numpy as np
+    from numpy._core import _multiarray_umath
+    from numpy.linalg import _umath_linalg
+    return [np.__file__,np.linalg.__file__,_multiarray_umath.__file__,_umath_linalg.__file__]
+
+
+def _ir_descriptor(instruction):
+    typ=instruction['type'];bounds=instruction['domain'];size=typ['size']
+    return {'kind':'scalar' if size==1 else 'vector','size':size,'dimensions':typ['dimensions'],
+            'frame':typ['frame'],'clock':typ['clock'],'role':typ['role'],
+            'domain':{'min':bounds[0][0] if size==1 else [x[0] for x in bounds],
+                      'max':bounds[0][1] if size==1 else [x[1] for x in bounds]}}
+
+
+async def execute_ir_async(program, inputs, *, limits=None):
+    """Execute only the selected branch, with checked stack, fuel and host calls.
+
+    Static checking still proves every admitted branch defined over the public
+    domain. Host instructions dispatch the actual pinned NumPy native body via
+    the same typed, awaited owner boundary used by other explicit host calls.
+    This profile has no arbitrary jumps, unbounded loops or stateful effects.
+    """
     spec=_verify_ir(program);inputs=_public_input(spec,inputs)
     budget=dict(spec['limits'])
     for key,value in (limits or {}).items():
@@ -385,26 +444,53 @@ def execute_ir(program, inputs, *, limits=None):
         value=_integer(value,key)
         if value>budget[key]:raise ValueError('Invocation cannot enlarge sealed execution limits')
         budget[key]=value
-    stack=[];trace=[];fuel=budget['fuel'];allocated=0
-    for index,instruction in enumerate(program['instructions']):
+    values={};trace=[];fuel=budget['fuel'];allocated=0;branches=0;host_calls=0;peak_stack=0;host_receipts=[]
+    async def evaluate(index,depth=1,branch_depth=0):
+        nonlocal fuel,allocated,branches,host_calls,peak_stack
+        if index in values:return values[index]
+        instruction=program['instructions'][index]
         size=instruction['type']['size'];fuel-=1+size
         if fuel<0:raise BudgetError('Finite IR instruction fuel exhausted')
-        if index>=budget['max_stack']:raise BudgetError('Finite IR register stack limit exceeded')
+        peak_stack=max(peak_stack,depth)
+        if depth>budget['max_stack']:raise BudgetError('Finite IR evaluation stack limit exceeded')
         if size>budget['max_array_elements']:raise BudgetError('Finite IR array limit exceeded')
         allocated+=size*8
         if allocated>budget['max_allocation_bytes']:raise BudgetError('Finite IR allocation limit exceeded')
         op=instruction['op']
         if op=='input':value=copy.deepcopy(inputs[instruction['name']])
         elif op=='constant':value=CONSTANTS[instruction['name']]
-        else:value=_calculate(op,[stack[i] for i in instruction['args']])
+        elif op=='select_lt':
+            branches+=1;branch_depth+=1
+            if branches>budget['max_branches']:raise BudgetError('Finite IR branch fuel exhausted')
+            if branch_depth>budget['max_branch_depth']:raise BudgetError('Finite IR branch depth exceeded')
+            left=await evaluate(instruction['args'][0],depth+1,branch_depth)
+            right=await evaluate(instruction['args'][1],depth+1,branch_depth)
+            selected=2 if left<right else 3
+            value=copy.deepcopy(await evaluate(instruction['args'][selected],depth+1,branch_depth))
+            trace.append({'instruction':index,'op':'branch_decision','selected_argument':selected,'fuel_remaining':fuel})
+        elif op=='host_call':
+            host_calls+=1
+            if host_calls>budget['max_host_calls']:raise BudgetError('Finite IR host-call fuel exhausted')
+            source_index=instruction['args'][0];vector=await evaluate(source_index,depth+1,branch_depth)
+            entry={'function':_native_norm,'identity':instruction['implementation_identity'],'effects':[],
+                   'dependency_paths':_native_norm_dependencies(),
+                   'inputs':{'vector':_ir_descriptor(program['instructions'][source_index])},
+                   'output':_ir_descriptor(instruction)}
+            if fuel<1:raise BudgetError('Finite IR host instruction fuel exhausted')
+            actual=await execute_host_calls([{'operation':'vector.norm','input':{'vector':vector}}],
+                registry={'vector.norm':entry},allowed_effects=(),fuel=fuel,max_calls=1,max_output_bytes=budget['max_output_bytes'])
+            fuel=actual['fuel_remaining'];host_receipts.extend(actual['receipts']);value=actual['outputs'][0]
+        else:value=_calculate(op,[await evaluate(i,depth+1,branch_depth) for i in instruction['args']])
         parts=value if isinstance(value,list) else [value]
         if len(parts)!=size or not all(math.isfinite(x) for x in parts):raise DomainError('Invalid intermediate result')
-        stack.append(value)
+        values[index]=value
         trace.append({'instruction':index,'op':op,'value_sha256':digest(value),'fuel_remaining':fuel})
-    value=stack[program['output']]
+        return value
+    value=await evaluate(program['output'])
     result={'value':value,'program_sha256':program['program_sha256'],'input_sha256':digest(inputs),
-            'trace':trace,'instructions_executed':len(stack),'allocated_numeric_bytes':allocated,
-            'fuel_used':budget['fuel']-fuel,'effects':[]}
+            'trace':trace,'instructions_executed':len(values),'allocated_numeric_bytes':allocated,
+            'fuel_used':budget['fuel']-fuel,'effects':[],'branches_executed':branches,'host_calls_executed':host_calls,
+            'peak_stack_depth':peak_stack,'host_receipts':host_receipts}
     if len(json.dumps(result,allow_nan=False).encode())>budget['max_output_bytes']:
         raise BudgetError('Finite IR output byte limit exceeded')
     return result
@@ -502,6 +588,14 @@ def _cases(spec,cases,minimum=2):
     return keys
 
 
+def _partitions(total,count):
+    if count==1:
+        if total>=1:yield (total,)
+        return
+    for first in range(1,total-count+2):
+        for rest in _partitions(total-first,count-1):yield (first,)+rest
+
+
 def synthesize(spec,training_cases,*,cancel=None):
     """Typed bottom-up syntax enumeration without semantic-output deduplication."""
     spec=normalize_spec(spec);_cases(spec,training_cases)
@@ -510,6 +604,7 @@ def synthesize(spec,training_cases,*,cancel=None):
     target=value_type(spec['output']);required=set(spec['required_inputs'])
     by_size={};seen=set();stats={'generated':0,'type_rejected':0,'domain_rejected':0,'duplicate_syntax':0,
                                'evaluated':0,'output_signature_pruning':False,'rejected_candidates':[]}
+    stats['native_host_training_calls']=0
     started=time.monotonic();limits=spec['limits'];rejected=[]
     def check_budget():
         if cancel and cancel():raise InterruptedError('Synthesis cancelled')
@@ -538,8 +633,7 @@ def synthesize(spec,training_cases,*,cancel=None):
             # Only earlier sizes are consumed, so no node can contain itself.
             for op in spec['grammar']['operations']:
                 arity=ARITIES[op]
-                partitions=[(size-1,)] if arity==1 else [(left,size-1-left) for left in range(1,size-1)]
-                for partition in partitions:
+                for partition in _partitions(size-1,arity):
                     pools=[by_size.get(n,[]) for n in partition]
                     if any(not x for x in pools):continue
                     for children in itertools.product(*pools):
@@ -549,6 +643,7 @@ def synthesize(spec,training_cases,*,cancel=None):
                         try:bounds=combine_interval(op,[x.interval for x in children])
                         except (DomainError,OverflowError):stats['domain_rejected']+=1;continue
                         values=[_calculate(op,[x.values[i] for x in children]) for i in range(len(training_cases))]
+                        if op=='norm':stats['native_host_training_calls']+=len(training_cases)
                         node=consider({'op':op,'args':[x.ast for x in children]},typ,bounds,
                                       frozenset().union(*(x.dependencies for x in children)),size,values)
                         if node:return _search_result(node,spec,stats,rejected,started)

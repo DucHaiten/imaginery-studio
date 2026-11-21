@@ -794,9 +794,16 @@ def _render_snapshot(snapshot, project_dir, output_dir, settings, cancel_path, c
         alpha=None
         if s.get('transparent_background'):
             alpha=_film_output(film,'ALPHA',s['width'],s['height'])[:,:,0]
+            # Retain an independent native writer's output for exact coverage
+            # verification. LuxCore's SaveOutput writes its own weighted film
+            # values through OIIO; these pixels never pass through NumPy or our
+            # EXR/display transforms. Keep the native float32 endpoint values.
+            paths['native_alpha_exr']=str(output_dir/'native-alpha.exr')
+            film.SaveOutput(paths['native_alpha_exr'],lux.FilmOutputType.ALPHA,lux.Properties())
             paths['alpha_exr']=str(output_dir/'alpha.exr');_write_exr(paths['alpha_exr'],alpha[...,None],['A'])
             result['alpha']={'enabled':True,'source':'native LuxCore ALPHA sample coverage','force_black_background':True,
                 'linear_exr':'premultiplied linear RGB radiance with transparent background','alpha_exr':'unwarped native sample coverage, float32',
+                'native_alpha_exr':'direct LuxCore Film.SaveOutput ALPHA; independent native float32 witness',
                 'png':'straight RGBA; linear unpremultiplication before camera display transform',
                 'display_lens_resampling':'premultiplied RGB and coverage together; maximum per-channel coverage under chromatic offsets',
                 'background_inferred_from_rgb':False,'mean_coverage':float(alpha.mean())}

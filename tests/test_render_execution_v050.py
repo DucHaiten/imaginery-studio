@@ -85,7 +85,7 @@ def test_region_measurements_see_local_errors():
 
 
 @pytest.mark.parametrize('backend,calibrated',[('mitsuba',False),('mitsuba',True),('luxcore',False)])
-def test_native_rgba_coverage_preserves_black_geometry_and_aov_layout(tmp_path,backend,calibrated):
+def test_native_rgba_coverage_preserves_black_geometry_and_aov_layout(tmp_path,backend,calibrated,record_property):
     from PIL import Image
     import mitsuba as mi
     from imaginery.renderer import AOV_CHANNELS,display_transform
@@ -105,7 +105,12 @@ def test_native_rgba_coverage_preserves_black_geometry_and_aov_layout(tmp_path,b
         raw=np.asarray(mi.Bitmap(result['paths']['linear_exr']))
         aov=np.asarray(mi.Bitmap(result['paths']['aov_exr']))
         assert rgba.shape==(24,32,4) and aov.shape==(24,32,len(AOV_CHANNELS))
-        assert alpha.min()==0 and alpha.max()==1 and np.any((alpha>0)&(alpha<1))
+        if backend=='luxcore':
+            from test_luxcore_alpha_v050 import verify_native_alpha_files
+            record_property('native_alpha_verification',verify_native_alpha_files(alpha,rgba,
+                result['paths']['native_alpha_exr'],result['paths']['alpha_exr']))
+        else:
+            assert alpha.min()==0 and alpha.max()==1 and np.any((alpha>0)&(alpha<1))
         assert np.array_equal(rgba[:,:,3],np.uint8(np.rint(alpha*255)))
         assert np.max(raw)<.000001 and np.max(rgba[:,:,:3])==0
         assert np.any((alpha>.99)&(aov[:,:,3]>0))

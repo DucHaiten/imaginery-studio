@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from imaginery.synthesis import (BudgetError, DomainError, SynthesisFactory, host_body_identity,
-    compile_ir, execute_host_calls, execute_ir, infer_ast, normalize_spec, synthesize)
+    compile_ir, execute_host_calls, execute_ir, execute_ir_async, infer_ast, normalize_spec, synthesize)
 from imaginery.store import ProjectStore, digest
 from imaginery.service import StudioService
 
@@ -299,4 +299,87 @@ def test_missing_provider_is_synthesized_then_qualified_before_task_normal_use(t
         assert done['status']=='completed',done
         assert done['results']['convert']['output']['value']==pytest.approx(float(Decimal('.27')/Decimal('8.3')))
         assert done['results']['convert']['receipt']['process_exit_code']==0
+    finally:service.manager.close()
+
+
+def test_generic_conditional_is_synthesized_and_executes_only_selected_branch():
+    spec={'id':'arithmetic.absolute','inputs':{'x':descriptor({},-20,20)},'output':{'kind':'scalar'},
+          'grammar':{'operations':['neg','select_lt'],'constants':['zero']},
+          'limits':{'max_nodes':8,'max_candidates':100000}}
+    training=[{'input':{'x':x},'expected':float(Decimal(str(x)).copy_abs())} for x in (-3.2,5.1,0)]
+    result=synthesize(spec,training)
+    assert result['status']=='candidate',result
+    assert any(i['op']=='select_lt' for i in result['ir']['instructions'])
+    for x in (-17.37,8.44,.005,0):
+        actual=execute_ir(result['ir'],{'x':x})
+        assert actual['value']==float(Decimal(str(x)).copy_abs())
+        assert actual['branches_executed']>=1 and actual['instructions_executed']<len(result['ir']['instructions'])
+
+
+def test_conditional_and_async_native_host_call_share_one_checked_ir():
+    spec={'id':'native.conditional_length','inputs':{'x':descriptor({},-10,10),
+                'v':descriptor({},-20,20,vector=True)},'output':{'kind':'scalar'},
+          'grammar':{'operations':['select_lt','norm'],'constants':['zero']},'limits':{'max_nodes':10}}
+    terminal=lambda name:{'op':'input','name':name};zero={'op':'constant','name':'zero'}
+    body={'op':'select_lt','args':[terminal('x'),zero,zero,{'op':'norm','args':[terminal('v')]}]}
+    ir=compile_ir(body,spec)
+    skipped=execute_ir(ir,{'x':-1,'v':[3,4,12]})
+    assert skipped['value']==0 and skipped['host_calls_executed']==0 and not skipped['host_receipts']
+    actual=asyncio.run(execute_ir_async(ir,{'x':1,'v':[3,4,12]}))
+    assert actual['value']==13 and actual['host_calls_executed']==1
+    assert actual['host_receipts'][0]['operation']=='vector.norm'
+    assert actual['host_receipts'][0]['implementation_identity'] and actual['host_receipts'][0]['completed']
+    assert actual['host_receipts'][0]['output_sha256']==digest(13.0)
+    altered=copy.deepcopy(ir);call=next(i for i in altered['instructions'] if i['op']=='host_call')
+    call['host_operation']='arbitrary.write';altered['program_sha256']=digest({k:v for k,v in altered.items() if k!='program_sha256'})
+    with pytest.raises(ValueError,match='unadmitted native host body'):execute_ir(altered,{'x':1,'v':[3,4,12]})
+
+
+def test_actual_nested_branch_and_host_call_budgets_reject_excess():
+    terminal=lambda name:{'op':'input','name':name};zero={'op':'constant','name':'zero'}
+    branch={'op':'select_lt','args':[terminal('x'),zero,{'op':'neg','args':[terminal('x')]},terminal('x')]}
+    nested={'op':'select_lt','args':[terminal('x'),zero,branch,terminal('x')]}
+    spec={'id':'arithmetic.nested','inputs':{'x':descriptor({},-10,10)},'output':{'kind':'scalar'},
+          'grammar':{'operations':['select_lt','neg'],'constants':['zero']},'limits':{'max_nodes':13}}
+    ir=compile_ir(nested,spec)
+    for budget in ({'max_branches':1},{'max_branch_depth':1}):
+        with pytest.raises(BudgetError,match='branch'):execute_ir(ir,{'x':-2},limits=budget)
+    assert execute_ir(ir,{'x':2},limits={'max_branches':1,'max_branch_depth':1})['value']==2
+    call={'op':'norm','args':[terminal('v')]}
+    host_spec={'id':'native.twice','inputs':{'v':descriptor({},-20,20,vector=True)},'output':{'kind':'scalar'},
+               'grammar':{'operations':['add','norm'],'constants':[]},'limits':{'max_nodes':5}}
+    host_ir=compile_ir({'op':'add','args':[call,call]},host_spec)
+    with pytest.raises(BudgetError,match='host-call fuel'):
+        execute_ir(host_ir,{'v':[3,4,12]},limits={'max_host_calls':1})
+    assert execute_ir(host_ir,{'v':[3,4,12]})['value']==26
+
+
+def test_synthesized_branch_native_body_sealed_then_heldout_and_normal_subprocess(tmp_path):
+    spec={'id':'measurement.bounded_length','inputs':{
+              'reading':descriptor({'length':1},-30,30,vector=True,frame='world'),
+              'ceiling':descriptor({'length':1},.01,60)},
+          'output':{'kind':'scalar','dimensions':{'length':1}},
+          'grammar':{'operations':['norm','select_lt'],'constants':[]},
+          'limits':{'max_nodes':7,'max_candidates':150000,'max_seconds':30}}
+    def sample(vector,ceiling):
+        squared=sum(Decimal(str(value))*Decimal(str(value)) for value in vector)
+        length=squared.sqrt()
+        return {'input':{'reading':vector,'ceiling':ceiling},'expected':float(min(length,Decimal(str(ceiling))))}
+    training=[sample([3,4,0],7),sample([2,3,6],4),sample([0,0,0],1)]
+    withheld=[sample([2.3,-7.1,4.9],20),sample([-14.7,1.8,-5.2],2.7),sample([.001,.002,.003],.01)]
+    service=StudioService(ProjectStore.create(tmp_path/'native-conditional'))
+    try:
+        candidate=service.call('factory.synthesize',{'spec':spec,'training_cases':training,'validation_commitment':digest(withheld)})
+        assert candidate['status']=='candidate',candidate
+        assert candidate['statistics']['native_host_training_calls']>0
+        ops={i['op'] for i in candidate['ir']['instructions']}
+        assert {'select_lt','host_call'}<=ops
+        qualified=service.call('factory.synthesis_qualify',{'candidate_id':candidate['candidate_id'],'validation_cases':withheld})
+        assert qualified['status']=='passed'
+        for case in (sample([5,0,12],15),sample([4.1,-5.7,9.3],3.7)):
+            actual=service.call('factory.synthesis_invoke',{'candidate_id':candidate['candidate_id'],'input':case['input']})
+            assert actual['output']['value']==pytest.approx(case['expected'])
+            assert actual['output']['branches_executed'] and actual['output']['host_receipts']
+            assert actual['receipt']['process_exit_code']==0 and actual['receipt']['reuse_kind']=='independent_normal_route'
+        assert actual['provider_state']=='QUALIFIED_NORMAL_REUSE'
     finally:service.manager.close()

@@ -1,0 +1,147 @@
+{
+  "schema": "imaginery.luxcore-alpha-oracle-audit.v1",
+  "classification": "The exact-one endpoint assertion is not an oracle for pinned native float32 ALPHA output.",
+  "upstream": {
+    "repository": "LuxCoreRender/LuxCore",
+    "package": "pyluxcore",
+    "version": "2.11.2",
+    "tag": "wheels-v2.11.2",
+    "commit": "b872186d2fe995a762f73708c606847eed55843e",
+    "sources": [
+      {
+        "title": "Weighted pixel normalization",
+        "symbol": "GenericFrameBuffer::GetWeightedPixel",
+        "url": "https://github.com/LuxCoreRender/LuxCore/blob/wheels-v2.11.2/include/slg/film/framebuffer.h",
+        "git_blob_sha1": "19a54bc191c33307ac9042980798a0a7268a499c",
+        "finding": "The float reciprocal is stored before multiplying the accumulated numerator."
+      },
+      {
+        "title": "Native ALPHA output and file writer",
+        "symbol": "Film::GetOutput<float> / Film::Output",
+        "url": "https://github.com/LuxCoreRender/LuxCore/blob/wheels-v2.11.2/src/slg/film/filmoutput.cpp",
+        "git_blob_sha1": "a457cac4038b97f2a290c3c42dcc66780fdc01b4",
+        "finding": "Both ALPHA paths use GetWeightedPixel; SaveOutput declares OIIO FLOAT storage and repeats a scalar channel as RGB."
+      },
+      {
+        "title": "Python bindings",
+        "symbol": "Film bindings",
+        "url": "https://github.com/LuxCoreRender/LuxCore/blob/wheels-v2.11.2/src/pyluxcore/pyluxcore.cpp",
+        "git_blob_sha1": "0979f727fea69cca8efc8e7a8b0cca6474df02ae",
+        "finding": "GetOutputFloat and SaveOutput are public; raw GetChannelFloat is not bound."
+      },
+      {
+        "title": "C++ raw channel API",
+        "symbol": "Film::GetChannel<float>",
+        "url": "https://github.com/LuxCoreRender/LuxCore/blob/wheels-v2.11.2/include/luxcore/luxcore.h",
+        "git_blob_sha1": "e08ded3712bf8f3a52f8de084443c05b0c4b4ecc",
+        "finding": "Raw unnormalized weighted channels exist in the C++ API."
+      },
+      {
+        "title": "Sample accumulation",
+        "symbol": "Film::AddSampleResultColor",
+        "url": "https://github.com/LuxCoreRender/LuxCore/blob/wheels-v2.11.2/src/slg/film/filmaddsample.cpp",
+        "git_blob_sha1": "c245e9b5257f1b42f8e221bcea87a6bf1749ef15",
+        "finding": "ALPHA accumulates its sample value and weight via the generic weighted buffer."
+      }
+    ]
+  },
+  "observed_failure": {
+    "platform": "Windows",
+    "test": "test_native_rgba_coverage_preserves_black_geometry_and_aov_layout[luxcore-False]",
+    "report": "/workspace/scratch/ec6ef353ed9e/windows_02/build/v050-validation/all-tests.xml",
+    "actual_max": 0.9999999403953552,
+    "actual_max_float32_bits": "0x3f7fffff",
+    "previous_assertion": "alpha.max() == 1"
+  },
+  "reasoning": {
+    "opaque_pixel": "For fully opaque samples, the accumulated numerator equals its accumulated weight.",
+    "native_operations": "Compute float32 reciprocal of the weight, then float32 product with numerator.",
+    "assumptions": "Finite positive normal float32 weight and normal reciprocal; round to nearest, ties to even.",
+    "rounding_set": "The first rounding puts the exact product within [1-u, 1+u], where u is half the spacing above float32 one. The lower bound is the preceding float32 value. The upper bound is the midpoint above one and rounds to the even significand of one. Therefore the only endpoint encodings are 0x3f7fffff and 0x3f800000.",
+    "counterexample": {
+      "numerator": 41,
+      "weight": 41,
+      "real_ratio": 1,
+      "float32_reciprocal_product": 0.9999999403953552,
+      "bits": "0x3f7fffff"
+    },
+    "threshold_policy": "No empirically selected epsilon is introduced. The assertion uses the two encodings derived from the pinned operation."
+  },
+  "product": {
+    "raw_alpha": "Preserved unchanged from GetOutputFloat(ALPHA); no clamping, endpoint snapping or reconstructed division.",
+    "additional_witness": "native-alpha.exr is written directly by Film.SaveOutput(ALPHA), before any application EXR or display transformation."
+  },
+  "verification_contract": [
+    "Parse actual EXR channel headers and require FLOAT=2 for both native and adapter files; decoder output dtype alone is insufficient.",
+    "Require every adapter float32 bit to equal all three channels of the separate native SaveOutput file.",
+    "Require transparent zero and full-coverage endpoint in the derived set.",
+    "Require PNG alpha zero and 255 and at least one real antialiased code from 1 through 254.",
+    "Retain the original PNG encoding, black RGB, AOV and linear unpremultiplication assertions.",
+    "Negative controls reject snapping even one ULP, changing a fractional sample, and eliminating encoded fractional coverage."
+  ],
+  "exr_specification": "https://openexr.com/en/latest/OpenEXRFileLayout.html",
+  "native_binding_assessment": "The pinned Python API has no raw weighted ALPHA getter, and the inspected Linux wheel exposes no GetChannelFloat dynamic symbol. A high-precision raw ratio would require a proper rebuilt binding with matching C++ ABI; it cannot be recovered generically from normalized output. It is not required by the existing unmodified-native-float32 product contract.",
+  "validation": {
+    "linux_junit": "evidence/resume_v050/luxcore-alpha-oracle-linux.xml",
+    "tests_passed": 9,
+    "tests_failed": 0,
+    "windows_updated_checkpoint": "pending actual CI execution",
+    "linux_native_witness": {
+      "native_api": "Film.SaveOutput(ALPHA)",
+      "native_exr_channel_types": {
+        "B": 2,
+        "G": 2,
+        "R": 2
+      },
+      "adapter_exr_channel_types": {
+        "A": 2
+      },
+      "native_file_sha256": "e03d7e6fdd07df0e3b1c1cdaa5f9602ed697524b7801a139222ad769fedab279",
+      "adapter_file_sha256": "d8f9e1ef7bbaad3ee2d0c4977d14fc90654d01fe70e734f67407c6800e369b90",
+      "coverage_bits_equal": true,
+      "observed_max_float32_bits": "0x3f800000",
+      "accepted_full_coverage_float32_bits": [
+        "0x3f7fffff",
+        "0x3f800000"
+      ]
+    },
+    "retained_files": {
+      "native-alpha.exr": {
+        "path": "evidence/resume_v050/luxcore_alpha_readback_linux/native-alpha.exr",
+        "sha256": "e03d7e6fdd07df0e3b1c1cdaa5f9602ed697524b7801a139222ad769fedab279",
+        "bytes": 1089
+      },
+      "alpha.exr": {
+        "path": "evidence/resume_v050/luxcore_alpha_readback_linux/alpha.exr",
+        "sha256": "d8f9e1ef7bbaad3ee2d0c4977d14fc90654d01fe70e734f67407c6800e369b90",
+        "bytes": 3409
+      },
+      "frame.png": {
+        "path": "evidence/resume_v050/luxcore_alpha_readback_linux/frame.png",
+        "sha256": "072a636ab694d3c721ddae9cc421059b6cf9535265f03cb195e420ec53ac06b8",
+        "bytes": 331
+      },
+      "frame.json": {
+        "path": "evidence/resume_v050/luxcore_alpha_readback_linux/frame.json",
+        "sha256": "e44d33a036f6f1c692fedcaca36aa044c55b7b02f327e2608fd89811a0ca090f",
+        "bytes": 8731
+      },
+      "snapshot.json": {
+        "path": "evidence/resume_v050/luxcore_alpha_readback_linux/snapshot.json",
+        "sha256": "d49d0415ef2cb608d49ec44d71b33594a1b0c0e8bb7dbd5353d38c3171ed7aa6",
+        "bytes": 3141
+      },
+      "luxcore-render.properties": {
+        "path": "evidence/resume_v050/luxcore_alpha_readback_linux/luxcore-render.properties",
+        "sha256": "1b12505c27382c6221690012a1fa5f8cc9dd663db4702d71dbb634de1bc9ffd8",
+        "bytes": 1788
+      },
+      "luxcore-scene.properties": {
+        "path": "evidence/resume_v050/luxcore_alpha_readback_linux/luxcore-scene.properties",
+        "sha256": "5b2b9c17de786afaac6b8153c98e587eec2bb720c40cdef9dafeb0650205c0c1",
+        "bytes": 1032
+      }
+    },
+    "linux_native_extension_sha256": "78995b5003a9a2c201dd7031b204149132dddb954a558385cf59b96d9ef5a8c1"
+  }
+}

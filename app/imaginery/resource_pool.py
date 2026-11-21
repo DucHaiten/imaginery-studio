@@ -5,6 +5,7 @@ terminate a worker; it is not an operating-system hard allocation limit.
 """
 from __future__ import annotations
 import contextlib
+from contextvars import ContextVar
 import ctypes
 import getpass
 import json
@@ -21,6 +22,24 @@ from .store import atomic_json, digest
 
 KEYS=('cpu','ram_bytes','vram_bytes')
 SCHEDULER_SETTINGS={'threads','memory_budget_bytes','vram_budget_bytes','resource_timeout_seconds'}
+_RESOURCE_LINEAGE=ContextVar('imaginery_resource_lineage',default=None)
+
+
+def current_lineage():
+    record=_RESOURCE_LINEAGE.get()
+    return json.loads(json.dumps(record)) if record is not None else None
+
+
+@contextlib.contextmanager
+def resource_lineage(record):
+    """Propagate an owner-issued identity without accepting a caller-owned age."""
+    if record is not None:
+        if not isinstance(record,dict) or not isinstance(record.get('lineage_id'),str) or not record['lineage_id'] or not isinstance(record.get('owner_scope'),str) or not record['owner_scope']:
+            raise ValueError('Resource lineage context needs an issued identity and owner scope')
+        record=json.loads(json.dumps(record,allow_nan=False))
+    token=_RESOURCE_LINEAGE.set(record)
+    try:yield current_lineage()
+    finally:_RESOURCE_LINEAGE.reset(token)
 
 
 def _identity(pid):
@@ -190,7 +209,50 @@ class ResourcePool:
                 capacity['vram_bytes']=min(capacity['vram_bytes'],_integer(int(os.environ['IMAGINERY_VRAM_BUDGET_BYTES']),'VRAM budget'))
             atomic_json(self.path,state)
 
-    def acquire(self,resources=None,*,label='task',cancel=None,timeout=None,retained=None,on_evict_retained=None):
+    def new_lineage(self,owner_scope,work_id,*,parent_lineage=None):
+        """Issue a durable ready-work age; a real child inherits its parent's age."""
+        if not isinstance(owner_scope,str) or not owner_scope or not isinstance(work_id,str) or not work_id:
+            raise ValueError('Work lineage needs an owned task scope and work identity')
+        with exclusive_file_lock(self.lock):
+            state=self._read();lineages=state.setdefault('lineages',{})
+            parent=lineages.get(parent_lineage) if parent_lineage else None
+            if parent_lineage and (parent is None or parent['owner_scope']!=owner_scope):
+                raise ValueError('Split work must inherit an existing lineage in the same owner scope')
+            existing=next((key for key,row in lineages.items() if row['owner_scope']==owner_scope and row['work_id']==work_id),None)
+            if existing:
+                if lineages[existing].get('parent_lineage')!=parent_lineage:raise ValueError('One work identity cannot change its lineage parent')
+                return copy_lineage(existing,lineages[existing])
+            if len(lineages)>=100000:raise ValueError('Finite resource lineage history requires owner compaction before adding more work')
+            state['sequence']+=1;identity=uuid.uuid4().hex
+            row={'owner_scope':owner_scope,'work_id':work_id,'label':work_id,'parent_lineage':parent_lineage,
+                 'root_lineage':parent['root_lineage'] if parent else identity,
+                 'age_sequence':parent['age_sequence'] if parent else state['sequence'],
+                 'ready_at':parent['ready_at'] if parent else time.time(),'created_at':time.time()}
+            lineages[identity]=row;atomic_json(self.path,state)
+            return copy_lineage(identity,row)
+
+    def rename_lineage(self,lineage_id,owner_scope,label):
+        if not isinstance(label,str) or not label:raise ValueError('Work label must be nonempty text')
+        with exclusive_file_lock(self.lock):
+            state=self._read();row=state.get('lineages',{}).get(lineage_id)
+            if row is None or row['owner_scope']!=owner_scope:raise ValueError('Work lineage does not belong to this task scope')
+            row['label']=label
+            for ticket in state['queue']:
+                if ticket.get('lineage_id')==lineage_id:ticket['label']=label
+            atomic_json(self.path,state);return copy_lineage(lineage_id,row)
+
+    def split_lineage(self,lineage_id,owner_scope,work_ids):
+        if not isinstance(work_ids,list) or not 1<=len(work_ids)<=128 or not all(isinstance(x,str) and x for x in work_ids) or len(work_ids)!=len(set(work_ids)):
+            raise ValueError('A finite split needs one to 128 distinct child work identities')
+        return [self.new_lineage(owner_scope,work_id,parent_lineage=lineage_id) for work_id in work_ids]
+
+    def acquire(self,resources=None,*,label='task',cancel=None,timeout=None,retained=None,on_evict_retained=None,
+                lineage_id=None,lineage_scope=None):
+        if lineage_id is None:
+            inherited=current_lineage()
+            if inherited is not None:lineage_id=inherited['lineage_id'];lineage_scope=inherited['owner_scope']
+        if lineage_id is not None and (not isinstance(lineage_id,str) or not lineage_id):
+            raise ValueError('Resource lineage identity must be nonempty text')
         supplied=resources or {};resources={key:_integer(supplied.get(key,0),key) for key in KEYS}
         group=supplied.get('gpu_group')
         if group is not None:resources['gpu_group']=str(group)
@@ -209,8 +271,15 @@ class ResourcePool:
                 if retained.pool.root!=self.root or not row or row['owner_pid']!=owner or row['owner_identity']!=identity or row['state']!='idle':
                     raise ValueError('Retained memory is not an idle lease owned by this process')
             state['sequence']+=1;sequence=state['sequence']
+            lineage=state.get('lineages',{}).get(lineage_id) if lineage_id else None
+            if lineage_id and (lineage is None or lineage['owner_scope']!=lineage_scope):
+                raise ValueError('Resource work has no admitted lineage in the claimed owner scope')
             state['queue'].append({'ticket':ticket,'sequence':sequence,'owner_pid':owner,'owner_identity':identity,
-                'resources':resources,'lease_id':lease_id,'label':label});atomic_json(self.path,state)
+                'resources':resources,'lease_id':lease_id,'label':label,'lineage_id':lineage_id,
+                'lineage_age_sequence':lineage['age_sequence'] if lineage else sequence,
+                'lineage_root':lineage['root_lineage'] if lineage else None})
+            state['queue'].sort(key=lambda row:(row.get('lineage_age_sequence',row['sequence']),row['sequence']))
+            atomic_json(self.path,state)
         try:
             while True:
                 if cancel and cancel():raise InterruptedError('Resource admission cancelled')
@@ -231,7 +300,9 @@ class ResourcePool:
                         state['queue'].pop(0)
                         binding={key:cached[key] for key in ('measured_pid','worker_identity','owns_process_group','peak_rss_bytes') if cached and key in cached}
                         state['leases'][lease_id]={'owner_pid':owner,'owner_identity':identity,'resources':resources,'label':label,
-                            'state':'active','admitted_at':time.time(),'wait_seconds':time.monotonic()-start,'sequence':sequence,**binding}
+                            'state':'active','admitted_at':time.time(),'wait_seconds':time.monotonic()-start,'sequence':sequence,
+                            'lineage_id':lineage_id,'lineage_age_sequence':lineage['age_sequence'] if lineage else sequence,
+                            'lineage_root':lineage['root_lineage'] if lineage else None,**binding}
                         atomic_json(self.path,state);return ResourceLease(self,lease_id)
                     if first and not fits:
                         for lid,row in state['leases'].items():
@@ -246,6 +317,10 @@ class ResourcePool:
         finally:
             with exclusive_file_lock(self.lock):
                 state=self._read();state['queue']=[row for row in state['queue'] if row['ticket']!=ticket];atomic_json(self.path,state)
+
+
+def copy_lineage(identity,row):
+    return {'lineage_id':identity,**json.loads(json.dumps(row))}
 
 
 class ResourceLease:

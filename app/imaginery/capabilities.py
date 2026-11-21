@@ -177,10 +177,15 @@ class ToolFactory:
         atomic_json(run/'input.json',arguments)
         command=[sys.executable,'-m','imaginery.factory_worker',str(path),str(run/'input.json'),str(run/'output.json')]
         env=dict(os.environ);env['PYTHONPATH']=os.pathsep.join(str(x) for x in sys.path if x)
-        from .resource_pool import admitted,resident_bytes
+        from .resource_pool import admitted,resident_bytes,ResourcePool,current_lineage
         from .process_utils import process_group_options,terminate_process_tree
         started=time.perf_counter();peak=0;timeout=float(timeout)
-        with admitted(resources or {'cpu':1,'ram_bytes':256000000},label='factory:'+path.stem,cancel=cancel) as lease:
+        lineage=current_lineage()
+        if lineage is None:
+            scope='factory:'+digest([self.store.source['id'],str(self.store.project_dir)])
+            lineage=ResourcePool().new_lineage(scope,run.name)
+        with admitted(resources or {'cpu':1,'ram_bytes':256000000},label='factory:'+path.stem,cancel=cancel,
+                      lineage_id=lineage['lineage_id'],lineage_scope=lineage['owner_scope']) as lease:
             allocation=lease.record();env['OMP_NUM_THREADS']=str(max(1,allocation['resources']['cpu']));env['OPENBLAS_NUM_THREADS']=env['OMP_NUM_THREADS']
             process=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env,cwd=run,**process_group_options())
             try:
@@ -471,7 +476,12 @@ class TaskDriver:
                 item['status']='cancelled' if isinstance(exc,InterruptedError) else 'failed';item['publication_error']=str(exc)
                 p['status']='cancelled' if item['status']=='cancelled' else 'needs_repair'
 
-    def _execute(self,step,args,provider,cancel):
+    def _execute(self,step,args,provider,cancel,lineage=None):
+        from .resource_pool import resource_lineage
+        with resource_lineage(lineage):
+            return self._execute_owned(step,args,provider,cancel)
+
+    def _execute_owned(self,step,args,provider,cancel):
         binding=step.get('semantic_binding')
         if binding and binding.get('implementation_hash')!=provider.get('implementation_hash'):
             raise ValueError('The selected semantic provider body changed before dispatch')
@@ -542,6 +552,13 @@ class TaskDriver:
                             p['status']='requires_replanning';break
                     eligible=[s for s in p['steps'] if p['items'][s['id']]['status'] in {'pending','requires_implementation'} and all(p['items'][d]['status'] in {'completed','produced_pending_delivery','produced_unqualified'} for d in s.get('depends_on',[]))]
                     eligible.sort(key=lambda s:(p['items'][s['id']]['created_at'],s['id']));batch=[]
+                    from .resource_pool import ResourcePool
+                    pool=ResourcePool();scope='task:'+digest([p['project_id'],str(self.store.project_dir),tid])
+                    # Age belongs to dependency-ready work, including a missing
+                    # producer. Retrying or renaming a label does not issue a
+                    # younger ticket while the same pool retains its lineage.
+                    for step in eligible:
+                        p['items'][step['id']]['resource_lineage']=pool.new_lineage(scope,step['id'])
                     for step in eligible:
                         item=p['items'][step['id']];need={'operation':step['operation'],**step.get('need',{})};resolution=self.registry.resolve(need);item['resolution']=resolution;provider=resolution['provider']
                         if not provider and step.get('synthesis'):
@@ -567,7 +584,7 @@ class TaskDriver:
                         if not parallel or len(batch)>=workers or limit is not None and count+len(batch)>=limit:break
                     atomic_json(path,p)
                     if not batch:break
-                    futures={executor.submit(self._execute,step,args,provider,cancel):(step,args,provider,basis,time.perf_counter()) for step,args,provider,basis,_ in batch}
+                    futures={executor.submit(self._execute,step,args,provider,cancel,p['items'][step['id']]['resource_lineage']):(step,args,provider,basis,time.perf_counter()) for step,args,provider,basis,_ in batch}
                     for future in as_completed(futures):
                         step,args,provider,basis,t=futures[future];item=p['items'][step['id']];attempt={'input_basis':basis,'args_hash':digest(args),'started_at':item['started_at'],'finished_at':time.time(),'elapsed_seconds':time.perf_counter()-t,'generation':p['generation']}
                         try:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,6 +19,8 @@ def main():
     parser.add_argument('--root',required=True,type=Path)
     parser.add_argument('--output',required=True,type=Path)
     parser.add_argument('--source-commit')
+    parser.add_argument('--source-overlays',type=Path,
+                        help='Explicit input deltas from a base commit; such a run cannot qualify a release')
     args=parser.parse_args();root=args.root.resolve();out=args.output.resolve()
     if out.exists():raise FileExistsError('Use a new validation directory')
     out.mkdir(parents=True)
@@ -64,6 +67,24 @@ def main():
                'raise SystemExit(result)')
     try:
         from package_v050 import verify_runtime, qualification_identity
+        from verify_owned_native import verify_owned_native
+        if args.source_overlays:
+            overlay=json.loads(args.source_overlays.read_text(encoding='utf-8'))
+            if overlay.get('base_commit')!=args.source_commit:
+                raise RuntimeError('Source overlay base differs from the declared source commit')
+            for entry in overlay['files']:
+                path=(root/entry['path']).resolve()
+                if (not path.is_relative_to(root) or not path.is_file()
+                        or hashlib.sha256(path.read_bytes()).hexdigest()!=entry['sha256']):
+                    raise RuntimeError('Source overlay bytes differ from their declared identity: '+entry['path'])
+            report['source_overlays']=overlay
+            report['source_commit_role']='base_with_declared_overlays'
+        else:
+            report['source_commit_role']='exact_source'
+        # A tracked receipt without its compiled library is not a native
+        # stage. Fail before expensive model/render work, without rebuilding
+        # or mutating any payload while its qualification is in progress.
+        report['owned_native_before']=verify_owned_native(root)
         report['runtime_before']=verify_runtime(root)
         report['identity_before']=qualification_identity(root)
         execute([python,'-I','-B','-X','utf8',root/'tools/verify_runtime_v050.py','--root',root,'--output',out/'native-model-media'],
@@ -74,11 +95,12 @@ def main():
             # Cold, warm, warm, cold, cold retain the existing Windows release gate.
             cache=out/('kernel-cache-shared' if index<3 else label+'-kernel-cache')
             execute([python,'-I','-B','-X','utf8','-c',bootstrap,root,
-                     *[str(root/'tests'/name) for name in targeted],'-q','--junitxml='+str(out/(label+'.xml'))],
+                     *[str(root/'tests'/name) for name in targeted],'-vv','--junitxml='+str(out/(label+'.xml'))],
                     label,{'DRJIT_CACHE_DIR':str(cache)})
         execute([python,'-I','-B','-X','utf8','-c',bootstrap,root,root/'tests','-q',
                  '--junitxml='+str(out/'all-tests.xml')],'all-tests',{'DRJIT_CACHE_DIR':str(out/'all-tests-kernel-cache')},timeout=3600)
         report['runtime_after']=verify_runtime(root)
+        report['owned_native_after']=verify_owned_native(root)
         report['identity_after']=qualification_identity(root)
         if report['identity_after'] != report['identity_before']:
             raise RuntimeError('Application inputs changed while qualification was running')
