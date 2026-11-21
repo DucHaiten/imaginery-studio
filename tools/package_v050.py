@@ -210,6 +210,12 @@ def package(root, output, source_commit, validation=None, part_bytes=1_500_000_0
     if native_evidence.is_dir() and native_evidence.resolve()!=(target/'native-model-media').resolve():
         shutil.copytree(native_evidence,target/'native-model-media',dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns('__pycache__','*kernel-cache*','.pytest_cache'))
+    ui_evidence=validation.parent/'ui'
+    if ui_evidence.is_dir():
+        for source in sorted(ui_evidence.iterdir()):
+            if source.is_file() and source.suffix.lower() in {'.json','.xml','.png','.jpg','.exr'}:
+                destination=target/'ui'/source.name;destination.parent.mkdir(parents=True,exist_ok=True)
+                if source.resolve()!=destination.resolve():shutil.copy2(source,destination)
     platform_name = 'Windows_x64' if (root/'runtime/cpython/python.exe').is_file() else 'Linux_x86_64'
     entries = inventory(root, {'FULL_PACKAGE_MANIFEST_v050.json'})
     manifest = {'schema':'imaginery.full-package.v1','version':'0.5.0','kind':'complete-application-and-runtime',

@@ -24,7 +24,8 @@ def main():
     python=root/('runtime/cpython/python.exe' if sys.platform=='win32' else 'runtime/cpython/bin/python3.12')
     env=dict(os.environ,IMAGINERY_ROOT=str(root),PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',
              QT_QPA_PLATFORM='offscreen',IMAGINERY_RENDER_THREADS='2',HF_HUB_OFFLINE='1',
-             TRANSFORMERS_OFFLINE='1',HF_DATASETS_OFFLINE='1',PYTHONUNBUFFERED='1')
+             TRANSFORMERS_OFFLINE='1',HF_DATASETS_OFFLINE='1',PYTHONUNBUFFERED='1',
+             IMAGINERY_UI_EVIDENCE=str(out/'ui'))
     for name in ('PYTHONPATH','PYTHONHOME','VIRTUAL_ENV'):env.pop(name,None)
     if sys.platform.startswith('linux'):
         env['LD_LIBRARY_PATH']=str(root/'runtime/lib')+os.pathsep+str(root/'runtime/cpython/lib')
