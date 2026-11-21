@@ -270,6 +270,7 @@ def normalize_spec(spec):
             raise ValueError('Only public owned inputs may be search terminals')
         _interval(descriptor,value_type(descriptor))
     output=value_type(spec.get('output',{}))
+    if 'domain' in spec.get('output',{}):_interval(spec['output'],output)
     grammar=spec.setdefault('grammar',{})
     operations=grammar.setdefault('operations',['add','sub','mul','div'])
     if not isinstance(operations,list) or not operations or len(set(operations))!=len(operations) or any(x not in ARITIES for x in operations):
@@ -364,8 +365,12 @@ def compile_ir(ast,spec):
         index=len(instructions);instructions.append(instruction);return index
     output=lower(ast)
     if len(instructions)>spec['limits']['max_nodes']:raise BudgetError('AST exceeds admitted node budget')
-    typ,_,deps=infer_ast(ast,spec)
+    typ,bounds,deps=infer_ast(ast,spec)
     if typ != value_type(spec['output']):raise DomainError('AST output type does not fulfill ToolSpec')
+    if 'domain' in spec['output']:
+        target_bounds=_interval(spec['output'],typ)
+        if any(lo<admitted_lo or hi>admitted_hi for (lo,hi),(admitted_lo,admitted_hi) in zip(bounds,target_bounds)):
+            raise DomainError('AST output domain exceeds the declared ToolSpec output contract')
     if not set(spec['required_inputs']) <= deps:raise DomainError('AST omits a required public dependency')
     result={'schema':IR_SCHEMA,'instructions':instructions,'output':output,'spec':spec,
             'effect_set':[],'dependency_set':sorted(deps),'spec_sha256':digest(spec)}
@@ -602,6 +607,7 @@ def synthesize(spec,training_cases,*,cancel=None):
     tolerance=spec.get('tolerance',{});absolute=_finite(tolerance.get('absolute',1e-9));relative=_finite(tolerance.get('relative',1e-9))
     if absolute<0 or relative<0:raise ValueError('Output tolerance must be nonnegative')
     target=value_type(spec['output']);required=set(spec['required_inputs'])
+    output_bounds=_interval(spec['output'],target) if 'domain' in spec['output'] else None
     by_size={};seen=set();stats={'generated':0,'type_rejected':0,'domain_rejected':0,'duplicate_syntax':0,
                                'evaluated':0,'output_signature_pruning':False,'rejected_candidates':[]}
     stats['native_host_training_calls']=0
@@ -616,6 +622,8 @@ def synthesize(spec,training_cases,*,cancel=None):
         seen.add(canonical);node=CandidateNode(ast,typ,bounds,deps,size,tuple(values),canonical)
         by_size.setdefault(size,[]).append(node);stats['evaluated']+=1
         if typ==target and required<=deps:
+            if output_bounds and any(lo<allowed_lo or hi>allowed_hi for (lo,hi),(allowed_lo,allowed_hi) in zip(bounds,output_bounds)):
+                stats['domain_rejected']+=1;return None
             errors=[i for i,(value,case) in enumerate(zip(values,training_cases)) if not _matches(value,case['expected'],absolute,relative)]
             if not errors:return node
             if len(rejected)<64:rejected.append({'ast_sha256':digest(ast),'size':size,'failed_public_case_indices':errors})
@@ -786,6 +794,9 @@ class SynthesisFactory:
                 'units':'mixed','frame':spec['output'].get('frame','none'),'domain':'typed_arithmetic',
                 'synthesis_candidate':record['candidate_id'],'typed_spec':spec,
                 'synthesis_seal':seal,'resources':{'cpu':1,'ram_bytes':256000000}}
+            if spec.get('semantic_signature') is not None:
+                provider_spec['semantic_signature']=copy.deepcopy(spec['semantic_signature'])
+                provider_spec['pure']=True;provider_spec['effects']=[]
             build={'spec':provider_spec,'code':code,'qualification_cases':qualification}
             if request.get('expected_hash'):build['expected_hash']=request['expected_hash']
             result['factory']=ToolFactory(self.store).build(build)

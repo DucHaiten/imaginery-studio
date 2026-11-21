@@ -15,6 +15,9 @@ import time
 
 
 def main():
+    # Bind sibling verification helpers explicitly even when the bundled
+    # interpreter is launched with -I and omits the script directory.
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root',required=True,type=Path)
     parser.add_argument('--output',required=True,type=Path)
@@ -28,6 +31,7 @@ def main():
     env=dict(os.environ,IMAGINERY_ROOT=str(root),PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',
              QT_QPA_PLATFORM='offscreen',IMAGINERY_RENDER_THREADS='2',HF_HUB_OFFLINE='1',
              TRANSFORMERS_OFFLINE='1',HF_DATASETS_OFFLINE='1',PYTHONUNBUFFERED='1',
+             ORT_DISABLE_TELEMETRY='1',
              IMAGINERY_UI_EVIDENCE=str(out/'ui'))
     for name in ('PYTHONPATH','PYTHONHOME','VIRTUAL_ENV'):env.pop(name,None)
     if sys.platform.startswith('linux'):

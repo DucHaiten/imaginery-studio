@@ -36,7 +36,7 @@ def normal_witnesses(folder):
     configure_runtime(ROOT)
     from imaginery.service import StudioService
     from imaginery.store import ProjectStore,digest
-    modules=['synthesis.py','capability_planner.py','capabilities.py','service.py','extension_routes.py']
+    modules=sorted(str(path.relative_to(ROOT/'app'/'imaginery')) for path in (ROOT/'app'/'imaginery').rglob('*.py'))
     before={name:sha(ROOT/'app'/'imaginery'/name) for name in modules}
     rng=random.SystemRandom();projects=[]
     velocity={'kind':'vector','size':3,'dimensions':{'length':1,'time':-1},
@@ -81,12 +81,42 @@ def normal_witnesses(folder):
             projects.append({'project':str(project),'public_training':training,'independent_withheld':withheld,
                              'candidate':candidate,'qualification':qualification,'normal_uses':uses})
         finally:service.manager.close()
+    native_spec={'id':'scope.bounded_length','inputs':{
+        'reading':{'kind':'vector','size':3,'dimensions':{'length':1},'frame':'world','domain':{'min':-30,'max':30}},
+        'ceiling':{'kind':'scalar','dimensions':{'length':1},'domain':{'min':.01,'max':60}}},
+        'output':{'kind':'scalar','dimensions':{'length':1}},
+        'grammar':{'operations':['norm','select_lt'],'constants':[]},
+        'limits':{'max_nodes':7,'max_candidates':150000,'max_seconds':30}}
+    def vector():return [round(rng.uniform(-20,20),6) for _ in range(3)]
+    def observed_norm(reading,ceiling):
+        length=sum(Decimal(str(value))*Decimal(str(value)) for value in reading).sqrt()
+        return {'input':{'reading':reading,'ceiling':ceiling},'expected':float(min(length,Decimal(str(ceiling))))}
+    # Public examples cover both branches and zero. Withheld samples remain
+    # separate and are never used to select or revise the candidate grammar.
+    training=[observed_norm(vector(),55),observed_norm([rng.uniform(4,12) for _ in range(3)],1),observed_norm([0,0,0],.5)]
+    withheld=[observed_norm(vector(),round(rng.uniform(.01,60),6)) for _ in range(5)]
+    project=folder/'project-native-conditional';service=StudioService(ProjectStore.create(project))
+    try:
+        candidate=service.call('factory.synthesize',{'spec':native_spec,'training_cases':training,'validation_commitment':digest(withheld)})
+        if candidate['status']!='candidate':raise RuntimeError('Conditional native grammar did not produce a candidate')
+        qualification=service.call('factory.synthesis_qualify',{'candidate_id':candidate['candidate_id'],'validation_cases':withheld})
+        if qualification['status']!='passed':raise RuntimeError('Independent conditional native validation failed')
+        uses=[]
+        for case in [observed_norm(vector(),50),observed_norm(vector(),.8)]:
+            actual=service.call('factory.synthesis_invoke',{'candidate_id':candidate['candidate_id'],'input':case['input']})
+            if abs(actual['output']['value']-case['expected'])>max(.000000001,abs(case['expected'])*.000000001):raise RuntimeError('Native conditional consumer disagrees with Decimal square-root oracle')
+            if not actual['output']['host_receipts'] or not actual['output']['branches_executed'] or actual['receipt']['process_exit_code']!=0:raise RuntimeError('Actual branch/native host consumer trace is missing')
+            uses.append({**case,'observed':actual})
+        projects.append({'project':str(project),'oracle':'independent Decimal square-root and cap comparison',
+                         'public_training':training,'independent_withheld':withheld,'candidate':candidate,
+                         'qualification':qualification,'normal_uses':uses})
+    finally:service.manager.close()
     after={name:sha(ROOT/'app'/'imaginery'/name) for name in modules}
     receipt={'schema':'imaginery.scope-runtime-witness/1','status':'observed','identity_before':before,
              'identity_after':after,'identity_stable':before==after,'observed_ns':time.time_ns(),
-             'scope':'Finite pure arithmetic average force under explicit assumptions, two independent project requests and fresh normal subprocess consumers.',
+             'scope':'Finite average-force arithmetic in two independent projects, plus grammar-produced conditional/native norm in a third project; separate withheld oracles and fresh normal subprocess consumers.',
              'projects':projects,
-             'does_not_qualify':['arbitrary synthesis','branching IR','stateful/effectful generated calls','all C13 criteria','GPU','whole v0.5.0']}
+             'does_not_qualify':['arbitrary synthesis','stateful/effectful generated calls','arbitrary native adapters','all C13 criteria','GPU','whole v0.5.0']}
     path=folder/'runtime-witness.json';write(path,receipt)
     return {'path':str(path),'sha256':sha(path),'status':receipt['status'],'identity_stable':receipt['identity_stable'],
             'scope':receipt['scope'],'actual_projects':len(projects),'actual_normal_subprocess_uses':sum(len(p['normal_uses']) for p in projects)}
@@ -105,12 +135,16 @@ def main():
     if args.run_witnesses:
         witnesses.append(normal_witnesses(args.out.parent/('scope-runtime-'+uuid.uuid4().hex)))
     reviews={
-        'N-CO-KC13-SYNTH':('Implemented finite typed arithmetic search, separate sealed withheld validation and actual Factory subprocess reuse.',
-            'General branch/control-flow IR, synthesized stateful/effectful host composition, complete broader review and promotion obligations remain outside this finite proof.'),
+        'N-CO-KC13-SYNTH':('Implemented finite typed arithmetic and conditional grammar, lazy branch IR with checked branch/stack/fuel/allocation/output limits, actual pinned async native vector-norm host call, separate sealed withheld validation and actual Factory subprocess reuse.',
+            'General stateful/effectful synthesis and arbitrary host/native adapters remain outside this finite pure profile; the complete broader review and parent obligations still require their own proof.'),
         'N-CO-KC13-RESOLVE':('Implemented bounded typed composition with trivalent predicates, shared facts, uniform declared cost, real provider hashes and exact positive/EMPTY query membership.',
             'Only admitted complete typed signatures and finite contracts. Wider semantic interpretation and full original integration/parent closure are not individually qualified.'),
         'N-CO-KC14-DISCOVER':('Implemented structured spatial room-count discovery independent of provider availability, finite Horn joins and actual space/native access consumer.',
             'Unrestricted owner semantics, all SP/RT/ME planners and the complete source inquiry universe remain unqualified.'),
+        'N-CO-KC13-PROMOTE':('Authoritative capability SQLite WAL/FULL, atomic head/version/outbox commit, actual local activation receiver, process-crash/ACK-loss reconciliation and live subprocess version leases.',
+            'Whole scene-source atomicity, every native/GPU target activation and actual power-loss/storage substrate remain outside this local capability process-crash profile.'),
+        'N-CO-KC14-SCHEDULE':('Actual resource FIFO protected drain, owned ready-work lineage inherited through rename/split, and real subprocess capacity10/old8/young5 witnesses with measured resident buffers.',
+            'Broader target-domain native/GPU resource/effect retirement and full original task parent scope still require their exact receipts; a nonreleasing external owner remains an observed blocker.'),
         'N-RT-RT14-GPU':('GPU contract individually extracted; root is implementing and testing native D3D12 bodies.',
             'Exact actualCPU/native/gpu qualification is conjunctive. Software WARP or CPU evidence cannot establish physical GPU execution; every original kernel predicate remains required.'),
     }

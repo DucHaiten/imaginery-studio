@@ -192,6 +192,13 @@ def _windows_kernel_cache(root, application_root=None):
 
 
 def configure_runtime(root=None):
+    # The shipped ORT 1DS provider otherwise creates its uploader during import.
+    # Its pinned Privacy.md specifies this pre-initialization opt-out; the
+    # later disable_telemetry_events API alone cannot undo the initial event.
+    os.environ["ORT_DISABLE_TELEMETRY"] = "1"
+    ort = sys.modules.get("onnxruntime")
+    if ort is not None and hasattr(ort, "disable_telemetry_events"):
+        ort.disable_telemetry_events()
     root = Path(root or os.environ.get("IMAGINERY_ROOT") or Path(__file__).resolve().parents[2]).resolve()
     key = str(root)
     if key in _CONFIGURED:
@@ -271,3 +278,11 @@ def configure_runtime(root=None):
         _configure_windows_core(root)
     _CONFIGURED.add(key)
     return root
+
+
+def private_onnxruntime():
+    """Initialize the actual ORT provider with both supported privacy controls."""
+    configure_runtime()
+    import onnxruntime
+    onnxruntime.disable_telemetry_events()
+    return onnxruntime

@@ -40,6 +40,7 @@ def builtin_specs():
       'gpu':('gpu_deform','gpu-deformation',['deform','devices']),
       'capability':('capability_planner','typed-planning',['plan','revalidate']),
       'task':('capability_planner','goal-discovery',['discover','assess_goal']),
+      'diagnosis':('diagnosis','causal-diagnosis',['create','plan','execute','repair']),
       'space':('space_tools','space',['generate','from_floorplan','edit','validate']),
       'session':('session_modes','view-play',['mode','input','state','snapshot']),
     }

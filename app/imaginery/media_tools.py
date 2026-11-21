@@ -201,6 +201,8 @@ def audio(store,args):
 _VOICES={}
 
 def speech(store,args):
+    from .runtime_paths import private_onnxruntime
+    private_onnxruntime()
     from piper import PiperVoice
     from piper.config import SynthesisConfig
     import soundfile as sf

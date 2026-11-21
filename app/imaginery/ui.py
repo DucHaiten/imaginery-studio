@@ -46,6 +46,7 @@ BACKGROUND_COMMANDS = {
     'factory.synthesize', 'factory.synthesis_qualify', 'factory.synthesis_invoke',
     'gpu.deform', 'gpu.devices',
     'capability.plan', 'capability.revalidate', 'task.discover', 'task.assess_goal',
+    'diagnosis.create', 'diagnosis.plan', 'diagnosis.execute', 'diagnosis.repair',
     'reference.evaluate', 'reference.segment', 'reference.match',
     'depth.import', 'depth.estimate', 'reconstruction.triangulate',
     'reconstruction.visual_hull', 'reconstruction.from_images',

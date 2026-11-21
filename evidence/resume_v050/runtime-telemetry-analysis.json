@@ -1,0 +1,36 @@
+{
+  "status": "official_opt_out_applied_and_native_inference_passed",
+  "cause": "Bundled ONNX Runtime 1.32.0 1DS uploader is enabled by default and contains the observed Microsoft telemetry endpoint.",
+  "remedy": "ORT_DISABLE_TELEMETRY=1 before native import, then disable_telemetry_events() before depth and Piper sessions. This follows the installed provider Privacy.md; no network approval rule or destination whitelist changed.",
+  "native": {
+    "version": "1.32.0",
+    "build_info": "ORT Build Info: git-branch=HEAD, git-commit-id=fab30a4, fp8-kv-cache=1, build type=Release",
+    "preinit_opt_out": "1",
+    "api_disable_telemetry_events": true,
+    "depth_model_identity": "77a6999474e5df27286488ab69e6733930dbe97f5d21e838a79773986af39397",
+    "depth_output_sha256": "8572a7d7445ee3e1ba1c22cede35c50239c41417af68cf8f4182b459d3f94e17",
+    "speech_model_sha256": "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471",
+    "speech_samples": 38656,
+    "speech_sha256": "7aef2321841086d606b98cb5b0bc25b9226a9e858951a57ed4199211a4649468",
+    "privacy_document_sha256": "ea592b16d154ff2de759ba5210350c64593c378c1bbd0a2aa4ddef777edbf358"
+  },
+  "tests": {
+    "passed": 12,
+    "report": "evidence/resume_v050/runtime-telemetry-linux.xml"
+  },
+  "network_syscall_observation": {
+    "status": "unavailable",
+    "reason": "strace PTRACE_TRACEME is not permitted in this sandbox; no empty trace counted as evidence",
+    "report": "/workspace/scratch/ec6ef353ed9e/ort-telemetry-disabled-01/VERIFY.json"
+  },
+  "full_run_03_status": "interrupted by automatic approval review, no valid completion",
+  "file_sha256": {
+    "app/imaginery/runtime_paths.py": "0419405259bc4cf951b9613895fda27dded634a0b5d4fd865781968fcab6a10b",
+    "app/imaginery/reconstruction_depth.py": "2bf7056f2e4a5c8218e8314c8a0dc7e7980397898a07eeb8fdb09e0205044370",
+    "app/imaginery/media_tools.py": "c35c6e157d163c6f62e42ca3838694e913514263dc483fdb13bf5193612b3eab",
+    "tools/run_v050_checks.py": "a70fec32208fc23ee43cd9381ac6c63878071c06c9c17cabe0ff4999430db9bc",
+    "runtime/python/onnxruntime/Privacy.md": "ea592b16d154ff2de759ba5210350c64593c378c1bbd0a2aa4ddef777edbf358",
+    "runtime/python/onnxruntime/capi/onnxruntime_pybind11_state.cpython-312-x86_64-linux-gnu.so": "1ca3cb099256894edeedbce570fd7c2450608c1cdec5ca5bc56db4b8a240be53",
+    "runtime/python/onnxruntime/capi/libonnxruntime.so.1.32.0": "6c1585d1bbf45b0712ea4a21b705c5fcb4ba04ff2e30f1fbf81a49faf658638f"
+  }
+}

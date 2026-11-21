@@ -12,6 +12,7 @@ ERROR={'failed','validation_failed','error','interrupted'}
 CANDIDATE={'candidate','completed_stale','stale'}
 INCOMPLETE={'needs_repair','incomplete','partial','unknown','undetermined','fail','mismatch',
             'requires_implementation','requires_qualification','requires_replanning','requires_inquiry','wait_host_pull','budget','budget_exhausted',
+            'requires_probe','probe_selected','ambiguity_retained',
             'not_converged','ambiguous','unsolved','constrained','cancelled',
             'limit_constrained','contact_unresolved','invalid_evidence'}
 PENDING={'ready','queued','running','starting','compiling','rendering',

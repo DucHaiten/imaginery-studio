@@ -14,16 +14,23 @@ import itertools
 import json
 import math
 from pathlib import Path
+import re
 import time
 import uuid
 
 from .store import atomic_json, digest
 from .provenance import file_sha256
+from .file_lock import exclusive_file_lock
 
 SCHEMA='imaginery.semantic-composition/1'
 GOAL_SCHEMA='imaginery.required-goal/1'
 CONTRACT_FIELDS=('denotation','type','units','frame','clock','information','state','subject','port')
 ADMITTED_STATES={'BODY_IMPLEMENTED','SCOPED_ROUTABLE_PENDING_REUSE','QUALIFIED_NORMAL_REUSE'}
+SI_DIMENSIONS={
+    '1':{},'unitless':{},'m':{'length':1},'s':{'time':1},'kg':{'mass':1},
+    'A':{'current':1},'K':{'temperature':1},'mol':{'amount':1},'cd':{'luminosity':1},
+    'N':{'mass':1,'length':1,'time':-2},'Pa':{'mass':1,'length':-1,'time':-2},
+    'J':{'mass':1,'length':2,'time':-2},'W':{'mass':1,'length':2,'time':-3},'Hz':{'time':-1}}
 
 
 def _finite(value,name,minimum=0):
@@ -137,6 +144,78 @@ def _output_checks(path,contract):
     return checks
 
 
+def _si_dimensions(units):
+    """Parse only admitted SI symbols; no silent conversion of non-SI values."""
+    if not isinstance(units,str) or not units.strip():raise ValueError('Structured synthesis needs declared SI units')
+    units=units.strip()
+    if units in SI_DIMENSIONS:return copy.deepcopy(SI_DIMENSIONS[units])
+    parts=re.split(r'([*/])',units);result={};sign=1
+    for part in parts:
+        if part in {'*','/'}:sign=1 if part=='*' else -1;continue
+        match=re.fullmatch(r'(kg|mol|unitless|Hz|Pa|cd|m|s|A|K|N|J|W|1)(?:\^(-?[0-9]+))?',part.strip())
+        if not match:raise ValueError('Unit scale/conversion is not admitted by the finite SI compiler: '+units)
+        power=int(match.group(2) or 1)
+        if abs(power)>8:raise ValueError('Unit exponent exceeds the finite SI compiler profile')
+        for name,amount in SI_DIMENSIONS[match.group(1)].items():result[name]=result.get(name,0)+sign*power*amount
+    return {name:amount for name,amount in result.items() if amount}
+
+
+def compile_synthesis_need(goals,facts,need):
+    """Construct a ToolSpec from an owned typed need, without inventing an oracle.
+
+    The caller supplies public observations and a separate withheld split, not
+    source code or a solved expression. Input shape/units/frame/domain come from
+    the owned facts, and the output meaning comes from the original required
+    goal. No bound is inferred from a handful of example values.
+    """
+    allowed={'operation','goal_index','input_facts','public_examples','validation_cases','grammar','limits','assumptions','meaning'}
+    if not isinstance(need,dict) or set(need)-allowed:raise ValueError('Unknown structured synthesis need field')
+    index=need.get('goal_index',0)
+    if type(index) is not int or not 0<=index<len(goals):raise ValueError('Structured synthesis must bind an exact required goal')
+    goal=copy.deepcopy(goals[index]);operation=need.get('operation')
+    if not isinstance(operation,str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_.-]+',operation):raise ValueError('Structured need requires a stable operation identity')
+    by_id={fact['id']:fact for fact in facts};bindings=need.get('input_facts')
+    if not isinstance(bindings,dict) or not bindings:raise ValueError('Structured synthesis needs exact owned input fact bindings')
+    def descriptor(contract,*,input_value=False):
+        if any(key not in contract for key in CONTRACT_FIELDS) or _unbound(contract):raise ValueError('Structured synthesis semantics are incomplete')
+        if contract['state'] not in {'immutable','stateless','static'}:raise ValueError('Stateful synthesis requires a separately admitted state/effect profile')
+        if not isinstance(contract['information'],list) or 'public' not in contract['information']:
+            raise ValueError('Synthesis terminals require actual public information provenance')
+        if contract['type'] not in {'scalar','vector'}:raise ValueError('Structured arithmetic synthesis requires scalar or finite vector facts')
+        result={'kind':contract['type'],'dimensions':_si_dimensions(contract['units']),
+                'frame':None if contract['frame'] in {'none','scalar'} else contract['frame'],
+                'clock':None if contract['clock'] in {'none','static'} else contract['clock'],'information':'public'}
+        if contract['type']=='vector':result['size']=contract.get('size',3)
+        if input_value:
+            if not isinstance(contract.get('domain'),dict) or not {'min','max'}<=set(contract['domain']):
+                raise ValueError('Owned input is missing its bounded public domain; example extrema are not a domain proof')
+            result['domain']=copy.deepcopy(contract['domain'])
+        elif 'domain' in contract:result['domain']=copy.deepcopy(contract['domain'])
+        return result
+    inputs={};signature_inputs={};actual_bindings={}
+    for port,identity in bindings.items():
+        if not isinstance(port,str) or not port.isidentifier() or identity not in by_id:raise ValueError('Structured need references an unavailable input fact')
+        fact=by_id[identity];_validate_value(fact['value'],fact['contract'])
+        inputs[port]=descriptor(fact['contract'],input_value=True);signature_inputs[port]=copy.deepcopy(fact['contract'])
+        actual_bindings[port]=copy.deepcopy(fact['value'])
+    meaning=need.get('meaning','constant_mass_average_force' if goal['denotation'] in {'average_force','constant_mass_average_force'} else
+                     'instantaneous_force' if goal['denotation'] in {'instantaneous_force','instantaneous_net_force'} else 'typed_arithmetic')
+    spec={'id':operation,'meaning':meaning,'inputs':inputs,'output':descriptor(goal),'required_inputs':list(inputs),
+          'grammar':copy.deepcopy(need.get('grammar',{'operations':['add','sub','mul','div','neg','dot','norm','select_lt'],'constants':['zero','one']})),
+          'limits':copy.deepcopy(need.get('limits',{'max_nodes':9,'max_candidates':500000,'max_seconds':30})),
+          'assumptions':copy.deepcopy(need.get('assumptions',{})),
+          'semantic_signature':{'inputs':signature_inputs,'outputs':{'value':{'contract':goal,'path':'output.value'}},
+                                'effects':[],'cost':1,'cost_profile':'one declared tool invocation; not a measured latency optimum'}}
+    if not isinstance(need.get('public_examples'),list) or not isinstance(need.get('validation_cases'),list):
+        raise ValueError('Missing public constraints or independent validation observations remain required inquiry')
+    from .synthesis import normalize_spec
+    spec=normalize_spec(spec)
+    return {'request':{'spec':spec,'training_cases':copy.deepcopy(need['public_examples']),
+                       'validation_cases':copy.deepcopy(need['validation_cases'])},
+            'normal_input':actual_bindings,'goal_index':index,
+            'scope':'Automatically compiled finite typed need; physical assumptions and heldout adequacy remain explicit.'}
+
+
 class CapabilityPlanner:
     def __init__(self,store):self.store=store
 
@@ -182,7 +261,7 @@ class CapabilityPlanner:
         return {'definition':copy.deepcopy(need),'membership':members,'complete':True,
                 'empty':not members,'membership_sha256':digest(members)}
 
-    def plan(self,request):
+    def plan(self,request,*,_allow_synthesis=True):
         request=_owned(request);providers=self._providers();facts=request.get('facts',[]);goals=request.get('goals',[])
         if not isinstance(goals,list) or not goals or not all(isinstance(g,dict) for g in goals):raise ValueError('Semantic planning requires explicit typed goal contracts')
         if not isinstance(facts,list):raise ValueError('Owned facts must be a finite list')
@@ -317,6 +396,40 @@ class CapabilityPlanner:
                     'elapsed_seconds':time.monotonic()-started},'reason':'complete_plan' if winning else reason,
                 'scope':'Finite typed composition candidate. Every output and affected goal still requires actual normal-route qualification.',
                 'not_a_general_unsat_proof':not bool(winning)}
+        if not winning and _allow_synthesis and request.get('synthesis_needs'):
+            attempts=[];qualified=False
+            if not isinstance(request['synthesis_needs'],list):raise ValueError('Structured synthesis needs must be a finite list')
+            from .synthesis import SynthesisFactory
+            from .capabilities import CapabilityRegistry
+            for need in request['synthesis_needs']:
+                if not isinstance(need,dict):raise ValueError('A structured synthesis need must be an object')
+                index=need.get('goal_index',0)
+                if type(index) is int and 0<=index<len(goals) and goals[index] not in missing:continue
+                bindings=need.get('input_facts',{})
+                used_ids=set(bindings.values()) if isinstance(bindings,dict) else set()
+                input_contracts=sorted([{'id':fact['id'],'contract':fact['contract']} for fact in facts if fact['id'] in used_ids],key=lambda value:value['id'])
+                attempt_key=digest({'need':need,'goals':goals,'input_contracts':input_contracts})
+                folder=self.store.project_dir/'history'/'semantic-synthesis';folder.mkdir(parents=True,exist_ok=True)
+                path=folder/(attempt_key+'.json')
+                with exclusive_file_lock(folder/(attempt_key+'.lock')):
+                    if path.is_file():attempt=json.loads(path.read_text())
+                    else:
+                        try:
+                            compiled=compile_synthesis_need(goals,facts,need)
+                            if need['operation'] in CapabilityRegistry(self.store).records()['providers']:
+                                raise ValueError('An accepted operation already exists; replacement needs its explicit predecessor decision')
+                            observed=SynthesisFactory(self.store).resolve_missing(compiled['request'])
+                            attempt={'status':observed['status'],'compiler':compiled,'observed':observed,
+                                     'request_sha256':attempt_key,'search_used_withheld_values':False}
+                        except (ValueError,KeyError) as exc:
+                            attempt={'status':'requires_inquiry','reason':str(exc),'request_sha256':attempt_key}
+                        atomic_json(path,attempt)
+                attempts.append({'path':str(path),'sha256':file_sha256(path),**attempt})
+                qualified=qualified or attempt['status']=='qualified'
+            if qualified:
+                result=self.plan(request,_allow_synthesis=False);result['synthesis_attempts']=attempts
+                atomic_json(result['plan_path'],result);return result
+            result['synthesis_attempts']=attempts
         folder=self.store.project_dir/'history'/'semantic-plans';folder.mkdir(parents=True,exist_ok=True)
         result['plan_path']=str(folder/(uuid.uuid4().hex+'.json'));atomic_json(result['plan_path'],result)
         return result

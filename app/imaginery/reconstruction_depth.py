@@ -36,7 +36,8 @@ def verified_model(package=None):
 
 
 def monocular_inverse_depth(image, *, package=None, threads=2, input_size=None, provider='cpu'):
-    import onnxruntime as ort
+    from .runtime_paths import private_onnxruntime
+    ort = private_onnxruntime()
     start=time.perf_counter();path,manifest,identity=verified_model(package)
     processor=json.loads((path/'preprocessor_config.json').read_text())
     providers=['CPUExecutionProvider']

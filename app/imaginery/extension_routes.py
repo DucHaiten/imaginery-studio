@@ -12,7 +12,7 @@ TOOLS={
  'cps.specs':'Read the exact canonical CPS gate specifications enforced by the kernel',
  'capability.list':'Enumerate installed implementation bodies, domains and actual reuse states',
  'capability.resolve':'Resolve a typed need against compatibility and implementation evidence',
- 'capability.plan':'Compose actual admitted providers using typed meanings, owned facts and a finite declared cost search',
+ 'capability.plan':'Compose admitted providers from typed facts and goals; compile missing structured needs into finite tool specifications, synthesize and independently qualify actual bodies',
  'capability.revalidate':'Recheck exact provider bytes, owned facts and positive or empty lookup membership before dispatch',
  'factory.build':'Build and execute a reusable Python tool against distinct measured qualification inputs',
  'factory.invoke':'Execute a qualified tool through the ordinary route and record independent reuse',
@@ -26,6 +26,10 @@ TOOLS={
  'task.retry':'Reopen a failed producer and affected dependent consumers while preserving completed work',
  'task.discover':'Expand a supported structured owner goal into required work before provider lookup',
  'task.assess_goal':'Rebuild the original required universe and measure the current produced spatial result',
+ 'diagnosis.create':'Bind exact retained source, ambiguous contributors and the complete original observation contract',
+ 'diagnosis.plan':'Choose a finite affordable intervention by uncertainty-enclosed minimax discrimination',
+ 'diagnosis.execute':'Run the chosen private source intervention in an independent native process and retain remaining hypotheses',
+ 'diagnosis.repair':'Re-execute a demonstrated intervention and check every original observation before applying a current-source repair',
  'reference.configure':'Bind calibrated reference views, target geometry, masks, depth and held-out observations',
  'reference.calibrate':'Fit camera parameters to measured 3D/2D correspondences',
  'reference.fit':'Optimize target geometry jointly against all fit views and retain protected geometry',
@@ -115,6 +119,11 @@ TOOLS={
 
 def dispatch(service,name,args):
     store=service.store
+    if name.startswith('diagnosis.'):
+        from .diagnosis import Diagnosis
+        driver=Diagnosis(service)
+        return {'diagnosis.create':driver.create,'diagnosis.plan':driver.plan,
+                'diagnosis.execute':driver.execute,'diagnosis.repair':driver.repair}[name](args)
     if name.startswith('gpu.'):
         from .gpu_deform import execute,probe
         root=Path(os.environ.get('IMAGINERY_ROOT',Path(__file__).resolve().parents[2]))
