@@ -6,7 +6,10 @@ They are not native/runtime qualification evidence.
 import importlib.util
 import hashlib
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 import zipfile
 
 import pytest
@@ -29,6 +32,7 @@ def payload(tmp_path, monkeypatch):
     (root/'app/imaginery/operation.py').write_text('result = 1\n')
     (root/'tests/test_operation.py').write_text('def test_operation(): pass\n')
     (root/'launch.py').write_text('print("test fixture")\n')
+    shutil.copy2(TOOLS/'Restore-Linux.sh', root/'tools/Restore-Linux.sh')
     (root/'runtime/fixture.bin').write_bytes(b'runtime fixture')
     PACKAGE.runtime_manifest(root)
     identity = PACKAGE.qualification_identity(root)
@@ -87,10 +91,13 @@ def test_full_archive_delivers_the_qualified_byte_inventory(payload, tmp_path):
     root, receipt = payload
     validation = tmp_path/'validation.json'
     validation.write_text(json.dumps(receipt))
+    (root/'.pytest_cache').mkdir()
+    (root/'.pytest_cache/test-cache.json').write_text('{"derived":true}')
     result = PACKAGE.package(root, tmp_path/'archive', '1'*40, validation)
     assert result['archive_payload']['payload_hashes_verified'] is True
     assert result['qualification_payload_sha256'] == receipt['identity_before']['payload_sha256']
     with zipfile.ZipFile(result['archive']) as archive:
+        assert not any('/.pytest_cache/' in name for name in archive.namelist())
         assert archive.read('Imaginery-Studio/runtime/fixture.bin') == b'runtime fixture'
         retained = json.loads(archive.read('Imaginery-Studio/evidence/v050-release/VALIDATION.json'))
         assert retained == receipt
@@ -155,3 +162,97 @@ def test_library_restore_keeps_exact_archive_bytes_and_the_existing_runtime(tmp_
     (root/'assets/library/models/original/head.OBJ').write_bytes(b'local change')
     with pytest.raises(RuntimeError, match='Existing asset differs'):
         module.restore_library(archive_path, root)
+
+
+def test_release_assets_are_bound_to_the_tested_source_and_archive_bytes(payload, tmp_path):
+    root, receipt = payload
+    commit = '2'*40
+    receipt['source_commit'] = commit
+    validation = tmp_path/'validation.json'
+    validation.write_text(json.dumps(receipt))
+    dist = tmp_path/'dist'
+    report = PACKAGE.package(root, dist, commit, validation)
+    spec = importlib.util.spec_from_file_location('publish_v050_under_test', TOOLS/'publish_v050.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    retained, files = module.qualified_assets(dist, validation, commit)
+    assert retained['source_commit'] == commit
+    assert len({path.name for path in files}) == len(files)
+    assert any(path.name.endswith('_VALIDATION.json') for path in files)
+    assert any(path.name.startswith('SHA256SUMS-') for path in files)
+    with pytest.raises(RuntimeError, match='exact-source'):
+        module.qualified_assets(dist, validation, '3'*40)
+    archive = Path(report['archive'])
+    raw = bytearray(archive.read_bytes()); raw[len(raw)//2] ^= 1; archive.write_bytes(raw)
+    with pytest.raises(RuntimeError, match='archive part changed'):
+        module.qualified_assets(dist, validation, commit)
+
+
+def test_offline_asset_gate_rejects_missing_corrupt_or_unsafe_sources_and_fonts(tmp_path):
+    spec = importlib.util.spec_from_file_location('verify_runtime_v050_under_test', TOOLS/'verify_runtime_v050.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    root = tmp_path/'application'
+    library = root/'assets/library'
+    library.mkdir(parents=True)
+    raw = b'complete offline source bytes'
+    entry = {'path':'models/source.obj', 'bytes':len(raw), 'sha256':hashlib.sha256(raw).hexdigest()}
+    manifest = {'assets':{'example':{'files':[entry]}}, 'summary':{'asset_count':1, 'runtime_file_bytes':len(raw)}}
+    manifest_path = library/'manifest.json'
+    manifest_path.write_text(json.dumps(manifest))
+    # The declared inventory can be internally consistent while all its bytes are absent.
+    with pytest.raises(RuntimeError, match='asset file is missing'):
+        module.verify_offline_assets(root)
+    (library/'models').mkdir()
+    (library/entry['path']).write_bytes(b'x'*len(raw))
+    with pytest.raises(RuntimeError, match='byte identity differs'):
+        module.verify_offline_assets(root)
+    (library/entry['path']).write_bytes(raw)
+    entry['path'] = '../escape.obj'
+    manifest_path.write_text(json.dumps(manifest))
+    with pytest.raises(RuntimeError, match='Unsafe offline asset path'):
+        module.verify_offline_assets(root)
+    entry['path'] = 'models/source.obj'
+    manifest_path.write_text(json.dumps(manifest))
+    with pytest.raises(RuntimeError, match='Bundled font is missing'):
+        module.verify_offline_assets(root)
+    fonts = root/'assets/fonts'
+    fonts.mkdir()
+    for name in ('DejaVuSans.ttf', 'DejaVuSans-Bold.ttf', 'DejaVuSansMono.ttf', 'DejaVu-LICENSE.txt'):
+        shutil.copy2(TOOLS.parent/'assets/fonts'/name, fonts/name)
+    result = module.verify_offline_assets(root)
+    assert result['files'] == 1 and result['network_used'] is False
+    assert len(result['fonts']) == 3 and all(font['decoded'] for font in result['fonts'])
+    (fonts/'DejaVuSansMono.ttf').write_bytes(b'not a font')
+    with pytest.raises(RuntimeError, match='font cannot be decoded'):
+        module.verify_offline_assets(root)
+
+
+@pytest.mark.skipif(os.name=='nt', reason='POSIX installation entry point is specific to the Linux package')
+def test_linux_split_installation_verifies_bytes_and_restores_executable_files(tmp_path):
+    downloads = tmp_path/'downloads'
+    downloads.mkdir()
+    shutil.copy2(TOOLS/'Restore-Linux.sh', downloads/'Restore-Linux.sh')
+    archive_path = downloads/'Imaginery_Studio_v0.5.0_Linux_x86_64.zip'
+    executables = ('run-studio.sh', 'runtime/cpython/bin/python3.12', 'runtime/bin/ffmpeg',
+                   'runtime/bin/ffprobe', 'runtime/bin/node')
+    with zipfile.ZipFile(archive_path, 'w') as archive:
+        for relative in executables:
+            archive.writestr('Imaginery-Studio/'+relative, '#!/bin/sh\nexit 0\n')
+    raw = archive_path.read_bytes()
+    archive_path.with_suffix('.zip.sha256').write_text(hashlib.sha256(raw).hexdigest()+'  '+archive_path.name+'\n')
+    archive_path.unlink()
+    part1 = downloads/(archive_path.name+'.part001')
+    part2 = downloads/(archive_path.name+'.part002')
+    middle = len(raw)//2
+    part1.write_bytes(raw[:middle]);part2.write_bytes(raw[middle:])
+    destination = tmp_path/'installed'
+    result = subprocess.run(['sh',str(downloads/'Restore-Linux.sh'),str(destination)],capture_output=True,text=True)
+    assert result.returncode == 0, result.stdout+result.stderr
+    assert all(os.access(destination/'Imaginery-Studio'/relative, os.X_OK) for relative in executables)
+    archive_path.unlink()
+    part2.write_bytes(b'x'+raw[middle+1:])
+    corrupt_destination = tmp_path/'corrupt-install'
+    result = subprocess.run(['sh',str(downloads/'Restore-Linux.sh'),str(corrupt_destination)],capture_output=True,text=True)
+    assert result.returncode != 0 and 'SHA-256 verification failed' in result.stderr
+    assert not corrupt_destination.exists()

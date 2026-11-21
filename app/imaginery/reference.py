@@ -390,7 +390,9 @@ def dispatch_reference(name,args,source,project_dir):
         return {'result':result}
     if name=='reference.match':
         from .reconstruction_images import match_images
-        left=args.get('left',args.get('images',[None,None])[0]);right=args.get('right',args.get('images',[None,None])[1])
+        pair=args.get('images',[])
+        if not isinstance(pair,(list,tuple)):raise ValueError('reference.match images must contain two image inputs')
+        left=args.get('left',pair[0] if len(pair)>0 else None);right=args.get('right',pair[1] if len(pair)>1 else None)
         if left is None or right is None:raise ValueError('reference.match requires left and right image inputs')
         result=match_images(_array(left,root),_array(right,root),**{k:args[k] for k in ('ratio','max_features','epipolar_threshold_px') if k in args})
         result['inputs']=[_asset(_resolve(p['path'] if isinstance(p,dict) else p,root),root) for p in (left,right) if isinstance(p,(str,dict))]

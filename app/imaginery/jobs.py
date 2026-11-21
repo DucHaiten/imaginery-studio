@@ -176,7 +176,8 @@ class RenderManager:
         if project_dir is not None:self.attach_project(project_dir)
         self._finalizer=weakref.finalize(self,_cleanup_worker,self._worker_holder)
         self._resource_stop=threading.Event()
-        threading.Thread(target=_idle_resource_monitor,args=(weakref.ref(self),self._resource_stop),daemon=True).start()
+        self._resource_thread=threading.Thread(target=_idle_resource_monitor,args=(weakref.ref(self),self._resource_stop),daemon=True)
+        self._resource_thread.start()
     def attach_project(self,project_dir):
         self.project_dir=Path(project_dir).resolve();self.project_dirs.add(str(self.project_dir));return self
     def begin_external_job(self,blocking=False):
@@ -408,21 +409,35 @@ class RenderManager:
         except Exception as exc:job['status']='cancelled' if cancelled() else 'failed';job['error']=str(exc) if job['status']=='failed' else None
         finally:
             monitor_stop.set()
-            if lease is not None:
-                if process is not None:lease.measured(pid=process.pid,peak_rss_bytes=job.get('peak_worker_rss_bytes',0))
-                if self._worker_holder[0] is not None and job.get('status') in {'completed','completed_stale'}:
-                    lease.idle()
-                else:
-                    if self._worker_holder[0] is not None:_cleanup_worker(self._worker_holder)
-                    lease.release()
+            cleanup_errors=[]
+            try:
+                if lease is not None:
+                    if process is not None:lease.measured(pid=process.pid,peak_rss_bytes=job.get('peak_worker_rss_bytes',0))
+                    if self._worker_holder[0] is not None and job.get('status') in {'completed','completed_stale'}:
+                        lease.idle()
+                    else:
+                        if self._worker_holder[0] is not None:_cleanup_worker(self._worker_holder)
+                        lease.release()
+            except Exception as exc:
+                cleanup_errors.append('native resources: '+str(exc))
+                try:_cleanup_worker(self._worker_holder)
+                except Exception as retire_error:cleanup_errors.append('worker retirement: '+str(retire_error))
+                try:
+                    if lease is not None:lease.release()
+                except Exception as release_error:cleanup_errors.append('reservation release: '+str(release_error))
+            finally:
+                try:
+                    if slot is not None:slot.__exit__(None,None,None)
+                except Exception as exc:cleanup_errors.append('project slot: '+str(exc))
+                finally:
+                    if acquired:self.render_lock.release()
+            if cleanup_errors:
+                job['status']='failed';job['error']='; '.join(filter(None,[job.get('error'),*cleanup_errors]))
             job['finished_at']=time.time();job.pop('_process',None)
             if job.get('_detached_owner'):
                 job['_terminal_status']=job['status'];job['status']='finalizing'
             try:self._notify(job)
-            finally:
-                if acquired:self.render_lock.release()
-                if slot is not None:slot.__exit__(None,None,None)
-                job['_done'].set()
+            finally:job['_done'].set()
     def _run_export(self,jid,source):
         job=self.jobs[jid];out=Path(job['output_dir']);cancel=Path(job['request']['cancel_path'])
         try:
@@ -500,12 +515,27 @@ class RenderManager:
         if source_id is not None:self.current_source_id=source_id
     def close(self):
         self._resource_stop.set()
-        for job in list(self.jobs.values()):
-            if not job.get('detached') and job['status'] not in TERMINAL:self.cancel(job['id'])
+        local=[job for job in list(self.jobs.values()) if not job.get('detached')]
+        for job in local:
+            if job['status'] not in TERMINAL:self.cancel(job['id'])
+        # Join the idle reaper before touching the same worker holder. A
+        # terminal status can precede finally releasing the project's native
+        # file lock, especially on Windows where open handles block removal.
+        monitor=getattr(self,'_resource_thread',None)
+        if monitor is not None and monitor is not threading.current_thread():
+            monitor.join(timeout=15)
+            if monitor.is_alive():raise RuntimeError('Native resource monitor did not retire')
         idle=self.render_lock.acquire(blocking=False)
+        failure=None
         try:_cleanup_worker(self._worker_holder,graceful=idle)
+        except Exception as exc:failure=exc
         finally:
             if idle:self.render_lock.release()
+        for job in local:
+            done=job.get('_done')
+            if done is not None and not done.wait(timeout=15):
+                failure=failure or RuntimeError('Local native job did not retire: '+job['id'])
+        if failure is not None:raise failure
     def wait(self,jid,timeout=300):
         # Do not let a short-lived CLI exit between setting the terminal status
         # in memory and persisting it to job.json.

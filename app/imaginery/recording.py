@@ -26,6 +26,13 @@ from .provenance import file_sha256, source_basis
 from .store import atomic_json, digest
 
 
+def canonical_provider(provider):
+    provider = {'service_timeline': 'service', 'qt_window': 'qt_widget'}.get(provider, provider)
+    if provider not in {'service', 'qt_widget'}:
+        raise ValueError('Recording provider must be service or qt_widget')
+    return provider
+
+
 def _safe_value(value):
     """Preserve JSON values and describe non-JSON API objects explicitly."""
     if isinstance(value,dict):return {key:('[redacted]' if str(key).lower() in {'token','authkey','password','secret','api_key','authorization'} else _safe_value(item)) for key,item in value.items()}
@@ -68,9 +75,9 @@ class RecordingSession:
         from .jobs import _process_identity
         from .process_utils import process_group_options
         request = dict(request or {})
-        provider = request.get('provider', 'qt_widget' if self._widget is not None else 'service')
-        if provider not in {'service', 'qt_widget'}:
-            raise ValueError('Recording provider must be service or qt_widget')
+        provider = canonical_provider(request.get('provider', 'qt_widget' if self._widget is not None else 'service'))
+        if provider == 'qt_widget' and self._widget is None:
+            raise ValueError('Qt recording requires an attached application widget')
         fps = request.get('fps', 2)
         if isinstance(fps, bool) or not isinstance(fps, (int, float)) or not math.isfinite(fps) or not .2 <= fps <= 30:
             raise ValueError('Recording fps must be between 0.2 and 30')
@@ -318,7 +325,9 @@ class RecordingSession:
             return self.status(session_id,include_captures=True)
         if self._timer is not None:
             self._timer.stop()
-        self._append(session_id,'session.stop',{},source=self.store.snapshot())
+        self.store.refresh()
+        final_source=self.store.snapshot()
+        self._append(session_id,'session.stop',{'source_basis':source_basis(final_source,self.store.project_dir)},source=final_source)
         with exclusive_file_lock(folder/'session.lock'):
             state=self._state(session_id)
             if state.get('stopped_elapsed') is None:
@@ -387,9 +396,11 @@ class RecordingSession:
             atomic_json(folder/'session.json',state)
             return self.status(session_id,include_captures=True)
 
-    def verify(self, session_id, *, required_provider=None, required_source_id=None, minimum_revision=None):
+    def verify(self, session_id, *, required_provider=None, required_source_id=None, minimum_revision=None,
+               required_content_fingerprint=None):
         """Verify recorded events, source states, image hashes and decoded media."""
         from .video import validate_encoded_video
+        if required_provider is not None:required_provider=canonical_provider(required_provider)
         state=self.status(session_id);folder=self._folder(session_id)
         previous='0'*64;events=[];open_operations={}
         for line in (folder/'events.jsonl').read_text().splitlines():
@@ -440,6 +451,10 @@ class RecordingSession:
         if required_source_id and required_source_id!=state['source_id']:reasons.append('project_mismatch')
         observed_revisions=[event['revision'] for event in events if event.get('source_id')==state['source_id'] and 'revision' in event]
         if minimum_revision is not None and (not observed_revisions or max(observed_revisions)<minimum_revision):reasons.append('required_revision_not_recorded')
+        stopped_events=[event for event in events if event['event']=='session.stop']
+        final_basis=stopped_events[-1]['payload'].get('source_basis') if stopped_events else None
+        if required_content_fingerprint is not None and (not final_basis or final_basis.get('content_fingerprint')!=required_content_fingerprint):
+            reasons.append('required_content_not_recorded')
         media=state.get('media')
         if not media:reasons.append('no_media')
         elif file_sha256(media['path'])!=media['sha256']:
@@ -450,6 +465,7 @@ class RecordingSession:
             validate_encoded_video(media['path'],folder/'encoded-frames',len(hashes),state['width'],state['height'],state['fps'],validation['decoder'],expected_hashes=hashes)
         return {'status':'PASS' if not reasons else 'FAIL','passed':not reasons,'session_id':session_id,
                 'provider':state['provider'],'scope':state['scope'],'source_id':state['source_id'],
+                'final_source_basis':final_basis,
                 'revision_range':[min(observed_revisions),max(observed_revisions)] if observed_revisions else None,
                 'event_count':len(events),'captured_frames':len(captures),'gaps':state.get('gaps',[]),
                 'reasons':reasons,'manifest_path':str(folder/'session.json'),'video_path':media.get('path') if media else None}

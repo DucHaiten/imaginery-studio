@@ -7,6 +7,8 @@ from .jobs import RenderManager
 from .process_utils import process_group_options, terminate_process_tree
 
 EXTRA_TOOLS={
+ 'workflow.observe':'Produce the current required native observation views without claiming final goal acceptance.',
+ 'workflow.publish':'Recheck and publish the exact native candidate bound by a sealed validation receipt after pending goal evidence is complete.',
  'workflow.check':'Automatically run the current goal checks and required native observation views; return current evidence and unresolved capabilities.',
  'workflow.status':'Read goal acceptance separately from render job completion; changed source/assets/implementation invalidate old evidence.',
  'render.resume':'Resume a retained video checkpoint or explicitly restart an interrupted still on the same source and asset basis.',
@@ -49,14 +51,21 @@ class StudioService:
         request=dict(args or {})
         if name=='workflow.configure' and request.get('goal',{}).get('record_process'):
             if self.recording.status().get('status') not in {'recording','finalizing'}:
-                self.recording.start({'provider':'service_timeline'})
-        token=None if name.startswith('recording.') else self.recording.begin_operation(name,request,source=self.store.snapshot())
+                self.recording.start()
+        # The task driver owns a graph of individually recorded operations.
+        # Its outer call spans recording finalization and the final audit, so
+        # represent that orchestration as a marker rather than an open producer.
+        task_session=self.recording._active_id() if name=='task.run' else None
+        if task_session:self.recording._append(task_session,'task.run.begin',request,source=self.store.snapshot())
+        token=None if name.startswith('recording.') or name=='task.run' else self.recording.begin_operation(name,request,source=self.store.snapshot())
         try:
             result=self._call(name,request)
         except Exception as exc:
             if token:self.recording.end_operation(token,error={'type':type(exc).__name__,'message':str(exc)},source=self.store.snapshot())
+            if task_session:self.recording._append(task_session,'task.run.error',{'task_id':request.get('task_id'),'type':type(exc).__name__,'message':str(exc)},source=self.store.snapshot())
             raise
         if token:self.recording.end_operation(token,result=result,source=self.store.snapshot())
+        if task_session:self.recording._append(task_session,'task.run.return',{'task_id':request.get('task_id'),'status':result.get('status')},source=self.store.snapshot())
         return result
 
     def _call(self,name,args=None,*,_external=False):
@@ -101,6 +110,44 @@ class StudioService:
             from .extension_routes import dispatch
             return dispatch(self,name,args)
         if name=='workflow.status':return self.workflow.status()
+        if name=='workflow.observe':
+            jobs=self.workflow.ensure_observations(self.manager,cancel_path=args.get('cancel_path'))
+            return {'status':'completed','job_ids':jobs,'revision':self.store.source['revision'],
+                    'scope':'actual required native observations; final goal acceptance remains separate'}
+        if name=='workflow.publish':
+            from .provenance import file_sha256
+            receipt_path=Path(args['receipt_path']).resolve();record=self.workflow._read_sealed(receipt_path)
+            if record.get('kind') not in {'glb','project','video'} or record.get('status') not in {'candidate','completed'}:
+                raise ValueError('Publication requires a native artifact validation receipt')
+            candidate=Path(record['path']);destination=Path(args.get('path',candidate)).resolve()
+            if not candidate.is_file() and destination.is_file():
+                prior=self.workflow._read_sealed(str(destination)+'.receipt.json')
+                if prior.get('sha256')!=record['sha256'] or prior.get('basis')!=record['basis']:
+                    raise ValueError('Publication retry found a different destination artifact')
+                candidate=destination
+            if file_sha256(candidate)!=record['sha256']:raise ValueError('Native candidate bytes changed before publication')
+            job=None
+            if args.get('job_id'):
+                job=self.job(args['job_id']);bound=job.get('receipt_path') or (job.get('result') or {}).get('receipt_path')
+                prior=job.get('publication',{}).get('original_receipt_path')
+                owns=bool(bound and Path(bound).resolve()==receipt_path or prior and Path(prior).resolve()==receipt_path)
+                if job.get('kind')!='export.video' or job.get('status') not in {'candidate','completed','completed_stale'} or not owns:
+                    raise ValueError('Publication job does not own this terminal candidate receipt')
+            published=self.workflow.finalize(candidate,record['kind'],observed_validation=record['validation'],
+                input_basis=record['basis'],publish_to=destination,cancel_path=args.get('cancel_path'))
+            published['receipt_path']=published['path']+'.receipt.json'
+            if job is not None:
+                result=copy.deepcopy(job.get('result') or {})
+                result.update(output_path=published['path'],goal_status=published['status'],acceptance=published['acceptance'],receipt_path=published['receipt_path'])
+                if published['status']=='completed':result.pop('candidate_path',None)
+                job.update(status=published['status'],goal_status=published['status'],result=result,
+                           acceptance=published['acceptance'],receipt_path=published['receipt_path'],
+                           publication={'original_receipt_path':str(receipt_path),'receipt_path':published['receipt_path'],'sha256':published['sha256']})
+                with self.manager.lock:
+                    local=self.manager.jobs.get(job['id'])
+                    if local is not None:local.update(job);job=local
+                    self.manager._notify(job)
+            return published
         if name=='workflow.check':
             if args.get('observe',True):self.workflow.ensure_observations(self.manager)
             return self.workflow.evaluate()
@@ -272,6 +319,8 @@ def tool_definitions():
      'scene.read':({'scope':{'enum':['summary','full','entities','materials','lights','camera','timeline','assets','workflow','geometry_requirements'],'default':'summary'}},[]),
      'workflow.configure':({'goal':obj,'criteria':{'type':'array','items':obj},'cps':obj,'new_goal':{'type':'boolean','default':False}},[]),
      'workflow.check':({'observe':{'type':'boolean','default':True}},[]),'workflow.status':({},[]),
+     'workflow.observe':({'cancel_path':id},[]),
+     'workflow.publish':({'receipt_path':id,'path':id,'job_id':id,'cancel_path':id},['receipt_path']),
      'repair.begin':({'contract':{'type':'object','properties':{'allowed_targets':obj,'protected_targets':{'type':'array','items':id},'reason':{'type':'string'}},'required':['allowed_targets'],'additionalProperties':True}},['contract']),
      'repair.end':({'reason':{'type':'string'}},[]),
      'ncl.commit':({'event_id':id,'branch':id,'kind':{'enum':['authored_canon','subjective']},'delta':obj,'actor_id':id,'stimulus_refs':{'type':'array','items':id},'expected_version':{'type':'integer','minimum':0}},['event_id','delta','expected_version']),
@@ -329,7 +378,7 @@ def serve_mcp(service,instream=None,outstream=None):
             if method=='initialize':
                 from . import __version__
                 version=params.get('protocolVersion','2025-06-18');version=version if version in ['2024-11-05','2025-03-26','2025-06-18'] else '2025-06-18'
-                result={'protocolVersion':version,'capabilities':{'tools':{'listChanged':False}},'serverInfo':{'name':'imaginery-studio','version':__version__},'instructions':'Read the source and preserve the user goal with workflow_configure. Edit with expected_revision, use repair_begin for a scoped repair, render and observe retained native frames. Required structure, dependency and geometry checks run on ordinary final export; configured view coverage runs automatically. workflow_status separates job completion from goal acceptance and reports unresolved providers. Use ncl_commit only for authored canon or subjective accepted deltas; physical outcomes need a world adapter. Reflections and shadows are not unique primary hits. See docs/AGENT_API.md.'};initialized=True
+                result={'protocolVersion':version,'capabilities':{'tools':{'listChanged':False}},'serverInfo':{'name':'imaginery-studio','version':__version__},'instructions':'Read the source and preserve the user goal with workflow_configure. Edit with expected_revision, use repair_begin for a scoped repair, render and observe retained native frames. Required structure, dependency and geometry checks run on ordinary final export; configured view coverage runs automatically. workflow_status separates job completion from goal acceptance and reports unresolved providers. Use ncl_commit only for authored canon or subjective accepted deltas; physical outcomes use world_create/world_step and ncl_project_outcome with signed accepted event identity. Reflections and shadows are not unique primary hits. See docs/AGENT_API.md.'};initialized=True
             elif method=='notifications/initialized':ready=True;continue
             elif method=='ping':result={}
             elif not initialized or not ready:raise ValueError('Complete initialize and notifications/initialized first')

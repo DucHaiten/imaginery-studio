@@ -84,6 +84,45 @@ def test_region_measurements_see_local_errors():
     assert radiance_metrics(a,b,~mask)['rmse']==0
 
 
+@pytest.mark.parametrize('backend,calibrated',[('mitsuba',False),('mitsuba',True),('luxcore',False)])
+def test_native_rgba_coverage_preserves_black_geometry_and_aov_layout(tmp_path,backend,calibrated):
+    from PIL import Image
+    import mitsuba as mi
+    from imaginery.renderer import AOV_CHANNELS,display_transform
+    store=make_project(tmp_path,geometry=True)
+    store.execute('material.add',{'material':{'id':'black','type':'diffuse','base_color':[0,0,0]}})
+    store.execute('entity.update',{'id':'sphere','patch':{'material':'black'}})
+    if calibrated:
+        store.execute('camera.set',{'patch':{'projection':'orthographic','fx':12,'fy':12,'cx':15.5,'cy':11.5,
+            'world_to_camera':[[1,0,0,0],[0,0,-1,1],[0,1,0,4],[0,0,0,1]]}})
+    manager=RenderManager(tmp_path)
+    try:
+        job=manager.wait(manager.submit(store.snapshot(),tmp_path,{'backend':backend,'device':'cpu','width':32,'height':24,
+            'spp':32,'batch_spp':8,'tile_size':16,'aov':True,'transparent_background':True}),timeout=60)
+        assert job['status']=='completed',job
+        result=job['result'];rgba=np.asarray(Image.open(result['paths']['png']))
+        alpha=np.asarray(mi.Bitmap(result['paths']['alpha_exr'])).reshape(24,32)
+        raw=np.asarray(mi.Bitmap(result['paths']['linear_exr']))
+        aov=np.asarray(mi.Bitmap(result['paths']['aov_exr']))
+        assert rgba.shape==(24,32,4) and aov.shape==(24,32,len(AOV_CHANNELS))
+        assert alpha.min()==0 and alpha.max()==1 and np.any((alpha>0)&(alpha<1))
+        assert np.array_equal(rgba[:,:,3],np.uint8(np.rint(alpha*255)))
+        assert np.max(raw)<.000001 and np.max(rgba[:,:,:3])==0
+        assert np.any((alpha>.99)&(aov[:,:,3]>0))
+        assert result['aov']['channels']==AOV_CHANNELS
+        assert result['alpha']['background_inferred_from_rgb'] is False
+        # A bright material proves edge colour is unpremultiplied in linear space.
+        store.execute('entity.update',{'id':'sphere','patch':{'material':'default'}})
+        bright=manager.wait(manager.submit(store.snapshot(),tmp_path,{'backend':backend,'device':'cpu','width':32,'height':24,
+            'spp':32,'batch_spp':8,'tile_size':16,'aov':False,'transparent_background':True}),timeout=60)
+        assert bright['status']=='completed',bright
+        paths=bright['result']['paths'];rgb=np.asarray(mi.Bitmap(paths['linear_exr']));coverage=np.asarray(mi.Bitmap(paths['alpha_exr'])).reshape(24,32)
+        straight=np.divide(rgb,coverage[...,None],out=np.zeros_like(rgb),where=coverage[...,None]>0)
+        pixels=np.asarray(Image.open(paths['png']))
+        assert np.array_equal(pixels[:,:,:3],display_transform(straight,bright['result']['camera'],bright['result']['settings']['seed']))
+    finally:manager.close()
+
+
 def test_actual_service_session_records_native_output_and_decodes(tmp_path):
     store=make_project(tmp_path,geometry=True)
     manager=RenderManager(tmp_path)

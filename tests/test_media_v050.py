@@ -28,7 +28,26 @@ def test_particles_checkpoint_and_seek_are_identical(studio):
     short=studio.call('media.particles',{**args,'seconds':.4})
     continued=studio.call('media.particles',{**args,'checkpoint':short['path']})
     assert one['state_hash']==continued['state_hash']
-    assert one['collisions']>0
+    assert one['collisions']>0 and one['collisions']==continued['collisions']
+
+@pytest.mark.parametrize('changed',[{'gravity':[0,0,9.81]},{'drag':.4},{'restitution':.1},{'ground_z':.3}])
+def test_particle_checkpoint_rejects_changed_dynamics(studio,changed):
+    args={'count':31,'seed':9,'fps':60,'seconds':.2}
+    partial=studio.call('media.particles',args)
+    with pytest.raises(ValueError,match='dynamics'):
+        studio.call('media.particles',{**args,**changed,'seconds':.5,'checkpoint':partial['path']})
+
+def test_particle_checkpoint_binds_bytes_and_supports_explicit_relocated_input(studio,tmp_path):
+    args={'count':31,'seed':9,'fps':60,'seconds':.2}
+    partial=studio.call('media.particles',args)
+    path=Path(partial['path']);original=path.read_bytes();path.write_bytes(original+b'changed')
+    with pytest.raises(ValueError,match='checkpoint bytes'):
+        studio.call('media.particles',{**args,'seconds':.5,'checkpoint':str(path)})
+    path.write_bytes(original)
+    moved=tmp_path/'copied-checkpoint.npz';moved.write_bytes(original)
+    continued=studio.call('media.particles',{**args,'seconds':.5,'checkpoint':str(moved),'checkpoint_sha256':partial['sha256']})
+    direct=studio.call('media.particles',{**args,'seconds':.5})
+    assert continued['state_hash']==direct['state_hash'] and continued['collisions']==direct['collisions']
 
 def test_pcm_mixing_uses_sample_clock_and_retains_dynamic_range(studio,tmp_path):
     import soundfile as sf

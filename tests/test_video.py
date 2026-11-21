@@ -1,4 +1,4 @@
-import hashlib,json,subprocess
+import hashlib,json,subprocess,sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -10,7 +10,7 @@ def assert_decoded_video_matches_pngs(video,frames):
     sources=[np.asarray(Image.open(path).convert('RGB'),dtype=np.int16) for path in sorted(frames.glob('frame_*.png'))]
     assert sources
     height,width=sources[0].shape[:2]
-    decoders=[Path(__file__).resolve().parents[1]/'runtime/bin/ffmpeg']
+    decoders=[Path(__file__).resolve().parents[1]/('runtime/bin/ffmpeg.exe' if sys.platform=='win32' else 'runtime/bin/ffmpeg')]
     if Path('/usr/bin/ffmpeg').is_file():decoders.append(Path('/usr/bin/ffmpeg'))
     checks=[]
     for decoder in decoders:

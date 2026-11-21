@@ -63,8 +63,11 @@ are content addressed and carry byte hashes.
   essential-pose recovery, triangulation and common-gauge PnP. Uniform images,
   pure rotation, insufficient parallax and cameras that cannot join the common
   gauge fail with explicit reasons. They do not return an invented mesh.
-- reconstruction.from_video accepts video, optional ascending frame ordinals
-  or frame_count, and the same image-provider arguments. Decoding uses the
+- reconstruction.from_video accepts video, optional ascending frame_indices
+  or frame_count, and the same image-provider arguments. The legacy frames
+  spelling remains supported; supplying both spellings requires identical
+  selections. An explicit selection cannot be combined with frame_count.
+  Decoding uses the
   shared video_observations helper. Every selected frame retains integer source
   PTS, rational time_base, timestamp_fraction, exact decoded time and a pixel
   hash. Nominal FPS is never substituted for PTS. Duplicate, missing or
@@ -81,8 +84,9 @@ a proper orthonormal rotation. Perspective projection supports fx, fy, cx, cy
 and radial/tangential distortion k1, k2, p1, p2, k3. Orthographic projection uses
 pixels per metre. Image coordinates address pixel centres at integer x/y.
 
-camera_model rejects nonfinite arrays, invalid dimensions, nonpositive focal
-lengths, reflected rotations and unsupported projection types. Positions and
+camera_model rejects nonfinite arrays, principal points and near distances,
+invalid dimensions, nonpositive focal lengths or near distances, reflected
+rotations and unsupported projection types. Positions and
 look-at targets may be supplied instead of a matrix. Imported depth is the
 camera's optical-axis Z distance, not Euclidean ray length. Projection,
 unprojection, triangulation, geometric evaluation and the native calibrated
@@ -106,7 +110,8 @@ landmarks use robust residual weights. Silhouette correspondences are recomputed
 from actual z-buffer boundaries. Depth constraints sample the same rendered
 triangles and barycentrics. Laplacian displacement regularization preserves
 local shape; a declared prior controls unconstrained displacement. Protected
-vertices are fixed exactly. Local inversion damping limits only incident
+vertices are fixed exactly by removing their displacement degrees of freedom
+from the solve, rather than by a large penalty. Local inversion damping limits only incident
 vertices, followed by a global positive-orientation and objective-descent check.
 
 The result records every accepted iteration, objective before and after,
@@ -118,6 +123,12 @@ Silhouette containment is available internally for anatomical support geometry.
 It penalizes visible support outside the observed person outline without
 pulling a bare scalp all the way to the outer hair boundary. All such views
 still participate in the same solve.
+
+An outer_boundary silhouette mode fills interior projected holes only while
+forming boundary correspondences. Anatomical eye and mouth apertures therefore
+do not become correspondences to the exterior of a person. The actual source
+mesh and the evaluator's projected mask retain those apertures. Object views
+keep the default full-boundary behavior.
 
 ## Raw object reconstruction
 
@@ -154,15 +165,26 @@ The default face-height gauge is 146.05 mm and is explicitly assumed. An image
 does not establish metric face size. Weak-perspective cameras are estimated from
 the detected facial correspondences; nonfacial views can supply a camera or
 view role. Sharing subject framing across nonfacial views is also recorded as a
-prior. Working image size and its scale relative to the original are retained.
+prior. A supplied calibrated camera is authoritative even when a face is
+detected; detector landmarks do not replace its extrinsics. Working image size
+and its scale relative to the original are retained. Intrinsics are resized
+using the pixel-centre convention, including the half-pixel principal-point
+offset. A supplied foreground mask must match the original image, contain
+finite values and have nonempty foreground. It is resized with nearest-neighbor
+sampling, used in fitting and evaluation, and included in cache identity by
+its original file hash.
 
 The semantic model produces person, hair, skin, clothing and accessory evidence.
 Colour-boundary GrabCut refines those predictions, without assuming a white
 background. A selected face selects its connected person component when it is
-separable. Hair/clothing surfaces come from a shared three-dimensional silhouette
-volume and multi-view semantic assignment. An outward anatomical envelope prior
-is explicit, including its maximum offset. This bounds unconstrained cropped
-regions instead of extruding an infinite curtain from an image edge.
+separable. Hair and clothing are semantic parts of one continuous anatomical
+envelope, derived from the shared three-dimensional silhouette volume and
+multi-view semantic assignment. An outward anatomical envelope prior is
+explicit, including its maximum offset. The envelope is jointly refined against
+training silhouettes with facial anchor vertices fixed and outer-boundary
+correspondences. The defaults are 12 iterations, rigidity 18 and a displacement
+step limit of 15 percent of the assumed face height. This bounds unconstrained
+cropped regions instead of extruding an infinite curtain from an image edge.
 
 Image-edge foreground is treated as a cropped observation. The corresponding
 outside-image region is unknown, rather than definite background. Anatomical
@@ -175,7 +197,10 @@ hair label on beard pixels.
 Visible-view photo atlases retain actual source appearance. Their assignments
 use surface facing, source foreground and z-buffer visibility. The atlas has
 eight-pixel border padding to prevent background bleed. Unobserved regions use
-observed class-colour priors. Texture projection retains photographic lighting;
+observed class-colour priors. Continuous-envelope triangles can cross a semantic
+boundary, so their visible foreground photo samples are not discarded merely
+because the triangle's editable part label differs from a pixel's class. The
+independent eyeball surfaces retain skin-class restrictions. Texture projection retains photographic lighting;
 it does not claim to have separated illumination from material albedo. Held-out
 images do not supply texture pixels or shape deformation constraints.
 
@@ -277,7 +302,16 @@ criteria, criterion-cache invalidation, real RGB stereo, depth discontinuities,
 multiple object families, camera recovery from unprepared RGB files, an actual
 ONNX inference and a second real portrait photograph. The portrait fixture is
 the public-domain NASA image distributed by scikit-image; attribution is next
-to the fixture.
+to the fixture. It also verifies supplied-camera authority and pixel-centre
+resizing, supplied-mask retention, invalid principal-point/near-plane rejection,
+exact protected vertices and anatomical outer-boundary fitting.
+
+tests/test_media_projection_v050.py exercises real FFmpeg alpha-video encoding
+and reopening with variable frame holds, rational source timestamps and decoded
+RGBA hashes. It rejects fractional, nonpositive and boolean duration ticks. The
+video-reconstruction regression executes the actual frame decoder through both
+frame-selection spellings and checks original PTS, rational times and pixels;
+only the downstream image reconstruction is substituted in that routing test.
 
 evidence/reference_v050/portrait_depth contains actual learned depth from the
 previous portrait input and cold/warm timings. portrait_general contains the
@@ -288,3 +322,31 @@ training-view evidence. Both preserve invocation arguments, source projects,
 residuals, native views and export receipts. These distinguish implemented
 execution from the stronger and separate claim that every possible photograph
 has been reconstructed accurately.
+
+The continuation receipts are in portrait_verified_all_outline and
+portrait_verified_holdout_outline. Both contain cold/warm invocation results,
+native CPU Mitsuba renders for all four cameras and GLB exports through the
+public service route. At a 640-pixel working width, the four-training-view
+reconstruction passes the declared 0.85 silhouette IoU and 5-pixel worst-view
+landmark RMS gates: minimum IoU 0.8680502718 and worst RMS 2.7266475846 pixels.
+Measured cold and warm execution times are 89.8435 and 0.2395 seconds on this
+host, with other verification processes running concurrently. These are
+training-view measurements.
+
+With front, profile and back used for fitting and elevated excluded from both
+shape and texture, the separate held-out run remains FAIL: minimum IoU
+0.7880179694 against the unchanged 0.85 threshold, with worst landmark RMS
+3.1631330848 pixels. Cold and warm times are 72.5780 and 0.2163 seconds. The
+largest remaining held-out silhouette discrepancy is in the shoulder and
+garment envelope. Native visual inspection also shows localized forehead and
+neck/garment artifacts. Neither the training-view PASS nor a successful GLB
+export certifies perceptual likeness or accurate hidden surfaces. Earlier
+failing receipts are preserved.
+
+evidence/render_execution_v050/r2_resume_v050_verified retains the native R2
+checkpoint qualification. A six-frame render stopped after three frames and
+resumed with raw EXR, reconstructed EXR and PNG arrays equal to uninterrupted
+execution; PNG files were also byte-identical. The authored-source comparison
+excludes the v0.5 derived geometry-result arrays and separately verifies those
+arrays are empty for its fixed primitive fixture. Numeric and temporal gates
+remain unchanged.

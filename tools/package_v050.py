@@ -15,6 +15,16 @@ ROOT = Path(__file__).resolve().parents[1]
 QUALIFICATION_DIRECTORIES = ('app', 'tools', 'tests', 'vendor', 'assets')
 QUALIFICATION_ROOT_PATTERNS = ('launch.py', 'run-studio*', 'requirements*.txt', 'requirements*.lock')
 REQUIRED_CHECKS = {'native-model-media', 'all-tests', *('native-lifecycle-'+str(index) for index in range(1, 6))}
+SOURCE_EVIDENCE = (
+    'evidence/scope_v050/coverage.json',
+    'evidence/cps_ncl_v050/qualification.xml',
+    'evidence/resume_v050/*.json', 'evidence/resume_v050/*.xml', 'evidence/resume_v050/*.log',
+    'evidence/render_execution_v050/r2_resume_v050_verified/*.json',
+    'evidence/render_execution_v050/r2_resume_v050_verified/*.log',
+    'evidence/runtime_v050/offline_assets_v050.json',
+    'evidence/runtime_v050/font_clean_checkout_v050.json',
+    'evidence/runtime_v050/windows_icu_collision.json',
+)
 
 
 def sha(path):
@@ -27,7 +37,8 @@ def inventory(root, exclude=()):
     for path in sorted(root.rglob('*')):
         if path.is_symlink():
             raise RuntimeError('Portable package contains a symlink: ' + str(path))
-        if path.is_file() and path.name not in exclude and '__pycache__' not in path.parts and path.suffix not in {'.pyc','.pyo'}:
+        if (path.is_file() and path.name not in exclude and not {'__pycache__','.pytest_cache'}.intersection(path.parts)
+                and path.suffix not in {'.pyc','.pyo'}):
             entries.append({'path':path.relative_to(root).as_posix(), 'bytes':path.stat().st_size, 'sha256':sha(path)})
     return entries
 
@@ -136,19 +147,37 @@ def verify_full_package_archive(archive_path, manifest):
     return {'status':'verified', 'files':len(expected), 'payload_hashes_verified':True}
 
 
+def copy_release_evidence(source, destination):
+    """Retain selected receipts without copying experimental projects or caches."""
+    source,destination=Path(source).resolve(),Path(destination).resolve()
+    copied=[]
+    for pattern in SOURCE_EVIDENCE:
+        for path in sorted(source.glob(pattern)):
+            if not path.is_file():continue
+            if path.is_symlink():raise RuntimeError('Release evidence must not be a symlink: '+str(path))
+            relative=path.relative_to(source);target=destination/relative
+            if path.resolve()!=target.resolve():
+                target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,target)
+            copied.append(relative.as_posix())
+    return copied
+
+
 def stage(source, destination):
     if destination.resolve().is_relative_to(source.resolve()):
         raise ValueError('A package stage must be outside its source tree')
     if destination.exists():
         raise FileExistsError('Use a new full-package stage: '+str(destination))
     destination.mkdir(parents=True)
-    ignore = shutil.ignore_patterns('__pycache__','*.pyc','*.pyo','.git','node_modules')
+    ignore = shutil.ignore_patterns('__pycache__','.pytest_cache','*.pyc','*.pyo','.git','node_modules')
     for name in ('app','runtime','vendor','assets','docs','tools','tests'):
         if (source/name).is_dir():
             shutil.copytree(source/name,destination/name,ignore=ignore)
     for pattern in ('launch.py','run-studio*','requirements*.txt','requirements*.lock','README*','LICENSE*','NOTICE*','APPLICATION_RELEASE.json'):
         for path in source.glob(pattern):
             if path.is_file():shutil.copy2(path,destination/path.name)
+    if (destination/'run-studio.sh').is_file():
+        (destination/'run-studio.sh').chmod(0o755)
+    copy_release_evidence(source,destination)
     return destination
 
 
@@ -173,6 +202,14 @@ def package(root, output, source_commit, validation=None, part_bytes=1_500_000_0
     target = root/'evidence/v050-release';target.mkdir(parents=True,exist_ok=True)
     if validation.resolve() != (target/'VALIDATION.json').resolve():
         shutil.copy2(validation,target/'VALIDATION.json')
+    for name in REQUIRED_CHECKS:
+        for suffix in ('.stdout.txt','.stderr.txt','.xml'):
+            source=validation.parent/(name+suffix)
+            if source.is_file():shutil.copy2(source,target/source.name)
+    native_evidence=validation.parent/'native-model-media'
+    if native_evidence.is_dir() and native_evidence.resolve()!=(target/'native-model-media').resolve():
+        shutil.copytree(native_evidence,target/'native-model-media',dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns('__pycache__','*kernel-cache*','.pytest_cache'))
     platform_name = 'Windows_x64' if (root/'runtime/cpython/python.exe').is_file() else 'Linux_x86_64'
     entries = inventory(root, {'FULL_PACKAGE_MANIFEST_v050.json'})
     manifest = {'schema':'imaginery.full-package.v1','version':'0.5.0','kind':'complete-application-and-runtime',
@@ -187,6 +224,10 @@ def package(root, output, source_commit, validation=None, part_bytes=1_500_000_0
     if inventory(root, {'FULL_PACKAGE_MANIFEST_v050.json'}) != entries:
         raise RuntimeError('Package source changed while creating the archive')
     archive_check=verify_full_package_archive(archive,manifest)
+    if platform_name=='Linux_x86_64':
+        restore=output/'Restore-Linux.sh';shutil.copy2(root/'tools/Restore-Linux.sh',restore);restore.chmod(0o755)
+        for name in ('Restore-Windows.ps1','Restore-Windows.cmd'):
+            (output/name).unlink(missing_ok=True)
     report={'status':'packaged_and_integrity_verified','version':'0.5.0','source_commit':source_commit,
         'platform':platform_name,'archive':str(archive),'stage':str(root),'file_count':len(entries),
         'bytes':manifest['bytes'],'runtime':check,'validation':manifest['validation'],

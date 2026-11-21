@@ -97,3 +97,95 @@ def test_space_asset_preserves_native_connectivity_after_copy_and_offset(studio,
         assert all(p['wall_entity_id'].startswith('copy-') for p in layout['portals'])
         assert all(r['floor_z']==2 for r in layout['rooms'])
     finally:destination.manager.close()
+
+
+@pytest.mark.parametrize('target_seed',[27183,31415])
+def test_semantic_instance_rebinds_live_field_operations_and_surface_materials(studio,tmp_path,target_seed):
+    import trimesh
+    from imaginery.snapshot import prepare_snapshot
+    from imaginery.geometry import read_mesh_arrays
+    s,_=studio
+    s.call('material.update',{'id':'default','patch':{'field_resolution':32,
+        'fields':{'peel':{'amount':.6,'scale_m':.35,'thickness_m':.01}}}})
+    mesh=trimesh.creation.icosphere(subdivisions=1)
+    s.call('entity.add',{'id':'surface','kind':'mesh','params':{
+        'source_mesh':{'vertices':mesh.vertices.tolist(),'faces':mesh.faces.tolist()},
+        'geometry_operations':[{'op':'uv_atlas'},{'op':'field_displace','material_id':'default'}]}})
+    s.call('entity.add',{'id':'wall','kind':'wall','params':{'width':1,'height':1,'thickness':.1,
+        'materials':{'back':'default'},'field_binding':{'material_id':'default','field':'peel'}}})
+    expected=prepare_snapshot(s.store.snapshot(),s.store.project_dir)
+    original=read_mesh_arrays(next(e for e in expected['entities'] if e['id']=='surface')['geometry'],s.store.project_dir)['positions']
+    s.call('library.capture',{'id':'bound-surfaces','entity_ids':['surface','wall'],
+        'semantics':{'domain':'material_geometry','roles':['surface']}})
+    destination=StudioService(ProjectStore.create(tmp_path/'copied-fields'))
+    try:
+        source=destination.store.snapshot();source['seed']=target_seed
+        destination.call('source.replace',{'source':source})
+        destination.call('library.instantiate',{'source_project':str(s.store.project_dir),'id':'bound-surfaces','prefix':'copy'})
+        snapshot=prepare_snapshot(destination.store.snapshot(),destination.store.project_dir)
+        entities={e['id']:e for e in destination.store.source['entities']}
+        assert entities['copy-surface']['params']['geometry_operations'][1]['material_id']=='copy-default'
+        assert entities['copy-wall']['params']['field_binding']['material_id']=='copy-default'
+        assert entities['copy-wall']['params']['materials']['back']=='copy-default'
+        actual=read_mesh_arrays(next(e for e in snapshot['entities'] if e['id']=='copy-surface')['geometry'],destination.store.project_dir)['positions']
+        assert np.allclose(actual,original,atol=.0000001)
+        original_wall=read_mesh_arrays(next(e for e in expected['entities'] if e['id']=='wall')['geometry'],s.store.project_dir)['positions']
+        copied_wall=read_mesh_arrays(next(e for e in snapshot['entities'] if e['id']=='copy-wall')['geometry'],destination.store.project_dir)['positions']
+        assert np.array_equal(copied_wall,original_wall)
+        from PIL import Image
+        for channel in ('base_color','roughness','normal'):
+            old_texture=expected['materials']['default']['textures'][channel]
+            new_texture=snapshot['materials']['copy-default']['textures'][channel]
+            old_path=s.store.resolve(old_texture['path'] if isinstance(old_texture,dict) else old_texture)
+            new_path=destination.store.resolve(new_texture['path'] if isinstance(new_texture,dict) else new_texture)
+            assert np.array_equal(np.asarray(Image.open(old_path)),np.asarray(Image.open(new_path)))
+        assert snapshot['field_bindings'][0]['material_id']=='copy-default'
+        assert all(part['material'] in snapshot['materials'] for e in snapshot['entities'] for part in e['geometry'].get('parts',[]))
+    finally:destination.manager.close()
+
+
+def test_semantic_procedural_instance_retains_its_seed_across_project_contexts(studio,tmp_path):
+    from imaginery.snapshot import prepare_snapshot
+    from imaginery.geometry import read_mesh_arrays
+    s,_=studio
+    s.call('entity.add',{'id':'terrain','kind':'terrain','params':{'size':[1,1],'resolution':8,'amplitude':.2,'wavelength':.3}})
+    expected=prepare_snapshot(s.store.snapshot(),s.store.project_dir)
+    points=read_mesh_arrays(expected['entities'][0]['geometry'],s.store.project_dir)['positions']
+    s.call('library.capture',{'id':'terrain-v1','entity_ids':['terrain'],'semantics':{'domain':'terrain','roles':['ground']}})
+    destination=StudioService(ProjectStore.create(tmp_path/'new-terrain'))
+    try:
+        source=destination.store.snapshot();source['seed']=31415
+        destination.call('source.replace',{'source':source})
+        destination.call('library.instantiate',{'source_project':str(s.store.project_dir),'id':'terrain-v1','prefix':'copy'})
+        for seed in [31415,98765]:
+            source=destination.store.snapshot();source['seed']=seed
+            destination.call('source.replace',{'source':source})
+            compiled=prepare_snapshot(destination.store.snapshot(),destination.store.project_dir)
+            actual=read_mesh_arrays(compiled['entities'][0]['geometry'],destination.store.project_dir)['positions']
+            assert np.array_equal(actual,points)
+            assert destination.store.source['seed']==seed
+    finally:destination.manager.close()
+
+
+def test_semantic_opening_binding_tracks_its_private_wall_after_relocation(studio,tmp_path):
+    s,_=studio
+    s.call('entity.add',{'id':'wall','kind':'wall','params':{'width':4,'height':3,'thickness':.2,
+        'openings':[{'id':'entry','kind':'door','width':1,'height':2.1,'x':0,'z':0}]}})
+    s.call('entity.add',{'id':'frame','kind':'frame','params':{
+        'opening_binding':{'wall_id':'wall','opening_id':'entry','role':'frame','border':.07,'depth':.12}}})
+    s.call('library.capture',{'id':'doorway','entity_ids':['wall'],'semantics':{'domain':'space','roles':['doorway']}})
+    destination=StudioService(ProjectStore.create(tmp_path/'doorway-copy'))
+    try:
+        destination.call('library.instantiate',{'source_project':str(s.store.project_dir),'id':'doorway','prefix':'copy','offset':[5,0,0]})
+        copied=destination.store.entity('copy-frame')
+        assert copied['parent']=='copy-wall' and copied['params']['opening_binding']['wall_id']=='copy-wall'
+        destination.call('entity.update',{'id':'copy-wall','patch':{'params':{'openings':[
+            {'id':'entry','kind':'door','width':1.3,'height':2.1,'x':.2,'z':0}]}}})
+        copied=destination.store.entity('copy-frame')
+        assert copied['params']['width']==pytest.approx(1.44) and copied['position'][0]==pytest.approx(.2)
+        assert s.store.entity('frame')['params']['width']==pytest.approx(1.14)
+        from imaginery.snapshot import prepare_snapshot
+        from imaginery.physics import CollisionWorld
+        scene=prepare_snapshot(destination.store.snapshot(),destination.store.project_dir)
+        assert not CollisionWorld(scene,destination.store.project_dir).sweep_capsule([5.2,-.6,.02],[5.2,.6,.02])['blocked']
+    finally:destination.manager.close()

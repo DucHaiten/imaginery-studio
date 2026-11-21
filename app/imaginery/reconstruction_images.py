@@ -203,18 +203,39 @@ def visual_hull(views,bounds,*,resolution=80,depth_tolerance_m=0.,prior_back_dep
     bounds=tight
     extent=bounds[1]-bounds[0];spacing=float(extent.max()/(int(resolution)-2));shape=np.maximum(4,np.ceil(extent/spacing).astype(int)+3)
     origin=bounds[0]-spacing;occupancy=np.zeros(shape,dtype=bool)
-    prior_tree=None
+    prior_tree=None;prior_volume=None
     if shape_prior is not None:
         from scipy.spatial import cKDTree
         prior_vertices=np.asarray(shape_prior['vertices'],float);prior_normals=np.asarray(shape_prior['normals'],float)
         if prior_vertices.shape!=prior_normals.shape or prior_vertices.ndim!=2 or prior_vertices.shape[1]!=3:raise ValueError('Shape prior requires matching vertex positions and outward normals')
         prior_tree=cKDTree(prior_vertices);prior_offset=float(shape_prior['max_offset_m'])
         if prior_offset<=0:raise ValueError('Shape prior outward offset must be positive')
+        if shape_prior.get('faces') is not None:
+            # A nearest-normal halfspace is not a solid: at open necks and sharp
+            # creases it can admit distant exterior walls. Cap boundary loops
+            # only in the prior, voxelize a closed interior, then offset its
+            # Euclidean distance field. Retained anatomical mesh is unchanged.
+            import trimesh
+            pf=np.asarray(shape_prior['faces'],int);pv=prior_vertices.copy()
+            edges=np.concatenate([pf[:,[0,1]],pf[:,[1,2]],pf[:,[2,0]]]);_,inverse,count=np.unique(np.sort(edges,axis=1),axis=0,return_inverse=True,return_counts=True)
+            boundary=edges[count[inverse]==1];caps=[]
+            if len(boundary):
+                components=trimesh.graph.connected_components(boundary,min_len=3)
+                for component in components:
+                    selected=boundary[np.isin(boundary[:,0],component)&np.isin(boundary[:,1],component)]
+                    centre=len(pv);pv=np.vstack([pv,pv[np.asarray(component,int)].mean(0)])
+                    caps.extend([[int(b),int(a),centre] for a,b in selected])
+            closed=trimesh.Trimesh(pv,np.vstack([pf,np.asarray(caps,int).reshape(-1,3)]),process=False)
+            voxel=closed.voxelized(spacing).fill();indices=np.rint((voxel.points-origin)/spacing).astype(int)
+            valid=np.all((indices>=0)&(indices<shape),axis=1);indices=indices[valid];solid=np.zeros(shape,bool);solid[tuple(indices.T)]=True
+            solid=ndimage.binary_fill_holes(ndimage.binary_closing(solid,iterations=1))
+            prior_volume=ndimage.distance_transform_edt(~solid)*spacing<=prior_offset
     xy=np.indices(shape[:2]).reshape(2,-1).T
     for iz in range(shape[2]):
         if cancel and cancel():raise InterruptedError('Visual-hull reconstruction cancelled')
         xyz=np.column_stack([xy,np.full(len(xy),iz)])*spacing+origin;keep=np.ones(len(xyz),bool)
-        if prior_tree is not None:
+        if prior_volume is not None:keep&=prior_volume[:,:,iz].reshape(-1)
+        elif prior_tree is not None:
             _,nearest=prior_tree.query(xyz);signed=np.einsum('ij,ij->i',xyz-prior_vertices[nearest],prior_normals[nearest]);keep&=signed<=prior_offset
         for view in views:
             cam=view['camera'];uv,z=project_points(xyz,cam);x=np.rint(uv[:,0]).astype(int);y=np.rint(uv[:,1]).astype(int)
@@ -233,6 +254,10 @@ def visual_hull(views,bounds,*,resolution=80,depth_tolerance_m=0.,prior_back_dep
         occupancy[:,:,iz]=keep.reshape(shape[:2])
     occupancy[[0,-1],:,:]=False;occupancy[:,[0,-1],:]=False;occupancy[:,:,[0,-1]]=False
     if not occupancy.any():raise ValueError('Reference silhouettes/depths have no common occupied volume')
+    removed_components=0
+    if shape_prior is not None and shape_prior.get('retain_main_component',True):
+        components,count=ndimage.label(occupancy);sizes=np.bincount(components.ravel());sizes[0]=0;largest=int(np.argmax(sizes))
+        removed_components=int(count-1);occupancy=components==largest
     vertices,faces,normals,_=marching_cubes(occupancy.astype(np.float32),level=.5,spacing=(spacing,)*3,allow_degenerate=False)
     vertices+=origin
     # Marching cubes orientation is made consistent for native normal generation.
@@ -242,6 +267,7 @@ def visual_hull(views,bounds,*,resolution=80,depth_tolerance_m=0.,prior_back_dep
             'grid_shape':shape.tolist(),'occupancy':int(occupancy.sum()),'closed':bool(mesh.is_watertight),
             'method':'joint silhouette/depth carving and marching cubes',
             'shape_prior_max_offset_m':None if shape_prior is None else prior_offset,
+            'shape_prior_solid_voxelized':prior_volume is not None,'removed_disconnected_prior_components':removed_components,
             'inferred_surface':'silhouette-envelope concavities and unobserved back surfaces are priors'}
 
 
@@ -279,8 +305,14 @@ def dispatch_images(name,args,source,root):
     root=Path(root);start=time.perf_counter();cancel_path=args.get('cancel_path');cancel=(lambda:Path(cancel_path).exists()) if cancel_path else None
     if name=='reconstruction.from_video':
         from .video_observations import decode_video_frames
+        selected=args.get('frame_indices');legacy=args.get('frames')
+        if selected is not None and legacy is not None and selected!=legacy:
+            raise ValueError('Conflicting frame_indices and legacy frames selections')
+        if selected is None:selected=legacy
+        if selected is not None and args.get('frame_count') is not None:
+            raise ValueError('Select video frame_indices or frame_count, not both')
         path=_resolve(args['video'],root);out=root/'references'/'video'/hashlib.sha256(path.read_bytes()).hexdigest()[:20]
-        decoded=decode_video_frames(path,frame_indices=args.get('frames'),frame_count=None if args.get('frames') is not None else int(args.get('frame_count',6)),output_directory=out)
+        decoded=decode_video_frames(path,frame_indices=selected,frame_count=None if selected is not None else args.get('frame_count',6),output_directory=out)
         images=[{'id':'frame_'+str(frame['index']),'path':frame['path'],'time_seconds':frame['time_seconds'],'pts':frame['pts'],'time_base':frame['time_base'],'timestamp_fraction':frame['timestamp_fraction']} for frame in decoded['frames']]
         result=dispatch_images('reconstruction.from_images',{**args,'images':images},source,root)
         result['result']['video']={**{k:v for k,v in decoded.items() if k!='frames'},'frames':[{k:v for k,v in frame.items() if k!='rgb'} for frame in decoded['frames']]};return result

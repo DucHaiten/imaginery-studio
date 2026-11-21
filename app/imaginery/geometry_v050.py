@@ -538,6 +538,19 @@ def prepare_geometry_sources(snapshot):
     return records
 
 
+def _operation_status(reports):
+    """Expose this producer's measured completion outside diagnostic arrays."""
+    from .operation_status import result_exit_code
+    for report in reports:
+        if result_exit_code(report, allow_pending=False):
+            return report.get('status', 'needs_repair')
+        # UV quality is an explicit output contract of the atlas producer.
+        # Topology and other optional diagnostics have separate goal criteria.
+        if report.get('operation') == 'uv_atlas' and report.get('uv', {}).get('status') != 'pass':
+            return 'needs_repair'
+    return 'completed'
+
+
 def process_mesh(vertices, faces, operations, normals=None, uv=None, face_groups=None):
     """Execute reusable ordered mesh producers, with propagated face identity."""
     current = _result(vertices, faces, normals, uv)
@@ -563,7 +576,7 @@ def process_mesh(vertices, faces, operations, normals=None, uv=None, face_groups
             raise ValueError('Unsupported geometry producer: ' + str(op))
         groups = [copy.deepcopy(groups[i]) if i >= 0 else {'surface': 'repair_cap', 'part': 'body'} for i in current.pop('face_sources')]
         reports.append(current['report'])
-    current['face_groups'] = groups; current['report'] = {'operations': reports}
+    current['face_groups'] = groups; current['report'] = {'operations': reports}; current['status'] = _operation_status(reports)
     return current
 
 
@@ -660,7 +673,8 @@ def prepare_geometry_operations(snapshot, project_dir):
         for op in operations:
             if op.get('op') == 'field_displace' and 'material_id' in op:
                 mid = op.pop('material_id'); material = copy.deepcopy(snapshot['materials'][mid])
-                op['fields'] = copy.deepcopy(material.get('fields', {})); op.setdefault('seed', snapshot.get('seed', 0))
+                op['fields'] = copy.deepcopy(material.get('fields', {}))
+                op.setdefault('seed', material.get('field_seed', entity.get('procedural_seed', snapshot.get('seed', 0))))
                 mapping = op['fields'].get('mapping', material.get('field_domain', {}))
                 op.setdefault('chart', 'uv'); op.setdefault('size_m', mapping.get('size_m', [2, 2])); op.setdefault('origin', mapping.get('origin', [0, 0]))
                 if op['chart'] != 'uv':
@@ -716,7 +730,9 @@ def prepare_geometry_operations(snapshot, project_dir):
         for part in manifest['parts']:
             part['path'] = (directory / part['path']).relative_to(project).as_posix()
         manifest['operation_identity'] = key; entity['geometry'] = manifest
-        records.append({'entity_id': entity['id'], 'identity': key, 'cache_hit': cache_hit, 'operations': manifest['features']['geometry_operations']})
+        reports = manifest['features']['geometry_operations']
+        records.append({'entity_id': entity['id'], 'identity': key, 'cache_hit': cache_hit,
+                        'operations': reports, 'status': _operation_status(reports)})
     snapshot['geometry_operation_results'] = records
     return records
 

@@ -243,20 +243,83 @@ def omit_unconsumed_qt_plugins(runtime):
     return removed
 
 
-def retain_gles(runtime):
-    """Fetch the one absent build-host GL dispatch library by immutable identity."""
-    specification=json.loads((ROOT/'tools/linux_runtime_v050_sources.json').read_text())['libgles2']
-    with urlopen(Request(specification['url'],headers={'User-Agent':'Imaginery-Studio/0.5.0'}),timeout=60) as response:
-        data=response.read()
+def pinned_archive(specification, cache=None):
+    """Reuse a verified immutable download, and never accept a partial cache file."""
+    cache=Path(cache or ROOT/'build/runtime-downloads');cache.mkdir(parents=True,exist_ok=True)
+    path=cache/specification['url'].rsplit('/',1)[-1]
+    if path.is_file():
+        data=path.read_bytes()
+        if len(data)==specification['bytes'] and hashlib.sha256(data).hexdigest()==specification['sha256']:
+            return data
+    with urlopen(Request(specification['url'],headers={'User-Agent':'Imaginery-Studio/0.5.0'}),timeout=60) as response:data=response.read()
     if len(data)!=specification['bytes'] or hashlib.sha256(data).hexdigest()!=specification['sha256']:
-        raise RuntimeError('Pinned GLES source archive identity mismatch')
+        raise RuntimeError('Pinned source archive identity mismatch: '+specification['name'])
+    temporary=path.with_name(path.name+'.partial');temporary.write_bytes(data);os.replace(temporary,path)
+    return data
+
+
+def debian_payload(data):
     if data[:8]!=b'!<arch>\n':raise RuntimeError('Invalid Debian ar container')
     offset=8;payload=None
     while offset+60<=len(data):
         header=data[offset:offset+60];size=int(header[48:58].strip());name=header[:16].decode().strip().rstrip('/')
         body=data[offset+60:offset+60+size];offset+=60+size+(size%2)
         if name.startswith('data.tar.'):payload=body;break
-    if payload is None:raise RuntimeError('Pinned GLES archive has no data container')
+    if payload is None:raise RuntimeError('Pinned Debian archive has no data container')
+    return payload
+
+
+def retain_fonts(root, cache=None):
+    """Restore the exact licensed DejaVu 2.37 files from pinned Debian archives."""
+    root=Path(root).resolve();target=root/'assets/fonts';target.mkdir(parents=True,exist_ok=True)
+    source=ROOT/'assets/fonts/FONT_PROVENANCE_LINUX.json'
+    provenance=json.loads(source.read_text(encoding='utf-8'))
+    expected={entry['path']:entry for entry in provenance['files']}
+    if not expected or any(Path(name).name!=name or not name.endswith('.ttf') for name in expected):
+        raise RuntimeError('Invalid bundled font inventory')
+    sources=json.loads((ROOT/'tools/linux_runtime_v050_sources.json').read_text())['fonts']
+    def verified(name):
+        path=target/name;entry=expected[name]
+        return path.is_file() and not path.is_symlink() and path.stat().st_size==entry['bytes'] and sha(path)==entry['sha256']
+    pending={name for name in expected if not verified(name)}
+    notices=[]
+    # Notices and all font members are validated together on first materialization.
+    if pending or not (target/'DejaVu-Debian-copyright.txt').is_file():
+        found=set()
+        for specification in sources:
+            data=pinned_archive(specification,cache)
+            with tarfile.open(fileobj=io.BytesIO(debian_payload(data)),mode='r:*') as archive:
+                for member in archive:
+                    name=Path(member.name).name
+                    if not member.isfile():continue
+                    if name in expected:
+                        raw=archive.extractfile(member).read();entry=expected[name]
+                        if len(raw)!=entry['bytes'] or hashlib.sha256(raw).hexdigest()!=entry['sha256']:
+                            raise RuntimeError('Pinned font archive member differs: '+name)
+                        if name in found:raise RuntimeError('Duplicated font in pinned archives: '+name)
+                        found.add(name)
+                        if name in pending:
+                            temporary=(target/name).with_name(name+'.partial');temporary.write_bytes(raw);os.replace(temporary,target/name)
+                    elif member.name.endswith('/copyright'):
+                        notices.append(specification['name']+' '+specification['version']+'\n'+archive.extractfile(member).read().decode('utf-8'))
+        if found!=set(expected):raise RuntimeError('Pinned font archives do not supply the complete inventory')
+        (target/'DejaVu-Debian-copyright.txt').write_text('\n\n'.join(notices),encoding='utf-8')
+    if not all(verified(name) for name in expected):raise RuntimeError('Bundled font byte identity differs')
+    copy_file(ROOT/'assets/fonts/DejaVu-LICENSE.txt',target/'DejaVu-LICENSE.txt')
+    provenance.pop('source_directory',None)
+    provenance.update(family='DejaVu 2.37',distribution_version='2.37-8',sources=sources,
+                      distribution_license_file='DejaVu-Debian-copyright.txt')
+    (target/'FONT_PROVENANCE_LINUX.json').write_text(json.dumps(provenance,indent=2)+'\n',encoding='utf-8')
+    result={'status':'passed','fonts':len(expected),'bytes':sum(entry['bytes'] for entry in expected.values()),
+            'all_declared_hashes_verified':True,'sources':sources}
+    print(json.dumps(result),flush=True)
+    return result
+
+
+def retain_gles(runtime, cache=None):
+    """Fetch the one absent build-host GL dispatch library by immutable identity."""
+    specification=json.loads((ROOT/'tools/linux_runtime_v050_sources.json').read_text())['libgles2']
+    payload=debian_payload(pinned_archive(specification,cache))
     with tarfile.open(fileobj=io.BytesIO(payload),mode='r:*') as archive:
         library=next(member for member in archive if member.isfile() and Path(member.name).name.startswith('libGLESv2.so.2.'))
         target=runtime/'lib/libGLESv2.so.2';target.parent.mkdir(exist_ok=True)
@@ -268,10 +331,11 @@ def retain_gles(runtime):
     (source/'SOURCE.json').write_text(json.dumps(specification,indent=2)+'\n')
 
 
-def build(output):
+def build(output, cache=None):
     if sys.platform!='linux' or sys.version_info[:2]!=(3,12):
         raise RuntimeError('This builder targets CPython 3.12 Linux; Windows uses build_windows.py')
     output=Path(output).resolve();output.mkdir(parents=True,exist_ok=True)
+    retain_fonts(output.parent,cache)
     selected,dependency_audit=distributions()
     packages=output/'python'
     if any(Path(dist.locate_file('')).resolve()==packages.resolve() for dist in selected):
@@ -306,7 +370,7 @@ def build(output):
         candidates=[Path('/usr/lib/x86_64-linux-gnu'),Path('/lib/x86_64-linux-gnu')]
         candidate=next((base/name for base in candidates if (base/name).is_file()),None)
         if candidate:copy_file(candidate,output/'lib'/name)
-        elif name=='libGLESv2.so.2':retain_gles(output)
+        elif name=='libGLESv2.so.2':retain_gles(output,cache)
         else:raise RuntimeError('Required build-host shared library is absent: '+name)
     print('Collecting native dependency closure',flush=True)
     omitted=omit_unconsumed_qt_plugins(output)
@@ -360,5 +424,10 @@ def refresh_manifest(output):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=ROOT/'runtime');parser.add_argument('--refresh-manifest',action='store_true')
-    args=parser.parse_args();(refresh_manifest if args.refresh_manifest else build)(args.output)
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=ROOT/'runtime')
+    mode=parser.add_mutually_exclusive_group();mode.add_argument('--refresh-manifest',action='store_true');mode.add_argument('--fonts-only',action='store_true')
+    parser.add_argument('--download-cache',type=Path)
+    args=parser.parse_args()
+    if args.fonts_only:retain_fonts(args.output.resolve().parent,args.download_cache)
+    elif args.refresh_manifest:refresh_manifest(args.output)
+    else:build(args.output,args.download_cache)

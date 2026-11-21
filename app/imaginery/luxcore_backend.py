@@ -527,6 +527,9 @@ def _configuration_values(settings, selection, output_dir):
             "opencl.devices.select": "".join("1" if i == index else "0" for i in range(count)),
             "opencl.native.threads.count": 0})
     outputs = ["RGB", "SAMPLECOUNT"]
+    if settings.get("transparent_background"):
+        values['path.forceblackbackground.enable'] = True
+        outputs.append('ALPHA')
     if settings.get("aov") or settings.get("denoise"):
         outputs += ["DEPTH", "SHADING_NORMAL", "OBJECT_ID", "ALBEDO"]
     for index, name in enumerate(outputs):
@@ -674,7 +677,7 @@ def _main():
 
 
 def _render_snapshot(snapshot, project_dir, output_dir, settings, cancel_path, callback):
-    from .renderer import (_settings, _profile, _json_write, _png_write, display_transform,
+    from .renderer import (_settings, _profile, _json_write, _png_write, display_transform, display_rgba,
                            denoise_linear, RendererError, RenderCancelled, AOV_CHANNELS)
     output_dir = Path(output_dir).resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -749,7 +752,11 @@ def _render_snapshot(snapshot, project_dir, output_dir, settings, cancel_path, c
             if passes > 0 and (done or now - last_preview >= .5):
                 raw = _film_output(session.GetFilm(), "RGB", s["width"], s["height"], 3)
                 if np.isfinite(raw).all():
-                    _png_write(paths["preview"], display_transform(raw, camera, s["seed"]))
+                    if s.get('transparent_background'):
+                        preview_alpha=_film_output(session.GetFilm(),'ALPHA',s['width'],s['height'])[:,:,0]
+                        _png_write(paths['preview'],display_rgba(raw,preview_alpha,camera,s['seed']))
+                    else:
+                        _png_write(paths["preview"], display_transform(raw, camera, s["seed"]))
                 last_preview = now
                 result["sampling"]["native_batches"] += 1
                 progress({"event": "batch_completed", "fraction": min(1., passes / s["spp"]), "completed_spp": passes,
@@ -783,6 +790,17 @@ def _render_snapshot(snapshot, project_dir, output_dir, settings, cancel_path, c
         paths["linear_exr"] = str(output_dir / "linear.exr")
         paths["png"] = str(output_dir / "frame.png")
         _write_exr(paths["linear_exr"], raw)
+        alpha=None
+        if s.get('transparent_background'):
+            alpha=_film_output(film,'ALPHA',s['width'],s['height'])[:,:,0]
+            paths['alpha_exr']=str(output_dir/'alpha.exr');_write_exr(paths['alpha_exr'],alpha[...,None],['A'])
+            result['alpha']={'enabled':True,'source':'native LuxCore ALPHA sample coverage','force_black_background':True,
+                'linear_exr':'premultiplied linear RGB radiance with transparent background','alpha_exr':'unwarped native sample coverage, float32',
+                'png':'straight RGBA; linear unpremultiplication before camera display transform',
+                'display_lens_resampling':'premultiplied RGB and coverage together; maximum per-channel coverage under chromatic offsets',
+                'background_inferred_from_rgb':False,'mean_coverage':float(alpha.mean())}
+        def display(pixels):
+            return display_rgba(pixels,alpha,camera,s['seed']) if alpha is not None else display_transform(pixels,camera,s['seed'])
         displayed = raw
         if s.get("denoise"):
             progress({"event": "denoise_started", "fraction": 1., "device": "CPU"})
@@ -790,8 +808,8 @@ def _render_snapshot(snapshot, project_dir, output_dir, settings, cancel_path, c
             paths["denoised_exr"] = str(output_dir / "denoised.exr")
             paths["raw_png"] = str(output_dir / "raw.png")
             _write_exr(paths["denoised_exr"], displayed)
-            _png_write(paths["raw_png"], display_transform(raw, camera, s["seed"]))
-        png = display_transform(displayed, camera, s["seed"])
+            _png_write(paths["raw_png"], display(raw))
+        png = display(displayed)
         _png_write(paths["png"], png)
         _png_write(paths["preview"], png)
         if s.get("aov"):

@@ -82,6 +82,7 @@ def configure(source, request):
         for key in ('intent','profile'):
             if key in old and goal.get(key)!=old[key]:raise ValueError('Changing the active goal '+key+' requires new_goal')
         if not set(old.get('required_parts',[]))<=set(goal.get('required_parts',[])):raise ValueError('Required goal parts cannot be removed within the active goal')
+        if not set(old.get('required_operations',[]))<=set(goal.get('required_operations',[])):raise ValueError('Required goal operations cannot be removed within the active goal')
         old_views={v['id']:v for v in old.get('views',[])};new_views={v['id']:v for v in goal.get('views',[])}
         if any(new_views.get(key)!=value for key,value in old_views.items()):raise ValueError('Required goal views cannot be removed or changed within the active goal')
     previous=current.get('criteria',[])
@@ -146,6 +147,8 @@ def validate_contract(workflow):
         if not isinstance(protected,list) or any(not isinstance(x,str) or not x for x in protected) or set(protected)&set(allowed):raise ValueError('Protected repair targets must be distinct from allowed targets')
     goal=workflow.get('goal',{})
     if not isinstance(goal,dict) or not isinstance(goal.get('profile','generic'),str):raise ValueError('Workflow goal needs a profile')
+    operations=goal.get('required_operations',[])
+    if not isinstance(operations,list) or not all(isinstance(item,str) and item for item in operations):raise ValueError('Required goal operations must be a list of operation identities')
     view_ids=[]
     for view in goal.get('views',[]):
         if not isinstance(view.get('id'),str) or not view['id'] or not isinstance(view.get('camera'),dict):raise ValueError('View needs ID and camera')
@@ -250,7 +253,21 @@ class ProjectWorkflow:
 
     def criteria(self,source=None):
         source=self.store.source if source is None else source
-        return copy.deepcopy(source.get('workflow',{}).get('criteria',DEFAULT_CRITERIA))
+        criteria=copy.deepcopy(source.get('workflow',{}).get('criteria',DEFAULT_CRITERIA))
+        cps=source.get('workflow',{}).get('cps',{})
+        if cps.get('activation')=='active':
+            # Activation is a normal-route obligation. A caller cannot remove
+            # it by forgetting to add a criterion or by overriding its ID.
+            required=[{'id':'cps.output_contract','kind':'cps','required':True,'gate_id':'GATE-S9-CORE-CONTRACT'},
+                      {'id':'cps.delivery','kind':'cps','required':True,'gate_id':'GATE-COMPLETION-DELIVERY'}]
+            records=cps.get('kernel',{}).get('records',{}).get('OutputContract',[])
+            contract=records[-1]['payload'] if records else {}
+            bindings=contract.get('source_bindings',{});parts=[]
+            for key in contract.get('required_ids',[]):
+                bound=bindings.get(key,key);parts.extend(bound if isinstance(bound,list) else [bound])
+            if parts:required.append({'id':'cps.required_parts','kind':'parts','required':True,'parts':sorted(set(parts))})
+            overrides={item['id'] for item in required};criteria=[item for item in criteria if item['id'] not in overrides]+required
+        return criteria
 
     def views(self,source=None,compiled=None):
         source=self.store.snapshot() if source is None else source
@@ -390,6 +407,24 @@ class ProjectWorkflow:
             if not path.is_file() or file_sha256(path)!=artifact['sha256']:raise ValueError('Recorded evidence artifact changed')
         for manifest in record.get('retained_manifests',[]):verify_retained(manifest)
 
+    def _recording_observation(self,recorder,session_id):
+        state=recorder.status(session_id);folder=Path(state['manifest_path']).parent
+        captures=recorder._captures(session_id);artifacts={}
+        for path in (folder/'session.json',folder/'events.jsonl',folder/'captures.jsonl'):
+            artifacts[str(path)]=file_sha256(path)
+        events=[json.loads(line) for line in (folder/'events.jsonl').read_text().splitlines()]
+        for event in events:
+            if event.get('source_path'):artifacts[event['source_path']]=event['source_file_sha256']
+        for capture in captures:artifacts[capture['path']]=capture['sha256']
+        media=state['media'];artifacts[media['path']]=media['sha256']
+        for frame in media['frame_mapping']:
+            artifacts[str(folder/'encoded-frames'/('frame_%06d.png'%frame['frame']))]=captures[frame['capture_index']]['sha256']
+        validation=media['validation']
+        if validation.get('decoder') and validation.get('decoder_sha256'):artifacts[validation['decoder']]=validation['decoder_sha256']
+        observation={'provider':'native_session_recording','session_id':session_id,
+                     'artifacts':[{'path':path,'sha256':sha} for path,sha in sorted(artifacts.items())]}
+        self._verify_artifacts(observation);return observation
+
     def _temporal_evidence(self,criterion,basis,artifact_sha256=None):
         if criterion.get('provider')!='encoded_video_integrity':return 'UNKNOWN',{'reason':'No qualified evaluator for the requested temporal property','available_provider':'encoded_video_integrity','scope':'encoding/timing only'}
         matches=[]
@@ -409,7 +444,7 @@ class ProjectWorkflow:
             if begin<observed[0] or end>observed[1]:mismatches.append('source_interval_coverage')
         return ('FAIL' if mismatches else 'PASS'),{'provider':'encoded_video_integrity','mismatches':mismatches,'observation':record}
 
-    def evaluate(self,*,artifact_sha256=None):
+    def evaluate(self,*,artifact_sha256=None,_candidate=None):
         self.store.refresh();source=self.store.snapshot();criteria=self.criteria(source);compiled=None;basis=None;results=[]
         for criterion in criteria:
             kind=criterion['kind'];outcome='UNKNOWN';measurement={}
@@ -455,15 +490,22 @@ class ProjectWorkflow:
                     else:measurement={'reason':'No accepted narrative state exists','model_calls':0}
                 elif kind in {'likeness','surface'}:
                     from .reference import evaluate_reference
-                    measurement=evaluate_reference(source,self.store.project_dir,criterion)
+                    # Workflow identity/obligation fields are not numerical
+                    # reference thresholds. Preserve every actual evaluator
+                    # option so unsupported thresholds still fail explicitly.
+                    override={k:v for k,v in criterion.items() if k not in {'id','kind','required','label','description'}}
+                    measurement=evaluate_reference(source,self.store.project_dir,override)
                     outcome=measurement.get('status','UNKNOWN')
                 elif kind=='recording':
                     from .recording import RecordingSession
                     recorder=RecordingSession(self.store)
                     sid=criterion.get('session_id') or recorder._active_id()
                     if sid:
-                        measurement=recorder.verify(sid,required_provider=criterion.get('provider'),required_source_id=source['id'],minimum_revision=criterion.get('minimum_revision'))
+                        measurement=recorder.verify(sid,required_provider=criterion.get('provider'),required_source_id=source['id'],
+                            minimum_revision=max(source['revision'],criterion.get('minimum_revision',source['revision'])),
+                            required_content_fingerprint=source_basis(source,self.store.project_dir)['content_fingerprint'])
                         outcome='PASS' if measurement.get('passed') or measurement.get('status') in {'PASS','passed','completed'} else 'FAIL'
+                        if outcome=='PASS':measurement['observation']=self._recording_observation(recorder,sid)
                     else:measurement={'reason':'Recording has not been started for this goal'}
                 elif kind=='convergence':
                     from .convergence import ConvergenceRunner
@@ -474,9 +516,31 @@ class ProjectWorkflow:
                 elif kind=='cps':
                     from .cps import validate_kernel,check_gate,evidence_basis
                     cps=source.get('workflow',{}).get('cps',{});validate_kernel(cps)
-                    session=cps.get('kernel',{});decision=check_gate(session,criterion.get('gate_id','GATE-S10-RENDER'),evidence_basis(source,self.store.project_dir)) if session else {}
+                    session=cps.get('kernel',{});gate=criterion.get('gate_id','GATE-S10-RENDER');observation=None
+                    if gate=='GATE-COMPLETION-DELIVERY' and cps.get('activation')=='active':
+                        basis=basis or source_basis(source,self.store.project_dir)
+                        if _candidate is not None:
+                            from .cps import candidate_delivery
+                            observation=candidate_delivery(cps,source,self.store.project_dir,_candidate['artifact'],_candidate['kind'])
+                            observation['basis']=copy.deepcopy(basis)
+                        else:
+                            # Only a native publication witness binds output
+                            # bytes to a source. A host-authored PASS or an
+                            # arbitrary existing file cannot certify export.
+                            matches=[]
+                            for path in self.folder.glob('cps-delivery-*.json'):
+                                try:
+                                    record=self._read_sealed(path)
+                                    if record.get('basis',{}).get('fingerprint')!=basis['fingerprint'] or record.get('session_hash')!=digest(session):continue
+                                    self._verify_artifacts(record);matches.append(record)
+                                except (OSError,ValueError,KeyError,TypeError,RuntimeError):continue
+                            if matches:observation=max(matches,key=lambda row:row.get('created_at',0))
+                        decision=observation['decision'] if observation else {}
+                    else:decision=check_gate(session,gate,evidence_basis(source,self.store.project_dir)) if session else {}
                     outcome='PASS' if decision.get('status') in {'PASS','PASS_WITH_ASSURANCE_LIMIT'} else 'FAIL' if decision.get('status')=='FAIL' else 'UNKNOWN'
                     measurement={'decision':decision,'semantic_readiness':'M0','scope':'kernel mechanical enforcement, diagnostic semantic judgment'}
+                    if observation:measurement['observation']=observation
+                    elif gate=='GATE-COMPLETION-DELIVERY':measurement['reason']='No current native artifact delivery witness'
                 else:measurement={'reason':'Missing qualified evaluator','required_provider':criterion.get('provider',criterion['id'])}
             except Exception as exc:outcome='FAIL';measurement={'error':type(exc).__name__,'message':str(exc)}
             results.append({'id':criterion['id'],'kind':kind,'required':criterion.get('required',True),'criterion_hash':digest(criterion),'outcome':outcome,'measurement':measurement})
@@ -536,7 +600,8 @@ class ProjectWorkflow:
                 media=observed_validation.get('media_validation',{})
                 if media.get('encoded_sha256')!=actual:raise ValueError('Video candidate has no matching native decoder witness')
                 if not stale:temporal=self._record_temporal(path,observed_validation,input_basis)
-            report=self.evaluate(artifact_sha256=actual if kind=='video' else None)
+            candidate=None if stale else {'kind':kind,'artifact':{'path':str(path),'sha256':actual}}
+            report=self.evaluate(artifact_sha256=actual if kind=='video' else None,_candidate=candidate)
             try:fresh=source_basis(self.store.snapshot(),self.store.project_dir)
             except Exception as exc:fresh={'fingerprint':None,'error':str(exc)}
             stale=stale or input_basis.get('fingerprint')!=fresh['fingerprint'] if input_basis is not None else True
@@ -549,10 +614,17 @@ class ProjectWorkflow:
                 path=destination
                 if temporal:
                     receipt,observation=temporal;observation['artifact']['path']=str(path);self._seal(receipt,observation)
-                    for result in report['criteria']:
-                        recorded=result['measurement'].get('observation')
-                        if recorded and recorded.get('artifact',{}).get('sha256')==actual:recorded['artifact']['path']=str(path)
-                    self._seal(self.folder/'latest.json',report)
+                for result in report['criteria']:
+                    recorded=result['measurement'].get('observation')
+                    if recorded and recorded.get('artifact',{}).get('sha256')==actual:recorded['artifact']['path']=str(path)
+                self._seal(self.folder/'latest.json',report)
+            if completed:
+                for result in report['criteria']:
+                    observation=result['measurement'].get('observation')
+                    if observation and observation.get('provider')=='native_cps_delivery':
+                        observation['created_at']=time.time()
+                        self._seal(self.folder/('cps-delivery-'+actual[:24]+'.json'),observation)
+                self._seal(self.folder/'latest.json',report)
             acceptance=copy.deepcopy(report)
             if stale:acceptance.update(status='stale',reason='candidate_source_basis_does_not_match_current_project',evaluated_current_status=report['status'])
             artifact_receipt={'kind':kind,'path':str(path),'sha256':actual,'bytes':path.stat().st_size,'validation':copy.deepcopy(observed_validation),

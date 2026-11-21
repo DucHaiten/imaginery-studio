@@ -167,6 +167,7 @@ def compile_entity(entity: dict, project_dir: str | Path, seed: int = 0, *, comp
         else:result.setdefault('native',True)
         return result
     if kind not in COMPILED_KINDS:raise GeometryError(f'Unsupported geometry kind: {kind}')
+    seed=entity.get('procedural_seed',seed)
     if type(seed) is not int:raise GeometryError('Geometry seed must be an integer')
     params=entity.get('params',{})
     identity=compiler or compiler_identity();worker=Path(identity['worker']);node=identity['node']

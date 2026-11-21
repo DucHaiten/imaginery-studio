@@ -61,8 +61,13 @@ def resolve_field_bindings(source):
         if "peel_displacement" in params and params["peel_displacement"] != peel:
             raise ValueError("A bound peel field cannot have a conflicting independent peel_displacement")
         params["peel_displacement"] = copy.deepcopy(peel)
+        seed=original.get('field_seed',entity.get('procedural_seed',source.get('seed',0)))
+        if type(seed) is not int:raise ValueError('Bound field seed must be an integer')
+        # Geometry and the private material use one retained field context.
+        # A copied asset must not acquire the destination project's seed.
+        entity['procedural_seed']=seed
         record = {"entity_id": entity["id"], "material_id": material_id, "field": "peel", "surface": "front",
-                  "seed": int(source.get("seed", 0)), "chart": chart,
+                  "seed": seed, "chart": chart,
                   "scope": "wall/front normal displacement and material peel mask; no overhang solver"}
         record["field_sha256"] = hashlib.sha256(json.dumps({"peel": peel, "seed": record["seed"], "chart": chart}, sort_keys=True, allow_nan=False).encode()).hexdigest()
         base_id = material_id + "__field_" + hashlib.sha256(entity["id"].encode()).hexdigest()[:12]

@@ -644,7 +644,7 @@ def _medium(record, material_kind):
 def _settings(snapshot, settings=None):
     s = {"width": 960, "height": 540, "spp": 16, "seed": snapshot.get("seed", 0),
          "max_depth": 16, "integrator": "volpath", "denoise": False,
-         "batch_spp": 8, "tile_size": 256, "aov": True,
+         "batch_spp": 8, "tile_size": 256, "aov": True, "transparent_background": False,
          "release_native_before_postprocess": "auto", "backend": "auto", "device": "auto"}
     # A retained request is not evidence that the native renderer applied it.
     # Reject controls without an implementation instead of echoing them into
@@ -669,6 +669,8 @@ def _settings(snapshot, settings=None):
     release = s["release_native_before_postprocess"]
     if release != "auto" and not isinstance(release, bool):
         raise RendererError("release_native_before_postprocess must be 'auto', true or false")
+    if not isinstance(s["transparent_background"], bool):
+        raise RendererError("transparent_background must be true or false")
     return s
 
 
@@ -692,7 +694,7 @@ def _camera_sensor(camera, settings):
                        "crop_width": settings["width"],
                        "crop_height": settings["height"],
                        "crop_offset_x": 0, "crop_offset_y": 0,
-                       "pixel_format": "rgb", "component_format": "float32", "rfilter": {"type": "box"}},
+                       "pixel_format": "rgba" if settings.get("transparent_background") else "rgb", "component_format": "float32", "rfilter": {"type": "box"}},
               "sampler": {"type": "independent", "sample_count": min(8, settings["spp"])}}
     if aperture:
         sensor.update(aperture_radius=aperture,
@@ -700,7 +702,7 @@ def _camera_sensor(camera, settings):
     return sensor
 
 
-def _make_tile_sensor(base_camera, full_width, full_height, tile_width, tile_height):
+def _make_tile_sensor(base_camera, full_width, full_height, tile_width, tile_height, transparent=False):
     """A native-camera delegate with opaque crop coordinates.
 
     A scalar crop offset in Mitsuba's film specializes the path kernel for every
@@ -712,10 +714,10 @@ def _make_tile_sensor(base_camera, full_width, full_height, tile_width, tile_hei
     mi, dr = _runtime()
     if _TILE_SENSOR_TYPE is None:
         class NativeTileSensor(mi.Sensor):
-            def __init__(self, camera, fw, fh, tw, th):
+            def __init__(self, camera, fw, fh, tw, th, transparent):
                 props = mi.Properties()
                 props["film"] = mi.load_dict({"type": "hdrfilm", "width": tw, "height": th,
-                    "pixel_format": "rgb", "component_format": "float32", "rfilter": {"type": "box"}})
+                    "pixel_format": "rgba" if transparent else "rgb", "component_format": "float32", "rfilter": {"type": "box"}})
                 props["sampler"] = mi.load_dict({"type": "independent", "sample_count": 4})
                 super().__init__(props)
                 self.base_camera = camera
@@ -740,7 +742,7 @@ def _make_tile_sensor(base_camera, full_width, full_height, tile_width, tile_hei
                 return "Imaginery native camera tile delegate"
 
         _TILE_SENSOR_TYPE = NativeTileSensor
-    return _TILE_SENSOR_TYPE(base_camera, full_width, full_height, tile_width, tile_height)
+    return _TILE_SENSOR_TYPE(base_camera, full_width, full_height, tile_width, tile_height, transparent)
 
 
 def _needs_affine_mesh(transform):
@@ -842,6 +844,8 @@ def _build(snapshot, project_dir, settings=None):
                                      "reason": "surface path transport is physically equivalent when no participating medium exists" if not has_media else "physical interior medium requires volumetric transport"}
     audit["unused_source_materials_not_loaded"] = sorted(set(materials) - set(material_objects))
     integrator = {"type": settings["integrator"], "max_depth": settings["max_depth"], "rr_depth": 5}
+    if settings.get("transparent_background"):
+        integrator["hide_emitters"] = True
     if settings.get("aov", True) or settings.get("denoise"):
         integrator = {"type": "aov", "aovs": "depth:depth,normal:sh_normal,shape:shape_index,primitive:prim_index,albedo:albedo", "integrator": integrator}
     scene_dict = {"type": "scene", "integrator": integrator, "sensor": _camera_sensor(snapshot.get("camera", {}), settings)}
@@ -1043,6 +1047,39 @@ def display_transform(linear_rgb, camera, seed=0):
     return np.uint8(np.rint(np.clip(x, 0, 1) * 255))
 
 
+def display_rgba(linear_rgb, alpha, camera, seed=0):
+    """Straight PNG from native premultiplied radiance and sampled coverage.
+
+    Unpremultiplication precedes exposure/tone mapping. Lens resampling operates
+    on premultiplied display RGB and coverage together, including per-channel
+    chromatic offsets. No image colour is used to invent a foreground mask.
+    """
+    alpha=np.asarray(alpha,dtype=np.float32)
+    if alpha.shape!=np.shape(linear_rgb)[:2] or not np.isfinite(alpha).all() or alpha.min() < -.00001 or alpha.max() > 1.00001:
+        raise RendererError("Native alpha must contain finite coverage between zero and one")
+    alpha=np.clip(alpha,0,1)
+    straight=np.divide(linear_rgb,alpha[...,None],out=np.zeros_like(linear_rgb),where=alpha[...,None]>0)
+    p=_profile(camera);x=np.maximum(straight,0)*(2.0**p['exposure_ev'])
+    x=np.clip((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0,1)
+    x=np.where(x<=.0031308,12.92*x,1.055*np.power(x,1/2.4)-.055)
+    h,w=alpha.shape;coverage=alpha
+    if any(p[k] for k in ('distortion','chromatic_aberration','vignette')):
+        out=np.empty_like(x);coverage=np.zeros_like(alpha);premultiplied=x*alpha[...,None]
+        ux=((np.arange(w,dtype=np.float32)+.5)/w*2-1)[None,:]
+        for y0 in range(0,h,128):
+            vy=((np.arange(y0,min(y0+128,h),dtype=np.float32)+.5)/h*2-1)[:,None];r2=ux*ux+vy*vy
+            for channel,ca in enumerate([-p['chromatic_aberration'],0,p['chromatic_aberration']]):
+                factor=(1+(p['distortion']+ca)*r2)/p['lens_crop_scale'];u=(ux*factor+1)/2;v=(vy*factor+1)/2
+                out[y0:y0+len(vy),:,channel]=_bilinear(premultiplied,u,v,channel)
+                coverage[y0:y0+len(vy)]=np.maximum(coverage[y0:y0+len(vy)],_bilinear(alpha[...,None],u,v,0))
+            out[y0:y0+len(vy)]*=np.clip(1-p['vignette']*r2,0,1)[...,None]
+        x=np.divide(out,coverage[...,None],out=np.zeros_like(out),where=coverage[...,None]>0)
+    x=(x-.5)*p['contrast']+.5
+    if p['grain']:x+=np.random.default_rng(int(seed)).normal(0,p['grain'],(h,w,1)).astype(np.float32)
+    x=np.where(coverage[...,None]>0,x,0)
+    return np.concatenate([np.uint8(np.rint(np.clip(x,0,1)*255)),np.uint8(np.rint(coverage*255))[...,None]],axis=2)
+
+
 def denoise_linear(linear_rgb, albedo=None, normal=None):
     """Run native OIDN RT on CPU. Return a separate array and method metadata."""
     try:
@@ -1149,7 +1186,7 @@ def _render_cache_key(snapshot, project_dir, settings):
         optics["focus_distance"] = float(np.linalg.norm(np.asarray(camera.get("target", [0,0,1])) - np.asarray(camera.get("position", [5,-7,3]))))
     content = {k: snapshot.get(k) for k in ("schema_version", "units", "up_axis", "seed", "entities", "materials", "lights", "environment")}
     content.update(project_dir=str(Path(project_dir).resolve()), camera_optics=optics,
-                   render_optics={k: settings[k] for k in ("width", "height", "integrator", "max_depth", "backend", "device")},
+                   render_optics={k: settings[k] for k in ("width", "height", "integrator", "max_depth", "backend", "device", "transparent_background")},
                    runtime_device=_RUNTIME_KEY,
                    native_aovs=bool(settings.get("aov", True) or settings.get("denoise")))
     paths = set()
@@ -1275,6 +1312,7 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
     build_seconds = time.perf_counter() - start
     channels = len(AOV_CHANNELS) if s.get("aov", True) or s.get("denoise") else 3
     image = np.zeros((s["height"], s["width"], channels), dtype=np.float32)
+    alpha = np.zeros((s["height"], s["width"]), dtype=np.float32) if s['transparent_background'] else None
     total_work = s["height"] * s["width"] * s["spp"]
     completed = 0
     render_seconds = 0.0
@@ -1314,6 +1352,8 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
     def cancelled():
         if cancel_path and Path(cancel_path).exists():
             raise RenderCancelled("Render cancelled at a native batch boundary")
+    def display(pixels):
+        return display_rgba(pixels,alpha,camera,s['seed']) if alpha is not None else display_transform(pixels,camera,s['seed'])
     progress({"event": "render_started", "fraction": 0, "width": s["width"], "height": s["height"]})
     try:
         for y in range(0, s["height"], tile_size):
@@ -1321,11 +1361,12 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
                 cancelled()
                 w, h = min(tile_size, s["width"] - x), min(tile_size, s["height"] - y)
                 if (w, h) not in tile_sensors:
-                    tile_sensors[w, h] = _make_tile_sensor(base_camera, s["width"], s["height"], w, h)
+                    tile_sensors[w, h] = _make_tile_sensor(base_camera, s["width"], s["height"], w, h,alpha is not None)
                 tile_sensor = tile_sensors[w, h]
                 tile_sensor.set_offset(x, y)
                 cap = max(1, min(s["batch_spp"], 1048576 // (w * h)))
                 tile = np.zeros((h, w, channels), dtype=np.float32)
+                tile_alpha = np.zeros((h,w),dtype=np.float32) if alpha is not None else None
                 done = 0
                 while done < s["spp"]:
                     cancelled()
@@ -1336,8 +1377,16 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
                     data = np.array(rendered, dtype=np.float32, copy=True)
                     # The owning NumPy copy synchronizes CPU/GPU execution before timing.
                     render_seconds += time.perf_counter() - t0
-                    if data.shape != (h, w, channels):
-                        raise RendererError(f"Unexpected native film layout {data.shape}; expected {(h,w,channels)}")
+                    native_channels=channels+int(alpha is not None)
+                    if data.shape != (h, w, native_channels):
+                        raise RendererError(f"Unexpected native film layout {data.shape}; expected {(h,w,native_channels)}")
+                    if alpha is not None:
+                        native_alpha=data[:,:,3]
+                        if not np.isfinite(native_alpha).all() or native_alpha.min()<-.00001 or native_alpha.max()>1.00001:
+                            raise RendererError('Native RGBA film returned invalid alpha coverage')
+                        tile_alpha+=native_alpha*spp
+                        # Keep public AOV offsets identical to the established RGB film.
+                        data=np.concatenate([data[:,:,:3],data[:,:,4:]],axis=2)
                     if channels > 3:
                         # A primary ray which misses every shape may have
                         # +infinity distance. Encode only that known absence
@@ -1367,12 +1416,13 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
                     completed += w * h * spp
                     batch_counter += 1
                     image[y:y+h, x:x+w] = tile / done
+                    if alpha is not None:alpha[y:y+h,x:x+w]=tile_alpha/done
                     progress({"event": "render_progress", "fraction": completed / total_work,
                               "tile": [x, y, w, h], "tile_spp": done, "target_spp": s["spp"],
                               "render_seconds": render_seconds, "batches": batch_counter})
                 # Complete tiles are a truthful, partially populated preview.
                 if s["width"] <= 1280:
-                    _png_write(paths["preview"], display_transform(image[:, :, :3], camera, s["seed"]))
+                    _png_write(paths["preview"], display(image[:, :, :3]))
         cancelled()
         release_policy = s["release_native_before_postprocess"]
         release_native = (s["width"] * s["height"] >= 8000000 if release_policy == "auto"
@@ -1399,6 +1449,13 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
         paths["linear_exr"] = str(output_dir / "linear.exr")
         paths["png"] = str(output_dir / "frame.png")
         mi.Bitmap(raw).write(paths["linear_exr"])
+        if alpha is not None:
+            paths['alpha_exr']=str(output_dir/'alpha.exr');mi.Bitmap(alpha).write(paths['alpha_exr'])
+            result['alpha']={'enabled':True,'source':'native Mitsuba RGBA sample coverage','hide_emitters':True,
+                'linear_exr':'premultiplied linear RGB radiance with transparent background','alpha_exr':'unwarped native sample coverage, float32',
+                'png':'straight RGBA; linear unpremultiplication before camera display transform',
+                'display_lens_resampling':'premultiplied RGB and coverage together; maximum per-channel coverage under chromatic offsets',
+                'background_inferred_from_rgb':False,'mean_coverage':float(alpha.mean())}
         displayed_linear = raw
         if s.get("denoise"):
             progress({"event": "denoise_started", "fraction": 1, "device": "CPU"})
@@ -1406,8 +1463,8 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
             paths["denoised_exr"] = str(output_dir / "denoised.exr")
             paths["raw_png"] = str(output_dir / "raw.png")
             mi.Bitmap(displayed_linear).write(paths["denoised_exr"])
-            _png_write(paths["raw_png"], display_transform(raw, camera, s["seed"]))
-        png = display_transform(displayed_linear, camera, s["seed"])
+            _png_write(paths["raw_png"], display(raw))
+        png = display(displayed_linear)
         _png_write(paths["png"], png)
         _png_write(paths["preview"], png)
         if s.get("aov", True):
@@ -1421,7 +1478,7 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
     except RenderCancelled as exc:
         result.update(status="cancelled", message=str(exc))
         if completed:
-            _png_write(paths["preview"], display_transform(image[:, :, :3], camera, s["seed"]))
+            _png_write(paths["preview"], display(image[:, :, :3]))
     result["sampling"].update(complete_pixel_samples=completed, native_batches=batch_counter)
     result["memory"].update(peak_rss_bytes=_peak_rss_bytes(),
                             scope="this native worker process")

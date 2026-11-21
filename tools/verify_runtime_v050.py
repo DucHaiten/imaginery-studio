@@ -5,12 +5,66 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib
+import io
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import subprocess
 import sys
 import time
+
+
+def verify_offline_assets(root):
+    """Verify the declared source library and load the fonts without a network path."""
+    root=Path(root).resolve();library=root/'assets/library';manifest_path=library/'manifest.json'
+    if not manifest_path.is_file():raise RuntimeError('Offline asset manifest is missing')
+    manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
+    assets=manifest.get('assets')
+    if not isinstance(assets,dict) or not assets:raise RuntimeError('Offline asset manifest has no assets')
+    if manifest.get('errors'):raise RuntimeError('Offline asset manifest contains unresolved errors')
+    files=[];seen=set()
+    for asset in assets.values():
+        records=asset.get('files')
+        if not isinstance(records,list) or not records:raise RuntimeError('Offline asset has no declared files')
+        for entry in records:
+            relative=entry.get('path','');path=PurePosixPath(relative)
+            if (not isinstance(relative,str) or not relative or '\\' in relative or ':' in relative
+                    or path.is_absolute() or any(part in {'','..','.'} for part in relative.split('/'))):
+                raise RuntimeError('Unsafe offline asset path: '+str(relative))
+            target=library/relative
+            if (not target.resolve().is_relative_to(library.resolve())
+                    or any(part.is_symlink() for part in (target,*target.parents) if part.is_relative_to(library))):
+                raise RuntimeError('Unsafe offline asset path: '+relative)
+            if relative.casefold() in seen:raise RuntimeError('Duplicate offline asset path: '+relative)
+            seen.add(relative.casefold())
+            if not target.is_file():raise RuntimeError('Offline asset file is missing: '+relative)
+            with target.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
+            if target.stat().st_size!=entry['bytes'] or digest!=entry['sha256']:
+                raise RuntimeError('Offline asset byte identity differs: '+relative)
+            files.append({'path':relative,'bytes':entry['bytes'],'sha256':digest})
+    total=sum(entry['bytes'] for entry in files);summary=manifest.get('summary',{})
+    if summary.get('asset_count',len(assets))!=len(assets) or summary.get('runtime_file_bytes',total)!=total:
+        raise RuntimeError('Offline asset manifest totals differ')
+    from PIL import ImageFont
+    fonts=[]
+    for name in ('DejaVuSans.ttf','DejaVuSans-Bold.ttf','DejaVuSansMono.ttf'):
+        path=root/'assets/fonts'/name
+        if not path.is_file() or path.is_symlink():raise RuntimeError('Bundled font is missing: '+name)
+        try:
+            # A filename lets Pillow search system directories after a decode failure.
+            # A byte stream makes this operation prove the packaged font itself.
+            font=ImageFont.truetype(io.BytesIO(path.read_bytes()),size=24)
+            if font.getmask('Imaginery Studio 0123').getbbox() is None:raise ValueError('empty font glyphs')
+        except (OSError,ValueError) as error:
+            raise RuntimeError('Bundled font cannot be decoded: '+name) from error
+        with path.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
+        fonts.append({'path':'assets/fonts/'+name,'bytes':path.stat().st_size,'sha256':digest,
+                      'family':font.getname()[0],'style':font.getname()[1],'decoded':True})
+    license_path=root/'assets/fonts/DejaVu-LICENSE.txt'
+    if not license_path.is_file() or not license_path.stat().st_size:raise RuntimeError('Bundled font license is missing')
+    return {'assets':len(assets),'files':len(files),'bytes':total,
+            'manifest_sha256':hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+            'all_declared_hashes_verified':True,'fonts':fonts,'network_used':False}
 
 
 def main():
@@ -31,6 +85,7 @@ def main():
     verified=verify_runtime(root)
     record('byte_identity',files=verified['files'],bytes=verified['bytes'],symlinks=0,
            manifest_sha256=verified['manifest_sha256'])
+    record('offline-assets',**verify_offline_assets(root))
     import numpy as np
     modules={}
     for name in ('numpy','PIL','PySide6.QtWidgets','fcl','trimesh','scipy','pygltflib','pyoidn','pyluxcore',

@@ -79,6 +79,13 @@ def _record(session,name,payload,role,refs=()):
     if name in RECORD_ROLES and role not in RECORD_ROLES[name]:
         raise PermissionError(role+' cannot author '+name)
     digest(payload)
+    if name=='SourceUtteranceLog':
+        previous=_payload(session,name,[])
+        if not isinstance(payload,list) or payload[:len(previous)]!=previous:
+            raise ValueError('Original user utterances are immutable; append corrections with new identities')
+        ids=[x.get('id') for x in payload if isinstance(x,dict)]
+        if len(ids)!=len(payload) or any(not isinstance(x,str) or not x for x in ids) or len(ids)!=len(set(ids)) or any(not isinstance(x.get('text'),str) or not x['text'] for x in payload):
+            raise ValueError('Source utterances need unique identities and actual text')
     records=session['records'].setdefault(name,[])
     record={'id':uuid.uuid4().hex,'type':name,'version':len(records)+1,
             'payload':copy.deepcopy(payload),'role':role,'basis_refs':list(refs)}
@@ -253,6 +260,17 @@ def check_gate(session,gate_id,current_basis=None):
         require(bool(ticket.get('artifact_hash')) and ticket.get('artifact_hash')==render.get('artifact_hash')==artifact.get('sha256') and render.get('status') in {'PASS','PASS_WITH_ASSURANCE_LIMIT'},'Delivery artifact/audit mismatch')
         prior=session.get('gates',{}).get('GATE-S10-RENDER',{})
         require(prior.get('status') in {'PASS','PASS_WITH_ASSURANCE_LIMIT'},'Current render gate has not passed')
+        require(session.get('state') in {'S10','S11','S12'},'CPS development has not reached artifact delivery')
+        core=get('CreativeCore');lock=session.get('core_lock') or {}
+        require(lock.get('hash')==digest(core),'The current creative core is not locked')
+        contract_gate=check_gate(session,'GATE-S9-CORE-CONTRACT',current_basis)
+        require(contract_gate['status'] in {'PASS','PASS_WITH_ASSURANCE_LIMIT'},'Current core/output contract has not passed')
+        # Scene/dependency edits do not author a CPS record, so they cannot
+        # invalidate an old gate through record lineage alone. Re-evaluate its
+        # actual source and artifact witnesses at the delivery boundary.
+        current_render=check_gate(session,'GATE-S10-RENDER',current_basis)
+        require(current_render['status'] in {'PASS','PASS_WITH_ASSURANCE_LIMIT'},
+                'Current render evidence is invalid: '+str(current_render['failures']+current_render['missing_records']))
         if artifact.get('path'):
             from .provenance import file_sha256
             path=Path(artifact['path']);require(path.is_file() and file_sha256(path)==artifact.get('sha256'),'Delivery bytes no longer match the audit')
@@ -271,6 +289,42 @@ def check_gate(session,gate_id,current_basis=None):
               'record_hashes':{k:v[-1]['hash'] for k,v in session['records'].items() if v},
               'semantic_readiness':'M0','spec_hash':digest(spec),'created_at':time.time()}
     return decision
+
+def candidate_delivery(cps,source,project_dir,artifact,kind):
+    """Measure a real export in derived CPS state without editing scene authority.
+
+    Export bytes exist only after compilation. Writing their witness back into
+    the source while publishing would invalidate the captured source revision.
+    The workflow seals these derived records against the unchanged kernel and
+    source instead. It never invents the host's intent, core or violation review.
+    """
+    from .provenance import file_sha256
+    validate_kernel(cps);session=copy.deepcopy(cps.get('kernel',{}))
+    if not session:raise ValueError('CPS session is absent')
+    path=Path(artifact['path']).resolve();sha=file_sha256(path)
+    if sha!=artifact['sha256']:raise ValueError('Candidate artifact bytes changed')
+    basis=evidence_basis(source,project_dir)
+    _record(session,'Artifact',{'path':str(path),'sha256':sha,'source_basis':basis,
+            'producer':'native_export_finalization','kind':kind},'Renderer')
+    measured=check_gate(session,'GATE-S10-RENDER',basis)
+    _record(session,'RenderGateRecord',{'artifact_hash':sha,'status':measured['status'],
+            'gate':measured,'producer':'native_export_finalization'},'Kernel')
+    if measured['status'] in {'PASS','PASS_WITH_ASSURANCE_LIMIT'}:
+        _record(session,'PassTicket',{'artifact_hash':sha,'source_basis':basis,
+                'producer':'native_export_finalization'},'Kernel')
+    session['gates']['GATE-S10-RENDER']=check_gate(session,'GATE-S10-RENDER',basis)
+    decision=check_gate(session,'GATE-COMPLETION-DELIVERY',basis)
+    contract=_payload(session,'OutputContract',{})
+    formats={'glb':{'glb','gltf','model/gltf-binary'},'project':{'project','zip','project_zip'},
+             'video':{'video','mp4','video/mp4'}}
+    actual_format=str(contract.get('format','')).lower().lstrip('.')
+    if actual_format not in formats.get(kind,{kind}):
+        decision['failures'].append('Candidate format does not match the OutputContract')
+    if decision['failures']:decision['status']='FAIL'
+    return {'provider':'native_cps_delivery','artifact':{'path':str(path),'sha256':sha},
+            'source_basis':basis,'session_hash':digest(cps['kernel']),'kind':kind,
+            'decision':decision,'render_decision':session['gates']['GATE-S10-RENDER'],
+            'semantic_readiness':'M0','scope':'current source, state progression, core/output contract, host violation record and actual candidate bytes'}
 
 def apply(cps,request,source,project_dir=None):
     action=request.get('action')
@@ -291,6 +345,9 @@ def apply(cps,request,source,project_dir=None):
         gate_id=next(g for g in gates() if g.startswith('GATE-'+s['state']+'-'))
         d=check_gate(s,gate_id,evidence_basis(source,project_dir) if project_dir is not None else None);s['gates'][gate_id]=d;_event(s,'gate',d)
         if d['status'] not in {'PASS','PASS_WITH_ASSURANCE_LIMIT'}:return cps
+        if s['state']=='S9':
+            core=_payload(s,'CreativeCore');s['core_lock']={'hash':digest(core),'version':core.get('version',1),'source_branch':request.get('branch','main')}
+            _event(s,'core_locked',s['core_lock'])
         index=STATES.index(s['state'])
         if index<12:s['state']=STATES[index+1]
         else:s['closed']=True

@@ -39,7 +39,8 @@ def test_worker_reuses_camera_cache_and_recovers_after_actual_cancel(tmp_path):
     finally:manager.close()
 
 
-@pytest.mark.parametrize('exit_code,signal_name',[(7,None),(-signal.SIGTERM,'SIGTERM')])
+@pytest.mark.parametrize('exit_code,signal_name',[(7,None),
+    (int(signal.SIGTERM),None) if sys.platform=='win32' else (-signal.SIGTERM,'SIGTERM')])
 def test_stdout_eof_reaps_delayed_exit_and_retains_diagnostics(tmp_path,monkeypatch,exit_code,signal_name):
     # A real process closes both output descriptors first, then exits later.
     # This deterministically reaches EOF while poll() still returns None.

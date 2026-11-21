@@ -44,6 +44,12 @@ def test_metric_projection_depth_roundtrip_and_camera_axes(projection):
     with pytest.raises(ValueError):camera_model({**c,'world_to_camera':np.diag([-1,1,1,1]).tolist()})
 
 
+@pytest.mark.parametrize('field,value',[('cx',float('nan')),('cy',float('inf')),('near_m',float('nan')),('near_m',0)])
+def test_camera_rejects_nonfinite_projection_controls(field,value):
+    with pytest.raises(ValueError,match='finite'):
+        camera_model({**camera(),field:value})
+
+
 def test_camera_calibration_uses_geometry_and_image_correspondence():
     rng=np.random.default_rng(99);v=rng.uniform(-.4,.4,(30,3));c=camera((1,-3,.5));uv,_=project_points(v,c)
     initial=camera((0,-2,0));r=calibrate_camera(v,uv,initial)
@@ -90,6 +96,22 @@ def test_protected_vertices_survive_fitting():
     views=[{'id':'front','camera':c,'landmarks':[{'vertex':i,'xy':p.tolist()} for i,p in enumerate(xy)]}]
     result=fit_mesh_multiview(v,f,views,protected_vertices=[0],iterations=3)
     assert np.array_equal(result['vertices'][0],v[0])
+
+
+def test_outer_outline_fit_preserves_anatomical_apertures_inside_foreground():
+    from scipy.ndimage import binary_fill_holes
+    # A planar support surface with an intentional central aperture, like an
+    # eye socket before the separate eyeball surface is assembled.
+    v=np.array([[-.7,0,-.7],[.7,0,-.7],[.7,0,.7],[-.7,0,.7],
+                [-.2,0,-.2],[.2,0,-.2],[.2,0,.2],[-.2,0,.2]])
+    f=np.array([[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]])
+    c=camera(projection='orthographic');observed=binary_fill_holes(rasterize_mesh(v,f,c)['mask'])
+    result=fit_mesh_multiview(v,f,[{'id':'front','camera':c,'mask':observed,'silhouette_mode':'outer_boundary'}],iterations=3)
+    # Raster barycentrics use float32. Unprotected vertices can move by its
+    # rounding residual, while the aperture and exterior remain unchanged.
+    assert np.max(np.abs(result['vertices']-v))<.000001
+    assert np.array_equal(rasterize_mesh(result['vertices'],f,c)['mask'],rasterize_mesh(v,f,c)['mask'])
+    assert result['history'][0]['weighted_rms_after']<.00001
 
 
 def test_reference_evaluation_current_geometry_tamper_and_real_overlays(tmp_path):
@@ -147,6 +169,12 @@ def test_raw_rgb_camera_recovery_has_no_camera_or_correspondence_answers(tmp_pat
         actual=np.array(result['cameras'][i]['world_to_camera'])[:3,:3]@np.array(result['cameras'][0]['world_to_camera'])[:3,:3].T
         angle=np.degrees(np.arccos(np.clip((np.trace(expected@actual.T)-1)/2,-1,1)))
         assert angle<6
+    pair=dispatch_reference('reference.match',{'images':[str(tmp_path/'raw0.png'),str(tmp_path/'raw1.png')]},empty_project(),tmp_path)['result']
+    assert pair['status']=='MEASURED_2D_CORRESPONDENCES' and pair['epipolar_inliers']>200
+    assert len(pair['inputs'])==2 and pair['scale_status']=='unmeasured'
+    assert all(match['nearest_ratio']<.72 for match in pair['matches'])
+    with pytest.raises(ValueError,match='left and right'):
+        dispatch_reference('reference.match',{'images':[str(tmp_path/'raw0.png')]},empty_project(),tmp_path)
 
 
 def test_portrait_camera_estimation_generalizes_to_a_second_head_and_pose():
@@ -171,6 +199,30 @@ def test_actual_portrait_detector_uses_raw_public_domain_photograph():
     mask=portrait_foreground_mask(pixels,result['categories'],result['landmarks'])
     assert .1<mask.mean()<.9
     assert not np.array_equal(mask,np.ones(mask.shape,bool))
+
+
+def test_single_photo_preserves_supplied_calibration_through_complete_reconstruction(tmp_path):
+    from imaginery.reconstruction_portrait import load_anatomy,detect_portrait,fit_portrait_camera
+    path=Path(__file__).parent/'fixtures/reference_v050/astronaut.png'
+    image=Image.open(path).convert('RGB');anatomy=load_anatomy()
+    detection=detect_portrait(np.asarray(image));detected=detection['landmarks']
+    mask=(detection['categories']!=0).astype(np.uint8)*255;mask_path=tmp_path/'supplied-mask.png';Image.fromarray(mask).save(mask_path)
+    supplied=fit_portrait_camera(anatomy['vertices'][anatomy['landmark_vertices']],detected[:468],*image.size)['camera']
+    supplied['calibration']='supplied_fixture_camera';supplied['scale_status']='assumed_fixture_gauge'
+    response=dispatch_reference('reconstruction.portrait',{'images':[{'id':'front','path':str(path),'camera':supplied,'mask':str(mask_path)}],
+        'working_image_size':256,'fit_iterations':2,'resolution':40},empty_project(),tmp_path)
+    result=response['result'];view=response['source']['reference_pipeline']['views'][0];camera_after=view['camera']
+    assert result['independent_editable_3d'] and result['parts']['anatomy']['triangles']>100
+    assert camera_after['world_to_camera']==supplied['world_to_camera']
+    assert camera_after['calibration']=='supplied_fixture_camera' and camera_after['scale_status']=='assumed_fixture_gauge'
+    assert (camera_after['width'],camera_after['height'])==(256,256)
+    assert camera_after['fx']==pytest.approx(supplied['fx']*.5)
+    assert camera_after['cx']==pytest.approx((supplied['cx']+.5)*.5-.5)
+    assert camera_after['cy']==pytest.approx((supplied['cy']+.5)*.5-.5)
+    assert view['camera_source']=='supplied_calibration' and 'camera_estimation_after' not in view
+    assert view['mask_producer']=='supplied_original_image_mask'
+    assert np.array_equal(np.load(tmp_path/view['mask']['path']),np.asarray(Image.fromarray(mask).resize((256,256),Image.Resampling.NEAREST))!=0)
+    assert result['evaluation']['status']=='UNKNOWN'
 
 
 def test_fit_dispatch_returns_native_mesh_proposal_and_project_undo(tmp_path):

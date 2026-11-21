@@ -16,7 +16,7 @@ def calibrated_sensor(camera, settings, mi, dr):
             def __init__(self, model, camera, settings):
                 props = mi.Properties()
                 props['film'] = mi.load_dict({'type': 'hdrfilm', 'width': settings['width'], 'height': settings['height'],
-                    'pixel_format': 'rgb', 'component_format': 'float32', 'rfilter': {'type': 'box'}})
+                    'pixel_format': 'rgba' if settings.get('transparent_background') else 'rgb', 'component_format': 'float32', 'rfilter': {'type': 'box'}})
                 props['sampler'] = mi.load_dict({'type': 'independent', 'sample_count': min(8, settings['spp'])})
                 super().__init__(props)
                 self.calibration = copy.deepcopy(model)

@@ -59,3 +59,38 @@ def test_world_mesh_and_parent_transforms(studio):
     s.call('entity.update',{'id':'tetra','patch':{'parent':'parent','position':[0,0,2]}})
     state=s.call('world.create',{'gravity':[0,0,0]});worlds.append(state['world_id'])
     assert state['bodies']['tetra']['position']==[2,0,2]
+
+def test_outcome_identity_is_scoped_by_world_and_delivery_survives_undo(studio):
+    s,worlds=studio
+    for index in range(2):
+        state=s.call('world.create',{'gravity':[0,0,0],'bodies':[]})
+        wid=state['world_id'];worlds.append(wid)
+        s.call('world.step',{'world_id':wid,'seconds':.01*(index+1),'event_id':'tick'})
+        assert s.call('ncl.project_outcome',{'world_id':wid,'event_id':'tick'})['delivery']=='delivered'
+    canon=s.call('ncl.replay')['result']['canon']['world_observations']
+    assert canon[worlds[0]]['tick']['world_id']==worlds[0]
+    assert canon[worlds[1]]['tick']['world_id']==worlds[1]
+    s.call('undo')
+    assert worlds[1] not in s.call('ncl.replay')['result']['canon']['world_observations']
+    redelivered=s.call('ncl.project_outcome',{'world_id':worlds[1],'event_id':'tick'})
+    assert redelivered['delivery']=='delivered'
+    assert s.call('ncl.replay')['result']['canon']['world_observations'][worlds[1]]['tick']['time_seconds']==.02
+
+def test_outcome_retry_keeps_bound_narrative_branch(studio,monkeypatch):
+    s,worlds=studio
+    state=s.call('world.create',{'gravity':[0,0,0],'bodies':[]});wid=state['world_id'];worlds.append(wid)
+    s.call('world.step',{'world_id':wid,'seconds':.01,'event_id':'accepted'})
+    original=s.store.execute
+    def interrupted(name,*args,**kwargs):
+        if name=='ncl.commit':raise RuntimeError('simulated interrupted inbox')
+        return original(name,*args,**kwargs)
+    monkeypatch.setattr(s.store,'execute',interrupted)
+    with pytest.raises(RuntimeError,match='interrupted inbox'):
+        s.call('ncl.project_outcome',{'world_id':wid,'event_id':'accepted'})
+    monkeypatch.setattr(s.store,'execute',original)
+    s.call('ncl.branch',{'name':'alternative','expected_version':0})
+    s.call('ncl.project_outcome',{'world_id':wid,'event_id':'accepted'})
+    main=s.call('ncl.replay',{'branch':'main'})['result']
+    other=s.call('ncl.replay',{'branch':'alternative'})['result']
+    assert main['canon']['world_observations'][wid]['accepted']['world_id']==wid
+    assert 'world_observations' not in other['canon']

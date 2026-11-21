@@ -93,23 +93,51 @@ def particles(store,args):
     seed=int(args.get('seed',0));count=int(args.get('count',1000));fps=int(args.get('fps',60));end=float(args.get('seconds',1))
     if not 0<count<=1000000 or not 1<=fps<=1000 or not 0<=end<=3600:raise ValueError('Invalid particle simulation budget')
     steps=int(round(end*fps));rng=np.random.default_rng(seed);origin=np.asarray(args.get('origin',[0,0,1]),float)
-    position=np.broadcast_to(origin,(count,3)).copy();velocity=rng.normal(0,float(args.get('spread',1)),(count,3))+np.asarray(args.get('velocity',[0,0,1]))
-    life=rng.uniform(*args.get('lifetime',[2,4]),count);gravity=np.asarray(args.get('gravity',[0,0,-9.81]));dt=1/fps;drag=float(args.get('drag',0));bounce=float(args.get('restitution',.5));ground=float(args.get('ground_z',0))
-    if min(life)<=0 or not 0<=bounce<=1 or drag<0:raise ValueError('Invalid particle dynamics')
+    initial_velocity=np.asarray(args.get('velocity',[0,0,1]),float);gravity=np.asarray(args.get('gravity',[0,0,-9.81]),float)
+    spread=float(args.get('spread',1));lifetime=np.asarray(args.get('lifetime',[2,4]),float)
+    dt=1/fps;drag=float(args.get('drag',0));bounce=float(args.get('restitution',.5));ground=float(args.get('ground_z',0))
+    if any(v.shape!=(3,) or not np.isfinite(v).all() for v in (origin,initial_velocity,gravity)) or lifetime.shape!=(2,) or not np.isfinite(lifetime).all() or not 0<lifetime[0]<=lifetime[1] or not all(math.isfinite(v) for v in (spread,drag,bounce,ground)) or spread<0 or not 0<=bounce<=1 or drag<0:raise ValueError('Invalid particle dynamics')
+    position=np.broadcast_to(origin,(count,3)).copy();velocity=rng.normal(0,spread,(count,3))+initial_velocity
+    life=rng.uniform(*lifetime,count)
     initial=digest({'position':position.tolist(),'velocity':velocity.tolist(),'lifetime':life.tolist()});collisions=0
+    dynamics={'algorithm':'fixed_tick_ballistic_v2','fps':fps,'gravity':gravity.tolist(),'drag':drag,'restitution':bounce,'ground_z':ground,
+              'implementation_sha256':file_sha256(__file__)}
+    dynamics_hash=digest(dynamics);producer_hash=digest({'initial_hash':initial,'dynamics_hash':dynamics_hash})
+    def state_hash(position,velocity,step,collisions):
+        return digest({'positions':position.tolist(),'velocities':velocity.tolist(),'lifetime':life.tolist(),
+                       'step':step,'collisions':collisions,'producer_hash':producer_hash})
     start_step=0
+    checkpoint_receipt=None
     if args.get('checkpoint'):
-        checkpoint=_input(store,args['checkpoint']);data=np.load(checkpoint,allow_pickle=False)
-        if str(data['initial_hash'])!=initial or int(data['fps'])!=fps:raise ValueError('Particle checkpoint belongs to another producer')
-        position=data['position'].copy();velocity=data['velocity'].copy();start_step=int(data['step'])
+        checkpoint=_input(store,args['checkpoint']).resolve();expected=args.get('checkpoint_sha256')
+        known=[item['sha256'] for item in store.source.get('media_assets',{}).values()
+               if item.get('kind')=='particles' and item.get('path') and _input(store,item['path']).resolve()==checkpoint and item.get('sha256')]
+        if known and expected is not None and expected not in known:raise ValueError('Particle checkpoint bytes disagree with the registered input identity')
+        expected=expected or (known[-1] if known else None)
+        if expected is None:raise ValueError('Particle checkpoint needs its registered identity or explicit checkpoint_sha256')
+        actual=file_sha256(checkpoint)
+        if actual!=expected:raise ValueError('Particle checkpoint bytes changed since capture')
+        with np.load(checkpoint,allow_pickle=False) as data:
+            if 'dynamics_hash' not in data or str(data['dynamics_hash'])!=dynamics_hash:raise ValueError('Particle checkpoint dynamics or implementation changed')
+            if str(data['initial_hash'])!=initial or int(data['fps'])!=fps:raise ValueError('Particle checkpoint belongs to another producer')
+            position=data['position'].copy();velocity=data['velocity'].copy();start_step=int(data['step']);collisions=int(data['collisions'])
+            if position.shape!=(count,3) or velocity.shape!=(count,3) or not np.isfinite(position).all() or not np.isfinite(velocity).all() or start_step<0 or collisions<0 or not np.array_equal(data['lifetime'],life) or not np.array_equal(data['alive'],start_step*dt<life):raise ValueError('Particle checkpoint has inconsistent simulation state')
+            if str(data['state_hash'])!=state_hash(position,velocity,start_step,collisions):raise ValueError('Particle checkpoint state identity changed')
         if steps<start_step:raise ValueError('Seeking before a checkpoint requires the retained original seed')
+        checkpoint_receipt={'path':str(checkpoint),'sha256':actual,'step':start_step,'state_hash':state_hash(position,velocity,start_step,collisions)}
     for i in range(start_step,steps):
         active=(i*dt<life);velocity[active]=(velocity[active]+gravity*dt)*math.exp(-drag*dt);position[active]+=velocity[active]*dt
         hits=active&(position[:,2]<ground)&(velocity[:,2]<0);position[hits,2]=ground;velocity[hits,2]*=-bounce;collisions+=int(hits.sum())
-    folder=_root(store,'particles');key=digest({'args':{k:v for k,v in args.items() if k!='checkpoint'},'initial':initial})[:20];path=folder/(key+'.npz')
-    np.savez_compressed(path,position=position,velocity=velocity,lifetime=life,alive=steps*dt<life,step=steps,fps=fps,initial_hash=initial)
-    recipe=folder/(key+'.json');atomic_json(recipe,{k:v for k,v in args.items() if k!='checkpoint'})
-    return {'path':str(path),'recipe_path':str(recipe),'sha256':file_sha256(path),'state_hash':digest({'positions':position.tolist(),'velocities':velocity.tolist(),'step':steps}),'particle_count':count,'alive_count':int((steps*dt<life).sum()),'step':steps,'time_seconds':steps*dt,'sample_clock_hz':fps,'collisions':collisions,'seed':seed}
+    folder=_root(store,'particles');key=digest({'producer_hash':producer_hash,'step':steps})[:20];path=folder/(key+'.npz');final_hash=state_hash(position,velocity,steps,collisions)
+    np.savez_compressed(path,position=position,velocity=velocity,lifetime=life,alive=steps*dt<life,step=steps,fps=fps,
+                        initial_hash=initial,dynamics_hash=dynamics_hash,producer_hash=producer_hash,state_hash=final_hash,collisions=collisions)
+    recipe=folder/(key+'.json');atomic_json(recipe,{'seed':seed,'count':count,'fps':fps,'seconds':steps*dt,
+        'origin':origin.tolist(),'velocity':initial_velocity.tolist(),'spread':spread,'lifetime':lifetime.tolist(),
+        'gravity':gravity.tolist(),'drag':drag,'restitution':bounce,'ground_z':ground})
+    return {'path':str(path),'recipe_path':str(recipe),'sha256':file_sha256(path),'state_hash':final_hash,
+            'dynamics':dynamics,'dynamics_hash':dynamics_hash,'producer_hash':producer_hash,'input_checkpoint':checkpoint_receipt,
+            'particle_count':count,'alive_count':int((steps*dt<life).sum()),'step':steps,'time_seconds':steps*dt,
+            'sample_clock_hz':fps,'collisions':collisions,'seed':seed}
 
 def audio(store,args):
     import soundfile as sf

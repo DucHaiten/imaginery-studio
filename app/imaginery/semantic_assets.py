@@ -144,16 +144,31 @@ class SemanticLibrary:
         existing={e['id'] for e in source['entities']+source['lights']}
         if set(id_map.values())&existing or set(material_map.values())&set(source['materials']):raise ValueError('Instance identifiers already exist')
         for e in imported['entities']:
+            e.setdefault('procedural_seed',imported.get('seed',0))
             e['id']=id_map[e['id']]
             if e.get('parent'):e['parent']=id_map[e['parent']]
             e['material']=material_map[e.get('material','default')]
             if not e.get('parent'):e['position']=[a+b for a,b in zip(e.get('position',[0,0,0]),args.get('offset',[0,0,0]))]
-            for part in e.get('geometry',{}).get('parts',[]):
+            params=e.get('params',{})
+            for slot,mid in params.get('materials',{}).items():
+                if mid in material_map:params['materials'][slot]=material_map[mid]
+            binding=params.get('field_binding',{})
+            if binding.get('material_id') in material_map:binding['material_id']=material_map[binding['material_id']]
+            for operation in params.get('geometry_operations',[]):
+                if operation.get('material_id') in material_map:operation['material_id']=material_map[operation['material_id']]
+            opening=params.get('opening_binding',{})
+            if opening.get('wall_id') in id_map:opening['wall_id']=id_map[opening['wall_id']]
+            geometry=e.get('geometry',{})
+            if geometry.get('source_entity_id') in id_map:geometry['source_entity_id']=id_map[geometry['source_entity_id']]
+            for part in geometry.get('parts',[])+geometry.get('groups',[]):
                 if part.get('material') in material_map:part['material']=material_map[part['material']]
+                if part.get('source_entity_id') in id_map:part['source_entity_id']=id_map[part['source_entity_id']]
         for e in imported['lights']:
             e['id']=id_map[e['id']]
             if 'position' in e:e['position']=[a+b for a,b in zip(e['position'],args.get('offset',[0,0,0]))]
-        for key,m in imported['materials'].items():m['id']=material_map[key];source['materials'][material_map[key]]=m
+        for key,m in imported['materials'].items():
+            m.setdefault('field_seed',imported.get('seed',0))
+            m['id']=material_map[key];source['materials'][material_map[key]]=m
         source['entities']+=imported['entities'];source['lights']+=imported['lights']
         roots={e['id'] for e in imported['entities'] if not e.get('parent')}|{e['id'] for e in imported['lights']}
         for track in imported['timeline'].get('tracks',[]):
@@ -171,6 +186,8 @@ class SemanticLibrary:
                 entity['tags']=[('space:'+instance['id']) if tag=='space:'+key else tag for tag in entity.get('tags',[])]
                 for opening in entity.get('params',{}).get('openings',[]):
                     if opening.get('id') in mapping:opening['id']=mapping[opening['id']]
+                binding=entity.get('params',{}).get('opening_binding',{})
+                if binding.get('opening_id') in mapping:binding['opening_id']=mapping[binding['opening_id']]
         for asset in imported.get('assets',[]):
             asset['id']=prefix+'-'+asset.get('id',digest(asset)[:10]);source['assets'].append(asset)
         source.setdefault('semantic_instances',{})[iid]={'entry_id':record['id'],'entry_hash':record['record_hash'],'ids':id_map,'materials':material_map,'private_source':True,'input_manifest':copied['manifest_path']}

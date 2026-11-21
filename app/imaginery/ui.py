@@ -17,7 +17,7 @@ import sys
 import threading
 import time
 
-from PySide6.QtCore import Qt, QObject, Signal, QTimer, QPointF, QRectF, QSignalBlocker
+from PySide6.QtCore import Qt, QObject, Signal, QTimer, QPointF, QRectF, QSignalBlocker, QEvent
 from PySide6.QtGui import QColor, QPainter, QPen, QPixmap, QAction, QKeySequence, QFont, QFontDatabase
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QLabel, QPushButton, QToolButton,
@@ -33,7 +33,48 @@ from .jobs import RenderManager
 from .process_utils import process_group_options, terminate_process_tree
 
 ROOT = Path(os.environ.get('IMAGINERY_ROOT', Path(__file__).resolve().parents[2]))
-TERMINAL = {'completed', 'completed_stale', 'failed', 'cancelled', 'interrupted', 'validation_failed', 'candidate'}
+TERMINAL = {'completed', 'completed_stale', 'failed', 'cancelled', 'interrupted', 'validation_failed', 'candidate', 'needs_repair'}
+
+# These operations use durable project state and can run in the existing
+# cancellable process owner. Interactive session/recording commands remain in
+# the window's service because they own process-local input and Qt capture.
+BACKGROUND_COMMANDS = {
+    'export.glb', 'export.video', 'project.bundle', 'recipe.run', 'task.run',
+    'factory.build', 'factory.invoke', 'reference.calibrate', 'reference.fit',
+    'reference.evaluate', 'reference.segment', 'reference.match',
+    'depth.import', 'depth.estimate', 'reconstruction.triangulate',
+    'reconstruction.visual_hull', 'reconstruction.from_images',
+    'reconstruction.from_video', 'reconstruction.portrait',
+    'geometry.simplify', 'geometry.repair', 'geometry.uv',
+    'geometry.intersections', 'geometry.field', 'geometry.refine',
+    'geometry.contact', 'geometry.clearance', 'actor.rig', 'actor.skin',
+    'actor.ik', 'actor.retarget', 'actor.gait', 'actor.motion_from_video',
+    'actor.gait_from_world', 'face.build_rig', 'face.from_video',
+    'face.from_audio', 'face.evaluate', 'media.vector', 'media.atlas',
+    'media.particles', 'media.audio', 'media.speech', 'media.align',
+    'media.features', 'media.transcribe', 'media.forced_align',
+    'space.generate', 'space.from_floorplan', 'space.edit', 'space.validate',
+    'convergence.run', 'convergence.resume', 'material.fit',
+    'material.fit_resume', 'library.capture', 'library.instantiate',
+    'library.verify', 'workflow.observe', 'workflow.check', 'workflow.publish',
+}
+
+
+def service_result_from_output(raw):
+    """Decode the final CLI receipt while preserving preceding native logs."""
+    decoder = json.JSONDecoder()
+    offset = 0
+    for line in raw.splitlines(keepends=True):
+        candidate = offset + len(line) - len(line.lstrip())
+        if line.lstrip().startswith('{'):
+            try:
+                result, consumed = decoder.raw_decode(raw[candidate:])
+                if isinstance(result, dict) and not raw[candidate + consumed:].strip():
+                    return result
+            except json.JSONDecodeError:
+                pass
+        offset += len(line)
+    raise ValueError('Service process returned no complete JSON result')
 
 def parameter_preview(parameters):
     """Bound the inspector document without changing the authored parameters."""
@@ -933,6 +974,7 @@ class StudioWindow(QMainWindow):
         else:self.play_timer.stop()
 
     def _play_tick(self):
+        if self.isMinimized() or not self.isVisible():return
         duration=float(self.store.source['timeline'].get('duration',15));self.playhead=(time.monotonic()-self._play_start)%max(.1,duration);self._update_playhead_widgets();self._sync_badges()
         if self.live.isChecked() and not any(j['status'] not in TERMINAL for j in self.manager.list_jobs()):self.render_scene('preview')
 
@@ -1133,9 +1175,15 @@ class StudioWindow(QMainWindow):
 
     def changeEvent(self,event):
         super().changeEvent(event)
-        if hasattr(self,'preview_timer'):
-            if self.isMinimized():self.preview_timer.stop()
-            elif self.isVisible() and hasattr(self,'live') and self.live.isChecked():self.preview_timer.start(250)
+        if event.type()==QEvent.WindowStateChange and hasattr(self,'preview_timer'):
+            if self.isMinimized():
+                self.preview_timer.stop()
+                self.play_timer.stop()
+            elif self.isVisible():
+                if self.playing:
+                    self._play_start=time.monotonic()-self.playhead
+                    self.play_timer.start()
+                elif self.live.isChecked():self.preview_timer.start(250)
 
     def frame_selection(self):
         e=next((e for e in self.store.source['entities'] if e['id']==self._selected_id),None)
@@ -1151,7 +1199,7 @@ class StudioWindow(QMainWindow):
             if name in COMMANDS:result=self.command(name,data.get('args',{}),data.get('expected_revision'))
             else:
                 from .service import StudioService
-                if name in ['export.glb','export.video','project.bundle','recipe.run']:
+                if name in BACKGROUND_COMMANDS:
                     result={'job_id':self.start_export(name,data.get('args',{}))}
                 else:result=self.service.call(name,data.get('args',{}))
             self.log(result)
@@ -1300,19 +1348,23 @@ class StudioWindow(QMainWindow):
                     if job.get('cancel_requested') and name not in ['export.video','recipe.run']:terminate_process_tree(process)
                     code=process.wait()
                 raw=(out/'worker.log').read_text(encoding='utf-8')
-                try:result=json.loads(raw)
-                except json.JSONDecodeError:result={'log':raw[-8000:]}
+                try:result=service_result_from_output(raw)
+                except ValueError:
+                    if code==0:raise
+                    result={'log':raw[-8000:]}
                 cancelled=job.get('cancel_requested') or result.get('status')=='cancelled'
                 reported=result.get('status')
-                succeeded=code==0 and result.get('ok',True) is not False and reported not in {'failed','validation_failed'}
+                succeeded=code==0 and result.get('ok',True) is not False and reported not in {'failed','validation_failed','needs_repair','requires_implementation'}
                 if cancelled:status='cancelled'
+                elif code==2:status='completed_stale' if reported in {'completed_stale','stale'} else 'candidate'
+                elif code==3:status='needs_repair'
                 elif succeeded:status='candidate' if reported=='candidate' or result.get('goal_status')=='candidate' else 'completed'
                 else:status='validation_failed' if reported=='validation_failed' else 'failed'
-                self.bridge.exportFinished.emit({'id':jid,'status':status,'result':result,'error':None if succeeded or cancelled else raw[-4000:]})
+                self.bridge.exportFinished.emit({'id':jid,'status':status,'result':result,'error':None if succeeded or cancelled or code in {2,3} else raw[-4000:]})
             except Exception as exc:self.bridge.exportFinished.emit({'id':jid,'status':'failed','error':str(exc),'result':None})
             finally:
                 if acquired:self.manager.end_external_job()
-        threading.Thread(target=work,daemon=True).start();self._refresh_jobs();return jid
+        worker=threading.Thread(target=work,daemon=True);job['_thread']=worker;worker.start();self._refresh_jobs();return jid
 
     def _poll_exports(self):
         for job in self.export_jobs.values():
@@ -1344,6 +1396,7 @@ class StudioWindow(QMainWindow):
         self.progress.setValue(1000 if job['status']=='completed' and not goal_pending else 0);self._refresh_jobs();self.log({'export':job['kind'],'status':job['status'],'result':result})
         if job['kind']=='recipe.run':
             self.store.refresh();self.recipe_status.setText('Recipe '+job['status']+' · '+str(result.get('revision',self.store.source['revision'])))
+        elif job['kind'] in BACKGROUND_COMMANDS:self.store.refresh()
         if job['status'] in ['failed','validation_failed']:self.report_error(job['kind'],job.get('error'))
         else:self.statusBar().showMessage(job['kind']+(' candidate · goal incomplete' if goal_pending else ' '+job['status']),10000)
 
@@ -1415,6 +1468,10 @@ class StudioWindow(QMainWindow):
                         try:process.wait(timeout=3)
                         except subprocess.TimeoutExpired:terminate_process_tree(process)
                     else:terminate_process_tree(process)
+            worker=job.get('_thread')
+            if worker is not None and worker is not threading.current_thread():
+                worker.join(timeout=15)
+                if worker.is_alive():failure=failure or RuntimeError('Background operation did not retire: '+job['id'])
         if failure is not None:
             # A Qt closeEvent exception must remain visible when main's
             # finally runs; it cannot turn a failed child exit into success.

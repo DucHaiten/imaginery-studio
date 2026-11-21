@@ -17,6 +17,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--environment',type=Path,default=ROOT.parent/'imaginery_build_env_v050')
     parser.add_argument('--wheelhouse',type=Path);parser.add_argument('--skip-existing-native-build',action='store_true')
+    parser.add_argument('--asset-archive',type=Path,help='Verified v0.2 full ZIP or split ZIP base path for exact offline source recovery')
     args=parser.parse_args()
     if sys.platform!='linux' or sys.version_info[:2]!=(3,12):raise RuntimeError('Use a 64-bit Linux CPython3.12 to build this Linux runtime')
     environment=args.environment.resolve()
@@ -39,6 +40,11 @@ def main():
         # Both source builds were exercised with gcc/g++ and two build workers.
         run([str(python),'-m','pip','install','--no-deps',*options,*source])
     run([str(python),str(ROOT/'tools/fetch_models_v050.py')])
+    if args.asset_archive:
+        run([str(python),str(ROOT/'tools/prepare_windows_update_base.py'),'--library-only',
+             '--archive',str(args.asset_archive.resolve()),'--destination',str(ROOT)])
+    run([str(python),str(ROOT/'tools/fetch_asset_library.py'),'--root',str(ROOT),
+         '--report',str(log.parent/'bootstrap-assets.json')])
     run([str(python),str(ROOT/'tools/build_runtime_v050.py')])
     if not args.skip_existing_native_build:
         run([str(python),str(ROOT/'tools/build_native_curve_portable.py'),'--package-root',str(ROOT),
@@ -46,7 +52,8 @@ def main():
         run([str(python),str(ROOT/'tools/build_r2_filter.py')])
     run([str(python),str(ROOT/'tools/build_runtime_v050.py'),'--refresh-manifest'])
     (log.parent/'bootstrap.json').write_text(json.dumps({'status':'built','commands':commands,'compiler':{'CC':'gcc','CXX':'g++','CMAKE_BUILD_PARALLEL_LEVEL':'2'},
-        'requirements':'requirements-runtime-v050.lock','models_verified':True,'native_payloads_built':not args.skip_existing_native_build},indent=2))
+        'requirements':'requirements-runtime-v050.lock','models_verified':True,'offline_assets_verified':True,
+        'native_payloads_built':not args.skip_existing_native_build},indent=2))
 
 
 if __name__=='__main__':main()

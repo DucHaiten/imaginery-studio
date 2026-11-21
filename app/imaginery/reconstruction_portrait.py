@@ -178,6 +178,17 @@ def _silhouette_camera(mask,role,vertices,face_camera):
     return camera
 
 
+def _supplied_portrait_camera(spec,original_size,working_size):
+    """Retain a measured camera while mapping original pixel centres to a resized image."""
+    camera=camera_model(spec,width=original_size[0],height=original_size[1])
+    if (camera['width'],camera['height'])!=tuple(original_size):
+        raise ValueError('Supplied portrait camera dimensions must match the original image')
+    sx=working_size[0]/original_size[0];sy=working_size[1]/original_size[1]
+    camera.update(width=working_size[0],height=working_size[1],fx=camera['fx']*sx,fy=camera['fy']*sy,
+                  cx=(camera['cx']+.5)*sx-.5,cy=(camera['cy']+.5)*sy-.5)
+    return camera_model(camera)
+
+
 def _visible_landmarks(vertices,faces,anchors,observed,camera,weights,contour):
     import trimesh
     mesh=trimesh.Trimesh(vertices=vertices,faces=faces,process=False);normals=np.asarray(mesh.vertex_normals)
@@ -251,7 +262,7 @@ def _projective_texture(vertices,faces,views,images,root,label,*,default_color=(
                           'heldout_images_used_for_texture':False}}
 
 
-def _semantic_hull_parts(hull,views,categories,face_height,chin_z):
+def _semantic_hull_parts(hull,views,categories,face_height,chin_z,locked_skin_vertices=()):
     """Assign volume surfaces using multi-view semantic evidence and visible sides."""
     import trimesh
     v,f=hull['vertices'],hull['faces'];mesh=trimesh.Trimesh(v,f,process=False)
@@ -267,7 +278,9 @@ def _semantic_hull_parts(hull,views,categories,face_height,chin_z):
             x=np.clip(x,1,labels.shape[1]-2);y=np.clip(y,1,labels.shape[0]-2)
             valid&=view['mask'][y,x]
         facing=np.maximum(0,normals@(-np.asarray(view['camera']['world_to_camera'])[2,:3]))
-        selected=np.flatnonzero(valid&(facing>.08));votes[selected,labels[y[selected],x[selected]]]+=facing[selected];observed[selected]|=measured[selected]
+        rendered=rasterize_mesh(v,f,view['camera']);visible=np.zeros(len(f),bool);inside=(x>=0)&(x<labels.shape[1])&(y>=0)&(y<labels.shape[0])
+        visible[inside]=np.abs(rendered['depth'][y[inside],x[inside]]-z[inside])<max(.0015,2.2/view['camera']['fx'])
+        selected=np.flatnonzero(valid&visible&(facing>.08));votes[selected,labels[y[selected],x[selected]]]+=facing[selected]**3;observed[selected]|=measured[selected]
     semantic=np.argmax(votes,axis=1)
     known=(votes[:,1:].sum(axis=1)>0)&observed
     unknown=~known
@@ -281,14 +294,132 @@ def _semantic_hull_parts(hull,views,categories,face_height,chin_z):
     # become one skin support rather than holes between separately classified parts.
     semantic[(semantic==1)&(centres[:,2]<=chin_z+face_height*.2)]=3
     semantic[(semantic==4)&(centres[:,2]>=chin_z+face_height*.25)]=3
+    if len(locked_skin_vertices):semantic[np.isin(f,np.asarray(locked_skin_vertices,int)).any(axis=1)]=3
     for label,name in ((1,'hair'),(4,'clothing'),(5,'accessories'),(-1,'skin_envelope')):
         selected=~np.isin(semantic,[1,4,5]) if label==-1 else semantic==label
         if selected.sum()<4:continue
         used=np.unique(f[selected]);remap=np.full(len(v),-1,int);remap[used]=np.arange(len(used))
-        parts[name]={'vertices':v[used],'faces':remap[f[selected]],'observed_triangles':int(np.count_nonzero(observed&selected)),
+        parts[name]={'vertices':v[used],'faces':remap[f[selected]],'normals':np.asarray(mesh.vertex_normals)[used],
+                     'original_vertices':used,'observed_triangles':int(np.count_nonzero(observed&selected)),
                      'inferred_from_cropped_edge_triangles':int(np.count_nonzero(~observed&selected)),
                      'method':'shared 3D silhouette envelope, multiclass image segmentation and facing-weighted assignment'}
     return parts
+
+
+def _visible_skin_support(vertices,faces,views,categories):
+    """Skin observed on the fitted support is anatomy, not a hair/cloth handle."""
+    import trimesh
+    normals=np.asarray(trimesh.Trimesh(vertices,faces,process=False).vertex_normals)
+    protected=np.zeros(len(vertices),bool)
+    for view,labels in zip(views,categories):
+        if view.get('role')=='heldout':continue
+        camera=view['camera'];xy,z=project_points(vertices,camera);x,y=np.rint(xy).astype(int).T
+        inside=(x>=0)&(x<camera['width'])&(y>=0)&(y<camera['height'])&(z>camera['near_m'])
+        ids=np.flatnonzero(inside)
+        skin=ndimage.binary_erosion(np.isin(np.asarray(labels).squeeze(),[2,3])&view['mask'],iterations=2)
+        rendered=rasterize_mesh(vertices,faces,camera)
+        visible=np.abs(rendered['depth'][y[ids],x[ids]]-z[ids])<max(.0015,2.2/camera['fx'])
+        facing=normals[ids]@(-np.asarray(camera['world_to_camera'])[2,:3])>.2
+        protected[ids]|=skin[y[ids],x[ids]]&visible&facing
+    return np.flatnonzero(protected)
+
+
+def _anatomical_envelope_protection(vertices,faces):
+    """Keep cavities, open rims and sharp anatomical features out of an outer coat.
+
+    MakeHuman's body includes the inside of the mouth and eye sockets. They are
+    not scalp vertices merely because no photograph sees their skin category.
+    Temporary caps are used only for exterior visibility, never delivered as
+    anatomy or as observed geometry.
+    """
+    import trimesh
+    vertices=np.asarray(vertices,float);faces=np.asarray(faces,int)
+    mesh=trimesh.Trimesh(vertices,faces,process=False)
+    edges=np.concatenate([faces[:,[0,1]],faces[:,[1,2]],faces[:,[2,0]]])
+    _,inverse,counts=np.unique(np.sort(edges,axis=1),axis=0,return_inverse=True,return_counts=True)
+    boundary=edges[counts[inverse]==1];closed_vertices=vertices.copy();caps=[]
+    if len(boundary):
+        for component in trimesh.graph.connected_components(boundary,min_len=3):
+            selected=boundary[np.isin(boundary[:,0],component)&np.isin(boundary[:,1],component)]
+            centre=len(closed_vertices);closed_vertices=np.vstack([closed_vertices,vertices[np.asarray(component,int)].mean(0)])
+            caps.extend([[int(b),int(a),centre] for a,b in selected])
+    closed_faces=np.vstack([faces,np.asarray(caps,int).reshape(-1,3)])
+    centre=(vertices.min(0)+vertices.max(0))*.5;span=float(np.linalg.norm(np.ptp(vertices,axis=0)))
+    directions=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
+    directions.extend((x,y,z) for x in (-1,1) for y in (-1,1) for z in (-1,1))
+    visible=np.zeros(len(faces),bool)
+    for direction in directions:
+        direction=np.asarray(direction,float);direction/=np.linalg.norm(direction)
+        camera=camera_model({'projection':'orthographic','width':384,'height':384,'fx':376/span,'fy':376/span,
+            'position':(centre+direction*span*2).tolist(),'target':centre.tolist(),
+            'up':[0,1,0] if abs(direction[2])>.99 else [0,0,1]})
+        rendered=rasterize_mesh(closed_vertices,closed_faces,camera)
+        ids=np.unique(rendered['face_ids'][rendered['mask']]);visible[ids[(ids>=0)&(ids<len(faces))]]=True
+    outer=np.zeros(len(vertices),bool);outer[np.unique(faces[visible])]=True
+    sharp=mesh.face_adjacency[mesh.face_adjacency_angles>np.radians(50)]
+    features=np.zeros(len(vertices),bool)
+    if len(sharp):features[np.unique(faces[sharp.ravel()])]=True
+    if len(boundary):features[np.unique(boundary)]=True
+    for _ in range(2):features[np.unique(faces[features[faces].any(1)])]=True
+    protected=(~outer)|features
+    return np.flatnonzero(protected),{'method':'capped anatomical exterior visibility and protected anatomical creases',
+        'exterior_directions':len(directions),'internal_or_unresolved_vertices':int((~outer).sum()),
+        'crease_or_open_rim_vertices':int(features.sum()),'protected_vertices':int(protected.sum()),
+        'temporary_caps_delivered':False}
+
+
+def _continuous_anatomical_envelope(vertices,faces,hull,anchors,face_height,*,protected_vertices=()):
+    """Fit one continuous head/bust topology to the common observed envelope.
+
+    Facial controls retain the joint fit. Elsewhere, oriented nearest-surface
+    targets and a smooth displacement field follow hair/garment extent without
+    adding a second overlapping face, neck or cropped-edge curtain.
+    """
+    import trimesh
+    from scipy import sparse
+    from scipy.sparse.linalg import spsolve
+    from .reconstruction import laplacian_matrix
+    vertices=np.asarray(vertices,float);faces=np.asarray(faces,int)
+    base=trimesh.Trimesh(vertices,faces,process=False);envelope=trimesh.Trimesh(hull['vertices'],hull['faces'],process=False)
+    triangles=np.asarray(envelope.triangles);tree=cKDTree(triangles.mean(1));_,candidate=tree.query(vertices,k=min(16,len(triangles)))
+    if candidate.ndim==1:candidate=candidate[:,None]
+    repeated=np.repeat(vertices,candidate.shape[1],axis=0)
+    points=trimesh.triangles.closest_point(triangles[candidate.ravel()],repeated).reshape(len(vertices),-1,3)
+    distance=np.linalg.norm(points-vertices[:,None],axis=2)
+    alignment=np.einsum('ik,ijk->ij',np.asarray(base.vertex_normals),np.asarray(envelope.face_normals)[candidate])
+    score=distance+np.maximum(.15-alignment,0)*face_height*.3
+    desired=points[np.arange(len(vertices)),np.argmin(score,axis=1)]-vertices
+    normals=np.asarray(base.vertex_normals)
+    # Hair and clothing extend the anatomical support outwards. A nearest
+    # envelope point also carries tangential motion, particularly at a cropped
+    # collar; transferring that component slides neck vertices into folds.
+    desired_offset=np.clip(np.einsum('ij,ij->i',desired,normals),0,face_height*.4)
+    facial=np.unique(np.asarray(anchors,int));facial=facial[facial>=0]
+    distance_to_face=cKDTree(vertices[facial]).query(vertices)[0]
+    influence=np.clip((distance_to_face-face_height*.025)/(face_height*.11),0,1)
+    # Keep the anatomical surface between facial controls, not just individual
+    # detected landmarks. Otherwise a hair/garment silhouette can pull a free
+    # forehead or cheek vertex between two fixed facial anchors into a dent.
+    protected=distance_to_face<=face_height*.075
+    protected[np.asarray(protected_vertices,int)]=True
+    influence[protected]=0
+    lap=laplacian_matrix(vertices,faces);weight=influence**2+.002
+    matrix=sparse.diags(weight)+3.*(lap.T@lap);rhs=desired_offset*influence*weight
+    free=np.flatnonzero(~protected);delta=np.zeros_like(vertices)
+    offset=np.zeros(len(vertices));offset[free]=spsolve(matrix[free][:,free],rhs[free])
+    offset=np.clip(offset,0,face_height*.4);delta=normals*offset[:,None]
+    base_cross=np.cross(vertices[faces[:,1]]-vertices[faces[:,0]],vertices[faces[:,2]]-vertices[faces[:,0]])
+    step=1.
+    for _ in range(16):
+        current=vertices+delta*step;cross=np.cross(current[faces[:,1]]-current[faces[:,0]],current[faces[:,2]]-current[faces[:,0]])
+        bad=np.einsum('ij,ij->i',cross,base_cross)<=np.einsum('ij,ij->i',base_cross,base_cross)*.02
+        if not bad.any():break
+        step*=.5
+    delta*=step;final=vertices+delta
+    return final,{'method':'single continuous anatomical topology, outward normal envelope and regularized scalar offset',
+                  'protected_facial_vertices':int(protected.sum()),'max_displacement_m':float(np.linalg.norm(delta,axis=1).max()),
+                  'global_orientation_step':step,'tangential_transfer':False,'overlapping_face_backing':False,
+                  'unobserved_geometry':'smooth anatomical continuation, not measured surface detail'}
 
 
 def _anatomical_face_on_envelope(hull,vertices,faces,views):
@@ -333,14 +464,21 @@ def _merge_portrait_payload(payload,source,args):
 
 
 def reconstruct_portrait(args,source,root,*,detections=None):
-    from .reference import _resolve,_asset,_persist_array,_write_mesh_entity,_sha,evaluate_reference
+    from .reference import _resolve,_asset,_array,_persist_array,_write_mesh_entity,_sha,evaluate_reference
     from .reconstruction_images import foreground_mask,visual_hull
     from .meshes import write_ply
     root=Path(root);started=time.perf_counter();package,manifest=portrait_package(args.get('portrait_package'))
     records=[{'path':v} if isinstance(v,str) else copy.deepcopy(v) for v in args['images']]
-    identity={'images':[{'record':r,'sha256':_sha(_resolve(r['path'],root))} for r in records],
+    input_identity=[]
+    for record in records:
+        item={'record':record,'sha256':_sha(_resolve(record['path'],root))}
+        mask=record.get('mask')
+        if isinstance(mask,(str,dict)):
+            item['mask_sha256']=_sha(_resolve(mask['path'] if isinstance(mask,dict) else mask,root))
+        input_identity.append(item)
+    identity={'images':input_identity,
               'options':{k:v for k,v in args.items() if k not in {'replace','cancel_path','images'}},
-              'implementation':{name:_sha(Path(__file__).with_name(name)) for name in ('reconstruction_portrait.py','reconstruction.py','reconstruction_images.py','reference.py')},'model_package':digest(manifest)}
+              'implementation':{name:_sha(Path(__file__).with_name(name)) for name in ('reconstruction_portrait.py','reconstruction_appearance.py','reconstruction.py','reconstruction_images.py','reference.py')},'model_package':digest(manifest)}
     folder=root/'history'/'portrait'/digest(identity);cache=folder/'reconstruction.json'
     if cache.is_file():
         payload=json.loads(cache.read_text())
@@ -355,25 +493,34 @@ def reconstruct_portrait(args,source,root,*,detections=None):
         if max(image.size)>max_dimension:image.thumbnail((max_dimension,max_dimension),Image.Resampling.LANCZOS)
         rgb=np.asarray(image);image_id=record.get('id','view_'+str(index));work_path=folder/(image_id+'-working.png');image.save(work_path)
         detection=detect_portrait(rgb,package,face_index=record.get('face_index')) if detections is None else detections[index]
-        labels=detection['categories'];mask=portrait_foreground_mask(rgb,labels,detection['landmarks'])
+        labels=detection['categories']
+        if record.get('mask') is not None:
+            original_mask=np.asarray(_array(record['mask'],root,image=True))
+            if original_mask.shape!=(original_size[1],original_size[0]) or not np.isfinite(original_mask).all():
+                raise ValueError('Supplied portrait mask must contain finite pixels matching the original image dimensions')
+            mask=np.asarray(Image.fromarray((original_mask!=0).astype(np.uint8)).resize(image.size,Image.Resampling.NEAREST),bool)
+            if not mask.any():raise ValueError('Supplied portrait mask contains no foreground')
+        else:mask=portrait_foreground_mask(rgb,labels,detection['landmarks'])
         categories.append(labels);masks.append(mask);images.append(rgb)
         detected=detection['landmarks'];view={'id':image_id,'role':record.get('role','fit'),'image':_asset(work_path,root),'mask':mask,
               'original_image':_asset(path,root),'original_size':list(original_size),'working_scale':[image.width/original_size[0],image.height/original_size[1]],
               'semantic_labels':_persist_array(labels,root,image_id+'-semantic')}
-        view['mask_producer']='MediaPipe multiclass foreground refined by colour-boundary GrabCut; automatically estimated observation'
+        view['mask_producer']='supplied_original_image_mask' if record.get('mask') is not None else 'MediaPipe multiclass foreground refined by colour-boundary GrabCut; automatically estimated observation'
+        if isinstance(record.get('mask'),(str,dict)):
+            value=record['mask'];view['original_mask']=_asset(_resolve(value['path'] if isinstance(value,dict) else value,root),root)
         view['cropped_edges']={'top':bool(mask[1:3].any()),'bottom':bool(mask[-3:-1].any()),
                                'left':bool(mask[:,1:3].any()),'right':bool(mask[:,-3:-1].any())}
         view['crop_semantics']='image-edge foreground continues into an unobserved region; bounded anatomical completion is a prior'
-        if detected is not None:
+        if record.get('camera') is not None:
+            view['camera']=_supplied_portrait_camera(record['camera'],original_size,image.size)
+            view['camera_source']='supplied_calibration'
+            if detected is not None:
+                view['landmarks']=_visible_landmarks(vertices,faces,anchors,detected[:468],view['camera'],anatomy['landmark_weights'],anatomy['contour'])
+                view['detected_face_landmarks']=_persist_array(detected,root,image_id+'-detected-landmarks')
+        elif detected is not None:
             receipt=fit_portrait_camera(vertices[anchors],detected[:468],image.width,image.height,view_role=record.get('view_role'))
             view['camera']=receipt['camera'];view['landmarks']=_visible_landmarks(vertices,faces,anchors,detected[:468],view['camera'],anatomy['landmark_weights'],anatomy['contour'])
             view['detected_face_landmarks']=_persist_array(detected,root,image_id+'-detected-landmarks');view['camera_estimation']=receipt
-        elif record.get('camera'):
-            camera=copy.deepcopy(record['camera'])
-            camera.update(width=image.width,height=image.height)
-            for k in ('fx','cx'):camera[k]*=image.width/original_size[0]
-            for k in ('fy','cy'):camera[k]*=image.height/original_size[1]
-            view['camera']=camera_model(camera)
         elif record.get('view_role'):
             view['camera']=_silhouette_camera(mask,record['view_role'],vertices,None);view['camera_from_silhouette_only']=True
         else:raise ValueError('A nonfacial portrait view needs a supplied view_role or calibrated camera')
@@ -398,7 +545,7 @@ def reconstruct_portrait(args,source,root,*,detections=None):
     # Refit camera only from the fitted anatomy. A held-out camera can be
     # registered to its own detections, but its image never alters the mesh.
     for view in views:
-        if view.get('landmarks'):
+        if view.get('landmarks') and view.get('camera_source')!='supplied_calibration':
             points=np.array([fitted[p['vertex']] for p in view['landmarks']]);observed=np.array([p['xy'] for p in view['landmarks']])
             receipt=fit_portrait_camera(points,observed,view['camera']['width'],view['camera']['height'],initial=view['camera'])
             view['camera']=receipt['camera'];view['camera_estimation_after']=receipt
@@ -411,15 +558,37 @@ def reconstruct_portrait(args,source,root,*,detections=None):
     anatomical_mesh=trimesh.Trimesh(fitted,faces,process=False)
     offset=float(args.get('surface_prior_offset_m',anatomy['face_height_m']*.18))
     hull=visual_hull(training,bounds,resolution=int(args.get('resolution',80)),
-        shape_prior={'vertices':fitted,'normals':np.asarray(anatomical_mesh.vertex_normals),'max_offset_m':offset})
+        shape_prior={'vertices':fitted,'faces':faces,'normals':np.asarray(anatomical_mesh.vertex_normals),'max_offset_m':offset})
     smoothed=trimesh.Trimesh(hull['vertices'],hull['faces'],process=False)
     trimesh.smoothing.filter_taubin(smoothed,lamb=.4,nu=.42,iterations=6)
     hull['smoothing_max_displacement_m']=float(np.linalg.norm(smoothed.vertices-hull['vertices'],axis=1).max())
     hull['vertices']=np.asarray(smoothed.vertices)
-    facial_faces,face_envelope_receipt=_anatomical_face_on_envelope(hull,fitted,faces,views)
-    parts=_semantic_hull_parts(hull,views,categories,anatomy['face_height_m'],float(fitted[anchors[152],2]))
+    skin_support=_visible_skin_support(fitted,faces,views,categories)
+    anatomical_protection,protection_receipt=_anatomical_envelope_protection(fitted,faces)
+    support=np.union1d(skin_support,anatomical_protection)
+    continuous,face_envelope_receipt=_continuous_anatomical_envelope(fitted,faces,hull,anchors,anatomy['face_height_m'],protected_vertices=support)
+    # Nearest envelope transfer alone does not preserve the silhouettes: the
+    # anatomical shoulder/garment proportions can remain well inside a measured
+    # outline. Refine the same connected topology against every training outline
+    # jointly, retaining every face correspondence exactly. No held-out view is
+    # present in this solve.
+    envelope_views=[{**{k:v for k,v in view.items() if k not in {'landmarks','depth'}},'silhouette_mode':'outer_boundary'} for view in training]
+    facial_neighborhood=np.flatnonzero(cKDTree(fitted[np.unique(anchors[anchors>=0])]).query(fitted)[0]<=anatomy['face_height_m']*.075)
+    protected_support=np.union1d(facial_neighborhood,support)
+    envelope_fit=fit_mesh_multiview(continuous,faces,envelope_views,iterations=int(args.get('envelope_fit_iterations',12)),
+        rigidity=float(args.get('envelope_rigidity',18)),prior_weight=.05,
+        protected_vertices=protected_support,max_step_m=anatomy['face_height_m']*.15,
+        displacement_directions=np.asarray(anatomical_mesh.vertex_normals),max_total_displacement_m=anatomy['face_height_m']*.4,
+        displacement_origin=fitted,minimum_offset_m=0.,offset_smoothing=8.,preserve_reference_orientation=True,
+        silhouette_samples=512,min_improvement=.000001)
+    continuous=envelope_fit['vertices'];face_envelope_receipt['silhouette_refinement']={k:v for k,v in envelope_fit.items() if k not in {'vertices','faces'}}
+    face_envelope_receipt['observed_skin_support_vertices']=len(skin_support)
+    face_envelope_receipt['anatomical_protection']=protection_receipt
+    parts=_semantic_hull_parts({'vertices':continuous,'faces':faces},views,categories,anatomy['face_height_m'],float(fitted[anchors[152],2]),locked_skin_vertices=anchors)
+    parts['anatomy']=parts.pop('skin_envelope')
+    for part in parts.values():part['method']='continuous fitted anatomical bust, visible semantic evidence and joint silhouette envelope'
     timing['semantic_hair_clothing_volume']=time.perf_counter()-stage;stage=time.perf_counter()
-    parts={'anatomy':{'vertices':fitted,'faces':facial_faces,'method':'joint landmark deformation of CC0 anatomical face on fitted closed bust envelope'},**parts}
+    parts={'anatomy':parts.pop('anatomy'),**parts}
     # Eyeballs are independent editable surfaces anchored to template eye joints.
     for eye_index,landmark_ids in enumerate(([33,133,159,145],[263,362,386,374])):
         rim=fitted[anchors[landmark_ids]];radius=float(np.linalg.norm(rim[0]-rim[1])*.53)
@@ -427,11 +596,20 @@ def reconstruct_portrait(args,source,root,*,detections=None):
         sphere=trimesh.creation.uv_sphere(radius=radius,count=[24,24]);ev=np.asarray(sphere.vertices)+centre
         parts['eye_'+str(eye_index)]={'vertices':ev,'faces':np.asarray(sphere.faces),'method':'anatomical spherical prior anchored to fitted eye joint','radius_m':radius}
     entity_id=args.get('entity_id','reconstructed_portrait');geometry_parts=[];materials={};artifacts=[];part_reports={};anatomy_vertex_map=None
+    from .reconstruction_appearance import appearance_context,fused_projective_texture
+    appearance=appearance_context(parts,views,images,categories)
     for name,part in parts.items():
         category=1 if name.startswith('hair') else 4 if name.startswith('clothing') else 5 if name=='accessories' else 3
         samples=[im[(labels==category)&view['mask']] for view,im,labels in zip(views,images,categories) if view['role']!='heldout']
         samples=[x for x in samples if len(x)];default_color=tuple(np.median(np.concatenate(samples),axis=0).astype(int)) if samples else (130,100,85)
-        tex=_projective_texture(part['vertices'],part['faces'],views,images,root,entity_id+'-'+name,default_color=default_color)
+        # Parts are editable semantic groups, but a triangle can straddle a true
+        # skin/garment or hair/skin boundary. Rejecting the other foreground class
+        # there replaces observed detail with a flat prior and makes triangular
+        # seams. The continuous envelope shares all foreground evidence; only
+        # independently overlapping eyeballs keep their surface-class constraint.
+        allowed=(2,3) if name.startswith('eye') else (1,2,3,4,5)
+        tex=fused_projective_texture(part['vertices'],part['faces'],views,images,root,entity_id+'-'+name,
+                                    context=appearance,allowed_labels=allowed,default_color=default_color,normals_override=part.get('normals'))
         path=root/'geometry'/'reference'/(name+'-'+digest({'v':tex['vertices'].tolist(),'f':tex['faces'].tolist(),'uv':tex['uv'].tolist()})[:24]+'.ply')
         if not path.exists():write_ply(path,tex['vertices'],tex['faces'],normals=tex['normals'],uv=tex['uv'])
         mid=entity_id+'_'+name;materials[mid]={'id':mid,'name':name.replace('_',' ').title(),'type':'principled',
@@ -442,7 +620,7 @@ def reconstruct_portrait(args,source,root,*,detections=None):
             'bounds':[tex['vertices'].min(0).tolist(),tex['vertices'].max(0).tolist()],
             'authoring':{'type':'semantic_portrait','method':part['method'],'appearance':tex['appearance']}})
         artifacts.extend([_asset(path,root),tex['texture']]);part_reports[name]={'vertices':len(tex['vertices']),'triangles':len(tex['faces']),**tex['appearance']}
-        if name=='anatomy':anatomy_vertex_map=tex['original_first']
+        if name=='anatomy':anatomy_vertex_map={int(part['original_vertices'][k]):v for k,v in tex['original_first'].items()}
     timing['editable_parts_and_photo_materials']=time.perf_counter()-stage
     normalized=[]
     for view in views:

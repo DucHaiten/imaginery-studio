@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import threading
 import time
 
 
@@ -23,7 +24,7 @@ def main():
     python=root/('runtime/cpython/python.exe' if sys.platform=='win32' else 'runtime/cpython/bin/python3.12')
     env=dict(os.environ,IMAGINERY_ROOT=str(root),PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',
              QT_QPA_PLATFORM='offscreen',IMAGINERY_RENDER_THREADS='2',HF_HUB_OFFLINE='1',
-             TRANSFORMERS_OFFLINE='1',HF_DATASETS_OFFLINE='1')
+             TRANSFORMERS_OFFLINE='1',HF_DATASETS_OFFLINE='1',PYTHONUNBUFFERED='1')
     for name in ('PYTHONPATH','PYTHONHOME','VIRTUAL_ENV'):env.pop(name,None)
     if sys.platform.startswith('linux'):
         env['LD_LIBRARY_PATH']=str(root/'runtime/lib')+os.pathsep+str(root/'runtime/cpython/lib')
@@ -32,8 +33,21 @@ def main():
     started=time.monotonic()
     def execute(command,label,extra=None,timeout=2400):
         current=dict(env,**(extra or {}))
-        with (out/(label+'.stdout.txt')).open('w',encoding='utf-8') as stdout,(out/(label+'.stderr.txt')).open('w',encoding='utf-8') as stderr:
-            process=subprocess.run(list(map(str,command)),cwd=root,env=current,stdout=stdout,stderr=stderr,timeout=timeout)
+        print(json.dumps({'name':label,'status':'running'}),flush=True)
+        stdout_path=out/(label+'.stdout.txt');stop=threading.Event()
+        def relay():
+            with stdout_path.open(encoding='utf-8',errors='replace') as stream:
+                while True:
+                    line=stream.readline()
+                    if line:print('['+label+'] '+line,end='',flush=True)
+                    elif stop.is_set():break
+                    else:stop.wait(.25)
+        with stdout_path.open('w',encoding='utf-8') as stdout,(out/(label+'.stderr.txt')).open('w',encoding='utf-8') as stderr:
+            reporter=threading.Thread(target=relay,daemon=True);reporter.start()
+            try:
+                process=subprocess.run(list(map(str,command)),cwd=root,env=current,stdout=stdout,stderr=stderr,timeout=timeout)
+            finally:
+                stop.set();reporter.join(timeout=5)
         record={'name':label,'exit_code':process.returncode,'status':'passed' if process.returncode==0 else 'failed'}
         report['checks'].append(record);print(json.dumps(record),flush=True)
         if process.returncode:

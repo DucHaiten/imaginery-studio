@@ -94,12 +94,31 @@ class EngineHost:
         outcome=self.verify_outcome(args['world_id'],args['event_id'])
         outbox=self._folder(args['world_id'])/'outbox.json';rows=json.loads(outbox.read_text()) if outbox.exists() else {}
         key=outcome['event_id']
-        if rows.get(key,{}).get('status')=='delivered':return {'delivery':'delivered','event_id':key,'ncl_revision':rows[key]['ncl_revision'],'reused':True}
-        rows.setdefault(key,{'status':'pending','outcome':outcome});atomic_json(outbox,rows)
         self.store.refresh();data=self.store.source.get('workflow',{}).get('ncl',{});branch=data.get('active_branch','main')
-        version=data.get('branches',{}).get(branch,{}).get('version',0)
-        request={'event_id':'world:'+key,'expected_version':version,'kind':'authored_canon',
-                 'delta':{'world_observations':{key:outcome}},'branch':branch}
+        row=rows.setdefault(key,{'status':'pending','outcome':outcome})
+        if row['outcome']!=outcome:raise ValueError('Outbox outcome differs from the accepted world event')
+        if 'request' not in row:
+            request={'event_id':'world:'+outcome['world_id']+':'+key,'kind':'authored_canon',
+                     'delta':{'world_observations':{outcome['world_id']:{key:outcome}}},'branch':branch}
+            # Preserve already accepted legacy projection identities when
+            # resuming a project created before namespaced event IDs.
+            for name,b in data.get('branches',{}).items():
+                for event in b.get('events',[]):
+                    payload=event['payload']
+                    if payload.get('event_id')=='world:'+key and payload.get('delta',{}).get('world_observations',{}).get(key)==outcome:
+                        request={'event_id':payload['event_id'],'kind':'authored_canon','delta':payload['delta'],'branch':name}
+            row['request']=request
+        request=dict(row['request']);branch=request['branch']
+        if data and branch not in data['branches']:raise ValueError('The bound narrative delivery branch is absent: '+branch)
+        request['expected_version']=data.get('branches',{}).get(branch,{}).get('version',0)
+        # Freeze the destination before attempting the inbox transaction. A
+        # retry after a crash or a branch switch delivers exactly this event.
+        row['status']='pending';atomic_json(outbox,rows)
         result=self.store.execute('ncl.commit',request,self.store.source['revision'])
-        rows[key]['status']='delivered';rows[key]['ncl_revision']=result['revision'];atomic_json(outbox,rows)
-        return {'delivery':rows[key]['status'],'event_id':key,'ncl_revision':result['revision']}
+        row['status']='delivered';row['ncl_revision']=result['revision'];atomic_json(outbox,rows)
+        # Repeating the accepted inbox event is idempotent. It also restores
+        # the projection after an authoring undo removed its accepted delta;
+        # a cached outbox flag alone does not prove current delivery.
+        return {'delivery':row['status'],'event_id':key,'world_id':outcome['world_id'],
+                'branch':branch,'ncl_event_id':request['event_id'],'ncl_revision':result['revision'],
+                'reused':result.get('result',{}).get('idempotent',False)}

@@ -77,13 +77,16 @@ def camera_model(spec, width=None, height=None):
     if not np.isfinite([fx, fy]).all() or min(fx, fy) <= 0:
         raise ValueError('Camera focal lengths must be positive')
     cx = float(camera.get('cx', (width-1)/2)); cy = float(camera.get('cy', (height-1)/2))
+    near = float(camera.get('near_m', .000001))
+    if not np.isfinite([cx, cy, near]).all() or near <= 0:
+        raise ValueError('Camera principal point must be finite and near plane positive and finite')
     distortion = finite_array(camera.get('distortion_coefficients', [0, 0, 0, 0, 0]), (5,), 'lens distortion')
     if projection == 'orthographic' and np.any(distortion):
         raise ValueError('Lens distortion is only defined for perspective cameras')
     return {'projection': projection, 'width': width, 'height': height,
             'fx': fx, 'fy': fy, 'cx': cx, 'cy': cy,
             'world_to_camera': transform.tolist(), 'distortion_coefficients': distortion.tolist(),
-            'near_m': float(camera.get('near_m', .000001)),
+            'near_m': near,
             'calibration': camera.get('calibration', 'assumed'),
             'scale_status': camera.get('scale_status', 'assumed'),
             'units': 'm', 'world_up': 'Z', 'camera_axes': 'right_down_forward'}
@@ -321,7 +324,10 @@ def _point_equations(camera, xy, depth_estimate):
 
 def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., prior_weight=.001,
                        max_step_m=None, protected_vertices=(), robust_px=4., silhouette_samples=256,
-                       depth_samples=256, min_improvement=1e-6, cancel=None):
+                       depth_samples=256, min_improvement=1e-6, cancel=None,
+                       displacement_directions=None,max_total_displacement_m=None,
+                       displacement_origin=None,minimum_offset_m=None,offset_smoothing=0.,
+                       preserve_reference_orientation=False):
     """Joint sparse deformation against all training views; held-out views never fit.
 
     Landmark anchors are vertex IDs or triangle+barycentric coordinates. Boundary
@@ -335,7 +341,27 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
     if not any(v.get('landmarks') or v.get('mask') is not None or v.get('depth') is not None for v in active):raise ValueError('Fitting requires measured landmark, silhouette or depth constraints')
     protected=np.asarray(protected_vertices,dtype=np.int64)
     if len(protected) and (protected.min()<0 or protected.max()>=len(base)):raise ValueError('Protected vertex index outside mesh')
+    basis=None
+    if displacement_directions is not None:
+        directions=finite_array(displacement_directions,base.shape,'displacement directions')
+        length=np.linalg.norm(directions,axis=1)
+        if np.any(length<1e-12):raise ValueError('Displacement directions must be nonzero')
+        directions=directions/length[:,None]
+        basis=sparse.coo_matrix((directions.ravel(),(np.arange(len(base)*3),np.repeat(np.arange(len(base)),3))),shape=(len(base)*3,len(base))).tocsr()
+    if max_total_displacement_m is not None:
+        max_total_displacement_m=float(max_total_displacement_m)
+        if not math.isfinite(max_total_displacement_m) or max_total_displacement_m<=0:raise ValueError('Maximum total displacement must be finite and positive')
     lap=laplacian_matrix(base,faces);scale=max(float(np.linalg.norm(np.ptp(base,axis=0))),1e-6)
+    origin=base if displacement_origin is None else finite_array(displacement_origin,base.shape,'displacement origin')
+    if minimum_offset_m is not None and (basis is None or not math.isfinite(float(minimum_offset_m))):raise ValueError('A finite minimum offset requires surface displacement directions')
+    offset_smoothing=float(offset_smoothing)
+    if not math.isfinite(offset_smoothing) or offset_smoothing<0:raise ValueError('Offset smoothing must be finite and nonnegative')
+    smooth_field=None;field_free=np.ones(len(base),bool);field_free[protected]=False
+    if offset_smoothing>0:
+        if basis is None:raise ValueError('Offset smoothing requires surface displacement directions')
+        from scipy.sparse.linalg import factorized
+        if field_free.any():smooth_field=factorized((sparse.eye(len(base))+offset_smoothing*lap)[field_free][:,field_free].tocsc())
+    reference_normal=np.cross(origin[faces[:,1]]-origin[faces[:,0]],origin[faces[:,2]]-origin[faces[:,0]])
     regularizer=sparse.kron(lap,sparse.eye(3),format='csr')*(float(rigidity)/scale)
     prior=sparse.eye(len(base)*3,format='csr')*(float(prior_weight)/scale)
     history=[];rejected_steps=0
@@ -360,7 +386,24 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
             if view.get('mask') is not None or view.get('depth') is not None:
                 rendered=rasterize_mesh(positions,faces,cam)
                 if view.get('mask') is not None:
-                    observed=np.asarray(view['mask'],dtype=bool);pb=silhouette_boundary(rendered['mask']);ob=silhouette_boundary(observed)
+                    observed=np.asarray(view['mask'],dtype=bool)
+                    predicted=rendered['mask']
+                    if view.get('silhouette_mode')=='outer_boundary':
+                        # An anatomical support mesh may have intentional eye or
+                        # mouth apertures filled by independent parts later. Its
+                        # internal aperture loops are not the person's outline.
+                        predicted=ndimage.binary_fill_holes(predicted)
+                        observed=ndimage.binary_fill_holes(observed)
+                    pb=silhouette_boundary(predicted);ob=silhouette_boundary(observed)
+                    # A crop boundary is the camera's frame, not a contour of
+                    # the subject. Matching it to a mesh boundary folds unseen
+                    # shoulders/neck toward the image edge. Only the interior
+                    # silhouette can constrain geometry at a declared crop.
+                    cropped=view.get('cropped_edges',{})
+                    if cropped.get('top'):pb[0]=False;ob[0]=False
+                    if cropped.get('bottom'):pb[-1]=False;ob[-1]=False
+                    if cropped.get('left'):pb[:,0]=False;ob[:,0]=False
+                    if cropped.get('right'):pb[:,-1]=False;ob[:,-1]=False
                     py,px=np.nonzero(pb);oy,ox=np.nonzero(ob)
                     if len(px) and len(ox):
                         pred=np.column_stack([px,py]);obs=np.column_stack([ox,oy]);tree=cKDTree(obs)
@@ -391,12 +434,34 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
         if not len(target):raise ValueError('No visible fitting constraints remain')
         displacement=(current-base).ravel();rhs=np.r_[target-a@current.ravel(),-regularizer@displacement,-prior@displacement]
         system=sparse.vstack([a,regularizer,prior],format='csr')
-        if len(protected):
-            pcols=(protected[:,None]*3+np.arange(3)).ravel();lock=sparse.coo_matrix((np.ones(len(pcols))*1e8,(np.arange(len(pcols)),pcols)),shape=(len(pcols),len(base)*3)).tocsr()
-            system=sparse.vstack([system,lock],format='csr');rhs=np.r_[rhs,np.zeros(len(pcols))]
-        solution=lsqr(system,rhs,atol=1e-8,btol=1e-8,iter_lim=max(100,min(1500,len(base)*3)))
-        delta=solution[0].reshape(-1,3)
-        if len(protected):delta[protected]=0
+        # Eliminate fixed degrees of freedom rather than adding a huge penalty.
+        # The penalty made the full system ill-conditioned, often spent the
+        # entire iteration budget and then discarded an approximate locked
+        # displacement. Elimination both enforces the exact boundary condition
+        # and leaves the physical/projective equations at their natural scale.
+        variables=len(base)*3 if basis is None else len(base)
+        free=np.ones(variables,dtype=bool)
+        if len(protected):free[(protected[:,None]*3+np.arange(3)).ravel() if basis is None else protected]=False
+        delta=np.zeros(variables)
+        if free.any():
+            reduced=(system if basis is None else system@basis)[:,free]
+            solution=lsqr(reduced,rhs,atol=1e-8,btol=1e-8,iter_lim=max(100,min(1500,int(free.sum()))))
+            delta[free]=solution[0];solver_iterations=int(solution[2])
+        else:solver_iterations=0
+        if basis is not None:delta=basis@delta
+        delta=delta.reshape(-1,3)
+        if basis is not None and (minimum_offset_m is not None or smooth_field is not None):
+            offsets=np.einsum('ij,ij->i',current+delta-origin,directions)
+            if minimum_offset_m is not None:offsets=np.maximum(offsets,float(minimum_offset_m))
+            if max_total_displacement_m is not None:offsets=np.clip(offsets,-max_total_displacement_m,max_total_displacement_m)
+            offsets[protected]=0
+            if smooth_field is not None:
+                smoothed=np.zeros(len(base));smoothed[field_free]=smooth_field(offsets[field_free]);offsets=smoothed
+            delta=origin+directions*offsets[:,None]-current
+        if max_total_displacement_m is not None:
+            total=current-origin+delta
+            total*=np.minimum(1,max_total_displacement_m/np.maximum(np.linalg.norm(total,axis=1),1e-12))[:,None]
+            delta=origin+total-current
         max_move=float(np.linalg.norm(delta,axis=1).max())
         if max_step_m is not None and max_move>max_step_m:delta*=float(max_step_m)/max_move
         old_error=float(np.mean((a@current.ravel()-target)**2));old_normal=np.cross(current[faces[:,1]]-current[faces[:,0]],current[faces[:,2]]-current[faces[:,0]])
@@ -404,7 +469,7 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
         # smallest global step. Dampen only incident vertices of an inversion,
         # then retain the global descent check for the coupled objective.
         damped=np.zeros(len(base),bool)
-        for _ in range(14):
+        for _ in range(0 if preserve_reference_orientation else 14):
             candidate=current+delta;candidate_normal=np.cross(candidate[faces[:,1]]-candidate[faces[:,0]],candidate[faces[:,2]]-candidate[faces[:,0]])
             bad=np.einsum('ij,ij->i',candidate_normal,old_normal)<=0
             if not bad.any():break
@@ -413,15 +478,20 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
         for _ in range(12):
             candidate=current+delta*alpha;new_normal=np.cross(candidate[faces[:,1]]-candidate[faces[:,0]],candidate[faces[:,2]]-candidate[faces[:,0]])
             safe=np.all(np.einsum('ij,ij->i',new_normal,old_normal)>0)
+            if preserve_reference_orientation:safe&=np.all(np.einsum('ij,ij->i',new_normal,reference_normal)>np.einsum('ij,ij->i',reference_normal,reference_normal)*.02)
             error=float(np.mean((a@candidate.ravel()-target)**2))
             if safe and error<=old_error+1e-12:accepted=True;break
             alpha*=.5;rejected_steps+=1
         if not accepted:break
         current=candidate;history.append({'iteration':iteration+1,'weighted_rms_before':math.sqrt(old_error),'weighted_rms_after':math.sqrt(error),
             'accepted_step':alpha,'max_vertex_step_m':float(np.linalg.norm(delta*alpha,axis=1).max()),'equations':len(target),
-            'lsqr_iterations':int(solution[2]),'locally_damped_vertices':int(damped.sum()),'views':sorted({x.split(':')[0] for x in labels})})
+            'lsqr_iterations':solver_iterations,'locally_damped_vertices':int(damped.sum()),'views':sorted({x.split(':')[0] for x in labels})})
         if old_error-error<min_improvement or np.linalg.norm(delta*alpha)<scale*1e-8:break
     return {'vertices':current,'faces':faces,'history':history,'elapsed_seconds':time.perf_counter()-start,
             'training_views':[v['id'] for v in active],'heldout_views':[v['id'] for v in views if v.get('role')=='heldout'],
             'protected_vertex_count':len(protected),'line_search_rejections':rejected_steps,
+            'displacement_mode':'fixed_surface_directions' if basis is not None else 'free_3d',
+            'max_total_displacement_m':max_total_displacement_m,
+            'minimum_offset_m':minimum_offset_m,'offset_smoothing':float(offset_smoothing),
+            'preserve_reference_orientation':bool(preserve_reference_orientation),
             'method':'joint sparse projective constraints with Laplacian displacement and positive-orientation line search'}

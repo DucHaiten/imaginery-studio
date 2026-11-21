@@ -336,8 +336,10 @@ def bake_field_material(material, project_dir, seed=0, resolution=1024, size_m=(
     Original material source is not modified, and its fields remain recoverable.
     """
     result = copy.deepcopy(material)
+    seed = material.get('field_seed', seed)
     if material.get('_geometry_field_binding'):
         seed = material['_geometry_field_binding'].get('seed', seed)
+    if type(seed) is not int:raise ValueError('Material field seed must be an integer')
     fields = material.get("fields", {})
     if not fields:
         return result

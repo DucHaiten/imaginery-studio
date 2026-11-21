@@ -32,15 +32,20 @@ def _target(source,args,root):
     config=source.get('reference_pipeline',{});target=args.get('entity_id')
     if target is None:
         targets=config.get('targets',[])
-        if len(targets)!=1:raise ValueError('Select a facial target entity')
-        target=targets[0]
+        if len(targets)==1:target=targets[0]
+        else:
+            matching=[record for record in source.get('face_performances',{}).values() if set(record['entity_ids'])==set(targets)]
+            if matching:target=matching[-1]['entity_id']
+            else:raise ValueError('Select a facial target entity')
     entity=next((e for e in source['entities'] if e['id']==target),None)
     if entity is None:raise ValueError('Facial target entity does not exist')
-    vertices,faces,parts=_target_mesh(source,root,[target]);transform=np.asarray(parts[0]['world_transform']);inverse=np.linalg.inv(transform)
+    previous=[record for record in source.get('face_performances',{}).values() if record['entity_id']==target]
+    entity_ids=previous[-1]['entity_ids'] if previous else [target]
+    vertices,faces,parts=_target_mesh(source,root,entity_ids);transform=np.asarray(parts[0]['world_transform']);inverse=np.linalg.inv(transform)
     local=vertices@inverse[:3,:3].T+inverse[:3,3]
     views=load_views(config,root) if config.get('views') else []
     for view in views:
-        view['landmarks']=[point for point in view.get('landmarks',[]) if point.get('entity_id',target)==target]
+        view['landmarks']=[point for point in view.get('landmarks',[]) if point.get('entity_id',target) in entity_ids]
     views=_remap_landmarks(views,parts)
     anchors={}
     semantic=entity.get('geometry',{}).get('authoring',{}).get('semantic_landmarks',{})
@@ -52,7 +57,7 @@ def _target(source,args,root):
         for point in view.get('landmarks',[]):
             name=str(point.get('id',''))
             if not name.startswith('face_') or 'vertex' not in point:continue
-            if point.get('entity_id',target)!=target:continue
+            if point.get('entity_id',target) not in entity_ids:continue
             anchors.setdefault(int(name[5:]),int(point['vertex']))
     for key,value in args.get('landmark_vertices',{}).items():anchors[int(str(key).removeprefix('face_'))]=int(value)
     required={10,152,33,133,263,362,13,14,61,291}
@@ -84,7 +89,8 @@ def _target(source,args,root):
     active&=((local-chin)@up>=-height*.04)
     active&=(np.linalg.norm((local-centre)/height,axis=1)<.95)
     active[np.asarray(args.get('protected_vertices',[]),int)]=False
-    return {'entity_id':target,'entity':entity,'vertices':local,'faces':faces,'parts':parts,'anchors':anchors,'inferred_anchors':inferred,
+    return {'entity_id':target,'entity':entity,'entity_ids':entity_ids,'entities':[next(e for e in source['entities'] if e['id']==eid) for eid in entity_ids],
+            'vertices':local,'faces':faces,'parts':parts,'anchors':anchors,'inferred_anchors':inferred,
             'height_m':height,'right':right,'up':up,'back':back,'active':active,'world_transform':transform}
 
 
@@ -153,15 +159,17 @@ def _author_clip(source,rig,times,basis,weights,names,root,receipt,args):
                      'weights':weights.tolist(),'times':times.tolist(),'receipt':receipt,'implementation':_sha(__file__)})
     folder=root/'geometry'/'face_performance'/identity[:24];folder.mkdir(parents=True,exist_ok=True)
     isolated=copy.deepcopy(source);entity=copy.deepcopy(rig['entity']);entity.update(position=[0,0,0],rotation=[0,0,0],scale=[1,1,1],parent=None)
-    isolated['entities']=[entity];isolated['timeline']={'time':0,'duration':float(times[-1]),'fps':source.get('timeline',{}).get('fps',30),'tracks':[],'clips':[]};isolated.pop('actors',None)
+    isolated['entities']=[entity]+[copy.deepcopy(e) for e in rig['entities'] if e['id']!=rig['entity_id']]
+    isolated['timeline']={'time':0,'duration':float(times[-1]),'fps':source.get('timeline',{}).get('fps',30),'tracks':[],'clips':[]};isolated.pop('actors',None)
     base_path=folder/'rest.glb';export_glb(isolated,root,base_path,export_mode='static_snapshot')
     document,buffers,images=_read_gltf(base_path);builder=_GLB();builder.doc=document;builder.binary=bytearray(buffers[0]);part_by_id={p['part_id']:p for p in rig['parts']}
+    part_by_entity={p['entity_id']:p for p in rig['parts']}
     nodes=[]
     for node_index,node in enumerate(document['nodes']):
         if 'mesh' not in node:continue
         nodes.append(node_index);mesh=document['meshes'][node['mesh']];mesh['weights']=[0.]*len(basis);mesh.setdefault('extras',{})['targetNames']=list(names)
         for index,primitive in enumerate(mesh['primitives']):
-            pid=primitive.get('extras',{}).get('source_part_id');part=part_by_id.get(pid,rig['parts'][index])
+            extra=primitive.get('extras',{});pid=extra.get('source_part_id');part=part_by_id.get(pid,part_by_entity.get(extra.get('source_entity_id'),rig['parts'][index]))
             offset=part['vertex_offset'];count=part['vertices'];base=_accessor(document,buffers,primitive['attributes']['POSITION']);faces=_accessor(document,buffers,primitive['indices']).reshape(-1,3).astype(int)
             if len(base)!=count:raise ValueError('Native GLB export changed facial vertex correspondence order')
             expected=rig['vertices'][offset:offset+count]@Z_TO_Y[:3,:3].T
@@ -185,9 +193,13 @@ def _author_clip(source,rig,times,basis,weights,names,root,receipt,args):
         e['geometry']['id']=pid
         if index==0:
             for field in ('position','rotation','scale','parent'):e[field]=copy.deepcopy(rig['entity'].get(field))
+            e['geometry']['authoring']={'semantic_landmarks':{'face_'+str(i):{
+                'part_id':next(p['part_id'] for p in rig['parts'] if p['vertex_offset']<=vertex<p['vertex_offset']+p['vertices']),
+                'vertex':int(vertex-next(p['vertex_offset'] for p in rig['parts'] if p['vertex_offset']<=vertex<p['vertex_offset']+p['vertices'])),
+                'evidence':'retained target anatomical correspondence'} for i,vertex in rig['anchors'].items()}}
         else:e['parent']=rig['entity_id']
         ids.append(e['id']);part_mapping[pid]=e['id'];new_entities.append(e)
-    replacement=set(ids)|{rig['entity_id']};proposal['entities']=[e for e in proposal['entities'] if e['id'] not in replacement]+new_entities
+    replacement=set(ids)|set(rig['entity_ids']);proposal['entities']=[e for e in proposal['entities'] if e['id'] not in replacement]+new_entities
     proposal['materials'].update(imported['materials']);assets={x['id']:x for x in proposal.get('assets',[])};assets.update({x['id']:x for x in imported['assets']});proposal['assets']=list(assets.values())
     for binding in proposal['timeline'].get('clips',[]):
         if set(binding.get('entity_ids',[]))&replacement:binding['enabled']=False

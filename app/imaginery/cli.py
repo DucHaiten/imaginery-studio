@@ -42,7 +42,9 @@ def main(argv=None):
             elif args.action=='pick':result=service.call('frame.pick',{'x':args.x,'y':args.y,'job_id':args.job_id})
             elif args.action=='export':result=service.call({'glb':'export.glb','project':'project.bundle','video':'export.video'}[args.format],{'path':args.path,'settings':json.loads(args.settings),'wait':True})
         print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
-        return 1 if isinstance(result,dict) and result.get('status') in {'failed','validation_failed','interrupted'} else 0
+        from .operation_status import result_exit_code,is_query
+        if args.action in {'state','capabilities','devices','pick'} or args.action=='command' and is_query(args.name):return 0
+        return result_exit_code(result,allow_pending=not (args.action=='command' and args.name=='task.run'))
     except Exception as exc:
         print(json.dumps({'error':type(exc).__name__,'message':str(exc)},ensure_ascii=False),file=sys.stderr);return 1
     finally:

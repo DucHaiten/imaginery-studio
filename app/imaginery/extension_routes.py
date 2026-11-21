@@ -4,6 +4,7 @@ import copy
 from pathlib import Path
 
 TOOLS={
+ 'runtime.resources':'Read cross-process CPU/RAM/VRAM reservations, queued admission and measured resident ownership',
  'cps.status':'Read the persisted CPS semantic state, records, gates and current assurance',
  'cps.specs':'Read the exact canonical CPS gate specifications enforced by the kernel',
  'capability.list':'Enumerate installed implementation bodies, domains and actual reuse states',
@@ -62,7 +63,12 @@ TOOLS={
  'actor.ik':'Solve inverse kinematics and independently measure achieved targets and joint limits',
  'actor.retarget':'Retarget source joint motion into an independently defined target skeleton',
  'actor.gait':'Generate contact-aware motion from an actual path and support geometry',
+ 'actor.gait_from_world':'Drive articulated gait from signed accepted native root motion and moving-support readback',
  'actor.motion_from_video':'Recover a target rig motion clip from actual video pixels and source PTS',
+ 'face.build_rig':'Bind target facial landmarks and protected neck/clothing to a reusable deformation rig',
+ 'face.from_video':'Recover facial expression from decoded video and author a target-bound native morph clip',
+ 'face.from_audio':'Generate native viseme deformation from real sample-aligned speech phonemes',
+ 'face.evaluate':'Measure native facial replay and protected-region preservation at independent times',
  'media.vector':'Produce or read editable vector geometry and a raster observation',
  'media.atlas':'Pack real sprite frames preserving alpha, anchors and sample durations',
  'media.particles':'Simulate particles with deterministic checkpoints and seek replay',
@@ -95,6 +101,9 @@ TOOLS={
 
 def dispatch(service,name,args):
     store=service.store
+    if name=='runtime.resources':
+        from .resource_pool import ResourcePool
+        return ResourcePool().status()
     if name.startswith('session.'):
         return {'session.mode':service.session.set_mode,'session.input':service.session.input,'session.state':lambda a:service.session.state(),'session.snapshot':service.session.snapshot}[name](args)
     if name.startswith('space.'):
@@ -148,6 +157,13 @@ def dispatch(service,name,args):
     if name.startswith('actor.'):
         from .actors import dispatch_actor
         return dispatch_actor(service,name,args)
+    if name.startswith('face.'):
+        from .face_performance import dispatch_face_performance
+        source=store.snapshot();result=dispatch_face_performance(name,args,source,store.project_dir)
+        if result.get('source') is not None:
+            commit=store.execute('source.replace',{'source':result['source'],'script':'native:'+name},source['revision'])
+            return {**result.get('result',{}),'revision':commit['revision'],'effects':commit['effects']}
+        return result.get('result',result)
     if name.startswith('media.'):
         if name in {'media.features','media.transcribe','media.forced_align'}:
             from .audio_analysis import dispatch_audio_analysis

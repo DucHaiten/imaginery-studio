@@ -4,11 +4,13 @@ Studio 3D chỉnh sửa được với bộ chạy Windows x64 và Linux x86_64,
 
 [Tải bản đóng gói](https://github.com/DucHaiten/imaginery-studio/releases) · [Windows](docs/WINDOWS.md) · [Cập nhật Linux](docs/LINUX_GPU_UPDATE.md) · [Thiết bị render](docs/NATIVE_RENDER_BACKENDS.md) · [Ảnh và video thử nghiệm](docs/GALLERY.md) · [Hướng dẫn sử dụng](docs/RUNNING.md)
 
-## Nhánh nâng cấp ứng dụng: v0.4.0
+## Nhánh nâng cấp ứng dụng: v0.5.0
 
-Mã nguồn 0.4.0 bổ sung goal và acceptance trong project, repair scope CPS, accepted-state NCL, retained job inputs, công việc nền có owner riêng, cùng các sửa import/export, hình học, cache, animation, video và bundle. [Phạm vi đã triển khai](docs/RELEASE_v0.4.0.md) · [Hợp đồng quy trình](docs/WORKFLOW_v0.4.0.md) · [Cách cài gói ứng dụng](docs/APPLICATION_UPDATE_v0.4.0.md).
+Mã nguồn 0.5.0 bổ sung tái tạo ảnh/video thành geometry chỉnh sửa được, calibration và đánh giá heldout, rig/skin/IK/gait, không gian từ layout/floorplan, native world/cloth/fluid, media/audio/face performance và thư viện semantic. Factory chạy implementation thực và TaskDriver nối các producer bằng graph có dependency, cancel/retry/resume và bằng chứng đầu ra. [Ghi chú v0.5.0](docs/RELEASE_v0.5.0.md) · [Reference engine](docs/REFERENCE_v0.5.0.md) · [Bản đồ 29 work package](evidence/scope_v050/coverage.json).
 
-Đây là đợt triển khai có kiểm chứng từ thiết kế nâng cấp toàn Studio. Các phần tái tạo đa ảnh, đo likeness, full CPS/CCA, world-outcome NCL và session recording còn được ghi chưa triển khai. Receipt đúng commit trong evidence/workflow_v040 và CI phân biệt source đã sửa với nền tảng thực sự đã chạy.
+CPS có kernel versioned, 25 gate, core lock và native delivery checks trên đường export/finalize. NCL nhận accepted native world outcome qua outbox giữ event/branch identity. Session recording, background jobs và Observer/Play dùng owner riêng; source authoring giữ revision và undo. Studio, CLI và MCP đi qua cùng command service. CLI phân biệt success, execution failure, candidate và công việc còn chưa đạt hợp đồng.
+
+Spec v1.5 giữ nguyên 841 step, 83 unit và 57 case; status lịch sử được giữ trong spec, implementation và các kết quả đã chạy nằm ở evidence riêng. Tên module hoặc số lượng test không tự chứng minh mọi predicate của các case gốc. Bộ kiểm package v0.5.0 chạy từ runtime đã di chuyển và kiểm identity của candidate trước/sau. [Lịch sử v0.4.0](docs/RELEASE_v0.4.0.md) và [hợp đồng workflow](docs/WORKFLOW_v0.4.0.md) vẫn được giữ để đối chiếu.
 
 ## Bản đã phát hành: v0.3.0 R2
 

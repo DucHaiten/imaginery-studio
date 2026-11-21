@@ -237,6 +237,11 @@ def assemble(root, cache, commit):
         if target.is_dir():shutil.rmtree(target)
         copy_tree(ROOT/name, target)
     copy_tree(ROOT/'assets', root/'assets')
+    from package_v050 import copy_release_evidence
+    copy_release_evidence(ROOT, root)
+    from fetch_asset_library import restore as restore_assets
+    assets = restore_assets(root,cache=cache/'assets')
+    (receipts/'offline-assets.json').write_text(json.dumps(assets,indent=2)+'\n')
     for pattern in ('launch.py','run-studio*','requirements*.txt','requirements*.lock','README*','LICENSE*','NOTICE*'):
         for source in ROOT.glob(pattern):
             if source.is_file():shutil.copy2(source, root/source.name)
@@ -268,7 +273,7 @@ def assemble(root, cache, commit):
                       'license':dist.metadata.get('License-Expression') or dist.metadata.get('License')}
                      for dist in installed.values()]
     (receipts/'BUILD.json').write_text(json.dumps({'status':'built', 'seconds':time.monotonic()-started,
-        'preserved_core_files':before, 'dependency_resolution':audit, 'models':models,
+        'preserved_core_files':before, 'dependency_resolution':audit, 'models':models, 'offline_assets':assets,
         'source_commit':commit, 'python_distributions':distributions}, indent=2))
     from package_v050 import runtime_manifest
     runtime_manifest(root, distributions=distributions, dependency_resolution=audit)

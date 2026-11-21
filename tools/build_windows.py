@@ -391,7 +391,8 @@ def make_archive(destination, target, part_bytes=1_500_000_000):
                 relative = path.relative_to(destination)
                 native_test_cache = (relative.parts[:3] == ("evidence", "windows", "kernel-cache") or
                     (relative.parts[:3] == ("evidence", "windows", "llvm-comparison") and any("cache" in part for part in relative.parts[3:])))
-                if path.is_file() and "__pycache__" not in path.parts and not native_test_cache:
+                if (path.is_file() and not {"__pycache__", ".pytest_cache"}.intersection(path.parts)
+                        and path.suffix not in {".pyc", ".pyo"} and not native_test_cache):
                     archive.write(path, "Imaginery-Studio/" + relative.as_posix())
         digest, parts = stream.digest.hexdigest(), stream.parts
     if len(parts) == 1:

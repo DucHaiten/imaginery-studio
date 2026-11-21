@@ -55,3 +55,42 @@ def test_observer_and_manual_play_never_change_authored_scene(studio):
     assert s.session.camera['position'][0]<-.22 and digest(s.store.snapshot())==before
     observed=s.call('session.snapshot');assert observed['owner']=='play' and observed['source']['camera']!=s.store.source['camera']
     s.call('session.mode',{'mode':'authoring'});assert digest(s.store.snapshot())==before
+
+
+def test_session_input_retries_keep_one_native_move_and_interaction(studio):
+    s,_=studio
+    s.call('camera.set',{'patch':{'position':[-1,0,1.7],'target':[1,0,1.7]}})
+    s.call('entity.add',{'entity':{'id':'door','kind':'box','position':[1,0,1],
+                                'params':{'size':[.1,2,2]}}})
+    original=digest(s.store.snapshot())
+    entered=s.call('session.mode',{'mode':'play','world':{'gravity':[0,0,0],
+        'game':{'interactions':{'door':{'actions':['toggle'],'reach_m':10,
+            'open_position':[1,3,1],'closed_position':[1,0,1]}}}}})
+    movement={'kind':'move','y':1,'distance_m':.1,'event_id':'keyboard-1'}
+    first=s.call('session.input',movement)
+    moved=s.call('world.state',{'world_id':entered['world_id']})
+    assert s.call('session.input',movement)==first
+    assert s.call('world.state',{'world_id':entered['world_id']})['state_hash']==moved['state_hash']
+    with pytest.raises(ValueError,match='reused with different input'):
+        s.call('session.input',{**movement,'distance_m':.2})
+    interaction={'kind':'interact','target_id':'door','action':'toggle','event_id':'use-1'}
+    opened=s.call('session.input',interaction)
+    accepted=opened['last_input']['result']
+    assert accepted['event_id']=='use-1'
+    state=s.call('world.state',{'world_id':entered['world_id']})
+    assert state['game']['flags']['door_open'] is True
+    assert s.call('session.input',interaction)==opened
+    assert s.call('world.state',{'world_id':entered['world_id']})['state_hash']==state['state_hash']
+    assert digest(s.store.snapshot())==original
+
+
+def test_invalid_observer_input_does_not_corrupt_camera(studio):
+    s,_=studio;s.call('session.mode',{'mode':'observer'});before=s.call('session.state')
+    for args in ({'kind':'teleport'},{'kind':'move','x':float('nan')},
+                 {'kind':'orbit','y':float('inf')},{'kind':'rise','distance_m':-1}):
+        with pytest.raises(ValueError):s.call('session.input',args)
+        assert s.call('session.state')==before
+    request={'kind':'move','y':1,'event_id':'observer-1'}
+    accepted=s.call('session.input',request)
+    assert s.call('session.input',request)==accepted
+    assert s.call('session.state')['camera']==accepted['camera']

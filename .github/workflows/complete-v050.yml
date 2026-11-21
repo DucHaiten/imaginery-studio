@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/complete-v050.yml'
       - 'app/**'
+      - 'assets/**'
       - 'launch.py'
       - 'requirements-runtime-v050*'
       - 'tools/**'
@@ -46,6 +47,8 @@ jobs:
     needs: application-version
     if: needs.application-version.outputs.version == '0.5.0'
     runs-on: windows-2022
+    permissions:
+      contents: write
     timeout-minutes: 150
     env:
       PYTHONUTF8: '1'
@@ -192,6 +195,14 @@ jobs:
         run: |
           python tools/package_v050.py --root build/windows-v050 --output dist/v050 --source-commit $env:GITHUB_SHA --validation build/v050-validation/VALIDATION.json
           if ($LASTEXITCODE -ne 0) { throw 'Full Windows v0.5 package integrity verification failed' }
+      - name: Retain qualified installation files in a durable draft prerelease
+        if: success()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/publish_v050.py --dist dist/v050 --validation build/v050-validation/VALIDATION.json --notes docs/RELEASE_v0.5.0.md
+          if ($LASTEXITCODE -ne 0) { throw 'Validated v0.5 draft release delivery failed' }
       - name: Retain the full package and actual execution evidence
         if: always()
         uses: actions/upload-artifact@v4

@@ -15,8 +15,9 @@ import subprocess
 import sys
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor,as_completed
 from .store import atomic_json,digest
-from .provenance import file_sha256,source_basis
+from .provenance import file_sha256,source_basis,DependencyClosure,implementation_hash
 from .file_lock import exclusive_file_lock
 
 SCHEMA='imaginery.capabilities/1'
@@ -30,7 +31,8 @@ def builtin_specs():
       'convergence':('convergence','render',['run','status','cancel','resume']),
       'recording':('recording','recording',['start','stop','status','verify']),
       'world':('enginehost','world',['create','step','state','save','load','action','navigate','snapshot','close','interact','connect']),
-      'actor':('actors','actor',['rig','skin','pose','ik','retarget','gait','motion_from_video']),
+      'actor':('actors','actor',['rig','skin','pose','ik','retarget','gait','motion_from_video','gait_from_world']),
+      'face':('face_performance','face',['build_rig','from_video','from_audio','evaluate']),
       'media':('media_tools','media',['vector','atlas','particles','audio','speech','align','features','transcribe','forced_align']),
       'material':('inverse_material','inverse-render',['fit','fit_status','fit_cancel','fit_resume','fit_apply','fit_verify']),
       'library':('semantic_assets','semantic-library',['capture','query','list','instantiate','verify']),
@@ -42,7 +44,7 @@ def builtin_specs():
         path=Path(__file__).parent/(module+'.py')
         for op in operations:
             out.append({'id':prefix+'.'+op,'version':'0.5.0','command':prefix+'.'+op,'module':module,
-              'domain':domain,'input_type':'object','output_type':'object','units':'m','frame':'Z_UP',
+              'domain':domain,'input_type':'object','output_type':'object','units':('mixed' if prefix in {'media','recording','convergence','material','session','library'} else 'm'),'frame':('none' if prefix in {'media','recording','convergence','library'} else 'Z_UP'),
               'implementation_path':str(path),'implementation_hash':file_sha256(path) if path.is_file() else None,
               'state':'BODY_IMPLEMENTED' if path.is_file() else 'DESIGN_ONLY','cost':1,
               'scope':'see command schema and per-invocation measurements','kind':'builtin'})
@@ -52,6 +54,18 @@ def validate_plan(steps):
     if not isinstance(steps,list) or not steps:raise ValueError('An executable plan needs steps')
     ids=[s.get('id') for s in steps]
     if any(not isinstance(x,str) or not x for x in ids) or len(ids)!=len(set(ids)):raise ValueError('Plan needs unique stable step IDs')
+    def references(value):
+        if isinstance(value,dict):
+            if set(value)=={'$result'}:
+                if not isinstance(value['$result'],str) or not value['$result']:raise ValueError('Result reference must be a nonempty producer path')
+                return {value['$result'].split('.',1)[0]}
+            return set().union(*(references(v) for v in value.values())) if value else set()
+        if isinstance(value,list):return set().union(*(references(v) for v in value)) if value else set()
+        return set()
+    for step in steps:
+        declared=step.get('depends_on',[])
+        if not isinstance(declared,list) or not all(isinstance(x,str) for x in declared):raise ValueError('Plan dependencies must be step identities')
+        step['depends_on']=list(dict.fromkeys(declared+sorted(references(step.get('args',{})))))
     by_id={s['id']:s for s in steps};active=set();done=set()
     def visit(key):
         if key in active:raise ValueError('Plan dependency cycle: '+key)
@@ -80,6 +94,18 @@ def _native_operations():
     from .service import EXTRA_TOOLS
     return set(COMMANDS)|set(EXTRA_TOOLS)
 
+def _native_provider(operation):
+    """Retain the same typed compatibility checks for core service commands."""
+    from .store import COMMANDS
+    module='store' if operation in COMMANDS else 'service'
+    path=Path(__file__).parent/(module+'.py')
+    spatial=operation.startswith(('entity.','source.','scene.','camera.','light.','mesh.','physics.')) or operation in {'model.import','export.glb'}
+    return {'id':operation,'version':'0.5.0','command':operation,'kind':'native','cost':1,'state':'BODY_IMPLEMENTED',
+        'input_type':'object','output_type':'array' if operation=='render.list' else 'object',
+        'units':'m' if spatial else 'mixed','frame':'Z_UP' if spatial else 'none',
+        'implementation_path':str(path),'implementation_hash':file_sha256(path),
+        'scope':'shared service command; source coordinates are metres Z up, other value channels use their command schema'}
+
 def _check_result(value,check):
     path=check.get('path','');target=value
     for part in path.split('.') if path else []:target=target[int(part)] if isinstance(target,list) else target[part]
@@ -106,8 +132,11 @@ class CapabilityRegistry:
 
     def list(self):
         local=self.records();providers=builtin_specs()+list(local['providers'].values())
+        runtime_hash=implementation_hash()
         return {'schema':SCHEMA,'generation':local['generation'],'providers':providers,
-                'query_basis':digest([(p['id'],p.get('implementation_hash'),p.get('state')) for p in providers])}
+                'runtime_implementation_hash':runtime_hash,
+                'query_basis':digest({'providers':[(p['id'],p.get('implementation_hash'),p.get('state')) for p in providers],
+                                      'runtime_implementation_hash':runtime_hash})}
 
     def resolve(self,need):
         available=self.list();matches=[];rejected=[]
@@ -119,7 +148,9 @@ class CapabilityRegistry:
             if p.get('kind')=='factory' and p.get('state') not in {'SCOPED_ROUTABLE_PENDING_REUSE','QUALIFIED_NORMAL_REUSE'}:mismatch.append('qualification')
             (rejected if mismatch else matches).append({**p,'mismatch':mismatch})
         if not matches and not rejected and operation in _native_operations() and not operation.startswith(('capability.','factory.','task.')):
-            matches=[{'id':operation,'command':operation,'kind':'native','cost':1,'state':'BODY_IMPLEMENTED'}]
+            provider=_native_provider(operation)
+            mismatch=[k for k in ('units','frame','input_type','output_type') if k in need and provider.get(k)!=need[k]]
+            (rejected if mismatch else matches).append({**provider,'mismatch':mismatch})
         matches.sort(key=lambda p:(p.get('cost',1),p['id']))
         result={'need':copy.deepcopy(need),'provider':matches[0] if matches else None,'rejected':rejected,
                 'query_basis':available['query_basis'],'status':'resolved' if matches else 'requires_implementation'}
@@ -138,18 +169,34 @@ class ToolFactory:
     def __init__(self,store):
         self.store=store;self.registry=CapabilityRegistry(store);self.folder=store.project_dir/'recipes'/'factory';self.folder.mkdir(parents=True,exist_ok=True)
 
-    def _run(self,path,arguments,timeout=60):
+    def _run(self,path,arguments,timeout=60,resources=None,cancel=None):
         run=self.folder/'runs'/uuid.uuid4().hex;run.mkdir(parents=True)
         atomic_json(run/'input.json',arguments)
         command=[sys.executable,'-m','imaginery.factory_worker',str(path),str(run/'input.json'),str(run/'output.json')]
         env=dict(os.environ);env['PYTHONPATH']=os.pathsep.join(str(x) for x in sys.path if x)
-        started=time.perf_counter()
-        process=subprocess.run(command,capture_output=True,text=True,env=env,timeout=float(timeout),cwd=run)
-        (run/'stdout.txt').write_text(process.stdout);(run/'stderr.txt').write_text(process.stderr)
-        if process.returncode or not (run/'output.json').is_file():raise RuntimeError('Factory body failed: '+process.stderr[-2000:])
+        from .resource_pool import admitted,resident_bytes
+        from .process_utils import process_group_options,terminate_process_tree
+        started=time.perf_counter();peak=0;timeout=float(timeout)
+        with admitted(resources or {'cpu':1,'ram_bytes':256000000},label='factory:'+path.stem,cancel=cancel) as lease:
+            allocation=lease.record();env['OMP_NUM_THREADS']=str(max(1,allocation['resources']['cpu']));env['OPENBLAS_NUM_THREADS']=env['OMP_NUM_THREADS']
+            process=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env,cwd=run,**process_group_options())
+            try:
+                while True:
+                    if cancel and cancel():raise InterruptedError('Factory execution cancelled')
+                    if time.perf_counter()-started>timeout:raise TimeoutError('Factory body exceeded its execution deadline')
+                    rss=resident_bytes(process.pid);peak=max(peak,rss or 0)
+                    if rss is not None and rss>allocation['resources']['ram_bytes']:raise MemoryError('Factory body exceeded admitted RAM reservation')
+                    try:stdout,stderr=process.communicate(timeout=.025);break
+                    except subprocess.TimeoutExpired:continue
+            except BaseException:
+                terminate_process_tree(process);stdout,stderr=process.communicate();raise
+            finally:
+                (run/'stdout.txt').write_text(locals().get('stdout',''));(run/'stderr.txt').write_text(locals().get('stderr',''))
+                lease.measured(pid=process.pid,peak_rss_bytes=peak)
+        if process.returncode or not (run/'output.json').is_file():raise RuntimeError('Factory body failed: '+stderr[-2000:])
         result=json.loads((run/'output.json').read_text());elapsed=time.perf_counter()-started
         receipt={'input_hash':digest(arguments),'output_hash':digest(result),'body_hash':file_sha256(path),
-                 'elapsed_seconds':elapsed,'process_exit_code':process.returncode,'run_path':str(run)}
+                 'elapsed_seconds':elapsed,'process_exit_code':process.returncode,'run_path':str(run),'resource_admission':allocation,'peak_worker_rss_bytes':peak}
         atomic_json(run/'receipt.json',receipt);return result,receipt
 
     def build(self,request):
@@ -161,7 +208,7 @@ class ToolFactory:
         compile(code,str(path),'exec')
         witnesses=[]
         for c in cases:
-            value,receipt=self._run(path,c['input'],request.get('timeout',60))
+            value,receipt=self._run(path,c['input'],request.get('timeout',60),spec.get('resources'))
             checks=[_check_result(value,x) for x in c['checks']]
             if not all(checks):raise ValueError('Factory output violates qualification predicates')
             witnesses.append({**receipt,'checks':c['checks'],'passed':checks})
@@ -174,10 +221,11 @@ class ToolFactory:
         self.registry.register(record)
         return {'provider':record,'body_qualified':True,'normal_reuse_pending':True}
 
-    def invoke(self,provider,arguments):
+    def invoke(self,provider,arguments,cancel=None):
+        if provider.get('kind')!='factory':raise ValueError('Factory execution requires a qualified implementation body')
         path=self.store.resolve(provider['path'])
         if file_sha256(path)!=provider['implementation_hash']:raise ValueError('Factory body changed since qualification')
-        value,receipt=self._run(path,arguments,provider.get('timeout',60))
+        value,receipt=self._run(path,arguments,provider.get('timeout',60),provider.get('resources'),cancel)
         if provider.get('output_checks') and not all(_check_result(value,x) for x in provider['output_checks']):raise ValueError('Factory normal-route output predicate failed')
         if receipt['input_hash'] in {x['input_hash'] for x in provider['qualification']}:
             receipt['reuse_kind']='qualification_input_repeated'
@@ -205,20 +253,53 @@ class TaskDriver:
         if not steps:
             profile=request.get('profile','reference' if request.get('images') else 'asset')
             if profile=='reference':
-                steps=[{'id':'reconstruct','operation':'reconstruction.from_images','args':{'images':request.get('images',[]),'target_id':request.get('target_id','reference_asset'),'scale':request.get('scale')},'depends_on':[]},
+                producer=copy.deepcopy(request.get('args',{}))
+                producer['images']=copy.deepcopy(request.get('images',producer.get('images',[])))
+                producer['entity_id']=request.get('target_id',producer.get('entity_id','reference_asset'))
+                steps=[{'id':'reconstruct','operation':'reconstruction.from_images','args':producer,'depends_on':[]},
                        {'id':'evaluate','operation':'reference.evaluate','args':{},'depends_on':['reconstruct']},
                        {'id':'validate','operation':'workflow.check','args':{},'depends_on':['evaluate']}]
             elif request.get('operation'):steps=[{'id':'produce','operation':request['operation'],'args':request.get('args',{}),'depends_on':[]}]
             else:raise ValueError('Host must provide executable steps for this goal; required work is not inferred from available inventory')
         validate_plan(steps)
-        goal={'intent':intent,'required_operations':[s['operation'] for s in steps if s.get('required',True)]}
+        supplied_goal=copy.deepcopy(request.get('goal',{}))
+        record_process=supplied_goal.get('record_process',self.store.source.get('workflow',{}).get('goal',{}).get('record_process',False))
+        if record_process:
+            supplied_goal['record_process']=True
+            if not any(step['operation']=='recording.stop' for step in steps):
+                # Final recording verification consumes a closed encoded file.
+                # Complete all requested producers and native observations first,
+                # then close capture before the terminal acceptance operations.
+                occupied={step['id'] for step in steps}
+                def identity(base):
+                    name=base;index=1
+                    while name in occupied:index+=1;name=base+'_'+str(index)
+                    occupied.add(name);return name
+                observations=identity('record_observations');finish=identity('record_finish')
+                terminal=[step for step in steps if step['operation'] in {'workflow.check','recording.verify'}]
+                producers=[step['id'] for step in steps if step not in terminal]
+                steps.extend([{'id':observations,'operation':'workflow.observe','args':{},'depends_on':producers},
+                              {'id':finish,'operation':'recording.stop','args':{},'depends_on':[observations]}])
+                for step in terminal:step['depends_on']=list(dict.fromkeys(step.get('depends_on',[])+[finish]))
+                validate_plan(steps)
+        required_operations=supplied_goal.get('required_operations',[])
+        if not isinstance(required_operations,list) or not all(isinstance(x,str) and x for x in required_operations):
+            raise ValueError('Required goal operations must be a list of operation identities')
+        for step in steps:
+            if step['operation'] in required_operations:step['required']=True
+        planned_operations=[s['operation'] for s in steps if s.get('required',True)]
+        omitted=sorted(set(required_operations)-set(planned_operations))
+        if omitted:raise ValueError('Executable plan omits required operations: '+', '.join(omitted))
+        goal={**supplied_goal,'intent':intent,'required_operations':list(dict.fromkeys(required_operations+planned_operations))}
         if request.get('profile')=='reference' or request.get('images'):goal['profile']='reference_asset'
-        self.service.call('workflow.configure',{'goal':goal})
+        contract={'goal':goal}
+        if request.get('criteria') is not None:contract['criteria']=copy.deepcopy(request['criteria'])
+        self.service.call('workflow.configure',contract)
         now=time.time();tid=uuid.uuid4().hex
         plan={'schema_version':1,'id':tid,'project_id':self.store.source['id'],'intent':intent,'steps':steps,
           'created_at':now,'status':'ready','results':{},'items':{s['id']:{'status':'pending','created_at':now,'attempts':[]} for s in steps},
           'original_requirements':goal['required_operations'],'source_basis':source_basis(self.store.snapshot(),self.store.project_dir),
-          'host_mode':request.get('host_mode','INTERACTIVE_PULL_ONLY')}
+          'host_mode':request.get('host_mode','INTERACTIVE_PULL_ONLY'),'generation':0}
         atomic_json(self.folder/(tid+'.json'),plan);return plan
 
     def read(self,tid):
@@ -227,44 +308,188 @@ class TaskDriver:
         if plan['project_id']!=self.store.source['id']:raise ValueError('Task belongs to another project')
         return plan
 
+    def _basis(self,step,args,provider):
+        source=self.store.snapshot();reads=step.get('reads',[] if provider.get('kind')=='factory' else ['$source']);observed={}
+        for selector in reads:
+            if selector=='$source':
+                value={key:value for key,value in source.items() if key not in {'workflow','revision','selection','annotations','exports'}}
+            else:
+                value=source
+                for part in selector.strip('/').replace('/','.').split('.'):
+                    if isinstance(value,list):value=next((x for x in value if isinstance(x,dict) and x.get('id')==part),None) if not part.isdecimal() else value[int(part)]
+                    elif isinstance(value,dict):value=value.get(part)
+                    else:value=None;break
+            observed[selector]=value
+        files={}
+        def collect(value,key=None):
+            if isinstance(value,dict):
+                for name,item in value.items():collect(item,name)
+            elif isinstance(value,list):
+                for item in value:collect(item,key)
+            elif isinstance(value,str) and key in {'path','image','images','video','depth','mask','model','source_path','input_files','dependencies'}:
+                path=self.store.resolve(value)
+                if path.is_file():files[str(path)]=file_sha256(path)
+        collect(args);collect(step.get('input_files',[]),'input_files');collect(observed)
+        # A public provider delegates to other app modules and native payloads.
+        # The dispatch file alone cannot certify those consumed implementations.
+        runtime_hash=implementation_hash()
+        return {'scope_hash':digest(observed),'args_hash':digest(args),'files':files,
+                'implementation_hash':provider.get('implementation_hash') or runtime_hash,
+                'runtime_implementation_hash':runtime_hash}
+
+    def _artifacts(self,result):
+        files={}
+        def visit(value):
+            if isinstance(value,dict):
+                # An active capture is explicitly not yet accepted evidence.
+                # Its growing manifest cannot invalidate immutable candidate
+                # bytes retained while waiting for recording finalization.
+                if value.get('kind')=='recording' and value.get('outcome') not in {None,'PASS'}:return
+                for key,item in value.items():
+                    if isinstance(item,str) and key in {'path','output_path','image_path','alignment_path','manifest_path','input_manifest','compiled_manifest','preview','receipt_path','publication_receipt_path'}:
+                        path=self.store.resolve(item)
+                        if path.is_file():files[str(path)]=file_sha256(path)
+                    elif isinstance(item,(list,dict)):visit(item)
+            elif isinstance(value,list):
+                for item in value:visit(item)
+        visit(result);return files
+
+    def _invalidate(self,p,changed,reason):
+        changed=set(changed)
+        while True:
+            before=len(changed);changed.update(s['id'] for s in p['steps'] if any(d in changed for d in s.get('depends_on',[])))
+            if len(changed)==before:break
+        for key in changed:
+            item=p['items'][key];item['status']='pending';item['invalidated_reason']=reason;item.pop('pending_publication',None);p['results'].pop(key,None)
+        return sorted(changed)
+
+    def _deferred_publication(self,operation,args,result):
+        kinds={'export.glb':'glb','project.bundle':'project','export.video':'video'}
+        if operation not in kinds or self.service.recording.status().get('status')!='recording':return None
+        nested=result.get('result') if isinstance(result.get('result'),dict) else {}
+        candidate=result.get('path') or nested.get('output_path') or result.get('output_path')
+        receipt_path=result.get('receipt_path') or nested.get('receipt_path') or (candidate+'.receipt.json' if candidate else None)
+        if not receipt_path:return None
+        record=self.service.workflow._read_sealed(receipt_path)
+        failures=[c for c in record.get('acceptance',{}).get('criteria',[]) if c.get('required',True) and c.get('outcome')!='PASS']
+        if record.get('kind')!=kinds[operation] or record.get('status')!='candidate' or record.get('stale') or not failures or any(c['kind']!='recording' for c in failures):return None
+        target=args.get('path') or result.get('requested_path') or nested.get('requested_output_path') or result.get('requested_output_path')
+        if not target:raise ValueError('Native candidate has no requested publication destination')
+        return {'receipt_path':receipt_path,'path':str(target),**({'job_id':result['id']} if operation=='export.video' else {})}
+
+    def _finish_deliveries(self,p,cancel):
+        if self.service.recording.status().get('status')=='recording':return
+        from .operation_status import result_exit_code
+        for step in p['steps']:
+            item=p['items'][step['id']]
+            if item['status']!='produced_pending_delivery':continue
+            try:
+                publication=self.service.call('workflow.publish',{**item['pending_publication'],'cancel_path':str(cancel)})
+                item['publication']=publication
+                if result_exit_code(publication,allow_pending=False):raise RuntimeError('Native candidate still has unmet delivery criteria')
+                result=p['results'][step['id']]
+                def update(value):
+                    if not isinstance(value,dict):return
+                    if value.get('status')=='candidate':value['status']='completed'
+                    if 'goal_status' in value:value['goal_status']='completed'
+                    for key in ('path','output_path'):
+                        if key in value:value[key]=publication['path']
+                    value.pop('candidate_path',None)
+                    if 'receipt_path' in value:value['receipt_path']=publication['receipt_path']
+                    if 'acceptance' in value:value['acceptance']=copy.deepcopy(publication['acceptance'])
+                    update(value.get('result'))
+                update(result);result['publication_receipt_path']=publication['receipt_path']
+                if step.get('checks') and not all(_check_result(result,c) for c in step['checks']):raise ValueError('Published output failed declared acceptance predicates')
+                item['status']='completed';item['artifact_hashes']=self._artifacts(result)
+                item['attempts'][-1].update(status='completed',output_hash=digest(result))
+                item.pop('pending_publication',None)
+            except Exception as exc:
+                item['status']='cancelled' if isinstance(exc,InterruptedError) else 'failed';item['publication_error']=str(exc)
+                p['status']='cancelled' if item['status']=='cancelled' else 'needs_repair'
+
+    def _execute(self,step,args,provider,cancel):
+        if provider['kind']=='factory':result=ToolFactory(self.store).invoke(provider,args,cancel=cancel.exists)
+        else:
+            operation=provider.get('command',provider['id'])
+            async_routes={'render.start':('render.status','render.cancel','job_id'),'render.resume':('render.status','render.cancel','job_id'),
+                          'export.video':('render.status','render.cancel','job_id'),
+                          'convergence.run':('convergence.status','convergence.cancel','run_id'),'convergence.resume':('convergence.status','convergence.cancel','run_id'),
+                          'material.fit':('material.fit_status','material.fit_cancel','run_id'),'material.fit_resume':('material.fit_status','material.fit_cancel','run_id')}
+            invoked={**args,'wait':False} if operation in async_routes else {**args,'cancel_path':str(cancel)} if operation=='workflow.observe' else args
+            result=self.service.call(operation,invoked)
+            if operation in async_routes:
+                status_op,cancel_op,key=async_routes[operation];rid=result.get('id',result.get(key));deadline=time.monotonic()+float(step.get('timeout_seconds',7200))
+                while str(result.get('status','')).lower() in {'queued','running','starting','compiling','rendering','waiting_resources','finalizing','sampling','optimizing'}:
+                    if cancel.exists() or time.monotonic()>deadline:
+                        self.service.call(cancel_op,{key:rid})
+                        raise InterruptedError('Task producer cancelled') if cancel.exists() else TimeoutError('Task producer deadline exceeded')
+                    time.sleep(.05);result=self.service.call(status_op,{key:rid})
+                if operation=='material.fit' and args.get('apply',True) and result.get('status')=='converged':result['application']=self.service.call('material.fit_apply',{'run_id':rid})
+        from .operation_status import result_exit_code
+        code=result_exit_code(result,allow_pending=False)
+        if code==2 and provider['kind']!='factory':
+            pending=self._deferred_publication(operation,args,result)
+            if pending:return {**result,'_task_pending_publication':pending}
+        if step.get('checks') and not all(_check_result(result,c) for c in step['checks']):raise ValueError('Task output failed declared acceptance predicates')
+        if code:raise RuntimeError('Producer did not satisfy its completion contract: '+str(result)[:1500])
+        return result
+
     def run(self,request):
-        tid=request['task_id'];path=self.folder/(tid+'.json');cancel=path.with_suffix('.cancel')
+        tid=request['task_id'];path=self.folder/(tid+'.json');cancel=path.with_suffix('.cancel');workers=int(request.get('workers',4));limit=request.get('max_steps')
+        if not 1<=workers<=32 or limit is not None and (type(limit) is not int or limit<0):raise ValueError('Task execution requires workers1..32 and a nonnegative step budget')
         with exclusive_file_lock(self.folder/(tid+'.lock')):
-            p=self.read(tid)
+            p=self.read(tid);started=time.perf_counter();count=0;changed=[]
             if request.get('resume'):cancel.unlink(missing_ok=True)
-            p['status']='running';atomic_json(path,p)
-            count=0;limit=request.get('max_steps');started=time.perf_counter()
-            while True:
-                if cancel.exists():p['status']='cancelled';break
-                eligible=[s for s in p['steps'] if p['items'][s['id']]['status'] in {'pending','requires_implementation','failed'} and all(p['items'][d]['status']=='completed' for d in s.get('depends_on',[]))]
-                if not eligible:break
-                # Oldest feasible work first; a new cheap item cannot starve it.
-                eligible.sort(key=lambda s:(p['items'][s['id']]['created_at'],s['id']))
-                progress=False
-                for step in eligible:
-                    item=p['items'][step['id']];need={'operation':step['operation'],**step.get('need',{})}
-                    resolved=self.registry.resolve(need);item['resolution']=resolved
-                    if not resolved['provider']:
-                        item['status']='requires_implementation';item['factory_request']={'need':need,'input':step.get('args',{}),'required':step.get('required',True),'acceptance':step.get('checks',[]),'intent':p['intent']};continue
-                    args=_resolve_values(step.get('args',{}),p['results']);before=source_basis(self.store.snapshot(),self.store.project_dir)
-                    t=time.perf_counter()
+            for step in p['steps']:
+                item=p['items'][step['id']]
+                if item['status'] in {'running','cancelled'}:changed.append(step['id'])
+                elif item['status'] in {'completed','produced_pending_delivery'}:
+                    provider=self.registry.resolve({'operation':step['operation'],**step.get('need',{})})['provider']
                     try:
-                        provider=resolved['provider']
-                        if provider['kind']=='factory':result=ToolFactory(self.store).invoke(provider,args)
-                        else:result=self.service.call(provider.get('command',provider['id']),args)
-                        if step.get('checks') and not all(_check_result(result,c) for c in step['checks']):raise ValueError('Task output failed declared acceptance predicates')
-                        if isinstance(result,dict) and result.get('status') in {'failed','cancelled','error'}:raise RuntimeError('Producer did not complete: '+str(result))
-                        p['results'][step['id']]=result;item['status']='completed'
-                        item['attempts'].append({'input_basis':before,'args_hash':digest(args),'output_hash':digest(result),'elapsed_seconds':time.perf_counter()-t,'status':'completed'})
-                    except Exception as exc:
-                        item['status']='failed';item['attempts'].append({'input_basis':before,'elapsed_seconds':time.perf_counter()-t,'status':'failed','error':str(exc)})
-                        p['status']='needs_repair';atomic_json(path,p);return p
-                    progress=True;count+=1;atomic_json(path,p)
-                    if limit is not None and count>=limit:break
-                if not progress or limit is not None and count>=limit:break
+                        args=_resolve_values(step.get('args',{}),p['results']);same=provider and self._basis(step,args,provider)==item.get('resume_basis')
+                        same=same and all(Path(file).is_file() and file_sha256(file)==sha for file,sha in item.get('artifact_hashes',{}).items())
+                    except (OSError,KeyError,ValueError):same=False
+                    if not same:changed.append(step['id'])
+            if changed:p['invalidated_steps']=self._invalidate(p,changed,'inputs, implementation, artifact bytes or interrupted ownership changed')
+            p['status']='running';p['generation']=p.get('generation',0)+1;atomic_json(path,p)
+            with ThreadPoolExecutor(max_workers=workers,thread_name_prefix='imaginery-task') as executor:
+                while limit is None or count<limit:
+                    if cancel.exists():p['status']='cancelled';break
+                    eligible=[s for s in p['steps'] if p['items'][s['id']]['status'] in {'pending','requires_implementation'} and all(p['items'][d]['status'] in {'completed','produced_pending_delivery'} for d in s.get('depends_on',[]))]
+                    eligible.sort(key=lambda s:(p['items'][s['id']]['created_at'],s['id']));batch=[]
+                    for step in eligible:
+                        item=p['items'][step['id']];need={'operation':step['operation'],**step.get('need',{})};resolution=self.registry.resolve(need);item['resolution']=resolution;provider=resolution['provider']
+                        if not provider:
+                            item['status']='requires_implementation';item['factory_request']={'need':need,'input':step.get('args',{}),'required':step.get('required',True),'acceptance':step.get('checks',[]),'intent':p['intent']};continue
+                        parallel=provider.get('kind')=='factory' and provider.get('pure') is True and not provider.get('effects')
+                        if batch and (not parallel or not batch[0][4]):break
+                        args=_resolve_values(step.get('args',{}),p['results']);basis=self._basis(step,args,provider)
+                        batch.append((step,args,provider,basis,parallel));item['status']='running';item['started_at']=time.time()
+                        if not parallel or len(batch)>=workers or limit is not None and count+len(batch)>=limit:break
+                    atomic_json(path,p)
+                    if not batch:break
+                    futures={executor.submit(self._execute,step,args,provider,cancel):(step,args,provider,basis,time.perf_counter()) for step,args,provider,basis,_ in batch}
+                    for future in as_completed(futures):
+                        step,args,provider,basis,t=futures[future];item=p['items'][step['id']];attempt={'input_basis':basis,'args_hash':digest(args),'started_at':item['started_at'],'finished_at':time.time(),'elapsed_seconds':time.perf_counter()-t,'generation':p['generation']}
+                        try:
+                            result=future.result();pending=result.pop('_task_pending_publication',None) if isinstance(result,dict) else None
+                            p['results'][step['id']]=result;item['status']='produced_pending_delivery' if pending else 'completed'
+                            if pending:item['pending_publication']=pending
+                            attempt.update(status=item['status'],output_hash=digest(result));item['artifact_hashes']=self._artifacts(result)
+                        except Exception as exc:
+                            item['status']='cancelled' if isinstance(exc,InterruptedError) else 'failed';attempt.update(status=item['status'],error=str(exc));p['status']='cancelled' if item['status']=='cancelled' else 'needs_repair'
+                        item['attempts'].append(attempt);count+=1;atomic_json(path,p)
+                    self._finish_deliveries(p,cancel)
+                    # Refresh only after task-owned effects. External edits are
+                    # compared against this exact continuation boundary.
+                    for step in p['steps']:
+                        item=p['items'][step['id']]
+                        if item['status'] in {'completed','produced_pending_delivery'}:item['resume_basis']=self._basis(step,_resolve_values(step.get('args',{}),p['results']),item['resolution']['provider'])
+                    atomic_json(path,p)
+                    if p['status'] in {'needs_repair','cancelled'}:break
             required=[s for s in p['steps'] if s.get('required',True)]
-            if p['status']!='cancelled':
-                p['status']='completed' if all(p['items'][s['id']]['status']=='completed' for s in required) else 'WAIT_HOST_PULL' if any(i['status']=='requires_implementation' for i in p['items'].values()) else 'ready'
+            if p['status'] not in {'cancelled','needs_repair'}:
+                p['status']='completed' if all(p['items'][s['id']]['status']=='completed' for s in required) else 'needs_repair' if any(i['status']=='failed' for i in p['items'].values()) else 'WAIT_HOST_PULL' if any(i['status']=='requires_implementation' for i in p['items'].values()) else 'ready'
             if p['status']=='completed':
                 p['acceptance']=self.service.call('workflow.check',{'observe':False})
                 if p['acceptance']['status']!='accepted':p['status']='needs_repair'
@@ -274,12 +499,9 @@ class TaskDriver:
         self.read(tid);(self.folder/(tid+'.cancel')).touch();return {'task_id':tid,'cancel_requested':True}
 
     def retry(self,request):
-        tid=request['task_id'];p=self.read(tid);sid=request['step_id']
-        if sid not in p['items']:raise KeyError(sid)
-        changed={sid}
-        while True:
-            before=len(changed);changed.update(s['id'] for s in p['steps'] if any(d in changed for d in s.get('depends_on',[])))
-            if len(changed)==before:break
-        if request.get('args') is not None:next(s for s in p['steps'] if s['id']==sid)['args']=copy.deepcopy(request['args'])
-        for key in changed:p['items'][key]['status']='pending';p['results'].pop(key,None)
-        p['status']='ready';atomic_json(self.folder/(tid+'.json'),p);return p
+        tid=request['task_id'];sid=request['step_id']
+        with exclusive_file_lock(self.folder/(tid+'.lock')):
+            p=self.read(tid)
+            if sid not in p['items']:raise KeyError(sid)
+            if request.get('args') is not None:next(s for s in p['steps'] if s['id']==sid)['args']=copy.deepcopy(request['args'])
+            p['invalidated_steps']=self._invalidate(p,[sid],'explicit scoped repair');p['status']='ready';atomic_json(self.folder/(tid+'.json'),p);return p
