@@ -169,6 +169,48 @@ def estimate_cameras(images,*,fov_y=50,metric_baseline_m=None,masks=None):
             'intrinsics':'focal prior from declared FOV; not a measured lens calibration'}
 
 
+def _cropped_contour_continuation(view):
+    """Infer local silhouette tangents outside a cropped image, as priors.
+
+    Border pixels are measurements only inside the frame. A local contour
+    tangent supplies a continuous completion outside it without treating the
+    last row as an infinitely extruded measured silhouette. A finite volume
+    prior and other cameras still bound the completed surface.
+    """
+    mask=np.asarray(view['mask'],bool);result=[]
+    for edge,axis,high in (('top',1,False),('bottom',1,True),('left',0,False),('right',0,True)):
+        if not view.get('cropped_edges',{}).get(edge):continue
+        rows=mask if axis==1 else mask.T;length,transverse=rows.shape
+        # A few quantized scanlines do not constrain a transverse derivative:
+        # its uncertainty grows rapidly outside the frame. Use a local band
+        # with enough samples to resolve that slope at image-pixel precision.
+        band=max(16,int(np.ceil(length*.08)));indices=np.arange(max(0,length-band),length) if high else np.arange(min(length,band))
+        boundary=float(length-1 if high else 0);record={'edge':edge,'axis':axis,'boundary':boundary,'bounds':[]}
+        for lower in (True,False):
+            positions=[];values=[]
+            for index in indices:
+                occupied=np.flatnonzero(rows[index])
+                if not len(occupied):continue
+                value=int(occupied[0] if lower else occupied[-1])
+                # A transverse boundary that itself leaves the frame has no
+                # measured tangent in that direction.
+                if value==0 or value==transverse-1:continue
+                positions.append(float(index)-boundary);values.append(float(value))
+            if len(positions)<4:continue
+            positions=np.asarray(positions);values=np.asarray(values)
+            slope,intercept=np.polyfit(positions,values,1)
+            residual=values-(slope*positions+intercept)
+            occupied=np.flatnonzero(rows[int(boundary)])
+            if len(occupied):
+                intercept=min(intercept,float(occupied[0])) if lower else max(intercept,float(occupied[-1]))
+            record['bounds'].append({'lower':lower,'slope':float(slope),'intercept':float(intercept),
+                'variance_px2':float(max(1/12,np.sum(residual*residual)/max(1,len(values)-2))),
+                'sample_count':len(values),'mean_coordinate':float(positions.mean()),
+                'coordinate_sum_squares':float(max(np.sum((positions-positions.mean())**2),1.))})
+        if record['bounds']:result.append(record)
+    return result
+
+
 def visual_hull(views,bounds,*,resolution=80,depth_tolerance_m=0.,prior_back_depth_m=None,shape_prior=None,cancel=None):
     """Carve a common 3D volume with every silhouette and optional observed depth."""
     from skimage.measure import marching_cubes
@@ -230,6 +272,7 @@ def visual_hull(views,bounds,*,resolution=80,depth_tolerance_m=0.,prior_back_dep
             valid=np.all((indices>=0)&(indices<shape),axis=1);indices=indices[valid];solid=np.zeros(shape,bool);solid[tuple(indices.T)]=True
             solid=ndimage.binary_fill_holes(ndimage.binary_closing(solid,iterations=1))
             prior_volume=ndimage.distance_transform_edt(~solid)*spacing<=prior_offset
+    continuations=[_cropped_contour_continuation(view) for view in views]
     xy=np.indices(shape[:2]).reshape(2,-1).T
     for iz in range(shape[2]):
         if cancel and cancel():raise InterruptedError('Visual-hull reconstruction cancelled')
@@ -237,15 +280,30 @@ def visual_hull(views,bounds,*,resolution=80,depth_tolerance_m=0.,prior_back_dep
         if prior_volume is not None:keep&=prior_volume[:,:,iz].reshape(-1)
         elif prior_tree is not None:
             _,nearest=prior_tree.query(xyz);signed=np.einsum('ij,ij->i',xyz-prior_vertices[nearest],prior_normals[nearest]);keep&=signed<=prior_offset
-        for view in views:
+        for view,continuation in zip(views,continuations):
             cam=view['camera'];uv,z=project_points(xyz,cam);x=np.rint(uv[:,0]).astype(int);y=np.rint(uv[:,1]).astype(int)
             valid=(x>=0)&(x<cam['width'])&(y>=0)&(y<cam['height'])&(z>cam['near_m']);mask=np.asarray(view['mask'],bool)
             projected=np.zeros(len(keep),bool);projected[valid]=mask[y[valid],x[valid]]
             edges=view.get('cropped_edges',{})
             if any(edges.values()):
                 outside=(~valid)&(z>cam['near_m'])
-                unknown=outside&(((x<0)&bool(edges.get('left')))|((x>=cam['width'])&bool(edges.get('right')))|((y<0)&bool(edges.get('top')))|((y>=cam['height'])&bool(edges.get('bottom'))))
+                # A cropped observation supplies no background measurement
+                # beyond that image edge. Clamping to a border pixel invents
+                # an extruded silhouette and cuts off a surface that widens
+                # outside the frame. Other views and the finite shape prior
+                # determine this unobserved extent, including frame corners.
+                unknown=outside&(((x<0)&bool(edges.get('left')))|((x>=cam['width'])&bool(edges.get('right')))|
+                                 ((y<0)&bool(edges.get('top')))|((y>=cam['height'])&bool(edges.get('bottom'))))
                 projected[unknown]=True
+                for prior in continuation:
+                    axis=prior['axis'];coordinate=uv[:,axis]-prior['boundary'];transverse=uv[:,1-axis]
+                    beyond=coordinate>0 if prior['edge'] in ('bottom','right') else coordinate<0
+                    for bound in prior['bounds']:
+                        estimate=bound['slope']*coordinate+bound['intercept']
+                        uncertainty=1.96*np.sqrt(bound['variance_px2']*(1+1/bound['sample_count']+
+                            (coordinate-bound['mean_coordinate'])**2/bound['coordinate_sum_squares']))
+                        within=transverse>=estimate-uncertainty if bound['lower'] else transverse<=estimate+uncertainty
+                        projected[unknown&beyond]&=within[unknown&beyond]
             keep&=projected
             if view.get('depth') is not None:
                 d=np.asarray(view['depth']);sampled=np.full(len(z),np.nan);sampled[valid]=d[y[valid],x[valid]];measured=np.isfinite(sampled)&(sampled>0)
@@ -268,6 +326,8 @@ def visual_hull(views,bounds,*,resolution=80,depth_tolerance_m=0.,prior_back_dep
             'method':'joint silhouette/depth carving and marching cubes',
             'shape_prior_max_offset_m':None if shape_prior is None else prior_offset,
             'shape_prior_solid_voxelized':prior_volume is not None,'removed_disconnected_prior_components':removed_components,
+            'crop_continuation_prior':{'method':'local contour tangent and linear prediction uncertainty outside measured frames',
+                'views':[{'id':view.get('id'),'edges':continuation} for view,continuation in zip(views,continuations) if continuation]},
             'inferred_surface':'silhouette-envelope concavities and unobserved back surfaces are priors'}
 
 

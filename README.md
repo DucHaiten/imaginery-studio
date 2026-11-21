@@ -4,7 +4,19 @@ Studio 3D chỉnh sửa được với bộ chạy Windows x64 và Linux x86_64,
 
 [Tải bản đóng gói](https://github.com/DucHaiten/imaginery-studio/releases) · [Windows](docs/WINDOWS.md) · [Cập nhật Linux](docs/LINUX_GPU_UPDATE.md) · [Thiết bị render](docs/NATIVE_RENDER_BACKENDS.md) · [Ảnh và video thử nghiệm](docs/GALLERY.md) · [Hướng dẫn sử dụng](docs/RUNNING.md)
 
-## Nhánh nâng cấp ứng dụng: v0.5.0
+## Nhánh đang phát triển: v0.5.1
+
+v0.5.1 đưa vòng làm, kiểm, sửa vào command service và TaskDriver. Hợp đồng giữ yêu cầu gốc, tiêu chí từng cửa và kiểm cuối; mỗi cửa cần hai lượt kiểm riêng còn hiệu lực. Kiểm cuối thất bại sẽ đọc lại lịch sử, mở lại nguyên nhân sớm và các bước thực sự dùng đầu ra của nó. CPS giữ bản ghi kiểm/sửa; NCL giữ các sự kiện vận hành đã nhận. Lịch sử, kết quả lớn và hợp đồng đều đọc lại được theo trang có định danh, để host tiếp tục sửa cùng công việc.
+
+Tác vụ dựng từ ảnh theo đường mặc định dùng cùng vòng kiểm, gồm dữ liệu nguồn, cấu trúc chỉnh sửa được, ảnh render native, nhận xét trực quan, GLB đọc bằng consumer khác và dự án ZIP mở lại sau khi di chuyển. Chỉ file ứng với bằng chứng kiểm cuối còn hiệu lực mới được xuất thành kết quả hoàn thành. [Quy trình v0.5.1](docs/upgrade_v051/workflow.md) · [Phạm vi gốc](docs/upgrade_v051/contract.md) · [Cửa phát hành](docs/upgrade_v051/qualification.md).
+
+Đây là nhánh phát triển. Trạng thái từng cửa nằm trong [chỉ mục công việc](docs/upgrade_v051/work_index.json). Các phép kiểm cơ chế vòng lặp không xác nhận toàn bộ nâng cấp hoặc chất lượng chân dung.
+
+Đợt nối quy trình ngày 22/11/2026 đưa các producer media vào Service và danh sách năng lực, nối depth với surface, speech với alignment và face, face với skin thân, cùng layout với world. Lệnh UI đi qua Service chung. Khi đã cấu hình host, `task.run` tiếp tục vòng kiểm/sửa sau khi nhả khóa tác vụ và dùng lại ngân sách đã giữ. Manifest và byte ảnh kiểm được chuyển tới host bằng handle có hash; Diagnosis có adapter cho phép sửa transform đã đo và giữ nguyên các check gốc.
+
+Các adapter actor, raster preview và queue có request dữ liệu cụ thể và nhánh native riêng. Workflow Windows dựng ba worker trong stage, giữ đúng byte đã kiểm để bước đóng gói phục hồi cùng candidate. `verification.bind_scope` lưu kế hoạch đầy đủ từ binding tường minh; nghĩa vụ chưa có producer/check tiếp tục ở trạng thái mở. [Chi tiết nối quy trình](docs/upgrade_v051/wiring.md) · [Trạng thái từng mối nối](docs/upgrade_v051/wiring_implementation.json).
+
+## Phạm vi kế thừa từ v0.5.0
 
 Mã nguồn 0.5.0 bổ sung tái tạo ảnh/video thành geometry chỉnh sửa được, calibration và đánh giá heldout, rig/skin/IK/gait, không gian từ layout/floorplan, native world/cloth/fluid, media/audio/face performance và thư viện semantic. Factory chạy implementation thực và TaskDriver nối các producer bằng graph có dependency, cancel/retry/resume và bằng chứng đầu ra. [Ghi chú v0.5.0](docs/RELEASE_v0.5.0.md) · [Reference engine](docs/REFERENCE_v0.5.0.md) · [Bản đồ 29 work package](evidence/scope_v050/coverage.json).
 

@@ -101,22 +101,34 @@ def test_reference_task_keeps_target_identity_and_measured_criteria(studio):
         mask=rasterize_mesh(vertices,faces,camera)['mask'];rgba=np.zeros((48,48,4),np.uint8)
         rgba[mask]=[180,80,50,255];path=studio.store.project_dir/('view-'+str(index)+'.png');Image.fromarray(rgba).save(path)
         images.append({'id':'view-'+str(index),'path':str(path),'camera':camera})
+    # Small native frames exercise the retained control/identity contract.
+    # This fixture does not qualify portrait detail or visual production quality.
     task=studio.call('task.create',{'intent':'Reconstruct this measured object','profile':'reference','target_id':'chosen_target',
-        'goal':{'record_process':True},
+        'goal':{'record_process':True,'observation_settings':{'width':64,'height':64,'spp':2}},
         'images':images,'args':{'provider':'object','resolution':32,'bounds':[[-.6,-.45,-.8],[.6,.45,.8]],
                               'criteria':{'min_silhouette_iou':.8,'max_boundary_p95_px':4}}})
     done=studio.call('task.run',{'task_id':task['id']})
-    assert done['status']=='completed',json.dumps(done,indent=2,default=str)
-    assert done['results']['reconstruct']['entity_id']=='chosen_target'
+    # The default production path retains numeric fidelity, actual native
+    # observations and a separate outstanding visual-review obligation.
+    assert done['status']=='needs_repair'
+    assert [step['id'] for step in done['steps']]==['verify','publish_model','publish_portable']
+    verified=studio.call('verification.status',{'loop_id':done['verification_loop']['loop_id']})
+    assert verified['current_gate']=='visual_review' and not verified['accepted']
+    assert verified['gates']['reconstruct']['status']==verified['gates']['observe']['status']=='accepted'
+    assert verified['outputs']['reconstruct']['entity_id']=='chosen_target'
     assert studio.store.source['reference_pipeline']['criteria']=={'min_silhouette_iou':.8,'max_boundary_p95_px':4}
-    assert done['results']['evaluate']['status']=='PASS'
+    references=[json.loads(Path(row['path']).read_text()) for row in verified['receipt_index'].values()
+                if row['gate_id']=='reconstruct' and row['phase']=='check']
+    assert len([row for row in references if row['check_id']=='reference.actual' and row['result']['status']=='PASS'])==2
+    assert all(done['items'][key]['status']=='pending' for key in ('publish_model','publish_portable'))
+    assert not (studio.store.project_dir/'exports'/'chosen_target.glb').exists()
     recording=studio.call('recording.status')
-    assert recording['status']=='completed' and recording['media']['validation']['decoded_frames']>0
+    assert recording['status']=='recording'
     events=[json.loads(line) for line in (Path(recording['manifest_path']).parent/'events.jsonl').read_text().splitlines()]
     captured={e['payload']['id'] for e in events if e['event']=='native.job' and e['payload'].get('status') in {'completed','completed_stale'}}
     # Each asset-view camera is an explicit override of the live editor camera;
     # its completed native job is checked against that retained view contract.
-    assert captured==set(done['results']['record_observations']['job_ids']) and len(captured)==7
+    assert captured==set(verified['outputs']['observe']['job_ids']) and len(captured)==7
 
 
 def test_task_waits_for_actual_async_video_and_rechecks_output_bytes(studio,tmp_path):

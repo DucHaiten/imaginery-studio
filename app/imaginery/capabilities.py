@@ -22,8 +22,17 @@ from .file_lock import exclusive_file_lock
 
 SCHEMA='imaginery.capabilities/1'
 
+class VerificationIncomplete(RuntimeError):
+    def __init__(self,state):
+        from .verification_loop import summarize_for_host
+        self.verification=summarize_for_host(state)
+        super().__init__('Verification stopped at '+str(self.verification.get('current_gate'))+
+                         ' with status '+str(self.verification.get('status')))
+
 def builtin_specs():
     groups={
+      'verification':('verification_loop','verified-production',['create','run','status','repair','history','result','read','cancel','context']),
+      'production':('production_check','production',['export_candidate','inspect_project','inspect_export','inspect_portable','inspect_views','review_request','record_review','inspect_review']),
       'reference':('reference','reference', ['configure','calibrate','fit','evaluate','segment','match']),
       'depth':('reference','reference',['import','estimate']),
       'reconstruction':('reference','reference',['triangulate','visual_hull','from_images','from_video','portrait']),
@@ -49,15 +58,55 @@ def builtin_specs():
     entries.append(('task','task_continuation','task-continuation',
                     ['view','view_record','events','configure_host','continue','continuation_status']))
     entries.append(('gpu','gpu_raster','gpu-raster',['raster']))
+    entries.append(('factory','tool_proposal','tool-proposal',['configure_proposer','propose','proposal_status']))
+    entries.extend([
+        ('media','media_projection','media-projection',['project_3d','normalize_frames','vector_clip']),
+        ('gpu','gpu_preview','gpu-preview',['preview']),
+        ('gpu','gpu_queue','gpu-queue',['queue']),
+        ('actor','actors','actor',['deformation']),
+        ('depth','producer_wiring','producer-wiring',['reconstruct']),
+        ('media','producer_wiring','producer-wiring',['speech_to_face']),
+        ('face','producer_wiring','producer-wiring',['compose_body']),
+        ('space','producer_wiring','producer-wiring',['create_world']),
+        ('production','control_wiring','visual-review-context',['review_context','review_image']),
+        ('verification','control_wiring','causal-repair',['repair_from_diagnosis']),
+        ('verification','scope_wiring','scope-binding',['bind_scope']),
+    ])
+    actual_modules={
+        **{name:'production_review' for name in ('production.review_request','production.record_review','production.inspect_review')},
+        **{name:'audio_analysis' for name in ('media.features','media.transcribe','media.forced_align')},
+        'production.export_candidate':'extension_routes',
+    }
+    # These adapters carry counts, byte handles or mixed control data. Their
+    # registry lookup contract must not inherit metre coordinates by prefix.
+    route_dimensions={
+        'gpu.queue':('1','none'),
+        'gpu.preview':('mixed','Z_UP'),
+        'production.review_context':('mixed','none'),
+        'production.review_image':('mixed','none'),
+        'verification.bind_scope':('mixed','none'),
+        'verification.repair_from_diagnosis':('mixed','Z_UP'),
+    }
+    from .builtin_semantics import signature,dependencies
     out=[]
     for prefix,module,domain,operations in entries:
-        path=Path(__file__).parent/(module+'.py')
         for op in operations:
-            out.append({'id':prefix+'.'+op,'version':'0.5.0','command':prefix+'.'+op,'module':module,
+            route=prefix+'.'+op
+            actual_module=actual_modules.get(route,module)
+            path=Path(__file__).parent/(actual_module+'.py')
+            from . import __version__
+            out.append({'id':route,'version':__version__,'command':route,'module':actual_module,
               'domain':domain,'input_type':'object','output_type':'object','units':('mixed' if prefix in {'media','recording','convergence','material','session','library','factory','capability','task','proof'} else 'm'),'frame':('none' if prefix in {'media','recording','convergence','library','factory','capability','task','proof'} else 'Z_UP'),
               'implementation_path':str(path),'implementation_hash':file_sha256(path) if path.is_file() else None,
               'state':'BODY_IMPLEMENTED' if path.is_file() else 'DESIGN_ONLY','cost':1,
               'scope':'see command schema and per-invocation measurements','kind':'builtin'})
+            if route in route_dimensions:
+                out[-1]['units'],out[-1]['frame']=route_dimensions[route]
+            semantic=signature(route)
+            if semantic is not None:
+                out[-1]['semantic_signature']=semantic
+                out[-1]['effects']=copy.deepcopy(semantic['effects'])
+                out[-1]['semantic_dependency_hashes']={str(file):file_sha256(file) for file in dependencies(route)}
     return out
 
 def validate_plan(steps):
@@ -110,7 +159,8 @@ def _native_provider(operation):
     module='store' if operation in COMMANDS else 'service'
     path=Path(__file__).parent/(module+'.py')
     spatial=operation.startswith(('entity.','source.','scene.','camera.','light.','mesh.','physics.')) or operation in {'model.import','export.glb'}
-    return {'id':operation,'version':'0.5.0','command':operation,'kind':'native','cost':1,'state':'BODY_IMPLEMENTED',
+    from . import __version__
+    return {'id':operation,'version':__version__,'command':operation,'kind':'native','cost':1,'state':'BODY_IMPLEMENTED',
         'input_type':'object','output_type':'array' if operation=='render.list' else 'object',
         'units':'m' if spatial else 'mixed','frame':'Z_UP' if spatial else 'none',
         'implementation_path':str(path),'implementation_hash':file_sha256(path),
@@ -275,6 +325,15 @@ class TaskDriver:
         intent=request.get('intent') or self.store.source.get('workflow',{}).get('goal',{}).get('intent')
         if not isinstance(intent,str) or not intent.strip():raise ValueError('Task needs the original goal text')
         steps=copy.deepcopy(request.get('steps',[]))
+        production_contract=None
+        publish_production=False
+        if request.get('verification_plan') is not None:
+            if steps or request.get('semantic_plan') or request.get('discovery'):
+                raise ValueError('An owned verification plan cannot replace separately supplied task steps or requirements')
+            from .verification_loop import validate_contract
+            production_contract=validate_contract(request['verification_plan'])
+            if production_contract['intent']!=intent:raise ValueError('Verification must retain the task original intent')
+            steps=[{'id':'verify','operation':'verification.run','args':{},'depends_on':[],'reads':[]}]
         if request.get('semantic_plan') and request.get('discovery'):
             raise ValueError('A task must bind one explicit semantic plan or one structured goal discovery')
         if request.get('semantic_plan'):
@@ -300,15 +359,18 @@ class TaskDriver:
                 producer=copy.deepcopy(request.get('args',{}))
                 producer['images']=copy.deepcopy(request.get('images',producer.get('images',[])))
                 producer['entity_id']=request.get('target_id',producer.get('entity_id','reference_asset'))
-                steps=[{'id':'reconstruct','operation':'reconstruction.from_images','args':producer,'depends_on':[]},
-                       {'id':'evaluate','operation':'reference.evaluate','args':{},'depends_on':['reconstruct']},
-                       {'id':'validate','operation':'workflow.check','args':{},'depends_on':['evaluate']}]
+                from .production_plan import reference_contract
+                capture=request.get('goal',{}).get('record_process',self.store.source.get('workflow',{}).get('goal',{}).get('record_process',False))
+                visual=request.get('goal',{}).get('visual_requirements',self.store.source.get('workflow',{}).get('goal',{}).get('visual_requirements',[]))
+                production_contract=reference_contract(self.store,intent,producer,record_process=capture,visual_requirements=visual)
+                publish_production=True
+                steps=[{'id':'verify','operation':'verification.run','args':{},'depends_on':[],'reads':[]}]
             elif request.get('operation'):steps=[{'id':'produce','operation':request['operation'],'args':request.get('args',{}),'depends_on':[]}]
             else:raise ValueError('Host must provide executable steps for this goal; required work is not inferred from available inventory')
         validate_plan(steps)
         supplied_goal=copy.deepcopy(request.get('goal',{}))
         record_process=supplied_goal.get('record_process',self.store.source.get('workflow',{}).get('goal',{}).get('record_process',False))
-        if record_process:
+        if record_process and production_contract is None:
             supplied_goal['record_process']=True
             if not any(step['operation']=='recording.stop' for step in steps):
                 # Final recording verification consumes a closed encoded file.
@@ -332,13 +394,37 @@ class TaskDriver:
         for step in steps:
             if step['operation'] in required_operations:step['required']=True
         planned_operations=[s['operation'] for s in steps if s.get('required',True)]
+        if production_contract is not None:
+            from .production_plan import required_operations as production_operations
+            planned_operations+=production_operations(production_contract)
         omitted=sorted(set(required_operations)-set(planned_operations))
         if omitted:raise ValueError('Executable plan omits required operations: '+', '.join(omitted))
         goal={**supplied_goal,'intent':intent,'required_operations':list(dict.fromkeys(required_operations+planned_operations))}
+        old_goal=self.store.source.get('workflow',{}).get('goal',{})
+        retained_owner=old_goal.get('owner_required_operations',old_goal.get('required_operations',[]))
+        goal['owner_required_operations']=list(dict.fromkeys(retained_owner+required_operations))
+        goal['inferred_required_operations']=list(dict.fromkeys(planned_operations))
+        if publish_production:
+            goal['verify_exported_artifacts']=True
+            goal.setdefault('observation_settings',{'width':960,'height':960,'spp':16,'batch_spp':8,'denoise':True})
         if request.get('profile')=='reference' or request.get('images'):goal['profile']='reference_asset'
         contract={'goal':goal}
         if request.get('criteria') is not None:contract['criteria']=copy.deepcopy(request['criteria'])
-        self.service.call('workflow.configure',contract)
+        from .workflow import _owned_operation_lineage
+        with _owned_operation_lineage(goal['owner_required_operations'],goal['inferred_required_operations']):
+            self.service.call('workflow.configure',contract)
+        if production_contract is not None:
+            owned=self.service.call('verification.create',production_contract)
+            steps[0]['args']={'loop_id':owned['loop_id'],'max_steps':128}
+            if publish_production:
+                asset_name=re.sub(r'[^a-zA-Z0-9_.-]','_',producer['entity_id']).strip('.') or 'reference_asset'
+                for identity,kind,suffix,previous in [('model','glb','.glb','verify'),
+                                                      ('portable','project','.imaginery.zip','publish_model')]:
+                    steps.append({'id':'publish_'+identity,'operation':'workflow.publish',
+                        'args':{'receipt_path':{'$result':'verify.outputs.'+identity+'.receipt_path'},
+                                'path':str(self.store.project_dir/'exports'/(asset_name+suffix))},
+                        'depends_on':[previous],'reads':[]})
+            validate_plan(steps)
         now=time.time();tid=uuid.uuid4().hex
         plan={'schema_version':1,'id':tid,'project_id':self.store.source['id'],'intent':intent,'steps':steps,
           'created_at':now,'status':'ready','results':{},'items':{s['id']:{'status':'pending','created_at':now,'attempts':[]} for s in steps},
@@ -346,6 +432,9 @@ class TaskDriver:
           'host_mode':request.get('host_mode','INTERACTIVE_PULL_ONLY'),'generation':0}
         if request.get('semantic_plan'):plan['semantic_plan']=copy.deepcopy(request['semantic_plan'])
         if request.get('discovery'):plan['discovery']=copy.deepcopy(request['discovery'])
+        if production_contract is not None:
+            plan['verification_loop']={'loop_id':owned['loop_id'],'contract_hash':owned['contract_hash']}
+            plan['production_contract']=copy.deepcopy(owned['contract'])
         atomic_json(self.folder/(tid+'.json'),plan);return plan
 
     def read(self,tid):
@@ -516,7 +605,7 @@ class TaskDriver:
                           'export.video':('render.status','render.cancel','job_id'),
                           'convergence.run':('convergence.status','convergence.cancel','run_id'),'convergence.resume':('convergence.status','convergence.cancel','run_id'),
                           'material.fit':('material.fit_status','material.fit_cancel','run_id'),'material.fit_resume':('material.fit_status','material.fit_cancel','run_id')}
-            invoked={**args,'wait':False} if operation in async_routes else {**args,'cancel_path':str(cancel)} if operation=='workflow.observe' else args
+            invoked={**args,'wait':False} if operation in async_routes else {**args,'cancel_path':str(cancel)} if operation in {'workflow.observe','factory.propose'} else args
             producer_before=self.store.snapshot()
             result=self.service.call(operation,invoked)
             if operation in async_routes:
@@ -530,7 +619,7 @@ class TaskDriver:
                 self.service.workflow.operations.record(operation,args,result,before=producer_before)
         from .operation_status import result_exit_code
         code=result_exit_code(result,allow_pending=False)
-        if (code==2 and provider['id']=='factory.synthesize' and result.get('status')=='candidate'
+        if (code==2 and provider['id'] in {'factory.synthesize','factory.propose'} and result.get('status')=='candidate'
                 and result.get('candidate_id') and result.get('sealed')):
             from .synthesis import SynthesisFactory
             SynthesisFactory(self.store)._read(result['candidate_id'])
@@ -541,6 +630,7 @@ class TaskDriver:
             pending=self._deferred_publication(operation,args,result)
             if pending:return {**result,'_task_pending_publication':pending}
         if step.get('checks') and not all(_check_result(result,c) for c in step['checks']):raise ValueError('Task output failed declared acceptance predicates')
+        if code and provider.get('id')=='verification.run':raise VerificationIncomplete(result)
         if code:raise RuntimeError('Producer did not satisfy its completion contract: '+str(result)[:1500])
         return result
 
@@ -614,7 +704,9 @@ class TaskDriver:
                             item['status']='requires_implementation';item['factory_request']={'need':need,'input':step.get('args',{}),'required':step.get('required',True),'acceptance':step.get('checks',[]),'intent':p['intent']};continue
                         parallel=provider.get('kind')=='factory' and provider.get('pure') is True and not provider.get('effects')
                         if batch and (not parallel or not batch[0][4]):break
-                        args=_resolve_values(step.get('args',{}),p['results']);basis=self._basis(step,args,provider)
+                        args=_resolve_values(step.get('args',{}),p['results'])
+                        if request.get('resume') and step['operation']=='verification.run':args={**args,'resume':True}
+                        basis=self._basis(step,args,provider)
                         preparation=proof.prepare(p,step,args,provider);item['proof_preparation']=preparation
                         if preparation.get('dispatch_allowed') is False:
                             item['status']='failed';item['attempts'].append({'status':'failed','generation':p['generation'],
@@ -637,7 +729,11 @@ class TaskDriver:
                             if pending:item['pending_publication']=pending
                             attempt.update(status=item['status'],output_hash=digest(result));item['artifact_hashes']=self._artifacts(result)
                         except Exception as exc:
-                            item['status']='cancelled' if isinstance(exc,InterruptedError) else 'failed';attempt.update(status=item['status'],error=str(exc));p['status']='cancelled' if item['status']=='cancelled' else 'needs_repair'
+                            stopped=isinstance(exc,InterruptedError) or isinstance(exc,VerificationIncomplete) and exc.verification.get('status')=='cancelled'
+                            item['status']='cancelled' if stopped else 'failed';attempt.update(status=item['status'],error=str(exc));p['status']='cancelled' if stopped else 'needs_repair'
+                            if isinstance(exc,VerificationIncomplete):
+                                p['verification_summary']=copy.deepcopy(exc.verification)
+                                attempt['verification_summary']=copy.deepcopy(exc.verification)
                         item['attempts'].append(attempt);count+=1;atomic_json(path,p)
                     self._finish_deliveries(p,cancel)
                     self._finish_syntheses(p)
@@ -665,10 +761,16 @@ class TaskDriver:
                     if not p['goal_assessment']['passed']:p['status']='needs_repair'
                 p['acceptance']=self.service.call('workflow.check',{'observe':False})
                 if p['acceptance']['status']!='accepted':p['status']='needs_repair'
+            if p.get('verification_loop'):
+                from .verification_loop import summarize_for_host
+                p['verification_summary']=summarize_for_host(self.service.call('verification.status',{'loop_id':p['verification_loop']['loop_id']}))
             p['last_run_seconds']=time.perf_counter()-started;p['updated_at']=time.time();atomic_json(path,p);return p
 
     def cancel(self,tid):
-        self.read(tid);(self.folder/(tid+'.cancel')).touch();return {'task_id':tid,'cancel_requested':True}
+        task=self.read(tid);(self.folder/(tid+'.cancel')).touch()
+        if task.get('verification_loop'):
+            self.service.call('verification.cancel',{'loop_id':task['verification_loop']['loop_id']})
+        return {'task_id':tid,'cancel_requested':True}
 
     def retry(self,request):
         tid=request['task_id'];sid=request['step_id']

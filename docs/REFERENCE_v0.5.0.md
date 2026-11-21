@@ -180,29 +180,42 @@ its original file hash.
 
 The semantic model produces person, hair, skin, clothing and accessory evidence.
 Colour-boundary GrabCut refines those predictions, without assuming a white
-background. A selected face selects its connected person component when it is
-separable. Hair and clothing are semantic parts of one continuous anatomical
-envelope, derived from the shared three-dimensional silhouette volume and
-multi-view semantic assignment. An outward anatomical envelope prior is
-explicit, including its maximum offset. The envelope is jointly refined against
-training silhouettes with facial neighborhoods and observed skin fixed and
-outer-boundary correspondences. Declared crop edges do not become silhouette
-constraints. Displacements follow the anatomical surface normals and cannot
-cross inward through the support. The defaults are 12 iterations, rigidity 65,
-a step limit of 15 percent and a total offset limit of 40 percent of the assumed
-face height. A global orientation check uses the original anatomy, not only the
-preceding iteration. This bounds unconstrained
-cropped regions instead of extruding an infinite curtain from an image edge.
+background. The connected subject is selected again after GrabCut, which can
+otherwise leave an isolated background pixel that changes the entire silhouette
+camera framing. Nonfacial framing includes the anatomical coordinate origin;
+placing the principal point directly at the observed bounding-box centre is
+incorrect for a profile whose anatomical depth coordinates are offset.
+An uncropped training bust determines the necessary lower anatomical crop when
+the caller has not explicitly set a crop extent.
 
-The outer envelope cannot use oral or orbital interiors as hair or clothing
-controls. Fourteen canonical views of temporarily capped anatomy identify
-internal or unresolved surfaces; anatomical creases and open rims remain fixed.
-Semantic eye-rim and mouth controls also protect the open orbital and oral
-cavities. The temporary visibility caps are never delivered as anatomy. The
-actual template skin and its internal topology remain editable source geometry.
+The joint anatomical fit uses visible facial correspondences and training
+silhouettes. Observed skin contours can expand anatomical support, while hair
+and garment outlines constrain containment. The defaults are eight iterations,
+rigidity 65 and a 12 mm step limit. Triangle orientation and nonadjacent triangle
+collisions are checked after Float32 conversion, with a coordinate-precision
+clearance. Local damping cannot allow an independent distant region to stop
+moving merely because a small anatomical feature contacts another surface.
+Swept broad-phase bounds are reused during damping and line search; exact
+triangle separation is still checked at every candidate position. Native FCL
+is an independent qualification oracle for this predicate.
 
-Image-edge foreground is treated as a cropped observation. The corresponding
-outside-image region is unknown, rather than definite background. Anatomical
+Silhouette intersections measure outer extent but cannot recover the concavity
+under a chin or between a neck and collar. A signed-distance field combines the
+fitted anatomical solid in skin regions with the observed silhouette envelope
+in hair and garment regions, with a continuous semantic transition. This skin
+support is explicitly a prior, not measured image depth. A connected detailed
+face patch, including its oral and orbital topology, is then inserted through
+a conforming boundary-ring graft. The detailed patch is retained unchanged;
+the envelope beneath it is removed. The joined surface must have consistent
+winding, no added open seams and no nonadjacent intersections. Adaptive seam
+search depends on those geometric conditions, never on evaluation-image scores.
+Temporary caps used to form the anatomical solid are not copied as facial
+triangles into the delivered model.
+
+Image-edge foreground is treated as a cropped observation. Foreground rays can
+continue through a declared crop only where the nearest image-edge mask is
+foreground, and only if every crossed edge is declared cropped. A cropped top
+does not admit background rays or uncropped side directions. Anatomical
 completion and semantic propagation beyond that edge are labelled inferred.
 Hair and clothing have separate editable surface parts and complete anatomical
 support parts. Two fitted eyeball surfaces use the target's actual fitted eye
@@ -211,7 +224,10 @@ hair label on beard pixels.
 
 Photo atlases retain actual source appearance. Every triangle has its own
 disjoint surface chart, baked from world-space samples using surface facing,
-source foreground and complete-target z-buffer visibility. A partly occluded
+source foreground and complete-target z-buffer visibility. Depth is evaluated
+on the projected triangle plane at the actual subpixel sample position, so
+nearest-pixel depth differences on a sloping surface do not create false
+occlusion holes. A partly occluded
 triangle therefore cannot read another triangle's foreground texels through an
 overlapping projective chart. Three-pixel gutters extend the same surface's edge
 samples; hidden faces never borrow a neighbor's chart. Unobserved regions use
@@ -366,6 +382,27 @@ garment envelope. Native visual inspection also shows localized forehead and
 neck/garment artifacts. Neither the training-view PASS nor a successful GLB
 export certifies perceptual likeness or accurate hidden surfaces. Earlier
 failing receipts are preserved.
+
+The later `portrait_verified_all_graft_v4` run passes only its declared numeric
+gates: minimum training silhouette IoU 0.8627028999 and aggregate landmark RMS
+2.1087933062 pixels. Cold execution was 232.6885 seconds and cache reuse was
+0.3051 seconds. Its `visual_review.json` is **FAIL**: native front, profile, back
+and elevated inspection found a shelf under the chin, neck/collar texture
+discontinuities, an expanded top cap and irregular eye rims. Its successful GLB
+export does not override that visual failure.
+
+`lee_unseen_input_corrected_20261121` fixes three training views and two separate
+evaluation views of the licensed Lee Perry-Smith scan before reconstruction.
+The scan mesh was used to produce input photographs and was never supplied to
+the portrait provider. The first completed reconstruction,
+`lee_independent_graft_v6`, is **FAIL**. Training front/profile/back IoUs are
+0.7811750531, 0.2607744626 and 0.7586036481. The two evaluation-view IoUs are
+0.7664963520 and 0.6086450863, against the unchanged 0.85 criterion. Cold and
+warm execution were 141.7020 and 0.2661 seconds. These evaluation views have now
+been examined as measurements and must be described as regression evidence in
+later iterations, not as previously unused validation. Further fixes must use
+training observations and geometric conditions. Portrait release acceptance
+remains unresolved until both measured and visual checks pass.
 
 evidence/render_execution_v050/r2_resume_v050_verified retains the native R2
 checkpoint qualification. A six-frame render stopped after three frames and

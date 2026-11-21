@@ -1,0 +1,219 @@
+name: Qualify and package the complete v0.5.1 scope
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope_plan:
+        description: Committed full-scope plan path; empty retains all obligations OPEN
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: complete-v051-${{ github.ref }}
+  cancel-in-progress: false
+
+# These dedicated runners provide an already retained complete v050 runtime.
+# Repository variables specify its local installation path. Labels locate a
+# machine; actual native/GPU executions, never labels, establish qualification.
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.identity.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: identity
+        shell: python
+        run: |
+          import json, os, sys
+          from pathlib import Path
+          sys.path[:0]=['tools','app']
+          from install_application_update import app_version
+          from imaginery.upgrade_contract import load_upgrade_contract
+          version=app_version(Path('.')); contract=load_upgrade_contract()
+          with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as stream:
+              stream.write('version='+version+'\n')
+          print(json.dumps({'application_version':version,'source_commit':os.environ['GITHUB_SHA'],
+                            'contract_sha256':contract['contract_sha256'],'inventory':contract['counts'],
+                            'qualification':'not_run'}))
+          if version!='0.5.1': raise SystemExit('The actual committed application must be version 0.5.1')
+
+  platform:
+    needs: source
+    if: needs.source.outputs.version == '0.5.1'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Linux_x86_64
+            runner: [self-hosted, Linux, X64, imaginery-runtime-v050]
+          - platform: Windows_x64
+            runner: [self-hosted, Windows, X64, imaginery-runtime-v050, gpu]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 150
+    env:
+      V051_PLATFORM: ${{ matrix.platform }}
+      V051_LINUX_RUNTIME_ROOT: ${{ vars.V051_LINUX_RUNTIME_ROOT }}
+      V051_WINDOWS_RUNTIME_ROOT: ${{ vars.V051_WINDOWS_RUNTIME_ROOT }}
+      V051_SCOPE_PLAN: ${{ inputs.scope_plan }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stage exact committed source with unchanged verified runtime
+        shell: python
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          sys.path[:0]=['tools','app']
+          from package_v051 import stage
+          platform=os.environ['V051_PLATFORM']; temp=Path(os.environ['RUNNER_TEMP'])
+          task=temp/('v051-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
+          stage_root=task/'stage'; evidence=task/'validation'
+          variable='V051_WINDOWS_RUNTIME_ROOT' if platform=='Windows_x64' else 'V051_LINUX_RUNTIME_ROOT'
+          try:
+              runtime=os.environ.get(variable,'')
+              if not runtime: raise RuntimeError(variable+' does not name a retained runtime')
+              stage(Path('.'),stage_root,Path(runtime),os.environ['GITHUB_SHA'])
+          except Exception as error:
+              subprocess.run([sys.executable,'tools/run_v051_checks.py','--root','.',
+                              '--output',str(evidence),'--source-commit',os.environ['GITHUB_SHA'],'--assess-only'])
+              evidence.mkdir(parents=True,exist_ok=True)
+              (evidence/'runtime-availability.json').write_text(json.dumps({'status':'blocked','reason':str(error)}))
+              raise
+      - name: Initialize the Windows compiler and SDK for the owned GPU stage
+        if: matrix.platform == 'Windows_x64'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Build the three native GPU workers in the isolated Windows candidate
+        if: matrix.platform == 'Windows_x64'
+        shell: python
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          task=Path(os.environ['RUNNER_TEMP'])/('v051-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
+          root=task/'stage'
+          subprocess.run([sys.executable,str(root/'tools/build_gpu_stage_v051.py'),
+                          '--root',str(root),'--retain-to',str(task/'gpu-native-stage')],check=True)
+      - name: Execute packaged native, lifecycle, application and full-scope checks
+        shell: python
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          task=Path(os.environ['RUNNER_TEMP'])/('v051-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
+          root=task/'stage'; evidence=task/'validation'
+          command=[sys.executable,str(root/'tools/run_v051_checks.py'),'--root',str(root),
+                   '--output',str(evidence),'--source-commit',os.environ['GITHUB_SHA']]
+          scope=os.environ.get('V051_SCOPE_PLAN','')
+          if scope:
+              path=(root/scope).resolve()
+              if not path.is_relative_to(root.resolve()): raise ValueError('Scope plan must come from committed staged source')
+              command += ['--scope-plan',str(path)]
+          raise SystemExit(subprocess.call(command))
+      - name: Retain the exact Windows candidate binaries beside their execution evidence
+        if: always() && matrix.platform == 'Windows_x64'
+        shell: python
+        run: |
+          import os, shutil
+          from pathlib import Path
+          task=Path(os.environ['RUNNER_TEMP'])/('v051-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
+          bundle=task/'gpu-native-stage'
+          if bundle.is_dir():
+              evidence=task/'validation'; evidence.mkdir(parents=True,exist_ok=True)
+              shutil.copytree(bundle,evidence/'gpu-native-stage',dirs_exist_ok=True)
+      - name: Retain actual platform receipts, including blocked scope
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v051-qualification-${{ matrix.platform }}
+          path: |
+            ${{ runner.temp }}/v051-${{ github.run_id }}-${{ github.run_attempt }}/validation/**
+            !${{ runner.temp }}/v051-${{ github.run_id }}-${{ github.run_attempt }}/validation/all-tests-work/**
+            !${{ runner.temp }}/v051-${{ github.run_id }}-${{ github.run_attempt }}/validation/*kernel-cache*/**
+            !${{ runner.temp }}/v051-${{ github.run_id }}-${{ github.run_attempt }}/validation/scope-project/**
+          if-no-files-found: error
+          retention-days: 30
+
+  package:
+    needs: [source, platform]
+    if: always() && needs.source.outputs.version == '0.5.1'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Linux_x86_64
+            runner: [self-hosted, Linux, X64, imaginery-runtime-v050]
+          - platform: Windows_x64
+            runner: [self-hosted, Windows, X64, imaginery-runtime-v050, gpu]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    env:
+      V051_PLATFORM: ${{ matrix.platform }}
+      V051_LINUX_RUNTIME_ROOT: ${{ vars.V051_LINUX_RUNTIME_ROOT }}
+      V051_WINDOWS_RUNTIME_ROOT: ${{ vars.V051_WINDOWS_RUNTIME_ROOT }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v051-qualification-*
+          path: ${{ runner.temp }}/v051-receipts-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Recheck both platforms, complete source scope and physical GPU before archiving
+        shell: python
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          sys.path[:0]=['tools','app']
+          from package_v051 import stage, package
+          platform=os.environ['V051_PLATFORM']; temp=Path(os.environ['RUNNER_TEMP'])
+          suffix=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']
+          task=temp/('v051-package-'+suffix); root=task/'stage'; output=task/'dist'
+          receipts=temp/('v051-receipts-'+suffix)
+          variable='V051_WINDOWS_RUNTIME_ROOT' if platform=='Windows_x64' else 'V051_LINUX_RUNTIME_ROOT'
+          try:
+              runtime=os.environ.get(variable,'')
+              if not runtime: raise RuntimeError(variable+' does not name a retained runtime')
+              stage(Path('.'),root,Path(runtime),os.environ['GITHUB_SHA'])
+              if platform=='Windows_x64':
+                  bundles=sorted(receipts.glob('*/gpu-native-stage'))
+                  if len(bundles)!=1: raise RuntimeError('Exact qualified Windows native candidate bundle is missing or ambiguous')
+                  subprocess.run([sys.executable,str(root/'tools/build_gpu_stage_v051.py'),
+                                  '--root',str(root),'--restore-from',str(bundles[0])],check=True)
+              validations=sorted(receipts.glob('*/VALIDATION.json'))
+              capsules=sorted(receipts.glob('*/full-scope-capsule'))
+              result=package(root,output,os.environ['GITHUB_SHA'],validations,capsules[0] if capsules else None)
+              print(json.dumps({key:result[key] for key in ('status','blockers') if key in result}))
+              if result['status']!='packaged_and_integrity_verified': raise SystemExit(2)
+          except Exception as error:
+              output.mkdir(parents=True,exist_ok=True)
+              (output/'PIPELINE_BLOCKED.json').write_text(json.dumps({'status':'blocked','version':'0.5.1','reason':str(error)}))
+              raise
+      - name: Retain qualification report and only fully qualified packages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Imaginery-Studio-v051-${{ matrix.platform }}-${{ github.run_number }}
+          path: ${{ runner.temp }}/v051-package-${{ github.run_id }}-${{ github.run_attempt }}/dist/**
+          if-no-files-found: error
+          retention-days: 30

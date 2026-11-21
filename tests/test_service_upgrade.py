@@ -129,7 +129,8 @@ def test_mcp_advertised_narrative_and_repair_arguments_execute(service):
     output = io.StringIO()
     serve_mcp(service, io.StringIO('\n'.join(json.dumps(r) for r in requests)), output)
     responses = [json.loads(line) for line in output.getvalue().splitlines()]
-    assert responses[0]['result']['serverInfo']['version'] == '0.5.0'
+    from imaginery import __version__
+    assert responses[0]['result']['serverInfo']['version'] == __version__
     assert not responses[1]['result']['isError'], responses[1]
     assert not responses[2]['result']['isError'], responses[2]
     replay = json.loads(responses[2]['result']['content'][0]['text'])['result']

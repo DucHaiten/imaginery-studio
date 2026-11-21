@@ -6,6 +6,8 @@ second editable scene or a substitute for running a capability implementation.
 from __future__ import annotations
 
 import copy
+from contextlib import contextmanager
+from contextvars import ContextVar
 import hashlib
 import hmac
 import json
@@ -25,7 +27,7 @@ DEFAULT_CRITERIA = [
     {'id':'source.geometry','kind':'geometry','required':True},
 ]
 KINDS = {'structure','dependencies','geometry','parts','views','temporal','operations',
-         'likeness','recording','ncl','custom','convergence','surface','cps'}
+         'likeness','recording','ncl','custom','convergence','surface','cps','verification','visual_observations'}
 EFFECTS = {
     'geometry':{'geometry','uv','skin_binding','collider','lod','observation','render','export'},
     'material':{'material','observation','render','export'},
@@ -38,6 +40,90 @@ EFFECTS = {
     'reference':{'reference','observation','acceptance'},
     'media':{'media','timing','observation','render','export'},
 }
+
+
+_OPERATION_LINEAGE = ContextVar('imaginery_internal_operation_lineage', default=None)
+
+
+@contextmanager
+def _owned_operation_lineage(owner, inferred):
+    """Scope classification to a compiled task or verified portable origin.
+
+    This authority is a Python call context, never a workflow request field.
+    It binds the exact lists produced by the trusted caller and is reset even
+    if ordinary configuration rejects the goal for another reason.
+    """
+    value = {'owner_required_operations': list(owner),
+             'inferred_required_operations': list(inferred)}
+    token = _OPERATION_LINEAGE.set(value)
+    try:
+        yield
+    finally:
+        _OPERATION_LINEAGE.reset(token)
+
+
+def _retain_operation_lineage(current, supplied, goal, *, new_goal):
+    authority = _OPERATION_LINEAGE.get()
+    if authority is not None:
+        if any(goal.get(name) != values for name, values in authority.items()):
+            raise ValueError('Operation lineage differs from the actual internally owned plan or origin')
+        return
+    previous = {} if new_goal else current.get('goal', {})
+    fields = ('owner_required_operations', 'inferred_required_operations')
+    if not any(name in previous or name in supplied for name in fields):
+        return  # Legacy obligations retain their conservative all-owner meaning.
+    def operations(value):
+        if not isinstance(value, list) or any(not isinstance(item, str) or not item for item in value):
+            raise ValueError('Operation obligations and lineage must be lists of operation identities')
+        return value
+    required = operations(goal.get('required_operations', []))
+    old_required = operations(previous.get('required_operations', []))
+    old_owner = operations(previous.get('owner_required_operations', old_required))
+    old_inferred = operations(previous.get('inferred_required_operations', []))
+    declared_owner = operations(supplied.get('owner_required_operations', old_owner))
+    if not set(old_owner) <= set(declared_owner):
+        raise ValueError('Owner operation obligations cannot be reclassified as inferred within the active goal')
+    if 'inferred_required_operations' in supplied:
+        declared_inferred = operations(supplied['inferred_required_operations'])
+        if set(declared_inferred) != set(old_inferred):
+            raise ValueError('Inferred operation lineage is owned internally; a caller cannot classify new or changed inferred operations')
+    added = [operation for operation in required if operation not in old_required]
+    goal['owner_required_operations'] = list(dict.fromkeys(old_owner + declared_owner + added))
+    goal['inferred_required_operations'] = list(old_inferred)
+
+
+def observation_settings(goal):
+    requested=goal.get('observation_settings',{})
+    if not isinstance(requested,dict) or set(requested)-{'width','height','spp','batch_spp','denoise'}:
+        raise ValueError('Observation settings must name explicit image dimensions, samples and denoising only')
+    result={'width':256,'height':256,'spp':8,'batch_spp':4,'denoise':False,**requested}
+    for name in ('width','height','spp','batch_spp'):
+        maximum=16384 if name in {'width','height'} else 65536
+        if type(result[name]) is not int or not 1<=result[name]<=maximum:
+            raise ValueError('Observation '+name+' is outside the supported integer range')
+    if type(result['denoise']) is not bool:raise ValueError('Observation denoise must be boolean')
+    return result
+
+
+def visual_requirements(goal):
+    """Retain named visual obligations independently of implementation part IDs."""
+    rows=goal.get('visual_requirements',[])
+    if not isinstance(rows,list):raise ValueError('Visual requirements must be an array')
+    ids=[]
+    configured={view['id'] for view in goal.get('views',[])}
+    for row in rows:
+        if (not isinstance(row,dict) or set(row)-{'id','text','view_ids','source_ref'} or
+                any(not isinstance(row.get(key),str) or not row[key].strip() for key in ('id','text','source_ref'))):
+            raise ValueError('Each visual requirement needs its original ID, text, source_ref and observation views')
+        views=row.get('view_ids')
+        if (not isinstance(views,list) or not views or any(not isinstance(view,str) or not view for view in views)
+                or len(set(views))!=len(views)):
+            raise ValueError('Each visual requirement needs nonempty distinct observation view IDs')
+        if configured and not set(views)<=configured:
+            raise ValueError('Visual requirements name views outside the required observation plan')
+        ids.append(row['id'])
+    if len(ids)!=len(set(ids)):raise ValueError('Duplicate visual requirement ID')
+    return copy.deepcopy(rows)
 
 
 def effect_report(before, after):
@@ -75,6 +161,7 @@ def configure(source, request):
     supplied=request.get('goal',{})
     if not isinstance(supplied,dict):raise ValueError('Workflow goal must be an object')
     goal={} if request.get('new_goal') else copy.deepcopy(current.get('goal',{}));goal.update(copy.deepcopy(supplied))
+    _retain_operation_lineage(current, supplied, goal, new_goal=request.get('new_goal', False))
     if 'intent' in goal and not isinstance(goal['intent'],str):raise ValueError('Intent must retain the user text')
     goal.setdefault('profile','generic')
     if request.get('new_goal') or not current.get('goal_id'):current['goal_id']=secrets.token_hex(16)
@@ -84,8 +171,21 @@ def configure(source, request):
             if key in old and goal.get(key)!=old[key]:raise ValueError('Changing the active goal '+key+' requires new_goal')
         if not set(old.get('required_parts',[]))<=set(goal.get('required_parts',[])):raise ValueError('Required goal parts cannot be removed within the active goal')
         if not set(old.get('required_operations',[]))<=set(goal.get('required_operations',[])):raise ValueError('Required goal operations cannot be removed within the active goal')
+        old_owner=old.get('owner_required_operations',old.get('required_operations',[]))
+        if not set(old_owner)<=set(goal.get('owner_required_operations',goal.get('required_operations',[]))):
+            raise ValueError('Owner operation obligations cannot be reclassified as inferred within the active goal')
+        if old.get('verification_loop') and goal.get('verification_loop')!=old['verification_loop']:
+            raise ValueError('The active verification loop cannot be removed or rebound within the same goal')
+        if old.get('verify_exported_artifacts') is True and goal.get('verify_exported_artifacts') is not True:
+            raise ValueError('The active goal requires final consumer checks on the exact delivered artifact bytes')
+        if 'observation_settings' in old and observation_settings(goal)!=observation_settings(old):
+            raise ValueError('Changing required observation settings requires new_goal')
         old_views={v['id']:v for v in old.get('views',[])};new_views={v['id']:v for v in goal.get('views',[])}
         if any(new_views.get(key)!=value for key,value in old_views.items()):raise ValueError('Required goal views cannot be removed or changed within the active goal')
+        old_visual={row['id']:row for row in visual_requirements(old)}
+        new_visual={row['id']:row for row in visual_requirements(goal)}
+        if any(new_visual.get(key)!=value for key,value in old_visual.items()):
+            raise ValueError('Visual requirements cannot be removed or changed within the active goal')
     previous=current.get('criteria',[])
     by_id={c['id']:copy.deepcopy(c) for c in (DEFAULT_CRITERIA if request.get('new_goal') else DEFAULT_CRITERIA+previous)}
     for criterion in request.get('criteria',[]):
@@ -108,6 +208,10 @@ def configure(source, request):
         criteria.append({'id':'goal.reference_fidelity','kind':'likeness','required':True})
     if goal.get('record_process') and not any(c.get('kind')=='recording' and c.get('required',True) for c in criteria):
         criteria.append({'id':'goal.recording','kind':'recording','required':True})
+    if visual_requirements(goal):
+        criteria=[row for row in criteria if row['id']!='goal.visual_requirements']
+        criteria.append({'id':'goal.visual_requirements','kind':'visual_observations','required':True,
+                         'requirements':visual_requirements(goal)})
     current.update(schema_version=1,goal=goal,criteria=criteria)
     current.setdefault('cps',{'activation':'inactive','host_mode':'INTERACTIVE_PULL_ONLY',
                               'semantic_judgment':'diagnostic_not_hard_oracle'})
@@ -148,14 +252,28 @@ def validate_contract(workflow):
         if not isinstance(protected,list) or any(not isinstance(x,str) or not x for x in protected) or set(protected)&set(allowed):raise ValueError('Protected repair targets must be distinct from allowed targets')
     goal=workflow.get('goal',{})
     if not isinstance(goal,dict) or not isinstance(goal.get('profile','generic'),str):raise ValueError('Workflow goal needs a profile')
+    observation_settings(goal)
     operations=goal.get('required_operations',[])
     if not isinstance(operations,list) or not all(isinstance(item,str) and item for item in operations):raise ValueError('Required goal operations must be a list of operation identities')
+    if 'owner_required_operations' in goal or 'inferred_required_operations' in goal:
+        for name in ('owner_required_operations','inferred_required_operations'):
+            values=goal.get(name)
+            if not isinstance(values,list) or any(not isinstance(item,str) or not item for item in values) or len(set(values))!=len(values):
+                raise ValueError('Operation lineage must retain unique owner and inferred operation lists')
+        if set(operations)!=set(goal['owner_required_operations'])|set(goal['inferred_required_operations']):
+            raise ValueError('Owner and inferred operation lineage must cover the exact required operation set')
+    verification=goal.get('verification_loop')
+    if verification is not None and (not isinstance(verification,dict) or
+            set(verification)!={'loop_id','contract_hash'} or
+            not all(isinstance(verification.get(k),str) and verification[k] for k in ('loop_id','contract_hash'))):
+        raise ValueError('Verification requires one exact loop and original contract binding')
     view_ids=[]
     for view in goal.get('views',[]):
         if not isinstance(view.get('id'),str) or not view['id'] or not isinstance(view.get('camera'),dict):raise ValueError('View needs ID and camera')
         if 'time' in view and (isinstance(view['time'],bool) or not isinstance(view['time'],(float,int)) or not math.isfinite(view['time']) or view['time']<0):raise ValueError('View time must be finite and nonnegative')
         view_ids.append(view['id'])
     if len(view_ids)!=len(set(view_ids)):raise ValueError('Duplicate observation view ID')
+    visual_requirements(goal)
 
 
 def _leaf_changes(a,b,prefix=''):
@@ -260,6 +378,14 @@ class ProjectWorkflow:
         if source.get('workflow',{}).get('goal',{}).get('required_operations'):
             criteria=[c for c in criteria if c.get('id')!='goal.operations']
             criteria.append({'id':'goal.operations','kind':'operations','required':True})
+        verification=source.get('workflow',{}).get('goal',{}).get('verification_loop')
+        if verification:
+            criteria=[c for c in criteria if c.get('id')!='goal.verification_loop']
+            criteria.append({'id':'goal.verification_loop','kind':'verification','required':True,**verification})
+        visual=visual_requirements(source.get('workflow',{}).get('goal',{}))
+        if visual:
+            criteria=[c for c in criteria if c.get('id')!='goal.visual_requirements']
+            criteria.append({'id':'goal.visual_requirements','kind':'visual_observations','required':True,'requirements':visual})
         cps=source.get('workflow',{}).get('cps',{})
         if cps.get('activation')=='active':
             # Activation is a normal-route obligation. A caller cannot remove
@@ -289,6 +415,8 @@ class ProjectWorkflow:
     def _frame_evidence(self,views,source=None):
         from PIL import Image
         source=self.store.snapshot() if source is None else source
+        goal=source.get('workflow',{}).get('goal',{})
+        required_settings=observation_settings(goal) if 'observation_settings' in goal else None
         basis=source_basis(source,self.store.project_dir);matched={}
         for path in sorted((self.store.project_dir/'renders').glob('*/job.json')):
             try:
@@ -303,6 +431,7 @@ class ProjectWorkflow:
                     if not output.is_relative_to(path.parent.resolve()) or not output.is_file() or file_sha256(output)!=sha:raise ValueError('Native observation artifact changed')
                     artifacts.append({'path':str(output),'sha256':sha})
                 frame=json.loads((path.parent/'frame.json').read_text(encoding='utf-8'))
+                if required_settings and any(frame.get('settings',{}).get(key)!=value for key,value in required_settings.items()):continue
                 retained=json.loads((path.parent/'snapshot.json').read_text(encoding='utf-8'))
                 actual=hashlib.sha256(json.dumps(retained,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
                 if frame.get('status')!='completed' or frame.get('snapshot_sha256')!=actual:continue
@@ -347,7 +476,7 @@ class ProjectWorkflow:
             if view['id'] not in missing:continue
             view_source=copy.deepcopy(source);view_source['camera'].update(view['camera'])
             if view.get('time') is not None:view_source['timeline'].update(time=view['time'],evaluate=True)
-            settings={'width':256,'height':256,'spp':8,'batch_spp':4,'denoise':False}
+            settings=observation_settings(source.get('workflow',{}).get('goal',{}))
             jid=manager.submit(view_source,self.store.project_dir,settings,camera_override=view['camera'])
             if cancel_path is None:job=manager.wait(jid,timeout=7200)
             else:
@@ -456,7 +585,8 @@ class ProjectWorkflow:
             kind=criterion['kind'];outcome='UNKNOWN';measurement={}
             try:
                 supported={'id','kind','required','label','description'}|{'parts':{'parts'},'temporal':{'provider','fps','duration_seconds','interval','observed_intervals'},
-                    'custom':set(criterion),'likeness':set(criterion),'recording':set(criterion),'convergence':set(criterion),'surface':set(criterion),'cps':set(criterion)}.get(kind,set())
+                    'custom':set(criterion),'likeness':set(criterion),'recording':set(criterion),'convergence':set(criterion),'surface':set(criterion),'cps':set(criterion),
+                    'verification':{'loop_id','contract_hash'},'visual_observations':{'requirements'}}.get(kind,set())
                 unsupported=set(criterion)-supported
                 if unsupported:
                     measurement={'reason':'Evaluator does not implement these criterion parameters','unsupported_parameters':sorted(unsupported)}
@@ -466,6 +596,22 @@ class ProjectWorkflow:
                     basis=source_basis(source,self.store.project_dir);outcome='PASS';measurement={'files':len(basis['assets']),'fingerprint':basis['fingerprint']}
                 elif kind=='operations':
                     outcome,measurement=self.operations.evaluate(source)
+                elif kind=='verification':
+                    from .verification_loop import acceptance,active_loop_id
+                    if active_loop_id()==criterion['loop_id'] and _candidate is None and artifact_sha256 is None:
+                        outcome='PASS'
+                        measurement={'provisional_for_loop':criterion['loop_id'],
+                            'scope':'Other goal predicates checked inside their own loop; publication still requires completed loop evidence'}
+                    else:
+                        measurement=acceptance(self.store,criterion['loop_id'],criterion['contract_hash'])
+                        outcome='PASS' if measurement.get('passed') is True else 'FAIL' if measurement.get('status') in {'needs_repair','invalid_evidence'} else 'UNKNOWN'
+                        if outcome=='PASS' and _candidate and source.get('workflow',{}).get('goal',{}).get('verify_exported_artifacts'):
+                            artifact=_candidate.get('artifact',{})
+                            checked={item['sha256'] for item in measurement.get('verified_artifacts',[]) if item.get('sha256')}
+                            if artifact.get('sha256') not in checked:
+                                outcome='FAIL'
+                                measurement={**measurement,'passed':False,'reason':'candidate_bytes_have_no_final_consumer_witness',
+                                    'candidate_sha256':artifact.get('sha256'),'verified_artifact_count':len(checked)}
                 elif kind in {'geometry','parts'}:
                     if compiled is None:
                         from .snapshot import prepare_snapshot
@@ -487,6 +633,14 @@ class ProjectWorkflow:
                     views=self.views(source,compiled);records,missing=self._frame_evidence(views,source)
                     outcome='PASS' if views and not missing else 'UNKNOWN'
                     measurement={'required_views':[view['id'] for view in views],'missing_views':missing,'observations':records,'scope':'native camera/state coverage; not surface completeness or semantic appearance'}
+                elif kind=='visual_observations':
+                    from .production_review import inspect_review
+                    if criterion.get('requirements')!=visual_requirements(source.get('workflow',{}).get('goal',{})):
+                        measurement={'reason':'Visual criterion does not retain the complete original goal requirements'}
+                        outcome='FAIL'
+                    else:
+                        measurement=inspect_review(self.store)
+                        outcome='PASS' if measurement['blocker_count']==0 else 'FAIL'
                 elif kind=='temporal':
                     basis=basis or source_basis(source,self.store.project_dir)
                     outcome,measurement=self._temporal_evidence(criterion,basis,artifact_sha256)
@@ -558,6 +712,8 @@ class ProjectWorkflow:
         status='accepted' if required and all(result['outcome']=='PASS' for result in required) else 'needs_repair' if any(result['outcome']=='FAIL' for result in required) else 'incomplete'
         report={'schema_version':1,'project_id':source['id'],'revision':source['revision'],'basis':basis,'criteria':results,
                 'contract_hash':digest(criteria),'status':status,'scope':'registered measured checks only','created_at':time.time()}
+        provisional=[r['measurement']['provisional_for_loop'] for r in results if r['measurement'].get('provisional_for_loop')]
+        if provisional:report['provisional_for_loop']=provisional
         self.store.refresh()
         try:current=source_basis(self.store.snapshot(),self.store.project_dir)
         except Exception:current={}
@@ -570,6 +726,14 @@ class ProjectWorkflow:
         if not path.exists():return {'status':'pending','criteria':self.criteria(),'revision':self.store.source['revision']}
         try:record=self._read_sealed(path)
         except (OSError,ValueError,TypeError):return {'status':'invalid_evidence','reason':'receipt_integrity'}
+        verification=self.store.source.get('workflow',{}).get('goal',{}).get('verification_loop')
+        if verification:
+            from .verification_loop import acceptance,active_loop_id
+            if active_loop_id()!=verification['loop_id']:
+                current_loop=acceptance(self.store,verification['loop_id'],verification['contract_hash'])
+                if not current_loop.get('passed'):
+                    return {'status':'pending','reason':'verification_loop_not_currently_complete','verification':current_loop}
+                if record.get('provisional_for_loop'):return self.evaluate()
         try:current=source_basis(self.store.snapshot(),self.store.project_dir)
         except Exception as exc:return {'status':'incomplete','reason':str(exc)}
         if record['basis'].get('fingerprint')!=current['fingerprint'] or record['contract_hash']!=digest(self.criteria()):
@@ -622,7 +786,19 @@ class ProjectWorkflow:
             if file_sha256(path)!=actual:raise ValueError('Candidate changed during acceptance evaluation')
             if completed and publish_to is not None:
                 destination=Path(publish_to).resolve();destination.parent.mkdir(parents=True,exist_ok=True)
-                if path!=destination:os.replace(path,destination)
+                if path!=destination:
+                    if self.store.source.get('workflow',{}).get('goal',{}).get('verification_loop'):
+                        # Final consumer receipts retain this immutable candidate
+                        # path. Publishing must not remove their observed bytes.
+                        import shutil
+                        pending=destination.with_name(destination.name+'.'+secrets.token_hex(8)+'.pending')
+                        try:
+                            shutil.copyfile(path,pending)
+                            if file_sha256(pending)!=actual:raise ValueError('Publication copy differs from the inspected candidate')
+                            os.replace(pending,destination)
+                        finally:
+                            pending.unlink(missing_ok=True)
+                    else:os.replace(path,destination)
                 path=destination
                 if temporal:
                     receipt,observation=temporal;observation['artifact']['path']=str(path);self._seal(receipt,observation)

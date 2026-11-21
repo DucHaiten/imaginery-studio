@@ -52,6 +52,54 @@ def test_heldout_pixels_cannot_paint_disjoint_surface_charts(tmp_path):
     assert np.array_equal(first['uv'],second['uv'])
 
 
+def test_heldout_camera_cannot_change_training_surface_visibility_tolerance(tmp_path):
+    vertices,faces,view,image=folded_surface_fixture()
+    heldout={**view,'id':'heldout','role':'heldout','camera':{**view['camera'],'fx':9000,'fy':9000}}
+    first=bake(tmp_path,vertices,faces,[view],[image])
+    second=bake(tmp_path,vertices,faces,[view,heldout],[image,np.full_like(image,251)])
+    assert first['texture']['sha256']==second['texture']['sha256']
+
+
+def test_registered_interior_observation_controls_color_over_uncertain_class_edge():
+    from imaginery.reconstruction_appearance import fuse_samples
+    vertices,faces,view,image=folded_surface_fixture()
+    reliable={**view,'id':'registered','camera_estimation_after':{'rms_px':.2}}
+    uncertain={**view,'id':'uncertain','camera_estimation_after':{'rms_px':4.}}
+    red=np.full_like(image,[190,45,30]);blue=np.full_like(image,[20,35,190])
+    interior=np.where(view['mask'],3,0).astype(np.uint8)
+    boundary=interior.copy();boundary[:,33:35]=4
+    point=np.array([[-.3,-.3,1.]])
+    normal=np.array([[0.,0.,-1.]])
+    parts={'surface':{'vertices':vertices,'faces':faces}}
+    context=appearance_context(parts,[uncertain,reliable],[blue,red],[boundary,interior])
+    color,observed=fuse_samples(point,normal,context,(1,2,3,4,5),(90,90,90))
+    assert observed[0] and np.max(np.abs(color[0]-[190,45,30]))<2
+    # Changing record order must not replace the measurement quality ordering.
+    reverse=appearance_context(parts,[reliable,uncertain],[red,blue],[interior,boundary])
+    other,_=fuse_samples(point,normal,reverse,(1,2,3,4,5),(90,90,90))
+    assert np.max(np.abs(other-color))<2
+
+
+def test_visible_sloping_surface_does_not_develop_pixel_grid_occlusion_holes():
+    import trimesh
+    from imaginery.reconstruction_appearance import observe
+    vertices=np.array([[-.4,-.4,1],[-.4,.4,1],[.4,.4,17],[.4,-.4,17]])
+    faces=np.array([[0,1,2],[0,2,3]])
+    camera=camera_model({'projection':'orthographic','width':128,'height':128,
+        'fx':120,'fy':120,'cx':64,'cy':64,'world_to_camera':np.eye(4).tolist()})
+    rendered=rasterize_mesh(vertices,faces,camera)
+    view={'id':'sloping_surface','role':'fit','camera':camera,'mask':rendered['mask'],
+          'camera_estimation_after':{'rms_px':0.}} # This fixture is rasterized by exactly its source camera.
+    image=np.full((128,128,3),[180,100,60],np.uint8)
+    context=appearance_context({'surface':{'vertices':vertices,'faces':faces}},[view],[image],[rendered['mask'].astype(np.uint8)])
+    x=np.linspace(-.3,.3,151)+.00073
+    points=np.column_stack([x,np.full(len(x),.0017),1+20*(x+.4)])
+    normal=np.asarray(trimesh.Trimesh(vertices,faces,process=False).face_normals)[0]
+    colors,weights,_=observe(points,np.tile(normal,(len(points),1)),context,0,(1,))
+    assert np.allclose(colors,[180,100,60])
+    assert np.min(weights)>.99*(-normal[2])**4
+
+
 def test_envelope_preserves_surface_between_face_anchors():
     from imaginery.reconstruction_portrait import _continuous_anatomical_envelope
     # A dense strip has only one facial anchor. Its immediate neighbors must

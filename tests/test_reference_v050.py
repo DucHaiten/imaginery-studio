@@ -222,6 +222,9 @@ def test_single_photo_preserves_supplied_calibration_through_complete_reconstruc
     assert view['camera_source']=='supplied_calibration' and 'camera_estimation_after' not in view
     assert view['mask_producer']=='supplied_original_image_mask'
     assert np.array_equal(np.load(tmp_path/view['mask']['path']),np.asarray(Image.fromarray(mask).resize((256,256),Image.Resampling.NEAREST))!=0)
+    contact=result['face_envelope']['garment_support_conform']
+    assert contact['pipeline_stage']=='after_garment_closure_before_outer_binding_detail_and_appearance'
+    assert contact['topology_changed'] is False and contact['visual_acceptance']=='NOT_ASSESSED'
     assert result['evaluation']['status']=='UNKNOWN'
 
 

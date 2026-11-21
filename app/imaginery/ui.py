@@ -44,6 +44,7 @@ BACKGROUND_COMMANDS = {
     'export.glb', 'export.video', 'project.bundle', 'recipe.run', 'task.run',
     'factory.build', 'factory.invoke', 'reference.calibrate', 'reference.fit',
     'factory.synthesize', 'factory.synthesis_qualify', 'factory.synthesis_invoke',
+    'factory.configure_proposer', 'factory.propose',
     'gpu.deform', 'gpu.devices', 'gpu.raster',
     'capability.plan', 'capability.revalidate', 'task.discover', 'task.assess_goal',
     'task.configure_host', 'task.continue',
@@ -815,7 +816,9 @@ class StudioWindow(QMainWindow):
         if guarded and expected_revision is None:
             expected_revision=self._inspector_base_revision if self._inspector_base_revision is not None else self._displayed_revision
         try:
-            result=self.store.execute(name,args or {},expected_revision)
+            request=copy.deepcopy(args or {})
+            if expected_revision is not None:request['expected_revision']=expected_revision
+            result=self.service.call(name,request)
             if guarded:self._inspector_base_revision=None
             if not result.get('ok',True):self.statusBar().showMessage(result.get('error','Command was not applied'),6000)
             else:self.statusBar().showMessage(f'{name} · source revision {result.get("revision",self.store.source["revision"])}',3500)

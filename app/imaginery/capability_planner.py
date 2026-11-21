@@ -121,10 +121,28 @@ def _validate_value(value,contract):
     elif typ=='vector':
         if not isinstance(value,list) or len(value)!=contract.get('size'):raise ValueError('Owned fact vector shape differs from its contract')
         numeric=value
+    elif typ=='array':
+        shape=contract.get('shape');dtype=contract.get('dtype','number')
+        if not isinstance(shape,list) or not 1<=len(shape)<=4 or any(type(n) is not int or n==0 or n < -1 for n in shape):
+            raise ValueError('Owned array needs a bounded-rank shape with -1 only for variable extent')
+        if dtype not in {'number','integer'}:raise ValueError('Owned array dtype must be number or integer')
+        numeric=[]
+        def walk(item,axis):
+            if axis==len(shape):
+                if dtype=='integer' and type(item) is not int:raise ValueError('Owned array needs integer elements')
+                numeric.append(item)
+                if len(numeric)>1000000:raise ValueError('Owned array exceeds the finite element budget')
+                return ()
+            if not isinstance(item,list) or (shape[axis]!=-1 and len(item)!=shape[axis]):
+                raise ValueError('Owned array shape differs from its contract')
+            child_shapes=[walk(child,axis+1) for child in item]
+            if child_shapes and any(part!=child_shapes[0] for part in child_shapes):raise ValueError('Owned array must be rectangular')
+            return (len(item),)+(child_shapes[0] if child_shapes else ())
+        walk(value,0)
     elif typ=='boolean' and type(value) is not bool:raise ValueError('Owned fact is not boolean')
     elif typ=='string' and not isinstance(value,str):raise ValueError('Owned fact is not text')
     elif typ=='object' and not isinstance(value,dict):raise ValueError('Owned fact is not an object')
-    elif typ not in {'scalar','vector','boolean','string','object'}:raise ValueError('Unsupported finite fact type')
+    elif typ not in {'scalar','vector','array','boolean','string','object'}:raise ValueError('Unsupported finite fact type')
     if numeric is not None:
         domain=contract.get('domain',{})
         for number in numeric:
@@ -227,7 +245,9 @@ class CapabilityPlanner:
             path=provider.get('implementation_path') or provider.get('path')
             actual=self.store.resolve(path) if path else None
             provider['actual_body_sha256']=file_sha256(actual) if actual and actual.is_file() else None
-            provider['actual_body_valid']=bool(provider.get('implementation_hash') and provider['actual_body_sha256']==provider['implementation_hash'])
+            expected_dependencies=provider.get('semantic_dependency_hashes',{})
+            provider['actual_semantic_dependency_hashes']={path:file_sha256(self.store.resolve(path)) if self.store.resolve(path).is_file() else None for path in expected_dependencies}
+            provider['actual_body_valid']=bool(provider.get('implementation_hash') and provider['actual_body_sha256']==provider['implementation_hash'] and provider['actual_semantic_dependency_hashes']==expected_dependencies)
             result.append(provider)
         return result
 
@@ -238,7 +258,7 @@ class CapabilityPlanner:
 
     @staticmethod
     def _member(provider):
-        member={k:copy.deepcopy(provider.get(k)) for k in ('id','implementation_hash','actual_body_sha256','state','semantic_signature','cost')}
+        member={k:copy.deepcopy(provider.get(k)) for k in ('id','implementation_hash','actual_body_sha256','state','semantic_signature','semantic_dependency_hashes','cost')}
         # Reuse observations can strengthen the same admitted provider during a
         # task. The query asks eligibility, not the cosmetic state label. A
         # revoked/unqualified state remains distinct and invalidates membership.
@@ -442,7 +462,7 @@ class CapabilityPlanner:
         providers=self._providers();current={p['id']:p for p in providers};body_changes=[];query_changes=[]
         for selected in plan.get('selected_providers',[]):
             provider=current.get(selected['id'])
-            if not provider or not provider['actual_body_valid'] or any(provider.get(k)!=selected.get(k) for k in ('implementation_hash','semantic_signature')):
+            if not provider or not provider['actual_body_valid'] or any(provider.get(k)!=selected.get(k) for k in ('implementation_hash','semantic_signature','semantic_dependency_hashes')):
                 body_changes.append(selected['id'])
         for witness in plan['query_witnesses']:
             now=self._query(witness['definition'],providers)

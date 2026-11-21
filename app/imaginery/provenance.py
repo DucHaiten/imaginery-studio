@@ -37,12 +37,18 @@ def _native_implementation_files(module):
     from .runtime_paths import active_drjit_core_path, native_core_identity
     files = []
     native_root=Path(os.environ.get('IMAGINERY_ROOT',module.parents[1]))
-    for relative,path in (
-        ('native/deformation/worker.cpp',module/'gpu_deform_native.cpp'),
-        ('native/deformation/deform.hlsl',module/'shaders/deform.hlsl'),
-        ('native/deformation/worker.exe',native_root/'runtime/bin/imaginery-gpu-deform.exe'),
-        ('native/deformation/build.json',native_root/'runtime/bin/imaginery-gpu-deform.json')):
-        if path.is_file():files.append((relative,path))
+    for profile, stem, shader in (
+        ('deformation','deform','deform.hlsl'),
+        ('raster','raster','raster.hlsl'),
+        ('queue','transport','transport_queue.hlsl'),
+    ):
+        for relative,path in (
+            (f'native/{profile}/worker.cpp',module/f'gpu_{stem}_native.cpp'),
+            (f'native/{profile}/{shader}',module/'shaders'/shader),
+            (f'native/{profile}/worker.exe',native_root/f'runtime/bin/imaginery-gpu-{stem}.exe'),
+            (f'native/{profile}/build.json',native_root/f'runtime/bin/imaginery-gpu-{stem}.json'),
+        ):
+            if path.is_file():files.append((relative,path))
     identity = native_core_identity()
     if identity is not None:
         core = active_drjit_core_path()

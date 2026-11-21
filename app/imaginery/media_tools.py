@@ -21,18 +21,25 @@ def _root(store,kind):
 def _input(store,value):
     p=Path(value);return p if p.is_absolute() else store.resolve(str(p))
 
-def _register(service,result,kind):
-    source=service.store.snapshot();entries=source.setdefault('media_assets',{})
+def register_media_source(source, project_dir, result, kind):
+    """Stage a media receipt in a caller-owned source transaction."""
+    source=copy.deepcopy(source);project_dir=Path(project_dir);entries=source.setdefault('media_assets',{})
     identity=result.get('id',kind+'-'+digest(result)[:16]);result['id']=identity
     saved=copy.deepcopy(result)
     for key in ('path','manifest','preview','alignment_path','recipe_path'):
         if saved.get(key):
             p=Path(saved[key])
-            if p.is_relative_to(service.store.project_dir):saved[key]=str(p.relative_to(service.store.project_dir))
+            if p.is_relative_to(project_dir):saved[key]=str(p.relative_to(project_dir))
     entries[identity]={'kind':kind,**saved}
     for key in ('path','manifest','preview','alignment_path','recipe_path'):
         p=saved.get(key)
-        if p and not any(a.get('path')==p for a in source['assets']):source['assets'].append({'id':identity+'-'+key,'path':p,'kind':'media','sha256':file_sha256(_input(service.store,p))})
+        if p and not any(a.get('path')==p for a in source['assets']):
+            path=Path(p);path=path if path.is_absolute() else project_dir/path
+            source['assets'].append({'id':identity+'-'+key,'path':p,'kind':'media','sha256':file_sha256(path)})
+    return source
+
+def _register(service,result,kind):
+    source=register_media_source(service.store.snapshot(),service.store.project_dir,result,kind)
     commit=service.store.execute('source.replace',{'source':source,'script':'native:media.'+kind},source['revision'])
     return {**result,'revision':commit['revision']}
 

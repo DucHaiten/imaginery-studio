@@ -1,0 +1,104 @@
+{
+  "schema": "imaginery.upgrade-work-index/1",
+  "version": "0.5.1",
+  "goal": "Chuyển công việc sản xuất lặp lại thành công cụ Studio dùng lại, giữ chất lượng đã có; thực hiện từng cửa, tự kiểm và sửa, kiểm cuối truy ngược lịch sử và mở lại nguyên nhân trước khi tiếp tục.",
+  "state": "in_progress",
+  "original_scope": "All v0.5 source requirements remain required. A verified new loop feature does not close unverified production capabilities.",
+  "steps": [
+    {
+      "id": "G01",
+      "objective": "Giữ đủ yêu cầu gốc và mức thành phẩm cũ",
+      "depends_on": [],
+      "deliverable": "upgrade_v051_contract.json with immutable source records and R19 obligations",
+      "check": "No omitted IDs, no weakened requirements, both dependency graphs retained",
+      "status": "passed",
+      "evidence": "tests/test_upgrade_contract_v051.py; retained original 1269 IDs plus explicit inherited R19 and current loop clauses"
+    },
+    {
+      "id": "G02",
+      "objective": "Chạy vòng làm, kiểm, sửa tuần tự và truy nguyên khi kiểm cuối thất bại",
+      "depends_on": [
+        "G01"
+      ],
+      "deliverable": "VerificationLoop with actual CPS/NCL records and ordinary Studio routes",
+      "check": "Actual late failure rewinds earliest cause; changed descendants rerun; unchanged branches retained; stale evidence and no-op retries cannot pass",
+      "status": "needs_recheck",
+      "evidence": "Frozen control protocol passed; actual relocated-project audit exposed ownership transfer and whole-goal FINAL gaps. Both are patched and shadow native E2E passed; current application recheck waits for source freeze.",
+      "implementation_sha256": "f28f5ed5e0fac3e2af80ba419ec65de3b1d87ffc9b1a8daafc78613383c47104"
+    },
+    {
+      "id": "G03",
+      "objective": "Chuyển các cơ chế tạo chất lượng chân dung thành công cụ tái sử dụng",
+      "depends_on": [
+        "G02"
+      ],
+      "deliverable": "Portrait detail providers and full normal-route production contract",
+      "check": "Surface-attached hair, eyes, multilayer materials and garment components on distinct inputs; original quality requirements retained",
+      "status": "needs_repair",
+      "evidence": "Strict02 actual anatomy/material geometry inspection passed, but elevated IoU 0.814492 failed original 0.85. Native and clay review traced folded fit triangles and loss of ear topology before appearance. Upstream producer repair is active."
+    },
+    {
+      "id": "G04",
+      "objective": "Kiểm sản phẩm thực và tìm nguyên nhân trước khi sửa",
+      "depends_on": [
+        "G03"
+      ],
+      "deliverable": "Native views, exported/reopened models and measured regressions",
+      "check": "Original source views and previously exposed failure regions; actual final consumer; independent input evidence",
+      "status": "failed",
+      "evidence": "Strict02 retains seven actual 960px native views and two identified visual reviews, with 52 defect and 3 uncertain observations. Crop removed 5008 observed elevated pixels. Portable-runtime ownership repair is awaiting current-source regression."
+    },
+    {
+      "id": "G05",
+      "objective": "Đi qua toàn bộ nghĩa vụ Studio còn mở theo thứ tự phụ thuộc",
+      "depends_on": [
+        "G02"
+      ],
+      "deliverable": "Current criterion-level source, producer, check and consumer receipts",
+      "check": "Each required original predicate independently closed; package names and test counts alone cannot close it",
+      "status": "open",
+      "evidence": "Full original scope retained; per-feature tests do not close all inherited obligations"
+    },
+    {
+      "id": "G06",
+      "objective": "Kiểm cuối trên candidate cố định và quay lại nguyên nhân nếu thất bại",
+      "depends_on": [
+        "G04",
+        "G05"
+      ],
+      "deliverable": "Frozen current-source qualification and replayable causal history",
+      "check": "Complete requirements, equal-quality full-cost comparison, correct dependencies, consumer, platform and artifact bytes",
+      "status": "pending"
+    },
+    {
+      "id": "G07",
+      "objective": "Đưa mã v0.5.1 cùng hồ sơ thật lên repository",
+      "depends_on": [
+        "G06"
+      ],
+      "deliverable": "Versioned source and exact qualification/release artifacts",
+      "check": "Published source and artifact hashes equal the verified candidate; unresolved criteria cannot be relabelled complete",
+      "status": "pending"
+    }
+  ],
+  "current_gate": "G02",
+  "production_candidate_gate": "G03",
+  "source_checkpoint": {
+    "branch": "upgrade/v0.5.1-verified-loop",
+    "status": "development_checkpoint",
+    "is_release": false,
+    "base_remote_commit": "062b8a59d0cdd563ad69c0a8b04ff846c1777afd"
+  },
+  "wiring_implementation": {
+    "date_local": "2026-11-22",
+    "timezone": "Asia/Saigon",
+    "state": "integration_checkpoint_with_open_production_gates",
+    "ledger": "docs/upgrade_v051/wiring_implementation.json",
+    "documentation": "docs/upgrade_v051/wiring.md",
+    "original_scope_unchanged": true,
+    "release_qualified": false,
+    "pipeline_test": "tests/test_wiring_pipeline_v051.py",
+    "pipeline_scope": "One public task carries native CPU projection pixels into normalization, atlas and native GLB consumer; this does not close the full source scope.",
+    "validation": "docs/upgrade_v051/evidence/wiring/validation.json"
+  }
+}

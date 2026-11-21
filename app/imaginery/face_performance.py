@@ -155,6 +155,9 @@ def _author_clip(source,rig,times,basis,weights,names,root,receipt,args):
     if weights.shape!=(len(times),len(basis)) or basis.shape[1:]!=rig['vertices'].shape:raise ValueError('Facial morph dimensions disagree')
     if not np.isfinite(basis).all() or not np.isfinite(weights).all():raise ValueError('Facial morph controls must be finite')
     if np.any(basis[:,~rig['active']]!=0):raise ValueError('Facial morph changes protected neck or nonfacial geometry')
+    if args.get('actor_id') or any(actor['entity_id']==rig['entity_id'] for actor in source.get('actors',{}).values()):
+        from .face_body_composition import author_actor_face_clip
+        return author_actor_face_clip(source,rig,times,basis,weights,names,root,receipt,args)
     identity=digest({'entity':rig['entity_id'],'rest':rig['vertices'].tolist(),'basis':hashlib.sha256(basis.tobytes()).hexdigest(),
                      'weights':weights.tolist(),'times':times.tolist(),'receipt':receipt,'implementation':_sha(__file__)})
     folder=root/'geometry'/'face_performance'/identity[:24];folder.mkdir(parents=True,exist_ok=True)
@@ -229,6 +232,9 @@ def evaluate_face_performance(source,root,args=None):
     args=args or {};records=source.get('face_performances',{});key=args.get('performance_id') or next(reversed(records),None)
     if key not in records:return {'status':'UNKNOWN','reason':'No facial performance is configured'}
     record=records[key]
+    if record.get('owner')=='native_actor':
+        from .face_body_composition import evaluate_composed_performance
+        return evaluate_composed_performance(source,root,args)
     for name in ('glb','deformation'):
         if _sha(_resolve(record[name]['path'],root))!=record[name]['sha256']:return {'status':'FAIL','reason':'Facial performance dependency changed','dependency':name}
     with np.load(_resolve(record['deformation']['path'],root),allow_pickle=False) as data:

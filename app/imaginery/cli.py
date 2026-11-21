@@ -44,7 +44,7 @@ def main(argv=None):
         print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
         from .operation_status import result_exit_code,is_query
         if args.action in {'state','capabilities','devices','pick'} or args.action=='command' and is_query(args.name):return 0
-        return result_exit_code(result,allow_pending=not (args.action=='command' and args.name=='task.run'))
+        return result_exit_code(result,allow_pending=not (args.action=='command' and args.name in {'task.run','verification.run'}))
     except Exception as exc:
         print(json.dumps({'error':type(exc).__name__,'message':str(exc)},ensure_ascii=False),file=sys.stderr);return 1
     finally:

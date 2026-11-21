@@ -706,8 +706,17 @@ class SynthesisFactory:
             path=folder/name
             files[name]={'path':str(path),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()
                          if path.is_file() else None}
-        return {'candidate_id':candidate_id,'files':files,
-                'interpreter_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+        basis={'candidate_id':candidate_id,'files':files,
+               'interpreter_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+        if (folder/'candidate.json').is_file():
+            try:
+                record=json.loads((folder/'candidate.json').read_text())
+                if record.get('origin',{}).get('kind')=='configured_external_proposal':
+                    from .tool_proposal import candidate_origin_basis
+                    basis['external_origin']=candidate_origin_basis(record,folder)
+            except (OSError,ValueError,KeyError) as exc:
+                basis['external_origin']={'unreadable':type(exc).__name__+': '+str(exc)}
+        return basis
 
     def resolve_missing(self,request):
         """Attempt a missing finite arithmetic need once, then qualify separately.
@@ -757,6 +766,9 @@ class SynthesisFactory:
         if hashlib.sha256(Path(__file__).read_bytes()).hexdigest()!=record['interpreter_sha256']:
             raise ValueError('Synthesis interpreter changed since candidate sealing')
         if record['result']['status']!='candidate':raise ValueError('Search frontier has no executable candidate')
+        if record.get('origin'):
+            from .tool_proposal import verify_candidate_origin
+            verify_candidate_origin(record,folder)
         return folder,record,seal
 
     def qualify(self,request):

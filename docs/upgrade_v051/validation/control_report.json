@@ -1,0 +1,58 @@
+{
+  "schema": "imaginery.v051-control-verification/1",
+  "implementation_sha256": "f28f5ed5e0fac3e2af80ba419ec65de3b1d87ffc9b1a8daafc78613383c47104",
+  "scope": "Control protocol and explicitly selected operations; no whole-product or portrait visual acceptance.",
+  "core_public_cases": 39,
+  "first_run": {
+    "passed": 38,
+    "failed": 1,
+    "failure": "Test selector used an object ID for a list; corrected exact index and documented page minimum."
+  },
+  "retry": {
+    "passed": 1,
+    "application_changed": false
+  },
+  "actual_host_control": {
+    "passed": 2,
+    "scenario": "Late failure -> read original contract and effective work -> causal repair -> rerun same owned loop; foreign-loop read rejected."
+  },
+  "cps_ncl_cases": 3,
+  "records": [
+    {
+      "path": "docs/upgrade_v051/validation/verification_core_routes.xml",
+      "sha256": "13aba943b7b63a56c5741d7472655a5632a91039bf53d4183cb4d93edfa50f2c",
+      "bytes": 10320,
+      "source": "frozen/verification_core_routes.xml"
+    },
+    {
+      "path": "docs/upgrade_v051/validation/verification_core_routes.log",
+      "sha256": "4488571ad7440a16ea70b2d070a4b5ad208a468043435d9851b8be61ccd6c119",
+      "bytes": 4744,
+      "source": "frozen/verification_core_routes.log"
+    },
+    {
+      "path": "docs/upgrade_v051/validation/verification_cli_read_retry.xml",
+      "sha256": "f6f9039de9eb09c25ed3eaa05013a7ccc8402001643da32b628b3b19eee63b5c",
+      "bytes": 390,
+      "source": "frozen/verification_cli_read_retry.xml"
+    },
+    {
+      "path": "docs/upgrade_v051/validation/verification_cli_read_retry.log",
+      "sha256": "98998bd2f9f6c8a41fbfecb30b9a7872bb3d629d0c795e6ea18bb58dfd3f71d9",
+      "bytes": 98,
+      "source": "frozen/verification_cli_read_retry.log"
+    },
+    {
+      "path": "docs/upgrade_v051/validation/host_continuation.xml",
+      "sha256": "291f22163fa82d171af9359aedd61027e64ab8c38cb6edb72c39970fd6bb4cbc",
+      "bytes": 968,
+      "source": "host_continuation.xml"
+    },
+    {
+      "path": "docs/upgrade_v051/validation/review_host.xml",
+      "sha256": "5162c609154c734a45e25cbfa3f7f22299a2465fa78515c80f2f40f9411f8519",
+      "bytes": 752,
+      "source": "review_host.xml"
+    }
+  ]
+}

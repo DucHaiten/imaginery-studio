@@ -93,6 +93,21 @@ def bundle_project(store, output_path, expected_basis=None):
             payloads = {name: plan.payload(key) for name, key in names.items()}
             portable_source = plan.rewrite(source)
             portable_history = plan.rewrite(history)
+            from .portable_import import capture_origin
+            origin = capture_origin(store)
+            if origin is not None:
+                origin['relocation'] = {'path_map': {key: name for name, key in names.items()},
+                                        'scope': 'Exact producer-verified dependency closure destinations'}
+                origin_bytes = _json_bytes(origin)
+                origin_sha = hashlib.sha256(origin_bytes).hexdigest()
+                origin_name = 'history/origins/' + origin_sha + '.json.bin'
+                payloads[origin_name] = origin_bytes
+                portable_source.setdefault('portable_provenance', []).append({
+                    'path': origin_name, 'sha256': origin_sha, 'immutable': True,
+                    'role': 'original_goal_and_acceptance_obligations'})
+                portable_source['workflow']['goal']['portable_import'] = {
+                    'state': 'pending', 'origin_path': origin_name, 'origin_sha256': origin_sha,
+                    'original_acceptance': 'NOT_TRANSFERRED'}
             payloads['project.json'] = _json_bytes(portable_source)
             payloads['history/undo.json'] = _json_bytes(portable_history)
             payloads['README.txt'] = (

@@ -26,6 +26,10 @@ from .store import atomic_json,digest
 PROTOCOL='imaginery.continuation/1'
 VIEW_SCHEMA='imaginery.task-view/1'
 MAX_CAPTURE_BYTES=16000000
+VERIFICATION_QUERIES={'verification.status','verification.history','verification.result','verification.read',
+                      'production.review_request','production.inspect_review',
+                      'production.review_context','production.review_image'}
+VERIFICATION_ACTIONS=VERIFICATION_QUERIES|{'verification.repair','verification.repair_from_diagnosis','production.record_review'}
 
 
 def _integer(value,name,minimum=0,maximum=1000000):
@@ -121,6 +125,21 @@ class TaskContinuation:
         if semantic:
             requirements.extend({'id':'semantic:'+str(index),'kind':'required_semantic_goal','contract':copy.deepcopy(goal)} for index,goal in enumerate(semantic['request']['goals']))
         planned={step['operation'] for step in steps if step.get('required',True)}
+        verification=None
+        binding=task.get('verification_loop')
+        if binding:
+            from .verification_loop import summarize_for_host
+            contract=task.get('production_contract')
+            if not isinstance(contract,dict) or digest(contract)!=binding.get('contract_hash'):
+                raise ValueError('Task verification scope differs from its original bound contract')
+            if goal.get('verification_loop')!=binding:
+                raise ValueError('Continuation cannot transfer a verification task to another active goal')
+            current_loop=self.service.call('verification.status',{'loop_id':binding['loop_id']})
+            verification=summarize_for_host(current_loop)
+            planned.update(spec['operation'] for gate in contract['gates'] for spec in gate['work']+gate['checks'])
+            planned.update(spec['operation'] for spec in contract['final_checks'])
+            requirements.extend({'id':'verification:'+row['id'],'kind':'required_verification_predicate',
+                                 'predicate':copy.deepcopy(row)} for row in contract['requirements'])
         unplanned=sorted(set(operations)-planned)
         rows=[{**copy.deepcopy(step),'execution':copy.deepcopy(task['items'].get(step['id'],{}))} for step in steps]
         capture={'schema':VIEW_SCHEMA,'task_id':task_id,'task':task,'goal':goal,'source_id':source['id'],
@@ -128,6 +147,7 @@ class TaskContinuation:
                  'cancel_requested':stopped,'requirements':requirements,
                  'steps':rows,'required_unplanned_operations':unplanned,
                  'required_remaining_steps':[step['id'] for step in steps if step.get('required',True) and task['items'][step['id']]['status']!='completed']}
+        if verification is not None:capture['verification']=verification
         identity=digest(capture);path=self.views/(identity+'.json')
         if path.is_file():
             if json.loads(path.read_text())!=capture:raise ValueError('Owned immutable continuation capture bytes changed')
@@ -245,6 +265,15 @@ class TaskContinuation:
                 'max_output_bytes':_integer(request.get('max_output_bytes',64000),'adapter output budget',1024,1000000),
                 'resources':resources,
                 'scope':'Explicit trusted local process and declared dependency bytes; no arbitrary-code isolation or model-quality proof.'}
+        auto=request.get('auto_continue',True)
+        if type(auto) is not bool:raise ValueError('auto_continue must be boolean')
+        budget=request.get('continuation_budget',{})
+        if not isinstance(budget,dict) or set(budget)-{'max_turns','max_elapsed_seconds'}:
+            raise ValueError('Continuation budget accepts max_turns and max_elapsed_seconds')
+        config['auto_continue']=auto
+        config['continuation_budget']={
+            'max_turns':_integer(budget.get('max_turns',16),'continuation turn budget',1,128),
+            'max_elapsed_seconds':_integer(budget.get('max_elapsed_seconds',300),'continuation time budget',1,3600)}
         config['body_basis']=self._body_basis(config)
         identity=uuid.uuid4().hex;folder=self.runs/('probe-'+identity);folder.mkdir()
         response,receipt=self._call_adapter(config,{'protocol':PROTOCOL,'request_id':identity,'kind':'describe'},folder)
@@ -314,6 +343,62 @@ class TaskContinuation:
             result.update(status='requires_reassessment',retained_status='completed')
         return result
 
+    def _owned_action(self,action,task_id,capture):
+        if not isinstance(action,dict) or set(action)-{'operation','arguments'}:
+            raise ValueError('Continuation action must contain one operation and its arguments')
+        operation=action.get('operation');arguments=copy.deepcopy(action.get('arguments',{}))
+        if not isinstance(arguments,dict):raise ValueError('Continuation arguments must be an object')
+        if operation=='task.run':
+            if set(arguments)-{'task_id','max_steps','workers'} or arguments.get('task_id',task_id)!=task_id:
+                raise ValueError('Continuation action cannot change task identity, scope, budget or owner stop state')
+            return operation,{'task_id':task_id,
+                'max_steps':_integer(arguments.get('max_steps',1),'task step budget',1,32),
+                'workers':_integer(arguments.get('workers',1),'task worker count',1,8)}
+        if not capture.get('verification') or operation not in VERIFICATION_ACTIONS:
+            raise ValueError('Configured continuation adapter cannot invoke an ungranted operation')
+        binding=capture['task']['verification_loop']
+        if operation.startswith('verification.'):
+            if arguments.get('loop_id',binding['loop_id'])!=binding['loop_id']:
+                raise ValueError('Continuation cannot act on a foreign verification loop')
+            arguments['loop_id']=binding['loop_id']
+            if operation=='verification.history':
+                arguments['limit']=_integer(arguments.get('limit',1),'verification history page',1,4)
+            if operation in {'verification.result','verification.read'}:
+                # The JSON page is itself embedded in the next adapter input.
+                # Bound that encoded envelope as well as the selected bytes.
+                arguments['max_bytes']=_integer(arguments.get('max_bytes',8000),'verification result page',256,12000)
+        return operation,arguments
+
+    def _dispatch_owned_action(self,operation,arguments,task_id,capture):
+        from .control_wiring import owned_continuation_dispatch
+        with owned_continuation_dispatch():
+            result=self.service.call(operation,arguments)
+        if operation in {'verification.repair','verification.repair_from_diagnosis'} and result.get('status')=='ready':
+            # The loop owns causal repair. The outer task merely resumes the
+            # same driver after that actual repair has been admitted.
+            owned=[step for step in capture['task']['steps'] if step['operation']=='verification.run'
+                   and step.get('args',{}).get('loop_id')==arguments['loop_id']]
+            if len(owned)!=1:raise ValueError('Task has no unique driver for its bound verification loop')
+            self.service.call('task.retry',{'task_id':task_id,'step_id':owned[0]['id']})
+        return result
+
+    def _action_result(self,operation,result,folder,index):
+        if operation=='task.run':
+            return {'operation':operation,'task_status':result['status'],'task_sha256':digest(result),
+                    'generation':result.get('generation'),'verification':result.get('verification_summary')}
+        if operation in {'verification.status','verification.repair'} or (operation=='verification.repair_from_diagnosis' and 'contract' in result):
+            from .verification_loop import summarize_for_host
+            value=summarize_for_host(result)
+        elif operation in {'verification.read','verification.result'}:
+            value={key:item for key,item in result.items() if key!='value'}
+        else:value=result
+        encoded=json.dumps(value,ensure_ascii=False,allow_nan=False).encode('utf-8')
+        if len(encoded)<=32000:return {'operation':operation,'result':value,'complete':True}
+        path=folder/('action-'+str(index)+'.json');atomic_json(path,value)
+        return {'operation':operation,'result_handle':{'path':str(path),'sha256':file_sha256(path)},
+                'total_bytes':path.stat().st_size,'returned_bytes':0,'omitted_bytes':path.stat().st_size,
+                'complete':False,'scope':'Exact action output is retained; this handle does not summarize omitted findings'}
+
     def run(self,request):
         task_id=request['task_id'];self._task_path(task_id)
         config=self._configuration()
@@ -331,6 +416,8 @@ class TaskContinuation:
                 if record['task_id']!=task_id:raise ValueError('Continuation run belongs to another task')
                 current=self.status({'run_id':run_id})
                 if current['status'] in {'completed','owner_stopped','budget_exhausted','requires_reconciliation'}:return current
+                if record.get('active_action',{}).get('read_only') is True and not record.get('active_worker'):
+                    record.pop('active_action');atomic_json(path,record)
                 if record.get('active_action') or record.get('active_worker'):
                     # A durable task result can be inspected without replay, but
                     # a live or unknown adapter/action still needs reconciliation.
@@ -370,7 +457,16 @@ class TaskContinuation:
                          'remaining_count':len(capture['required_remaining_steps'])+len(capture['required_unplanned_operations']),
                          'required_unplanned_operations':capture['required_unplanned_operations'],
                          'withheld_values_in_context':False,'budget':copy.deepcopy(record['budget'])}
-                message={'protocol':PROTOCOL,'request_id':identity,'kind':'propose','context':context,'allowed_actions':['task.run']}
+                if capture.get('verification'):
+                    context['verification']=copy.deepcopy(capture['verification'])
+                    context['previous_action_results']=copy.deepcopy(record['turns'][-1].get('execution_results',[])) if record['turns'] else []
+                    contract=capture['task'].get('production_contract',{})
+                    specs=[spec for gate in contract.get('gates',[]) for spec in gate.get('work',[])+gate.get('checks',[])]+contract.get('final_checks',[])
+                    if any(spec.get('operation') in {'production.review_request','production.inspect_review'} for spec in specs):
+                        from .control_wiring import review_context
+                        context['visual_review']=review_context(self.service,{'limit':8})
+                allowed=['task.run']+(sorted(VERIFICATION_ACTIONS) if capture.get('verification') else [])
+                message={'protocol':PROTOCOL,'request_id':identity,'kind':'propose','context':context,'allowed_actions':allowed}
                 turn={'request_id':identity,'number':number,'status':'adapter_running','context_sha256':digest(context),'basis_event':event['event_hash']}
                 record['budget']['turns_started']=number;record['turns'].append(turn);record['status']='running';atomic_json(path,record)
                 def spawned(worker):record['active_worker']=worker;atomic_json(path,record)
@@ -389,15 +485,9 @@ class TaskContinuation:
                     if digest(self._configuration())!=digest(config):
                         record['status']='requires_reconfiguration';turn['status']='adapter_configuration_changed';break
                     if not actions:record['status']='requires_implementation';turn['status']='no_progress_proposal';break
-                    turn['actions']=copy.deepcopy(actions);before=digest(current['task']);results=[]
+                    turn['actions']=copy.deepcopy(actions);before=digest(current['task']);before_capture=current_identity;results=[];inquiry_progress=False
                     for action in actions:
-                        if not isinstance(action,dict) or set(action)-{'operation','arguments'} or action.get('operation')!='task.run':
-                            raise ValueError('Configured continuation adapter cannot invoke an ungranted operation')
-                        arguments=action.get('arguments',{})
-                        if not isinstance(arguments,dict) or set(arguments)-{'task_id','max_steps','workers'} or arguments.get('task_id',task_id)!=task_id:
-                            raise ValueError('Continuation action cannot change task identity, scope, budget or owner stop state')
-                        maximum=_integer(arguments.get('max_steps',1),'task step budget',1,32)
-                        workers=_integer(arguments.get('workers',1),'task worker count',1,8)
+                        operation,arguments=self._owned_action(action,task_id,current)
                         now_identity,now,_=self._capture(task_id)
                         if now['cancel_requested'] or now['task']['status']=='cancelled':record['status']='owner_stopped';break
                         if now_identity!=current_identity:
@@ -405,18 +495,29 @@ class TaskContinuation:
                         if remaining_seconds()<=0:
                             record['status']='budget_exhausted';break
                         if self._body_basis(config)!=config['body_basis']:raise ValueError('Configured adapter bytes changed before action dispatch')
-                        record['active_action']={'request_id':identity,'operation':'task.run','task_id':task_id,
+                        record['active_action']={'request_id':identity,'operation':operation,'task_id':task_id,
+                                                 'arguments_sha256':digest(arguments),'read_only':operation in VERIFICATION_QUERIES,
                                                  'before_task_sha256':before,'started_at':time.time()};atomic_json(path,record)
-                        result=self.service.call('task.run',{'task_id':task_id,'max_steps':maximum,'workers':workers})
-                        results.append({'task_status':result['status'],'task_sha256':digest(result),'generation':result.get('generation')})
-                        current_identity,_,_=self._capture(task_id)
+                        result=self._dispatch_owned_action(operation,arguments,task_id,current)
+                        answer=self._action_result(operation,result,self.runs/run_id/identity,len(results))
+                        results.append(answer)
+                        if operation in VERIFICATION_QUERIES or operation=='production.record_review':
+                            fingerprint=digest({'operation':operation,'arguments':arguments,'result':answer})
+                            seen=record.setdefault('inquiry_results',[])
+                            if fingerprint not in seen:inquiry_progress=True;seen.append(fingerprint)
+                        current_identity,current,_=self._capture(task_id)
                         record.pop('active_action',None);turn['execution_results']=results;record['verified_task_snapshot']=current_identity;atomic_json(path,record)
-                        if result['status'] not in {'completed','ready','running'}:break
+                        if operation=='task.run' and result['status'] not in {'completed','ready','running'}:break
+                        if operation in {'verification.repair','verification.repair_from_diagnosis'} and result.get('status')!='ready':break
                     if record['status'] in {'owner_stopped','budget_exhausted'}:break
                     if turn['status']=='stale_context':continue
-                    _,latest,_=self._capture(task_id);turn['status']='executed'
+                    latest_identity,latest,_=self._capture(task_id);turn['status']='executed'
                     self._append_event(task_id,'actual_continuation_turn',{'run_id':run_id,'request_id':identity,'receipt_sha256':digest(receipt),'execution_results':results})
-                    if latest['task']['status'] not in {'completed','ready','running'} or digest(latest['task'])==before:
+                    if latest.get('verification'):
+                        progress=latest_identity!=before_capture or inquiry_progress
+                        if not progress or latest['verification'].get('status') in {'integrity_error','escalated','cancelled'}:
+                            record['status']='requires_inquiry';break
+                    elif latest['task']['status'] not in {'completed','ready','running'} or digest(latest['task'])==before:
                         record['status']='requires_implementation';break
                 except InterruptedError as exc:
                     record.pop('active_worker',None);turn.update(status='owner_stopped',error=str(exc));record['status']='owner_stopped';break

@@ -330,7 +330,10 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
                        preserve_reference_orientation=False,prevent_self_intersection=False):
     """Joint sparse deformation against all training views; held-out views never fit.
 
-    Landmark anchors are vertex IDs or triangle+barycentric coordinates. Boundary
+    Landmark anchors are vertex IDs, triangle+barycentric coordinates, or a
+    nonnegative weighted support over current cage vertices.  The last form
+    constrains an actual subdivision point without changing its observed xy.
+    Boundary
     correspondences are recomputed jointly each iteration. The solve minimizes
     image constraints and Laplacian displacement with a topology-preserving line
     search, rather than independent front/profile edits.
@@ -366,10 +369,10 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
     prior=sparse.eye(len(base)*3,format='csr')*(float(prior_weight)/scale)
     history=[];rejected_steps=0
     if prevent_self_intersection:
-        from .reconstruction_surface import nonadjacent_intersections
+        from .reconstruction_surface import surface_self_intersections,nonadjacent_collision_candidates
         collision_clearance=float(max(float(np.ptp(base,axis=0).max()),1e-6)*float(np.finfo(np.float32).eps)*8)
-        def surface_collisions(positions):
-            return nonadjacent_intersections(np.asarray(positions,np.float32),faces,clearance_m=collision_clearance)
+        def surface_collisions(positions,candidates=None):
+            return surface_self_intersections(np.asarray(positions,np.float32),faces,clearance_m=collision_clearance,_candidates=candidates)
         if len(surface_collisions(base)):
             raise ValueError('Nonintersecting reference fit requires an initially nonintersecting mesh')
     def constraints(positions):
@@ -383,7 +386,13 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
             cam=view['camera'];view_weight=math.sqrt(float(view.get('weight',1)))
             for landmark in view.get('landmarks',[]):
                 if landmark.get('visible',True) is False:continue
-                if 'vertex' in landmark:ids=np.array([int(landmark['vertex'])]);aw=np.array([1.])
+                if 'support_vertices' in landmark or 'support_weights' in landmark:
+                    raw_ids=np.asarray(landmark.get('support_vertices',[]))
+                    if raw_ids.ndim!=1 or not len(raw_ids) or not np.isfinite(raw_ids).all() or np.any(raw_ids!=np.rint(raw_ids)):
+                        raise ValueError('A weighted landmark needs a finite nonempty list of cage vertex indices')
+                    ids=raw_ids.astype(np.int64)
+                    aw=finite_array(landmark.get('support_weights',[]),(len(ids),),'weighted landmark support')
+                elif 'vertex' in landmark:ids=np.array([int(landmark['vertex'])]);aw=np.array([1.])
                 else:ids=faces[int(landmark['face'])];aw=finite_array(landmark['barycentric'],(3,),'barycentric')
                 if ids.min()<0 or ids.max()>=len(positions) or not np.isclose(aw.sum(),1) or np.any(aw<0):raise ValueError('Invalid landmark surface anchor')
                 p=(positions[ids]*aw[:,None]).sum(0);xy,z=project_points(p[None],cam)
@@ -395,7 +404,7 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
                 if view.get('mask') is not None:
                     observed=np.asarray(view['mask'],dtype=bool)
                     predicted=rendered['mask']
-                    if view.get('silhouette_mode')=='outer_boundary':
+                    if view.get('silhouette_mode') in {'outer_boundary','containment'}:
                         # An anatomical support mesh may have intentional eye or
                         # mouth apertures filled by independent parts later. Its
                         # internal aperture loops are not the person's outline.
@@ -413,17 +422,28 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
                     if cropped.get('right'):pb[:,-1]=False;ob[:,-1]=False
                     py,px=np.nonzero(pb);oy,ox=np.nonzero(ob)
                     if len(px) and len(ox):
+                        expand=view.get('silhouette_expand_mask')
+                        if expand is not None:
+                            expand=np.asarray(expand,bool)
+                            if expand.shape!=observed.shape:raise ValueError('Silhouette expansion evidence must match the observation mask')
+                        weights=view.get('silhouette_weights')
+                        if weights is not None:
+                            weights=np.asarray(weights,float)
+                            if weights.shape!=observed.shape or not np.isfinite(weights).all() or np.any(weights<0):
+                                raise ValueError('Silhouette weights must be finite nonnegative pixels matching the observation mask')
                         pred=np.column_stack([px,py]);obs=np.column_stack([ox,oy]);tree=cKDTree(obs)
                         ii=np.linspace(0,len(pred)-1,min(silhouette_samples,len(pred))).astype(int)
                         nearest=tree.query(pred[ii])[1];pairs=[(pred[k],obs[j]) for k,j in zip(ii,nearest)
                             if view.get('silhouette_mode')!='containment' or not observed[int(pred[k,1]),int(pred[k,0])]]
                         jj=np.linspace(0,len(obs)-1,min(silhouette_samples,len(obs))).astype(int)
                         nearest=cKDTree(pred).query(obs[jj])[1]
-                        if view.get('silhouette_mode')!='containment':pairs += [(pred[k],obs[j]) for k,j in zip(nearest,jj)]
+                        pairs += [(pred[k],obs[j]) for k,j in zip(nearest,jj)
+                            if view.get('silhouette_mode')!='containment' or (expand is not None and expand[int(obs[j,1]),int(obs[j,0])])]
                         for p,q in pairs:
                             x,y=p.astype(int);fid=rendered['face_ids'][y,x];aw=rendered['barycentric'][y,x];ids=faces[fid]
                             rows,rhs=_point_equations(cam,q,rendered['depth'][y,x])
-                            for row,b in zip(rows,rhs):add(ids,aw,row,b,view_weight*.5*float(view.get('silhouette_weight',1)),view['id']+':silhouette')
+                            evidence=1. if weights is None else float(weights[int(q[1]),int(q[0])])
+                            for row,b in zip(rows,rhs):add(ids,aw,row,b,view_weight*.5*float(view.get('silhouette_weight',1))*evidence,view['id']+':silhouette')
                 if view.get('depth') is not None:
                     observed=np.asarray(view['depth'],dtype=float);valid=np.isfinite(observed)&(observed>cam['near_m'])&rendered['mask']
                     if view.get('mask') is not None:valid&=view['mask']
@@ -454,9 +474,12 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
         delta=np.zeros(variables)
         if free.any():
             reduced=(system if basis is None else system@basis)[:,free]
-            solution=lsqr(reduced,rhs,atol=1e-8,btol=1e-8,iter_lim=max(100,min(1500,int(free.sum()))))
-            delta[free]=solution[0];solver_iterations=int(solution[2])
-        else:solver_iterations=0
+            column_scale=np.sqrt(np.asarray(reduced.power(2).sum(0)).ravel())
+            column_scale=np.maximum(column_scale,1e-30)
+            equilibrated=reduced@sparse.diags(1/column_scale)
+            solution=lsqr(equilibrated,rhs,atol=1e-8,btol=1e-8,iter_lim=max(100,min(1500,int(free.sum()))))
+            delta[free]=solution[0]/column_scale;solver_iterations=int(solution[2]);solver_stop=int(solution[1])
+        else:solver_iterations=0;solver_stop=0
         if basis is not None:delta=basis@delta
         delta=delta.reshape(-1,3)
         if basis is not None and (minimum_offset_m is not None or smooth_field is not None):
@@ -480,12 +503,16 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
         # then retain the global descent check for the coupled objective.
         damped=np.zeros(len(base),bool)
         collision_damped=np.zeros(len(base),bool)
+        collision_candidates=None
+        if prevent_self_intersection:
+            collision_candidates=nonadjacent_collision_candidates(np.asarray(current,np.float32),faces,
+                end_vertices=np.asarray(current+delta,np.float32),clearance_m=collision_clearance,include_adjacent=True)
         for _ in range(24 if prevent_self_intersection else 0 if preserve_reference_orientation else 14):
             candidate=current+delta;candidate_normal=np.cross(candidate[faces[:,1]]-candidate[faces[:,0]],candidate[faces[:,2]]-candidate[faces[:,0]])
             bad=np.einsum('ij,ij->i',candidate_normal,old_normal)<=0
             affected=np.unique(faces[bad])
             if prevent_self_intersection:
-                collisions=surface_collisions(candidate)
+                collisions=surface_collisions(candidate,collision_candidates)
                 if len(collisions):
                     collided=np.unique(faces[collisions.ravel()]);collision_damped[collided]=True
                     affected=np.union1d(affected,collided)
@@ -496,7 +523,7 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
             candidate=current+delta*alpha;new_normal=np.cross(candidate[faces[:,1]]-candidate[faces[:,0]],candidate[faces[:,2]]-candidate[faces[:,0]])
             safe=np.all(np.einsum('ij,ij->i',new_normal,old_normal)>0)
             if preserve_reference_orientation:safe&=np.all(np.einsum('ij,ij->i',new_normal,reference_normal)>np.einsum('ij,ij->i',reference_normal,reference_normal)*.02)
-            if safe and prevent_self_intersection:safe=not len(surface_collisions(candidate))
+            if safe and prevent_self_intersection:safe=not len(surface_collisions(candidate,collision_candidates))
             error=float(np.mean((a@candidate.ravel()-target)**2))
             if safe and error<=old_error+1e-12:accepted=True;break
             alpha*=.5;rejected_steps+=1
@@ -515,7 +542,9 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
         current=candidate;history.append({'iteration':iteration+1,'weighted_rms_before':math.sqrt(old_error),'weighted_rms_after':math.sqrt(error),
             'accepted_step':alpha,'max_vertex_step_m':float(np.linalg.norm(delta*alpha,axis=1).max()),'equations':len(target),
             'lsqr_iterations':solver_iterations,'locally_damped_vertices':int(damped.sum()),
+            'lsqr_stop_code':solver_stop,'column_equilibration':True,
             'collision_damped_vertices':int(collision_damped.sum()),
+            'collision_swept_candidate_pairs':len(collision_candidates) if collision_candidates is not None else None,
             'topology_active_vertices':int(topology_locked.sum()),'views':sorted({x.split(':')[0] for x in labels})})
         iteration+=1
         if old_error-error<min_improvement or np.linalg.norm(delta*alpha)<scale*1e-8:break
@@ -528,6 +557,7 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
             'preserve_reference_orientation':bool(preserve_reference_orientation),
             'prevent_self_intersection':bool(prevent_self_intersection),
             'nonadjacent_intersections':0 if prevent_self_intersection else None,
+            'adjacent_overlaps':0 if prevent_self_intersection else None,
             'collision_coordinate_precision':'float32_output' if prevent_self_intersection else None,
             'collision_clearance_m':collision_clearance if prevent_self_intersection else None,
             'topology_active_vertices':int(topology_locked.sum()),'topology_active_set_restarts':topology_restarts,

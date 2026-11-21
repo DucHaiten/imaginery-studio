@@ -1,0 +1,2741 @@
+{
+  "schema": "imaginery.upgrade-contract.v051",
+  "id": "IMAGINERY-STUDIO-v0.5.1",
+  "source_index": {
+    "packaged_path": "upgrade_scope_v050.json.gz",
+    "packaged_sha256": "828228c51cca9ed273cee856c9a785873ebb507e3b83c9e00107ac8f90923673",
+    "canonical_sha256": "7c9d3015033219971eae038d2c792b895e0b4ce63f0c479e97c842f2569f9be0",
+    "independent_index": {
+      "path": "/workspace/scratch/789f99bd12f3/scope_requirements.json",
+      "sha256": "fdbfa36e98f685a8a0d0f6864faad64965b9d84cd7c6a3f2bf90609cc6950fab"
+    },
+    "independent_canonical_sha256": "7c9d3015033219971eae038d2c792b895e0b4ce63f0c479e97c842f2569f9be0",
+    "verified_equivalent_at_import": true
+  },
+  "sources": {
+    "user": {
+      "path": "user://current/v0.5.1",
+      "pointer": "/utterance",
+      "sha256": "daff89a575e5042874bea336ba3c1e5e1f5eb85b2e63ba7f66870ca0f264f17a",
+      "utterance": "thế giờ tạo một vòng lặp làm tự kiểm lần lượt thật chặt với mục tiêu cửa qua thật rõ ràng, làm kiểm từ xem đúng chưa thiếu sai lặp tiếp tục chắc chắn đạt đúng đầy đủ không tìm ra thêm vấn đề, qua, đi tiếp, dần dần qua hết toàn bộ mục, kiểm cái cuối, không qua, lật lại lịch sử toàn bộ tìm nguyên do, phát hiện bỏ sót hay sai lệch ban đầu trước đó, quay về tiếp tục sửa làm, thử lại mục tiêu cuối xem đạt chưa, chưa tiếp tục lặp tự kiểm tự sửa. chỉ có như vậy mới có thể thật sự hoàn thành được nếu không bạn chỉ đi qua một lượt rồi gặp cái không qua rồi liên tục tìm mọi cách để qua trong khi bạn đã làm sai từ các bước trước đó ngay từ đầu, ôm việc quá nhiều quá dày, bạn làm việc quá tham nhưng là lại quá lười cố gắng.\n\ndùng cps ncl để tạo quy trình vòng lặp như thế để làm việc và tiếp tục đẩy lên v0.5.1"
+    },
+    "r19": {
+      "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+      "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+      "original": {
+        "goal": "Rebuild the referenced man as editable real 3D head, hair, ears, eyes, anatomical neck, upper shoulders and jacket; use Imaginery Studio and record actual workflow.",
+        "required_parts": [
+          "head_face",
+          "cranial_volume",
+          "left_ear",
+          "right_ear",
+          "eyelids",
+          "eyes",
+          "nose_nostrils",
+          "lips",
+          "hair_volume_and_strands",
+          "connected_anatomical_neck",
+          "upper_chest",
+          "jacket_collar",
+          "jacket_shoulders",
+          "shirt"
+        ],
+        "priority_fixes": [
+          "frontal and profile likeness",
+          "mouth and chin projection",
+          "neck/jaw transition",
+          "jacket and collar completeness",
+          "eye placement and eyelid contact",
+          "hair outline and direction"
+        ],
+        "references": {
+          "profile.png": {
+            "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/inputs/previous/Portrait_Imaginery_Project/references/profile.png",
+            "sha256": "0a25b4515236c2f67e723f006a2ba13b601043638575edf33b616205cf5d8819"
+          },
+          "front.png": {
+            "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/inputs/previous/Portrait_Imaginery_Project/references/front.png",
+            "sha256": "5ef62fbfc92197cecc4c350b3bb1e6b6fdb2fa2eda645a22d521368d0886eba6"
+          },
+          "back.png": {
+            "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/inputs/previous/Portrait_Imaginery_Project/references/back.png",
+            "sha256": "c547f13b215cfc43deb63bb210163fefe4d1069acaee12910a98f025d961f77a"
+          },
+          "elevated.png": {
+            "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/inputs/previous/Portrait_Imaginery_Project/references/elevated.png",
+            "sha256": "c4a17a584b27dac264394cd0e979cab3b64b5cbb9057e4ae024d192559a1651b"
+          }
+        },
+        "scale_assumption": "64 mm inter-pupillary distance, reference cameras inferred; not a calibrated scan",
+        "coordinates": "metres; X image-right, Y backward, Z up; pupil z about 0.155",
+        "deliverables": [
+          "editable Imaginery Studio project and generators",
+          "GLB model with textures",
+          "native rendered front, profile, opposite profile, back, elevated, three-quarter and full-bust views",
+          "actual workflow recording with declared coverage",
+          "turntable video"
+        ],
+        "checks": [
+          "same camera before/after reference overlay",
+          "front/profile proportion and silhouette",
+          "clay actual volume",
+          "required part visibility",
+          "eye rim contact",
+          "finite geometry and mesh validity",
+          "export roundtrip independent reader",
+          "media decode",
+          "package relocate open",
+          "Actual native review of both ear attachments in profile and opposite-profile views after the cap rim repair"
+        ],
+        "completion": "Do not mark visual requirements passed merely because a render or export completed.",
+        "state": "accepted_portable_stage_ready_for_archive",
+        "current_revision": 19,
+        "source_sha256": "82ab07f5e74ed001b79127036e84a0c9c9495d79210f58198bf39d679969247f",
+        "glb_sha256": "bbe0079d37a6905d6bac8cf729d6880bc351b5874dbdd923c5bc28dac9834871",
+        "updated_at_utc": "2026-11-20T22:16:53.569960+00:00",
+        "acceptance_ledger": "evidence/acceptance_ledger.json",
+        "visual_review": "evidence/candidate_r19_native_review.json",
+        "source_gate": "evidence/final_source_checks_r19.json",
+        "independent_glb_gate": "evidence/export_validation_candidate_r19.json",
+        "remaining_completion_gates": [],
+        "likeness_scope": "Reference-guided RGB reconstruction with inferred cameras and 64 mm IPD scale assumption. Hair grouping/nape and garment construction/wear residuals are documented. No photo-exact result or whole-face likeness score is claimed.",
+        "consumer_render_review": "evidence/glb_consumer_review.json",
+        "blocking_visual_finding": null,
+        "required_native_views": [
+          "front",
+          "profile",
+          "back",
+          "elevated",
+          "three_quarter",
+          "bust",
+          "opposite_profile"
+        ],
+        "required_native_view_count": 7,
+        "opposite_profile_camera": "evidence/reference_opposite_profile_camera.json",
+        "view_scope_change": "Opposite-profile view is mandatory after the concrete R16 ear-cap artifact. The original six views remain required; their historical passes do not satisfy the seventh gate.",
+        "resolved_visual_finding_ids": [
+          "R16-OPPOSITE-EAR-CAP",
+          "R18-OPPOSITE-EAR-STRANDS"
+        ],
+        "accepted_required_parts": 14,
+        "accepted_native_views": 7,
+        "final_model_components": {
+          "head": "model/head_v10",
+          "hair": "model/hair_v09"
+        },
+        "archive_maps": [
+          "evidence/archive_r16.json",
+          "evidence/archive_r18.json"
+        ],
+        "turntable_media_validation": "evidence/turntable_media_validation_r19.json",
+        "turntable_sha256": "1a360c003b1bc0c1c0ff0049a18866fcab3c58375cac90686b7c6113dff8f00c",
+        "workflow_recording_review": "evidence/workflow_visual_review/review.json",
+        "workflow_recording_sha256": "a69ce4a06473d1323f71d89d7b623af6dcc7309ce8e77dbeece2c9613a1d1994",
+        "package_review": "evidence/package_stage_acceptance_r19.json",
+        "acceptance_complete": true,
+        "pending_audit_items": 0,
+        "audit_status_counts": {
+          "passed": 28,
+          "NA": 20,
+          "pending": 0
+        },
+        "final_acceptance_matrix": "evidence/final_acceptance.json",
+        "delivery_operations": [
+          "Finalize accepted stage into ZIP with FILE_MANIFEST and CRC verification",
+          "Publish prepared final files"
+        ]
+      }
+    },
+    "design_section_11": {
+      "path": "/workspace/scratch/789f99bd12f3/scope_sources/Imaginery_Studio_Upgrade_Design.md",
+      "sha256": "f50fecca99e68bcc5b444e745b22b714872f530e1aaccbb99a885585e7bc607b",
+      "heading": "11. Tái sử dụng mã từ lần dựng",
+      "text": "\n\nĐã lập inventory đủ 25 script, giữ hash và provenance. Việc đưa chúng vào gói không có nghĩa chúng đã trở thành provider tổng quát.\n\n- Có thể tách từ các script thành cơ chế dùng chung: xây scene từ asset đã resolve, binding theo source identity, kiểm dependency, export validation, media validation, staging/relocation và render queue. Recording lifecycle lấy thêm từ helper quay phiên làm việc, nằm ngoài nhóm 25 script này.\n- Có thể thành provider theo miền sau khi bỏ hardcode: fit_head, bake_skin_eyes, build_hair_refit, build_facial_hair và build_garment. Chúng cần input schema, coordinate/camera contract, tập thử ngoài một nhân vật và adapter về source chuẩn. Không đưa mặt người thành model mặc định cho C01 hoặc C03.\n- Giữ làm regression fixture: những script cắt chính xác 14 tam giác cap hoặc 216 tam giác của hai sợi tóc; các ID và camera cụ thể không phải thuật toán sửa tóc phổ quát.\n- Giữ làm record, không làm oracle: record_r19_visual_acceptance.py chứa các quan sát đã ghi. Không gọi nó để tự tạo pass cho một model khác.\n\nCác nguồn mẫu trong gói chỉ lưu code đã dùng, không gói lại mọi mesh nặng. Full input của bài chân dung nằm trong project đã giao. Metadata phân biệt code nguồn lịch sử, cơ chế đã refactor và producer production chưa được triển khai.\n\n"
+    },
+    "reuse_inventory": {
+      "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+      "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+      "script_count": 25,
+      "policy": {
+        "core": "General invariants, dependency identities, evidence freshness, job/media/package lifecycle can become shared engine services.",
+        "provider": "Human fit, grooming and garment geometry belong to parameterized capability providers.",
+        "case": "Hardcoded numerical surgical patches remain regression inputs and examples.",
+        "review": "Recorded visual decisions cannot be reused as an automated evaluator or silently apply to another asset."
+      }
+    }
+  },
+  "additions": [
+    {
+      "id": "V051-SCOPE",
+      "kind": "v051_loop",
+      "title": "Giữ toàn bộ mục tiêu, yêu cầu và phụ thuộc gốc khi chuyển sang v0.5.1.",
+      "implementation_required": "Giữ toàn bộ mục tiêu, yêu cầu và phụ thuộc gốc khi chuyển sang v0.5.1.",
+      "observable_acceptance": "Không thiếu, trùng, đổi nghĩa hoặc hạ điều kiện của bất cứ ID nguồn; các mục chưa có producer vẫn còn OPEN.",
+      "dependencies": [],
+      "source": {
+        "path": "user://current/v0.5.1",
+        "pointer": "/utterance",
+        "sha256": "daff89a575e5042874bea336ba3c1e5e1f5eb85b2e63ba7f66870ca0f264f17a"
+      },
+      "current_verification": "NOT_ASSESSED"
+    },
+    {
+      "id": "V051-GATES",
+      "kind": "v051_loop",
+      "title": "Chia việc thành cửa kiểm tuần tự có mục tiêu và điều kiện qua rõ ràng.",
+      "implementation_required": "Chia việc thành cửa kiểm tuần tự có mục tiêu và điều kiện qua rõ ràng.",
+      "observable_acceptance": "Mỗi cửa nêu requirement IDs, producer, phép kiểm có tên, đầu ra và phụ thuộc; chưa qua cửa hiện tại thì không tiến sang cửa phụ thuộc.",
+      "dependencies": [
+        "V051-SCOPE"
+      ],
+      "source": {
+        "path": "user://current/v0.5.1",
+        "pointer": "/utterance",
+        "sha256": "daff89a575e5042874bea336ba3c1e5e1f5eb85b2e63ba7f66870ca0f264f17a"
+      },
+      "current_verification": "NOT_ASSESSED"
+    },
+    {
+      "id": "V051-LOCAL",
+      "kind": "v051_loop",
+      "title": "Lặp làm, kiểm đúng, thiếu và sai, sửa nguyên nhân tại từng cửa.",
+      "implementation_required": "Lặp làm, kiểm đúng, thiếu và sai, sửa nguyên nhân tại từng cửa.",
+      "observable_acceptance": "Chạy thật các điều kiện dương và phản ví dụ; một lỗi hoặc nghĩa vụ thiếu giữ cửa ở needs_repair, không thay bằng lời tự xác nhận.",
+      "dependencies": [
+        "V051-GATES"
+      ],
+      "source": {
+        "path": "user://current/v0.5.1",
+        "pointer": "/utterance",
+        "sha256": "daff89a575e5042874bea336ba3c1e5e1f5eb85b2e63ba7f66870ca0f264f17a"
+      },
+      "current_verification": "NOT_ASSESSED"
+    },
+    {
+      "id": "V051-RECHECK",
+      "kind": "v051_loop",
+      "title": "Kiểm lại cửa đã sửa trên dữ liệu hiện hành trước khi đi tiếp.",
+      "implementation_required": "Kiểm lại cửa đã sửa trên dữ liệu hiện hành trước khi đi tiếp.",
+      "observable_acceptance": "Hai lượt gọi kiểm độc lập trên cùng dữ liệu và implementation hiện hành đều đạt; receipt cũ hoặc thay bytes không được dùng lại. Hai lượt đạt chỉ chứng minh predicate đã chạy, không chứng minh không thể có lỗi chưa biết.",
+      "dependencies": [
+        "V051-LOCAL"
+      ],
+      "source": {
+        "path": "user://current/v0.5.1",
+        "pointer": "/utterance",
+        "sha256": "daff89a575e5042874bea336ba3c1e5e1f5eb85b2e63ba7f66870ca0f264f17a"
+      },
+      "current_verification": "NOT_ASSESSED"
+    },
+    {
+      "id": "V051-ORDER",
+      "kind": "v051_loop",
+      "title": "Chỉ đi tiếp khi tiền đề bắt buộc có bằng chứng còn hiệu lực.",
+      "implementation_required": "Chỉ đi tiếp khi tiền đề bắt buộc có bằng chứng còn hiệu lực.",
+      "observable_acceptance": "Dependency thiếu, UNKNOWN, lỗi vòng hoặc proof stale chặn cửa phụ thuộc; quan hệ sở hữu không bị biến thành thứ tự thực thi.",
+      "dependencies": [
+        "V051-RECHECK"
+      ],
+      "source": {
+        "path": "user://current/v0.5.1",
+        "pointer": "/utterance",
+        "sha256": "daff89a575e5042874bea336ba3c1e5e1f5eb85b2e63ba7f66870ca0f264f17a"
+      },
+      "current_verification": "NOT_ASSESSED"
+    },
+    {
+      "id": "V051-FINAL",
+      "kind": "v051_loop",
+      "title": "Sau các cửa cục bộ, kiểm lại sản phẩm cuối trên toàn bộ mục tiêu gốc.",
+      "implementation_required": "Sau các cửa cục bộ, kiểm lại sản phẩm cuối trên toàn bộ mục tiêu gốc.",
+      "observable_acceptance": "Final consumer thực đọc/chạy artifact cuối; từng requirement bắt buộc có witness hiện hành. Số test đạt hoặc bản đồ module không thay nghiệm thu sản phẩm.",
+      "dependencies": [
+        "V051-ORDER"
+      ],
+      "source": {
+        "path": "user://current/v0.5.1",
+        "pointer": "/utterance",
+        "sha256": "daff89a575e5042874bea336ba3c1e5e1f5eb85b2e63ba7f66870ca0f264f17a"
+      },
+      "current_verification": "NOT_ASSESSED"
+    },
+    {
+      "id": "V051-TRACE",
+      "kind": "v051_loop",
+      "title": "Nếu mục tiêu cuối không qua, truy lại toàn bộ lịch sử để tìm nguyên nhân từ bước trước.",
+      "implementation_required": "Nếu mục tiêu cuối không qua, truy lại toàn bộ lịch sử để tìm nguyên nhân từ bước trước.",
+      "observable_acceptance": "Giữ source utterance, contract, input, producer, phép kiểm, findings và event history; phân biệt giả thuyết nguyên nhân với kết quả kiểm xác nhận.",
+      "dependencies": [
+        "V051-FINAL"
+      ],
+      "source": {
+        "path": "user://current/v0.5.1",
+        "pointer": "/utterance",
+        "sha256": "daff89a575e5042874bea336ba3c1e5e1f5eb85b2e63ba7f66870ca0f264f17a"
+      },
+      "current_verification": "NOT_ASSESSED"
+    },
+    {
+      "id": "V051-BACKTRACK",
+      "kind": "v051_loop",
+      "title": "Quay về bước nguồn gây sai hoặc bỏ sót thay vì chỉ sửa đuổi output cuối.",
+      "implementation_required": "Quay về bước nguồn gây sai hoặc bỏ sót thay vì chỉ sửa đuổi output cuối.",
+      "observable_acceptance": "Repair chỉ rõ finding, causal predecessor và scope; sửa nguồn làm hết hiệu lực bằng chứng bị ảnh hưởng, giữ phần không phụ thuộc còn hiệu lực.",
+      "dependencies": [
+        "V051-TRACE"
+      ],
+      "source": {
+        "path": "user://current/v0.5.1",
+        "pointer": "/utterance",
+        "sha256": "daff89a575e5042874bea336ba3c1e5e1f5eb85b2e63ba7f66870ca0f264f17a"
+      },
+      "current_verification": "NOT_ASSESSED"
+    },
+    {
+      "id": "V051-RETRY",
+      "kind": "v051_loop",
+      "title": "Sau sửa, kiểm lại cửa nguồn, các cửa bị ảnh hưởng và mục tiêu cuối; tiếp tục khi còn chưa đạt.",
+      "implementation_required": "Sau sửa, kiểm lại cửa nguồn, các cửa bị ảnh hưởng và mục tiêu cuối; tiếp tục khi còn chưa đạt.",
+      "observable_acceptance": "Thực thi lại theo dependency hiện hành; thiếu producer vẫn cần triển khai hoặc giữ OPEN, không được đổi threshold, bỏ tiêu chí hoặc xóa nguyên nhân để qua.",
+      "dependencies": [
+        "V051-BACKTRACK"
+      ],
+      "source": {
+        "path": "user://current/v0.5.1",
+        "pointer": "/utterance",
+        "sha256": "daff89a575e5042874bea336ba3c1e5e1f5eb85b2e63ba7f66870ca0f264f17a"
+      },
+      "current_verification": "NOT_ASSESSED"
+    },
+    {
+      "id": "V051-CPS",
+      "kind": "v051_loop",
+      "title": "Dùng trạng thái CPS hiện hành để giữ ý định, phạm vi sửa và quyền thay đổi.",
+      "implementation_required": "Dùng trạng thái CPS hiện hành để giữ ý định, phạm vi sửa và quyền thay đổi.",
+      "observable_acceptance": "Normal route giữ core/OutputContract, expected version và source utterance; không dùng nhãn CPS để tự nhận engine enforcement nếu chưa có runtime proof.",
+      "dependencies": [
+        "V051-SCOPE"
+      ],
+      "source": {
+        "path": "user://current/v0.5.1",
+        "pointer": "/utterance",
+        "sha256": "daff89a575e5042874bea336ba3c1e5e1f5eb85b2e63ba7f66870ca0f264f17a"
+      },
+      "current_verification": "NOT_ASSESSED"
+    },
+    {
+      "id": "V051-NCL",
+      "kind": "v051_loop",
+      "title": "Dùng NCL lưu sự kiện và trạng thái đã được authority tương ứng chấp nhận.",
+      "implementation_required": "Dùng NCL lưu sự kiện và trạng thái đã được authority tương ứng chấp nhận.",
+      "observable_acceptance": "Giữ canon, subjective state, branch và replay; proposal hoặc giả thuyết kiểm không được biến thành physical outcome hay accepted fact chưa kiểm.",
+      "dependencies": [
+        "V051-CPS"
+      ],
+      "source": {
+        "path": "user://current/v0.5.1",
+        "pointer": "/utterance",
+        "sha256": "daff89a575e5042874bea336ba3c1e5e1f5eb85b2e63ba7f66870ca0f264f17a"
+      },
+      "current_verification": "NOT_ASSESSED"
+    },
+    {
+      "id": "V051-DELIVERY",
+      "kind": "v051_loop",
+      "title": "Chỉ công bố v0.5.1 đầy đủ khi mọi nghĩa vụ bắt buộc và nghiệm thu cuối thật sự đã đóng.",
+      "implementation_required": "Chỉ công bố v0.5.1 đầy đủ khi mọi nghĩa vụ bắt buộc và nghiệm thu cuối thật sự đã đóng.",
+      "observable_acceptance": "Status open/implemented/verified được tính từ bằng chứng cụ thể; gói, output, runtime target và consumer đều đúng source hiện hành. Nếu còn nghĩa vụ OPEN thì complete=false.",
+      "dependencies": [
+        "V051-RETRY",
+        "V051-NCL"
+      ],
+      "source": {
+        "path": "user://current/v0.5.1",
+        "pointer": "/utterance",
+        "sha256": "daff89a575e5042874bea336ba3c1e5e1f5eb85b2e63ba7f66870ca0f264f17a"
+      },
+      "current_verification": "NOT_ASSESSED"
+    },
+    {
+      "id": "R19-PART-head_face",
+      "kind": "r19_regression_migration",
+      "title": "head_face",
+      "implementation_required": "head_face",
+      "observable_acceptance": {
+        "required_current_witness": "head_face",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/0"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "head_face"
+    },
+    {
+      "id": "R19-PART-cranial_volume",
+      "kind": "r19_regression_migration",
+      "title": "cranial_volume",
+      "implementation_required": "cranial_volume",
+      "observable_acceptance": {
+        "required_current_witness": "cranial_volume",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/1"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "cranial_volume"
+    },
+    {
+      "id": "R19-PART-left_ear",
+      "kind": "r19_regression_migration",
+      "title": "left_ear",
+      "implementation_required": "left_ear",
+      "observable_acceptance": {
+        "required_current_witness": "left_ear",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/2"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "left_ear"
+    },
+    {
+      "id": "R19-PART-right_ear",
+      "kind": "r19_regression_migration",
+      "title": "right_ear",
+      "implementation_required": "right_ear",
+      "observable_acceptance": {
+        "required_current_witness": "right_ear",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/3"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "right_ear"
+    },
+    {
+      "id": "R19-PART-eyelids",
+      "kind": "r19_regression_migration",
+      "title": "eyelids",
+      "implementation_required": "eyelids",
+      "observable_acceptance": {
+        "required_current_witness": "eyelids",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/4"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "eyelids"
+    },
+    {
+      "id": "R19-PART-eyes",
+      "kind": "r19_regression_migration",
+      "title": "eyes",
+      "implementation_required": "eyes",
+      "observable_acceptance": {
+        "required_current_witness": "eyes",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/5"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "eyes"
+    },
+    {
+      "id": "R19-PART-nose_nostrils",
+      "kind": "r19_regression_migration",
+      "title": "nose_nostrils",
+      "implementation_required": "nose_nostrils",
+      "observable_acceptance": {
+        "required_current_witness": "nose_nostrils",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/6"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "nose_nostrils"
+    },
+    {
+      "id": "R19-PART-lips",
+      "kind": "r19_regression_migration",
+      "title": "lips",
+      "implementation_required": "lips",
+      "observable_acceptance": {
+        "required_current_witness": "lips",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/7"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "lips"
+    },
+    {
+      "id": "R19-PART-hair_volume_and_strands",
+      "kind": "r19_regression_migration",
+      "title": "hair_volume_and_strands",
+      "implementation_required": "hair_volume_and_strands",
+      "observable_acceptance": {
+        "required_current_witness": "hair_volume_and_strands",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/8"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "hair_volume_and_strands"
+    },
+    {
+      "id": "R19-PART-connected_anatomical_neck",
+      "kind": "r19_regression_migration",
+      "title": "connected_anatomical_neck",
+      "implementation_required": "connected_anatomical_neck",
+      "observable_acceptance": {
+        "required_current_witness": "connected_anatomical_neck",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/9"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "connected_anatomical_neck"
+    },
+    {
+      "id": "R19-PART-upper_chest",
+      "kind": "r19_regression_migration",
+      "title": "upper_chest",
+      "implementation_required": "upper_chest",
+      "observable_acceptance": {
+        "required_current_witness": "upper_chest",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/10"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "upper_chest"
+    },
+    {
+      "id": "R19-PART-jacket_collar",
+      "kind": "r19_regression_migration",
+      "title": "jacket_collar",
+      "implementation_required": "jacket_collar",
+      "observable_acceptance": {
+        "required_current_witness": "jacket_collar",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/11"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "jacket_collar"
+    },
+    {
+      "id": "R19-PART-jacket_shoulders",
+      "kind": "r19_regression_migration",
+      "title": "jacket_shoulders",
+      "implementation_required": "jacket_shoulders",
+      "observable_acceptance": {
+        "required_current_witness": "jacket_shoulders",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/12"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "jacket_shoulders"
+    },
+    {
+      "id": "R19-PART-shirt",
+      "kind": "r19_regression_migration",
+      "title": "shirt",
+      "implementation_required": "shirt",
+      "observable_acceptance": {
+        "required_current_witness": "shirt",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_parts/13"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "shirt"
+    },
+    {
+      "id": "R19-VIEW-front",
+      "kind": "r19_regression_migration",
+      "title": "front",
+      "implementation_required": "front",
+      "observable_acceptance": {
+        "required_current_witness": "front",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_native_views/0"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "front"
+    },
+    {
+      "id": "R19-VIEW-profile",
+      "kind": "r19_regression_migration",
+      "title": "profile",
+      "implementation_required": "profile",
+      "observable_acceptance": {
+        "required_current_witness": "profile",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_native_views/1"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "profile"
+    },
+    {
+      "id": "R19-VIEW-back",
+      "kind": "r19_regression_migration",
+      "title": "back",
+      "implementation_required": "back",
+      "observable_acceptance": {
+        "required_current_witness": "back",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_native_views/2"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "back"
+    },
+    {
+      "id": "R19-VIEW-elevated",
+      "kind": "r19_regression_migration",
+      "title": "elevated",
+      "implementation_required": "elevated",
+      "observable_acceptance": {
+        "required_current_witness": "elevated",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_native_views/3"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "elevated"
+    },
+    {
+      "id": "R19-VIEW-three_quarter",
+      "kind": "r19_regression_migration",
+      "title": "three_quarter",
+      "implementation_required": "three_quarter",
+      "observable_acceptance": {
+        "required_current_witness": "three_quarter",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_native_views/4"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "three_quarter"
+    },
+    {
+      "id": "R19-VIEW-bust",
+      "kind": "r19_regression_migration",
+      "title": "bust",
+      "implementation_required": "bust",
+      "observable_acceptance": {
+        "required_current_witness": "bust",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_native_views/5"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "bust"
+    },
+    {
+      "id": "R19-VIEW-opposite_profile",
+      "kind": "r19_regression_migration",
+      "title": "opposite_profile",
+      "implementation_required": "opposite_profile",
+      "observable_acceptance": {
+        "required_current_witness": "opposite_profile",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/required_native_views/6"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "opposite_profile"
+    },
+    {
+      "id": "R19-CHECK-01",
+      "kind": "r19_regression_migration",
+      "title": "same camera before/after reference overlay",
+      "implementation_required": "same camera before/after reference overlay",
+      "observable_acceptance": {
+        "required_current_witness": "same camera before/after reference overlay",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/checks/0"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "same camera before/after reference overlay"
+    },
+    {
+      "id": "R19-CHECK-02",
+      "kind": "r19_regression_migration",
+      "title": "front/profile proportion and silhouette",
+      "implementation_required": "front/profile proportion and silhouette",
+      "observable_acceptance": {
+        "required_current_witness": "front/profile proportion and silhouette",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/checks/1"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "front/profile proportion and silhouette"
+    },
+    {
+      "id": "R19-CHECK-03",
+      "kind": "r19_regression_migration",
+      "title": "clay actual volume",
+      "implementation_required": "clay actual volume",
+      "observable_acceptance": {
+        "required_current_witness": "clay actual volume",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/checks/2"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "clay actual volume"
+    },
+    {
+      "id": "R19-CHECK-04",
+      "kind": "r19_regression_migration",
+      "title": "required part visibility",
+      "implementation_required": "required part visibility",
+      "observable_acceptance": {
+        "required_current_witness": "required part visibility",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/checks/3"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "required part visibility"
+    },
+    {
+      "id": "R19-CHECK-05",
+      "kind": "r19_regression_migration",
+      "title": "eye rim contact",
+      "implementation_required": "eye rim contact",
+      "observable_acceptance": {
+        "required_current_witness": "eye rim contact",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/checks/4"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "eye rim contact"
+    },
+    {
+      "id": "R19-CHECK-06",
+      "kind": "r19_regression_migration",
+      "title": "finite geometry and mesh validity",
+      "implementation_required": "finite geometry and mesh validity",
+      "observable_acceptance": {
+        "required_current_witness": "finite geometry and mesh validity",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/checks/5"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "finite geometry and mesh validity"
+    },
+    {
+      "id": "R19-CHECK-07",
+      "kind": "r19_regression_migration",
+      "title": "export roundtrip independent reader",
+      "implementation_required": "export roundtrip independent reader",
+      "observable_acceptance": {
+        "required_current_witness": "export roundtrip independent reader",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/checks/6"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "export roundtrip independent reader"
+    },
+    {
+      "id": "R19-CHECK-08",
+      "kind": "r19_regression_migration",
+      "title": "media decode",
+      "implementation_required": "media decode",
+      "observable_acceptance": {
+        "required_current_witness": "media decode",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/checks/7"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "media decode"
+    },
+    {
+      "id": "R19-CHECK-09",
+      "kind": "r19_regression_migration",
+      "title": "package relocate open",
+      "implementation_required": "package relocate open",
+      "observable_acceptance": {
+        "required_current_witness": "package relocate open",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/checks/8"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "package relocate open"
+    },
+    {
+      "id": "R19-CHECK-10",
+      "kind": "r19_regression_migration",
+      "title": "Actual native review of both ear attachments in profile and opposite-profile views after the cap rim repair",
+      "implementation_required": "Actual native review of both ear attachments in profile and opposite-profile views after the cap rim repair",
+      "observable_acceptance": {
+        "required_current_witness": "Actual native review of both ear attachments in profile and opposite-profile views after the cap rim repair",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/checks/9"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "Actual native review of both ear attachments in profile and opposite-profile views after the cap rim repair"
+    },
+    {
+      "id": "R19-DELIVERABLE-01",
+      "kind": "r19_regression_migration",
+      "title": "editable Imaginery Studio project and generators",
+      "implementation_required": "editable Imaginery Studio project and generators",
+      "observable_acceptance": {
+        "required_current_witness": "editable Imaginery Studio project and generators",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/deliverables/0"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "editable Imaginery Studio project and generators"
+    },
+    {
+      "id": "R19-DELIVERABLE-02",
+      "kind": "r19_regression_migration",
+      "title": "GLB model with textures",
+      "implementation_required": "GLB model with textures",
+      "observable_acceptance": {
+        "required_current_witness": "GLB model with textures",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/deliverables/1"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "GLB model with textures"
+    },
+    {
+      "id": "R19-DELIVERABLE-03",
+      "kind": "r19_regression_migration",
+      "title": "native rendered front, profile, opposite profile, back, elevated, three-quarter and full-bust views",
+      "implementation_required": "native rendered front, profile, opposite profile, back, elevated, three-quarter and full-bust views",
+      "observable_acceptance": {
+        "required_current_witness": "native rendered front, profile, opposite profile, back, elevated, three-quarter and full-bust views",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/deliverables/2"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "native rendered front, profile, opposite profile, back, elevated, three-quarter and full-bust views"
+    },
+    {
+      "id": "R19-DELIVERABLE-04",
+      "kind": "r19_regression_migration",
+      "title": "actual workflow recording with declared coverage",
+      "implementation_required": "actual workflow recording with declared coverage",
+      "observable_acceptance": {
+        "required_current_witness": "actual workflow recording with declared coverage",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/deliverables/3"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "actual workflow recording with declared coverage"
+    },
+    {
+      "id": "R19-DELIVERABLE-05",
+      "kind": "r19_regression_migration",
+      "title": "turntable video",
+      "implementation_required": "turntable video",
+      "observable_acceptance": {
+        "required_current_witness": "turntable video",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/deliverables/4"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "turntable video"
+    },
+    {
+      "id": "R19-PRIORITY-01",
+      "kind": "r19_regression_migration",
+      "title": "frontal and profile likeness",
+      "implementation_required": "frontal and profile likeness",
+      "observable_acceptance": {
+        "required_current_witness": "frontal and profile likeness",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/priority_fixes/0"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "frontal and profile likeness"
+    },
+    {
+      "id": "R19-PRIORITY-02",
+      "kind": "r19_regression_migration",
+      "title": "mouth and chin projection",
+      "implementation_required": "mouth and chin projection",
+      "observable_acceptance": {
+        "required_current_witness": "mouth and chin projection",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/priority_fixes/1"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "mouth and chin projection"
+    },
+    {
+      "id": "R19-PRIORITY-03",
+      "kind": "r19_regression_migration",
+      "title": "neck/jaw transition",
+      "implementation_required": "neck/jaw transition",
+      "observable_acceptance": {
+        "required_current_witness": "neck/jaw transition",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/priority_fixes/2"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "neck/jaw transition"
+    },
+    {
+      "id": "R19-PRIORITY-04",
+      "kind": "r19_regression_migration",
+      "title": "jacket and collar completeness",
+      "implementation_required": "jacket and collar completeness",
+      "observable_acceptance": {
+        "required_current_witness": "jacket and collar completeness",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/priority_fixes/3"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "jacket and collar completeness"
+    },
+    {
+      "id": "R19-PRIORITY-05",
+      "kind": "r19_regression_migration",
+      "title": "eye placement and eyelid contact",
+      "implementation_required": "eye placement and eyelid contact",
+      "observable_acceptance": {
+        "required_current_witness": "eye placement and eyelid contact",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/priority_fixes/4"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "eye placement and eyelid contact"
+    },
+    {
+      "id": "R19-PRIORITY-06",
+      "kind": "r19_regression_migration",
+      "title": "hair outline and direction",
+      "implementation_required": "hair outline and direction",
+      "observable_acceptance": {
+        "required_current_witness": "hair outline and direction",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/priority_fixes/5"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "hair outline and direction"
+    },
+    {
+      "id": "R19-CONTRACT-goal",
+      "kind": "r19_regression_migration",
+      "title": "Rebuild the referenced man as editable real 3D head, hair, ears, eyes, anatomical neck, upper shoulders and jacket; use Imaginery Studio and record actual workflow.",
+      "implementation_required": "Rebuild the referenced man as editable real 3D head, hair, ears, eyes, anatomical neck, upper shoulders and jacket; use Imaginery Studio and record actual workflow.",
+      "observable_acceptance": {
+        "required_current_witness": "Rebuild the referenced man as editable real 3D head, hair, ears, eyes, anatomical neck, upper shoulders and jacket; use Imaginery Studio and record actual workflow.",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/goal"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "Rebuild the referenced man as editable real 3D head, hair, ears, eyes, anatomical neck, upper shoulders and jacket; use Imaginery Studio and record actual workflow."
+    },
+    {
+      "id": "R19-CONTRACT-scale_assumption",
+      "kind": "r19_regression_migration",
+      "title": "64 mm inter-pupillary distance, reference cameras inferred; not a calibrated scan",
+      "implementation_required": "64 mm inter-pupillary distance, reference cameras inferred; not a calibrated scan",
+      "observable_acceptance": {
+        "required_current_witness": "64 mm inter-pupillary distance, reference cameras inferred; not a calibrated scan",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/scale_assumption"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "64 mm inter-pupillary distance, reference cameras inferred; not a calibrated scan"
+    },
+    {
+      "id": "R19-CONTRACT-coordinates",
+      "kind": "r19_regression_migration",
+      "title": "metres; X image-right, Y backward, Z up; pupil z about 0.155",
+      "implementation_required": "metres; X image-right, Y backward, Z up; pupil z about 0.155",
+      "observable_acceptance": {
+        "required_current_witness": "metres; X image-right, Y backward, Z up; pupil z about 0.155",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/coordinates"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "metres; X image-right, Y backward, Z up; pupil z about 0.155"
+    },
+    {
+      "id": "R19-CONTRACT-completion",
+      "kind": "r19_regression_migration",
+      "title": "Do not mark visual requirements passed merely because a render or export completed.",
+      "implementation_required": "Do not mark visual requirements passed merely because a render or export completed.",
+      "observable_acceptance": {
+        "required_current_witness": "Do not mark visual requirements passed merely because a render or export completed.",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/completion"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "Do not mark visual requirements passed merely because a render or export completed."
+    },
+    {
+      "id": "R19-CONTRACT-likeness_scope",
+      "kind": "r19_regression_migration",
+      "title": "Reference-guided RGB reconstruction with inferred cameras and 64 mm IPD scale assumption. Hair grouping/nape and garment construction/wear residuals are documented. No photo-exact result or whole-face likeness score is claimed.",
+      "implementation_required": "Reference-guided RGB reconstruction with inferred cameras and 64 mm IPD scale assumption. Hair grouping/nape and garment construction/wear residuals are documented. No photo-exact result or whole-face likeness score is claimed.",
+      "observable_acceptance": {
+        "required_current_witness": "Reference-guided RGB reconstruction with inferred cameras and 64 mm IPD scale assumption. Hair grouping/nape and garment construction/wear residuals are documented. No photo-exact result or whole-face likeness score is claimed.",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/likeness_scope"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "Reference-guided RGB reconstruction with inferred cameras and 64 mm IPD scale assumption. Hair grouping/nape and garment construction/wear residuals are documented. No photo-exact result or whole-face likeness score is claimed."
+    },
+    {
+      "id": "R19-CONTRACT-view_scope_change",
+      "kind": "r19_regression_migration",
+      "title": "Opposite-profile view is mandatory after the concrete R16 ear-cap artifact. The original six views remain required; their historical passes do not satisfy the seventh gate.",
+      "implementation_required": "Opposite-profile view is mandatory after the concrete R16 ear-cap artifact. The original six views remain required; their historical passes do not satisfy the seventh gate.",
+      "observable_acceptance": {
+        "required_current_witness": "Opposite-profile view is mandatory after the concrete R16 ear-cap artifact. The original six views remain required; their historical passes do not satisfy the seventh gate.",
+        "historical_acceptance_is_not_current_proof": true
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/evidence/task_contract.json",
+        "sha256": "eabf736f265b70e223453f5b0dd56f485f752fbf0ac67b72576a777426981f62",
+        "pointer": "/view_scope_change"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": "Opposite-profile view is mandatory after the concrete R16 ear-cap artifact. The original six views remain required; their historical passes do not satisfy the seventh gate."
+    },
+    {
+      "id": "REUSE-assemble_portrait",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script assemble_portrait.py",
+      "implementation_required": "Disposition and current proof for historical script assemble_portrait.py",
+      "observable_acceptance": {
+        "source_category": "scene_adapter_after_generalization",
+        "case_specific_assumptions": "portrait_spec paths and 19-part scene selection",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "6cbc8fa98c8338574df4d49b7cabfa0aac0d36ff69f87b4b34bf4e6169984145",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/0"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "assemble_portrait.py",
+        "relative_path": "src/assemble_portrait.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/assemble_portrait.py",
+        "bytes": 2511,
+        "sha256": "6cbc8fa98c8338574df4d49b7cabfa0aac0d36ff69f87b4b34bf4e6169984145",
+        "module_docstring": "Assemble task assets using Studio's existing public scene format.\n\nNo engine source is modified. Preserve native dielectric response in exports\nby representing Disney's specular slider as its equivalent supported IOR.",
+        "imports": [
+          "argparse",
+          "copy",
+          "json",
+          "math",
+          "pathlib"
+        ],
+        "functions": [
+          "main"
+        ],
+        "category": "scene_adapter_after_generalization",
+        "extractable_mechanism": "typed asset assembly and native material parameter mapping",
+        "case_specific_assumptions": "portrait_spec paths and 19-part scene selection",
+        "proposed_normal_route_hook": "transactional scene Builder after resolved dependency validation",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-bake_skin_eyes",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script bake_skin_eyes.py",
+      "implementation_required": "Disposition and current proof for historical script bake_skin_eyes.py",
+      "observable_acceptance": {
+        "source_category": "domain_provider_after_parameterization",
+        "case_specific_assumptions": "fixed portrait cameras, skin/eye regions and garment rejection masks",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "0a9301c6a624242c1b4fade0eca4796b103108d7e5958cbf9c33e4573a882a85",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/1"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "bake_skin_eyes.py",
+        "relative_path": "src/bake_skin_eyes.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/bake_skin_eyes.py",
+        "bytes": 19580,
+        "sha256": "0a9301c6a624242c1b4fade0eca4796b103108d7e5958cbf9c33e4573a882a85",
+        "module_docstring": "Bake supplied-view appearance onto the fitted anatomical mesh and build eyes.\n\nUses explicit 3D surface normals and UV geometry. This is texture projection\nonto an independently fitted mesh, not a background plate or depth billboard.",
+        "imports": [
+          "PIL",
+          "argparse",
+          "hashlib",
+          "io",
+          "json",
+          "numpy",
+          "pathlib",
+          "scipy.ndimage",
+          "time",
+          "xatlas"
+        ],
+        "functions": [
+          "normalize",
+          "mesh_normals",
+          "load_photo",
+          "sample",
+          "project_colors",
+          "raster_geometry",
+          "pad_map",
+          "bake",
+          "sphere",
+          "iris_texture",
+          "sclera_texture",
+          "eyes"
+        ],
+        "category": "domain_provider_after_parameterization",
+        "extractable_mechanism": "UV creation on current mesh, view-weighted texture projection, atlas closure",
+        "case_specific_assumptions": "fixed portrait cameras, skin/eye regions and garment rejection masks",
+        "proposed_normal_route_hook": "material derivation job keyed by mesh topology, mapping and reference identity",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-build_facial_hair",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script build_facial_hair.py",
+      "implementation_required": "Disposition and current proof for historical script build_facial_hair.py",
+      "observable_acceptance": {
+        "source_category": "domain_provider_after_parameterization",
+        "case_specific_assumptions": "face-specific density zones, stubble and eyebrow dimensions",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "4a09f8f73394461dc00fe9520e77e21c5249696c64ba6aa1428acad40dc4636a",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/2"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "build_facial_hair.py",
+        "relative_path": "src/build_facial_hair.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/build_facial_hair.py",
+        "bytes": 5682,
+        "sha256": "4a09f8f73394461dc00fe9520e77e21c5249696c64ba6aa1428acad40dc4636a",
+        "module_docstring": "Short geometric stubble and brows grown on the fitted anatomical surface.\n\nThe source photograph controls density only. Every delivered fibre has 3D\ngeometry and its root is barycentrically attached to this exact head revision.",
+        "imports": [
+          "PIL",
+          "argparse",
+          "hashlib",
+          "json",
+          "numpy",
+          "pathlib",
+          "scipy.ndimage"
+        ],
+        "functions": [
+          "unit",
+          "surface",
+          "regions",
+          "fibres",
+          "main",
+          "linear"
+        ],
+        "category": "domain_provider_after_parameterization",
+        "extractable_mechanism": "barycentric root binding and actual strand geometry",
+        "case_specific_assumptions": "face-specific density zones, stubble and eyebrow dimensions",
+        "proposed_normal_route_hook": "surface-attached grooming provider with attachment invalidation",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-build_garment",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script build_garment.py",
+      "implementation_required": "Disposition and current proof for historical script build_garment.py",
+      "observable_acceptance": {
+        "source_category": "domain_provider_after_parameterization",
+        "case_specific_assumptions": "one jacket silhouette and 64 mm IPD scale assumption",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "a8e675269b72ff0d1ea71bde6d73f37714c62842ed20a9bd67c70e7ea8e27bc9",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/3"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "build_garment.py",
+        "relative_path": "src/build_garment.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/build_garment.py",
+        "bytes": 14498,
+        "sha256": "a8e675269b72ff0d1ea71bde6d73f37714c62842ed20a9bd67c70e7ea8e27bc9",
+        "module_docstring": "Reference-proportioned leather-jacket bust, rolled collar and seam geometry.\n\nAll dimensions are metres, X photo-right, -Y forward, Z up. Meshes are\nauthored for the portrait's 64 mm assumed interpupillary distance.",
+        "imports": [
+          "PIL",
+          "json",
+          "numpy",
+          "pathlib",
+          "scipy.interpolate",
+          "scipy.ndimage",
+          "trimesh"
+        ],
+        "functions": [
+          "normalize",
+          "normals",
+          "save",
+          "grids",
+          "tube",
+          "merge",
+          "thicken",
+          "collar_profile_top",
+          "jacket_surface",
+          "collar_surface",
+          "texture_maps",
+          "main"
+        ],
+        "category": "domain_provider_after_parameterization",
+        "extractable_mechanism": "lofted/thickened panels, rolled edges, tubes and seam geometry",
+        "case_specific_assumptions": "one jacket silhouette and 64 mm IPD scale assumption",
+        "proposed_normal_route_hook": "garment provider driven by body/reference parameters and assembly contracts",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-build_hair_refit",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script build_hair_refit.py",
+      "implementation_required": "Disposition and current proof for historical script build_hair_refit.py",
+      "observable_acceptance": {
+        "source_category": "domain_provider_after_parameterization",
+        "case_specific_assumptions": "prior portrait strand topology, photo masks and forelock shape",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "9e8d5b7a82f231d474304429117ade3ae2495bcb51142f325b4e5d5d5358ce23",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/4"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "build_hair_refit.py",
+        "relative_path": "src/build_hair_refit.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/build_hair_refit.py",
+        "bytes": 21471,
+        "sha256": "9e8d5b7a82f231d474304429117ade3ae2495bcb51142f325b4e5d5d5358ce23",
+        "module_docstring": "Refit true strand geometry and a UV underlayer to the supplied photographs.\n\nNo image planes are generated. Every delivered surface is editable geometry.\nThe old swept strand topology is retained; volume is refit from photo outlines.",
+        "imports": [
+          "PIL",
+          "argparse",
+          "hashlib",
+          "json",
+          "math",
+          "numpy",
+          "pathlib",
+          "scipy.interpolate",
+          "scipy.ndimage",
+          "scipy.spatial"
+        ],
+        "functions": [
+          "normalized",
+          "image_array",
+          "polygon_mask",
+          "measured_front_width",
+          "old_bounds",
+          "masks",
+          "forelock_strands",
+          "auricle_clearance",
+          "smooth_ear_edge",
+          "recompute_normals",
+          "bake_cap_texture",
+          "cap_with_uv",
+          "linear",
+          "main",
+          "__init__",
+          "__call__",
+          "normals",
+          "__init__",
+          "correct"
+        ],
+        "category": "domain_provider_after_parameterization",
+        "extractable_mechanism": "surface/contact-aware strand fitting and UV underlayer",
+        "case_specific_assumptions": "prior portrait strand topology, photo masks and forelock shape",
+        "proposed_normal_route_hook": "groom provider with shared scalp identity and view coverage checks",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-check_final_source",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script check_final_source.py",
+      "implementation_required": "Disposition and current proof for historical script check_final_source.py",
+      "observable_acceptance": {
+        "source_category": "reusable_gate_after_extraction",
+        "case_specific_assumptions": "seven portrait view names, head/hair snapshots and accepted ROI receipts",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "7016735a81d662e66c46cfb6967ce54ecbc7bec029f1b3e443fb18fdc05ae127",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/5"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "check_final_source.py",
+        "relative_path": "src/check_final_source.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/check_final_source.py",
+        "bytes": 39893,
+        "sha256": "7016735a81d662e66c46cfb6967ce54ecbc7bec029f1b3e443fb18fdc05ae127",
+        "module_docstring": "Read-only identity/route check for the frozen scene and seven native views.\n\nThis is not a likeness scorer and does not declare media/package completion.\nIt imports no Imaginery implementation. Scene/asset checks use retained receipts\nand independent hashes; the companion validator owns raw PLY decoding.",
+        "imports": [
+          "PIL",
+          "__future__",
+          "argparse",
+          "copy",
+          "datetime",
+          "hashlib",
+          "json",
+          "math",
+          "numpy",
+          "pathlib",
+          "scipy.spatial",
+          "sys",
+          "validate_export"
+        ],
+        "functions": [
+          "sha",
+          "read",
+          "digest",
+          "scene_content",
+          "resolve",
+          "mesh_npz",
+          "array_sha",
+          "immutable_head_by_hash",
+          "normalized_material",
+          "matching_contact_receipts",
+          "strict_atlas_reuse",
+          "verify_contact_scope",
+          "hair_manifest_from_spec",
+          "run",
+          "main",
+          "check",
+          "file_record"
+        ],
+        "category": "reusable_gate_after_extraction",
+        "extractable_mechanism": "content identity, source/view/asset/implementation coherence and UV reuse evidence",
+        "case_specific_assumptions": "seven portrait view names, head/hair snapshots and accepted ROI receipts",
+        "proposed_normal_route_hook": "acceptance engine criterion-specific freshness checks",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-check_light_framing",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script check_light_framing.py",
+      "implementation_required": "Disposition and current proof for historical script check_light_framing.py",
+      "observable_acceptance": {
+        "source_category": "reusable_geometry_check_after_parameterization",
+        "case_specific_assumptions": "task light sizes and orbit camera path",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "d20f4e308fcec420b8f07141f134a58e5b1b868caa1de0e68f53feaec89496b4",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/6"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "check_light_framing.py",
+        "relative_path": "src/check_light_framing.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/check_light_framing.py",
+        "bytes": 2998,
+        "sha256": "d20f4e308fcec420b8f07141f134a58e5b1b868caa1de0e68f53feaec89496b4",
+        "module_docstring": "Check real area-light rectangles against the complete orbit camera frusta.",
+        "imports": [
+          "json",
+          "math",
+          "numpy",
+          "pathlib"
+        ],
+        "functions": [
+          "clip",
+          "corners",
+          "check"
+        ],
+        "category": "reusable_geometry_check_after_parameterization",
+        "extractable_mechanism": "area-light rectangle intersection with camera frusta along orbit",
+        "case_specific_assumptions": "task light sizes and orbit camera path",
+        "proposed_normal_route_hook": "camera/path preflight for visible emitters when the shot intent excludes them",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-fit_head",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script fit_head.py",
+      "implementation_required": "Disposition and current proof for historical script fit_head.py",
+      "observable_acceptance": {
+        "source_category": "domain_provider_after_parameterization",
+        "case_specific_assumptions": "MakeHuman topology, correspondence maps, handcrafted face anchors, 64 mm assumption",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "33b372d792e8d7552a32727c3a72e07aa4e2e926d28b21a0bb4b0aefe7838523",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/7"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "fit_head.py",
+        "relative_path": "src/fit_head.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/fit_head.py",
+        "bytes": 36138,
+        "sha256": "33b372d792e8d7552a32727c3a72e07aa4e2e926d28b21a0bb4b0aefe7838523",
+        "module_docstring": "Fit a CC0 anatomical head/neck template to the supplied front/profile.\n\nNo image-generated or target-model geometry is used.  Input template and morphs\nare MakeHuman CC0; the landmark-to-template index map is MIT HumanForge data.\nCoordinates: metres, X image right, Y rear, Z up.  The source cameras are not\ncalibrated, so the 64 mm pupil spacing and orthographic maps are assumptions.",
+        "imports": [
+          "PIL",
+          "hashlib",
+          "json",
+          "numpy",
+          "pathlib",
+          "re",
+          "scipy",
+          "scipy.interpolate",
+          "scipy.ndimage",
+          "scipy.sparse.linalg",
+          "scipy.spatial",
+          "trimesh"
+        ],
+        "functions": [
+          "load_obj",
+          "morph",
+          "triangles",
+          "laplacian",
+          "solve_displacement",
+          "catmull_clark",
+          "shape_and_open_eyes",
+          "fit_eyelid_contact",
+          "fit_observed_eyelid_contours",
+          "exterior_skin_faces",
+          "guard_periocular_skin",
+          "contain_hidden_chest",
+          "close_relaxed_lips",
+          "submental_outline",
+          "fit_submental_silhouette",
+          "apply_submental_fit",
+          "main",
+          "arc_sample",
+          "curve",
+          "sdf"
+        ],
+        "category": "domain_provider_after_parameterization",
+        "extractable_mechanism": "regularized landmark/profile fitting, topology-preserving refinement and visible-boundary checks",
+        "case_specific_assumptions": "MakeHuman topology, correspondence maps, handcrafted face anchors, 64 mm assumption",
+        "proposed_normal_route_hook": "optional human-head fitting provider; general reference-fit workflow supplies constraints",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers.",
+        "data_license_lineage": [
+          "MakeHuman geometry/morph assets: CC0 at commit a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+          "HumanForge correspondence data: MIT",
+          "FaceFit MPFB calibration data: GPL-3.0 notice retained with that data; do not relabel as CC0/MIT",
+          "User photos retain their original status; the task does not relicense them."
+        ]
+      }
+    },
+    {
+      "id": "REUSE-glb_consumer_review",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script glb_consumer_review.py",
+      "implementation_required": "Disposition and current proof for historical script glb_consumer_review.py",
+      "observable_acceptance": {
+        "source_category": "independent_consumer_adapter",
+        "case_specific_assumptions": "portrait camera/material interpretation and Blender render setup",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "3070d772aa57afbcc9bc4f578c4a643bea0e80b86be24b7a9ba350bb6ba9aaae",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/8"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "glb_consumer_review.py",
+        "relative_path": "src/glb_consumer_review.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/glb_consumer_review.py",
+        "bytes": 10827,
+        "sha256": "3070d772aa57afbcc9bc4f578c4a643bea0e80b86be24b7a9ba350bb6ba9aaae",
+        "module_docstring": "Read-only Blender consumer QA of the actual Studio-exported GLB.\n\nThis is not a Studio production render and does not alter the input artifact.\nRun Blender in background with --python this_file.py -- --phase prepare/render.",
+        "imports": [
+          "argparse",
+          "bpy",
+          "hashlib",
+          "json",
+          "math",
+          "mathutils",
+          "numpy",
+          "pathlib",
+          "sys",
+          "time"
+        ],
+        "functions": [
+          "sha",
+          "digest",
+          "dump",
+          "main",
+          "convert"
+        ],
+        "category": "independent_consumer_adapter",
+        "extractable_mechanism": "import actual GLB in independent consumer and compare scene structure/render",
+        "case_specific_assumptions": "portrait camera/material interpretation and Blender render setup",
+        "proposed_normal_route_hook": "target-format qualification job distinct from native render",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-package_deliverable",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script package_deliverable.py",
+      "implementation_required": "Disposition and current proof for historical script package_deliverable.py",
+      "observable_acceptance": {
+        "source_category": "reusable_packaging_mechanism_after_extraction",
+        "case_specific_assumptions": "portrait snapshot dependency closure, fixed script/source selection",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "c4251f6552b9fff83f057dd2a0368a5cc336a740187de9ee6b796ec5590b4801",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/9"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "package_deliverable.py",
+        "relative_path": "src/package_deliverable.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/package_deliverable.py",
+        "bytes": 47780,
+        "sha256": "c4251f6552b9fff83f057dd2a0368a5cc336a740187de9ee6b796ec5590b4801",
+        "module_docstring": "Package a frozen portrait without changing the working project.\n\nRun only after native visual acceptance. The expected source digest is required.\nThe retained project source stays byte-for-byte identical; authoring specs and\nmanifests get relative paths in the delivery copy. Historical absolute paths in\nreceipts remain provenance, never the way the delivered project loads assets.",
+        "imports": [
+          "__future__",
+          "argparse",
+          "ast",
+          "hashlib",
+          "json",
+          "math",
+          "os",
+          "pathlib",
+          "shutil",
+          "subprocess",
+          "sys",
+          "tempfile",
+          "zipfile"
+        ],
+        "functions": [
+          "sha",
+          "digest",
+          "dump",
+          "assets",
+          "head_snapshot",
+          "resolved_meshes",
+          "normalized_material",
+          "hair_manifest",
+          "relative_json",
+          "archive_stage",
+          "main",
+          "copy_file",
+          "copy_tree",
+          "copy_bound_input",
+          "copy_v09_input"
+        ],
+        "category": "reusable_packaging_mechanism_after_extraction",
+        "extractable_mechanism": "two-phase relocation validation then immutable archive manifest/CRC",
+        "case_specific_assumptions": "portrait snapshot dependency closure, fixed script/source selection",
+        "proposed_normal_route_hook": "package compiler over typed dependency graph and rebuild contract",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-record_r19_visual_acceptance",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script record_r19_visual_acceptance.py",
+      "implementation_required": "Disposition and current proof for historical script record_r19_visual_acceptance.py",
+      "observable_acceptance": {
+        "source_category": "recorded_observations_not_evaluator",
+        "case_specific_assumptions": "hardcoded visual observations and R19 acceptance decisions",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "b63feaba3e237d50c208412c1ce52e7d2e9f26c558e1f553e808d69769a81a4c",
+        "historical_output_is_not_general_producer_qualification": true,
+        "negative": "Historical recorded acceptance cannot generate PASS for a different artifact."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/10"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "record_r19_visual_acceptance.py",
+        "relative_path": "src/record_r19_visual_acceptance.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/record_r19_visual_acceptance.py",
+        "bytes": 27115,
+        "sha256": "b63feaba3e237d50c208412c1ce52e7d2e9f26c558e1f553e808d69769a81a4c",
+        "module_docstring": "Record the independent review actually performed on the seven R19 native PNGs.\n\nThis script records manual observations. It does not infer visual acceptance from\nthe source checker, and it deliberately leaves media and package gates pending.",
+        "imports": [
+          "__future__",
+          "collections",
+          "copy",
+          "datetime",
+          "hashlib",
+          "json",
+          "pathlib"
+        ],
+        "functions": [
+          "read",
+          "sha",
+          "write"
+        ],
+        "category": "recorded_observations_not_evaluator",
+        "extractable_mechanism": "version-bound recording of a review already performed",
+        "case_specific_assumptions": "hardcoded visual observations and R19 acceptance decisions",
+        "proposed_normal_route_hook": "manual/visual review recorder only; never an automatic quality judge",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Records human/agent observations of real rendered PNGs. Running the script does not perform those observations anew.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-refine_eyelid_aperture_v08",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script refine_eyelid_aperture_v08.py",
+      "implementation_required": "Disposition and current proof for historical script refine_eyelid_aperture_v08.py",
+      "observable_acceptance": {
+        "source_category": "case_specific_repair_fixture",
+        "case_specific_assumptions": "exact V07 topology, eye indices and photo offsets",
+        "required_current_witness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "source_code_sha256": "e355861d1e9c554cae620c499855184e6db18b718dc3d873bd6f1b7c78a06b63",
+        "historical_output_is_not_general_producer_qualification": true,
+        "negative": "Exact old triangle counts, IDs, cameras or target answers remain fixture data, not a generalized production repair."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/11"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "refine_eyelid_aperture_v08.py",
+        "relative_path": "src/refine_eyelid_aperture_v08.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/refine_eyelid_aperture_v08.py",
+        "bytes": 11662,
+        "sha256": "e355861d1e9c554cae620c499855184e6db18b718dc3d873bd6f1b7c78a06b63",
+        "module_docstring": "V08: a single parameter correction to V07's photographed eye opening.\n\nThis intentionally preserves every non-periocular position and all topology\nfrom immutable V07. The parent owns eye materials, iris geometry, UVs and bake.",
+        "imports": [
+          "PIL",
+          "copy",
+          "datetime",
+          "drjit",
+          "hashlib",
+          "importlib.util",
+          "json",
+          "mitsuba",
+          "numpy",
+          "pathlib",
+          "scipy.ndimage",
+          "shutil",
+          "trimesh"
+        ],
+        "functions": [
+          "sha",
+          "eye_scope",
+          "semantic_aperture",
+          "main",
+          "mesh",
+          "visible"
+        ],
+        "category": "case_specific_repair_fixture",
+        "extractable_mechanism": "localized edit with unchanged-region checks and visible aperture measurement",
+        "case_specific_assumptions": "exact V07 topology, eye indices and photo offsets",
+        "proposed_normal_route_hook": "regression fixture for constrained local edits, not universal eyelid fix",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-refine_head_cap_contact_v10",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script refine_head_cap_contact_v10.py",
+      "implementation_required": "Disposition and current proof for historical script refine_head_cap_contact_v10.py",
+      "observable_acceptance": {
+        "source_category": "case_specific_repair_fixture",
+        "case_specific_assumptions": "V09 neck region and V06 hair-cap geometry",
+        "required_current_witness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "source_code_sha256": "e37b9a17f99a05c99ca4d2e2d964232f132fbc19e66956849d7108eb34332aa1",
+        "historical_output_is_not_general_producer_qualification": true,
+        "negative": "Exact old triangle counts, IDs, cameras or target answers remain fixture data, not a generalized production repair."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/12"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "refine_head_cap_contact_v10.py",
+        "relative_path": "src/refine_head_cap_contact_v10.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/refine_head_cap_contact_v10.py",
+        "bytes": 5724,
+        "sha256": "e37b9a17f99a05c99ca4d2e2d964232f132fbc19e66956849d7108eb34332aa1",
+        "module_docstring": "Keep the fitted visible neck while returning hidden upper-neck skin below hair.\n\nThe V09 vertex-only cap guard missed triangle interiors. This local Y taper\nretains topology, UVs, X/Z, face, eyes and all measured lower-neck anchors.",
+        "imports": [
+          "datetime",
+          "drjit",
+          "hashlib",
+          "json",
+          "mitsuba",
+          "numpy",
+          "pathlib",
+          "repair_posterior_neck",
+          "shutil",
+          "trimesh"
+        ],
+        "functions": [
+          "sha",
+          "contact",
+          "main"
+        ],
+        "category": "case_specific_repair_fixture",
+        "extractable_mechanism": "test contact at triangle interiors and preserve measured anchors",
+        "case_specific_assumptions": "V09 neck region and V06 hair-cap geometry",
+        "proposed_normal_route_hook": "generic surface-contact evaluator plus task-specific deformation proposal",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-remove_cheek_strands_v09",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script remove_cheek_strands_v09.py",
+      "implementation_required": "Disposition and current proof for historical script remove_cheek_strands_v09.py",
+      "observable_acceptance": {
+        "source_category": "case_specific_repair_fixture",
+        "case_specific_assumptions": "two exact strand component IDs and 216 face removals",
+        "required_current_witness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "source_code_sha256": "3f79f5423963d6a819a4839283bbcd184e90600fd2f7bf03a32a3431938101dd",
+        "historical_output_is_not_general_producer_qualification": true,
+        "negative": "Exact old triangle counts, IDs, cameras or target answers remain fixture data, not a generalized production repair."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/13"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "remove_cheek_strands_v09.py",
+        "relative_path": "src/remove_cheek_strands_v09.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/remove_cheek_strands_v09.py",
+        "bytes": 18969,
+        "sha256": "3f79f5423963d6a819a4839283bbcd184e90600fd2f7bf03a32a3431938101dd",
+        "module_docstring": "Remove the two closed hair tubes exposed on the bare cheek in native R18.\n\nPreserves every stored vertex, normal and UV, all other strand triangles,\nthe complete V08 cap and the V07 nape. Checks the close native camera with\nall three strand groups and the cap against the exact immutable head.",
+        "imports": [
+          "argparse",
+          "copy",
+          "datetime",
+          "drjit",
+          "hashlib",
+          "json",
+          "mitsuba",
+          "numpy",
+          "os",
+          "pathlib",
+          "refine_head_cap_contact_v10",
+          "repair_posterior_neck",
+          "shutil",
+          "trimesh"
+        ],
+        "functions": [
+          "sha",
+          "relative",
+          "write_json",
+          "unit",
+          "basis",
+          "rays",
+          "projected_rect",
+          "rotated_camera",
+          "visible",
+          "visibility_review",
+          "main"
+        ],
+        "category": "case_specific_repair_fixture",
+        "extractable_mechanism": "visibility rays across camera arc and preserved-geometry proof",
+        "case_specific_assumptions": "two exact strand component IDs and 216 face removals",
+        "proposed_normal_route_hook": "regression for local surface editing and cross-view coverage; never automatic strand deletion rule",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-render_remaining_final_stills",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script render_remaining_final_stills.py",
+      "implementation_required": "Disposition and current proof for historical script render_remaining_final_stills.py",
+      "observable_acceptance": {
+        "source_category": "job_sequence_prototype",
+        "case_specific_assumptions": "six named portrait views and final source expectations",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "e48054c1c88f1195102139dfa9b16e5f565d1374a647b232f32424bf58fcb18c",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/14"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "render_remaining_final_stills.py",
+        "relative_path": "src/render_remaining_final_stills.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/render_remaining_final_stills.py",
+        "bytes": 3633,
+        "sha256": "e48054c1c88f1195102139dfa9b16e5f565d1374a647b232f32424bf58fcb18c",
+        "module_docstring": "Run the remaining native final views serially against a frozen candidate.",
+        "imports": [
+          "datetime",
+          "imaginery.store",
+          "json",
+          "pathlib",
+          "subprocess",
+          "sys",
+          "time"
+        ],
+        "functions": [
+          "main"
+        ],
+        "category": "job_sequence_prototype",
+        "extractable_mechanism": "serial native job execution against a frozen source",
+        "case_specific_assumptions": "six named portrait views and final source expectations",
+        "proposed_normal_route_hook": "shared job DAG after review coverage selects applicable views",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-render_turntable",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script render_turntable.py",
+      "implementation_required": "Disposition and current proof for historical script render_turntable.py",
+      "observable_acceptance": {
+        "source_category": "native_video_adapter_after_parameterization",
+        "case_specific_assumptions": "portrait orbit bounds, quality and output path",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "128e2ecfd2d4382fdb4cc2acc3ed57f5c0e2011d1c765cc8e06eb3d8b2c603d6",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/15"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "render_turntable.py",
+        "relative_path": "src/render_turntable.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/render_turntable.py",
+        "bytes": 3808,
+        "sha256": "128e2ecfd2d4382fdb4cc2acc3ed57f5c0e2011d1c765cc8e06eb3d8b2c603d6",
+        "module_docstring": "Native Imaginery Studio turntable with R2 temporal reconstruction.\n\nAll frames evaluate the real scene. No view synthesis or image interpolation.",
+        "imports": [
+          "argparse",
+          "copy",
+          "imaginery.renderer",
+          "imaginery.store",
+          "imaginery.video",
+          "json",
+          "math",
+          "os",
+          "pathlib",
+          "sys",
+          "time"
+        ],
+        "functions": [
+          "main",
+          "progress"
+        ],
+        "category": "native_video_adapter_after_parameterization",
+        "extractable_mechanism": "native R2 turntable, frozen source and all-real-frame rendering",
+        "case_specific_assumptions": "portrait orbit bounds, quality and output path",
+        "proposed_normal_route_hook": "native video job profile, not a substitute for work-session recording",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-repair_forelock",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script repair_forelock.py",
+      "implementation_required": "Disposition and current proof for historical script repair_forelock.py",
+      "observable_acceptance": {
+        "source_category": "case_specific_repair_fixture",
+        "case_specific_assumptions": "800 specific forelock fibres and one photographic curl",
+        "required_current_witness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "source_code_sha256": "fd4510cffe4008cf5f5a36974d685d479a578ab3748bd49bf743189f74f98dc3",
+        "historical_output_is_not_general_producer_qualification": true,
+        "negative": "Exact old triangle counts, IDs, cameras or target answers remain fixture data, not a generalized production repair."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/16"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "repair_forelock.py",
+        "relative_path": "src/repair_forelock.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/repair_forelock.py",
+        "bytes": 15287,
+        "sha256": "fd4510cffe4008cf5f5a36974d685d479a578ab3748bd49bf743189f74f98dc3",
+        "module_docstring": "Fit only the existing 800 forelock fibres to the observed descending curl.\n\nThe cap repaired in hair_v03 and every other fibre stay byte-for-byte intact.\nThe frontal curl supplies X/Z.  Actual V07 skin/cap rays supply foreground Y,\nwith the measured side photograph constraining its lower visible envelope.",
+        "imports": [
+          "PIL",
+          "copy",
+          "datetime",
+          "drjit",
+          "hashlib",
+          "json",
+          "mitsuba",
+          "numpy",
+          "pathlib",
+          "scipy.interpolate"
+        ],
+        "functions": [
+          "sha",
+          "unit",
+          "smooth",
+          "source_members",
+          "main",
+          "__init__",
+          "y"
+        ],
+        "category": "case_specific_repair_fixture",
+        "extractable_mechanism": "constrained local curve adjustment with skin/cap rays",
+        "case_specific_assumptions": "800 specific forelock fibres and one photographic curl",
+        "proposed_normal_route_hook": "generic groom edit/constraint test; keep artist-specific geometry external",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-repair_hair_rim",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script repair_hair_rim.py",
+      "implementation_required": "Disposition and current proof for historical script repair_hair_rim.py",
+      "observable_acceptance": {
+        "source_category": "case_specific_repair_fixture",
+        "case_specific_assumptions": "specific temple patch and old head/hair revision IDs",
+        "required_current_witness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "source_code_sha256": "c64426a19eb81210cbee6816b294d6e2b2cfba3d27217bf538e5751521fe65e7",
+        "historical_output_is_not_general_producer_qualification": true,
+        "negative": "Exact old triangle counts, IDs, cameras or target answers remain fixture data, not a generalized production repair."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/17"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "repair_hair_rim.py",
+        "relative_path": "src/repair_hair_rim.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/repair_hair_rim.py",
+        "bytes": 13814,
+        "sha256": "c64426a19eb81210cbee6816b294d6e2b2cfba3d27217bf538e5751521fe65e7",
+        "module_docstring": "Local scalp contact repair for the detached far-temple hair-cap flap.\n\nPreserves immutable anatomy, prior hair snapshots, all texture maps, the\nmaterial-only two-sided fix, and the existing four-part hair scene contract.\nOnly the exposed cap patch and roots of fibres originating in it are moved.",
+        "imports": [
+          "copy",
+          "datetime",
+          "hashlib",
+          "json",
+          "numpy",
+          "pathlib",
+          "scipy.spatial",
+          "trimesh"
+        ],
+        "functions": [
+          "unit",
+          "smoothstep",
+          "pulse",
+          "influence",
+          "local_normals",
+          "local_intersections",
+          "save_mesh",
+          "main",
+          "__init__",
+          "nearest",
+          "project",
+          "prevent_penetration"
+        ],
+        "category": "case_specific_repair_fixture",
+        "extractable_mechanism": "local scalp projection and penetration prevention with unchanged-region proof",
+        "case_specific_assumptions": "specific temple patch and old head/hair revision IDs",
+        "proposed_normal_route_hook": "surface attachment repair provider under explicit contact intent",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-repair_nape_coverage",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script repair_nape_coverage.py",
+      "implementation_required": "Disposition and current proof for historical script repair_nape_coverage.py",
+      "observable_acceptance": {
+        "source_category": "case_specific_repair_fixture",
+        "case_specific_assumptions": "R14 diagnostic AOV and one nape outline",
+        "required_current_witness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "source_code_sha256": "7bb519efe8778ef3036ac63bf876e3b7aa4c22eb5db9d6ac04c99a3f0deee60b",
+        "historical_output_is_not_general_producer_qualification": true,
+        "negative": "Exact old triangle counts, IDs, cameras or target answers remain fixture data, not a generalized production repair."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/18"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "repair_nape_coverage.py",
+        "relative_path": "src/repair_nape_coverage.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/repair_nape_coverage.py",
+        "bytes": 9101,
+        "sha256": "7bb519efe8778ef3036ac63bf876e3b7aa4c22eb5db9d6ac04c99a3f0deee60b",
+        "module_docstring": "Repair the real sparse-background nape defect observed in native r14.\n\nReduce the unsupported extension of low fibre ends. Expand only the connected\ninterior of the existing nape underlayer beneath the remaining fibre volume.\nKeep physical cap boundaries fixed; UV seam duplicates are welded for this\nboundary calculation only. No geometry patch or image plane is introduced.",
+        "imports": [
+          "PIL",
+          "copy",
+          "datetime",
+          "drjit",
+          "hashlib",
+          "json",
+          "mitsuba",
+          "numpy",
+          "pathlib",
+          "scipy.interpolate",
+          "scipy.ndimage",
+          "scipy.spatial"
+        ],
+        "functions": [
+          "sha",
+          "smooth",
+          "normal",
+          "main",
+          "hit"
+        ],
+        "category": "case_specific_repair_fixture",
+        "extractable_mechanism": "connected-region support analysis and sparse-fibre coverage repair",
+        "case_specific_assumptions": "R14 diagnostic AOV and one nape outline",
+        "proposed_normal_route_hook": "coverage-driven grooming regression; no universal hole-filling rule",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-repair_nape_volume",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script repair_nape_volume.py",
+      "implementation_required": "Disposition and current proof for historical script repair_nape_volume.py",
+      "observable_acceptance": {
+        "source_category": "case_specific_repair_fixture",
+        "case_specific_assumptions": "one nape Y deformation and inferred profile/back cameras",
+        "required_current_witness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "source_code_sha256": "2ebfa38bacd9e2fb14c8559a27bb9468e72855acb05ddd12b65de182c70d4630",
+        "historical_output_is_not_general_producer_qualification": true,
+        "negative": "Exact old triangle counts, IDs, cameras or target answers remain fixture data, not a generalized production repair."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/19"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "repair_nape_volume.py",
+        "relative_path": "src/repair_nape_volume.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/repair_nape_volume.py",
+        "bytes": 11657,
+        "sha256": "2ebfa38bacd9e2fb14c8559a27bb9468e72855acb05ddd12b65de182c70d4630",
+        "module_docstring": "Local Y-only nape volume correction constrained by profile and back views.\n\nThe supplied source views are not calibrated together. Their nape bottom rows\ncannot both be enforced using the current cameras. Preserve the already close\nback-view lower edge; fit only supported posterior volume in the profile.\nThe cap and strand roots do not move, so this adds no detached cap rim.",
+        "imports": [
+          "PIL",
+          "copy",
+          "datetime",
+          "hashlib",
+          "json",
+          "mitsuba",
+          "numpy",
+          "pathlib",
+          "scipy.interpolate",
+          "scipy.ndimage"
+        ],
+        "functions": [
+          "sha",
+          "smooth",
+          "project",
+          "normals",
+          "main"
+        ],
+        "category": "case_specific_repair_fixture",
+        "extractable_mechanism": "cross-view constrained deformation with incompatible observation disclosure",
+        "case_specific_assumptions": "one nape Y deformation and inferred profile/back cameras",
+        "proposed_normal_route_hook": "general edit solver with satisfied constraints retained",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-repair_posterior_neck",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script repair_posterior_neck.py",
+      "implementation_required": "Disposition and current proof for historical script repair_posterior_neck.py",
+      "observable_acceptance": {
+        "source_category": "case_specific_repair_fixture",
+        "case_specific_assumptions": "exact posterior-neck mask, V08 head and R14 source/AOV",
+        "required_current_witness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "source_code_sha256": "41798e34e0626e4c7cc0fa16e12f849134a279fd5fce6425228565befa628932",
+        "historical_output_is_not_general_producer_qualification": true,
+        "negative": "Exact old triangle counts, IDs, cameras or target answers remain fixture data, not a generalized production repair."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/20"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "repair_posterior_neck.py",
+        "relative_path": "src/repair_posterior_neck.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/repair_posterior_neck.py",
+        "bytes": 9705,
+        "sha256": "41798e34e0626e4c7cc0fa16e12f849134a279fd5fce6425228565befa628932",
+        "module_docstring": "V09: local posterior neck depth from independently observed skin contour.\n\nNo face refit. Every X/Z coordinate, face index and UV stays exact V08.\nOnly posterior neck Y is displaced smoothly, with a live hair-cap guard.",
+        "imports": [
+          "copy",
+          "datetime",
+          "drjit",
+          "hashlib",
+          "json",
+          "mitsuba",
+          "numpy",
+          "pathlib",
+          "scipy.interpolate",
+          "shutil",
+          "trimesh"
+        ],
+        "functions": [
+          "sha",
+          "smooth",
+          "profile_edges",
+          "make_mesh",
+          "main",
+          "apply"
+        ],
+        "category": "case_specific_repair_fixture",
+        "extractable_mechanism": "observed contour fitting while preserving other coordinates and topology",
+        "case_specific_assumptions": "exact posterior-neck mask, V08 head and R14 source/AOV",
+        "proposed_normal_route_hook": "constrained deformation provider and support-dependency regression",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-taper_nape_v07",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script taper_nape_v07.py",
+      "implementation_required": "Disposition and current proof for historical script taper_nape_v07.py",
+      "observable_acceptance": {
+        "source_category": "case_specific_repair_fixture",
+        "case_specific_assumptions": "specific V06 groom, V10 scalp and posterior silhouette",
+        "required_current_witness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "source_code_sha256": "4b13b45a8f572f97f4da04819420668ffb272f65c9a6c89540d8d952ed737da7",
+        "historical_output_is_not_general_producer_qualification": true,
+        "negative": "Exact old triangle counts, IDs, cameras or target answers remain fixture data, not a generalized production repair."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/21"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "taper_nape_v07.py",
+        "relative_path": "src/taper_nape_v07.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/taper_nape_v07.py",
+        "bytes": 14636,
+        "sha256": "4b13b45a8f572f97f4da04819420668ffb272f65c9a6c89540d8d952ed737da7",
+        "module_docstring": "One neutral graded nape: short opaque support, longer fine tapered fibres.\n\nRetains crown, ear clearance, forelock and the complete scene/material contract.\nNo per-view geometry or camera changes. The prior round low nape is reprofiled\nto the observed side outline; its low fibres finish downward rather than turn\nback upward. All geometry inputs are immutable and contact uses head_v10.",
+        "imports": [
+          "PIL",
+          "copy",
+          "datetime",
+          "drjit",
+          "hashlib",
+          "json",
+          "mitsuba",
+          "numpy",
+          "pathlib",
+          "refine_head_cap_contact_v10",
+          "repair_posterior_neck",
+          "scipy.interpolate",
+          "scipy.ndimage"
+        ],
+        "functions": [
+          "sha",
+          "smooth",
+          "unit",
+          "changed_normals",
+          "main",
+          "skin_y",
+          "nape_weight",
+          "body_warp"
+        ],
+        "category": "case_specific_repair_fixture",
+        "extractable_mechanism": "graded fibre/underlayer transition with single geometry for all views",
+        "case_specific_assumptions": "specific V06 groom, V10 scalp and posterior silhouette",
+        "proposed_normal_route_hook": "groom refinement regression; not a view-dependent cheat",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-trim_cheek_cap_v08",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script trim_cheek_cap_v08.py",
+      "implementation_required": "Disposition and current proof for historical script trim_cheek_cap_v08.py",
+      "observable_acceptance": {
+        "source_category": "case_specific_repair_fixture",
+        "case_specific_assumptions": "14 exact face IDs around three specific vertices",
+        "required_current_witness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "source_code_sha256": "db780de4c1d0d02a9d1673505ef99a6c2c7818d7069203d4996737d0d5904538",
+        "historical_output_is_not_general_producer_qualification": true,
+        "negative": "Exact old triangle counts, IDs, cameras or target answers remain fixture data, not a generalized production repair."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/22"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "trim_cheek_cap_v08.py",
+        "relative_path": "src/trim_cheek_cap_v08.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/trim_cheek_cap_v08.py",
+        "bytes": 20484,
+        "sha256": "db780de4c1d0d02a9d1673505ef99a6c2c7818d7069203d4996737d0d5904538",
+        "module_docstring": "Remove the three-vertex lower-cap fold exposed on the bare left cheek.\n\nThis revision trims only the complete 14-face star of the three protruding\nvertices. Every stored cap vertex, normal and UV, every retained triangle,\nand the three strand files remain exact V07. The native R16 diagnostic and\nthe immutable V10 head establish which surface was exposed and what lies\nbehind it. There is no scene, material, strand, anatomy or nape deformation.",
+        "imports": [
+          "argparse",
+          "copy",
+          "datetime",
+          "drjit",
+          "hashlib",
+          "json",
+          "mitsuba",
+          "numpy",
+          "os",
+          "pathlib",
+          "refine_head_cap_contact_v10",
+          "repair_posterior_neck",
+          "shutil",
+          "trimesh"
+        ],
+        "functions": [
+          "sha",
+          "relative",
+          "unit",
+          "json_write",
+          "camera_basis",
+          "camera_rays",
+          "patch_rectangle",
+          "local_containment",
+          "arc_review",
+          "rewrite_absolute_paths",
+          "main"
+        ],
+        "category": "case_specific_repair_fixture",
+        "extractable_mechanism": "local triangle visibility/containment and nearby-view regression",
+        "case_specific_assumptions": "14 exact face IDs around three specific vertices",
+        "proposed_normal_route_hook": "mesh repair proposal evaluator; no global rule to trim arbitrary visible patches",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Retain as a fixed regression fixture and extract mathematical/checking mechanisms. Do not turn hardcoded region/vertex/face choices into default repairs.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-validate_export",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script validate_export.py",
+      "implementation_required": "Disposition and current proof for historical script validate_export.py",
+      "observable_acceptance": {
+        "source_category": "independent_export_gate_after_extraction",
+        "case_specific_assumptions": "portrait expected counts/source pairing and static-only scope",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "18c9d6a0b10b199e30ab33f8a727156245ba88066043ef0831fcef1aa2123c0c",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/23"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "validate_export.py",
+        "relative_path": "src/validate_export.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/validate_export.py",
+        "bytes": 28130,
+        "sha256": "18c9d6a0b10b199e30ab33f8a727156245ba88066043ef0831fcef1aa2123c0c",
+        "module_docstring": "Independent static GLB acceptance gate for this portrait task.\n\nUses its own GLB/PLY decoding plus a second read with trimesh. It never imports\nImaginery modules and never changes the project, geometry, textures or GLB.\nTechnical validity and source equivalence are distinct from visual likeness.",
+        "imports": [
+          "PIL",
+          "__future__",
+          "argparse",
+          "collections",
+          "datetime",
+          "hashlib",
+          "io",
+          "json",
+          "math",
+          "numpy",
+          "pathlib",
+          "struct",
+          "sys",
+          "traceback",
+          "trimesh"
+        ],
+        "functions": [
+          "sha",
+          "canonical_hash",
+          "read_ply",
+          "source_local",
+          "gltf_local",
+          "array_error",
+          "normalized",
+          "validate",
+          "main",
+          "__init__",
+          "check",
+          "warn",
+          "__init__",
+          "view",
+          "accessor",
+          "image",
+          "texture_image",
+          "world",
+          "shown",
+          "visit"
+        ],
+        "category": "independent_export_gate_after_extraction",
+        "extractable_mechanism": "independent GLB/PLY parsing, transforms, geometry/material/texture equivalence",
+        "case_specific_assumptions": "portrait expected counts/source pairing and static-only scope",
+        "proposed_normal_route_hook": "target-format semantic validation with per-profile requirements",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    },
+    {
+      "id": "REUSE-validate_turntable_r19",
+      "kind": "historical_code_migration",
+      "title": "Disposition and current proof for historical script validate_turntable_r19.py",
+      "implementation_required": "Disposition and current proof for historical script validate_turntable_r19.py",
+      "observable_acceptance": {
+        "source_category": "media_and_source_gate_after_extraction",
+        "case_specific_assumptions": "R19 cardinal manual notes and exact project revision",
+        "required_current_witness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "source_code_sha256": "e0247449bca4f84a710d3eb3f9b2d32ce0308563be0934be5d61c2c41f28a350",
+        "historical_output_is_not_general_producer_qualification": true,
+        "positive": "Extract/parameterize the stated mechanism and exercise the normal route on independent inputs with actual downstream consumer proof before claiming reusable producer qualification."
+      },
+      "dependencies": [],
+      "source": {
+        "path": "/workspace/scratch/789f99bd12f3/scope_sources/upgrade_bundle/Imaginery_Studio_Upgrade/research/reusable_code_inventory.json",
+        "sha256": "5477e351f508b553d5fa31f403284222193f34930ce02e573488211f6678b4f7",
+        "pointer": "/items/24"
+      },
+      "current_verification": "NOT_ASSESSED",
+      "original": {
+        "filename": "validate_turntable_r19.py",
+        "relative_path": "src/validate_turntable_r19.py",
+        "source_path": "/workspace/scratch/31feb1446d71/work/head_rebuild_20261121/src/validate_turntable_r19.py",
+        "bytes": 20498,
+        "sha256": "e0247449bca4f84a710d3eb3f9b2d32ce0308563be0934be5d61c2c41f28a350",
+        "module_docstring": "Validate the completed R19 native turntable and record its inspected cardinals.\n\nThe visual notes below were recorded after opening the actual four PNGs. The\nremaining checks verify media/source identity; they do not score appearance.",
+        "imports": [
+          "PIL",
+          "__future__",
+          "collections",
+          "copy",
+          "datetime",
+          "fractions",
+          "hashlib",
+          "json",
+          "math",
+          "pathlib",
+          "shutil",
+          "subprocess"
+        ],
+        "functions": [
+          "read",
+          "sha",
+          "digest",
+          "write",
+          "asset_basis",
+          "implementation_basis",
+          "visit"
+        ],
+        "category": "media_and_source_gate_after_extraction",
+        "extractable_mechanism": "decode frame/timing validation and per-frame input/implementation identity",
+        "case_specific_assumptions": "R19 cardinal manual notes and exact project revision",
+        "proposed_normal_route_hook": "shared media finalization and source-aware video evidence; manual notes remain separate",
+        "engine_integration_status": "task_local_only_not_integrated_into_engine",
+        "reuse_readiness": "Extraction and parameterization required; preserve source and dependency lineage.",
+        "test_evidence_scope": "Used or recorded in the portrait task only; no whole-Studio product qualification follows.",
+        "code_license_declaration": "Task-authored source; no standalone license declaration found in these script headers."
+      }
+    }
+  ],
+  "closure_policy": {
+    "preserve_original_ids_and_definitions": true,
+    "historical_states_are_provenance_only": true,
+    "unimplemented_requirements_remain_open": true,
+    "all_required_ids_must_be_mapped": true,
+    "all_source_assertions_and_domains_required": true,
+    "fresh_named_producer_and_checks_required": true,
+    "independent_final_consumer_required": true,
+    "missing_target_or_evaluator_is_not_pass": true,
+    "scope": "Requirement accounting and evidence-bound assessment. It does not manufacture implementations or judge unencoded natural-language criteria."
+  }
+}

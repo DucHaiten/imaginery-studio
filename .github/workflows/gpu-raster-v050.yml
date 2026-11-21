@@ -8,6 +8,7 @@ on:
       - 'app/imaginery/shaders/raster.hlsl'
       - 'tools/build_gpu_raster.py'
       - 'tests/test_gpu_raster_v050.py'
+      - 'tests/test_gpu_raster_boundaries_v050.py'
       - '.github/workflows/gpu-raster-v050.yml'
 permissions:
   contents: read
@@ -37,7 +38,7 @@ jobs:
           $env:IMAGINERY_ROOT = "$pwd"
           $env:ORT_DISABLE_TELEMETRY = '1'
           New-Item -ItemType Directory -Force evidence/gpu-raster | Out-Null
-          python -m pytest tests/test_gpu_raster_v050.py -v --tb=short --basetemp=evidence/gpu-raster/work --junitxml=evidence/gpu-raster/native.xml
+          python -m pytest tests/test_gpu_raster_v050.py tests/test_gpu_raster_boundaries_v050.py -v --tb=short --basetemp=evidence/gpu-raster/work --junitxml=evidence/gpu-raster/native.xml
           if ($LASTEXITCODE -ne 0) { throw 'Actual native raster did not satisfy its checks' }
       - name: Retain actual raster and adapter evidence
         if: always()

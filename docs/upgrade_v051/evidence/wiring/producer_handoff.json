@@ -1,0 +1,169 @@
+{
+  "schema": "imaginery.wiring-producers-handoff/1",
+  "repo": "/workspace/scratch/55690881aa21/imaginery-studio-v051",
+  "source_state": "final_stable_portrait_detail_restored_to_before",
+  "changes": [
+    {
+      "path": "app/imaginery/producer_wiring.py",
+      "sha256": "a83b31465ec3fab6352028077d153e33b1fad2e23c967b853fab9dcdc88b1788",
+      "new": true
+    },
+    {
+      "path": "app/imaginery/face_body_composition.py",
+      "sha256": "2405aaff369ac1672bf13a5557af2d21a7b1ee1a8713457bd2316cbf4ecda9ad",
+      "new": true
+    },
+    {
+      "path": "app/imaginery/media_tools.py",
+      "sha256": "9ddabd903e25a7cf14d37af31748577bbaa959047a4812b8f6b8c2f184454234",
+      "new": false
+    },
+    {
+      "path": "app/imaginery/face_performance.py",
+      "sha256": "f202ff9249cd5a3e3615cff40e05241e79a9fd6dcdd8dc6328b9389236db17ec",
+      "new": false
+    },
+    {
+      "path": "app/imaginery/reconstruction_portrait.py",
+      "sha256": "fcf1a8c155aec0b5a7e4658365981754bf88293f1d3273c7141a9c2c5ef06670",
+      "new": false
+    },
+    {
+      "path": "app/imaginery/portrait_body_contact.py",
+      "sha256": "65eebe8afd80a46be82125eaa6bb253c1185e4240e8ac078e27065e408e9c726",
+      "new": false
+    },
+    {
+      "path": "app/imaginery/assets.py",
+      "sha256": "b35d6761f3b9560e8390d6a2760d6f7239470366356aee10f61aa7841c509f2f",
+      "new": false
+    },
+    {
+      "path": "tests/test_wiring_producers_v051.py",
+      "sha256": "8eec7a87548950ef6642489b0f88ab157200e0f59e5a6cd53fac84fc2238680e",
+      "new": true
+    },
+    {
+      "path": "tests/test_reference_v050.py",
+      "sha256": "ca1dd9cc40da6e75d6f10b92b3e684bf249fe795abc45517ce5c6240c6c86fa6",
+      "new": false
+    }
+  ],
+  "entrypoints": [
+    {
+      "route": "depth.reconstruct",
+      "implementation": "producer_wiring.reconstruct_depth",
+      "contract_vi": "Ước lượng depth thật, xác nhận camera và depth có cùng kích thước, ghi riêng depth scale/camera gauge, import surface editable và commit một source transaction. Policy metric từ chối gauge chưa đo; allow_assumed giữ nhãn thật; không cho thêm hệ số rescale ẩn."
+    },
+    {
+      "route": "media.speech_to_face",
+      "implementation": "producer_wiring.speech_to_face",
+      "contract_vi": "Piper speech → alignment đúng WAV SHA/sample clock → face.from_audio, staging cả media assets và facial performance trong một source transaction, chỉ commit khi native replay PASS."
+    },
+    {
+      "route": "face.compose_body",
+      "implementation": "face_body_composition.bind_existing_performance",
+      "contract_vi": "Một actor owner, giữ rest mesh/skin identity và vertex correspondence; facial offsets trong local rest rồi skin body, cùng owner trong snapshot và GLB. Active composition vào scene timeline, motion alternatives giữ clip riêng và không trùng node/path channel."
+    },
+    {
+      "route": "space.create_world",
+      "implementation": "producer_wiring.create_space_world",
+      "contract_vi": "Chỉ lấy layout đã commit và validate, dùng scene entities làm body source, extra bodies không trùng ID; world giữ source basis và không ghi Play state vào authored source."
+    }
+  ],
+  "wp04": {
+    "state": "wired_stage_verified_full_portrait_blocked",
+    "insertion": "after garment closure, before outer binding, production detail and appearance",
+    "real_stage_observation": {
+      "vertices": 74917,
+      "changed_vertices": 2517,
+      "protected_displacement_m": 0.0,
+      "observed_skin_displacement_m": 0.0,
+      "anatomy_float32_self_intersections": 0,
+      "remaining_outward_vertices": 901,
+      "maximum_remaining_outward_gap_m": 0.02449038594670987
+    },
+    "receipt": "/workspace/scratch/637f13332ed1/work/imaginery_wiring_implementation/producer_contact_diagnostic/conform_receipt.json",
+    "full_route_failures": {
+      "baseline_self_intersection_pairs": 70,
+      "wired_zero_area_triangles": 79
+    },
+    "visual_acceptance": "NOT_ASSESSED",
+    "research": "/workspace/scratch/637f13332ed1/work/imaginery_wiring_implementation/producer_geometry_research/diagnostic_summary.json"
+  },
+  "tests": [
+    {
+      "suite": "tests/test_wiring_producers_v051.py",
+      "result": "11 passed",
+      "elapsed_seconds": 17.58,
+      "mock_success": false,
+      "scope_vi": "Stereo→depth→surface→GLB→undo; scale rejection; real Piper→align→face transaction; native face+body→snapshot→GLB→import/replay có start0/start0.25s, native track và alternative clip; clock/owner/hash rejection; body-contact helper thật; committed space→native world và source bất biến."
+    },
+    {
+      "suite": "narrow regressions: face_performance, media, space, portrait_body_contact, metric/depth reference",
+      "result": "27 passed",
+      "elapsed_seconds": 94.54,
+      "mock_success": false
+    },
+    {
+      "suite": "full portrait source before wiring",
+      "result": "FAIL",
+      "scope_vi": "70 self-intersection pairs ở clothing return; không tính vào các nhóm PASS."
+    },
+    {
+      "suite": "full portrait wired source",
+      "result": "FAIL",
+      "scope_vi": "79 zero-area triangles ở clothing return; không tính vào các nhóm PASS."
+    },
+    {
+      "suite": "test_wiring_producers_v051 + test_portrait_body_contact_v051 + bind_outer_layer fixtures",
+      "result": "18 passed",
+      "elapsed_seconds": 86.59,
+      "mock_success": false,
+      "source_unchanged": true,
+      "evidence": "/workspace/scratch/637f13332ed1/work/imaginery_wiring_implementation/producer_final_tests_result.json"
+    }
+  ],
+  "limits_vi": [
+    "WP04 full portrait vẫn blocked bởi mesh gate của consumer; chưa có chứng cứ chất lượng ảnh hoặc likeness.",
+    "Composition cần đúng một native actor cho target, cùng rest vertex/triangle ordering và rig identity; không tự đoán correspondence hoặc chuyển topology.",
+    "Loop native yêu cầu face endpoints khớp; nếu ghép body thì cùng duration và body endpoints khớp. Animated GLB từ chối loop có lead-in hoặc trộn clip khác khi chưa có finite clock bake; static snapshot không bị điều kiện này.",
+    "GLB roundtrip kiểm vị trí và ownership trên dữ liệu nhỏ xác định, không chứng minh chất lượng biểu cảm tự nhiên hoặc normal shading ở mọi blend.",
+    "Metric depth chỉ phản ánh scale contract được cung cấp; không tự chứng thực phép đo camera thực tế.",
+    "Space→world không đồng nghĩa mọi game rule/navigation quality đã qua; pipeline chỉ nhận layout có kết quả connectivity pass.",
+    "Chưa commit và chưa đánh dấu release qualified."
+  ],
+  "restore_instruction_vi": "Đã thực hiện: portrait_detail.py khớp before. Candidate chỉ còn trong work/producer_geometry_research; không đưa vào code bàn giao.",
+  "portrait_detail_sha256": "0ceb1c65ee5fd21cc682b525cbbcf65a002b203295c92a90ed0e26727f73f2e9",
+  "diff_from_combined_01": [
+    "app/imaginery/portrait_detail.py"
+  ],
+  "final_verification": {
+    "status": "PASS",
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 86.59,
+    "junit": "/workspace/scratch/637f13332ed1/work/imaginery_wiring_implementation/producer_final_tests.xml",
+    "junit_suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "18",
+        "time": "86.586",
+        "timestamp": "2026-11-22T01:35:37.323891+07:00",
+        "hostname": "3485f582108e"
+      }
+    ],
+    "source_unchanged": true,
+    "source_changed_files": [],
+    "source_manifest_sha256": "3a4cabd5dca67db3dbcaee8da5cc5e06c5a2343e5103840f9f5b7aff5e56c045",
+    "diff_from_combined_01": [
+      "app/imaginery/portrait_detail.py"
+    ],
+    "portrait_detail_matches_before": true
+  }
+}

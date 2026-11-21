@@ -19,7 +19,7 @@ from .operation_status import PENDING, is_query, result_exit_code
 
 
 INVOCATIONS=ContextVar('imaginery_dispatch_invocations',default=())
-PREFLIGHT={'workflow.check','workflow.publish','task.run'}
+PREFLIGHT={'workflow.check','workflow.publish','task.run','verification.run'}
 ASYNC={
     'render.start':('render.status','job_id'),'render.resume':('render.status','job_id'),
     'export.video':('render.status','job_id'),

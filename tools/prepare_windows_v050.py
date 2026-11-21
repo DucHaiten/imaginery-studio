@@ -278,6 +278,7 @@ def assemble(root, cache, commit):
     from package_v050 import runtime_manifest
     command([sys.executable,str(ROOT/'tools/build_gpu_deform.py'),'--root',str(root)],receipts/'gpu-deformation-build.log')
     command([sys.executable,str(ROOT/'tools/build_gpu_raster.py'),'--root',str(root)],receipts/'gpu-raster-build.log')
+    command([sys.executable,str(ROOT/'tools/build_gpu_transport.py'),'--root',str(root)],receipts/'gpu-queue-build.log')
     runtime_manifest(root, distributions=distributions, dependency_resolution=audit)
     print(json.dumps({'status':'assembled', 'root':str(root), 'packages':len(distributions),
                       'preserved_core_files':len(before), 'seconds':time.monotonic()-started}), flush=True)

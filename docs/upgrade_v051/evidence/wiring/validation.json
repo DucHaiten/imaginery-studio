@@ -1,0 +1,127 @@
+{
+  "schema": "imaginery.wiring-checkpoint-validation/1",
+  "version": "0.5.1",
+  "date_local": "2026-11-22",
+  "timezone": "Asia/Saigon",
+  "status": "integration_checked_with_open_production_and_platform_gates",
+  "release_qualified": false,
+  "full_application_suite_run": false,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "runtime_python": "Python 3.12.14",
+  "batches": [
+    {
+      "file": "integration.xml",
+      "sha256": "82d044e513d35d4ed4bf13086f4f657b7158facb2cd1acb9dd61b6cf087ea5cf",
+      "counts": {
+        "tests": 378,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 41,
+        "passed": 337
+      },
+      "seconds": 315.041,
+      "skipped_reasons": {
+        "Actual adapter readback requires the Windows D3D12 worker": 1,
+        "Actual typed queue readback requires the Windows D3D12 worker": 1,
+        "Actual raster preview readback requires the Windows D3D12 worker": 1,
+        "Actual Direct3D12 execution requires Windows": 5,
+        "Physical GPU verification requires the actual Windows device": 1,
+        "Actual physical GPU positive requires a Windows GPU": 1,
+        "Actual Windows D3D12 queue worker is unavailable": 18,
+        "Actual owned D3D12 execution requires Windows; Linux host checks are separate": 12,
+        "The owned Direct3D12 raster worker requires actual Windows execution": 1
+      }
+    },
+    {
+      "file": "producer.xml",
+      "sha256": "2678e1657d636c187b6d4b864d697d692916f41a05b29b466f96f249cdc8f05a",
+      "counts": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 18
+      },
+      "seconds": 86.586,
+      "skipped_reasons": {}
+    },
+    {
+      "file": "lookup_regression.xml",
+      "sha256": "65dc7aedafe7e8822aa542fce5dd033eecaa367d1270c8ec0323ae3718cbba17",
+      "counts": {
+        "tests": 62,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 3,
+        "passed": 59
+      },
+      "seconds": 30.442,
+      "skipped_reasons": {
+        "Actual adapter readback requires the Windows D3D12 worker": 1,
+        "Actual typed queue readback requires the Windows D3D12 worker": 1,
+        "Actual raster preview readback requires the Windows D3D12 worker": 1
+      }
+    }
+  ],
+  "distinct_selected_cases_across_batches": {
+    "passed": 350,
+    "skipped": 41
+  },
+  "main_run_source_unchanged": true,
+  "main_run_source_inventory_sha256": "97c7b4aecb968ad037ad916e11a1a6a2ba1a7ca2a4a66d7d1c25d01211aed9a3",
+  "final_source_inventory_sha256": "7f162a7b8cc39bb764448aff327b36de8c3b43ea9c6659ac7efdb60927f70520",
+  "changes_after_main_run": [
+    {
+      "path": "app/imaginery/capabilities.py",
+      "main_run_sha256": "15bad96397b6bef762008e7624283740dd1842da209f0f81f94c01e92fb34b9a",
+      "final_sha256": "b8f19f35a1e8150a7058b88faaaf15f6cfba8ebacb9cda5f94162ad56953f204"
+    },
+    {
+      "path": "tests/test_wiring_routes_v051.py",
+      "main_run_sha256": "0d3dc82778bed0ba6cc9b57e77f280555d74a21f16f72b649479dbd3bf6cc15c",
+      "final_sha256": "c1b6529a0264f606e01b4fbeadb126de690773d67940b5979967e04b199ea88f"
+    }
+  ],
+  "targeted_recheck_explanation": "Only capability metadata for six new routes and its six regression cases changed after the frozen main run. lookup_regression.xml re-executed public lookup, routing, the complete six-step native task, coordinator, planner and runtime adapter checks on those final bytes.",
+  "main_pipeline": [
+    "mesh.create",
+    "media.project_3d",
+    "media.normalize_frames",
+    "media.atlas",
+    "production.export_candidate",
+    "production.inspect_export"
+  ],
+  "new_public_routes": [
+    "media.project_3d",
+    "media.normalize_frames",
+    "media.vector_clip",
+    "depth.reconstruct",
+    "media.speech_to_face",
+    "face.compose_body",
+    "space.create_world",
+    "actor.deformation",
+    "gpu.preview",
+    "gpu.queue",
+    "production.review_context",
+    "production.review_image",
+    "verification.repair_from_diagnosis",
+    "verification.bind_scope"
+  ],
+  "known_failed_production_case": {
+    "file": "tests/test_reference_v050.py",
+    "test": "test_single_photo_preserves_supplied_calibration_through_complete_reconstruction",
+    "result": "FAIL",
+    "consumer": "portrait_detail.bind_outer_layer clothing return",
+    "baseline_before_wiring_self_intersection_pairs": 70,
+    "wired_current_source_zero_area_triangles_float32": 79,
+    "source_committed_on_failure": false,
+    "not_in_passed_batches": true,
+    "detail": "portrait_blocker.json"
+  },
+  "open_domains": [
+    "Full portrait consumer geometry and original visual acceptance",
+    "Actual Windows/MSVC and D3D12 WARP/hardware execution for the new adapters",
+    "Complete binding and runtime evidence for the retained 1354 requirements and 217 external prerequisites"
+  ],
+  "scope": "A working integration checkpoint. Selected-case passes and prepared native requests do not qualify the full Studio release."
+}

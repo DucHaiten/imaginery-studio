@@ -6,7 +6,7 @@ from .store import atomic_json, digest, evaluate_timeline
 
 PROCEDURAL_KINDS={'wall','terrain','stairs','frame','arch','rock','boolean'}
 MODULE=Path(__file__).resolve().parent
-COMPILER_HASH=hashlib.sha256(b''.join((MODULE/name).read_bytes() for name in ['snapshot.py','meshes.py','geometry.py','fields.py','bindings.py','physics.py','geometry_v050.py','actors.py'])).hexdigest()
+COMPILER_HASH=hashlib.sha256(b''.join((MODULE/name).read_bytes() for name in ['snapshot.py','meshes.py','geometry.py','fields.py','bindings.py','physics.py','geometry_v050.py','actors.py','gpu_actor_adapter.py','gpu_deform.py','face_body_composition.py'])).hexdigest()
 
 def prepare_snapshot(source, project_dir, time=None, progress=None):
     project_dir=Path(project_dir).resolve();project_dir.mkdir(parents=True,exist_ok=True)

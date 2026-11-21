@@ -5,10 +5,38 @@ import os
 from pathlib import Path
 
 TOOLS={
+ 'production.review_context':'Read the current immutable visual-review manifest and exact verified image handles for the configured host',
+ 'production.review_image':'Read a bounded base64 page of exact original image bytes from the current visual-review manifest',
+ 'verification.repair_from_diagnosis':'Remeasure a retained diagnosis transform trial and map it into one existing causal work item while preserving every original check',
+ 'verification.bind_scope':'Bind explicit producers and checks to every retained original upgrade obligation, save the complete plan and create its execution loop only when all bindings are admitted',
+ 'verification.create':'Retain the original requirements and sequential production gates with immutable checks and a final consumer contract',
+ 'verification.run':'Execute one owned gate at a time, verify actual outputs twice and trace final failures to earlier causes',
+ 'verification.status':'Reassess current gate evidence, changed dependencies, unresolved findings and CPS/NCL replay',
+ 'verification.repair':'Apply a causal work-plan repair without weakening original requirements or checks; reopen affected consumers',
+ 'verification.history':'Read the complete ordered verification and causal repair event history with exact pagination',
+ 'verification.result':'Read an exact retained invocation result by owned receipt, selector and byte page without omitting oversized evidence',
+ 'verification.read':'Read an exact immutable loop snapshot, contract or effective work by sequence, selector and bounded byte page',
+ 'verification.cancel':'Request cancellation at the next safe operation boundary while preserving unfinished obligations',
+ 'verification.context':'Replay accepted CPS/NCL verification context without a model call',
+ 'production.export_candidate':'Produce and seal an actual GLB or portable project candidate without publishing it as final',
+ 'production.inspect_project':'Measure actual editable meshes, attached detail and material dependencies against the production profile',
+ 'production.inspect_export':'Read a GLB through an independent consumer and compare its geometry and material channels to the source',
+ 'production.inspect_portable':'Relocate a real project archive and open its actual source and asset closure',
+ 'production.inspect_views':'Read retained native frames and measure required view coverage and image integrity',
+ 'production.review_request':'Read the exact native views, reference pixels and required visual questions for the connected host',
+ 'production.record_review':'Retain a host visual observation with exact image hashes; preserve defects and uncertainty separately',
+ 'production.inspect_review':'Verify two current host visual reviews cover every required view with no unresolved recorded defect',
  'runtime.resources':'Read cross-process CPU/RAM/VRAM reservations, queued admission and measured resident ownership',
  'gpu.devices':'Read actual Direct3D12 adapters and distinguish physical devices from software adapters',
  'gpu.deform':'Execute all-influence morph and skin deformation, seam-aware normal gather and fenced readback on an explicit Direct3D12 substrate',
  'gpu.raster':'Render owned indexed triangles, typed materials and complete bounded transparency on an explicitly selected Direct3D12 substrate',
+ 'gpu.preview':'Compile a current scene snapshot into the supported native raster profile and render a fenced preview on the selected Direct3D12 device',
+ 'gpu.queue':'Compact typed u32 work items with stable source identities and execute the declared integer continuation on a Direct3D12 queue',
+ 'actor.deformation':'Select the actor deformation backend and explicit normal policy while preserving its rest mesh, skeleton and ownership',
+ 'depth.reconstruct':'Estimate depth and transfer its calibrated metric or explicitly assumed scale into an editable native surface in one source transaction',
+ 'media.speech_to_face':'Synthesize real audio, align its sample clock and author the corresponding target-bound facial performance',
+ 'face.compose_body':'Bind facial deltas to a compatible actor rest mesh and compose them before the actor-owned skin deformation',
+ 'space.create_world':'Load a committed authored layout into a separately owned physical world with retained source identity',
  'cps.status':'Read the persisted CPS semantic state, records, gates and current assurance',
  'cps.specs':'Read the exact canonical CPS gate specifications enforced by the kernel',
  'capability.list':'Enumerate installed implementation bodies, domains and actual reuse states',
@@ -18,6 +46,9 @@ TOOLS={
  'factory.build':'Build and execute a reusable Python tool against distinct measured qualification inputs',
  'factory.invoke':'Execute a qualified tool through the ordinary route and record independent reuse',
  'factory.synthesize':'Enumerate typed finite program bodies from public examples and seal the candidate before independent validation',
+ 'factory.configure_proposer':'Bind and probe an explicitly configured local finite-AST proposal process with declared dependencies and resource limits',
+ 'factory.propose':'Obtain a finite program proposal from an actual configured process, compile it in an admitted worker and seal its private candidate before withheld qualification',
+ 'factory.proposal_status':'Read an owned proposal attempt and recheck its retained candidate and actual compiler provenance',
  'factory.synthesis_qualify':'Check a sealed synthesized body against its precommitted independent validation split',
  'factory.synthesis_invoke':'Invoke an independently qualified synthesized body through the ordinary reusable provider',
  'task.create':'Expand an original goal into an executable dependency plan before provider lookup',
@@ -101,6 +132,9 @@ TOOLS={
  'media.features':'Measure spectral flux, RMS, onsets and tempo estimates directly from PCM without loading a model',
  'media.transcribe':'Recognize actual raw speech with an identified local Whisper model and word timestamps',
  'media.forced_align':'Align a supplied transcript against actual audio using acoustic cross-attention and dynamic time warping',
+ 'media.project_3d':'Render authored scene views into alpha-preserving timed sprites, retain native source identity and register the generated asset closure',
+ 'media.normalize_frames':'Normalize real 2D frame canvases and anchors while preserving exact pixels, rational sample clocks and editable asset dependencies',
+ 'media.vector_clip':'Render and register an editable timed vector clip with explicit layer identities, rational clocks and verified atlas pixels',
  'material.fit':'Optimize bounded material/light parameters with native rendering and independent heldout views',
  'material.fit_status':'Read retained inverse-render measurements and parameter identifiability',
  'material.fit_cancel':'Cancel the current native inverse-render owner',
@@ -127,6 +161,74 @@ TOOLS={
 }
 
 def dispatch(service,name,args):
+    if name in {'production.review_context','production.review_image','verification.repair_from_diagnosis'}:
+        from .control_wiring import review_context,review_image,repair_from_diagnosis
+        return {'production.review_context':review_context,'production.review_image':review_image,
+                'verification.repair_from_diagnosis':repair_from_diagnosis}[name](service,args)
+    if name=='verification.bind_scope':
+        from .scope_wiring import dispatch_bind_scope
+        return dispatch_bind_scope(service,args)
+    if name in {'depth.reconstruct','media.speech_to_face','face.compose_body','space.create_world'}:
+        from .producer_wiring import dispatch_producer_wiring
+        return dispatch_producer_wiring(service,name,args)
+    if name=='gpu.preview':
+        from .gpu_preview import dispatch_preview
+        return dispatch_preview(service,args)
+    if name=='gpu.queue':
+        from .gpu_queue import dispatch_queue
+        return dispatch_queue(service,args)
+    if name in {'media.project_3d','media.normalize_frames','media.vector_clip'}:
+        from .media_projection import dispatch_projection
+        return dispatch_projection(service,name,args)
+    if name.startswith('production.'):
+        if name in {'production.review_request','production.record_review','production.inspect_review'}:
+            from .production_review import review_request,record_review,inspect_review
+            return {'production.review_request':review_request,'production.record_review':record_review,
+                    'production.inspect_review':inspect_review}[name](service.store,args)
+        if name=='production.export_candidate':
+            from .provenance import file_sha256
+            from .store import digest
+            kind=args.get('kind','glb')
+            if kind not in {'glb','project'}:raise ValueError('Candidate kind must be glb or project')
+            request={key:value for key,value in args.items() if key not in {'kind','path'}}
+            suffix='.glb' if kind=='glb' else '.imaginery.zip'
+            # Work products stay in owned history until the exact consumer-
+            # checked bytes are published by workflow.publish.
+            request['path']=str(service.store.project_dir/'history'/'production_candidates'/('candidate-'+digest(args)[:16]+suffix))
+            request['candidate_only']=True
+            result=service.call('export.glb' if kind=='glb' else 'project.bundle',request)
+            path=Path(result['path']);receipt_path=str(path)+'.receipt.json'
+            receipt=service.workflow._read_sealed(receipt_path)
+            if file_sha256(path)!=receipt['sha256']:raise ValueError('Candidate differs from its native validation receipt')
+            return {'status':'produced','delivery_state':'candidate','kind':kind,'path':str(path),
+                'receipt_path':receipt_path,'sha256':receipt['sha256'],'bytes':receipt['bytes'],
+                'scope':'Native validated working artifact; final goal acceptance and publication are still required'}
+        from .production_check import inspect_project,inspect_export,inspect_portable,inspect_views
+        function={'production.inspect_project':inspect_project,'production.inspect_export':inspect_export,
+                  'production.inspect_portable':inspect_portable,'production.inspect_views':inspect_views}.get(name)
+        if function is None:raise KeyError(name)
+        return function(service.store,args)
+    if name.startswith('verification.'):
+        from .verification_loop import VerificationLoop
+        controller=VerificationLoop(service)
+        if name=='verification.create':
+            goal=service.store.source.get('workflow',{}).get('goal',{})
+            if goal.get('verification_loop'):
+                raise ValueError('The active goal already owns a verification loop; resume or repair it')
+            if goal.get('intent') and goal['intent']!=args['intent']:
+                raise ValueError('Verification must retain the active original goal intent')
+            state=controller.create(args)
+            binding={'loop_id':state['loop_id'],'contract_hash':state['contract_hash']}
+            service.call('workflow.configure',{'goal':{'intent':args['intent'],'verification_loop':binding}})
+            return controller.status({'loop_id':state['loop_id']})
+        if name=='verification.context':
+            from .verification_context import replay_context
+            state=controller.status(args)
+            return replay_context(state['history_dir'])
+        return {'verification.run':controller.run,
+                'verification.status':controller.status,'verification.repair':controller.repair,
+                'verification.history':controller.history,'verification.result':controller.result,
+                'verification.read':controller.read,'verification.cancel':controller.cancel}[name](args)
     store=service.store
     if name in {'proof.assess','proof.revoke'}:
         from .proof_closure import ProofClosure
@@ -176,6 +278,11 @@ def dispatch(service,name,args):
             return GoalPlanner(store).assess(args['discovery'])
         if name=='capability.list':return CapabilityRegistry(store).list()
         if name=='capability.resolve':return CapabilityRegistry(store).resolve(args.get('need',args))
+        if name in {'factory.configure_proposer','factory.propose','factory.proposal_status'}:
+            from .tool_proposal import ToolProposal
+            proposal=ToolProposal(service)
+            return {'factory.configure_proposer':proposal.configure,'factory.propose':proposal.propose,
+                    'factory.proposal_status':proposal.status}[name](args)
         if name in {'factory.synthesize','factory.synthesis_qualify','factory.synthesis_invoke'}:
             from .synthesis import SynthesisFactory
             factory=SynthesisFactory(store)
@@ -187,7 +294,9 @@ def dispatch(service,name,args):
             return ToolFactory(store).invoke(r['provider'],args['input'])
         d=TaskDriver(service)
         if name=='task.create':return d.create(args)
-        if name=='task.run':return d.run(args)
+        if name=='task.run':
+            from .control_wiring import run_task
+            return run_task(service,args)
         if name=='task.status':return d.read(args['task_id'])
         if name=='task.cancel':return d.cancel(args['task_id'])
         if name=='task.retry':return d.retry(args)

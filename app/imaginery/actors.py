@@ -294,7 +294,8 @@ def forward_kinematics(rig, pose=None, *, root_translation=(0, 0, 0), enforce_li
             'limit_violations': violations, 'root_translation': root_delta.tolist(), 'rig_identity': rig['identity']}
 
 
-def deform_mesh(vertices, faces, rig, skin, pose=None, *, normals=None, root_translation=(0, 0, 0)):
+def deform_mesh(vertices, faces, rig, skin, pose=None, *, normals=None, root_translation=(0, 0, 0),
+                morph_offsets=None, backend='cpu', normal_policy='skin', uv=None, root=None, output_dir=None):
     checked = validate_mesh_arrays(vertices, faces, normals)
     if skin.get('mesh_identity') != mesh_identity(vertices, faces) or skin.get('rig_identity') != rig['identity']:
         raise ValueError('Skin binding is stale for the current mesh or rig')
@@ -305,8 +306,19 @@ def deform_mesh(vertices, faces, rig, skin, pose=None, *, normals=None, root_tra
     if indices.shape != (len(vertices), 4) or indices.dtype.kind not in 'iu' or indices.min() < 0 or indices.max() >= len(order) or weights.shape != indices.shape or not np.isfinite(weights).all() or np.any(weights < 0) or not np.allclose(weights.sum(axis=1), 1, atol=1e-6):
         raise ValueError('Skin indices/weights are invalid or unnormalized')
     fk = forward_kinematics(rig, pose, root_translation=root_translation)
+    from .gpu_actor_adapter import deformation_options
+    options = deformation_options({'backend': backend, 'normal_policy': normal_policy})
+    delta = None if morph_offsets is None else np.asarray(morph_offsets, dtype=float)
+    if delta is not None and (delta.shape != checked['vertices'].shape or not np.isfinite(delta).all()):
+        raise ValueError('Actor morph offsets must be finite N by 3 in the original rest frame')
+    if options['backend'] != 'cpu':
+        from .gpu_actor_adapter import deform_actor
+        return deform_actor(checked['vertices'], checked['faces'], rig, skin, fk, normals=checked['normals'],
+            uv=uv, morph_offsets=delta, backend=options['backend'], normal_policy=options['normal_policy'],
+            root=root, output_dir=output_dir)
     matrices = np.array([np.asarray(fk['world_matrices'][j['id']]) @ np.asarray(j['inverse_bind_matrix']) for j in rig['joints']])
-    homogeneous = np.column_stack((checked['vertices'], np.ones(len(vertices))))
+    posed_rest = checked['vertices'] if delta is None else checked['vertices'] + delta
+    homogeneous = np.column_stack((posed_rest, np.ones(len(vertices))))
     output = np.einsum('nk,nkij,nj->ni', weights, matrices[indices], homogeneous)[:, :3]
     n = None
     if checked['normals'] is not None:
@@ -315,9 +327,13 @@ def deform_mesh(vertices, faces, rig, skin, pose=None, *, normals=None, root_tra
         if np.any(length == 0):
             raise ValueError('Skin pose collapsed a normal direction')
         n /= length[:, None]
+    if options['normal_policy'] == 'geometry':
+        from .geometry_v050 import _normals
+        n = _normals(output, checked['faces'])
     validated = validate_mesh_arrays(output, checked['faces'], n)
     return {'vertices': validated['vertices'].tolist(), 'faces': checked['faces'].tolist(), 'normals': None if n is None else n.tolist(),
-            'kinematics': fk, 'method': 'linear blend skinning with explicit inverse-bind and proper rest transforms'}
+            'kinematics': fk, 'method': 'linear blend skinning with explicit inverse-bind and proper rest transforms',
+            'deformation': {'backend': 'cpu', 'normal_policy': options['normal_policy'], 'morph_before_skin': delta is not None}}
 
 
 def inverse_kinematics(rig, targets, *, initial_pose=None, root_translation=(0, 0, 0),
@@ -602,7 +618,7 @@ def generate_actor(*, body_plan='chain', height_m=1.8, radius_m=.15, joint_count
             'parameters': {'body_plan': body_plan, 'height_m': height_m, 'radius_m': radius_m, 'joint_count': joint_count, 'proportions': proportions or {}}}
 
 
-def export_binding(builder, actor, mesh_node_index, conversion_matrix):
+def export_binding(builder, actor, mesh_node_index, conversion_matrix, *, project_dir=None):
     """Attach native authored skin, proper rest frames and clips to normal GLB."""
     rig, skin, rest = actor['rig'], actor['skin'], actor['rest_mesh']; validate_rig(rig)
     # Verify binding before writing any glTF relationships.
@@ -667,8 +683,14 @@ def export_binding(builder, actor, mesh_node_index, conversion_matrix):
                 sampler = len(animation['samplers']); animation['samplers'].append({'input': time_accessor, 'output': builder.accessor(values, kind), 'interpolation': 'LINEAR'})
                 animation['channels'].append({'sampler': sampler, 'target': {'node': joint_nodes[joint['id']], 'path': path}})
         builder.doc.setdefault('animations', []).append(animation); animations.append(animation['name'])
-    return {'entity_id': actor['entity_id'], 'skin_index': skin_index, 'joints': len(joint_nodes), 'joint_nodes': joint_nodes,
-            'vertex_count': count, 'animations': animations, 'rig_identity': rig['identity'], 'binding_preserved': True}
+    result = {'entity_id': actor['entity_id'], 'skin_index': skin_index, 'joints': len(joint_nodes), 'joint_nodes': joint_nodes,
+              'vertex_count': count, 'animations': animations, 'rig_identity': rig['identity'], 'binding_preserved': True}
+    if actor.get('facial_composition'):
+        if project_dir is None:
+            raise ValueError('Composed actor export requires its project directory')
+        from .face_body_composition import export_actor_face_binding
+        result['facial_composition'] = export_actor_face_binding(builder, actor, mesh_node_index, conversion_matrix, project_dir)
+    return result
 
 
 def _rest_from_entity(snapshot, project_dir, entity_id):
@@ -707,10 +729,30 @@ def prepare_actor_geometry(snapshot, project_dir):
         eid = actor['entity_id']; entity = entities.get(eid)
         if entity is None:
             raise ValueError('Actor binding lost its source entity')
-        rest = actor['rest_mesh']; current = _rest_from_entity(snapshot, project, eid)
+        original_rest = actor['rest_mesh']; rest = original_rest; current = _rest_from_entity(snapshot, project, eid)
         if mesh_identity(current['vertices'], current['faces']) != actor['skin']['mesh_identity']:
             raise ValueError('Actor geometry changed; compute a new skin binding for the edited rest mesh')
+        composition = None
+        if actor.get('facial_composition'):
+            from .face_body_composition import compose_actor_rest
+            rest, composition = compose_actor_rest(actor, snapshot, project)
+        effective = composition.get('body_sample', {}) if composition else {}
+        pose = effective.get('pose', actor.get('pose'))
+        root_translation = effective.get('root_translation', actor.get('root_translation', [0, 0, 0]))
+        from .gpu_actor_adapter import deformation_options
+        options = deformation_options(actor.get('deformation'))
+        morph_offsets = (np.asarray(rest['vertices'], dtype=float) - np.asarray(original_rest['vertices'], dtype=float)
+                         if composition else None)
+        implementation = {'adapter': hashlib.sha256((Path(__file__).parent/'gpu_actor_adapter.py').read_bytes()).hexdigest()}
+        if options['backend'] != 'cpu':
+            import os
+            from .gpu_deform import _worker
+            package = Path(os.environ.get('IMAGINERY_ROOT', Path(__file__).resolve().parents[2]))
+            _, implementation['native_build'] = _worker(package)
+            implementation['host'] = hashlib.sha256((Path(__file__).parent/'gpu_deform.py').read_bytes()).hexdigest()
         geometry_input = {key: actor.get(key) for key in ('rest_mesh', 'rig', 'skin', 'pose', 'root_translation')}
+        geometry_input.update(deformation=options, implementation=implementation, composition=composition,
+                              effective_pose=pose, effective_root_translation=root_translation)
         identity = hashlib.sha256(json.dumps(geometry_input, sort_keys=True, allow_nan=False).encode() + Path(__file__).read_bytes()).hexdigest()
         directory = project / 'geometry' / ('actor-' + identity[:24]); cache = directory / 'manifest.json'; manifest = None
         if cache.is_file():
@@ -726,8 +768,9 @@ def prepare_actor_geometry(snapshot, project_dir):
                 manifest = None
         cached = manifest is not None
         if manifest is None:
-            deformed = deform_mesh(rest['vertices'], rest['faces'], actor['rig'], actor['skin'], actor.get('pose'),
-                normals=rest.get('normals'), root_translation=actor.get('root_translation', [0, 0, 0]))
+            deformed = deform_mesh(original_rest['vertices'], original_rest['faces'], actor['rig'], actor['skin'], pose,
+                normals=rest.get('normals'), root_translation=root_translation, morph_offsets=morph_offsets,
+                uv=rest.get('uv'), backend=options['backend'], normal_policy=options['normal_policy'], output_dir=directory/'native')
             groups = [{'part': 'body', 'material': entity.get('material', 'default')} for _ in rest['faces']]
             for part in rest.get('parts', []):
                 for face in range(part['face_start'], part['face_start'] + part['face_count']):
@@ -740,13 +783,18 @@ def prepare_actor_geometry(snapshot, project_dir):
             paths = {manifest[k] for k in ('path', 'binary_path', 'glb_path')} | {p['path'] for p in manifest['parts']}
             manifest['artifact_hashes'] = {name: hashlib.sha256((directory / name).read_bytes()).hexdigest() for name in sorted(paths)}
             manifest['artifact_sha256'] = manifest['artifact_hashes']['mesh.ply']; manifest['actor_identity'] = identity
+            manifest['deformation'] = deformed.get('deformation')
+            if composition:
+                manifest['facial_composition'] = composition
             atomic_json(cache, manifest)
         for key in ('path', 'binary_path', 'glb_path', 'manifest_path'):
             manifest[key] = (directory / manifest[key]).relative_to(project).as_posix()
         for part in manifest['parts']:
             part['path'] = (directory / part['path']).relative_to(project).as_posix()
         entity['geometry'] = manifest; entity['kind'] = 'mesh'
-        reports.append({'actor_id': actor_id, 'entity_id': eid, 'identity': identity, 'cache_hit': cached, 'deformed_vertices': len(rest['vertices'])})
+        reports.append({'actor_id': actor_id, 'entity_id': eid, 'identity': identity, 'cache_hit': cached,
+                        'deformed_vertices': len(rest['vertices']), 'deformation': manifest.get('deformation'),
+                        'facial_composition': composition})
     snapshot['actor_geometry_results'] = reports
     return reports
 
@@ -785,7 +833,14 @@ def dispatch_actor(service, name, args):
         if actor is None:
             raise ValueError('Actor has no generated/authored rig')
         rig = actor['rig']; rest = actor['rest_mesh']
-        if name == 'actor.skin':
+        if name == 'actor.deformation':
+            from .gpu_actor_adapter import deformation_options
+            actor['deformation'] = deformation_options({key: args[key] for key in ('backend', 'normal_policy') if key in args})
+            # This transaction configures subsequent snapshot compilation; it
+            # does not claim that a device has executed a native kernel.
+            result = {'actor_id': actor_id, 'status': 'configured', 'deformation': actor['deformation'],
+                      'execution': 'deferred_until_snapshot_compilation'}
+        elif name == 'actor.skin':
             if args.get('rebind_current', True):
                 base = copy.deepcopy(source)
                 base['actors'] = {key: value for key, value in actors.items() if value['entity_id'] != actor['entity_id']}

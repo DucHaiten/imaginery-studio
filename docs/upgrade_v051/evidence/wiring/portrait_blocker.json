@@ -1,0 +1,55 @@
+{
+  "schema": "imaginery.producer-geometry-diagnostic/1",
+  "scope_vi": "Nghiên cứu ngoài phạm vi wiring. Candidate chưa qua full portrait route và sẽ được khôi phục khỏi repo. Không phải release qualification.",
+  "source_before_sha256": "0ceb1c65ee5fd21cc682b525cbbcf65a002b203295c92a90ed0e26727f73f2e9",
+  "candidate_sha256": "a744e7dccb0fcde454720e5dbfadba2cda2f3832af3eb43da6ee48e0e8b8c41d",
+  "source_input": {
+    "path": "/workspace/scratch/55690881aa21/imaginery-studio-v051/tests/fixtures/reference_v050/astronaut.png",
+    "sha256": "2418889d0d83962d51facc3832b55cf1849690018a1e873d1c551146555cd02f",
+    "working_image_size": 256,
+    "fit_iterations": 2,
+    "resolution": 40,
+    "calibration": "supplied_fixture_camera",
+    "scale_status": "assumed_fixture_gauge"
+  },
+  "baseline": {
+    "source_root": "/workspace/scratch/637f13332ed1/work/imaginery_wiring_implementation/producer_baseline_probe",
+    "test": "test_single_photo_preserves_supplied_calibration_through_complete_reconstruction",
+    "status": "FAIL",
+    "consumer": "portrait_detail.bind_outer_layer(clothing)",
+    "failure_type": "ValueError",
+    "failure": "Anatomical layer return intersects itself: 70",
+    "elapsed_seconds": 59.96
+  },
+  "wired_before_geometry_trial": {
+    "test_status": "FAIL",
+    "failure_type": "MeshValidationError",
+    "failure": "Mesh contains 79 zero-area triangles after Float32 conversion",
+    "pytest_elapsed_seconds": 202.76,
+    "diagnostic_elapsed_seconds": 195.5910696380015,
+    "diagnostic": "/workspace/scratch/637f13332ed1/work/imaginery_wiring_implementation/producer_contact_diagnostic/diagnostic.json"
+  },
+  "candidate": {
+    "real_input_replay_status": "FAIL",
+    "failure_type": "ValueError",
+    "failure": "Anatomical layer return intersects itself: 8936",
+    "elapsed_seconds": 18.273430275992723,
+    "binder_regression": "2 passed in 1.70s; this does not close full route",
+    "diagnostic": "/workspace/scratch/637f13332ed1/work/imaginery_wiring_implementation/producer_contact_diagnostic/clothing_fixed_bind_result.json"
+  },
+  "diagnostic_only_convergence_probe": {
+    "source_mutation": false,
+    "status": "FAIL",
+    "failure": "Surface graft boundary is not a set of simple rings",
+    "elapsed_seconds": 12.464506910997443,
+    "diagnostic": "/workspace/scratch/637f13332ed1/work/imaginery_wiring_implementation/producer_contact_diagnostic/clothing_convergence_result.json"
+  },
+  "retained_inputs": "/workspace/scratch/637f13332ed1/work/imaginery_wiring_implementation/producer_contact_diagnostic",
+  "findings_vi": [
+    "79 mặt co thuộc ring cuối của return, không thuộc 35.004 outer faces; hai root có tọa độ giống nhau nhưng ID khác nhau.",
+    "Gộp riêng root có cạnh kề loại đúng 79 half-quad co, không đổi vị trí; toàn bộ return vẫn tự giao.",
+    "Signed dot với normal nội suy không phải độ lớn khoảng cách Euclidean.",
+    "Vòng trim có thể dừng ở 0 triangle cross-pairs trước khi đánh giá lại clearance trên các vertex mới sinh.",
+    "Thay đổi hội tụ làm lộ partition có boundary không còn simple rings. Cần xử lý thuật toán riêng, không thể tuyên bố đã giải quyết bằng wiring."
+  ]
+}

@@ -1927,7 +1927,7 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
         builder.doc["nodes"].append(node)
         if actor:
             from .actors import export_binding
-            native_actor_reports.append(export_binding(builder, actor, node_indices[entity['id']], Z_TO_Y))
+            native_actor_reports.append(export_binding(builder, actor, node_indices[entity['id']], Z_TO_Y, project_dir=project))
     attached=set()
     for eid, index in node_indices.items():
         if index in attached:continue
@@ -1955,10 +1955,15 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
             animation["channels"].append({"sampler": sampler, "target": {"node": node_indices[track["target"]], "path": track["path"]}})
         builder.doc.setdefault("animations", []).append(animation)
     if mode=='animated' and len(builder.doc.get('animations',[]))>1:
+        if any(animation.get('extras', {}).get('imaginery_facial_composition', {}).get('loop')
+               for animation in builder.doc['animations']):
+            raise AssetError('Animated composed loops with other scene clips require a shared finite clock bake')
         # A consumer plays one scene-time clip; separate simultaneous clips
         # would not preserve native wrapper motion and imported skin motion.
         combined={'name':'Imaginery scene timeline','samplers':[],'channels':[]}
-        library = [animation for animation in builder.doc['animations'] if animation.get('extras', {}).get('imaginery_motion_id')]
+        library = [animation for animation in builder.doc['animations']
+                   if animation.get('extras', {}).get('imaginery_motion_id')
+                   and not animation.get('extras', {}).get('imaginery_facial_composition')]
         for animation in builder.doc['animations']:
             if animation in library:
                 continue
@@ -1969,7 +1974,13 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
         for animation in library:
             copy_animation = copy.deepcopy(animation)
             offset = len(copy_animation['samplers']); copy_animation['samplers'].extend(copy.deepcopy(combined['samplers']))
+            # An alternative native body motion owns its joint channels. Keep
+            # the active scene's face and entity tracks without double-writing
+            # those same joints from the active composed body motion.
+            alternative_targets = {(c['target']['node'], c['target']['path']) for c in copy_animation['channels']}
             for channel in combined['channels']:
+                if (channel['target']['node'], channel['target']['path']) in alternative_targets:
+                    continue
                 value = copy.deepcopy(channel); value['sampler'] += offset; copy_animation['channels'].append(value)
             builder.doc['animations'].append(copy_animation)
     if require_material_fidelity and any(item.get("material") for item in limits):

@@ -45,6 +45,8 @@ class StudioService:
         self.session=SessionController(self)
         self.store.subscribe(self.recording.record_state_change)
         self.store.subscribe(lambda e:self.manager.set_current_revision(e['revision']))
+        from .portable_import import adopt
+        self.portable_import = adopt(self)
 
     def call(self,name,args=None,*,_external=False):
         if _external:return self._call(name,args,_external=True)
@@ -58,21 +60,22 @@ class StudioService:
         # The task driver owns a graph of individually recorded operations.
         # Its outer call spans recording finalization and the final audit, so
         # represent that orchestration as a marker rather than an open producer.
-        task_session=self.recording._active_id() if name=='task.run' else None
-        if task_session:self.recording._append(task_session,'task.run.begin',request,source=self.store.snapshot())
-        token=None if name.startswith('recording.') or name=='task.run' else self.recording.begin_operation(name,request,source=before)
+        orchestrator=name in {'task.run','verification.run'}
+        task_session=self.recording._active_id() if orchestrator else None
+        if task_session:self.recording._append(task_session,name+'.begin',request,source=self.store.snapshot())
+        token=None if name.startswith('recording.') or orchestrator else self.recording.begin_operation(name,request,source=before)
         dispatch_token=invocation(self.store.project_dir,name)
         try:
             result=self._call(name,request)
         except Exception as exc:
             try:
                 if token:self.recording.end_operation(token,error={'type':type(exc).__name__,'message':str(exc)},source=self.store.snapshot())
-                if task_session:self.recording._append(task_session,'task.run.error',{'task_id':request.get('task_id'),'type':type(exc).__name__,'message':str(exc)},source=self.store.snapshot())
+                if task_session:self.recording._append(task_session,name+'.error',{'task_id':request.get('task_id'),'loop_id':request.get('loop_id'),'type':type(exc).__name__,'message':str(exc)},source=self.store.snapshot())
             finally:invocation_end(dispatch_token)
             raise
         try:
             if token:self.recording.end_operation(token,result=result,source=self.store.snapshot())
-            if task_session:self.recording._append(task_session,'task.run.return',{'task_id':request.get('task_id'),'status':result.get('status')},source=self.store.snapshot())
+            if task_session:self.recording._append(task_session,name+'.return',{'task_id':request.get('task_id'),'loop_id':request.get('loop_id'),'status':result.get('status')},source=self.store.snapshot())
             self.workflow.operations.record(name,request,result,before=before,started=proof_started)
         finally:invocation_end(dispatch_token)
         return result
@@ -277,7 +280,7 @@ class StudioService:
             from .assets import _read_gltf
             document,buffers,images=_read_gltf(candidate)
             verify_retained(authored['manifest_path']);verify_retained(captured['manifest_path'])
-            receipt=self.workflow.finalize(candidate,'glb',observed_validation={'consumer':'glTF binary decode','meshes':len(document.get('meshes',[])),'buffers':len(buffers),'images':len(images),'export_report':result,'retained_source_manifest':authored['manifest_path'],'retained_compiled_manifest':captured['manifest_path']},input_basis=input_basis,publish_to=path)
+            receipt=self.workflow.finalize(candidate,'glb',observed_validation={'consumer':'glTF binary decode','meshes':len(document.get('meshes',[])),'buffers':len(buffers),'images':len(images),'export_report':result,'retained_source_manifest':authored['manifest_path'],'retained_compiled_manifest':captured['manifest_path']},input_basis=input_basis,publish_to=None if args.get('candidate_only') else path)
             actual_path=receipt['path']
             result['path']=actual_path
             actual_sidecar=Path(actual_path).with_suffix('.export.json')
@@ -291,8 +294,8 @@ class StudioService:
             path=Path(args.get('path',self.store.project_dir.parent/(self.store.project_dir.name+'.imaginery.zip'))).resolve()
             candidate=path.parent/'candidates'/(path.stem+'-'+uuid.uuid4().hex[:12]+path.suffix)
             result=bundle_project(self.store,candidate,expected_basis=input_basis)
-            receipt=self.workflow.finalize(result['path'],'project',observed_validation={'consumer':'ZIP closure and CRC','files':result.get('files')},input_basis=input_basis,publish_to=path)
-            return {**result,'path':receipt['path'],'requested_path':str(path),'status':receipt['status'],'acceptance':receipt['acceptance']}
+            receipt=self.workflow.finalize(result['path'],'project',observed_validation={'consumer':'ZIP closure and CRC','files':result.get('files')},input_basis=input_basis,publish_to=None if args.get('candidate_only') else path)
+            return {**result,'path':receipt['path'],'requested_path':str(path),'status':receipt['status'],'acceptance':receipt['acceptance'],'receipt_path':receipt['path']+'.receipt.json'}
         if name=='export.video':
             jid=self.manager.submit_export(self.store.snapshot(),self.store.project_dir,args.get('path'),args.get('settings'),detached=not args.get('wait',True),cancel_path=args.get('cancel_path'))
             job=self.manager.wait(jid,timeout=args.get('timeout',7200)) if args.get('wait',True) else self.manager.status(jid)

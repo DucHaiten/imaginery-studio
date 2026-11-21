@@ -1,0 +1,2256 @@
+{
+  "source": "/workspace/scratch/789f99bd12f3/imaginery-studio",
+  "base_commit": "1b065bb55d72ba285bc7e6ac3b2ee975b2dcdc2c",
+  "created_ns": 1795267786733177500,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "1bb25e7cae0e95d6894185e40963dc6e866d86580f2524150b33df5b9e7350c1"
+    },
+    {
+      "path": ".github/workflows/complete-v050.yml",
+      "sha256": "573003a1e06e11486070cc8ec5882e566f0076da2cd7a167a8760b45cd03a9d4"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "d270b49e9015fd33c822135d1625e461e3d8265158c76465e03c36d7fddcd185"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0e718f5bb0fa820db603a1f486a59d195f4bf18344f732965ec4b4a46b9f2a63"
+    },
+    {
+      "path": "app/imaginery/bindings.py",
+      "sha256": "a844880a413c3a2b25f3601caa0485da5058df40a61223540f6f7b6b5e4a6638"
+    },
+    {
+      "path": "app/imaginery/calibrated_camera.py",
+      "sha256": "0e078863ba5b2d96dc230e3342d3b8acfb2420b1848e3c1fa35ec66ce0d03e84"
+    },
+    {
+      "path": "app/imaginery/capabilities.py",
+      "sha256": "76497e39561cb434762821302fa03a4e4c72ddd91929138d2da888e238638060"
+    },
+    {
+      "path": "app/imaginery/cli.py",
+      "sha256": "8dff1a15a33f9db0f4e85f1cf9d825fb0d0b1aba2534109d824127533acf7955"
+    },
+    {
+      "path": "app/imaginery/cps.py",
+      "sha256": "83e6305e44c6e021ff8b179c54cd951ae83683c61f5a91347dc033a9007f9ebb"
+    },
+    {
+      "path": "app/imaginery/enginehost.py",
+      "sha256": "97eb26a3fcba18173cf13a4037fc2916adc2195b682bda031bd76e40f112b7f7"
+    },
+    {
+      "path": "app/imaginery/extension_routes.py",
+      "sha256": "abbbcf88046aa21e42403db643903978c39452b0deaeefea758ea5f08b000480"
+    },
+    {
+      "path": "app/imaginery/face_performance.py",
+      "sha256": "885e9a34fb030b32407ac56ba856fb1e428f1dba84a27376263d2a71efe4b132"
+    },
+    {
+      "path": "app/imaginery/factory_worker.py",
+      "sha256": "fd2fb78aecf7106470940164447f6016da6a82327ab99ebc1e6b6be571a66ffb"
+    },
+    {
+      "path": "app/imaginery/fields.py",
+      "sha256": "f1834aa2af9a99c1a72098b77026193f56f4593763f5f26090e8c3146299bbe2"
+    },
+    {
+      "path": "app/imaginery/geometry.py",
+      "sha256": "c55add847585e85ea436867081ed7f39a220b61e8d8950626419fcca2a5cf5f7"
+    },
+    {
+      "path": "app/imaginery/geometry_v050.py",
+      "sha256": "8d4059a249b2661643dd4f82770698a19fdd3ae238d566c515bebd05da9c6a3e"
+    },
+    {
+      "path": "app/imaginery/jobs.py",
+      "sha256": "c5d1d2643b859b0e31480d29daf7ac4fc247fa5f6e35d0b43dd997fc9b9e7239"
+    },
+    {
+      "path": "app/imaginery/luxcore_backend.py",
+      "sha256": "0c4086819fd2819e57f7e6f5976824409fa5bb8c7b68eef0f7dc621fdf5ff080"
+    },
+    {
+      "path": "app/imaginery/media_tools.py",
+      "sha256": "c35c6e157d163c6f62e42ca3838694e913514263dc483fdb13bf5193612b3eab"
+    },
+    {
+      "path": "app/imaginery/provenance.py",
+      "sha256": "52f2eeb720bd2113b81715e6f8a4110e8dfed354216dde1d9d42c03753339aff"
+    },
+    {
+      "path": "app/imaginery/query_worker.py",
+      "sha256": "0f7effd7409ca61d13c500946d89cb86969f4e14035fe5422ff107329a5351a2"
+    },
+    {
+      "path": "app/imaginery/reconstruction.py",
+      "sha256": "5d8cac5123874a8e658950042953e7411384666cc2d65305432ac29a889d736d"
+    },
+    {
+      "path": "app/imaginery/reconstruction_depth.py",
+      "sha256": "2bf7056f2e4a5c8218e8314c8a0dc7e7980397898a07eeb8fdb09e0205044370"
+    },
+    {
+      "path": "app/imaginery/reconstruction_images.py",
+      "sha256": "5ed3b888e044423727ffb5cdf698025b85faa9bfab343c77622b5a9965eb6f10"
+    },
+    {
+      "path": "app/imaginery/reconstruction_portrait.py",
+      "sha256": "22361934770786b9d8eec7079ff22dd7d0d0704f6c5c258db8d8781766d250ed"
+    },
+    {
+      "path": "app/imaginery/recording.py",
+      "sha256": "f4e7f1470bf4bec9c3c339a2ff0c35ec5bf027b284418c1fff300e2c2e25f062"
+    },
+    {
+      "path": "app/imaginery/reference.py",
+      "sha256": "b7d4cbca5f3c794ee5279ff472519b406f4e3014c6f9e1362d047bb461a23b37"
+    },
+    {
+      "path": "app/imaginery/renderer.py",
+      "sha256": "63b6f75ef76459c1c4bca083061b75138ea726954317078eb58641fad6a49828"
+    },
+    {
+      "path": "app/imaginery/resource_pool.py",
+      "sha256": "0d66ee6c4ab377091fb5dd5efb84cf35524012ffa20b76b7d44f0465343dfad0"
+    },
+    {
+      "path": "app/imaginery/runtime_paths.py",
+      "sha256": "7729277e9c82c26bb30ccd70a9140a51599bab57c26d8cfa0efdfd74af9c459b"
+    },
+    {
+      "path": "app/imaginery/semantic_assets.py",
+      "sha256": "9eabfee0175ab9486b8096fb90dae8ff371bc8d3221d59bbc87338780a1ed2e7"
+    },
+    {
+      "path": "app/imaginery/service.py",
+      "sha256": "f77bc33479a01df5468e1863c722c73a304a88a112a0a0a7527e949f96f0e276"
+    },
+    {
+      "path": "app/imaginery/session_modes.py",
+      "sha256": "77a92131d0963e0549c7dc98787634fc7441093b769b1cd731ea2863e73b0492"
+    },
+    {
+      "path": "app/imaginery/store.py",
+      "sha256": "2ce9176cf5c67ee6ab9961f9e7fd7a2e22c1024e10736e6b01d834459c178d9c"
+    },
+    {
+      "path": "app/imaginery/tool_schemas_v050.py",
+      "sha256": "2c9f9879bf52d0a6f33514685bab474b6f22a35e8e0a4a77766a6c3b152b644e"
+    },
+    {
+      "path": "app/imaginery/ui.py",
+      "sha256": "7adc6f8e615b5600758089ed9214b7f6e8caa04c677a1c5ee745536f96331c6c"
+    },
+    {
+      "path": "app/imaginery/workflow.py",
+      "sha256": "3e6afe6ef85f7aa4ec242e0671ef23312e2e1e60d6995e12937bf29fbafc0e0a"
+    },
+    {
+      "path": "docs/REFERENCE_v0.5.0.md",
+      "sha256": "3c8d73fa1c42ff6ee92876ee5864b2b54a0e65c07a1ef94d39d00cdd24ef4402"
+    },
+    {
+      "path": "run-studio.sh",
+      "sha256": "4700a45be46ef183c071baee1a91f17340c45280c5216898d15858f8ad469b9c"
+    },
+    {
+      "path": "tests/test_cps_factory_v050.py",
+      "sha256": "9a362ab4e142d0dd03e1973af903becd4f3b6172637f897d1d3c3dc2e1ceb91c"
+    },
+    {
+      "path": "tests/test_enginehost_v050.py",
+      "sha256": "45ca70cfb1911f04e6480b67f8c129b47729848649adae19b912a7908a803fa8"
+    },
+    {
+      "path": "tests/test_game_session_v050.py",
+      "sha256": "d084b18750432b86a943353699a9d626497bd3ba46986cd84d8f6d3915da2af8"
+    },
+    {
+      "path": "tests/test_jobs.py",
+      "sha256": "ee6e5306a7ac4da3f29f46d6340564c1ba8f12b172a3c91d6a300426b1b29771"
+    },
+    {
+      "path": "tests/test_media_v050.py",
+      "sha256": "909c015309411ed659c75e7ad25e27ca459ac553bc19b1bdf5b48e3dbb714736"
+    },
+    {
+      "path": "tests/test_nonrigid_library_v050.py",
+      "sha256": "d511b7e2084a36dcfbe0fc6c5b683205fa35ed7b84c9436b0df13c449ea4482b"
+    },
+    {
+      "path": "tests/test_reference_v050.py",
+      "sha256": "c3d49c4705c7ff6f5ea138b9b4d2dfedfa459bd2912090b153ab603000d3419c"
+    },
+    {
+      "path": "tests/test_render_execution_v050.py",
+      "sha256": "a0f50f4c3fe490b45c469032fcf5428b52f88d6338d59a626b7bfc62fe338c5a"
+    },
+    {
+      "path": "tests/test_ui.py",
+      "sha256": "65584dc98eab8db0b203da238f3dcfd143df977d81feb53b367cedb21dfaf783"
+    },
+    {
+      "path": "tests/test_video.py",
+      "sha256": "63a408f8357e34250d8ab34ab3b7999b247c760f6dfefedc8dc96dda1e0da1a3"
+    },
+    {
+      "path": "tools/build_runtime_v050.py",
+      "sha256": "3f5bf49b412a6192bc50349fe171ef5fcf9f3da531559466d085fe8acfba173a"
+    },
+    {
+      "path": "tools/build_windows.py",
+      "sha256": "f46cff0ac49782b3af93dc03e0dc0b0c9990c328f36ba8c0592034167aeecf27"
+    },
+    {
+      "path": "tools/linux_runtime_v050_sources.json",
+      "sha256": "6082ee8c2a80e3659fa964563be30620cc61c1c9d3bd0806b0224715a96ecfa1"
+    },
+    {
+      "path": "tools/package_v050.py",
+      "sha256": "0f114a9d8ae62f958f87c044ae15038ee8ebd9e1fefc49face06622564746fc2"
+    },
+    {
+      "path": "tools/prepare_windows_update_base.py",
+      "sha256": "ff24380a3149f990299b435c3b65ea33eb59d57f4011d79eac0a73946d5b05cb"
+    },
+    {
+      "path": "tools/prepare_windows_v050.py",
+      "sha256": "c48426861dcf12cd8fbd48510a1ee9179f86906cc924e377d3a380508a97dd62"
+    },
+    {
+      "path": "tools/run_v050_checks.py",
+      "sha256": "a70fec32208fc23ee43cd9381ac6c63878071c06c9c17cabe0ff4999430db9bc"
+    },
+    {
+      "path": "tools/setup_runtime_v050.py",
+      "sha256": "8ba9853c1ea5f0608dcb34729deea37b8bc9573d240cf8d4f98473c33f372cb0"
+    },
+    {
+      "path": "tools/verify_r2_runtime.py",
+      "sha256": "1cfe9d6afdb9c4dccd8102baaed68413cf0bf3768659e17bd97e1c2057a50bd6"
+    },
+    {
+      "path": "tools/verify_runtime_v050.py",
+      "sha256": "0443c62629f3f9d77306c55fdd578a6bc5b77cd4795b8552edb67a30bc63087d"
+    },
+    {
+      "path": ".github/workflows/gpu-deform-v050.yml",
+      "sha256": "3da0ba01b563194b1b3c798cf6fafcc249857545c053c59f8b1388ad68f5bb04"
+    },
+    {
+      "path": ".github/workflows/gpu-raster-v050.yml",
+      "sha256": "c091ec8a740bee2793ef1d738e3e0466ceb4ce14100933056972705bbaaedcba"
+    },
+    {
+      "path": ".github/workflows/gpu-transport-v050.yml",
+      "sha256": "24e5bae4d534cbc6d9c742a30b74afb15516de78f732f3426387c6df218ddb07"
+    },
+    {
+      "path": ".github/workflows/windows-io-v050.yml",
+      "sha256": "d6059556e34b48ca8c8f59681ec320a9bd3a70dc8cc80781182fa356f920aa0d"
+    },
+    {
+      "path": "app/imaginery/capability_planner.py",
+      "sha256": "99256773b6990670060d17b3429d7b36cc02f46301682c8b99324ac44f0d2780"
+    },
+    {
+      "path": "app/imaginery/capability_transactions.py",
+      "sha256": "371b326ddf872887fe0ae29f0f05eeec0e865a61c90893cc3cad97b5e74afa0a"
+    },
+    {
+      "path": "app/imaginery/diagnosis.py",
+      "sha256": "4da4f1a1e58bcad720be4e62e4fc8cf032977cd16f546908088736ded1ef46a6"
+    },
+    {
+      "path": "app/imaginery/diagnosis_worker.py",
+      "sha256": "211747cba2b9c998363b853399625690712d70aa7fd10c3c2235595855f8a5d8"
+    },
+    {
+      "path": "app/imaginery/file_io.py",
+      "sha256": "8b0b823b5e253fe6d8a7e6fee1a7221d5c576bdde5874e252794135686a8f01c"
+    },
+    {
+      "path": "app/imaginery/gpu_deform.py",
+      "sha256": "f96bd753e9b516728ab3d9120e12c18e3c5ec5159bc6aa94bbc40869240a7d9c"
+    },
+    {
+      "path": "app/imaginery/gpu_deform_native.cpp",
+      "sha256": "169e36ec12d046dac2d1ac25ca25b0ff5406362c43e6e605fb4941d3949b3ba0"
+    },
+    {
+      "path": "app/imaginery/gpu_raster.py",
+      "sha256": "76c1b952630d9d5d92924448327bd7f2fc4f2b0ab1fca9abd69f9a6aa734b746"
+    },
+    {
+      "path": "app/imaginery/gpu_raster_native.cpp",
+      "sha256": "be47d0bf613a975689c5dae56a16f2f04729682b35c2259806cec3b25d5f3c10"
+    },
+    {
+      "path": "app/imaginery/gpu_transport.py",
+      "sha256": "a0c409c61834112ee3b02dcfa53bd183cf1644e8a8c6b9f9b1f1f122a6a1b756"
+    },
+    {
+      "path": "app/imaginery/gpu_transport_native.cpp",
+      "sha256": "74eeb9fc54b1ec937b83efc310f4bfa5b6338fc17637e5b4f0f4602528413d19"
+    },
+    {
+      "path": "app/imaginery/media_projection.py",
+      "sha256": "755db63098e29389f49710d6f95016838549fb662a2f22a39d2586bc4ca329fd"
+    },
+    {
+      "path": "app/imaginery/operation_proofs.py",
+      "sha256": "00d18fab14b09ddf762244ecbdac598ace16854d7651486ea756b0d545bb89fa"
+    },
+    {
+      "path": "app/imaginery/operation_status.py",
+      "sha256": "4457b23a22a46f4917fd584a42a412c72c285fdd7543a6f3187f0a886b8fd3fe"
+    },
+    {
+      "path": "app/imaginery/proof_closure.py",
+      "sha256": "57bde5757da45e13ed6536e00cd60d33e7b0c2dc1419dd9ece1cea7f8c6ac361"
+    },
+    {
+      "path": "app/imaginery/reconstruction_appearance.py",
+      "sha256": "91b0226df03c28da6a9ae90dadb0808fba9945823438bc54618dfa976722174b"
+    },
+    {
+      "path": "app/imaginery/reconstruction_surface.py",
+      "sha256": "c51e2e1fe5febbe2403ca78d91b5f3f8b6ecc1bb4ee90f27ea496642235d1497"
+    },
+    {
+      "path": "app/imaginery/shaders/deform.hlsl",
+      "sha256": "b15948c5695ef0966934bae388c3576c9916a4c9580520bddd51a893d0ac9748"
+    },
+    {
+      "path": "app/imaginery/shaders/raster.hlsl",
+      "sha256": "12ca14f7ba4f04fdde058e4053b60100292813cad288ebb6fd3b0e18380cf42a"
+    },
+    {
+      "path": "app/imaginery/shaders/transport_queue.hlsl",
+      "sha256": "31ddb18e5d9b6e9c5ef3fde5df08fa8e3722035181c8d0276d6982c79f49cdd5"
+    },
+    {
+      "path": "app/imaginery/specs/upgrade_scope_v050.json.gz",
+      "sha256": "828228c51cca9ed273cee856c9a785873ebb507e3b83c9e00107ac8f90923673"
+    },
+    {
+      "path": "app/imaginery/synthesis.py",
+      "sha256": "f4c1c076ecbd9971ec8608d800e5ca6ca3d7d35a9d365d0cef1c793de856d905"
+    },
+    {
+      "path": "app/imaginery/task_continuation.py",
+      "sha256": "67bb9db65f999ef012e2a721595bdce35544f2ab639fde2c03445f6e9d819625"
+    },
+    {
+      "path": "app/imaginery/tool_proposal.py",
+      "sha256": "51f84abc595c859a994db904f90ea0d2685fa283242c811c5cd7d33ea7070df8"
+    },
+    {
+      "path": "app/imaginery/tool_proposal_worker.py",
+      "sha256": "3fd7769f4f3f2af6c639156476502dde84c0eb3fd268aa554d7f5e03e99fc2e7"
+    },
+    {
+      "path": "assets/fonts/DejaVu-COPYRIGHT.txt",
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+    },
+    {
+      "path": "assets/fonts/DejaVu-Debian-copyright.txt",
+      "sha256": "28a88db9d025cdcb602b64d0d98baac70fce79f94bb3cd10da1346b7f72163cc"
+    },
+    {
+      "path": "assets/fonts/DejaVu-LICENSE.txt",
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+    },
+    {
+      "path": "assets/fonts/FONT_PROVENANCE_LINUX.json",
+      "sha256": "b0b9ddee611dbce5b4fa249081f876dbec8c407cadc318ecc18b3baa743cea20"
+    },
+    {
+      "path": "assets/library/NOTICES.txt",
+      "sha256": "9b012d1680a7b3443d4c4928a3ce4d9ee2e1f72f4ee2840197e5b2275a6237d8"
+    },
+    {
+      "path": "assets/library/licenses/CC-BY-3.0.txt",
+      "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76"
+    },
+    {
+      "path": "assets/library/licenses/CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "assets/library/licenses/PolyHaven-license.html",
+      "sha256": "765364a9934408cbe5c77175d327b0a025ef1c27fcd3a62a10ceeaf8f880099d"
+    },
+    {
+      "path": "assets/library/manifest.json",
+      "sha256": "fe6156aa42bf4d3258a06179918ae0b81173ecb9ae5aa2e60dbd0883fee952ff"
+    },
+    {
+      "path": "assets/library/models/car_concept/CC-BY-4.0.txt",
+      "sha256": "c8041334a99cb48852b2139253cbde5f8ac87e27f124aed51223e0d5bf0080eb"
+    },
+    {
+      "path": "assets/library/models/car_concept/LicenseRef-LegalMark-Khronos.txt",
+      "sha256": "2ea9821de870cf8d3faaa115ffc47f56632bf9f98d54d2ac1ce61592040b765c"
+    },
+    {
+      "path": "assets/library/models/car_concept/README.md",
+      "sha256": "af5f76ead54a5039288924f37081d6e1fcd5ccc5b2628faedb926325a73099cd"
+    },
+    {
+      "path": "assets/library/models/car_concept/metadata.json",
+      "sha256": "89555a6cb9dc0a4f300abe3cc6476c2d8d77c6f3f2cbde9bf790c1bd320027ed"
+    },
+    {
+      "path": "assets/library/models/lee_perry_smith/LeePerrySmith_License.txt",
+      "sha256": "7cf4da43a6ae6d32f7f7d063fe129a19468af6f4fe7c53b937f83959709fcb50"
+    },
+    {
+      "path": "assets/library/models/lee_perry_smith_original/Infinite-Scan_License.txt",
+      "sha256": "1b59bb1510129b9048e9c69a8edb4526ad7dbef33a54010df16a6b194deacfe7"
+    },
+    {
+      "path": "assets/library/models/lee_perry_smith_original/head.mtl",
+      "sha256": "daf4567ba08cb844fba7b0902649b91f88dc31c9f86f1a49be9f4263b60c5109"
+    },
+    {
+      "path": "docs/RELEASE_v0.5.0.md",
+      "sha256": "53ab82267e980326bfe891a4fb1a668fab5ee312d939a520329238ac412c6103"
+    },
+    {
+      "path": "runtime/THIRD_PARTY_NOTICES_v050.txt",
+      "sha256": "29111abf28846080520297d49c2fc7559161f77072c1d7531d30372bdfee53f3"
+    },
+    {
+      "path": "runtime/licenses/Node-v24.22.3-LICENSE.txt",
+      "sha256": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace"
+    },
+    {
+      "path": "runtime/licenses/common/AGPL-3.0",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "runtime/licenses/common/Apache-2.0",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "runtime/licenses/common/Artistic",
+      "sha256": "dd90d4f42e4dcadf5a7c09eea0189d93c7b37ae560c91f0f6d5233ed3b9292a2"
+    },
+    {
+      "path": "runtime/licenses/common/Artistic-2.0",
+      "sha256": "5c29658b80a9cbb016dfe238ece8b86b5e63761355df8b872126d35bebce4303"
+    },
+    {
+      "path": "runtime/licenses/common/BSD",
+      "sha256": "5d588eb3b157d52112afea935c88a7ff9efddc1e2d95a42c25d3b96ad9055008"
+    },
+    {
+      "path": "runtime/licenses/common/BSL-1.0",
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    {
+      "path": "runtime/licenses/common/CC-BY-3.0",
+      "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76"
+    },
+    {
+      "path": "runtime/licenses/common/CC-BY-4.0",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "runtime/licenses/common/CC-BY-SA-3.0",
+      "sha256": "3f941b3b89cf7b8370ceb83cc76d2120d471b58735d8ca60238a751a48d7f72f"
+    },
+    {
+      "path": "runtime/licenses/common/CC-BY-SA-4.0",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "path": "runtime/licenses/common/CC0-1.0",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "runtime/licenses/common/GFDL",
+      "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4"
+    },
+    {
+      "path": "runtime/licenses/common/GFDL-1.1",
+      "sha256": "1040f0fffcf5a73398512aaa3f7cf89b7e4bb8feb13c661ad71184e015c7fcb6"
+    },
+    {
+      "path": "runtime/licenses/common/GFDL-1.2",
+      "sha256": "2652c22ba086f92e55ae4a9f9c890ad4766ffd7814a73d318e22a597edf857a4"
+    },
+    {
+      "path": "runtime/licenses/common/GFDL-1.3",
+      "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4"
+    },
+    {
+      "path": "runtime/licenses/common/GPL",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "runtime/licenses/common/GPL-1",
+      "sha256": "49c007bafb5ad6dd9f9d4dae4d3ac0461975498150c05d684c551f0914ab486c"
+    },
+    {
+      "path": "runtime/licenses/common/GPL-2",
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    {
+      "path": "runtime/licenses/common/GPL-3",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "runtime/licenses/common/LGPL",
+      "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+    },
+    {
+      "path": "runtime/licenses/common/LGPL-2",
+      "sha256": "cc535c21133c895b56b374c8a1dc1eb948d99003ed2b47372069456b62f42b24"
+    },
+    {
+      "path": "runtime/licenses/common/LGPL-2.1",
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+    },
+    {
+      "path": "runtime/licenses/common/LGPL-3",
+      "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+    },
+    {
+      "path": "runtime/licenses/common/MPL-1.1",
+      "sha256": "f849fc26a7a99981611a3a370e83078deb617d12a45776d6c4cada4d338be469"
+    },
+    {
+      "path": "runtime/licenses/common/MPL-2.0",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+    },
+    {
+      "path": "runtime/licenses/common/OFL-1.1",
+      "sha256": "1d361a8f8e8ce6e68457dcd93fb56e162e6baa3bbb7e7573a290d44399f6b57e"
+    },
+    {
+      "path": "runtime/licenses/system/ffmpeg-copyright",
+      "sha256": "28700587b4c278cd4e24adf4174a6fbe2510f27af962966d9ff15144b0b9ddbb"
+    },
+    {
+      "path": "runtime/licenses/system/libaom3-copyright",
+      "sha256": "4bb7b0d9f568bb6fd91b6505f7d6c81edab21e12707b7fd28bc2bcbb01af9d4d"
+    },
+    {
+      "path": "runtime/licenses/system/libasound2-data-copyright",
+      "sha256": "28615d5f059d212259b6a82f6326daf8753349df8dfbdcd108310460ed2ec04f"
+    },
+    {
+      "path": "runtime/licenses/system/libasound2t64-copyright",
+      "sha256": "28615d5f059d212259b6a82f6326daf8753349df8dfbdcd108310460ed2ec04f"
+    },
+    {
+      "path": "runtime/licenses/system/libass9-copyright",
+      "sha256": "c3eb686a3786caa0e3033ee78908b6996a60fe9d163ecf7dc1c61871e19f88b7"
+    },
+    {
+      "path": "runtime/licenses/system/libassimp5-copyright",
+      "sha256": "80b930124a6edcc3dec2e2aa93f733bbf886e94c28ce0da492b95cecf5bb3a7f"
+    },
+    {
+      "path": "runtime/licenses/system/libassuan9-copyright",
+      "sha256": "77098ae4bd20a17039c27a742aaec873c0317793a2867332b3083509c16cfb9a"
+    },
+    {
+      "path": "runtime/licenses/system/libasyncns0-copyright",
+      "sha256": "26f98be71539b8f1038fbaf51551598d0e2eb16f98db9a62094fc85db5f1c25d"
+    },
+    {
+      "path": "runtime/licenses/system/libatomic1-copyright",
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    {
+      "path": "runtime/licenses/system/libatspi2.0-0t64-copyright",
+      "sha256": "72fbc9d2c44016dd061f3f63f75253e57089bcd23a4f9023039de4631e7cf918"
+    },
+    {
+      "path": "runtime/licenses/system/libavahi-client3-copyright",
+      "sha256": "66849d0ab7cbf0d770e40e00276ed8d264ed8974c0e064fb12814c0f80430c5d"
+    },
+    {
+      "path": "runtime/licenses/system/libavahi-common-data-copyright",
+      "sha256": "66849d0ab7cbf0d770e40e00276ed8d264ed8974c0e064fb12814c0f80430c5d"
+    },
+    {
+      "path": "runtime/licenses/system/libavahi-common3-copyright",
+      "sha256": "66849d0ab7cbf0d770e40e00276ed8d264ed8974c0e064fb12814c0f80430c5d"
+    },
+    {
+      "path": "runtime/licenses/system/libavc1394-0-copyright",
+      "sha256": "969fc10f87167c30b27e73f3774347f362ad4cfbca4754d3b1b95c6f4b0a0250"
+    },
+    {
+      "path": "runtime/licenses/system/libavcodec61-copyright",
+      "sha256": "28700587b4c278cd4e24adf4174a6fbe2510f27af962966d9ff15144b0b9ddbb"
+    },
+    {
+      "path": "runtime/licenses/system/libavdevice61-copyright",
+      "sha256": "28700587b4c278cd4e24adf4174a6fbe2510f27af962966d9ff15144b0b9ddbb"
+    },
+    {
+      "path": "runtime/licenses/system/libavfilter10-copyright",
+      "sha256": "28700587b4c278cd4e24adf4174a6fbe2510f27af962966d9ff15144b0b9ddbb"
+    },
+    {
+      "path": "runtime/licenses/system/libavformat61-copyright",
+      "sha256": "28700587b4c278cd4e24adf4174a6fbe2510f27af962966d9ff15144b0b9ddbb"
+    },
+    {
+      "path": "runtime/licenses/system/libavutil59-copyright",
+      "sha256": "28700587b4c278cd4e24adf4174a6fbe2510f27af962966d9ff15144b0b9ddbb"
+    },
+    {
+      "path": "runtime/licenses/system/libb2-1-copyright",
+      "sha256": "8ab5efc2b43fee31be3c4ffaa2fed49f22fa050b2b5eb81b4c792c11d964ff0f"
+    },
+    {
+      "path": "runtime/licenses/system/libblas3-copyright",
+      "sha256": "145be93a3312bd4365e4a6042a6c3ec63ae7bc6648d747b81f2e986824704480"
+    },
+    {
+      "path": "runtime/licenses/system/libblkid1-copyright",
+      "sha256": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    {
+      "path": "runtime/licenses/system/libbluray2-copyright",
+      "sha256": "4e890ce8aa03539f2a76b929552e1c4791a4a1619317c9379d0c506a2faedf0d"
+    },
+    {
+      "path": "runtime/licenses/system/libbs2b0-copyright",
+      "sha256": "4eae2784b24067760ee71be463d4db0dc17839c847f1bf66b2acee86cd417b6c"
+    },
+    {
+      "path": "runtime/licenses/system/libbsd0-copyright",
+      "sha256": "47eaa031b1741a33a93e7cc8909bfe153acaec7ddff12e4dc7377d0e2ec10e91"
+    },
+    {
+      "path": "runtime/licenses/system/libbz2-1.0-copyright",
+      "sha256": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+    },
+    {
+      "path": "runtime/licenses/system/libcaca0-copyright",
+      "sha256": "e21e009287c257751eb129d7749f198cf7a9d73bd7b23a0d9cc849572c9190ed"
+    },
+    {
+      "path": "runtime/licenses/system/libcairo-gobject2-copyright",
+      "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+    },
+    {
+      "path": "runtime/licenses/system/libcairo2-copyright",
+      "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+    },
+    {
+      "path": "runtime/licenses/system/libcairomm-1.0-1v5-copyright",
+      "sha256": "fd3c04081ee3a48f25cda9d8443496ae886287b4a3d83bf66dd0b8c438a2696c"
+    },
+    {
+      "path": "runtime/licenses/system/libcap-ng0-copyright",
+      "sha256": "567997de097e3738564c90e6fe13343b2daae21a7926d6fb161df41322c1840b"
+    },
+    {
+      "path": "runtime/licenses/system/libcap2-bin-copyright",
+      "sha256": "04f9fb974e10f6ca0cd226811f72b3855f8383daad0e5de7adac8d5b0b7796c3"
+    },
+    {
+      "path": "runtime/licenses/system/libcap2-copyright",
+      "sha256": "04f9fb974e10f6ca0cd226811f72b3855f8383daad0e5de7adac8d5b0b7796c3"
+    },
+    {
+      "path": "runtime/licenses/system/libcdio-cdda2t64-copyright",
+      "sha256": "f04054bdd733e525f49c9ff4bd2288c971796e572386666195035ce56afaa93c"
+    },
+    {
+      "path": "runtime/licenses/system/libcdio-paranoia2t64-copyright",
+      "sha256": "f04054bdd733e525f49c9ff4bd2288c971796e572386666195035ce56afaa93c"
+    },
+    {
+      "path": "runtime/licenses/system/libcdio19t64-copyright",
+      "sha256": "69dfb63c2f5be3e7c93b3336f8be4d0814a15381b6c6296ccb874c0db1bfd470"
+    },
+    {
+      "path": "runtime/licenses/system/libchromaprint1-copyright",
+      "sha256": "23dfbeb067dc73487dce9a90bfb42a5e8e69d985c6a890cbb41068f53a2bb8f9"
+    },
+    {
+      "path": "runtime/licenses/system/libcjson1-copyright",
+      "sha256": "720c3c9cc0f8d29113ac4cc6de63c23118aaa9cc8e626b79401ccfd7ce905b1d"
+    },
+    {
+      "path": "runtime/licenses/system/libcloudproviders0-copyright",
+      "sha256": "950a9f9c5d081d138f29643696619b9a8d2134386555e244774faa2d9a464e00"
+    },
+    {
+      "path": "runtime/licenses/system/libcodec2-1.2-copyright",
+      "sha256": "fd07bd00dbf40eff6b292e2b6774cd2a01f3d839137c6a7622d6f088af220d97"
+    },
+    {
+      "path": "runtime/licenses/system/libcrypt-dev-copyright",
+      "sha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16"
+    },
+    {
+      "path": "runtime/licenses/system/libcrypt1-copyright",
+      "sha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16"
+    },
+    {
+      "path": "runtime/licenses/system/libcups2t64-copyright",
+      "sha256": "82dabde9d9e18c5929f320e274095627f2ed1c45153fd4744ab884adac65c425"
+    },
+    {
+      "path": "runtime/licenses/system/libdatrie1-copyright",
+      "sha256": "7c994f175cb0da0bbe158f729ca43bc6193bb99d3c8bc82b41c46d93904b584d"
+    },
+    {
+      "path": "runtime/licenses/system/libdav1d7-copyright",
+      "sha256": "38aaebbbf5ab0c19a5d4029acb5ce6566f8bd95e07eff6f6472753f5bea83d97"
+    },
+    {
+      "path": "runtime/licenses/system/libdbus-1-3-copyright",
+      "sha256": "f5fd0bfcceb21f4c23a517368abcbfe8a4c1cfb3b521757b50fae4898840fe35"
+    },
+    {
+      "path": "runtime/licenses/system/libdc1394-25-copyright",
+      "sha256": "98b69ff6062d9332d0544af8992e90ec0177446af1e861ebe5fec00709ae10ee"
+    },
+    {
+      "path": "runtime/licenses/system/libdecor-0-0-copyright",
+      "sha256": "598201e144e867fc6ea003d8418e730db56448825e3989a66f0ac3b79142b979"
+    },
+    {
+      "path": "runtime/licenses/system/libdouble-conversion3-copyright",
+      "sha256": "1cc0b36cdfe5a674e11cb9907a88291c7602d3805bddd334cc07d57231a0cd00"
+    },
+    {
+      "path": "runtime/licenses/system/libdrm-amdgpu1-copyright",
+      "sha256": "512c9a57fd8b449aa157351da9df07bf8e19f767e496a72205a4020268ddb2e0"
+    },
+    {
+      "path": "runtime/licenses/system/libdrm-common-copyright",
+      "sha256": "512c9a57fd8b449aa157351da9df07bf8e19f767e496a72205a4020268ddb2e0"
+    },
+    {
+      "path": "runtime/licenses/system/libdrm-intel1-copyright",
+      "sha256": "512c9a57fd8b449aa157351da9df07bf8e19f767e496a72205a4020268ddb2e0"
+    },
+    {
+      "path": "runtime/licenses/system/libdrm2-copyright",
+      "sha256": "512c9a57fd8b449aa157351da9df07bf8e19f767e496a72205a4020268ddb2e0"
+    },
+    {
+      "path": "runtime/licenses/system/libdvdnav4-copyright",
+      "sha256": "0995210b67fef81fb95cb94db75cdbb2cabf6a9c2d518c446477a71056895247"
+    },
+    {
+      "path": "runtime/licenses/system/libdvdread8t64-copyright",
+      "sha256": "2e205dfcd5c256fccad82c00be13856316bef1bf776b3b367d7fd23a64b33c98"
+    },
+    {
+      "path": "runtime/licenses/system/libedit2-copyright",
+      "sha256": "2b53671050f6319be6fcdcafa434e8ccb8af629359b4afc83185867204f3927d"
+    },
+    {
+      "path": "runtime/licenses/system/libegl-mesa0-copyright",
+      "sha256": "55268f06fbc193ee1a4fe694045a9cec58ba727d74bb17b5b1d54de36873a038"
+    },
+    {
+      "path": "runtime/licenses/system/libegl1-copyright",
+      "sha256": "37920f219f60efa2fde5d003c51be0608b2159cc74c5eb6d70d630907db2d9a3"
+    },
+    {
+      "path": "runtime/licenses/system/libepoxy0-copyright",
+      "sha256": "a8be83fe8a66a6ecc1a9fbcec9cf1b43aacca69d38220a94fb37632f090b611e"
+    },
+    {
+      "path": "runtime/licenses/system/libevdev2-copyright",
+      "sha256": "588d64c855381c4f1638f91840c5cbf0a7e771cab4e6298e5b4cf6a909ea1ac7"
+    },
+    {
+      "path": "runtime/licenses/system/libexpat1-copyright",
+      "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292"
+    },
+    {
+      "path": "runtime/licenses/system/libexpat1-dev-copyright",
+      "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292"
+    },
+    {
+      "path": "runtime/licenses/system/libffi8-copyright",
+      "sha256": "25ee86cfccc2b7eb9a156a127f1e1b38c46c231f516ff201912223eaf62ee186"
+    },
+    {
+      "path": "runtime/licenses/system/libfftw3-double3-copyright",
+      "sha256": "8da846cb9e375187ccee28953159c233ba788ec1e74b2089a63c27e75f5795d3"
+    },
+    {
+      "path": "runtime/licenses/system/libfftw3-single3-copyright",
+      "sha256": "8da846cb9e375187ccee28953159c233ba788ec1e74b2089a63c27e75f5795d3"
+    },
+    {
+      "path": "runtime/licenses/system/libflac14-copyright",
+      "sha256": "2448b1e329b046bde52bc0ec613b66a9d44762c34fcef486764305b0dd82f81e"
+    },
+    {
+      "path": "runtime/licenses/system/libflite1-copyright",
+      "sha256": "77d13a5e6cbe7277b4721033f9ad15707241c2832baa8c74ec823c9ee5ebf71c"
+    },
+    {
+      "path": "runtime/licenses/system/libfontconfig1-copyright",
+      "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+    },
+    {
+      "path": "runtime/licenses/system/libfreetype6-copyright",
+      "sha256": "acdab1506824347784d2cc0a634cfa17dbf525c0d5b4902b4ac9d0d4e1fed6c7"
+    },
+    {
+      "path": "runtime/licenses/system/libfribidi0-copyright",
+      "sha256": "a9b76593ba12d42b47000f8779d0b631432147980e71464e8ba88238becbc038"
+    },
+    {
+      "path": "runtime/licenses/system/libgbm1-copyright",
+      "sha256": "55268f06fbc193ee1a4fe694045a9cec58ba727d74bb17b5b1d54de36873a038"
+    },
+    {
+      "path": "runtime/licenses/system/libgcc-14-dev-copyright",
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    {
+      "path": "runtime/licenses/system/libgcc-s1-copyright",
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    {
+      "path": "runtime/licenses/system/libgfortran5-copyright",
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    {
+      "path": "runtime/licenses/system/libgl1-copyright",
+      "sha256": "37920f219f60efa2fde5d003c51be0608b2159cc74c5eb6d70d630907db2d9a3"
+    },
+    {
+      "path": "runtime/licenses/system/libgl1-mesa-dri-copyright",
+      "sha256": "55268f06fbc193ee1a4fe694045a9cec58ba727d74bb17b5b1d54de36873a038"
+    },
+    {
+      "path": "runtime/licenses/system/libgles2-copyright",
+      "sha256": "c47158ee5545d1affd53cf78230afa7b7f0187d61545ab16bb246a475349ef1a"
+    },
+    {
+      "path": "runtime/licenses/system/libgles2/copyright",
+      "sha256": "c47158ee5545d1affd53cf78230afa7b7f0187d61545ab16bb246a475349ef1a"
+    },
+    {
+      "path": "runtime/licenses/system/libglx-mesa0-copyright",
+      "sha256": "55268f06fbc193ee1a4fe694045a9cec58ba727d74bb17b5b1d54de36873a038"
+    },
+    {
+      "path": "runtime/licenses/system/libglx0-copyright",
+      "sha256": "37920f219f60efa2fde5d003c51be0608b2159cc74c5eb6d70d630907db2d9a3"
+    },
+    {
+      "path": "runtime/licenses/system/libgme0-copyright",
+      "sha256": "05a592c9b5923026691840dd10f5f08b407a8ca94fb237850354a4128b2cdc6c"
+    },
+    {
+      "path": "runtime/licenses/system/libgmp-dev-copyright",
+      "sha256": "7d366aef5ba325150246de1d7820c4c9926cd27ca61a69948492b26cd3b61601"
+    },
+    {
+      "path": "runtime/licenses/system/libgmp10-copyright",
+      "sha256": "7d366aef5ba325150246de1d7820c4c9926cd27ca61a69948492b26cd3b61601"
+    },
+    {
+      "path": "runtime/licenses/system/libgmpxx4ldbl-copyright",
+      "sha256": "7d366aef5ba325150246de1d7820c4c9926cd27ca61a69948492b26cd3b61601"
+    },
+    {
+      "path": "runtime/licenses/system/libgnutls-dane0t64-copyright",
+      "sha256": "a07e99815cf1998f1dabbc21fe199460bfa09b85ead0d56b49a32cac3d1791b5"
+    },
+    {
+      "path": "runtime/licenses/system/libgnutls-openssl27t64-copyright",
+      "sha256": "a07e99815cf1998f1dabbc21fe199460bfa09b85ead0d56b49a32cac3d1791b5"
+    },
+    {
+      "path": "runtime/licenses/system/libgnutls28-dev-copyright",
+      "sha256": "a07e99815cf1998f1dabbc21fe199460bfa09b85ead0d56b49a32cac3d1791b5"
+    },
+    {
+      "path": "runtime/licenses/system/libgnutls30t64-copyright",
+      "sha256": "a07e99815cf1998f1dabbc21fe199460bfa09b85ead0d56b49a32cac3d1791b5"
+    },
+    {
+      "path": "runtime/licenses/system/libgomp1-copyright",
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    {
+      "path": "runtime/licenses/system/libgraphite2-3-copyright",
+      "sha256": "a33017ba0308c41bdbde4751bff349ab7b26af45fadbb1e3e7ac67c372985572"
+    },
+    {
+      "path": "runtime/licenses/system/libgsm1-copyright",
+      "sha256": "546515a7de6c93db62b6b32bd4ad35bce0314055c255889a70a51a8aae6f3cd8"
+    },
+    {
+      "path": "runtime/licenses/system/libgtk-3-0t64-copyright",
+      "sha256": "ededd0b07c091f82888eacad33ecd01018d0ccdf85e91f0f5d85de58529f6842"
+    },
+    {
+      "path": "runtime/licenses/system/libgtk-3-common-copyright",
+      "sha256": "ededd0b07c091f82888eacad33ecd01018d0ccdf85e91f0f5d85de58529f6842"
+    },
+    {
+      "path": "runtime/licenses/system/libgudev-1.0-0-copyright",
+      "sha256": "e8208610819fd05fca6ea4776156858bb934e29c408ae9bdac4a8266a53178e3"
+    },
+    {
+      "path": "runtime/licenses/system/libharfbuzz-gobject0-copyright",
+      "sha256": "9295e101a07824e8ae77c448884bd357a64b831cd4c47f125bf4ac7ea0d8f911"
+    },
+    {
+      "path": "runtime/licenses/system/libharfbuzz-subset0-copyright",
+      "sha256": "9295e101a07824e8ae77c448884bd357a64b831cd4c47f125bf4ac7ea0d8f911"
+    },
+    {
+      "path": "runtime/licenses/system/libharfbuzz0b-copyright",
+      "sha256": "9295e101a07824e8ae77c448884bd357a64b831cd4c47f125bf4ac7ea0d8f911"
+    },
+    {
+      "path": "runtime/licenses/system/libhogweed6t64-copyright",
+      "sha256": "344396197142cd506468b20029ea5722d507c980129bb3db4af02424ed6f39c6"
+    },
+    {
+      "path": "runtime/licenses/system/libhwloc-plugins-copyright",
+      "sha256": "ef9d59c01a1296041369997b7c684867fe58473d02ae575aca6454c9db2297fc"
+    },
+    {
+      "path": "runtime/licenses/system/libhwloc15-copyright",
+      "sha256": "ef9d59c01a1296041369997b7c684867fe58473d02ae575aca6454c9db2297fc"
+    },
+    {
+      "path": "runtime/licenses/system/libhwy1t64-copyright",
+      "sha256": "fd82ff294401d62244717374587aa9daa62934600096460a8565d215ff902f8c"
+    },
+    {
+      "path": "runtime/licenses/system/libice6-copyright",
+      "sha256": "fc16500a74acc2d0a7bb2fa1005956a52551abdce2afe0642a9a8dc2b6af53c6"
+    },
+    {
+      "path": "runtime/licenses/system/libidn2-0-copyright",
+      "sha256": "32df8170a3c5e55c553f684576a2911e6a0611320ccd7fd65f7dceae26be61ee"
+    },
+    {
+      "path": "runtime/licenses/system/libidn2-dev-copyright",
+      "sha256": "32df8170a3c5e55c553f684576a2911e6a0611320ccd7fd65f7dceae26be61ee"
+    },
+    {
+      "path": "runtime/licenses/system/libiec61883-0-copyright",
+      "sha256": "f8352dda6da96f54e70757252193d82680c783a9d05954d76f503e5136d83dde"
+    },
+    {
+      "path": "runtime/licenses/system/libinput-bin-copyright",
+      "sha256": "f075af6e7319a471289bc1908aae04e44ba954ea53b11fcf42ee8d5422f40363"
+    },
+    {
+      "path": "runtime/licenses/system/libinput10-copyright",
+      "sha256": "f075af6e7319a471289bc1908aae04e44ba954ea53b11fcf42ee8d5422f40363"
+    },
+    {
+      "path": "runtime/licenses/system/libjack-jackd2-0-copyright",
+      "sha256": "22431492e086539e9ed8373816901405d9dd3ff44351f99fff7e1d5ca267f0dd"
+    },
+    {
+      "path": "runtime/licenses/system/libjpeg62-turbo-copyright",
+      "sha256": "3821184e23385bf2cdc01f56bd999b34036fc3aa03d5135d41680374eb81bf8a"
+    },
+    {
+      "path": "runtime/licenses/system/libjxl0.11-copyright",
+      "sha256": "cf449aae49be7e62803ac2ee7f4bd63d1156c1ace680908d24a3856215cd3329"
+    },
+    {
+      "path": "runtime/licenses/system/libk5crypto3-copyright",
+      "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816"
+    },
+    {
+      "path": "runtime/licenses/system/libkeyutils1-copyright",
+      "sha256": "73f5682b0466f41cea2b9b7f1ff8a8052464f6c09fb29eeac4490512af09bd50"
+    },
+    {
+      "path": "runtime/licenses/system/libkrb5-3-copyright",
+      "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816"
+    },
+    {
+      "path": "runtime/licenses/system/libkrb5-dev-copyright",
+      "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816"
+    },
+    {
+      "path": "runtime/licenses/system/libkrb5support0-copyright",
+      "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816"
+    },
+    {
+      "path": "runtime/licenses/system/liblapack3-copyright",
+      "sha256": "145be93a3312bd4365e4a6042a6c3ec63ae7bc6648d747b81f2e986824704480"
+    },
+    {
+      "path": "runtime/licenses/system/liblcms2-2-copyright",
+      "sha256": "420fd2c72204652c08a48548a0d1002edab3d9b180d3c416578c61f74092f460"
+    },
+    {
+      "path": "runtime/licenses/system/libldap-dev-copyright",
+      "sha256": "2656a8ac4f2fda614be8fe6fd7f649665a6ca3abcf19f6ac125e2ff165b60939"
+    },
+    {
+      "path": "runtime/licenses/system/libldap2-copyright",
+      "sha256": "2656a8ac4f2fda614be8fe6fd7f649665a6ca3abcf19f6ac125e2ff165b60939"
+    },
+    {
+      "path": "runtime/licenses/system/liblilv-0-0-copyright",
+      "sha256": "96d6d24fc294b9b21982d012da3424136c967e6a3545d3123a4fc66f28424dc5"
+    },
+    {
+      "path": "runtime/licenses/system/libllvm17t64-copyright",
+      "sha256": "dc2a171c75ca72818f7f4312602f27cb0e4bf6d010a86e7073a3797cb228ddff"
+    },
+    {
+      "path": "runtime/licenses/system/libllvm19-copyright",
+      "sha256": "4c22cf66ddd6dfae2ac4e034342f93a9c96581d5e88c7bb700a125a71cf66cd7"
+    },
+    {
+      "path": "runtime/licenses/system/libltdl7-copyright",
+      "sha256": "89186d1b870fc70e23f3cac2ccfa657c1697a53c1386e85dbaaa2042d4b76048"
+    },
+    {
+      "path": "runtime/licenses/system/liblzma5-copyright",
+      "sha256": "d755588e2d89d7845d0d4e718ac45d49ae9fc53cec4540af105963c20598f9d7"
+    },
+    {
+      "path": "runtime/licenses/system/libmbedcrypto16-copyright",
+      "sha256": "446042a6d62055e5617c220129b03063deff1a2b595ac29d9d10a9058cc10981"
+    },
+    {
+      "path": "runtime/licenses/system/libmd0-copyright",
+      "sha256": "4365ef6255ad553fce69dd4bc0e093472c5d0e41b8ea493a545cc926ce171aa6"
+    },
+    {
+      "path": "runtime/licenses/system/libmd4c0-copyright",
+      "sha256": "9d28637a59aabfb177971159ca182f6fc039e3f8fce383a6cfff7b821ececfbf"
+    },
+    {
+      "path": "runtime/licenses/system/libmount1-copyright",
+      "sha256": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    {
+      "path": "runtime/licenses/system/libmp3lame0-copyright",
+      "sha256": "f0e4c5098ffedad31473eec38810c26409223858fb8d63dd7685bf225f96bc5d"
+    },
+    {
+      "path": "runtime/licenses/system/libmpg123-0t64-copyright",
+      "sha256": "ba3657ec83ab9af9070bacccc6c9735d1856c8a5adab275708ba3d4c9e41b5f8"
+    },
+    {
+      "path": "runtime/licenses/system/libmtdev1t64-copyright",
+      "sha256": "b502da9f272701b04af7f80670e381193e5fd86134d73f7a4c67b6375e43d355"
+    },
+    {
+      "path": "runtime/licenses/system/libmysofa1-copyright",
+      "sha256": "99aab76301ca56da29c87971d0f57a41e11651c453a601b01d51baf0b81be39c"
+    },
+    {
+      "path": "runtime/licenses/system/libncursesw6-copyright",
+      "sha256": "f838d6048fbc59356b7e56c207a7cb32dc6bf4adea95514a002596bde8f6e1e7"
+    },
+    {
+      "path": "runtime/licenses/system/libnettle8t64-copyright",
+      "sha256": "344396197142cd506468b20029ea5722d507c980129bb3db4af02424ed6f39c6"
+    },
+    {
+      "path": "runtime/licenses/system/libnorm1t64-copyright",
+      "sha256": "88c38443da2ea7d228b3d3e4e13138c02b41448e1210ad0e6277516c9ad493ef"
+    },
+    {
+      "path": "runtime/licenses/system/libnuma1-copyright",
+      "sha256": "179c34f5e56cd0b6b73dd7970a97357ee784e2236e8293826656c7ebb3bface7"
+    },
+    {
+      "path": "runtime/licenses/system/libodbc2-copyright",
+      "sha256": "c204f83219805812affd9113d46d15cf91fd0d0a8a6e081ba4e4e1ec2ce6e841"
+    },
+    {
+      "path": "runtime/licenses/system/libodbcinst2-copyright",
+      "sha256": "c204f83219805812affd9113d46d15cf91fd0d0a8a6e081ba4e4e1ec2ce6e841"
+    },
+    {
+      "path": "runtime/licenses/system/libogg0-copyright",
+      "sha256": "36bb02bf6a764f4fac0ca9d38d2563932513df6015d98bd162624b18feaf096c"
+    },
+    {
+      "path": "runtime/licenses/system/libopenal-data-copyright",
+      "sha256": "5c291477887a138b456ffd1de5fe8234f633aa2a49dc6aa85152af7ff1e6056e"
+    },
+    {
+      "path": "runtime/licenses/system/libopenal1-copyright",
+      "sha256": "5c291477887a138b456ffd1de5fe8234f633aa2a49dc6aa85152af7ff1e6056e"
+    },
+    {
+      "path": "runtime/licenses/system/libopengl0-copyright",
+      "sha256": "37920f219f60efa2fde5d003c51be0608b2159cc74c5eb6d70d630907db2d9a3"
+    },
+    {
+      "path": "runtime/licenses/system/libopenjp2-7-copyright",
+      "sha256": "ba3ae385ad2337d6cfc862e280a9f155bb421b43f6ee47e77ebcaaf24e992151"
+    },
+    {
+      "path": "runtime/licenses/system/libopenmpt0t64-copyright",
+      "sha256": "5998a8ed3e0b53886019f9cdb54a2048ee3c26308db7fc692585c9721fb42e6b"
+    },
+    {
+      "path": "runtime/licenses/system/libopus0-copyright",
+      "sha256": "7c9b923fe330bd98d4736866d6a0b8ca99a971c09d4a300dbfb20566a5707c60"
+    },
+    {
+      "path": "runtime/licenses/system/libp11-kit-dev-copyright",
+      "sha256": "008107de203c9f89a6c71b625fb47e10074c6b7ccb0e310694014d4551f67b2b"
+    },
+    {
+      "path": "runtime/licenses/system/libp11-kit0-copyright",
+      "sha256": "008107de203c9f89a6c71b625fb47e10074c6b7ccb0e310694014d4551f67b2b"
+    },
+    {
+      "path": "runtime/licenses/system/libpango-1.0-0-copyright",
+      "sha256": "8d9dd932bc836ab2ea02e0b13c7cc1e9e5472a71008f0caa2a8793eb5780ee94"
+    },
+    {
+      "path": "runtime/licenses/system/libpangocairo-1.0-0-copyright",
+      "sha256": "8d9dd932bc836ab2ea02e0b13c7cc1e9e5472a71008f0caa2a8793eb5780ee94"
+    },
+    {
+      "path": "runtime/licenses/system/libpangoft2-1.0-0-copyright",
+      "sha256": "8d9dd932bc836ab2ea02e0b13c7cc1e9e5472a71008f0caa2a8793eb5780ee94"
+    },
+    {
+      "path": "runtime/licenses/system/libpcre2-16-0-copyright",
+      "sha256": "e915cde4251f96ec6af107ecd2e194440a4e69440893b0c982802f8a1e4ae40a"
+    },
+    {
+      "path": "runtime/licenses/system/libpcre2-8-0-copyright",
+      "sha256": "e915cde4251f96ec6af107ecd2e194440a4e69440893b0c982802f8a1e4ae40a"
+    },
+    {
+      "path": "runtime/licenses/system/libpgm-5.3-0t64-copyright",
+      "sha256": "07836d892d92dcef15583e4e01569805498b95769f1c85d79bc996821dace2cf"
+    },
+    {
+      "path": "runtime/licenses/system/libpixman-1-0-copyright",
+      "sha256": "1b3fb5690861e15ca4fd6640fd4def4b2576617942eec04b6fcb7d8bc6c4c9da"
+    },
+    {
+      "path": "runtime/licenses/system/libplacebo349-copyright",
+      "sha256": "658af7c1f1d24e039de3e78ec040fd13058ec8ee64c7b6548df05ac687a69efb"
+    },
+    {
+      "path": "runtime/licenses/system/libpng16-16t64-copyright",
+      "sha256": "7e729164c60950b2b57f1712d82a051c9ba54f421c9b69815d9e4686ddc5709b"
+    },
+    {
+      "path": "runtime/licenses/system/libpocketsphinx3-copyright",
+      "sha256": "91659750a0e32efdc83de917f3012cff154e1fefabacf48228bb4993becda8d7"
+    },
+    {
+      "path": "runtime/licenses/system/libpostproc58-copyright",
+      "sha256": "28700587b4c278cd4e24adf4174a6fbe2510f27af962966d9ff15144b0b9ddbb"
+    },
+    {
+      "path": "runtime/licenses/system/libpq5-copyright",
+      "sha256": "afcc052a946b4117667527211b4ca303f07044f5585222f4c8f577e0764b2123"
+    },
+    {
+      "path": "runtime/licenses/system/libpulse-mainloop-glib0-copyright",
+      "sha256": "aff3f1d729168de06e34d940dc493cc305a6e4a6278f1ac38ee52ec0f69e342c"
+    },
+    {
+      "path": "runtime/licenses/system/libpulse0-copyright",
+      "sha256": "aff3f1d729168de06e34d940dc493cc305a6e4a6278f1ac38ee52ec0f69e342c"
+    },
+    {
+      "path": "runtime/licenses/system/librabbitmq4-copyright",
+      "sha256": "99f53e190f9ca2ec8a8cbd98f2ccd34f885e91e0e36bceacfa763582dfa2f8f7"
+    },
+    {
+      "path": "runtime/licenses/system/librav1e0.7-copyright",
+      "sha256": "e07d0f301681c1e8eede9c1bc91e3bc27fbd83b035941e4f2c59134d2787a872"
+    },
+    {
+      "path": "runtime/licenses/system/libraw1394-11-copyright",
+      "sha256": "8179158680353631133a7339cdcd3637613cbc8f227b7681cdb1d9c1f874dad6"
+    },
+    {
+      "path": "runtime/licenses/system/librist4-copyright",
+      "sha256": "e67ffa708e79c29f03c5621e9feb89f4931c01ec5aaa361f11ac57bccfd476f2"
+    },
+    {
+      "path": "runtime/licenses/system/librubberband2-copyright",
+      "sha256": "80f712399b0d8c1ce4522816f88e7192b5e403cd88a035a6583bfff9b382ff19"
+    },
+    {
+      "path": "runtime/licenses/system/libsamplerate0-copyright",
+      "sha256": "870b641e1bbc7459889f632a691d410e8be634cdd1d33e187b27bcbb2290ea73"
+    },
+    {
+      "path": "runtime/licenses/system/libsasl2-2-copyright",
+      "sha256": "ddb128a81d3a140ef5b3574ae000a1a50d0cb9a2ec59917121a155f91b670166"
+    },
+    {
+      "path": "runtime/licenses/system/libsasl2-modules-db-copyright",
+      "sha256": "ddb128a81d3a140ef5b3574ae000a1a50d0cb9a2ec59917121a155f91b670166"
+    },
+    {
+      "path": "runtime/licenses/system/libsdl2-2.0-0-copyright",
+      "sha256": "a7cfc1e6aa0cfba5121b3faead3e2d351028ec153bba6059065f670ad5944ad6"
+    },
+    {
+      "path": "runtime/licenses/system/libselinux1-copyright",
+      "sha256": "864f1bb189f609075d580b8c4aada16d85a44546884f1687989e1cacc8c56751"
+    },
+    {
+      "path": "runtime/licenses/system/libserd-0-0-copyright",
+      "sha256": "4a42ae294f96da07eade9797d7fd0d7f5659c3a945e1ef4f7287eeb06d9398d9"
+    },
+    {
+      "path": "runtime/licenses/system/libsharpyuv0-copyright",
+      "sha256": "725344c9200f6e6dad88d1ea88add2d673cdf1d8fbc3961bcd2693ab0c26d30d"
+    },
+    {
+      "path": "runtime/licenses/system/libshine3-copyright",
+      "sha256": "b631215db51471d41765f415b55a76fabc553f4a33760c7740c9e31d33a4aba8"
+    },
+    {
+      "path": "runtime/licenses/system/libslang2-copyright",
+      "sha256": "4dd1b22c5be50fb61c6722022392d6259fdcd3e0f9e5d2e16d8fa7cf4bdaf3e0"
+    },
+    {
+      "path": "runtime/licenses/system/libsm6-copyright",
+      "sha256": "333d829128c80619625f7e43a0ff0e79f36812b2b7ba12696eec9b4b42ce729b"
+    },
+    {
+      "path": "runtime/licenses/system/libsmartcols1-copyright",
+      "sha256": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    {
+      "path": "runtime/licenses/system/libsnappy1v5-copyright",
+      "sha256": "6e3b7206a2a68d959274c289922e06bd19788a3d48d3bf74e92db43ee21593e6"
+    },
+    {
+      "path": "runtime/licenses/system/libsndfile1-copyright",
+      "sha256": "66706015979e7ecb0ddfd155c00c5f70d0b69a5f7aa78481ee8ce31e3bf2139a"
+    },
+    {
+      "path": "runtime/licenses/system/libsodium23-copyright",
+      "sha256": "10d3576a7a0af8afb5601f358c06eb8c24b02192bb71ed4fb9a328a0979ec74b"
+    },
+    {
+      "path": "runtime/licenses/system/libsord-0-0-copyright",
+      "sha256": "123b31a525d9946fe17a0f38e8d54e8e7ae325dad72997ad06aac20b7546e643"
+    },
+    {
+      "path": "runtime/licenses/system/libsoxr0-copyright",
+      "sha256": "a56a0046bfa8ae9907f9847d50158dadee4ae4884db2f3841a3184f5f627a729"
+    },
+    {
+      "path": "runtime/licenses/system/libspeex1-copyright",
+      "sha256": "9bd13b2ec0f10da92819d14c44cf6ddca15a191a23ee360e665fa1f68a53d984"
+    },
+    {
+      "path": "runtime/licenses/system/libsphinxbase3t64-copyright",
+      "sha256": "123dec2e4488513eaf0a8c104188807fac5591feb14bdd12aae49cd8edd62311"
+    },
+    {
+      "path": "runtime/licenses/system/libsratom-0-0-copyright",
+      "sha256": "892618b130b655368611eaad45c7458242a8fc37aa049da999793fa65c201d6b"
+    },
+    {
+      "path": "runtime/licenses/system/libssh-4-copyright",
+      "sha256": "4cee4f0ea834fceb25e80a87cd685cdc2bab2d11d62ba0c1fe3fad24bfd0de9a"
+    },
+    {
+      "path": "runtime/licenses/system/libssh2-1-dev-copyright",
+      "sha256": "fb5d6b7a53710b6ba04e412a016d222a3e56b9d6e1a2572a8ffc2eae05e6acfb"
+    },
+    {
+      "path": "runtime/licenses/system/libssh2-1t64-copyright",
+      "sha256": "fb5d6b7a53710b6ba04e412a016d222a3e56b9d6e1a2572a8ffc2eae05e6acfb"
+    },
+    {
+      "path": "runtime/licenses/system/libssl-dev-copyright",
+      "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+    },
+    {
+      "path": "runtime/licenses/system/libssl3t64-copyright",
+      "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+    },
+    {
+      "path": "runtime/licenses/system/libstdc++-14-dev-copyright",
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    {
+      "path": "runtime/licenses/system/libstdc++6-copyright",
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    {
+      "path": "runtime/licenses/system/libsvtav1enc2-copyright",
+      "sha256": "66433ce51ad1f83c561940a0af5f78e45a1beee67e5cc5087c1f0c5d2736e1e4"
+    },
+    {
+      "path": "runtime/licenses/system/libswresample5-copyright",
+      "sha256": "28700587b4c278cd4e24adf4174a6fbe2510f27af962966d9ff15144b0b9ddbb"
+    },
+    {
+      "path": "runtime/licenses/system/libswscale8-copyright",
+      "sha256": "28700587b4c278cd4e24adf4174a6fbe2510f27af962966d9ff15144b0b9ddbb"
+    },
+    {
+      "path": "runtime/licenses/system/libsystemd-shared-copyright",
+      "sha256": "a79e4b379cabbd960bb44f6cc1a069081a3778c59a25ee529b68df5a2cb7d27d"
+    },
+    {
+      "path": "runtime/licenses/system/libsystemd0-copyright",
+      "sha256": "a79e4b379cabbd960bb44f6cc1a069081a3778c59a25ee529b68df5a2cb7d27d"
+    },
+    {
+      "path": "runtime/licenses/system/libtasn1-6-copyright",
+      "sha256": "5f9f7b538d221104bdb561ae80fd794ec5f813eb8fd04650293bddcc0f856e7d"
+    },
+    {
+      "path": "runtime/licenses/system/libtasn1-6-dev-copyright",
+      "sha256": "5f9f7b538d221104bdb561ae80fd794ec5f813eb8fd04650293bddcc0f856e7d"
+    },
+    {
+      "path": "runtime/licenses/system/libthai-data-copyright",
+      "sha256": "62d2835587b92a6abdbe62fe4524a7b6a59ac478df2c591eb98c3fbce6c3fa08"
+    },
+    {
+      "path": "runtime/licenses/system/libthai0-copyright",
+      "sha256": "62d2835587b92a6abdbe62fe4524a7b6a59ac478df2c591eb98c3fbce6c3fa08"
+    },
+    {
+      "path": "runtime/licenses/system/libtheoradec1-copyright",
+      "sha256": "4ed02a3e98153cf16e26803bb65d41772a4ed6c9f075eefa21294deb1a8a2de4"
+    },
+    {
+      "path": "runtime/licenses/system/libtheoraenc1-copyright",
+      "sha256": "4ed02a3e98153cf16e26803bb65d41772a4ed6c9f075eefa21294deb1a8a2de4"
+    },
+    {
+      "path": "runtime/licenses/system/libtinfo6-copyright",
+      "sha256": "f838d6048fbc59356b7e56c207a7cb32dc6bf4adea95514a002596bde8f6e1e7"
+    },
+    {
+      "path": "runtime/licenses/system/libts0t64-copyright",
+      "sha256": "6b79c5bd34339026d164d59755477be1975cb6c609f1aba6377a106b2544b763"
+    },
+    {
+      "path": "runtime/licenses/system/libtsan2-copyright",
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    {
+      "path": "runtime/licenses/system/libtwolame0-copyright",
+      "sha256": "147113a009ccf1c952c6903f248ac66581a3496aff7b5331fdec5e2c37f71f24"
+    },
+    {
+      "path": "runtime/licenses/system/libudev1-copyright",
+      "sha256": "a79e4b379cabbd960bb44f6cc1a069081a3778c59a25ee529b68df5a2cb7d27d"
+    },
+    {
+      "path": "runtime/licenses/system/libudfread0-copyright",
+      "sha256": "2e591d4448d6a5d38a3b2c1a2412651bd015f798ef5ac0a4bcba2b1a9a227297"
+    },
+    {
+      "path": "runtime/licenses/system/libunibreak6-copyright",
+      "sha256": "b3470fe912c697024754b5fd352d9f3b856b6696c4e7f85c34e91a044de276cd"
+    },
+    {
+      "path": "runtime/licenses/system/libunistring5-copyright",
+      "sha256": "a585cd2cc2a5fcb8e58f12c7a710a35e06e5b897c59cd5ae4a7d835f0b49eae3"
+    },
+    {
+      "path": "runtime/licenses/system/libusb-1.0-0-copyright",
+      "sha256": "a627862d217aed18b58086a8711ebf9a66b0e090fa16f64ef92b59e920921b15"
+    },
+    {
+      "path": "runtime/licenses/system/libuuid1-copyright",
+      "sha256": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    {
+      "path": "runtime/licenses/system/libva-drm2-copyright",
+      "sha256": "8d234a9a0e094a1c13a4e21e2a28856763a1890306e17679502c894606f8638c"
+    },
+    {
+      "path": "runtime/licenses/system/libva-x11-2-copyright",
+      "sha256": "8d234a9a0e094a1c13a4e21e2a28856763a1890306e17679502c894606f8638c"
+    },
+    {
+      "path": "runtime/licenses/system/libva2-copyright",
+      "sha256": "8d234a9a0e094a1c13a4e21e2a28856763a1890306e17679502c894606f8638c"
+    },
+    {
+      "path": "runtime/licenses/system/libvdpau1-copyright",
+      "sha256": "d14bf5148c76e0d329f918b97d458bc4ada79a016289d298ad72464a5ad0e18e"
+    },
+    {
+      "path": "runtime/licenses/system/libvidstab1.1-copyright",
+      "sha256": "c784a3d8760a64cb193f13425f8d667a4a183ff678d7cf0c151bb1dd0e30f3cc"
+    },
+    {
+      "path": "runtime/licenses/system/libvorbis0a-copyright",
+      "sha256": "47badad9f7f750f92cd12f44db08b6937e5b4d47935ba1cc60de0ea3a2adff9b"
+    },
+    {
+      "path": "runtime/licenses/system/libvorbisenc2-copyright",
+      "sha256": "47badad9f7f750f92cd12f44db08b6937e5b4d47935ba1cc60de0ea3a2adff9b"
+    },
+    {
+      "path": "runtime/licenses/system/libvorbisfile3-copyright",
+      "sha256": "47badad9f7f750f92cd12f44db08b6937e5b4d47935ba1cc60de0ea3a2adff9b"
+    },
+    {
+      "path": "runtime/licenses/system/libvpl2-copyright",
+      "sha256": "81a668a0aef1bb4299dd552e97595d376bc0ca6cc32af14bc60bf893636f464f"
+    },
+    {
+      "path": "runtime/licenses/system/libvpx9-copyright",
+      "sha256": "d1a1b1f5d4545ebc7d4b9cad97569b0caf2ceb4f28e761d10642eb5cae46fdb4"
+    },
+    {
+      "path": "runtime/licenses/system/libvulkan1-copyright",
+      "sha256": "c579213e28f67944a7e407816b8a8e1d2d2406b3d820e420aa923807c450dc07"
+    },
+    {
+      "path": "runtime/licenses/system/libwacom-common-copyright",
+      "sha256": "5026eb61394922e821cfea069fe9740141b1d6abd3ea900e79655ad45ea1cb8a"
+    },
+    {
+      "path": "runtime/licenses/system/libwacom9-copyright",
+      "sha256": "5026eb61394922e821cfea069fe9740141b1d6abd3ea900e79655ad45ea1cb8a"
+    },
+    {
+      "path": "runtime/licenses/system/libwayland-client0-copyright",
+      "sha256": "99ade79b69c41bfb14b8a0567e9c0acdd858d6d8ad7d3ca4f9da1cfd000954b1"
+    },
+    {
+      "path": "runtime/licenses/system/libwayland-cursor0-copyright",
+      "sha256": "99ade79b69c41bfb14b8a0567e9c0acdd858d6d8ad7d3ca4f9da1cfd000954b1"
+    },
+    {
+      "path": "runtime/licenses/system/libwayland-egl1-copyright",
+      "sha256": "99ade79b69c41bfb14b8a0567e9c0acdd858d6d8ad7d3ca4f9da1cfd000954b1"
+    },
+    {
+      "path": "runtime/licenses/system/libwayland-server0-copyright",
+      "sha256": "99ade79b69c41bfb14b8a0567e9c0acdd858d6d8ad7d3ca4f9da1cfd000954b1"
+    },
+    {
+      "path": "runtime/licenses/system/libwebp7-copyright",
+      "sha256": "725344c9200f6e6dad88d1ea88add2d673cdf1d8fbc3961bcd2693ab0c26d30d"
+    },
+    {
+      "path": "runtime/licenses/system/libwebpdemux2-copyright",
+      "sha256": "725344c9200f6e6dad88d1ea88add2d673cdf1d8fbc3961bcd2693ab0c26d30d"
+    },
+    {
+      "path": "runtime/licenses/system/libwebpmux3-copyright",
+      "sha256": "725344c9200f6e6dad88d1ea88add2d673cdf1d8fbc3961bcd2693ab0c26d30d"
+    },
+    {
+      "path": "runtime/licenses/system/libx11-6-copyright",
+      "sha256": "0b380a7fd5b2228f26e9585e56f14812efd3350f3df307507d2bc055dfd8de3e"
+    },
+    {
+      "path": "runtime/licenses/system/libx11-data-copyright",
+      "sha256": "0b380a7fd5b2228f26e9585e56f14812efd3350f3df307507d2bc055dfd8de3e"
+    },
+    {
+      "path": "runtime/licenses/system/libx11-xcb1-copyright",
+      "sha256": "0b380a7fd5b2228f26e9585e56f14812efd3350f3df307507d2bc055dfd8de3e"
+    },
+    {
+      "path": "runtime/licenses/system/libx264-164-copyright",
+      "sha256": "b8b4d68a602bf580d47237c3119e52ac7a70121de39fb365ca28a63b3a200655"
+    },
+    {
+      "path": "runtime/licenses/system/libx265-215-copyright",
+      "sha256": "ac2859168010138bce5a5a16a1c2442570ed236121352c34c1a710005b727eb5"
+    },
+    {
+      "path": "runtime/licenses/system/libxau6-copyright",
+      "sha256": "118dd263a7b91c8f21c489f949bf13281dff9e766deea92b829dac4dce66601a"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-composite0-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-cursor0-copyright",
+      "sha256": "8ee3b982784137d7e651d37c8c0978983984b0fe93ce2760013b0abbf6652bed"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-dri3-0-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-glx0-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-icccm4-copyright",
+      "sha256": "b5b83faabe190515e7a5938aa00441204cd163e24191ef7bcf5e4ac690acd376"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-image0-copyright",
+      "sha256": "daf2d51e978ec64fc21f59b12d850c2efc907c15eae5c4ba2f3237ce946476de"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-keysyms1-copyright",
+      "sha256": "cb93f3be4559362c1b8c9484a4a669677f155333456757b9be406dd7d6fa2b01"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-present0-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-randr0-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-render-util0-copyright",
+      "sha256": "fc1a08132096d37decac98a8a82e21ee8104e43c434daa2c620d19b55d8b8367"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-render0-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-res0-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-shape0-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-shm0-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-sync1-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-util1-copyright",
+      "sha256": "1142dc404c2f6845a5e9a39ee569e670fd629b3a974a03bcd64f84e57e5acd90"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-xfixes0-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-xinerama0-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-xinput0-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb-xkb1-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcb1-copyright",
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    {
+      "path": "runtime/licenses/system/libxcomposite1-copyright",
+      "sha256": "e37c7a7e4026343c3e5c13990a6d9a8879194ae3ab26bfe420b34f6f206bf35f"
+    },
+    {
+      "path": "runtime/licenses/system/libxcursor1-copyright",
+      "sha256": "817abc0ccc9e2591057be256b0f6d80edb134221ced29dd545a9eafaf40b423c"
+    },
+    {
+      "path": "runtime/licenses/system/libxdamage1-copyright",
+      "sha256": "09182bc7805ff77a41251e450cebd0d33c48a74ba8ec4b734855a22c86f50417"
+    },
+    {
+      "path": "runtime/licenses/system/libxdmcp6-copyright",
+      "sha256": "1bcbb50f8603fe8b86d330bfa460b772ea04fbd3c70e4499f0768b5340b9fd6e"
+    },
+    {
+      "path": "runtime/licenses/system/libxext6-copyright",
+      "sha256": "bc57e445ca1d9fe082c8d54189dd411ff26caa8552c9c63d44ea06a982f32124"
+    },
+    {
+      "path": "runtime/licenses/system/libxfixes3-copyright",
+      "sha256": "051ffe073ab38244c504bb379903b4ecda6081fb3d97d0d3dce44bc11712eef2"
+    },
+    {
+      "path": "runtime/licenses/system/libxi6-copyright",
+      "sha256": "c812f9c54513ae593aab9580b54a4b18219648df7068d49ca1daa47f522ba3fa"
+    },
+    {
+      "path": "runtime/licenses/system/libxinerama1-copyright",
+      "sha256": "e49d9732f261b3ffcb50c40914bd9d144de5557dad9b2ae20dbe8e3c5b3d17fb"
+    },
+    {
+      "path": "runtime/licenses/system/libxkbcommon-x11-0-copyright",
+      "sha256": "5eeaeb1b6e029a0274e1573765bb0bae2926ef96a3679203faa4fd00fdaeaa88"
+    },
+    {
+      "path": "runtime/licenses/system/libxkbcommon0-copyright",
+      "sha256": "5eeaeb1b6e029a0274e1573765bb0bae2926ef96a3679203faa4fd00fdaeaa88"
+    },
+    {
+      "path": "runtime/licenses/system/libxml2-copyright",
+      "sha256": "ee746b96cfa5be73c3ea3e4cfb1285e9b315d4c9267f99b2ee9c5d911d9fe3f4"
+    },
+    {
+      "path": "runtime/licenses/system/libxrandr2-copyright",
+      "sha256": "6d8e6239cfe9dd25bbeef06dcf0610d802ebbdc8968db87cf5adf00ff98927d4"
+    },
+    {
+      "path": "runtime/licenses/system/libxrender1-copyright",
+      "sha256": "ed2a78123a5076b4f11da38cb1ffb85b5cb9fdc26b5746c517b1d7e7a9029704"
+    },
+    {
+      "path": "runtime/licenses/system/libxss1-copyright",
+      "sha256": "3ebbe713ac6980aefc18dcf407c94f51bbf02852463294bbb6dc1ee1f9fad9c3"
+    },
+    {
+      "path": "runtime/licenses/system/libxv1-copyright",
+      "sha256": "2fe7ac649db26ec17460897402d2d54b25c6bb5dd8be7c2f58a80ae4658385ad"
+    },
+    {
+      "path": "runtime/licenses/system/libxvidcore4-copyright",
+      "sha256": "c3baa7a8b91984e32d4a53031bcf61c9b1d5aface9f592f70ae00b980b5e95c2"
+    },
+    {
+      "path": "runtime/licenses/system/libz3-4-copyright",
+      "sha256": "807f874c81a0dbce7d4e32b1a4e1ef1e094b9a3fe8579f34e60fda4f2077289c"
+    },
+    {
+      "path": "runtime/licenses/system/libzimg2-copyright",
+      "sha256": "b302dc2568943b3326d3be15d03fe968888d1673962891ea93050a2f41e6e609"
+    },
+    {
+      "path": "runtime/licenses/system/libzix-0-0-copyright",
+      "sha256": "0460f90b9445d5f84bfb17bc0a4a6efced0bca86bfe46e3400770e5ba868d471"
+    },
+    {
+      "path": "runtime/licenses/system/libzmq5-copyright",
+      "sha256": "78a1462a7c5ab0488ddacdde2fc1cdd10815f8139acac01dcab13f03dbef3a17"
+    },
+    {
+      "path": "runtime/licenses/system/libzstd-dev-copyright",
+      "sha256": "5cec9fef4d3fa7e0371fbef4ec3fc416e0105dc2a9922117f84e825cb11f50f8"
+    },
+    {
+      "path": "runtime/licenses/system/libzstd1-copyright",
+      "sha256": "5cec9fef4d3fa7e0371fbef4ec3fc416e0105dc2a9922117f84e825cb11f50f8"
+    },
+    {
+      "path": "runtime/licenses/system/libzvbi-common-copyright",
+      "sha256": "e25dd401f7454b6d4b631e53e2f69d42d5bc132038c467d8d492da5952a2d6a5"
+    },
+    {
+      "path": "runtime/licenses/system/libzvbi0t64-copyright",
+      "sha256": "e25dd401f7454b6d4b631e53e2f69d42d5bc132038c467d8d492da5952a2d6a5"
+    },
+    {
+      "path": "runtime/licenses/system/ocl-icd-libopencl1-copyright",
+      "sha256": "69b388028066ab453fa7ad403530f7b8aafe753f9c0818653692438329d9aa07"
+    },
+    {
+      "path": "runtime/licenses/system/zlib1g-copyright",
+      "sha256": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6"
+    },
+    {
+      "path": "runtime/licenses/system/zlib1g-dev-copyright",
+      "sha256": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6"
+    },
+    {
+      "path": "runtime/licenses/upstream-sources.json",
+      "sha256": "e641c45a770b20fc7249d1bf689288276c7ce3edc23b5ee5dc8ace872e705675"
+    },
+    {
+      "path": "runtime/licenses/upstream/cython/COPYING.txt",
+      "sha256": "e1eb1c49a8508e8173dac30157e4a6439a44ad8846194746c424fbc3fc2b95d7"
+    },
+    {
+      "path": "runtime/licenses/upstream/cython/LICENSE.txt",
+      "sha256": "9568a2b155e66ac3e0ba1fd80b52b827b9460e6cf6f233125e7cbca8e206ddc3"
+    },
+    {
+      "path": "runtime/licenses/upstream/drjit-core/LICENSE",
+      "sha256": "8af37b72f1e71a251f16b943c1541293a2eb8ba7e2f8e741a6657c059c0b29f6"
+    },
+    {
+      "path": "runtime/licenses/upstream/drjit/LICENSE",
+      "sha256": "a855e7bff0b6ebbc4caffbe2050d220226b1cc25913975cbeda53cfb432f38c9"
+    },
+    {
+      "path": "runtime/licenses/upstream/embree/LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "runtime/licenses/upstream/fastfloat/LICENSE-APACHE",
+      "sha256": "33d1e2b01ece53dc88097d2dc88e0a97741aff898eda6ef0eaa13129f3948706"
+    },
+    {
+      "path": "runtime/licenses/upstream/fastfloat/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "path": "runtime/licenses/upstream/ittnotify/README.txt",
+      "sha256": "baf3fdcd817aed3d2845bac3ea3a16e5bda80ddfd15b9ce4f0db7d557483c9f2"
+    },
+    {
+      "path": "runtime/licenses/upstream/libjpeg-turbo/LICENSE.md",
+      "sha256": "e10114e6e40f3d0311c401ca25245ac5ef459a43c20f976fd63f03e816f5741f"
+    },
+    {
+      "path": "runtime/licenses/upstream/libpng/LICENSE",
+      "sha256": "16d9daaafbf63a31a5bdc91d4600972548fef5aaa1244202393288dbd079c49a"
+    },
+    {
+      "path": "runtime/licenses/upstream/nanobind/LICENSE",
+      "sha256": "f305091a4e57805870b217a28ea4b1f16610eece8457d2370f822a9696b75836"
+    },
+    {
+      "path": "runtime/licenses/upstream/nanogui/LICENSE.txt",
+      "sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c"
+    },
+    {
+      "path": "runtime/licenses/upstream/oidn/LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "runtime/licenses/upstream/oidn/third-party-programs.txt",
+      "sha256": "43905db59c86bc1de8cee0f24878d9a127c319d87c57f53f68d904043eefe98f"
+    },
+    {
+      "path": "runtime/licenses/upstream/openexr/LICENSE.md",
+      "sha256": "c20236d3b39fd20eba8e3d1fb3b892a5483df2e7d8d61bf43f165d3fac22f601"
+    },
+    {
+      "path": "runtime/licenses/upstream/pugixml/LICENSE.md",
+      "sha256": "0d0b3772af2fa45628a548a3b34583707ebcc68bb6f83ec48ca273aab4a510f1"
+    },
+    {
+      "path": "runtime/licenses/upstream/pyside/Apache-2.0.txt",
+      "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb"
+    },
+    {
+      "path": "runtime/licenses/upstream/pyside/BSD-3-Clause.txt",
+      "sha256": "9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce"
+    },
+    {
+      "path": "runtime/licenses/upstream/pyside/GFDL-1.3-no-invariants-only.txt",
+      "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4"
+    },
+    {
+      "path": "runtime/licenses/upstream/pyside/GPL-2.0-only.txt",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "path": "runtime/licenses/upstream/pyside/GPL-3.0-only.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "runtime/licenses/upstream/pyside/LGPL-3.0-only.txt",
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    {
+      "path": "runtime/licenses/upstream/pyside/LicenseRef-Qt-Commercial.txt",
+      "sha256": "9b1f50aae6267f9d5e0ceb6775ee86450262c25ec7c0573e151fe5d3f18a4700"
+    },
+    {
+      "path": "runtime/licenses/upstream/pyside/Qt-GPL-exception-1.0.txt",
+      "sha256": "40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/AFL-2.1.txt",
+      "sha256": "93bb4f7417aa775bab9026cc3d0af28aeb64451fc5a8ec651876785edd8eaf9b"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/Apache-2.0.txt",
+      "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/BSD-2-Clause.txt",
+      "sha256": "8fda146749ca071ac9cdce2e24d25444676ea48d1f9dccc2b7c15c054b717db8"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/BSD-3-Clause.txt",
+      "sha256": "9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/BSD-4-Clause.txt",
+      "sha256": "83faa0d205c316ce3efeafee465b6a165914fb29595968c08dc6437021b7b6fd"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/BSL-1.0.txt",
+      "sha256": "3abd6471b9a9a08d65ce771143f8e278bb4c1aeb10c1c2d476935a6b049653f5"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/Bitstream-Vera.txt",
+      "sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/FTL.txt",
+      "sha256": "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/GFDL-1.3-no-invariants-only.txt",
+      "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/GPL-2.0-only.txt",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/GPL-2.0-or-later.txt",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/GPL-3.0-only.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/HPND.txt",
+      "sha256": "67ac968431270291f5e9cd3ed76705e1169f57082ee102093b2543b28cef63cf"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/IJG.txt",
+      "sha256": "1cb448f5e2e6d3aca60943f4eee1a04675628dc0266a074a42bc1560ebc28d61"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/IPL-1.0.txt",
+      "sha256": "d5328e672fb1bff47ee18e890784541453380081cf3771bb7b3c06fc19c7d503"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/Imlib2.txt",
+      "sha256": "8846f2baba1a7f4c36f7ca19a923a000d8a21afa37cf0fe006f6ce88a6058a89"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/LGPL-2.1-or-later.txt",
+      "sha256": "1ccf09bf2f598308df4bed9cd8e9657dc5cd0973d2800318f2e241486e2edf3f"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/LGPL-3.0-only.txt",
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/Libpng.txt",
+      "sha256": "58fe669792f9b4e0740bf75ecfe90b5326128bb2ce7e27e1c342abd9db4d8ea6"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception.txt",
+      "sha256": "0526625fcc746a42d3f19a0ab357d3dc8479fdbe3bfd168825498f50215c7a63"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/LicenseRef-ICC-License.txt",
+      "sha256": "9e34ff47b3a44814e183342e7e198d127a6740e29d20e8381fba7688dafc79dd"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/LicenseRef-Lcs-Telegraphics.txt",
+      "sha256": "c10225ebbd5191bfdd761b0d7752c785f2453ab665d6c454473fb12d254668aa"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/LicenseRef-Qt-Commercial.txt",
+      "sha256": "9b1f50aae6267f9d5e0ceb6775ee86450262c25ec7c0573e151fe5d3f18a4700"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/LicenseRef-SHA1-Public-Domain.txt",
+      "sha256": "65d86b8ec6b1cd8b8f6e64fd8710274ba00d6a3c520e00dfdcd1c3d2071f3305"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/Linux-syscall-note.txt",
+      "sha256": "3f9e477523febab58de8b716ccfbcf02e6ef1c8e7728953905e8558637abe2a9"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/MIT-Khronos-old.txt",
+      "sha256": "3c58021633974f9ed3c3d445a374240a5244fd039628f4d7f6f3e674bc8e6694"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/MIT-open-group.txt",
+      "sha256": "c55d2ab72d8a4f9e9cd8fbd1379268e575e8cfa16874affa5899b75a6d754514"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/MIT.txt",
+      "sha256": "d040359701c01996a017d5c515678929cd1b0625e64cb86db44025fbb6cdf1fc"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/MPL-2.0.txt",
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/Qt-GPL-exception-1.0.txt",
+      "sha256": "40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/REUSE.toml",
+      "sha256": "cdc81683d2e6e3cf7110a1e46f53f3185e1f66bc96633e4b79e3175b60633f2c"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/SPL-1.0.txt",
+      "sha256": "f58f2f30909982445f97f1a61667261920a7caeab21ef5bea1b740f5b144d141"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/Unicode-3.0.txt",
+      "sha256": "80bb6294022d8764adb36a9d65ebb6bd94efb1865918a71e31e6c247607d7634"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/X11.txt",
+      "sha256": "e2936c6509784b4f0ec27bac74182393866fad9422b29a70e085ff14aba87193"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/Xerox.txt",
+      "sha256": "b6bc52205d01e10cf43dbb7b8aec06dcaa3b21d1486e7c9c0bec329ee8244d8d"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/Zlib.txt",
+      "sha256": "d7e3139972874dc8abdbbfce27ec1e6f942b28279dd7d27453630a8b4610e080"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/blessing.txt",
+      "sha256": "592db1199aab67aafe4515db9808b420db122083807c5329b2f061951e79acbe"
+    },
+    {
+      "path": "runtime/licenses/upstream/qtbase/libpng-2.0.txt",
+      "sha256": "7317e078e2d3b5d7ba5a6159e650945153262b44b76f6700f8e9edb261c5143e"
+    },
+    {
+      "path": "runtime/licenses/upstream/rgb2spec/LICENSE",
+      "sha256": "a855e7bff0b6ebbc4caffbe2050d220226b1cc25913975cbeda53cfb432f38c9"
+    },
+    {
+      "path": "runtime/licenses/upstream/struct-jit/LICENSE",
+      "sha256": "8af37b72f1e71a251f16b943c1541293a2eb8ba7e2f8e741a6657c059c0b29f6"
+    },
+    {
+      "path": "runtime/licenses/upstream/tinyformat/README.rst",
+      "sha256": "b72620ab74393ddae63a16f613c6795b36a320f23a573c69b28866bcd6cfc89a"
+    },
+    {
+      "path": "runtime/licenses/upstream/tinyformat/tinyformat.h",
+      "sha256": "979b4afd3c01b057814005167e079703565269230241efddcc0f1ba6c0abde8c"
+    },
+    {
+      "path": "runtime/licenses/upstream/zlib/README",
+      "sha256": "7960b6b1cc63e619abb77acaea5427159605afee8c8b362664f4effc7d7f7d15"
+    },
+    {
+      "path": "runtime/models/depth-anything-v2-small/README.md",
+      "sha256": "ab5d1207032c8c4d2c52efe094952fc4cc060e5b4e6a6f05fa26eeb5e56c0c3b"
+    },
+    {
+      "path": "runtime/native/CURVE_PLUGIN.json",
+      "sha256": "426097d6c229bd07f518dbefa2e02c7653535190afa77f8c781dc2c59b44aae6"
+    },
+    {
+      "path": "runtime/native_dependencies_v050.json",
+      "sha256": "9ac383a51fd10bc85b2c247b7c93c9a4d288018ee6ba49ec98945917477b95fc"
+    },
+    {
+      "path": "runtime/requirements.lock",
+      "sha256": "d798705d64dfbe6d34f6c7b7d1114b89866fb460e8ab03672c864a61847a554b"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/ABI_BASELINE.json",
+      "sha256": "ee03b220c43f4f9df80bc30ab968878871f9ba8eb1a68965e8e1d87ae4de0e10"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/README.md",
+      "sha256": "f6579b9f1272caf8e7d7ba41135eb546b54daa4202e6a1c8eb3c2dc639daff3b"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/SOURCES.json",
+      "sha256": "1b14111b593b661ca30e21cf7cf7779cf02ccba0e9e89e51fa1d6c0c81fef2e8"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/bbox_reduce.h",
+      "sha256": "d74de72befce162fcbdadb74065320ea1e45918dbf730d264b0d186d66c547ec"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/endpoint-index.patch",
+      "sha256": "90dc7eabcbcece07061ddcfe59b517febb31facaf6155acf855059a90727dcf9"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/imaginery_bsplinecurve.cpp",
+      "sha256": "47e278839e5e7e73226885fdc401762b9e3a2a9ac843a1e8f955f666cf515954"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/licenses/MITSUBA-LICENSE.txt",
+      "sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/nanobind/LICENSE",
+      "sha256": "f7aeabe2cd3219e46e185670cd791653e0d460565bea2d0f788c12a83637def1"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/nanobind/include/nanobind/intrusive/counter.h",
+      "sha256": "b464d08f5f85a9100f1e22e5ecf1d5ca37b0e7e0abc9216861dfd5b42e53ef7e"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/nanobind/include/nanobind/intrusive/ref.h",
+      "sha256": "2833f1ce58f8fe5071ee8ab148f1105a056d403412a256915654e10c27800480"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/nanobind/include/nanobind/nb_defs.h",
+      "sha256": "974727e115c601fbe9d2214de5cc421361da1b4d22c5e929e9f50f0c361b5e55"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/robin-map/LICENSE",
+      "sha256": "c5955460e9cd0d48aabbc9106bf046793bea54bd5862541c82080360702201ef"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/robin-map/include/tsl/robin_growth_policy.h",
+      "sha256": "107931cc260af5f2b2e292b98a3a33df545c116951c18d657806293031bfe4d9"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/robin-map/include/tsl/robin_hash.h",
+      "sha256": "703095fcc6f386bd38ff0278d74c2ac4f81dea694c7afe11ec506677370ba5e7"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/robin-map/include/tsl/robin_map.h",
+      "sha256": "beef4c51027921a9269c071bf4939599a9610f6b25371ebecd1ad351e09fdddc"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/runtime-inputs.json",
+      "sha256": "6ea312c803c355e85a4ce5fefda53e04edd37a9c0709f2ab0b7c882629992df2"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/upstream-verification.json",
+      "sha256": "da948c20955efda1566abb03623eba51e8c31105b4f500ffe90dbf733ddb2882"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/upstream/bbox_reduce.h",
+      "sha256": "31005f81475f0406f27c36e972f7aa110020c166f312c84f15246f92e66a47f9"
+    },
+    {
+      "path": "runtime/sources/imaginery-bsplinecurve/upstream/bsplinecurve.cpp",
+      "sha256": "c421954cb7e4391dfddbb84036f534ce84eda5a55d5a8b3357d80cf7f2b0819b"
+    },
+    {
+      "path": "runtime/sources/libgles2/SOURCE.json",
+      "sha256": "04d9079646cd1620928ead5985224ddd8743984a93d57d7dda8bd69b88fc5507"
+    },
+    {
+      "path": "runtime/sources/native-python/BUILD.json",
+      "sha256": "d5e1d0564d3a07b753ad02d946abbe659998ca93e82dde8444b1b37fa9c2d8ed"
+    },
+    {
+      "path": "runtime/sources/native-python/build.log",
+      "sha256": "1cda87d91f2f2110f9e135d603fe7bf2361d29f59d21a70a9d8d2743fb159e0b"
+    },
+    {
+      "path": "tests/test_capability_planner_routes_v050.py",
+      "sha256": "b18984a011f57724fb8edae3aba2559bcd3643d6dc173b40b92984e2b990079e"
+    },
+    {
+      "path": "tests/test_capability_planner_v050.py",
+      "sha256": "86cb6c7aeffa76bdbbcd8b0670dbc13dee5ed7eb693e77d832ba028a0173e201"
+    },
+    {
+      "path": "tests/test_capability_transactions_v050.py",
+      "sha256": "1e1069992829fa28172cc7056db1175d4f99f9f826434d2d7cb6776bc5d6f95f"
+    },
+    {
+      "path": "tests/test_diagnosis_v050.py",
+      "sha256": "10ee9e9945e03fad6b78f41d198065cab01608e197fc832f7e6f067297455036"
+    },
+    {
+      "path": "tests/test_face_performance_v050.py",
+      "sha256": "bd0cac8c65778b37d26187b51ca0609e8f7e648178d9e330e45a68aec95fb95a"
+    },
+    {
+      "path": "tests/test_factory_admission_v050.py",
+      "sha256": "f59046924b611300b0b0ddb214aa644f7ae98d9fc133eadcdaa884cb8d0b7f4e"
+    },
+    {
+      "path": "tests/test_file_io_v050.py",
+      "sha256": "628887cfcc5fa7ba134806ee72ccdf7023c8aea554e3296d75c429de1c66b359"
+    },
+    {
+      "path": "tests/test_gpu_deform_boundaries_v050.py",
+      "sha256": "bdde4570e13b5caa7cb05e3b8bef077e247a70b2af296335804779964544e12f"
+    },
+    {
+      "path": "tests/test_gpu_deform_v050.py",
+      "sha256": "45220c73541e45027b766fcdf66433df8fa195b6e46266c14ad2ec5d9b17b1f0"
+    },
+    {
+      "path": "tests/test_gpu_raster_boundaries_v050.py",
+      "sha256": "581d98d25b5d54cfe52c071d3b1fbd1ca4014e3a43e4269c7f82dc19e18a3aa7"
+    },
+    {
+      "path": "tests/test_gpu_raster_routes_v050.py",
+      "sha256": "9c7ff427d2ad8058ad81e6021fac5507b00578560e197b8d4e76e3ddca40f642"
+    },
+    {
+      "path": "tests/test_gpu_raster_v050.py",
+      "sha256": "458e4a19e2ccfbe547230c71fcb26c620255e53d474ea0ca1007765fd7087aea"
+    },
+    {
+      "path": "tests/test_gpu_transport_v050.py",
+      "sha256": "cf5f670c1dc175e9c39414f6d11aed2a8ddc4ffe636a4965d237451ece1a6558"
+    },
+    {
+      "path": "tests/test_job_shutdown_v050.py",
+      "sha256": "2a377a2581e3e22293479a37d0b4f0f9981081c060e78c8afaf5b9c6c6c4df1b"
+    },
+    {
+      "path": "tests/test_library_adaptation_v050.py",
+      "sha256": "e0e770d64e32a2fec44b8ef8a1943c5edf2c212debe72b38d1a3668c7a5d3ddb"
+    },
+    {
+      "path": "tests/test_luxcore_alpha_v050.py",
+      "sha256": "e26f0dd0566fb0ff17e20db61d96dcb594e4180735c13600b543f3c50d29b4fb"
+    },
+    {
+      "path": "tests/test_media_projection_v050.py",
+      "sha256": "ae48da81c3372cafff7d20534079d6bc54876835acb35dd77b2527f386b42070"
+    },
+    {
+      "path": "tests/test_owned_native_staging_v050.py",
+      "sha256": "de8ee61c6d3ea48de6240dd6186fa810e9c4d879e96143470b1547f10cda0712"
+    },
+    {
+      "path": "tests/test_package_v050.py",
+      "sha256": "55817283dde426f0498c5dd067ed1fe9f69dd1e42952092c8d3aac36d8ae4bda"
+    },
+    {
+      "path": "tests/test_proof_closure_v050.py",
+      "sha256": "0f08760f27118cc8c108a2f16897301afc1e3421abecdb0a114e1f7a97d75cb3"
+    },
+    {
+      "path": "tests/test_reconstruction_appearance_v050.py",
+      "sha256": "f97dd69011cb5159880a801005e1b9755142ddd33529ac5017255b96b49f9e6e"
+    },
+    {
+      "path": "tests/test_recording_routes_v050.py",
+      "sha256": "2740284f2f9137541c3f4ca55ad10942398728eb68627522d6fc238a994ca592"
+    },
+    {
+      "path": "tests/test_reference_paths_v050.py",
+      "sha256": "398d2ea6eb60a3ead50c95044964f3acd568416eaf379ef8f4fe036ae310b993"
+    },
+    {
+      "path": "tests/test_resource_fairness_v050.py",
+      "sha256": "49eb537f7fe9f8eb5950d4a89a0a59a8b37f658accebc6eda4f9f82634c91437"
+    },
+    {
+      "path": "tests/test_resource_task_lineage_v050.py",
+      "sha256": "4c995a18ae31a945d1e61ca6cabf33d3370c5365120d42286ce4a9c5ca0dd568"
+    },
+    {
+      "path": "tests/test_route_completion_v050.py",
+      "sha256": "b8fe96aa1105d66c3d0a37119740142ad5260a845264ca972df1d6685df4dafe"
+    },
+    {
+      "path": "tests/test_routes_v050.py",
+      "sha256": "8050375e9b12c1cb62c4b1707dc83cf46b6fc0d840fd254bbc3ddbae95a5de98"
+    },
+    {
+      "path": "tests/test_runtime_telemetry_v050.py",
+      "sha256": "c7d67cd20e32380993fd723eadf1f1a4ed0739211be83eec4bb72340eefebdc1"
+    },
+    {
+      "path": "tests/test_structured_need_v050.py",
+      "sha256": "4eb513c21eaa5c6d26731fb92707ccdc778a41094dc7b0cd81f01eac472592e9"
+    },
+    {
+      "path": "tests/test_surface_graft_v050.py",
+      "sha256": "1f97c6d44a7b2bc8993781fb06c8b9b2530e3fd26f12633e8c11ac4271595a20"
+    },
+    {
+      "path": "tests/test_synthesis_v050.py",
+      "sha256": "535e0985099388078966d3f3c35accaa84a4316af510465a406d0c50259a6cc1"
+    },
+    {
+      "path": "tests/test_task_continuation_routes_v050.py",
+      "sha256": "28a8a0007537960c6ce431d8b1464356d6267e001b66a8e917cb37f13958089c"
+    },
+    {
+      "path": "tests/test_task_continuation_v050.py",
+      "sha256": "b2ba20d67f20cbeb1d852e40ea5c3ac7ec85bfce003fc83af1ae552d544ddcee"
+    },
+    {
+      "path": "tests/test_tool_proposal_v050.py",
+      "sha256": "7869e4cffdc62d4549cbe2f0161dd792a51bb071594b7401b2cdf179d6d83441"
+    },
+    {
+      "path": "tests/test_ui_v050.py",
+      "sha256": "67f9aaae111fb099f0041779b4a11db6e23a367c24f5f33bbb6530d246bc8960"
+    },
+    {
+      "path": "tools/Restore-Linux.sh",
+      "sha256": "ba7ad95a08dbdff49db3dce46fd036c6ef8a36188de12b0407f0048ad9db1869"
+    },
+    {
+      "path": "tools/build_gpu_deform.py",
+      "sha256": "537ed13041486b42531b2e911e7af0d002a8aa4ec639b26755e444fb5c913297"
+    },
+    {
+      "path": "tools/build_gpu_raster.py",
+      "sha256": "29fc78d7725a8bba3888240d1cb1b00dc89163d79012c1bbd87006196e7ffb88"
+    },
+    {
+      "path": "tools/build_gpu_transport.py",
+      "sha256": "876aab0b5061562c6fc736d7ad8ae02acc9dfd5ec1bfb2bb39c129a1c1be3975"
+    },
+    {
+      "path": "tools/build_scope_evidence_v050.py",
+      "sha256": "1ad225189451fd496a9c88ce7536f609e535f5e48a7e03648cb591d432db1f41"
+    },
+    {
+      "path": "tools/fetch_asset_library.py",
+      "sha256": "5d9ee7428e0825bd9519e40f906913877f187f9ffd64b75ac0997a47d39a0247"
+    },
+    {
+      "path": "tools/prepare_portrait_holdout_v050.py",
+      "sha256": "477425745031bc6df476e9fdcabcda5ea3b4d0fdb0f56001960faa91e0f6d214"
+    },
+    {
+      "path": "tools/publish_v050.py",
+      "sha256": "c595be547de3fca8613428204be7ef82dcefa8f157aa78294be5ee7c691452b9"
+    },
+    {
+      "path": "tools/qualify_desktop_v050.py",
+      "sha256": "1debe8186ad6dbe3919e367959b77ac2d5580b59813658d66bef686ce74e3492"
+    },
+    {
+      "path": "tools/qualify_scope_v050.py",
+      "sha256": "ff2145242a2c350ed59c5c31a4b1e02ebfc87810892f3a3b61fb559a2704d0bb"
+    },
+    {
+      "path": "tools/verify_owned_native.py",
+      "sha256": "9d23a731b2a099afee9476541a3f06fd89dd4abb190780e66244f1a0963b35e9"
+    },
+    {
+      "path": "tools/verify_runtime_telemetry.py",
+      "sha256": "d63dd85d4046af113172a3cc3998fbec6258f48c8816345b2eff8e13c544debb"
+    }
+  ],
+  "historical_evidence_root": "/workspace/scratch/789f99bd12f3/imaginery-studio/evidence"
+}

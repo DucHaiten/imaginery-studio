@@ -8,14 +8,14 @@ query, independent of the state being observed.
 """
 from __future__ import annotations
 
-ERROR={'failed','validation_failed','error','interrupted'}
+ERROR={'failed','validation_failed','error','interrupted','integrity_error'}
 CANDIDATE={'candidate','completed_stale','stale'}
-INCOMPLETE={'needs_repair','incomplete','partial','unknown','undetermined','fail','mismatch',
+INCOMPLETE={'needs_repair','needs_bindings','space_unresolved','incomplete','partial','unknown','undetermined','fail','mismatch',
             'requires_implementation','requires_qualification','requires_replanning','requires_inquiry','wait_host_pull','budget','budget_exhausted',
             'requires_probe','probe_selected','ambiguity_retained',
             'provider_not_available','requires_reassessment','requires_reconfiguration','requires_reconciliation','resync_required',
             'not_converged','ambiguous','unsolved','constrained','cancelled','owner_stopped',
-            'limit_constrained','contact_unresolved','invalid_evidence'}
+            'limit_constrained','contact_unresolved','invalid_evidence','escalated','contract_mismatch'}
 PENDING={'ready','queued','running','starting','compiling','rendering',
          'waiting_resources','finalizing','sampling','optimizing','pending'}
 
@@ -41,4 +41,8 @@ def is_query(operation):
     return operation in {'scene.read','scene.validate','studio.capabilities','runtime.resources',
                          'frame.observe','frame.pick','ncl.replay','library.query',
                          'capability.resolve','cps.specs','world.snapshot','session.snapshot',
-                         'task.view','task.view_record','task.events','proof.assess'} or operation.endswith(('.status','.state','.list','.devices','_status'))
+                         'task.view','task.view_record','task.events','proof.assess',
+                         'verification.history','verification.result','verification.read','verification.context','production.inspect_project',
+                         'production.inspect_export','production.inspect_portable','production.inspect_views',
+                         'production.review_request','production.inspect_review','production.review_context',
+                         'production.review_image'} or operation.endswith(('.status','.state','.list','.devices','_status'))

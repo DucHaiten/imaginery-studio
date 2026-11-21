@@ -1,0 +1,637 @@
+{
+  "version": "0.5.1",
+  "goal": "Connect the function/data contracts retained in the 70-row wiring table and exercise actual end-to-end paths.",
+  "scope": "Implementation and integration; full release qualification remains evidence-derived.",
+  "rows": [
+    {
+      "id": "WA02",
+      "title": "Ánh xạ nghĩa vụ nâng cấp thành kế hoạch thực thi",
+      "initial_state": "adapter",
+      "status": "implemented_partial",
+      "producer": {
+        "module": "imaginery.upgrade_contract",
+        "path": "app/imaginery/upgrade_contract.py",
+        "symbol": "load_upgrade_contract / validate_plan_coverage",
+        "item_id": "module:imaginery.upgrade_contract"
+      },
+      "consumer": {
+        "module": "imaginery.verification_loop",
+        "path": "app/imaginery/verification_loop.py",
+        "symbol": "VerificationLoop.create / validate_contract",
+        "item_id": "module:imaginery.verification_loop"
+      },
+      "acceptance": "Không thiếu ID nguồn; binding không còn OPEN; mỗi assertion có check tương ứng; consumer cuối dùng đúng đầu ra và assess_coverage xác nhận complete từ bằng chứng thực.",
+      "dependencies": [
+        "WC16"
+      ],
+      "implementation": "verification.bind_scope giữ toàn bộ ID và nhận producer/check/final binding tường minh; chưa có binding thực thi đầy đủ cho 1354 nghĩa vụ.",
+      "validation_sources": [
+        "tests/test_scope_wiring_v051.py",
+        "tests/test_upgrade_contract_v051.py"
+      ],
+      "remaining": [
+        "Hoàn tất binding và thực thi từng assertion/domain của toàn bộ scope."
+      ],
+      "combined_recheck": "admission passed; complete original scope remains unbound"
+    },
+    {
+      "id": "WC02",
+      "title": "Đưa lệnh UI qua Service chung",
+      "initial_state": "extend",
+      "status": "integrated_profile_tested",
+      "producer": {
+        "module": "imaginery.ui",
+        "path": "app/imaginery/ui.py",
+        "symbol": "StudioWindow.command",
+        "item_id": "module:imaginery.ui"
+      },
+      "consumer": {
+        "module": "imaginery.service",
+        "path": "app/imaginery/service.py",
+        "symbol": "StudioService.call",
+        "item_id": "module:imaginery.service"
+      },
+      "acceptance": "Với entity.update nằm trong required_operations, sửa từ UI tạo một revision, một journal commit và proof phù hợp; đang recording có operation.begin/end cùng source.change.",
+      "dependencies": [
+        "WC01",
+        "WC03"
+      ],
+      "implementation": "UI gọi Service và giữ expected_revision; chỉnh sửa một lần tạo một commit, proof và recording.",
+      "validation_sources": [
+        "tests/test_wiring_control_v051.py"
+      ],
+      "remaining": [],
+      "combined_recheck": "profile_checked; see explicit remaining domains"
+    },
+    {
+      "id": "WC13",
+      "title": "Task context đi tới host đã cấu hình",
+      "initial_state": "external",
+      "status": "configured_transport_tested",
+      "producer": {
+        "module": "imaginery.task_continuation",
+        "path": "app/imaginery/task_continuation.py",
+        "symbol": "TaskContinuation.run",
+        "item_id": "module:imaginery.task_continuation"
+      },
+      "consumer": {
+        "module": "imaginery.task_continuation",
+        "path": "app/imaginery/task_continuation.py",
+        "symbol": "TaskContinuation._call_adapter",
+        "item_id": "module:imaginery.task_continuation"
+      },
+      "acceptance": "Receipt có input/output hash, body_basis, worker identity và tài nguyên; response tương quan request_id và task snapshot không đổi trước dispatch.",
+      "dependencies": [],
+      "implementation": "Process host thật nhận context và trả action có receipt; các bài kiểm dùng host được cấu hình riêng trong fixture.",
+      "validation_sources": [
+        "tests/test_wiring_control_v051.py",
+        "tests/test_task_continuation_v050.py"
+      ],
+      "remaining": [
+        "Cấu hình host của dự án sử dụng thực."
+      ],
+      "combined_recheck": "profile_checked; see explicit remaining domains"
+    },
+    {
+      "id": "WC15",
+      "title": "Thêm điều phối tiếp tục sau task.run",
+      "initial_state": "adapter",
+      "status": "integrated_profile_tested",
+      "producer": {
+        "module": "imaginery.capabilities",
+        "path": "app/imaginery/capabilities.py",
+        "symbol": "TaskDriver.run",
+        "item_id": "module:imaginery.capabilities"
+      },
+      "consumer": {
+        "module": "imaginery.task_continuation",
+        "path": "app/imaginery/task_continuation.py",
+        "symbol": "TaskContinuation.run",
+        "item_id": "module:imaginery.task_continuation"
+      },
+      "acceptance": "Một task gặp gate lỗi chuyển sang host query/repair rồi task.retry/run trong cùng task_id; thử cùng generation không khởi tạo thêm ngân sách hay gửi trùng action.",
+      "dependencies": [
+        "WC08",
+        "WC13",
+        "WC14"
+      ],
+      "implementation": "task.run nhả task lock rồi tiếp tục qua host; cùng task/loop/budget, có guard chống coordinator lồng nhau.",
+      "validation_sources": [
+        "tests/test_wiring_control_v051.py",
+        "tests/test_verification_continuation_v051.py"
+      ],
+      "remaining": [],
+      "combined_recheck": "profile_checked; see explicit remaining domains"
+    },
+    {
+      "id": "WC21",
+      "title": "Đưa manifest ảnh tới body host đánh giá",
+      "initial_state": "adapter",
+      "status": "transport_integrated_review_open",
+      "producer": {
+        "module": "imaginery.production_review",
+        "path": "app/imaginery/production_review.py",
+        "symbol": "review_request",
+        "item_id": "module:imaginery.production_review"
+      },
+      "consumer": {
+        "module": "imaginery.task_continuation",
+        "path": "app/imaginery/task_continuation.py",
+        "symbol": "TaskContinuation._call_adapter",
+        "item_id": "module:imaginery.task_continuation"
+      },
+      "acceptance": "Mỗi reviewer đọc đủ cặp view/check, image hash đúng; hai identity khác nhau có observation gắn ảnh; thiếu ảnh vẫn trả missing_native_observations.",
+      "dependencies": [
+        "WC08",
+        "WC13",
+        "WC14"
+      ],
+      "implementation": "Manifest và byte ảnh native có hash đã đến process host; vẫn cần reviewer observation thực.",
+      "validation_sources": [
+        "tests/test_wiring_control_v051.py"
+      ],
+      "remaining": [
+        "Đủ hai reviewer identity và observation trên tất cả cặp view/check của sản phẩm."
+      ],
+      "combined_recheck": "profile_checked; see explicit remaining domains"
+    },
+    {
+      "id": "WR19",
+      "title": "Đưa source và runtime đã giữ vào qualification trên hai nền tảng",
+      "initial_state": "external",
+      "status": "awaiting_platform_execution",
+      "producer": {
+        "module": "complete-v051",
+        "path": ".github/workflows/complete-v051.yml",
+        "symbol": "workflow_dispatch / platform jobs",
+        "item_id": "ci:.github/workflows/complete-v051.yml"
+      },
+      "consumer": {
+        "module": "run_v051_checks",
+        "path": "tools/run_v051_checks.py",
+        "symbol": "run / scope_check",
+        "item_id": "tool:tools/run_v051_checks.py"
+      },
+      "acceptance": "Validation có exact source/runtime identity trước và sau, đủ checks, scope.complete và physical_gpu.status=verified trên nền tảng yêu cầu.",
+      "dependencies": [
+        "WA02"
+      ],
+      "implementation": "Workflow giữ exact source và runtime; Windows build rồi retain/restore đúng worker bytes trước package.",
+      "validation_sources": [
+        ".github/workflows/complete-v051.yml"
+      ],
+      "remaining": [
+        "Chạy qualification trên Linux và Windows được cấu hình.",
+        "Full scope complete và physical GPU positive evidence."
+      ],
+      "combined_recheck": "Linux contract checks; Windows execution remains pending"
+    },
+    {
+      "id": "WC07",
+      "title": "Bổ sung chữ ký ngữ nghĩa cho route cụ thể",
+      "initial_state": "extend",
+      "status": "integrated_profile_tested",
+      "producer": {
+        "module": "imaginery.capabilities",
+        "path": "app/imaginery/capabilities.py",
+        "symbol": "builtin_specs",
+        "item_id": "module:imaginery.capabilities"
+      },
+      "consumer": {
+        "module": "imaginery.capability_planner",
+        "path": "app/imaginery/capability_planner.py",
+        "symbol": "CapabilityPlanner._providers",
+        "item_id": "module:imaginery.capability_planner"
+      },
+      "acceptance": "Một goal có facts tương thích tạo steps đúng operation và đọc đúng output path; thay frame, đơn vị hoặc chủ thể phải chuyển sang rejected/unknown.",
+      "dependencies": [],
+      "implementation": "Hai chữ ký supplied-data cho geometry.intersections và reference.calibrate chạy qua planner và TaskDriver.",
+      "validation_sources": [
+        "tests/test_wiring_control_v051.py",
+        "tests/test_capability_planner_v050.py"
+      ],
+      "remaining": [
+        "Các operation khác cần chữ ký ngữ nghĩa được xác định riêng khi mở rộng planner."
+      ],
+      "combined_recheck": "profile_checked; see explicit remaining domains"
+    },
+    {
+      "id": "WC12",
+      "title": "Process đề xuất chỉ gửi AST hữu hạn",
+      "initial_state": "external",
+      "status": "configuration_required",
+      "producer": {
+        "module": "imaginery.tool_proposal",
+        "path": "app/imaginery/tool_proposal.py",
+        "symbol": "ToolProposal._run_job",
+        "item_id": "module:imaginery.tool_proposal"
+      },
+      "consumer": {
+        "module": "imaginery.tool_proposal_worker",
+        "path": "app/imaginery/tool_proposal_worker.py",
+        "symbol": "main",
+        "item_id": "module:imaginery.tool_proposal_worker"
+      },
+      "acceptance": "Có receipt process_exit_code=0, worker admission và compiler IR khớp compile_ir; candidate_id/sealed/qualification=not_run được giữ.",
+      "dependencies": [],
+      "implementation": "Đường proposer process và finite AST đã có, capability metadata được nối; host proposer thực cần cấu hình.",
+      "validation_sources": [
+        "tests/test_tool_proposal_v050.py"
+      ],
+      "remaining": [
+        "Cấu hình process proposer dùng thực và giữ worker receipt của lần chạy đó."
+      ],
+      "combined_recheck": "profile_checked; see explicit remaining domains"
+    },
+    {
+      "id": "WP02",
+      "title": "Depth có scale vào bề mặt 3D",
+      "initial_state": "adapter",
+      "status": "integrated_profile_tested",
+      "producer": {
+        "module": "imaginery.reconstruction_depth",
+        "path": "app/imaginery/reconstruction_depth.py",
+        "symbol": "estimate_depth",
+        "item_id": "module:imaginery.reconstruction_depth"
+      },
+      "consumer": {
+        "module": "imaginery.reference",
+        "path": "app/imaginery/reference.py",
+        "symbol": "dispatch_reference",
+        "item_id": "module:imaginery.reference"
+      },
+      "acceptance": "Asset hash khớp; depth hữu hạn, đúng H/W; reprojection trở lại camera giữ pixel/chiều sâu; provenance phân biệt metric_from_depth_anchors, assumed và camera_gauge.",
+      "dependencies": [],
+      "implementation": "Depth estimate chuyển thẳng sang surface với camera, scale và provenance; một source transaction.",
+      "validation_sources": [
+        "tests/test_wiring_producers_v051.py"
+      ],
+      "remaining": [],
+      "combined_recheck": "profile_checked; see explicit remaining domains"
+    },
+    {
+      "id": "WP04",
+      "title": "Nối helper chỉnh thân vào đúng lớp áo",
+      "initial_state": "adapter",
+      "status": "wired_stage_verified_full_portrait_blocked",
+      "producer": {
+        "module": "imaginery.reconstruction_portrait",
+        "path": "app/imaginery/reconstruction_portrait.py",
+        "symbol": "build_portrait_surfaces",
+        "item_id": "module:imaginery.reconstruction_portrait"
+      },
+      "consumer": {
+        "module": "imaginery.portrait_body_contact",
+        "path": "app/imaginery/portrait_body_contact.py",
+        "symbol": "conform_observed_garment_support",
+        "item_id": "module:imaginery.portrait_body_contact"
+      },
+      "acceptance": "topology_changed=false; faces hash giữ nguyên; protected/semantic displacement bằng 0; output_float32_self_intersections=0; đọc remaining_outward_vertices/gap và kiểm lại reference/native views.",
+      "dependencies": [],
+      "implementation": "Body-contact đã chạy trong tuyến portrait trước bind outer layer. Full route dừng đúng ở mesh gate của clothing return; bản thử thay thuật toán consumer đã được gỡ khỏi source.",
+      "validation_sources": [
+        "tests/test_wiring_producers_v051.py",
+        "tests/test_portrait_body_contact_v051.py",
+        "tests/test_reference_v050.py"
+      ],
+      "remaining": [
+        "Sửa thuật toán trim và correspondence của clothing return: baseline có70 cặp tự giao, source đã nối có79 tam giác diện tích0.",
+        "Đánh giá lại native views theo tiêu chí gốc của sản phẩm sau khi consumer qua mesh gate."
+      ],
+      "combined_recheck": "stage and bounded fixtures passed; full portrait remains FAIL",
+      "stage_observation": {
+        "vertices": 74917,
+        "changed_vertices": 2517,
+        "protected_displacement_m": 0,
+        "observed_skin_displacement_m": 0,
+        "anatomy_float32_self_intersections": 0,
+        "remaining_outward_vertices": 901,
+        "max_remaining_outward_gap_m": 0.02449038594670987,
+        "visual_acceptance": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "WP11",
+      "title": "Speech vào căn phoneme và viseme",
+      "initial_state": "extend",
+      "status": "integrated_profile_tested",
+      "producer": {
+        "module": "imaginery.media_tools",
+        "path": "app/imaginery/media_tools.py",
+        "symbol": "speech",
+        "item_id": "module:imaginery.media_tools"
+      },
+      "consumer": {
+        "module": "imaginery.media_tools",
+        "path": "app/imaginery/media_tools.py",
+        "symbol": "align",
+        "item_id": "module:imaginery.media_tools"
+      },
+      "acceptance": "align.audio_sha256 bằng speech.sha256; sample_rate/sample_count khớp PCM decode; visemes có start_sample/end_sample và class được consumer face hỗ trợ.",
+      "dependencies": [],
+      "implementation": "Piper speech đưa đúng audio hash và sample clock vào align trong media.speech_to_face.",
+      "validation_sources": [
+        "tests/test_wiring_producers_v051.py"
+      ],
+      "remaining": [],
+      "combined_recheck": "profile_checked; see explicit remaining domains"
+    },
+    {
+      "id": "WP12",
+      "title": "Alignment vào biểu cảm nói của target",
+      "initial_state": "extend",
+      "status": "integrated_profile_tested",
+      "producer": {
+        "module": "imaginery.media_tools",
+        "path": "app/imaginery/media_tools.py",
+        "symbol": "align",
+        "item_id": "module:imaginery.media_tools"
+      },
+      "consumer": {
+        "module": "imaginery.face_performance",
+        "path": "app/imaginery/face_performance.py",
+        "symbol": "dispatch_face_performance",
+        "item_id": "module:imaginery.face_performance"
+      },
+      "acceptance": "Audio hash/rate/sample_count khớp; interval nằm trong duration; delta ngoài active bằng 0; face.evaluate đo replay/protected vertices và clip có đúng thời lượng.",
+      "dependencies": [],
+      "implementation": "Alignment và viseme đi tới face.from_audio, target replay được kiểm trước commit.",
+      "validation_sources": [
+        "tests/test_wiring_producers_v051.py",
+        "tests/test_face_performance_v050.py"
+      ],
+      "remaining": [],
+      "combined_recheck": "profile_checked; see explicit remaining domains"
+    },
+    {
+      "id": "WP15",
+      "title": "Đưa ba producer media đang ngủ vào dispatcher",
+      "initial_state": "extend",
+      "status": "integrated_profile_tested",
+      "producer": {
+        "module": "imaginery.extension_routes",
+        "path": "app/imaginery/extension_routes.py",
+        "symbol": "dispatch",
+        "item_id": "module:imaginery.extension_routes"
+      },
+      "consumer": {
+        "module": "imaginery.media_projection",
+        "path": "app/imaginery/media_projection.py",
+        "symbol": "dispatch_projection",
+        "item_id": "module:imaginery.media_projection"
+      },
+      "acceptance": "Gọi qua StudioService trả id, revision, registered_files và manifest; asset files mở lại/hash đúng; expected_revision cũ bị từ chối; capability resolve tìm được đúng producer.",
+      "dependencies": [],
+      "implementation": "Ba media producer đã có Service/schema/capability; pipeline native CPU truyền frame qua $result tới consumer atlas và GLB.",
+      "validation_sources": [
+        "tests/test_wiring_routes_v051.py",
+        "tests/test_wiring_pipeline_v051.py"
+      ],
+      "remaining": [],
+      "combined_recheck": "profile_checked; see explicit remaining domains"
+    },
+    {
+      "id": "WP21",
+      "title": "Cảnh không gian đã commit vào world",
+      "initial_state": "extend",
+      "status": "integrated_profile_tested",
+      "producer": {
+        "module": "imaginery.space_tools",
+        "path": "app/imaginery/space_tools.py",
+        "symbol": "dispatch_space",
+        "item_id": "module:imaginery.space_tools"
+      },
+      "consumer": {
+        "module": "imaginery.enginehost",
+        "path": "app/imaginery/enginehost.py",
+        "symbol": "EngineHost.create",
+        "item_id": "module:imaginery.enginehost"
+      },
+      "acceptance": "World config.source_basis khớp source vừa commit; body/collider IDs đúng scene; navigation trả accepted outcome và snapshot theo state_hash của owner.",
+      "dependencies": [
+        "WP20"
+      ],
+      "implementation": "Layout committed đi vào native world, body IDs và source_basis được giữ; owner đóng nếu nguồn đổi trong lúc tạo.",
+      "validation_sources": [
+        "tests/test_wiring_producers_v051.py"
+      ],
+      "remaining": [],
+      "combined_recheck": "profile_checked; see explicit remaining domains"
+    },
+    {
+      "id": "WR11",
+      "title": "Thêm adapter actor skin sang GPU deformation",
+      "initial_state": "adapter",
+      "status": "adapter_preflight_tested_native_pending",
+      "producer": {
+        "module": "actors",
+        "path": "app/imaginery/actors.py",
+        "symbol": "deform_mesh / prepare_actor_geometry",
+        "item_id": "module:imaginery.actors"
+      },
+      "consumer": {
+        "module": "gpu_deform",
+        "path": "app/imaginery/gpu_deform.py",
+        "symbol": "prepare / execute",
+        "item_id": "module:imaginery.gpu_deform"
+      },
+      "acceptance": "Vị trí khớp cpu_oracle trên input float32; đủ influence; bounds chứa mọi vertex; mesh/rig identity và generation còn khớp; normal theo chính sách đã chọn.",
+      "dependencies": [
+        "WR01"
+      ],
+      "implementation": "Actor N×4 đi vào CSR với morph-before-skin, rest/pose identity, generation và normal policy tường minh.",
+      "validation_sources": [
+        "tests/test_wiring_runtime_v051.py",
+        "tests/test_actor_v050.py"
+      ],
+      "remaining": [
+        "Chạy adapter trên Windows WARP và GPU vật lý."
+      ],
+      "combined_recheck": "Linux contract checks; Windows execution remains pending"
+    },
+    {
+      "id": "WR18",
+      "title": "Nối queue builder vào assembly Windows được nghiệm thu",
+      "initial_state": "extend",
+      "status": "assembly_wired_build_pending",
+      "producer": {
+        "module": "prepare_windows_v050",
+        "path": "tools/prepare_windows_v050.py",
+        "symbol": "assemble",
+        "item_id": "tool:tools/prepare_windows_v050.py"
+      },
+      "consumer": {
+        "module": "build_gpu_transport",
+        "path": "tools/build_gpu_transport.py",
+        "symbol": "main",
+        "item_id": "tool:tools/build_gpu_transport.py"
+      },
+      "acceptance": "Ba exe/receipt tồn tại, hash source/binary khớp; chạy positive physical GPU riêng. Build thành công chỉ xác nhận biên dịch.",
+      "dependencies": [
+        "WR01"
+      ],
+      "implementation": "Windows assembly có đủ ba builder; stage chỉ đổi sáu file GPU, giữ receipt và phục hồi đúng candidate bytes.",
+      "validation_sources": [
+        "tests/test_wiring_runtime_v051.py"
+      ],
+      "remaining": [
+        "Chạy MSVC build và platform qualification trên Windows."
+      ],
+      "combined_recheck": "Linux contract checks; Windows execution remains pending"
+    },
+    {
+      "id": "WC20",
+      "title": "Ánh xạ lỗi biến đổi sang Diagnosis chuyên biệt",
+      "initial_state": "experimental",
+      "status": "partial_transform_repair_tested",
+      "producer": {
+        "module": "imaginery.verification_loop",
+        "path": "app/imaginery/verification_loop.py",
+        "symbol": "VerificationLoop._summary",
+        "item_id": "module:imaginery.verification_loop"
+      },
+      "consumer": {
+        "module": "imaginery.diagnosis",
+        "path": "app/imaginery/diagnosis.py",
+        "symbol": "Diagnosis.create",
+        "item_id": "module:imaginery.diagnosis"
+      },
+      "acceptance": "Diagnosis contract giữ source_manifest và original_current_basis đúng receipt; probe trả points theo observation ID; vòng kiểm vẫn chạy lại checks gốc sau sửa.",
+      "dependencies": [
+        "WC16"
+      ],
+      "implementation": "Diagnosis trial được đo lại, ánh xạ vào đúng transform work item; CAS lịch sử giữ work mới và toàn bộ check gốc.",
+      "validation_sources": [
+        "tests/test_wiring_control_v051.py"
+      ],
+      "remaining": [
+        "Failure sang diagnosis.create vẫn cần observation và transform contract được cung cấp tường minh; bridge hiện nối trial đã đo sang causal repair.",
+        "Các loại lỗi ngoài transform profile cần adapter riêng."
+      ],
+      "combined_recheck": "profile_checked; see explicit remaining domains"
+    },
+    {
+      "id": "WP13",
+      "title": "Ghép mặt và skin thân qua một rest contract",
+      "initial_state": "experimental",
+      "status": "integrated_profile_tested",
+      "producer": {
+        "module": "imaginery.face_performance",
+        "path": "app/imaginery/face_performance.py",
+        "symbol": "_author_clip",
+        "item_id": "module:imaginery.face_performance"
+      },
+      "consumer": {
+        "module": "imaginery.actors",
+        "path": "app/imaginery/actors.py",
+        "symbol": "prepare_actor_geometry",
+        "item_id": "module:imaginery.actors"
+      },
+      "acceptance": "Mỗi vertex/part có mapping một-một về rest; face delta ngoài active bằng 0 trước skin; combined pose có cùng kết quả ở snapshot và GLB; kiểm rig identity, protected region và nhiều thời điểm.",
+      "dependencies": [
+        "WP08"
+      ],
+      "implementation": "Face delta và body skin dùng một rest owner; snapshot và GLB dùng cùng composition, active clip thuộc scene timeline.",
+      "validation_sources": [
+        "tests/test_wiring_producers_v051.py"
+      ],
+      "remaining": [],
+      "combined_recheck": "profile_checked; see explicit remaining domains"
+    },
+    {
+      "id": "WR12",
+      "title": "Thêm nhánh preview raster từ snapshot tĩnh",
+      "initial_state": "adapter",
+      "status": "adapter_preflight_tested_native_pending",
+      "producer": {
+        "module": "snapshot",
+        "path": "app/imaginery/snapshot.py",
+        "symbol": "prepare_snapshot",
+        "item_id": "module:imaginery.snapshot"
+      },
+      "consumer": {
+        "module": "gpu_raster",
+        "path": "app/imaginery/gpu_raster.py",
+        "symbol": "prepare / execute",
+        "item_id": "module:imaginery.gpu_raster"
+      },
+      "acceptance": "status=completed, fence/readback được kiểm, object_ids giải được semantic_tokens, fragment accounting đủ; so camera/transform và alpha với scene thử có đáp án.",
+      "dependencies": [
+        "WR03"
+      ],
+      "implementation": "Snapshot biên dịch thành finite raster request với camera/transform/material và semantic lineage; prepare_only không nhận là GPU execution.",
+      "validation_sources": [
+        "tests/test_wiring_runtime_v051.py"
+      ],
+      "remaining": [
+        "Chạy fence/readback và pixel controls trên Windows/GPU."
+      ],
+      "combined_recheck": "Linux contract checks; Windows execution remains pending"
+    },
+    {
+      "id": "WR13",
+      "title": "Công bố queue operator cho workload số nguyên phù hợp",
+      "initial_state": "experimental",
+      "status": "adapter_preflight_tested_native_pending",
+      "producer": {
+        "module": "extension_routes",
+        "path": "app/imaginery/extension_routes.py",
+        "symbol": "dispatch; public route gpu.queue",
+        "item_id": "module:imaginery.extension_routes"
+      },
+      "consumer": {
+        "module": "gpu_transport",
+        "path": "app/imaginery/gpu_transport.py",
+        "symbol": "prepare / execute",
+        "item_id": "module:imaginery.gpu_transport"
+      },
+      "acceptance": "Đối chiếu CPU: source_indices tăng, stable IDs giữ nguyên, processed_count=live_count, mỗi item visits=1, guard/fence đúng.",
+      "dependencies": [
+        "WR18"
+      ],
+      "implementation": "Typed uint32 queue giữ stable ID, thứ tự, modulo/XOR và complete/incomplete output contract.",
+      "validation_sources": [
+        "tests/test_wiring_runtime_v051.py"
+      ],
+      "remaining": [
+        "Chạy native queue readback với worker Windows và GPU vật lý."
+      ],
+      "combined_recheck": "Linux contract checks; Windows execution remains pending"
+    }
+  ],
+  "updated_date_local": "2026-11-22",
+  "timezone": "Asia/Saigon",
+  "release_qualified": false,
+  "validation_note": "Profile status records actual executed integration checks and explicit pending domains. It does not replace the original acceptance text or complete-product qualification.",
+  "main_pipeline": {
+    "test": "tests/test_wiring_pipeline_v051.py",
+    "steps": [
+      "mesh.create",
+      "media.project_3d",
+      "media.normalize_frames",
+      "media.atlas",
+      "production.export_candidate",
+      "production.inspect_export"
+    ],
+    "result": "passed_on_final_metadata_source",
+    "same_task_replay_creates_no_new_attempts": true
+  },
+  "validation": "docs/upgrade_v051/evidence/wiring/validation.json",
+  "new_public_route_count": 14,
+  "new_public_routes": [
+    "media.project_3d",
+    "media.normalize_frames",
+    "media.vector_clip",
+    "depth.reconstruct",
+    "media.speech_to_face",
+    "face.compose_body",
+    "space.create_world",
+    "actor.deformation",
+    "gpu.preview",
+    "gpu.queue",
+    "production.review_context",
+    "production.review_image",
+    "verification.repair_from_diagnosis",
+    "verification.bind_scope"
+  ]
+}

@@ -6,7 +6,6 @@ qualification are not established by a raster result or by a build receipt.
 """
 from __future__ import annotations
 
-import copy
 import hashlib
 import io
 import json
@@ -48,7 +47,48 @@ def _integer(value, minimum, maximum, name):
     return value
 
 
+def _shape(value, shape, name):
+    """Check logical dimensions without converting or copying caller arrays."""
+    if isinstance(value, np.ndarray):
+        if value.shape != shape or value.dtype.kind not in 'biuf':
+            raise ValueError(name + ' has invalid shape or numeric element type')
+        return
+    if not shape:
+        if not isinstance(value, (int, float, np.integer, np.floating)):
+            raise ValueError(name + ' has a nonnumeric scalar')
+        return
+    if not isinstance(value, (list, tuple)) or len(value) != shape[0]:
+        raise ValueError(name + ' has invalid shape')
+    for item in value:
+        _shape(item, shape[1:], name)
+
+
+def _pixel_dimensions(pixels):
+    if isinstance(pixels, np.ndarray):
+        if pixels.ndim != 3:
+            raise ValueError('Texture pixels require a bounded nonempty HxWx4 image')
+        height, width = pixels.shape[:2]
+    elif isinstance(pixels, (list, tuple)) and pixels and isinstance(pixels[0], (list, tuple)):
+        height, width = len(pixels), len(pixels[0])
+    else:
+        raise ValueError('Texture pixels require a bounded nonempty HxWx4 image')
+    if not 1 <= height * width <= MAX_PIXELS or max(height, width) > 4096:
+        raise ValueError('Texture pixels require a bounded nonempty HxWx4 image')
+    _shape(pixels, (height, width, 4), 'texture pixels')
+    return height, width
+
+
+def _mip_bytes(height, width):
+    total = 0
+    while True:
+        total += height * width * 16
+        if (height, width) == (1, 1):
+            return total
+        height, width = max(1, height // 2), max(1, width // 2)
+
+
 def _float_array(value, shape, name, bound=1000000):
+    _shape(value, shape, name)
     raw = np.asarray(value, dtype=np.float64)
     if raw.shape != shape or not np.isfinite(raw).all() or np.any(np.abs(raw) > bound):
         raise ValueError(name + ' has invalid shape, magnitude or nonfinite values')
@@ -77,6 +117,7 @@ def mip_chain(pixels, *, transfer='linear', association='straight', semantic='co
     use arithmetic means without transfer decoding or alpha association.
     The finite profile stores RGBA32F; the final level is always 1 by 1.
     """
+    _pixel_dimensions(pixels)
     raw = np.asarray(pixels, dtype=np.float64).copy()
     if (raw.ndim != 3 or raw.shape[2] != 4 or not 1 <= raw.shape[0] * raw.shape[1] <= MAX_PIXELS
             or max(raw.shape[:2]) > 4096):
@@ -122,7 +163,6 @@ def mip_chain(pixels, *, transfer='linear', association='straight', semantic='co
 
 def decode_texture(spec):
     """Run the admitted Pillow native decoder and bind complete encoded bytes."""
-    spec = copy.deepcopy(spec)
     source = None
     if 'path' in spec:
         path = Path(spec['path']).resolve(strict=True)
@@ -136,7 +176,7 @@ def decode_texture(spec):
         with Image.open(io.BytesIO(encoded)) as image:
             if image.format not in {'PNG', 'JPEG'} or image.mode not in {'RGB', 'RGBA'}:
                 raise ValueError('Only decoded RGB/RGBA PNG or JPEG is admitted by this provider')
-            if image.width * image.height > MAX_PIXELS:
+            if image.width * image.height > MAX_PIXELS or max(image.width, image.height) > 4096:
                 raise ValueError('Decoded image exceeds the finite pixel budget')
             if spec.get('pixel_format', image.mode + '8') != image.mode + '8':
                 raise ValueError('Declared image pixel format differs from the native decoder')
@@ -150,7 +190,8 @@ def decode_texture(spec):
         pixels = pixels.astype(float) / 255
         source = {'path': str(path), 'sha256': sha, 'bytes': len(encoded)}
     else:
-        pixels = np.asarray(spec['pixels'], dtype=float).copy()
+        _pixel_dimensions(spec['pixels'])
+        pixels = spec['pixels']
         provider = {'name': 'owned typed RGBA32F input', 'decoded_pixel_format': 'RGBA32F'}
     semantic = spec.get('semantic', 'color')
     transfer = spec.get('transfer', 'srgb' if source and semantic == 'color' else 'linear')
@@ -253,11 +294,14 @@ def _ranges(mesh, index_count, material_count):
     if type(material) is int:
         # A single material is one draw; geometry groups must not duplicate it.
         return [(start, count, _integer(material, 0, material_count - 1, 'material slot'))] if count else []
-    if not isinstance(material, list) or not material:
+    if not isinstance(material, list) or not 1 <= len(material) <= 256:
         raise ValueError('Mesh material must be one slot or a nonempty slot array')
     slots = [_integer(x, 0, material_count - 1, 'material slot') for x in material]
     result = []
-    for group in mesh.get('groups', []):
+    groups = mesh.get('groups', [])
+    if not isinstance(groups, list) or len(groups) > MAX_DRAWS:
+        raise ValueError('Complete draw group inventory exceeds its finite budget')
+    for group in groups:
         gs = _integer(group['start'], 0, index_count, 'group start')
         gc = _integer(group['count'], 0, index_count - gs, 'group count')
         mi = _integer(group['material_index'], 0, len(slots) - 1, 'group material index')
@@ -269,8 +313,55 @@ def _ranges(mesh, index_count, material_count):
     return result
 
 
+def _preflight(request, width, height, capacity, texture_specs):
+    """Account complete native allocations before array copies or image decode."""
+    materials = request['materials']
+    if not isinstance(materials, list) or not 1 <= len(materials) <= 256:
+        raise ValueError('Materials require a bounded nonempty closure list')
+    meshes = request['meshes']
+    if not isinstance(meshes, list) or not 1 <= len(meshes) <= MAX_DRAWS:
+        raise ValueError('Raster requires a bounded nonempty static mesh inventory')
+    vertices = indices = draws = 0
+    for mesh in meshes:
+        positions, faces = mesh['positions'], mesh['faces']
+        count, triangles = len(positions), len(faces)
+        vertices += count; indices += triangles * 3
+        if not 1 <= count <= MAX_VERTICES or not 1 <= triangles <= MAX_INDICES // 3:
+            raise ValueError('Mesh counts exceed the finite allocation budget')
+        if vertices > MAX_VERTICES or indices > MAX_INDICES:
+            raise ValueError('Complete mesh inventory exceeds the finite allocation budget')
+        _shape(positions, (count, 3), 'positions')
+        _shape(faces, (triangles, 3), 'faces')
+        if 'normals' in mesh: _shape(mesh['normals'], (count, 3), 'normals')
+        if 'uv' in mesh: _shape(mesh['uv'], (count, 2), 'UV')
+        draws += len(_ranges(mesh, triangles * 3, len(materials)))
+        if draws > MAX_DRAWS:
+            raise ValueError('Complete draw group inventory exceeds its finite budget')
+    if not draws:
+        raise ValueError('Complete vertex/index/draw inventory exceeds its finite budget or has no draws')
+    texture_bytes = 0
+    for spec in texture_specs:
+        if 'path' in spec:
+            path = Path(spec['path']).resolve(strict=True)
+            if path.stat().st_size > 67108864:
+                raise ValueError('Encoded image exceeds the provider input budget')
+            # Pillow reads only the format header here. The later decoder binds
+            # the complete encoded byte image and checks all actual dimensions.
+            with open_shared(path, 'rb') as stream, Image.open(stream) as image:
+                h, w = image.height, image.width
+                if not 1 <= h * w <= MAX_PIXELS or max(h, w) > 4096:
+                    raise ValueError('Decoded image exceeds the finite pixel budget')
+        else:
+            h, w = _pixel_dimensions(spec['pixels'])
+        texture_bytes += _mip_bytes(h, w)
+    payload_bytes = 208 + 32 * vertices + 4 * indices + 144 * draws + 16 * len(texture_specs) + texture_bytes
+    known = 3 * payload_bytes + capacity * 48 + width * height * 176 + 32 * 65536 + 2 * texture_bytes
+    if known + 192000000 > WORKER_RAM:
+        raise ValueError('Raster resources exceed the admitted worker RAM allocation budget')
+    return known
+
+
 def prepare(request):
-    request = copy.deepcopy(request)
     physical = request.get('required_transport', [])
     if physical:
         raise PhysicalTransportRequired('Physical transport requirements need the native transport route: ' + ', '.join(map(str, physical)))
@@ -286,8 +377,9 @@ def prepare(request):
         if type(generation) is not int or generation < 0 or type(expected) is not int or expected != generation:
             raise ValueError(label + ' generation is missing or stale')
     texture_specs = request.get('textures', [])
-    if len(texture_specs) > MAX_TEXTURES:
+    if not isinstance(texture_specs, list) or len(texture_specs) > MAX_TEXTURES:
         raise ValueError('Texture descriptor inventory exceeds the root signature')
+    preflight_bytes = _preflight(request, width, height, capacity, texture_specs)
     textures = [decode_texture(spec) for spec in texture_specs]
     material_body, materials = compile_materials(request['materials'], textures)
     meshes = request['meshes']
@@ -391,6 +483,8 @@ def prepare(request):
     # Includes input ownership, upload/default copies, 64-KiB texture alignment,
     # MRT/DSV, exact node pool, resolved buffers and readback, plus driver allowance.
     known = 3 * len(payload) + capacity * 48 + width * height * 176 + 32 * 65536 + 2 * texture_bytes
+    if known != preflight_bytes:
+        raise ValueError('Prepared native allocations differ from the admitted logical input counts')
     driver_allowance = 192000000
     if known + driver_allowance > WORKER_RAM:
         raise ValueError('Raster resources exceed the admitted worker RAM allocation budget')
@@ -401,6 +495,7 @@ def prepare(request):
             'input_sha256': hashlib.sha256(payload).hexdigest(), 'material_body_sha256': hashlib.sha256(material_body.encode()).hexdigest(),
             'generation': {key: request[key + '_generation'] for key in ('scene', 'materials')},
             'resource_contract': {'worker_reserved_ram_bytes': WORKER_RAM, 'known_native_allocation_bytes': known,
+                                  'allocation_preflight': 'complete geometry, draws and texture mips before array copies and pixel decoding',
                                   'driver_and_compiler_allowance_bytes': driver_allowance,
                                   'resident_monitor': 'sampled, not an OS allocation guarantee'}}
 

@@ -1,0 +1,59 @@
+.................................F.....                                  [100%]
+=================================== FAILURES ===================================
+________ test_cli_and_mcp_use_the_same_owned_loop_and_budget_exit_code _________
+
+studio = <imaginery.service.StudioService object at 0x7fee0e6df7d0>
+
+    def test_cli_and_mcp_use_the_same_owned_loop_and_budget_exit_code(studio):
+        definitions = {row['name']: row['inputSchema'] for row in tool_definitions()}
+        assert {'intent', 'requirements', 'gates', 'final_checks'} <= set(definitions['verification_create']['required'])
+        assert {'loop_id', 'max_steps', 'resume'} <= set(definitions['verification_run']['properties'])
+        assert {'failure_ids', 'cause_gate_ids', 'work_updates', 'changed_dependencies'} <= set(definitions['verification_repair']['properties'])
+        assert {'loop_id', 'receipt_id', 'selector', 'offset', 'max_bytes'} <= set(definitions['verification_result']['properties'])
+        assert {'loop_id', 'sequence', 'event_hash', 'selector', 'offset', 'max_bytes'} <= set(definitions['verification_read']['properties'])
+        created = cli(studio, 'verification.create', native_plan(with_workflow=False))
+        assert created.returncode == 0, created.stderr
+        state = json.loads(created.stdout)
+        partial = cli(studio, 'verification.run', {'loop_id': state['loop_id'], 'max_steps': 1})
+        assert partial.returncode == 3, partial.stdout + partial.stderr
+        assert json.loads(partial.stdout)['status'] == 'incomplete'
+        messages = [{'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {}},
+                    {'jsonrpc': '2.0', 'method': 'notifications/initialized'},
+                    {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/call', 'params': {
+                        'name': 'verification_run', 'arguments': {'loop_id': state['loop_id'], 'max_steps': 32}}}]
+        output = io.StringIO()
+        serve_mcp(studio, io.StringIO('\n'.join(json.dumps(item) for item in messages) + '\n'), output)
+        response = json.loads(output.getvalue().splitlines()[-1])['result']
+        assert not response['isError'], response
+        done = json.loads(response['content'][0]['text'])
+        assert done['status'] == 'completed', done
+        observed = cli(studio, 'verification.status', {'loop_id': state['loop_id']})
+        assert observed.returncode == 0 and json.loads(observed.stdout)['accepted']
+        read = cli(studio, 'verification.read', {'loop_id': state['loop_id'], 'selector': 'contract.final_checks'})
+        assert read.returncode == 0, read.stdout + read.stderr
+        assert json.loads(read.stdout)['value'] == done['contract']['final_checks']
+        receipt_id = done['gates']['shape']['accepted']['round_receipt_ids']['1'][0]
+        exact_result = cli(studio, 'verification.result', {'loop_id': state['loop_id'], 'receipt_id': receipt_id,
+                                                          'selector': 'entities.triangle.position'})
+>       assert exact_result.returncode == 0, exact_result.stdout + exact_result.stderr
+E       AssertionError: {"error": "ValueError", "message": "A list selector needs its exact nonnegative index"}
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/scratch/55690881aa21/imaginery-studio-v051/runtime/cpython/bin/python3.12', '-m', '...ncode=1, stdout='', stderr='{"error": "ValueError", "message": "A list selector needs its exact nonnegative index"}\n').returncode
+
+tests/test_verification_routes_v051.py:171: AssertionError
+=============================== warnings summary ===============================
+tests/test_routes_v050.py: 48 warnings
+  /workspace/scratch/55690881aa21/imaginery-studio-v051/runtime/python/skimage/measure/_marching_cubes_lewiner.py:237: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    ar.shape = shape
+
+tests/test_routes_v050.py::test_reference_task_keeps_target_identity_and_measured_criteria
+  /workspace/scratch/55690881aa21/imaginery-studio-v051/runtime/python/skimage/measure/_marching_cubes_lewiner.py:213: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    faces.shape = -1, 3
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_verification_routes_v051.py::test_cli_and_mcp_use_the_same_owned_loop_and_budget_exit_code
+1 failed, 38 passed, 49 warnings in 57.55s

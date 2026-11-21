@@ -216,9 +216,13 @@ def probe(root):
 
 
 def execute(request,root,*,output_dir=None):
-    checked=prepare(request);path,build=_worker(root)
+    checked=prepare(request)
     backend=request.get('backend','d3d12')
     if backend not in {'d3d12','d3d12_warp'}:raise ValueError('Choose the physical D3D12 or explicit software WARP substrate')
+    timeout=float(request.get('timeout_seconds',120))
+    if not math.isfinite(timeout) or not 0<timeout<=300:
+        raise ValueError('Native deformation timeout must be positive, finite and at most 300 seconds')
+    path,build=_worker(root)
     shader=Path(root)/'app/imaginery/shaders/deform.hlsl';started=time.perf_counter()
     with tempfile.TemporaryDirectory(prefix='imaginery-deform-') as folder:
         folder=Path(folder);input_path=folder/'input.bin';output_path=folder/'output.bin';input_path.write_bytes(checked['payload'])
@@ -227,8 +231,10 @@ def execute(request,root,*,output_dir=None):
         budget=checked['resource_contract']['worker_reserved_ram_bytes'];peak=0
         with admitted({'cpu':1,'ram_bytes':budget},label='native:gpu.deform') as lease:
             worker=subprocess.Popen([str(path),str(input_path),str(output_path),str(shader),backend],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,**process_group_options())
-            deadline=time.monotonic()+float(request.get('timeout_seconds',120))
+            deadline=time.monotonic()+timeout
             try:
+                lease.bind_process(worker.pid,owns_process_group=True)
+                admission=lease.record()
                 while True:
                     resident=resident_bytes(worker.pid);peak=max(peak,resident or 0)
                     if resident is not None and resident>budget:raise MemoryError('Native deformation exceeded its admitted resident RAM')
@@ -267,7 +273,7 @@ def execute(request,root,*,output_dir=None):
                 'proof_domains':['actualCPU','native']+(['gpu'] if hardware else []),
                 'all_influences_consumed':len(checked['arrays'][2]),'generation':checked['generation'],
                 'quantization':checked['quantization'],'stage_seconds':dict(zip(('deformation','triangles','gather','bounds'),durations)),
-                'resource_contract':checked['resource_contract'],'peak_worker_rss_bytes':peak,
+                'resource_contract':checked['resource_contract'],'resource_admission':admission,'peak_worker_rss_bytes':peak,
                 'wall_seconds':time.perf_counter()-started,'input_bytes':len(checked['payload']),'readback_bytes':len(raw)}}
     if output_dir is not None:
         output_dir=Path(output_dir);output_dir.mkdir(parents=True,exist_ok=True)
