@@ -250,7 +250,9 @@ static void run(const Input& input,const std::filesystem::path& output,const std
         auto ps=transparent?capture_shader.code:opaque_shader.code;desc.PS={ps->GetBufferPointer(),ps->GetBufferSize()};
         desc.BlendState.AlphaToCoverageEnable=FALSE;desc.BlendState.IndependentBlendEnable=FALSE;
         for(auto& rt:desc.BlendState.RenderTarget){rt.BlendEnable=FALSE;rt.LogicOpEnable=FALSE;rt.SrcBlend=D3D12_BLEND_ONE;rt.DestBlend=D3D12_BLEND_ZERO;rt.BlendOp=D3D12_BLEND_OP_ADD;rt.SrcBlendAlpha=D3D12_BLEND_ONE;rt.DestBlendAlpha=D3D12_BLEND_ZERO;rt.BlendOpAlpha=D3D12_BLEND_OP_ADD;rt.LogicOp=D3D12_LOGIC_OP_NOOP;rt.RenderTargetWriteMask=D3D12_COLOR_WRITE_ENABLE_ALL;}
-        desc.SampleMask=UINT_MAX;desc.RasterizerState.FillMode=D3D12_FILL_MODE_SOLID;desc.RasterizerState.CullMode=cull==0?D3D12_CULL_MODE_NONE:cull==1?D3D12_CULL_MODE_BACK:D3D12_CULL_MODE_FRONT;desc.RasterizerState.FrontCounterClockwise=mirror;desc.RasterizerState.DepthClipEnable=TRUE;
+        // The source triangle contract is counterclockwise front faces. A
+        // negative-determinant instance reverses that orientation exactly once.
+        desc.SampleMask=UINT_MAX;desc.RasterizerState.FillMode=D3D12_FILL_MODE_SOLID;desc.RasterizerState.CullMode=cull==0?D3D12_CULL_MODE_NONE:cull==1?D3D12_CULL_MODE_BACK:D3D12_CULL_MODE_FRONT;desc.RasterizerState.FrontCounterClockwise=!mirror;desc.RasterizerState.DepthClipEnable=TRUE;
         desc.DepthStencilState.DepthEnable=TRUE;desc.DepthStencilState.DepthWriteMask=transparent?D3D12_DEPTH_WRITE_MASK_ZERO:D3D12_DEPTH_WRITE_MASK_ALL;desc.DepthStencilState.DepthFunc=transparent?D3D12_COMPARISON_FUNC_LESS_EQUAL:D3D12_COMPARISON_FUNC_LESS;desc.DepthStencilState.StencilEnable=FALSE;
         desc.DepthStencilState.StencilReadMask=D3D12_DEFAULT_STENCIL_READ_MASK;desc.DepthStencilState.StencilWriteMask=D3D12_DEFAULT_STENCIL_WRITE_MASK;
         desc.DepthStencilState.FrontFace={D3D12_STENCIL_OP_KEEP,D3D12_STENCIL_OP_KEEP,D3D12_STENCIL_OP_KEEP,D3D12_COMPARISON_FUNC_ALWAYS};desc.DepthStencilState.BackFace=desc.DepthStencilState.FrontFace;
