@@ -17,12 +17,13 @@ import re
 import shutil
 import struct
 import tempfile
+import uuid
 from urllib.parse import unquote, urlparse
 
 import numpy as np
 from PIL import Image
 
-VERSION = 1
+VERSION = 2
 Y_TO_Z = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]], dtype=np.float64)
 Z_TO_Y = Y_TO_Z.T
 COMPONENTS = {5120: np.dtype("i1"), 5121: np.dtype("u1"), 5122: np.dtype("<i2"), 5123: np.dtype("<u2"), 5125: np.dtype("<u4"), 5126: np.dtype("<f4")}
@@ -199,8 +200,11 @@ def _triangles(indices, mode):
 
 
 def _write_ply(path, vertices, faces, normals=None, uv=None):
-    vertices = np.asarray(vertices, dtype=np.float32)
-    faces = np.asarray(faces, dtype=np.uint32)
+    from .meshes import validate_mesh_arrays
+    checked = validate_mesh_arrays(vertices, faces, normals, uv)
+    vertices = np.asarray(checked["vertices"], dtype=np.float32)
+    faces = np.asarray(checked["faces"], dtype=np.uint32)
+    normals, uv = checked["normals"], checked["uv"]
     normals = _vertex_normals(vertices, faces) if normals is None else _normalise(np.asarray(normals, dtype=np.float32))
     uv = np.zeros((len(vertices), 2), dtype=np.float32) if uv is None else np.asarray(uv, dtype=np.float32)
     if not all(np.isfinite(a).all() for a in (vertices, normals, uv)):
@@ -270,6 +274,117 @@ def _resolve_override(value, source, project, attribution):
         if path.is_file():
             return path
     raise AssetError(f"Missing imported material texture override: {value}")
+
+
+def _override_content_hashes(overrides, source, project, attribution):
+    """The cache identity includes override bytes, not just their filenames."""
+    result = {}
+    for material, override in overrides.items():
+        values = dict(override.get("textures", {}))
+        if isinstance(override.get("opacity"), str):
+            values["opacity_override"] = override["opacity"]
+        for channel, spec in values.items():
+            value = spec.get("path") if isinstance(spec, dict) else spec
+            path = _resolve_override(value, source, project, attribution)
+            result[f"{material}/{channel}"] = _hash(path.read_bytes())
+    return result
+
+
+def _validated_import_cache(directory, project, key):
+    """Accept only a complete, content-verified derivative closure."""
+    try:
+        record = json.loads((directory / "import.json").read_text())
+        if record.get("metadata", {}).get("cache_key") != key:
+            return None
+        assets = {a["path"]: a for a in record["assets"]}
+        required = {e["geometry"]["path"] for e in record["entities"]}
+        required.add(record["metadata"]["source_path"])
+        for material in record["materials"].values():
+            for spec in material.get("textures", {}).values():
+                required.add(spec["path"] if isinstance(spec, dict) else spec)
+        if not required.issubset(assets):
+            return None
+        for path, asset in assets.items():
+            absolute = project / path
+            if not absolute.is_file() or _hash(absolute.read_bytes()) != asset.get("sha256"):
+                return None
+        return record
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def _install_import_cache(temporary, final, project, key):
+    """Replace corrupt derived cache directories without accepting partial data."""
+    backup = None
+    if final.exists():
+        valid = _validated_import_cache(final, project, key)
+        if valid is not None:
+            return valid
+        backup = final.with_name(final.name + ".stale-" + uuid.uuid4().hex)
+        final.rename(backup)
+    try:
+        temporary.rename(final)
+    except OSError:
+        valid = _validated_import_cache(final, project, key)
+        if valid is None:
+            if backup is not None and not final.exists():
+                backup.rename(final)
+            raise
+        return valid
+    finally:
+        if backup is not None and backup.exists() and final.exists():
+            shutil.rmtree(backup)
+    valid = _validated_import_cache(final, project, key)
+    if valid is None:
+        raise AssetError(f"Imported cache failed output verification: {final}")
+    return valid
+
+
+def material_mapping_diagnostics(entities, materials):
+    """A placeholder UV field is never evidence of an authored mapping."""
+    diagnostics = []
+    for entity in entities:
+        material = materials.get(entity.get("material"), {})
+        geometry = entity.get("geometry", {})
+        required = {0} if material.get("textures") else set()
+        def collect(value):
+            if not isinstance(value, dict):
+                return
+            for key, child in value.items():
+                if key.endswith("Texture") and isinstance(child, dict) and "index" in child:
+                    required.add(child.get("extensions", {}).get("KHR_texture_transform", {}).get("texCoord", child.get("texCoord", 0)))
+                elif isinstance(child, dict):
+                    collect(child)
+        collect(material.get("gltf_source", {}))
+        present = geometry.get("authored_uv_sets")
+        if present is None and geometry.get("has_authored_uv") is False:
+            present = []
+        if present is not None:
+            for index in sorted(required - set(present)):
+                diagnostics.append({"entity": entity["id"], "material": entity.get("material"),
+                                    "feature": f"TEXCOORD_{index}", "status": "mapping-required",
+                                    "reason": "textured surface has no complete authored UV set; zero placeholders are not a mapping"})
+    return diagnostics
+
+
+def register_imported_clip_binding(source, metadata, entity_ids, instance_id=None):
+    """One ordinary import binding path for Builder and service/store callers."""
+    if not metadata.get("clips") or not metadata.get("import_record"):
+        return None
+    ids = list(entity_ids)
+    identity = {"import_record": metadata["import_record"], "entity_ids": sorted(ids)}
+    clips = source.setdefault("timeline", {}).setdefault("clips", [])
+    for existing in clips:
+        if existing.get("import_record") == identity["import_record"] and sorted(existing.get("entity_ids", [])) == identity["entity_ids"]:
+            return existing
+    binding = {"id": "clip_" + _hash(_json(identity).encode())[:16], "asset_id": metadata["asset_id"],
+               "import_record": metadata["import_record"], "clip": 0, "start": 0, "speed": 1,
+               "loop": True, "enabled": True, "entity_ids": ids,
+               "available_clips": copy.deepcopy(metadata["clips"])}
+    if instance_id is not None:
+        binding["instance_id"] = instance_id
+    clips.append(binding)
+    return binding
 
 
 def _image(bytes_or_path):
@@ -464,10 +579,14 @@ def _materials(doc, images, directory, final_directory, project, asset_id, overr
         for key in ext:
             if key not in known:
                 limitations.append({"material": mid, "feature": key, "status": "retained in source; not mapped to native BSDF"})
-        for key in ("KHR_materials_clearcoat", "KHR_materials_transmission", "KHR_materials_specular"):
+        for key in ("KHR_materials_clearcoat", "KHR_materials_transmission"):
             for prop in ext.get(key, {}):
                 if prop.endswith("Texture"):
                     limitations.append({"material": mid, "feature": f"{key}.{prop}", "status": "retained in source; scalar factor mapped"})
+        for prop, value in ext.get("KHR_materials_specular", {}).items():
+            limitations.append({"material": mid, "feature": f"KHR_materials_specular.{prop}",
+                                "value": copy.deepcopy(value), "status": "retained in source; not mapped to native BSDF",
+                                "reason": "glTF specular weight/color is not the native principled specular/tint parameterization"})
         if "KHR_materials_unlit" in ext:
             limitations.append({"material": mid, "feature": "KHR_materials_unlit", "status": "retained in source; rendered with physical BSDF"})
         for info in [pbr.get("baseColorTexture"), pbr.get("metallicRoughnessTexture"), original.get("normalTexture"), original.get("emissiveTexture")]:
@@ -509,6 +628,15 @@ def _compile_gltf(doc, buffers, directory, final_directory, project, asset_id, m
             positions = _accessor(doc, buffers, attrs["POSITION"]).astype(np.float64)
             normals = _accessor(doc, buffers, attrs["NORMAL"]).astype(np.float64) if "NORMAL" in attrs else None
             uv = _accessor(doc, buffers, attrs["TEXCOORD_0"]) if "TEXCOORD_0" in attrs else None
+            if uv is not None and (uv.shape != (len(positions), 2) or not np.isfinite(uv).all()):
+                raise AssetError(f"Node {ni} primitive {pi} has an invalid TEXCOORD_0 cardinality or value")
+            uv_sets = []
+            for attribute, accessor in attrs.items():
+                if attribute.startswith("TEXCOORD_"):
+                    coordinates = _accessor(doc, buffers, accessor)
+                    if coordinates.shape != (len(positions), 2) or not np.isfinite(coordinates).all():
+                        raise AssetError(f"Node {ni} primitive {pi} has invalid {attribute} cardinality or values")
+                    uv_sets.append(int(attribute.split("_")[-1]))
             indices = _accessor(doc, buffers, primitive["indices"]) if "indices" in primitive else np.arange(len(positions))
             faces = _triangles(indices, primitive.get("mode", 4))
             weights = node.get("weights", mesh.get("weights", [0] * len(primitive.get("targets", []))))
@@ -557,6 +685,7 @@ def _compile_gltf(doc, buffers, directory, final_directory, project, asset_id, m
             geometry = {"path": (final_directory / filename).relative_to(project).as_posix(), "format": "ply", "source_entity_id": entity_id, "render_parts": False, "up_axis": "Z", "uv_units": "source", "source_node": ni, "source_primitive": pi, "source_mesh": node["mesh"], "has_authored_uv": uv is not None, "has_authored_normals": "NORMAL" in attrs, **evidence}
             if import_record:
                 geometry["import_record"] = import_record
+            geometry["authored_uv_sets"] = sorted(uv_sets)
             entities.append({"id": entity_id, "name": node.get("name", mesh.get("name", f"Mesh {ni}")) + (f" / {pi}" if len(mesh["primitives"]) > 1 else ""), "kind": "mesh", "visible": True, "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1], "material": mid, "params": {"import": {"asset_id": asset_id, "node": ni, "primitive": pi, "skin": node.get("skin"), "morph_targets": len(primitive.get("targets", []))}}, "geometry": geometry, "tags": ["imported", "source-geometry"], "parent": None})
             stats["triangles"] += len(faces)
             stats["vertices"] += len(positions)
@@ -600,12 +729,13 @@ def import_model(source_path, project_dir, asset_id=None, material_overrides=Non
     if source.suffix.lower() not in {".gltf", ".glb"}:
         raise AssetError("Supported model sources are GLB, glTF and OBJ")
     doc, buffers, images = _read_gltf(source)
-    key = _hash(_json({"source": source_hash, "buffers": list(map(_hash, buffers)), "images": list(map(_hash, images)), "overrides": overrides, "options": options, "asset_id": asset_id, "implementation": _import_code_hash()}).encode())
+    key = _hash(_json({"source": source_hash, "buffers": list(map(_hash, buffers)), "images": list(map(_hash, images)), "overrides": overrides, "override_bytes": _override_content_hashes(overrides, source, project, attribution), "options": options, "asset_id": asset_id, "implementation": _import_code_hash()}).encode())
     root = project / "assets" / "imports"
     root.mkdir(parents=True, exist_ok=True)
     final = root / f"{_safe(asset_id)}-{key[:16]}"
-    if (final / "import.json").is_file():
-        return json.loads((final / "import.json").read_text())
+    cached = _validated_import_cache(final, project, key)
+    if cached is not None:
+        return cached
     temporary = Path(tempfile.mkdtemp(prefix=f".{_safe(asset_id)}-", dir=root))
     try:
         source_dir = temporary / "source"
@@ -629,6 +759,7 @@ def import_model(source_path, project_dir, asset_id=None, material_overrides=Non
         record_path = (final / "import.json").relative_to(project).as_posix()
         materials, limitations = _materials(doc, images, temporary / "textures", final / "textures", project, asset_id, overrides, source, attribution)
         entities, stats = _compile_gltf(doc, buffers, temporary / "geometry", final / "geometry", project, asset_id, list(materials), up_axis, import_record=record_path)
+        limitations.extend(material_mapping_diagnostics(entities, materials))
         if not entities:
             raise AssetError("Source contains no visible triangle mesh nodes")
         bounds = {"min": np.min([e["geometry"]["bounds"]["min"] for e in entities], axis=0).tolist(), "max": np.max([e["geometry"]["bounds"]["max"] for e in entities], axis=0).tolist()}
@@ -640,12 +771,7 @@ def import_model(source_path, project_dir, asset_id=None, material_overrides=Non
                 assets.append({"id": f"{asset_id}/file/{path.relative_to(temporary).as_posix()}", "path": rel.relative_to(project).as_posix(), "source_url": attribution["source_url"], "license": attribution["license"], "sha256": _hash(path.read_bytes()), "kind": "model-source" if "source" in path.parts else "texture" if "textures" in path.parts else "mesh"})
         result = {"entities": entities, "materials": materials, "assets": assets, "metadata": metadata}
         (temporary / "import.json").write_text(json.dumps(result, indent=2, ensure_ascii=False))
-        try:
-            temporary.rename(final)
-        except OSError:
-            if not (final / "import.json").is_file():
-                raise
-        return result
+        return _install_import_cache(temporary, final, project, key)
     finally:
         if temporary.exists():
             shutil.rmtree(temporary)
@@ -722,14 +848,14 @@ def _parse_obj_source(source):
     smooth=_vertex_normals(vertices,np.asarray(source_triangles))
     groups={}
     for group,material,corners in records:
-        part=groups.setdefault((group,material),{"vertices":[],"normals":[],"uv":[],"faces":[],"lookup":{},"has_uv":False,"has_normals":False})
+        part=groups.setdefault((group,material),{"vertices":[],"normals":[],"uv":[],"faces":[],"lookup":{},"has_uv":True,"has_normals":True})
         face=[]
         for vi,ti,ni in corners:
             key=(vi,ti,ni)
             if key not in part["lookup"]:
                 part["lookup"][key]=len(part["vertices"])
                 part["vertices"].append(positions[vi]);part["normals"].append(normals[ni] if ni is not None else smooth[vi]);part["uv"].append(texcoords[ti] if ti is not None else [0,0])
-            face.append(part["lookup"][key]);part["has_uv"]|=ti is not None;part["has_normals"]|=ni is not None
+            face.append(part["lookup"][key]);part["has_uv"] &= ti is not None;part["has_normals"] &= ni is not None
         part["faces"].append(face)
     mtls={};dependencies=[]
     for library in libraries:
@@ -760,9 +886,23 @@ def _parse_obj_source(source):
 def _import_obj(source, project, asset_id, overrides, options, up_axis, attribution):
     groups,mtls,dependencies,counts=_parse_obj_source(source)
     root=project/"assets"/"imports";root.mkdir(parents=True,exist_ok=True)
-    key=_hash(_json({"source":_hash(source.read_bytes()),"dependencies":[_hash(p.read_bytes()) for p in dependencies],"overrides":overrides,"options":options,"asset_id":asset_id,"implementation":_import_code_hash()}).encode())
+    key=_hash(_json({"source":_hash(source.read_bytes()),"dependencies":[_hash(p.read_bytes()) for p in dependencies],"overrides":overrides,"override_bytes":_override_content_hashes(overrides,source,project,attribution),"options":options,"asset_id":asset_id,"implementation":_import_code_hash()}).encode())
     final=root/f"{_safe(asset_id)}-{key[:16]}"
-    if (final/"import.json").is_file():return json.loads((final/"import.json").read_text())
+    cached=_validated_import_cache(final,project,key)
+    if cached is not None:return cached
+    units={"m":1.0,"cm":.01,"mm":.001,"km":1000.0,"in":.0254,"ft":.3048}
+    source_units=options.get("source_units")
+    if source_units is not None and source_units not in units:
+        raise AssetError(f"Unsupported OBJ source_units: {source_units}")
+    scale=float(options.get("source_unit_scale",units.get(source_units,1.0)))
+    if not math.isfinite(scale) or scale<=0:
+        raise AssetError("source_unit_scale must be finite and positive metres per source unit")
+    if source_units is not None and "source_unit_scale" in options and not math.isclose(scale,units[source_units]):
+        raise AssetError("source_units and source_unit_scale disagree")
+    unit_evidence={"source_units":source_units or "unspecified","metres_per_source_unit":scale,
+                   "status":"declared" if source_units is not None or "source_unit_scale" in options else "assumed",
+                   "basis":options.get("unit_provenance","import_options" if source_units is not None or "source_unit_scale" in options else "OBJ has no unit contract; assumed metres"),
+                   "conversion_applied_once":True}
     temporary=Path(tempfile.mkdtemp(prefix=f".{_safe(asset_id)}-",dir=root))
     try:
         source_dir=temporary/"source";source_dir.mkdir();shutil.copy2(source,source_dir/source.name)
@@ -790,7 +930,7 @@ def _import_obj(source, project, asset_id, overrides, options, up_axis, attribut
                     value=spec.get("path") if isinstance(spec,dict) else spec;p=_resolve_override(value,source,project,attribution);target=temporary/"textures"/f"material-{mi}-override-{_safe(channel)}{p.suffix.lower()}";target.parent.mkdir(exist_ok=True);shutil.copy2(p,target)
                     new_spec=copy.deepcopy(spec) if isinstance(spec,dict) else {};new_spec["path"]=(final/target.relative_to(temporary)).relative_to(project).as_posix();material["textures"][channel]=new_spec
                 material.update(override);materials[mid]=material
-            mid=material_map[name];vertices=np.asarray(part["vertices"])@conversion[:3,:3].T;normals=_normalise(np.asarray(part["normals"])@conversion[:3,:3].T);uv=np.asarray(part["uv"],dtype=float)
+            mid=material_map[name];vertices=(np.asarray(part["vertices"])@conversion[:3,:3].T)*scale;normals=_normalise(np.asarray(part["normals"])@conversion[:3,:3].T);uv=np.asarray(part["uv"],dtype=float)
             source_uv_bounds={"min":uv.min(axis=0).tolist(),"max":uv.max(axis=0).tolist()}
             # OBJ uses bottom-origin V; Mitsuba bitmap + PLY uses top-origin V.
             # Only this convention conversion occurs; corner tuples stay split.
@@ -800,11 +940,10 @@ def _import_obj(source, project, asset_id, overrides, options, up_axis, attribut
             entities.append({"id":eid,"name":group,"kind":"mesh","visible":True,"position":[0,0,0],"rotation":[0,0,0],"scale":[1,1,1],"material":mid,"params":{"import":{"asset_id":asset_id,"node":index,"primitive":0}},"geometry":{"path":(final/filename).relative_to(project).as_posix(),"format":"ply","source_entity_id":eid,"render_parts":False,"import_record":record_path,"has_authored_uv":part["has_uv"],"has_authored_normals":part["has_normals"],"uv_bounds":{"min":uv.min(axis=0).tolist(),"max":uv.max(axis=0).tolist()},"source_uv_bounds":source_uv_bounds,"uv_v_flipped":True,**evidence},"tags":["imported","source-geometry"],"parent":None})
         metadata={"schema_version":1,"importer_version":VERSION,"importer_hash":_import_code_hash(),"asset_id":asset_id,"source_name":source.name,"source_path":(final/"source"/source.name).relative_to(project).as_posix(),"source_sha256":_hash(source.read_bytes()),"import_record":record_path,"source_up_axis":up_axis,"up_axis":"Z","units":"m","normalized":False,"clips":[],"bounds":{"min":np.min([e["geometry"]["bounds"]["min"] for e in entities],axis=0).tolist(),"max":np.max([e["geometry"]["bounds"]["max"] for e in entities],axis=0).tolist()},"geometry":{"vertices":sum(e["geometry"]["vertex_count"] for e in entities),"triangles":sum(e["geometry"]["triangle_count"] for e in entities),**counts},"obj_corner_tuples_preserved":True,"material_order":list(materials),"render_limitations":[],"license":attribution["license"],"source_url":attribution["source_url"],"cache_key":key}
         assets=[{"id":f"{asset_id}/file/{p.relative_to(temporary).as_posix()}","path":(final/p.relative_to(temporary)).relative_to(project).as_posix(),"sha256":_hash(p.read_bytes()),"license":attribution["license"],"source_url":attribution["source_url"],"kind":"model-source" if "source" in p.parts else "texture" if "textures" in p.parts else "mesh"} for p in temporary.rglob("*") if p.is_file()]
+        metadata["unit_conversion"]=unit_evidence
+        metadata["render_limitations"].extend(material_mapping_diagnostics(entities,materials))
         result={"entities":entities,"materials":materials,"assets":assets,"metadata":metadata};(temporary/"import.json").write_text(json.dumps(result,indent=2))
-        try:temporary.rename(final)
-        except OSError:
-            if not (final/"import.json").is_file():raise
-        return result
+        return _install_import_cache(temporary,final,project,key)
     finally:
         if temporary.exists():shutil.rmtree(temporary)
 
@@ -954,8 +1093,13 @@ def _png_bytes(image):
     return buffer.getvalue()
 
 
-def _gltf_image_bytes(path, color=False):
+def _gltf_image_bytes(path, color=False, color_space=None):
     path = Path(path)
+    if color and str(color_space).lower() == "linear" and path.suffix.lower() in {".png", ".jpg", ".jpeg"}:
+        image = _image(path)
+        rgba = np.asarray(image.convert("RGBA"), dtype=np.float32) / 255
+        rgba[..., :3] = _to_srgb(rgba[..., :3])
+        return _png_bytes(Image.fromarray(np.clip(np.rint(rgba * 255), 0, 255).astype(np.uint8)))
     if path.suffix.lower() in {".png", ".jpg", ".jpeg"}:
         return path.read_bytes()
     if path.suffix.lower() in {".exr", ".hdr", ".pfm"}:
@@ -975,6 +1119,114 @@ def _spec(material, key):
     return {"path": spec} if isinstance(spec, str) else copy.deepcopy(spec) if spec else None
 
 
+def _sampling_contract(spec, material):
+    return {"scale": list(spec.get("uv_scale", material.get("texture_scale", [1, 1]))),
+            "offset": list(spec.get("uv_offset", material.get("texture_offset", [0, 0]))),
+            "rotation": float(spec.get("uv_rotation", 0)), "wrap": spec.get("wrap", "repeat"),
+            "filter": spec.get("filter", "bilinear")}
+
+
+def _require_packable(material, first, second):
+    a, b = _spec(material, first), _spec(material, second)
+    if a and b and _sampling_contract(a, material) != _sampling_contract(b, material):
+        raise AssetError(f"Material {material.get('id')}: cannot pack {first}/{second}: independent UV transforms, wrap or filters require an explicit common-chart bake")
+
+
+def _linear_color_pixels(path, spec):
+    path = Path(path)
+    high_range = path.suffix.lower() in {".exr", ".hdr", ".pfm"}
+    space = str(spec.get("color_space", "linear" if high_range else "sRGB")).lower()
+    if space not in {"linear", "srgb"}:
+        raise AssetError(f"Invalid color texture color_space: {space}")
+    if high_range:
+        import mitsuba as mi
+        values = np.asarray(mi.Bitmap(str(path)).convert(mi.Bitmap.PixelFormat.RGB, mi.Struct.Type.Float32, False))
+    else:
+        with _image(path) as image:
+            values = np.asarray(image.convert("RGB"), dtype=np.float32) / 255
+    if not np.isfinite(values).all() or np.min(values) < 0:
+        raise AssetError(f"Color texture contains invalid radiance: {path}")
+    return _to_linear(values) if space == "srgb" else values
+
+
+def _texture_factor(material, channel):
+    factor = np.asarray(material.get("texture_factors", {}).get(channel, 1), dtype=float)
+    if factor.ndim > 1 or factor.size not in ({1, 3} if channel == "base_color" else {1}) or not np.isfinite(factor).all() or np.min(factor) < 0:
+        raise AssetError(f"Invalid {channel} texture factor on material {material.get('id')}")
+    return factor
+
+
+def _linear_channel_pixels(material, channel, project):
+    spec = _spec(material, channel)
+    if channel == "base_color":
+        values = _linear_color_pixels(project / spec["path"], spec)
+    else:
+        if str(spec.get("color_space", "linear")).lower() != "linear":
+            raise AssetError(f"Scalar texture {channel} must use linear color_space")
+        with _image(project / spec["path"]) as image:
+            values = _scalar_pixels(image)
+    if not np.isfinite(values).all():
+        raise AssetError(f"Non-finite {channel} texture values")
+    return values
+
+
+def _factored_pixels(material, channel, project):
+    return np.clip(_linear_channel_pixels(material, channel, project) * _texture_factor(material, channel),
+                   .001 if channel == "roughness" else 0, 1)
+
+
+def _material_export_losses(material, project=None):
+    mid, native = material.get("id"), material.get("native", {})
+    result = []
+    def loss(feature, value, reason):
+        result.append({"material": mid, "feature": feature, "value": copy.deepcopy(value),
+                       "status": "not mapped to GLB surface", "reason": reason})
+    for key in ("anisotropic", "sheen"):
+        if material.get(key, 0):
+            loss(key, material[key], "native lobe has no verified equivalent in this exporter")
+    for key in ("specular", "spec_tint", "sheen_tint"):
+        owner = native if key in native else material
+        if key in owner and (key == "specular" or owner[key]):
+            loss(("native." if owner is native else "") + key, owner[key], "native principled parameter is not an equivalent glTF factor")
+    for key in ("layers", "displacement", "fields"):
+        if material.get(key):
+            loss(key, material[key], "must be compiled or baked before a faithful surface export")
+    if material.get("textures", {}).get("bump"):
+        loss("textures.bump", material["textures"]["bump"], "glTF core has no bump slot; a simultaneous normal map does not preserve the height layer")
+    if material.get("medium") or material.get("type") == "skin":
+        loss("medium" if material.get("medium") else "implicit_skin_medium", material.get("medium", "native default skin medium"), "participating medium is not represented by surface transmission")
+    if material.get("type") in {"skin", "hair", "leaf", "water", "glass"}:
+        loss("type", material["type"], "native scattering model differs from glTF metallic-roughness/transmission surface")
+    mapped_native = {"clearcoat_gloss", "two_sided", "emission_strength", "specular", "spec_tint", "sheen_tint"}
+    for key, value in native.items():
+        if key not in mapped_native:
+            loss("native." + key, value, "native shader property has no export adapter")
+    normal = _spec(material, "normal")
+    if normal and normal.get("normal_convention") == "native_metric_uv":
+        loss("textures.normal.normal_convention", "native_metric_uv", "native per-hit tangent handedness adapter is not encoded in glTF")
+    known_textures = {"base_color", "opacity", "roughness", "metallic", "normal", "emission", "bump"}
+    for key, value in material.get("textures", {}).items():
+        if key not in known_textures:
+            loss("textures." + key, value, "texture channel has no export slot")
+    if project is not None:
+        for channel in ("base_color", "roughness", "metallic", "opacity"):
+            spec = _spec(material, channel)
+            if not spec or spec.get("filter", "bilinear") == "nearest":
+                continue
+            factor = _texture_factor(material, channel)
+            if np.max(factor) <= 1 and channel != "roughness":
+                continue
+            values = _linear_channel_pixels(material, channel, project) * factor
+            low, high = values.min(axis=(0, 1)), values.max(axis=(0, 1))
+            crosses = np.any((low < 1) & (high > 1))
+            if channel == "roughness":
+                crosses = crosses or np.any((low < .001) & (high > .001))
+            if crosses:
+                loss("texture_factors." + channel + ".post_filter_clamp", factor.tolist(),
+                     "export bakes clamped texels; native clamps after filtering, so interpolation across a clamp threshold is not equivalent")
+    return result
+
+
 def _gltf_texture(builder, data, spec, material, name):
     index = builder.image_texture(data, name, spec.get("wrap", "repeat"), spec.get("filter") == "nearest")
     info = {"index": index}
@@ -988,77 +1240,86 @@ def _gltf_texture(builder, data, spec, material, name):
 
 
 def _export_material(builder, material, project):
-    result = {"name": material.get("name", material.get("id", "Material")), "pbrMetallicRoughness": {"baseColorFactor": list(material.get("base_color", [0.5, 0.5, 0.5])) + [float(material.get("opacity", 1))], "roughnessFactor": float(material.get("roughness", 0.5)), "metallicFactor": float(material.get("metallic", 0))}, "doubleSided": bool(material.get("native", {}).get("two_sided", material.get("two_sided", False))), "extras": {"imaginery_material_id": material.get("id"), "source_type": material.get("type", "principled")}}
+    factors = material.get("texture_factors", {})
+    if not isinstance(factors, dict) or set(factors) - {"base_color", "roughness", "metallic", "opacity"}:
+        raise AssetError(f"Unsupported texture factors on material {material.get('id')}")
+    _require_packable(material, "base_color", "opacity")
+    _require_packable(material, "roughness", "metallic")
+    kind = material.get("type", "principled")
+    base_default = [1, 1, 1] if kind in {"skin", "glass", "water"} else [.5, .5, .5]
+    roughness = max(.001, float(material.get("roughness", .4)))
+    metallic = float(material.get("metallic", 1 if kind == "metal" else 0))
+    opacity = float(material.get("opacity", 1))
+    result = {"name": material.get("name", material.get("id", "Material")),
+              "pbrMetallicRoughness": {"baseColorFactor": list(material.get("base_color", base_default)) + [opacity],
+                                      "roughnessFactor": roughness, "metallicFactor": metallic},
+              "doubleSided": bool(material.get("native", {}).get("two_sided", material.get("two_sided", kind == "diffuse"))),
+              "extras": {"imaginery_material_id": material.get("id"), "source_type": kind,
+                         "texture_factor_semantics": "linear sample times explicit factor, clamped; mapped channels replace scalar fallbacks",
+                         "texture_quantization": "8-bit PNG; RGB color slots encoded sRGB, scalar and normal slots linear"}}
     pbr = result["pbrMetallicRoughness"]
     base_spec, alpha_spec = _spec(material, "base_color"), _spec(material, "opacity")
     if base_spec or alpha_spec:
         if base_spec:
-            image = _image(_gltf_image_bytes(project / base_spec["path"], color=True)).convert("RGBA")
+            rgb = _to_srgb(_factored_pixels(material, "base_color", project))
+            image = Image.fromarray(np.clip(np.rint(rgb * 255), 0, 255).astype(np.uint8)).convert("RGBA")
         else:
-            alpha = _image(project / alpha_spec["path"])
-            color = np.clip(np.rint(_to_srgb(np.asarray(material.get("base_color", [0.5]*3))) * 255), 0, 255).astype(np.uint8)
-            image = Image.new("RGBA", alpha.size, tuple(color.tolist() + [255]))
-            alpha.close()
+            alpha_values = _factored_pixels(material, "opacity", project)
+            color = np.clip(np.rint(_to_srgb(np.asarray(material.get("base_color", base_default))) * 255), 0, 255).astype(np.uint8)
+            image = Image.new("RGBA", (alpha_values.shape[1], alpha_values.shape[0]), tuple(color.tolist() + [255]))
         if alpha_spec:
-            alpha = _image(project / alpha_spec["path"]).convert("L")
+            alpha_values = _factored_pixels(material, "opacity", project)
+            alpha = Image.fromarray(np.clip(np.rint(alpha_values * 255), 0, 255).astype(np.uint8))
             if image.size != alpha.size:
-                w, h = max(image.width, alpha.width), max(image.height, alpha.height)
-                image = image.resize((w, h), Image.Resampling.BILINEAR)
-                alpha = alpha.resize((w, h), Image.Resampling.BILINEAR)
+                raise AssetError(f"Material {material.get('id')}: base_color/opacity sizes differ; explicit common-resolution bake required")
             image.putalpha(alpha)
-            alpha.close()
-            result["alphaMode"] = "MASK" if material.get("alpha_mode", "mask").lower() == "mask" else "BLEND"
-            if result["alphaMode"] == "MASK":
-                result["alphaCutoff"] = float(material.get("alpha_cutoff", 0.5))
+            opacity = 1.0  # Native mapped opacity replaces, rather than multiplies, fallback.
         pbr["baseColorTexture"] = _gltf_texture(builder, _png_bytes(image), base_spec or alpha_spec, material, result["name"] + " base")
-        pbr["baseColorFactor"] = [1, 1, 1, float(material.get("opacity", 1))]
+        pbr["baseColorFactor"] = [1, 1, 1, opacity]
         image.close()
-    elif material.get("opacity", 1) < 1:
+    if alpha_spec or opacity < 1:
+        # Native mask opacity is continuous. Imported cutoff maps are already binary.
         result["alphaMode"] = "BLEND"
+        if alpha_spec and material.get("alpha_mode", "").lower() == "mask" and np.all(np.isin(alpha_values, [0, 1])):
+            result["alphaMode"] = "MASK"
+            result["alphaCutoff"] = float(material.get("alpha_cutoff", .5))
     rough_spec, metal_spec = _spec(material, "roughness"), _spec(material, "metallic")
     if rough_spec or metal_spec:
-        opened = {name: _image(project / spec["path"]) for name, spec in (("roughness", rough_spec), ("metallic", metal_spec)) if spec}
-        w, h = max(im.width for im in opened.values()), max(im.height for im in opened.values())
-        packed = np.empty((h, w, 3), dtype=np.uint8)
+        values = {name: _factored_pixels(material, name, project) for name, spec in (("roughness", rough_spec), ("metallic", metal_spec)) if spec}
+        shapes = {value.shape for value in values.values()}
+        if len(shapes) != 1:
+            raise AssetError(f"Material {material.get('id')}: roughness/metallic sizes differ; explicit common-resolution bake required")
+        height, width = next(iter(shapes))
+        packed = np.empty((height, width, 3), dtype=np.uint8)
         packed[..., 0] = 255
-        for name, slot, default in (("roughness", 1, material.get("roughness", 0.5)), ("metallic", 2, material.get("metallic", 0))):
-            if name in opened:
-                image = opened[name]
-                values = np.asarray(image, dtype=np.float32)
-                if values.ndim == 3:
-                    values = values[..., :3].mean(axis=2)
-                denominator = 65535 if image.mode.startswith("I;16") or image.mode == "I" and values.max(initial=0) > 255 else 255
-                scalar = Image.fromarray(np.clip(np.rint(values / denominator * 255), 0, 255).astype(np.uint8))
-                packed[..., slot] = np.asarray(scalar.resize((w, h), Image.Resampling.BILINEAR))
-                image.close()
-            else:
-                packed[..., slot] = int(np.clip(default * 255, 0, 255))
+        for name, slot, default in (("roughness", 1, roughness), ("metallic", 2, metallic)):
+            packed[..., slot] = np.clip(np.rint(values.get(name, default) * 255), 0, 255).astype(np.uint8)
         pbr["metallicRoughnessTexture"] = _gltf_texture(builder, _png_bytes(Image.fromarray(packed)), rough_spec or metal_spec, material, result["name"] + " ORM")
         pbr["roughnessFactor"], pbr["metallicFactor"] = 1, 1
     normal_spec = _spec(material, "normal")
     if normal_spec:
+        if str(normal_spec.get("color_space", "linear")).lower() != "linear":
+            raise AssetError("Normal maps must use linear color_space")
         result["normalTexture"] = _gltf_texture(builder, _gltf_image_bytes(project / normal_spec["path"]), normal_spec, material, result["name"] + " normal")
     extensions = {}
-    if float(material.get("ior", 1.5)) != 1.5:
-        extensions["KHR_materials_ior"] = {"ior": float(material["ior"])}
+    ior = float(material.get("ior", 1.333 if kind == "water" else 1.4 if kind == "skin" else 1.5))
+    if ior != 1.5:
+        extensions["KHR_materials_ior"] = {"ior": ior}
+    if kind in {"diffuse", "emissive"}:
+        extensions["KHR_materials_specular"] = {"specularFactor": 0}
     clearcoat = float(material.get("clearcoat", 0))
     if clearcoat:
-        extensions["KHR_materials_clearcoat"] = {"clearcoatFactor": clearcoat, "clearcoatRoughnessFactor": 1 - float(material.get("native", {}).get("clearcoat_gloss", 0.8))}
-    transmission = float(material.get("transmission", 1 if material.get("type") in {"glass", "water", "skin"} else 0))
+        extensions["KHR_materials_clearcoat"] = {"clearcoatFactor": clearcoat, "clearcoatRoughnessFactor": 1 - float(material.get("native", {}).get("clearcoat_gloss", .8))}
+    transmission = float(material.get("transmission", 1 if kind in {"glass", "water", "skin"} else 0))
     if transmission:
         extensions["KHR_materials_transmission"] = {"transmissionFactor": transmission}
     emission_spec = _spec(material, "emission")
-    emission = np.asarray(material.get("emission_color", material.get("base_color", [0, 0, 0]) if material.get("type") == "emissive" else [0, 0, 0]), dtype=float)
-    strength = float(material.get("emission_strength", material.get("native", {}).get("emission_strength", 1)))
+    emission = np.asarray(material.get("emission_color", material.get("base_color", [0, 0, 0]) if kind == "emissive" else [0, 0, 0]), dtype=float)
+    strength = float(material.get("native", {}).get("emission_strength", material.get("emission_strength", 1)))
     if emission_spec:
-        path = project / emission_spec["path"]
-        if path.suffix.lower() in {".exr", ".hdr", ".pfm"}:
-            import mitsuba as mi
-            radiance = np.asarray(mi.Bitmap(str(path)).convert(mi.Bitmap.PixelFormat.RGB, mi.Struct.Type.Float32, False))
-            strength = max(1.0, float(radiance.max()))
-            data = _png_bytes(Image.fromarray(np.clip(np.rint(_to_srgb(radiance / strength) * 255), 0, 255).astype(np.uint8)))
-        else:
-            data, strength = path.read_bytes(), 1.0
+        radiance = _linear_color_pixels(project / emission_spec["path"], emission_spec)
+        strength = max(1.0, float(radiance.max()))
+        data = _png_bytes(Image.fromarray(np.clip(np.rint(_to_srgb(radiance / strength) * 255), 0, 255).astype(np.uint8)))
         result["emissiveTexture"] = _gltf_texture(builder, data, emission_spec, material, result["name"] + " emission")
         result["emissiveFactor"] = [1, 1, 1]
     elif emission.max(initial=0) > 0:
@@ -1090,54 +1351,32 @@ def _entity_matrix(entity):
 
 
 def _native_geometry(entity):
-    import trimesh
-    kind, params = entity["kind"], entity.get("params", {})
-    if kind == "sphere":
-        mesh = trimesh.creation.uv_sphere(radius=float(params.get("radius", 1)), count=[128, 256])
-        v, f, n = np.asarray(mesh.vertices), np.asarray(mesh.faces), np.asarray(mesh.vertex_normals)
-        uv = np.column_stack([np.arctan2(v[:, 1], v[:, 0]) / (2*math.pi) + 0.5, np.arccos(np.clip(v[:, 2] / float(params.get("radius", 1)), -1, 1)) / math.pi])
-        return v, f, n, uv
-    if kind == "cylinder":
-        radius, length, segments = float(params.get("radius", 0.5)), float(params.get("length", 1)), 256
-        angles = np.linspace(0, 2*math.pi, segments+1)
-        rings = np.column_stack([radius*np.cos(angles), radius*np.sin(angles)])
-        vertices = np.vstack([np.column_stack([rings, np.full(segments+1, -length/2)]), np.column_stack([rings, np.full(segments+1, length/2)])])
-        normals = np.tile(np.column_stack([np.cos(angles), np.sin(angles), np.zeros(segments+1)]), (2, 1))
-        uv = np.vstack([np.column_stack([angles*radius, np.zeros(segments+1)]), np.column_stack([angles*radius, np.full(segments+1, length)])])
-        faces = []
-        for i in range(segments):
-            faces.extend([[i, i+1, i+1+segments+1], [i, i+1+segments+1, i+segments+1]])
-        for side in (-1, 1):
-            start = len(vertices)
-            cap = np.vstack([[0, 0, side*length/2], np.column_stack([rings, np.full(segments+1, side*length/2)])])
-            vertices = np.vstack([vertices, cap])
-            normals = np.vstack([normals, np.tile([0, 0, side], (len(cap), 1))])
-            uv = np.vstack([uv, cap[:, :2]])
-            for i in range(segments):
-                face = [start, start+i+1, start+i+2]
-                faces.append(face if side > 0 else face[::-1])
-        return vertices, np.asarray(faces), normals, uv
-    if kind in {"rectangle", "disk"}:
-        if kind == "rectangle":
-            x, y = np.asarray(params.get("size", [1, 1]), dtype=float)/2
-            v = np.asarray([[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0]])
-            f = np.asarray([[0, 1, 2], [0, 2, 3]])
-        else:
-            radius = float(params.get("radius", 1))
-            angles = np.linspace(0, 2*math.pi, 257)
-            v = np.vstack([[0, 0, 0], np.column_stack([radius*np.cos(angles), radius*np.sin(angles), np.zeros(257)])])
-            f = np.column_stack([np.zeros(256, dtype=int), np.arange(1, 257), np.arange(2, 258)])
-        return v, f, np.tile([0, 0, 1], (len(v), 1)), v[:, :2]
-    if kind == "box":
-        mesh = trimesh.creation.box(extents=params.get("size", [1, 1, 1]))
-        mesh.unmerge_vertices()
-        v, f, n = np.asarray(mesh.vertices), np.asarray(mesh.faces), np.asarray(mesh.vertex_normals)
-        uv = np.zeros((len(v), 2))
-        for face in f:
-            axis = int(np.argmax(np.abs(np.cross(v[face[1]]-v[face[0]], v[face[2]]-v[face[0]]))))
-            uv[face] = v[face][:, [i for i in range(3) if i != axis]]
-        return v, f, n, uv
-    raise AssetError(f"Export requires a compiled mesh for {kind}")
+    from .meshes import primitive_mesh_arrays
+    return primitive_mesh_arrays(entity["kind"], entity.get("params", {}))
+
+
+def _read_mesh_source(path):
+    """Use source corner tuples for OBJ; never route a file mesh to a primitive."""
+    path = Path(path)
+    suffix = path.suffix.lower()
+    if suffix == ".ply":
+        return _read_ply(path)
+    if suffix == ".obj":
+        groups, _, _, _ = _parse_obj_source(path)
+        vertices, faces, normals, uv = [], [], [], []
+        count = 0
+        has_uv = all(part["has_uv"] for part in groups.values())
+        for part in groups.values():
+            vertices.extend(part["vertices"])
+            normals.extend(part["normals"])
+            faces.extend((np.asarray(part["faces"]) + count).tolist())
+            uv.extend(part["uv"])
+            count += len(part["vertices"])
+        texture_uv = np.asarray(uv, dtype=float) if has_uv else None
+        if texture_uv is not None:
+            texture_uv[:, 1] = 1 - texture_uv[:, 1]
+        return np.asarray(vertices), np.asarray(faces), np.asarray(normals), texture_uv
+    raise AssetError(f"Geometry export preflight: unsupported mesh format {suffix}: {path}; no GLB adapter is registered")
 
 
 def _curve_tubes(path, subdivisions=8, sides=8):
@@ -1194,8 +1433,23 @@ def _curve_tubes(path, subdivisions=8, sides=8):
     return np.asarray(vertices), np.asarray(faces), np.asarray(normals), np.asarray(uv)
 
 
-def _merge_source_animation(builder, doc, buffers, images, material_indices, wrapper_matrix, name):
+def _merge_source_animation(builder, doc, buffers, images, material_indices, wrapper_matrix, name, primitive_materials=None):
     """Merge an unchanged imported glTF hierarchy with all core animation data."""
+    # Core node/skin/animation references below are remapped explicitly. Unknown
+    # extension-local indices cannot be copied into another document unchanged.
+    for kind in ("nodes", "skins", "animations"):
+        for value in doc.get(kind, []):
+            if value.get("extensions"):
+                raise AssetError(f"Deformation preservation preflight: {kind} extensions require an index-remapping adapter: {sorted(value['extensions'])}")
+    for animation in doc.get("animations", []):
+        if any("node" not in channel.get("target", {}) or channel.get("target", {}).get("extensions") for channel in animation.get("channels", [])):
+            raise AssetError("Deformation preservation preflight: animation pointer targets require an explicit adapter")
+    if "KHR_mesh_quantization" in doc.get("extensionsUsed", []):
+        builder.extension("KHR_mesh_quantization")
+        if "KHR_mesh_quantization" in doc.get("extensionsRequired", []):
+            required = builder.doc.setdefault("extensionsRequired", [])
+            if "KHR_mesh_quantization" not in required:
+                required.append("KHR_mesh_quantization")
     offsets = {key: len(builder.doc.setdefault(key, [])) for key in ("bufferViews", "accessors", "images", "textures", "samplers", "materials", "meshes", "nodes", "skins", "cameras", "animations")}
     buffer_offsets = []
     for data in buffers:
@@ -1217,14 +1471,16 @@ def _merge_source_animation(builder, doc, buffers, images, material_indices, wra
         builder.doc["accessors"].append(a)
     # Material data uses the project's export textures and IDs. Original texture
     # buffers remain in source for any extension records retained in metadata.
-    for raw in doc.get("meshes", []):
-        mesh = copy.deepcopy(raw)
-        for p in mesh["primitives"]:
+    mesh_by_node = {}
+    for ni, source_node in enumerate(doc.get("nodes", [])):
+        if "mesh" not in source_node:
+            continue
+        mesh = copy.deepcopy(doc["meshes"][source_node["mesh"]])
+        for pi, p in enumerate(mesh["primitives"]):
             p["attributes"] = {k: v+offsets["accessors"] for k, v in p["attributes"].items()}
             if "indices" in p:
                 p["indices"] += offsets["accessors"]
-            if "material" in p:
-                p["material"] = material_indices[p["material"]]
+            p["material"] = (primitive_materials or {}).get((ni, pi), material_indices[min(p.get("material", len(doc.get("materials", []))), len(material_indices)-1)])
             for target in p.get("targets", []):
                 for key in target:
                     target[key] += offsets["accessors"]
@@ -1232,10 +1488,13 @@ def _merge_source_animation(builder, doc, buffers, images, material_indices, wra
             # retained, and untouched source file remains the full variant set.
             if "KHR_materials_variants" in p.get("extensions", {}):
                 del p["extensions"]["KHR_materials_variants"]
+        mesh_by_node[ni] = len(builder.doc["meshes"])
         builder.doc["meshes"].append(mesh)
-    for raw in doc.get("nodes", []):
+    for ni, raw in enumerate(doc.get("nodes", [])):
         node = copy.deepcopy(raw)
-        for key, target in (("mesh", "meshes"), ("skin", "skins"), ("camera", "cameras")):
+        if "mesh" in node:
+            node["mesh"] = mesh_by_node[ni]
+        for key, target in (("skin", "skins"), ("camera", "cameras")):
             if key in node:
                 node[key] += offsets[target]
         if "children" in node:
@@ -1267,76 +1526,217 @@ def _merge_source_animation(builder, doc, buffers, images, material_indices, wra
     builder.doc["scenes"][0]["nodes"].append(len(builder.doc["nodes"])-1)
 
 
-def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=True):
-    """Export real world-space scene surfaces and project PBR maps to one GLB.
+def _matrix_quaternion(matrix):
+    """Return XYZW for a proper rotation matrix without a scipy dependency."""
+    m = np.asarray(matrix, dtype=float)
+    trace = float(np.trace(m))
+    if trace > 0:
+        size = math.sqrt(trace + 1) * 2
+        q = [(m[2, 1]-m[1, 2])/size, (m[0, 2]-m[2, 0])/size, (m[1, 0]-m[0, 1])/size, size/4]
+    else:
+        i = int(np.argmax(np.diag(m)))
+        j, k = (i+1)%3, (i+2)%3
+        size = math.sqrt(max(0, 1 + m[i, i] - m[j, j] - m[k, k])) * 2
+        q = [0., 0., 0., (m[k, j]-m[j, k])/size]
+        q[i], q[j], q[k] = size/4, (m[j, i]+m[i, j])/size, (m[k, i]+m[i, k])/size
+    q = np.asarray(q)
+    return (q / np.linalg.norm(q)).tolist()
 
-    Untouched imported animated assets retain original skins, morph targets and
-    clips. Edited/posed imported parts export their evaluated geometry. Volumes,
-    renderer-specific hair and camera grading are recorded as export limitations.
+
+def _node_trs(entity):
+    matrix = Z_TO_Y @ _entity_matrix(entity) @ Y_TO_Z
+    scale = np.linalg.norm(matrix[:3, :3], axis=0)
+    if np.any(scale <= 0) or np.linalg.det(matrix[:3, :3]) <= 0:
+        raise AssetError(f"Animated node {entity['id']} requires positive, nonsingular scale")
+    return {"translation": matrix[:3, 3].tolist(), "rotation": _matrix_quaternion(matrix[:3, :3] / scale), "scale": scale.tolist()}
+
+
+def _export_tracks(source, entity_ids):
+    result, seen = [], set()
+    for track in source.get("timeline", {}).get("tracks", []):
+        target, prop = track.get("target"), track.get("property")
+        if target not in entity_ids or prop not in {"position", "scale"}:
+            raise AssetError(f"Animated GLB preflight: unsupported native track {target}.{prop}; only entity position/scale have exact adapters; select static_snapshot to flatten deliberately")
+        interpolation = str(track.get("interpolation", "linear")).upper()
+        if interpolation not in {"LINEAR", "STEP"}:
+            raise AssetError(f"Animated GLB preflight: unsupported interpolation {interpolation} for {target}.{prop}")
+        if (target, prop) in seen:
+            raise AssetError(f"Animated GLB preflight: duplicate target track {target}.{prop}")
+        seen.add((target, prop))
+        keys = sorted(track.get("keyframes", []), key=lambda key: key["time"])
+        if not keys:
+            raise AssetError(f"Animated GLB preflight: empty track {target}.{prop}")
+        times = np.asarray([key["time"] for key in keys], dtype=float)
+        values = np.asarray([key["value"] for key in keys], dtype=float)
+        if not np.isfinite(times).all() or times[0] < 0 or np.any(np.diff(times) <= 0) or values.shape != (len(times), 3) or not np.isfinite(values).all():
+            raise AssetError(f"Animated GLB preflight: invalid time/value samples for {target}.{prop}")
+        if prop == "scale" and np.any(values <= 0):
+            raise AssetError(f"Animated GLB preflight: nonpositive scale for {target}")
+        output = values @ Z_TO_Y[:3, :3].T if prop == "position" else values[:, [0, 2, 1]]
+        result.append({"target": target, "path": "translation" if prop == "position" else "scale", "times": times, "values": output, "interpolation": interpolation})
+    return result
+
+
+def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=True, *, export_mode=None,
+               source_snapshot=None, require_material_fidelity=False):
+    """Export a preflighted candidate with explicit source/animated/static intent.
+
+    source retains compatible imported skins, morphs and clips. animated also
+    serializes exact native position/scale tracks. static_snapshot consumes the
+    evaluated input geometry and declares its pose time. Unsupported animated
+    properties and incompatible channel packing fail before any output write.
     """
+    from .meshes import active_geometry_parts, effective_material_id, validate_mesh_arrays
     project = Path(project_dir).resolve()
-    builder = _GLB()
-    material_indices = {mid: _export_material(builder, dict(m, id=mid), project) for mid, m in compiled_snapshot.get("materials", {}).items()}
-    if not material_indices:
-        material_indices["default"] = _export_material(builder, {"id": "default", "base_color": [0.5]*3, "roughness": 0.5}, project)
-    entities = compiled_snapshot.get("entities", [])
+    authored = source_snapshot if source_snapshot is not None else compiled_snapshot
+    timeline = authored.get("timeline", {})
+    mode = export_mode or ("static_snapshot" if not preserve_animation else "animated" if timeline.get("tracks") else "source")
+    if mode not in {"source", "animated", "static_snapshot"}:
+        raise AssetError(f"Unknown GLB export_mode: {mode}")
+    if not preserve_animation and mode != "static_snapshot":
+        raise AssetError("preserve_animation=False requires static_snapshot mode")
+    if mode == "source" and timeline.get("tracks"):
+        raise AssetError("Source GLB mode cannot discard native timeline tracks; choose animated or static_snapshot")
+    entities = copy.deepcopy(compiled_snapshot.get("entities", []))
+    authored_ids = {e["id"]: e for e in authored.get("entities", [])}
+    if mode == "animated":
+        for entity in entities:
+            original = authored_ids.get(entity["id"], entity)
+            for field in ("position", "rotation", "scale", "parent", "visible"):
+                if field in original:
+                    entity[field] = copy.deepcopy(original[field])
     by_id = {e["id"]: e for e in entities}
-    matrices = {}
+    if len(by_id) != len(entities):
+        raise AssetError("Export preflight: duplicate entity IDs")
+    tracks = _export_tracks(authored, by_id) if mode == "animated" else []
+    matrices, visible = {}, {}
     def world(eid, stack=()):
         if eid in matrices:
             return matrices[eid]
-        if eid in stack:
-            raise AssetError("Export entity parent cycle")
+        if eid in stack or eid not in by_id:
+            raise AssetError(f"Export entity parent cycle or missing parent: {eid}")
         entity = by_id[eid]
         matrix = _entity_matrix(entity)
         matrices[eid] = world(entity["parent"], stack+(eid,)) @ matrix if entity.get("parent") else matrix
+        if not np.isfinite(matrices[eid]).all() or abs(np.linalg.det(matrices[eid][:3, :3])) < 1e-15:
+            raise AssetError(f"Export entity has a nonfinite or singular transform: {eid}")
         return matrices[eid]
-    visible = {}
     def shown(eid):
-        if eid in visible:
-            return visible[eid]
-        e = by_id[eid]
-        visible[eid] = bool(e.get("visible", True)) and (shown(e["parent"]) if e.get("parent") else True)
+        if eid not in visible:
+            entity = by_id[eid]
+            visible[eid] = bool(entity.get("visible", True)) and (shown(entity["parent"]) if entity.get("parent") else True)
         return visible[eid]
-    skipped, preserved, limits = set(), [], []
-    if preserve_animation:
-        records = {}
-        for entity in entities:
-            path = entity.get("geometry", {}).get("import_record")
-            if path:
-                records.setdefault(path, []).append(entity)
-        for path, imported in records.items():
-            record = json.loads((project / path).read_text())
-            meta = record["metadata"]
-            if not meta.get("clips"):
-                continue
-            original_ids = {e["id"] for e in record["entities"]}
-            current_ids = {e["id"] for e in imported}
-            unchanged = current_ids == original_ids and all(shown(e["id"]) and np.allclose(world(e["id"]), np.eye(4)) and e["geometry"].get("path") == next(o["geometry"]["path"] for o in record["entities"] if o["id"] == e["id"]) for e in imported)
-            if not unchanged:
-                limits.append({"asset": meta["asset_id"], "feature": "source_animation", "status": "edited instance exported as evaluated geometry; source clip bundle retained in project"})
-                continue
-            doc, buffers, images = _read_gltf(project / meta["source_path"])
-            mapping = [material_indices[mid] for mid in meta["material_order"]]
-            conversion = np.eye(4) if meta["source_up_axis"] == "Y" else Z_TO_Y
-            _merge_source_animation(builder, doc, buffers, images, mapping, conversion, meta["asset_id"])
-            skipped.update(current_ids)
-            preserved.append(meta["asset_id"])
-    triangles = 0
+    for eid in by_id:
+        world(eid)
+    if any(not shown(track["target"]) for track in tracks):
+        raise AssetError("Animated GLB preflight: track targets a hidden entity")
+    materials = compiled_snapshot.get("materials", {})
+    if not materials:
+        materials = {"default": {"id": "default", "base_color": [.5]*3, "roughness": .5}}
+    limits = [item for mid, material in materials.items() for item in _material_export_losses(dict(material, id=mid), project)]
+    limits.extend(material_mapping_diagnostics(entities, materials))
+    parts_by_entity = {}
+    for entity in entities:
+        if not shown(entity["id"]):
+            continue
+        parts = active_geometry_parts(entity)
+        parts_by_entity[entity["id"]] = parts
+        for part in parts:
+            source = part.get("path")
+            if source and Path(source).suffix.lower() not in {".ply", ".obj", ".curves", ".hair"}:
+                raise AssetError(f"Geometry export preflight: unsupported mesh format {Path(source).suffix.lower()}: {source}; no GLB adapter is registered")
+            mid = effective_material_id(entity, part)
+            if mid not in materials:
+                raise AssetError(f"Export preflight: unknown material {mid} on {entity['id']}")
+    if require_material_fidelity and limits:
+        raise AssetError("Material fidelity preflight failed: " + _json(limits))
+    builder = _GLB()
+    material_indices = {mid: _export_material(builder, dict(material, id=mid), project) for mid, material in materials.items()}
+    skipped, preserved, deformation_assets = set(), [], []
+    records = {}
+    for entity in entities:
+        path = entity.get("geometry", {}).get("import_record")
+        if path:
+            instance = entity.get("params", {}).get("import", {}).get("instance_id")
+            records.setdefault((path, instance), []).append(entity)
+    for (path, instance), imported in records.items():
+        record = json.loads((project / path).read_text())
+        meta = record["metadata"]
+        if Path(meta["source_path"]).suffix.lower() not in {".gltf", ".glb"}:
+            continue
+        doc, buffers, images = _read_gltf(project / meta["source_path"])
+        deformable = bool(doc.get("skins") or doc.get("animations") or any(p.get("targets") for m in doc.get("meshes", []) for p in m.get("primitives", [])))
+        if not deformable:
+            continue
+        if mode == "static_snapshot":
+            limits.append({"asset": meta["asset_id"], "feature": "source_deformation", "status": "explicit static_snapshot flatten", "skins": len(doc.get("skins", [])), "animations": len(doc.get("animations", []))})
+            continue
+        for asset in record.get("assets", []):
+            if asset.get("kind") == "model-source":
+                source_file = project / asset["path"]
+                if not source_file.is_file() or _hash(source_file.read_bytes()) != asset.get("sha256"):
+                    raise AssetError(f"Deformation preservation preflight: source dependency changed: {asset['path']}")
+        originals = {(e["params"]["import"]["node"], e["params"]["import"]["primitive"]): e for e in record["entities"]}
+        current = {(e.get("params", {}).get("import", {}).get("node"), e.get("params", {}).get("import", {}).get("primitive")): e for e in imported}
+        common = world(imported[0]["id"])
+        unchanged = len(current) == len(imported) and set(current) == set(originals)
+        for identity, entity in current.items():
+            original = originals.get(identity)
+            authored_entity = authored_ids.get(entity["id"], entity)
+            geometry = authored_entity.get("geometry", {})
+            unchanged = unchanged and original is not None and shown(entity["id"]) and np.allclose(world(entity["id"]), common, rtol=0, atol=1e-10)
+            if original is not None:
+                active = active_geometry_parts(authored_entity)
+                unchanged = unchanged and len(active) == 1 and active[0].get("path") == original["geometry"].get("path") and not active[0].get("face_normals", False)
+                unchanged = unchanged and entity.get("params", {}).get("import", {}).get("asset_id") == meta["asset_id"]
+                original_path = project / original["geometry"]["path"]
+                unchanged = unchanged and original_path.is_file() and _hash(original_path.read_bytes()) == original["geometry"].get("sha256")
+        if not unchanged:
+            raise AssetError(f"Deformation preservation preflight: edited or incomplete instance {instance or meta['asset_id']} cannot retain source rig/clips; select static_snapshot explicitly")
+        ancestors = set()
+        for entity in imported:
+            parent = entity["id"]
+            while parent:
+                ancestors.add(parent)
+                parent = by_id[parent].get("parent")
+        if any(track["target"] in ancestors for track in tracks):
+            raise AssetError(f"Animated GLB preflight: native tracks affecting imported hierarchy {instance or meta['asset_id']} need a composed-animation adapter")
+        if mode == "animated":
+            for binding in timeline.get("clips", []):
+                if binding.get("import_record") == path and (not binding.get("enabled", True) or binding.get("start", 0) != 0 or binding.get("speed", 1) != 1 or binding.get("clip", 0) != 0):
+                    raise AssetError("Animated GLB preflight: retimed or selected imported clip needs a composed-animation adapter")
+        mapping = [material_indices.get(mid, next(iter(material_indices.values()))) for mid in meta["material_order"]]
+        primitive_materials = {identity: material_indices[effective_material_id(authored_ids.get(e["id"], e), active_geometry_parts(authored_ids.get(e["id"], e))[0])] for identity, e in current.items()}
+        conversion = Y_TO_Z if meta["source_up_axis"] == "Y" else np.eye(4)
+        wrapper = Z_TO_Y @ common @ conversion
+        _merge_source_animation(builder, doc, buffers, images, mapping, wrapper, instance or meta["asset_id"], primitive_materials)
+        if any("KHR_materials_variants" in p.get("extensions", {}) for m in doc.get("meshes", []) for p in m.get("primitives", [])):
+            limits.append({"asset": meta["asset_id"], "feature": "KHR_materials_variants", "status": "current assigned materials preserved; alternative variants remain in source bundle"})
+        skipped.update(e["id"] for e in imported)
+        deformation_assets.append(instance or meta["asset_id"])
+        if doc.get("animations"):
+            preserved.append(instance or meta["asset_id"])
+    triangles, node_indices = 0, {}
     for entity in entities:
         if entity["id"] in skipped or not shown(entity["id"]):
             continue
-        geometry = entity.get("geometry", {})
-        parts = geometry.get("parts", []) if geometry.get("render_parts") else [geometry]
-        primitives = []
-        for part in parts:
-            source = part.get("path", geometry.get("path"))
-            if entity.get("kind") == "curves":
+        geometry, primitives = entity.get("geometry", {}), []
+        for part in parts_by_entity[entity["id"]]:
+            source = part.get("path")
+            if entity.get("kind") == "curves" or source and Path(source).suffix.lower() in {".curves", ".hair"}:
                 vertices, faces, normals, uv = _curve_tubes(project / source)
-                limits.append({"entity": entity["id"], "feature": "native_hair_curves", "status": "cubic B-spline surface tessellated to 8-sided tubes with 8 samples per span; source curves retained in project"})
+                limits.append({"entity": entity["id"], "feature": "native_hair_curves", "status": "cubic B-spline tessellated to 8-sided tubes, 8 samples per span"})
             else:
-                vertices, faces, normals, uv = _read_ply(project / source) if source and Path(source).suffix.lower() == ".ply" else _native_geometry(entity)
-            matrix = Z_TO_Y @ world(entity["id"])
+                vertices, faces, normals, uv = _read_mesh_source(project / source) if source else _native_geometry(entity)
+            checked = validate_mesh_arrays(vertices, faces, normals, uv)
+            vertices, faces, normals, uv = (checked[key] for key in ("vertices", "faces", "normals", "uv"))
+            mid = effective_material_id(entity, part)
+            if uv is None and materials[mid].get("textures"):
+                diagnostic = {"entity": entity["id"], "material": mid, "feature": "TEXCOORD_0", "status": "mapping-required"}
+                if require_material_fidelity:
+                    raise AssetError("Material fidelity preflight failed: " + _json(diagnostic))
+                limits.append(diagnostic)
+            matrix = Z_TO_Y if mode == "animated" else Z_TO_Y @ world(entity["id"])
             vertices = np.asarray(vertices) @ matrix[:3, :3].T + matrix[:3, 3]
             normals = _vertex_normals(vertices, faces) if normals is None else _normalise(np.asarray(normals) @ np.linalg.inv(matrix[:3, :3]))
             if np.linalg.det(matrix[:3, :3]) < 0:
@@ -1344,23 +1744,45 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
             attributes = {"POSITION": builder.accessor(vertices, "VEC3", target=34962, bounds=True), "NORMAL": builder.accessor(normals, "VEC3", target=34962)}
             if uv is not None:
                 attributes["TEXCOORD_0"] = builder.accessor(uv, "VEC2", target=34962)
-            primitive = {"attributes": attributes, "indices": builder.accessor(faces.ravel(), "SCALAR", 5125, target=34963), "mode": 4, "material": material_indices.get(part.get("material", entity.get("material")), next(iter(material_indices.values()))), "extras": {"source_entity_id": entity["id"], "source_part_id": part.get("id")}}
-            primitives.append(primitive)
+            primitives.append({"attributes": attributes, "indices": builder.accessor(faces.ravel(), "SCALAR", 5125, target=34963), "mode": 4, "material": material_indices[mid], "extras": {"source_entity_id": entity["id"], "source_part_id": part.get("id")}})
             triangles += len(faces)
         builder.doc["meshes"].append({"name": entity.get("name", entity["id"]), "primitives": primitives})
-        builder.doc["nodes"].append({"name": entity.get("name", entity["id"]), "mesh": len(builder.doc["meshes"])-1, "extras": {"imaginery_entity_id": entity["id"]}})
-        builder.doc["scenes"][0]["nodes"].append(len(builder.doc["nodes"])-1)
-    for mid, material in compiled_snapshot.get("materials", {}).items():
-        if material.get("medium"):
-            limits.append({"material": mid, "feature": "participating_medium", "status": "source retained in project; exported surface transmission"})
-        if material.get("textures", {}).get("bump") and not material.get("textures", {}).get("normal"):
-            limits.append({"material": mid, "feature": "bump", "status": "source height retained in project; no glTF core bump slot"})
-    builder.doc["extras"] = {"imaginery_revision": compiled_snapshot.get("revision"), "source_units": "m", "source_up_axis": "Z", "export_up_axis": "Y", "preserved_animation_assets": preserved, "export_limitations": limits}
+        node = {"name": entity.get("name", entity["id"]), "mesh": len(builder.doc["meshes"])-1, "extras": {"imaginery_entity_id": entity["id"]}}
+        if mode == "animated":
+            node.update(_node_trs(entity))
+        node_indices[entity["id"]] = len(builder.doc["nodes"])
+        builder.doc["nodes"].append(node)
+    for eid, index in node_indices.items():
+        parent = by_id[eid].get("parent") if mode == "animated" else None
+        if parent in node_indices:
+            builder.doc["nodes"][node_indices[parent]].setdefault("children", []).append(index)
+        else:
+            if parent:
+                raise AssetError(f"Animated GLB preflight: cannot preserve hierarchy parent {parent}")
+            builder.doc["scenes"][0]["nodes"].append(index)
+    if tracks:
+        animation = {"name": "Imaginery native timeline", "samplers": [], "channels": []}
+        for track in tracks:
+            sampler = len(animation["samplers"])
+            animation["samplers"].append({"input": builder.accessor(track["times"], "SCALAR", bounds=True), "output": builder.accessor(track["values"], "VEC3"), "interpolation": track["interpolation"]})
+            animation["channels"].append({"sampler": sampler, "target": {"node": node_indices[track["target"]], "path": track["path"]}})
+        builder.doc.setdefault("animations", []).append(animation)
+    if require_material_fidelity and any(item.get("material") for item in limits):
+        raise AssetError("Material fidelity preflight failed: " + _json(limits))
+    extras = {"imaginery_revision": compiled_snapshot.get("revision"), "source_units": "m", "source_up_axis": "Z", "export_up_axis": "Y", "export_mode": mode,
+              "preserved_animation_assets": preserved, "preserved_deformation_assets": deformation_assets,
+              "native_animation_tracks": len(tracks), "export_limitations": limits}
+    if mode == "static_snapshot":
+        extras["pose_time"] = compiled_snapshot.get("timeline", {}).get("time", 0)
+    builder.doc["extras"] = extras
     report = builder.save(output_path)
-    report.update(triangle_count_static=triangles, preserved_animation_assets=preserved, limitations=limits, source_revision=compiled_snapshot.get("revision"))
+    report.update(triangle_count_static=triangles, preserved_animation_assets=preserved, preserved_deformation_assets=deformation_assets,
+                  native_animation_tracks=len(tracks), export_mode=mode, limitations=limits, source_revision=compiled_snapshot.get("revision"))
+    if mode == "static_snapshot":
+        report["pose_time"] = extras["pose_time"]
     Path(output_path).with_suffix(".export.json").write_text(json.dumps(report, indent=2))
     return report
 
 
 # Fixed per imported module, so a running process reports its own implementation.
-_IMPORTER_IMPLEMENTATION_HASH = _hash(Path(__file__).read_text().split("\nclass _GLB:\n", 1)[0].encode())
+_IMPORTER_IMPLEMENTATION_HASH = _hash(Path(__file__).read_text().split("\nclass _GLB:\n", 1)[0].encode() + Path(__file__).with_name("meshes.py").read_bytes())

@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main, 'r2/**']
+    branches: [main, 'r2/**', 'upgrade/**']
     paths:
       - '.github/workflows/application-update.yml'
       - 'app/**'
@@ -23,13 +23,9 @@ on:
       - 'tools/windows_native_exit_observer.cpp'
       - 'tools/windows_native_fault_trace.c'
       - 'tools/inspect_windows_llvm.py'
-      - 'tests/test_temporal.py'
-      - 'tests/test_motion_guides.py'
-      - 'tests/test_video_r2.py'
-      - 'tests/test_application_update_dependencies.py'
-      - 'tests/test_opaque_directional.py'
-      - 'docs/APPLICATION_UPDATE_v0.3.0.md'
-      - 'docs/RELEASE_v0.3.0.md'
+      - 'tests/**'
+      - 'docs/APPLICATION_UPDATE_v0.4.0.md'
+      - 'docs/RELEASE_v0.4.0.md'
 
 permissions:
   contents: read
@@ -116,7 +112,7 @@ jobs:
           $python = Join-Path $PWD 'build/windows-studio/runtime/cpython/python.exe'
           & $python -I -B -X utf8 (Join-Path $package.stage 'install_application_update.py') build/windows-studio --package $package.stage --report dist/INSTALLATION_RECEIPT.json
           if ($LASTEXITCODE -ne 0) { throw 'Application update installation failed' }
-      - name: Targeted numerical and native guide/video checks
+      - name: Native lifecycle and connected workflow regression checks
         shell: pwsh
         run: |
           python tools/run_application_update_checks.py --studio build/windows-studio --test-deps build/test-deps --output-dir build/application-validation --native-exit-observer build/native-diagnostic/observer.exe --native-fault-tracer build/native-diagnostic/fault-trace.dll
@@ -138,11 +134,11 @@ jobs:
             !build/application-validation/**/kernel-cache/**
             !build/application-validation/native-r2-work/**/cache/**
           retention-days: 30
-      - name: Attach the verified update to a draft v0.3.0 release
+      - name: Attach the verified update to a draft v0.4.0 release
         if: success() && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish_draft
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python tools/publish_application_update.py --dist dist --validation build/application-validation/APPLICATION_UPDATE_VALIDATION.json --notes docs/RELEASE_v0.3.0.md
+          python tools/publish_application_update.py --dist dist --validation build/application-validation/APPLICATION_UPDATE_VALIDATION.json --notes docs/RELEASE_v0.4.0.md
           if ($LASTEXITCODE -ne 0) { throw 'Verified draft update publication failed' }

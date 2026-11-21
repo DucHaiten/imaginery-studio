@@ -396,6 +396,7 @@ class SceneAdapter:
             raise self.Unsupported("Source units must be metres with Z up")
         self.camera()
         from .assets import _entity_matrix
+        from .meshes import active_geometry_parts, effective_material_id
         entities = self.source.get("entities", [])
         by_id = {str(e.get("id", "")): e for e in entities}
         if "" in by_id or len(by_id) != len(entities):
@@ -426,8 +427,8 @@ class SceneAdapter:
         used = set()
         for entity in entities:
             if visible[entity["id"]]:
-                used.add(entity.get("material"))
-                used.update(p.get("material") for p in (entity.get("geometry") or {}).get("parts", []))
+                used.update(effective_material_id(entity, part)
+                            for part in active_geometry_parts(entity))
         materials = self.source.get("materials", {})
         native_materials = {mid: self.material(mid, material) for mid, material in materials.items() if mid in used}
         native_materials[None] = self.material("__default", {"type": "diffuse", "base_color": [.5, .5, .5]})
@@ -438,12 +439,12 @@ class SceneAdapter:
             if not visible[eid]:
                 continue
             geometry = entity.get("geometry") or {}
-            parts = [p for p in geometry.get("parts", []) if p.get("path")] or [None]
-            for part in parts:
-                mid = (part.get("material") if part else None) or entity.get("material")
+            uses_parts = bool(geometry.get("parts")) and geometry.get("render_parts") is not False
+            for part in active_geometry_parts(entity):
+                mid = effective_material_id(entity, part)
                 if mid not in native_materials:
                     raise self.Error(f"Unknown material {mid} on entity {eid}")
-                pid = str(part.get("id", part.get("part_id", object_id))) if part else None
+                pid = str(part.get("id", part.get("part_id", object_id))) if uses_parts else None
                 native_id = json.dumps([eid, pid], ensure_ascii=False, separators=(",", ":"))
                 name = "object_" + str(object_id)
                 mesh_name = name + "_mesh"

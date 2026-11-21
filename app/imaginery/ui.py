@@ -33,7 +33,7 @@ from .jobs import RenderManager
 from .process_utils import process_group_options, terminate_process_tree
 
 ROOT = Path(os.environ.get('IMAGINERY_ROOT', Path(__file__).resolve().parents[2]))
-TERMINAL = {'completed', 'completed_stale', 'failed', 'cancelled', 'interrupted'}
+TERMINAL = {'completed', 'completed_stale', 'failed', 'cancelled', 'interrupted', 'validation_failed', 'candidate'}
 
 def parameter_preview(parameters):
     """Bound the inspector document without changing the authored parameters."""
@@ -232,6 +232,7 @@ class StudioWindow(QMainWindow):
     def __init__(self,store,manager=None,auto_render=True):
         super().__init__(); self.store=store; self.manager=manager or RenderManager()
         self.bridge=Bridge(); self._updating=False; self._selected_id=None; self._selected_kind=None
+        self._inspector_base_revision=None;self._displayed_revision=store.source['revision']
         self.frame_snapshot=None; self.frame_record=None; self.last_pick=None; self.preview_job=None
         self.playhead=float(store.source.get('timeline',{}).get('time',0)); self.playing=False
         self._timeline_preview=bool(store.source.get('timeline',{}).get('evaluate',False));self.history_jobs={}
@@ -239,6 +240,12 @@ class StudioWindow(QMainWindow):
         self.export_jobs={};self._walk_world=None;self._walk_key=None;self._walk_pending=False;self.last_walk=None
         self.setWindowTitle('Imaginery Studio'); self.resize(1600,980); self.setMinimumSize(1120,740)
         self.setStyleSheet(STYLE); self._build()
+        for widget in self.inspector_tabs.findChildren(QWidget):
+            if isinstance(widget,(QSpinBox,QDoubleSpinBox)):widget.valueChanged.connect(self._track_inspector_edit)
+            elif isinstance(widget,QLineEdit):widget.textEdited.connect(self._track_inspector_edit)
+            elif isinstance(widget,QPlainTextEdit):widget.textChanged.connect(self._track_inspector_edit)
+            elif isinstance(widget,QComboBox):widget.activated.connect(self._track_inspector_edit)
+            elif isinstance(widget,QCheckBox):widget.clicked.connect(self._track_inspector_edit)
         self.bridge.sourceChanged.connect(self._source_changed)
         self.bridge.jobChanged.connect(self._job_changed)
         self.bridge.pickFinished.connect(self._pick_finished)
@@ -561,18 +568,14 @@ class StudioWindow(QMainWindow):
     def _bind_store(self,store):
         self.store=store
         store.subscribe(lambda e,sid=store.source['id']:self.bridge.sourceChanged.emit({**e,'project_id':sid}))
-        self.manager.set_current_revision(store.source['revision'],store.source['id']);self.history_jobs={}
-        for path in list(store.project_dir.glob('renders/*/job.json'))+list(store.project_dir.glob('exports/*/job.json')):
-            try:
-                job=json.loads(path.read_text(encoding='utf-8'));job['output_dir']=str(path.parent);job['project_dir']=str(store.project_dir)
-                if job.get('status') not in TERMINAL:job['status']='interrupted'
-                self.history_jobs[job['id']]=job
-            except (ValueError,OSError,KeyError):continue
+        self.manager.attach_project(store.project_dir)
+        self.manager.set_current_revision(store.source['revision'],store.source['id'])
+        self.history_jobs={j['id']:j for j in self.manager.list_jobs(store.project_dir)}
 
     def _sync(self):
         self._updating=True
         try:
-            s=self.store.snapshot();self.project_label.setText(f'{s["name"]}  /  r{s["revision"]}')
+            s=self.store.snapshot();self._displayed_revision=s['revision'];self.project_label.setText(f'{s["name"]}  /  r{s["revision"]}')
             self.setWindowTitle(s['name']+' · Imaginery Studio');self.undo_button.setEnabled(bool(self.store.history));self.redo_button.setEnabled(bool(self.store.redo_stack))
             selected=s.get('selection',[])
             if selected:self._selected_id=selected[0];self._selected_kind='entity' if any(e['id']==self._selected_id for e in s['entities']) else 'light'
@@ -711,17 +714,28 @@ class StudioWindow(QMainWindow):
         if self._updating or item is None:return
         data=item.data(0,Qt.UserRole)
         if not data:return
+        self._inspector_base_revision=None
         self._selected_kind=data['kind'];self._selected_id=data['id'] if data['kind']!='camera' else None
         self.command('selection.set',{'ids':[self._selected_id] if self._selected_id else []},preview=False)
         if data['kind']=='camera':self.inspector_tabs.setCurrentIndex(2)
 
+    def _track_inspector_edit(self,*_):
+        if not self._updating and self._inspector_base_revision is None:
+            self._inspector_base_revision=self._displayed_revision
+
     def command(self,name,args=None,expected_revision=None,preview=True):
+        guarded=name in {'entity.update','material.update','light.update','camera.set','render.set','exports.set'}
+        if guarded and expected_revision is None:
+            expected_revision=self._inspector_base_revision if self._inspector_base_revision is not None else self._displayed_revision
         try:
             result=self.store.execute(name,args or {},expected_revision)
+            if guarded:self._inspector_base_revision=None
             if not result.get('ok',True):self.statusBar().showMessage(result.get('error','Command was not applied'),6000)
             else:self.statusBar().showMessage(f'{name} · source revision {result.get("revision",self.store.source["revision"])}',3500)
             return result
         except Exception as exc:
+            if guarded:
+                self._inspector_base_revision=None;self.store.refresh();self._sync()
             self.report_error(name,exc);return {'ok':False,'error':str(exc)}
 
     def report_error(self,context,exc):
@@ -744,8 +758,9 @@ class StudioWindow(QMainWindow):
             if hasattr(self.store,'refresh'):self.store.refresh()
         except Exception as exc:
             if str(exc)!=self._external_error:self._external_error=str(exc);self.report_error('Refresh project',exc)
-        self._refresh_jobs()
         self._poll_exports()
+        self.history_jobs.update({j['id']:j for j in self.manager.list_jobs(self.store.project_dir)})
+        self._refresh_jobs()
         for job in self.manager.list_jobs():
             if job['status']=='rendering' and self.follow.isChecked() and job['revision']==self.store.source['revision'] and job['project_dir']==str(self.store.project_dir):
                 path=Path(job['output_dir'])/'preview.png'
@@ -935,12 +950,15 @@ class StudioWindow(QMainWindow):
         self.render_scene('preview')
 
     def render_scene(self,quality='render'):
-        source=self.store.snapshot();source['timeline']['time']=self.playhead;source['timeline']['evaluate']=self._timeline_preview;settings={}
+        source=self.store.snapshot();timeline_override={'time':self.playhead}
+        if self._timeline_preview or 'evaluate' in source['timeline']:
+            timeline_override['evaluate']=self._timeline_preview
+        settings={}
         if quality=='preview':settings={'width':480,'height':270,'spp':8,'batch_spp':4,'tile_size':270}
         elif quality=='final':
             ex=source['exports'];settings={'width':ex.get('image_width',3840),'height':ex.get('image_height',2160),'spp':ex.get('image_spp',256)}
         try:
-            jid=self.manager.submit(source,self.store.project_dir,settings)
+            jid=self.manager.submit(source,self.store.project_dir,settings,timeline_override=timeline_override)
             if quality=='preview':self.preview_job=jid
             self.follow.setChecked(True);self.statusBar().showMessage('Queued '+quality+' · '+jid,5000);self._refresh_jobs()
             for i in range(self.job_tree.topLevelItemCount()):
@@ -954,7 +972,7 @@ class StudioWindow(QMainWindow):
         self._refresh_jobs()
         fraction=job.get('progress',{}).get('fraction')
         if fraction is not None:self.progress.setValue(int(max(0,min(1,float(fraction)))*1000))
-        if job['status'] in ['completed','completed_stale']:
+        if job.get('kind','render')=='render' and job['status'] in ['completed','completed_stale']:
             if self.follow.isChecked() and job['revision']==self.store.source['revision'] and job['project_dir']==str(self.store.project_dir):self.show_job(job['id'],manual=False)
             if self._smoke_path and self._smoke_result is None:
                 self.show_job(job['id'],manual=False);self._smoke_result=job;QTimer.singleShot(150,self._finish_smoke)
@@ -968,7 +986,8 @@ class StudioWindow(QMainWindow):
     def _refresh_jobs(self):
         current=self.job_tree.currentItem();selected=current.data(0,Qt.UserRole) if current else None
         self.job_tree.clear()
-        indexed={**self.history_jobs,**{j['id']:j for j in self.manager.list_jobs()},**self.export_jobs}
+        persisted={j['id']:j for j in self.manager.list_jobs()}
+        indexed={**self.history_jobs,**persisted,**{jid:(persisted.get(jid,job) if job['status'] in TERMINAL else job) for jid,job in self.export_jobs.items()}}
         for job in sorted(indexed.values(),key=lambda j:j.get('created_at',0),reverse=True):
             if not self._job_in_current_project(job):continue
             settings=job.get('settings',{});result=job.get('result') or {};actual={**settings,**result.get('settings',{})}
@@ -976,9 +995,12 @@ class StudioWindow(QMainWindow):
                 if key in result:actual[key]=result[key]
             elapsed=(job.get('finished_at') or time.time())-(job.get('started_at') or time.time())
             dims=f'{actual.get("width","?")}×{actual.get("height","?")}' if 'width' in actual else job.get('kind','Image').split('.')[-1].upper()
-            row=QTreeWidgetItem([job['status'],f'r{job["revision"]}',dims,str(actual.get('spp','')),f'{max(0,elapsed):.1f}s',job['id']]);row.setData(0,Qt.UserRole,job['id']);row.setToolTip(0,job.get('error') or job['output_dir']);self.job_tree.addTopLevelItem(row)
+            goal_pending=job['status']=='candidate' or job.get('goal_status',result.get('goal_status'))=='candidate'
+            label='candidate · goal incomplete' if goal_pending else job['status']
+            row=QTreeWidgetItem([label,f'r{job["revision"]}',dims,str(actual.get('spp','')),f'{max(0,elapsed):.1f}s',job['id']]);row.setData(0,Qt.UserRole,job['id']);row.setToolTip(0,job.get('error') or job['output_dir']);self.job_tree.addTopLevelItem(row)
             if job['id']==selected:self.job_tree.setCurrentItem(row)
-            if job['status']=='failed':row.setForeground(0,QColor('#eeaaa0'))
+            if goal_pending:row.setForeground(0,QColor('#d3b676'))
+            elif job['status']=='failed':row.setForeground(0,QColor('#eeaaa0'))
             elif job['status']=='completed':row.setForeground(0,QColor('#88dfc7'))
         if self.job_tree.currentItem() is None and self.job_tree.topLevelItemCount():self.job_tree.setCurrentItem(self.job_tree.topLevelItem(0))
 
@@ -1011,6 +1033,8 @@ class StudioWindow(QMainWindow):
             if job.get('kind'):
                 self.log(job.get('result',job));self.bottom_tabs.setCurrentIndex(2);return
         if not self._job_in_current_project(job):return
+        if job.get('kind') not in [None,'render']:
+            self.log(job.get('result') or job);self.bottom_tabs.setCurrentIndex(2);return
         path=self._resolve_frame_path(job,'png') or self._resolve_frame_path(job,'preview')
         if path:
             if manual:self.follow.setChecked(False)
@@ -1027,8 +1051,7 @@ class StudioWindow(QMainWindow):
             try:
                 jid=item.data(0,Qt.UserRole)
                 if jid in self.export_jobs:self.cancel_export(jid)
-                elif jid in self.manager.jobs:self.manager.cancel(jid)
-                else:self.statusBar().showMessage('This retained job is no longer running.',5000)
+                else:self.manager.cancel(jid)
             except Exception as exc:self.report_error('Cancel render',exc)
 
     def _load_retained_frame(self):
@@ -1212,9 +1235,18 @@ class StudioWindow(QMainWindow):
 
     def start_export(self,name,args):
         """Isolated export process keeps native rendering off the GUI thread."""
+        if name=='export.video':
+            from .service import StudioService
+            result=StudioService(self.store,manager=self.manager).call(name,{**copy.deepcopy(args),'wait':False})
+            jid=result['id'];self.export_jobs[jid]={**result,'_shared_service':True}
+            self.bottom_tabs.setCurrentIndex(1);self.statusBar().showMessage('Started '+name+' · '+jid)
+            self._refresh_jobs();return jid
+        from .provenance import source_basis
+        from .jobs import _process_identity
+        requested_source=self.store.snapshot();basis=source_basis(requested_source,self.store.project_dir)
         jid=new_id('export');out=self.store.project_dir/'exports'/jid;out.mkdir(parents=True,exist_ok=True)
-        request=copy.deepcopy(args);request['cancel_path']=str(out/'cancel.request');atomic_json(out/'args.json',request)
-        job={'id':jid,'kind':name,'status':'queued','revision':self.store.source['revision'],'project_dir':str(self.store.project_dir),'output_dir':str(out),'created_at':time.time(),'started_at':None,'finished_at':None,'settings':request.get('settings',{}),'result':None,'error':None,'request':request}
+        request=copy.deepcopy(args);request.update(cancel_path=str(out/'cancel.request'),expected_revision=requested_source['revision'],expected_basis=basis['fingerprint']);atomic_json(out/'args.json',request)
+        job={'id':jid,'kind':name,'status':'queued','revision':requested_source['revision'],'requested_revision':requested_source['revision'],'source_id':requested_source['id'],'basis':basis,'input_basis':basis,'owner_pid':os.getpid(),'owner_identity':_process_identity(os.getpid()),'project_dir':str(self.store.project_dir),'output_dir':str(out),'created_at':time.time(),'started_at':None,'finished_at':None,'settings':request.get('settings',{}),'result':None,'error':None,'request':request}
         atomic_json(out/'job.json',job)
         self.export_jobs[jid]=job;self.bottom_tabs.setCurrentIndex(1);self.statusBar().showMessage('Started '+name+' · '+jid)
         def work():
@@ -1226,6 +1258,9 @@ class StudioWindow(QMainWindow):
                     time.sleep(.05)
                 if job.get('cancel_requested'):
                     self.bridge.exportFinished.emit({'id':jid,'status':'cancelled','error':None,'result':None});return
+                current=json.loads((Path(job['project_dir'])/'project.json').read_text(encoding='utf-8'))
+                if source_basis(current,job['project_dir'])['fingerprint']!=job['input_basis']['fingerprint']:
+                    raise RuntimeError('Queued export source changed; expected captured revision and asset basis')
                 job['status']='running';job['started_at']=time.time();atomic_json(out/'job.json',{k:v for k,v in job.items() if not k.startswith('_')})
                 env=dict(os.environ);env['PYTHONPATH']=os.pathsep.join(dict.fromkeys([str(Path(__file__).resolve().parents[1])]+[p for p in sys.path if p]))
                 with (out/'worker.log').open('w') as log:
@@ -1237,8 +1272,12 @@ class StudioWindow(QMainWindow):
                 try:result=json.loads(raw)
                 except json.JSONDecodeError:result={'log':raw[-8000:]}
                 cancelled=job.get('cancel_requested') or result.get('status')=='cancelled'
-                succeeded=code==0 and result.get('ok',True) is not False and result.get('status')!='failed'
-                self.bridge.exportFinished.emit({'id':jid,'status':'cancelled' if cancelled else 'completed' if succeeded else 'failed','result':result,'error':None if succeeded or cancelled else raw[-4000:]})
+                reported=result.get('status')
+                succeeded=code==0 and result.get('ok',True) is not False and reported not in {'failed','validation_failed'}
+                if cancelled:status='cancelled'
+                elif succeeded:status='candidate' if reported=='candidate' or result.get('goal_status')=='candidate' else 'completed'
+                else:status='validation_failed' if reported=='validation_failed' else 'failed'
+                self.bridge.exportFinished.emit({'id':jid,'status':status,'result':result,'error':None if succeeded or cancelled else raw[-4000:]})
             except Exception as exc:self.bridge.exportFinished.emit({'id':jid,'status':'failed','error':str(exc),'result':None})
             finally:
                 if acquired:self.manager.end_external_job()
@@ -1247,6 +1286,14 @@ class StudioWindow(QMainWindow):
     def _poll_exports(self):
         for job in self.export_jobs.values():
             if not self._job_in_current_project(job):continue
+            if job.get('_shared_service'):
+                fresh=self.manager.status(job['id']);was_terminal=job['status'] in TERMINAL
+                job.update(fresh)
+                if job['status'] in TERMINAL and not was_terminal:
+                    self.bridge.exportFinished.emit({k:v for k,v in fresh.items() if k in {'id','status','error','result'}})
+                event=job.get('progress',{});total=event.get('total',0)
+                if total:self.progress.setValue(round(event.get('completed',0)/max(1,total)*1000))
+                continue
             if job['status'] not in ['running','cancelling'] or job['kind']!='export.video':continue
             path=Path(job['request'].get('path',''));report=path.parent/(path.stem+'-frames')/'sequence.json'
             if report.is_file():
@@ -1256,18 +1303,24 @@ class StudioWindow(QMainWindow):
 
     def _export_finished(self,payload):
         job=self.export_jobs[payload['id']];job.update(payload);job['finished_at']=time.time();job.pop('_process',None)
-        result=payload.get('result') or {};job['revision']=result.get('source_revision',result.get('revision',job['revision']))
-        atomic_json(Path(job['output_dir'])/'job.json',{k:v for k,v in job.items() if not k.startswith('_')})
+        result=payload.get('result') or {};actual_revision=result.get('source_revision',result.get('revision'))
+        if actual_revision is not None:job['actual_source_revision']=actual_revision
+        if result.get('goal_status'):job['goal_status']=result['goal_status']
+        if not job.get('_shared_service'):atomic_json(Path(job['output_dir'])/'job.json',{k:v for k,v in job.items() if not k.startswith('_')})
         if not self._job_in_current_project(job):return
-        self.progress.setFormat('%p%');self.progress.setValue(1000 if job['status']=='completed' else 0);self._refresh_jobs();self.log({'export':job['kind'],'status':job['status'],'result':result})
+        goal_pending=job['status']=='candidate' or job.get('goal_status')=='candidate'
+        self.progress.setFormat('Media complete · goal incomplete' if goal_pending and result.get('media_status')=='completed' else 'Goal incomplete' if goal_pending else '%p%')
+        self.progress.setValue(1000 if job['status']=='completed' and not goal_pending else 0);self._refresh_jobs();self.log({'export':job['kind'],'status':job['status'],'result':result})
         if job['kind']=='recipe.run':
             self.store.refresh();self.recipe_status.setText('Recipe '+job['status']+' · '+str(result.get('revision',self.store.source['revision'])))
-        if job['status']=='failed':self.report_error(job['kind'],job.get('error'))
-        else:self.statusBar().showMessage(job['kind']+' '+job['status'],10000)
+        if job['status'] in ['failed','validation_failed']:self.report_error(job['kind'],job.get('error'))
+        else:self.statusBar().showMessage(job['kind']+(' candidate · goal incomplete' if goal_pending else ' '+job['status']),10000)
 
     def cancel_export(self,jid):
         job=self.export_jobs[jid]
         if job['status'] in TERMINAL:return
+        if job.get('_shared_service'):
+            job.update(self.manager.cancel(jid));self._refresh_jobs();return
         job['cancel_requested']=True;job['status']='cancelling';Path(job['request']['cancel_path']).write_text('cancel')
         if job['kind'] not in ['export.video','recipe.run']:
             process=job.get('_process')
@@ -1316,13 +1369,13 @@ class StudioWindow(QMainWindow):
         if getattr(self,'_shutdown_failure',None):raise RuntimeError(self._shutdown_failure)
         if getattr(self,'_shutdown_complete',False):return
         self.poll_timer.stop();self.play_timer.stop();self.preview_timer.stop()
-        for job in self.manager.list_jobs():
-            if job['status'] not in TERMINAL:self.manager.cancel(job['id'])
+        for job in self.manager.jobs.values():
+            if not job.get('detached') and job['status'] not in TERMINAL:self.manager.cancel(job['id'])
         failure=None
         try:self.manager.close()
         except Exception as exc:failure=exc
         for job in self.export_jobs.values():
-            if job['status'] not in TERMINAL:
+            if job['status'] not in TERMINAL and not job.get('_shared_service'):
                 self.cancel_export(job['id']);process=job.get('_process')
                 if process and process.poll() is None:
                     if job['kind']=='recipe.run':

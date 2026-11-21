@@ -1,8 +1,21 @@
 """Native timeline export, exposure integration and R2 temporal reconstruction."""
 from __future__ import annotations
-import copy, hashlib, json, math, os, shutil, subprocess, time
+import copy, hashlib, json, math, os, re, shutil, subprocess, threading, time, uuid
 from pathlib import Path
+from fractions import Fraction
 from .store import atomic_json, digest, EXPORT_DEFAULTS
+
+
+def _file_sha256(path):
+    with Path(path).open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
+
+
+def _retain_compiled(snapshot, project_dir, asset_dir, receipt_path):
+    from .provenance import freeze_source, verify_retained
+    captured=freeze_source(snapshot,project_dir,asset_dir)
+    manifest=json.loads(Path(captured['manifest_path']).read_text(encoding='utf-8'))
+    atomic_json(receipt_path,manifest);verify_retained(receipt_path)
+    return captured['source'],{item['path']:item['original_path'] for item in manifest['files']}
 
 
 def _temporal_frame(source, project_dir, out, t, shutter, samples, opts, cancel_path):
@@ -28,12 +41,16 @@ def _temporal_frame(source, project_dir, out, t, shutter, samples, opts, cancel_
         if cancel_path and Path(cancel_path).exists():return {'status':'cancelled'}
         sample_time = t + shutter * ((j + .5) / samples - .5)
         compiled = prepare_snapshot(source, project_dir, time=sample_time)
+        receipt=out/('temporal_'+str(j).zfill(3))/'compiled-closure.json'
+        compiled,_=_retain_compiled(compiled,project_dir,out.parent/'retained-compiled',receipt)
         settings = dict(opts, denoise=False, aov=True,
                         spp=spp // samples + (1 if j < spp % samples else 0),
                         seed=(int(opts.get('seed', source.get('seed', 0))) + j * 65537) & 0xffffffff)
         frame = render_snapshot(compiled, project_dir, out / ('temporal_' + str(j).zfill(3)),
                                 settings=settings, cancel_path=cancel_path)
         if frame.get('status')=='cancelled':return frame
+        from .provenance import verify_retained
+        verify_retained(receipt)
         bitmap = mi.Bitmap(frame['paths']['aov_exr'])
         raw = np.asarray(bitmap, dtype=np.float32)
         names = [bitmap.struct_()[i].name for i in range(len(bitmap.struct_()))]
@@ -43,6 +60,7 @@ def _temporal_frame(source, project_dir, out, t, shutter, samples, opts, cancel_
         records.append({'time':sample_time,'weight':1 / samples,'spp':settings['spp'],
                         'snapshot_sha256':frame['snapshot_sha256'],'metadata':str(Path(frame['paths']['metadata']).relative_to(out)),
                         'render_seconds':frame['timing']['render_seconds_synchronized'],
+                        'retained_compiled_manifest':str(receipt),
                         'renderer':frame.get('renderer')})
         # Per-stratum metadata and snapshots remain; large intermediate radiance
         # is represented by the integrated final EXR and no longer needed.
@@ -115,11 +133,22 @@ def _asset_basis(source, project_dir):
     return result
 
 
-def _history_key(snapshot, asset_basis, reconstruction_settings):
+def _history_key(snapshot, asset_basis, reconstruction_settings, path_map=None):
+    def stable(value):
+        if isinstance(value,dict):return {k:stable(v) for k,v in value.items()}
+        if isinstance(value,list):return [stable(v) for v in value]
+        if isinstance(value,str):
+            value=(path_map or {}).get(value,value)
+            # Retained copies mirror original absolute hierarchy. Their job
+            # folder is not a semantic material change during safe resume.
+            for item in sorted((x for x in asset_basis if isinstance(x,dict)),key=lambda x:len(x['path']),reverse=True):
+                if value.replace('\\','/').endswith(item['path'].replace('\\','/')):
+                    return {'source_asset':item['path'],'sha256':item['sha256']}
+        return value
     camera = snapshot.get('camera', {})
     return digest({'source_id': snapshot.get('id'), 'revision': snapshot.get('revision'),
-                   'materials': snapshot.get('materials'), 'lights': snapshot.get('lights'),
-                   'environment': snapshot.get('environment'), 'assets': asset_basis,
+                   'materials': stable(snapshot.get('materials')), 'lights': stable(snapshot.get('lights')),
+                   'environment': stable(snapshot.get('environment')), 'assets': asset_basis,
                    'optics': {key: camera.get(key) for key in ('fov', 'aperture_radius', 'focus_distance', 'near_clip', 'far_clip')},
                    'settings': reconstruction_settings})
 
@@ -148,7 +177,100 @@ def _camera_cut(previous, current):
     return agreement < .85 or np.linalg.norm(pb - pa) > max(.25, min(lengths) * .25)
 
 
-def export_video(source, project_dir, output_path=None, settings=None, cancel_path=None, progress=None):
+def validate_encoded_video(path, frames, count, width, height, fps, decoder, *, max_mae=16, cancel_path=None, expected_hashes=None):
+    """Decode every frame and compare retained PNGs before publishing media.
+
+    The MAE bound detects gross wrong-input/color conversion, not likeness or
+    rendering convergence. Timing, dimensions and frame count are exact gates.
+    """
+    import numpy as np
+    from PIL import Image
+    path, frames = Path(path), Path(frames)
+    encoded_sha256=_file_sha256(path)
+    base = [str(decoder), '-hide_banner', '-loglevel', 'error', '-nostdin', '-threads', '1',
+            '-i', str(path), '-map', '0:v:0', '-an', '-sn', '-dn', '-vsync', '0']
+    checksum_path=frames/'decoded.framemd5'
+    decode_log=frames/'decode-checksum.log'
+    with checksum_path.open('wb') as stdout,decode_log.open('wb') as stderr:
+        process=subprocess.Popen(base + ['-f', 'framemd5', 'pipe:1'],stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr)
+        started=time.monotonic()
+        try:
+            while process.poll() is None:
+                if cancel_path and Path(cancel_path).exists():raise RuntimeError('Media validation cancelled')
+                if time.monotonic()-started>600:raise TimeoutError('Media decoder timed out')
+                time.sleep(.05)
+        finally:
+            if process.poll() is None:process.kill();process.wait()
+    if process.returncode:
+        raise ValueError('Encoded video cannot decode: ' + decode_log.read_text(errors='replace')[-2000:])
+    text = checksum_path.read_text(encoding='utf-8', errors='strict')
+    dims = re.search(r'^#dimensions\s+0:\s*(\d+)x(\d+)', text, re.M)
+    tb = re.search(r'^#tb\s+0:\s*([0-9]+/[0-9]+)', text, re.M)
+    rows = [line.split(',') for line in text.splitlines() if line and not line.startswith('#')]
+    if not dims or [int(v) for v in dims.groups()] != [width, height] or not tb or len(rows) != count:
+        raise ValueError('Decoded dimensions or frame count differs from the retained sequence')
+    timebase = Fraction(tb.group(1))
+    points = [(int(row[2]), int(row[3])) for row in rows]
+    expected_step = 1 / float(fps)
+    tolerance = max(float(timebase) / 1000, 0.000001)
+    if any(abs(float((b[0]-a[0])*timebase)-expected_step) > tolerance for a,b in zip(points, points[1:])):
+        raise ValueError('Decoded frame timing differs from requested FPS')
+    duration = float((points[-1][0]+points[-1][1]-points[0][0])*timebase)
+    if abs(duration-count/float(fps)) > max(float(timebase), 0.000001):
+        raise ValueError('Decoded duration differs from the retained frame count/FPS')
+    comparisons = []
+    with (frames/'decode.log').open('w') as log:
+        process = subprocess.Popen(base + ['-filter_threads', '1', '-pix_fmt', 'rgb24', '-f', 'rawvideo', 'pipe:1'],
+                                   stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=log)
+        watchdog_done=threading.Event()
+        def monitor_decoder():
+            deadline=time.monotonic()+600
+            while not watchdog_done.wait(.05):
+                if time.monotonic()>deadline or (cancel_path and Path(cancel_path).exists()):
+                    if process.poll() is None:process.kill()
+                    return
+        watchdog=threading.Thread(target=monitor_decoder,daemon=True);watchdog.start()
+        try:
+            size = width*height*3
+            for index in range(count):
+                if cancel_path and Path(cancel_path).exists():
+                    raise RuntimeError('Media validation cancelled')
+                pieces=[]; remaining=size
+                while remaining:
+                    chunk=process.stdout.read(remaining)
+                    if not chunk:break
+                    pieces.append(chunk);remaining-=len(chunk)
+                data=b''.join(pieces)
+                if len(data)!=size:raise ValueError('Truncated decoded RGB frame')
+                png=frames/('frame_'+str(index).zfill(6)+'.png')
+                png_hash=hashlib.sha256(png.read_bytes()).hexdigest()
+                if expected_hashes is not None and png_hash!=expected_hashes[index]:
+                    raise ValueError('Retained native PNG changed before encoding validation')
+                with Image.open(png) as im:
+                    if im.size!=(width,height):raise ValueError('Retained PNG dimensions changed')
+                    original=np.asarray(im.convert('RGB'),dtype=np.int16)
+                decoded=np.frombuffer(data,dtype=np.uint8).reshape(height,width,3).astype(np.int16)
+                mae=float(np.mean(np.abs(decoded-original)))
+                if hashlib.sha256(png.read_bytes()).hexdigest()!=png_hash:raise ValueError('Retained PNG changed while decoding')
+                comparisons.append({'index':index,'mean_absolute_error_8bit':mae,'source_png_sha256':png_hash,
+                                    'decoded_rgb_sha256':hashlib.sha256(data).hexdigest()})
+                if mae>max_mae:raise ValueError('Decoded RGB differs from source PNG beyond declared encoding MAE: '+str(mae))
+            if process.stdout.read(1):raise ValueError('Decoded RGB has extra frames')
+            if process.wait(timeout=30):raise ValueError('RGB decoder failed: '+(frames/'decode.log').read_text()[-2000:])
+        finally:
+            watchdog_done.set();watchdog.join(timeout=1)
+            if process.poll() is None:process.kill();process.wait()
+            if process.stdout:process.stdout.close()
+    version=subprocess.run([str(decoder),'-version'],capture_output=True,text=True,timeout=10).stdout.splitlines()
+    if _file_sha256(path)!=encoded_sha256:raise ValueError('Encoded candidate changed while validating')
+    return {'status':'passed','scope':'encoding integrity, timing and gross source-PNG color mismatch only',
+            'decoder':str(decoder),'decoder_sha256':_file_sha256(decoder),
+            'decoder_version':version[0] if version else None,'dimensions':[width,height],
+            'decoded_frames':count,'fps':fps,'duration_seconds':duration,'timebase':str(timebase),
+            'encoded_sha256':encoded_sha256,'max_encoding_mae':max_mae,'frames':comparisons}
+
+
+def export_video(source, project_dir, output_path=None, settings=None, cancel_path=None, progress=None, *, input_basis=None, finalize_candidate=None):
     from .snapshot import prepare_snapshot
     from .renderer import render_snapshot
     project_dir=Path(project_dir).resolve()
@@ -174,9 +296,14 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
     # then resolve it once with the existing trained spatial denoiser. The
     # optional a-trous passes remain available, but are not stacked by default.
     if reconstruction == 'r2': r2_settings.setdefault('spatial_iterations', 0)
-    warmup_frames = int(opts.pop('warmup_frames')) if reconstruction == 'r2' else 0
+    requested_warmup = int(opts.pop('warmup_frames'))
+    warmup_frames = requested_warmup if reconstruction == 'r2' else 0
     if not 0 <= warmup_frames <= 32: raise ValueError('warmup_frames must be between 0 and 32')
-    resume = bool(opts.pop('resume', False))
+    resume = opts.pop('resume', None)
+    restart = bool(opts.pop('restart', False))
+    max_encoding_mae = float(opts.pop('max_encoding_mae', 16))
+    if not math.isfinite(max_encoding_mae) or not 0<=max_encoding_mae<=255:
+        raise ValueError('max_encoding_mae must be between 0 and 255')
     keep_comparison = bool(opts.pop('keep_comparison', False))
     comparison_frames = set(int(i) for i in opts.pop('comparison_frames', []))
     retain_frames = set(int(i) for i in opts.pop('retain_frames', []))
@@ -204,13 +331,17 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
         except ImportError:pass
     if not ffmpeg:raise RuntimeError('FFmpeg executable is missing')
     output_path=Path(output_path or project_dir/'exports'/'timeline.mp4').resolve();output_path.parent.mkdir(parents=True,exist_ok=True)
-    frames=output_path.parent/(output_path.stem+'-frames');frames.mkdir(exist_ok=True);began=time.monotonic();records=[]
-    assets = _asset_basis(source, project_dir)
+    frames=output_path.parent/(output_path.stem+'-frames')
+    if restart and frames.exists():
+        frames.rename(frames.with_name(frames.name+'-previous-'+uuid.uuid4().hex[:10]))
+    frames.mkdir(exist_ok=True);began=time.monotonic();records=[]
+    assets = input_basis['assets'] if input_basis else _asset_basis(source, project_dir)
     implementation = _implementation_basis()
-    identity = digest({'source':digest(source),'assets':assets,'settings':opts,'reconstruction':reconstruction,
+    retained_source_hash = input_basis['source_hash'] if input_basis else digest(source)
+    identity = digest({'source':retained_source_hash,'assets':assets,'settings':opts,'reconstruction':reconstruction,
                        'r2':r2_settings,'fps':fps,'duration':duration,'start':start,'shutter':shutter,
                        'temporal_samples':temporal_samples,'warmup_frames':warmup_frames,'implementation':implementation})
-    report={'status':'rendering','source_revision':source['revision'],'source_hash':digest(source),'fps':fps,
+    report={'status':'rendering','source_revision':source['revision'],'source_hash':retained_source_hash,'fps':fps,
             'duration_seconds':duration,'frame_count':count,'completed_frames':0,
             'dimensions':[opts['width'],opts['height']],'settings':opts,'output_path':str(output_path),'frames':records,
             'render_identity':identity,'implementation':implementation,'source_start_seconds':start,
@@ -226,7 +357,9 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
     if reconstruction == 'r2':
         from .temporal import TemporalReconstructor
         temporal = TemporalReconstructor(r2_settings)
-    if resume and (frames/'sequence.json').is_file():
+    if (frames/'sequence.json').is_file():
+        if resume is False:
+            raise ValueError('Sequence exists; use resume=true or restart=true. Existing progress is retained.')
         previous_report = json.loads((frames/'sequence.json').read_text(encoding='utf-8'))
         if previous_report.get('render_identity') != identity:
             raise ValueError('Cannot resume: source, assets, settings or implementation changed')
@@ -246,11 +379,17 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
             temporal.load_state(path)
             previous_snapshot = prepare_snapshot(source,project_dir,time=start+(first-1)/fps)
         report = previous_report
+        if report.get('sha256'):
+            report['previous_publication']={k:copy.deepcopy(report[k]) for k in ('sha256','bytes','media_validation','goal_status','receipt_path') if k in report}
+        for key in ('sha256','bytes','media_validation','acceptance','goal_status','receipt_path','media_status'):
+            report.pop(key,None)
         report['status'] = 'rendering'
         report.pop('error', None)
         report['resume_count'] = report.get('resume_count',0)+1
     report['frames'] = records
     report['completed_frames'] = first
+    report['output_path']=str(output_path)
+    report['frame_directory']=str(frames)
     atomic_json(frames/'sequence.json',report)
 
     def stopped():
@@ -261,6 +400,8 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
         seed = (int(source.get('seed',0)) + index*104729) & 0xffffffff
         native = dict(opts, seed=seed)
         compiled = prepare_snapshot(source,project_dir,time=t)
+        receipt=out/'compiled-closure.json'
+        compiled,path_map=_retain_compiled(compiled,project_dir,frames/'retained-compiled',receipt)
         if shutter:
             frame=_temporal_frame(source,project_dir,out,t,shutter,temporal_samples,native,cancel_path)
         else:
@@ -285,7 +426,7 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
                 'reason':('matching native AOV contract' if beauty_backend=='mitsuba' else
                           'No established conversion from backend shading-normal AOV to Mitsuba BSDF frame; geometric normal and other guards remain active')}
             if _camera_cut(previous_snapshot,compiled): temporal.reset('camera_cut')
-            filtered, temporal_meta=temporal.process(raw,guides,history_key=_history_key(compiled,assets,r2_settings),frame_index=index+warmup_frames)
+            filtered, temporal_meta=temporal.process(raw,guides,history_key=_history_key(compiled,assets,r2_settings,path_map),frame_index=index+warmup_frames)
             filtered, resolver_meta=denoise_linear(filtered,aov[:,:,9:12],aov[:,:,4:7])
             resolver_meta.update(input='R2 accumulated native linear radiance',
                                  history_feedback=False,
@@ -315,6 +456,10 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
             frame['frame_time']=t
             atomic_json(out/'frame.json',frame)
             previous_snapshot=compiled
+        from .provenance import verify_retained
+        verify_retained(receipt)
+        frame['retained_compiled_manifest']=str(receipt)
+        atomic_json(out/'frame.json',frame)
         return frame
 
     def discard_intermediates(frame, index):
@@ -344,6 +489,7 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
             target=frames/('frame_'+str(i).zfill(6)+'.png');shutil.copy2(frame['paths']['png'],target)
             records.append({'index':i,'time':t,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),
                             'metadata':str(out/'frame.json'),'camera':frame.get('camera'),
+                            'retained_compiled_manifest':frame.get('retained_compiled_manifest'),
                             'renderer':frame.get('renderer'),'reconstruction':frame.get('reconstruction')})
             if temporal is not None and checkpoint:
                 # Alternating slots preserve the last committed checkpoint if
@@ -367,8 +513,20 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
         atomic_json(frames/'sequence.json',report)
         if report['status']!='cancelled':raise
     if report['status']=='cancelled':atomic_json(frames/'sequence.json',report);return report
+    try:
+        from .provenance import verify_retained
+        for record in records:
+            verify_retained(record['retained_compiled_manifest'])
+            metadata=json.loads(Path(record['metadata']).read_text(encoding='utf-8'))
+            for sample in metadata.get('motion_blur',{}).get('samples',[]):
+                verify_retained(sample['retained_compiled_manifest'])
+    except Exception as exc:
+        report.update(status='validation_failed',error=str(exc),elapsed_seconds=time.monotonic()-began)
+        atomic_json(frames/'sequence.json',report);return report
+    candidate_path=output_path.with_name(output_path.stem+'.candidate-'+uuid.uuid4().hex[:10]+output_path.suffix)
+    report.update(status='encoding',candidate_path=str(candidate_path));atomic_json(frames/'sequence.json',report)
     command=[ffmpeg,'-hide_banner','-loglevel','error','-y','-framerate',str(fps),'-i',str(frames/'frame_%06d.png'),
-             '-frames:v',str(count),'-c:v','libx264','-preset','slow','-crf',str(encoder_crf),'-pix_fmt','yuv420p','-movflags','+faststart',str(output_path)]
+             '-frames:v',str(count),'-c:v','libx264','-preset','slow','-crf',str(encoder_crf),'-pix_fmt','yuv420p','-movflags','+faststart',str(candidate_path)]
     with (frames/'encoding.log').open('w') as log:
         process=subprocess.Popen(command,stdout=log,stderr=log);encoding_start=time.monotonic()
         while process.poll() is None:
@@ -382,7 +540,32 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
     if process.returncode:
         report['status']='failed';atomic_json(frames/'sequence.json',report)
         raise RuntimeError('FFmpeg failed: '+(frames/'encoding.log').read_text(encoding='utf-8')[-2000:])
-    report.update(status='completed',elapsed_seconds=time.monotonic()-began,bytes=output_path.stat().st_size,
-                  sha256=hashlib.sha256(output_path.read_bytes()).hexdigest())
-    atomic_json(frames/'sequence.json',report);atomic_json(output_path.with_suffix('.json'),report)
+    decoder=os.environ.get('IMAGINERY_FFMPEG_DECODER') or (str(bundled) if bundled.is_file() else shutil.which('ffmpeg')) or ffmpeg
+    try:
+        report['status']='validating';report['candidate_path']=str(candidate_path);atomic_json(frames/'sequence.json',report)
+        if progress:progress({'phase':'media_validation','completed':0,'total':count})
+        report['media_validation']=validate_encoded_video(candidate_path,frames,count,int(opts['width']),int(opts['height']),fps,decoder,max_mae=max_encoding_mae,cancel_path=cancel_path,expected_hashes=[r['sha256'] for r in records])
+        if cancel_path and Path(cancel_path).exists():raise RuntimeError('Media validation cancelled')
+        report.update(status='completed',media_status='completed',requested_output_path=str(output_path),
+                      bytes=candidate_path.stat().st_size,sha256=_file_sha256(candidate_path))
+        if report['sha256']!=report['media_validation']['encoded_sha256']:
+            raise ValueError('Encoded candidate changed after decode validation')
+        if finalize_candidate is not None:
+            receipt=finalize_candidate(candidate_path,copy.deepcopy(report))
+            actual_path=Path(receipt['path'])
+            if receipt['status'] not in {'completed','candidate'} or _file_sha256(actual_path)!=report['sha256']:
+                raise ValueError('Publication receipt does not match the validated video candidate')
+            report.update(output_path=str(actual_path),goal_status=receipt['status'],
+                          acceptance=receipt['acceptance'],receipt_path=str(actual_path)+'.receipt.json')
+            if receipt['status']=='candidate':report['candidate_path']=str(actual_path)
+            else:report.pop('candidate_path',None)
+        else:
+            os.replace(candidate_path,output_path)
+            report['output_path']=str(output_path);report.pop('candidate_path',None)
+    except Exception as exc:
+        report.update(status='cancelled' if cancel_path and Path(cancel_path).exists() else 'validation_failed',error=str(exc),elapsed_seconds=time.monotonic()-began)
+        atomic_json(frames/'sequence.json',report)
+        return report
+    report.update(status='completed',elapsed_seconds=time.monotonic()-began)
+    atomic_json(frames/'sequence.json',report);atomic_json(Path(report['output_path']).with_suffix('.json'),report)
     return report

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run targeted R2 checks in an updated app with its unchanged bundled runtime."""
+"""Run native R2 lifecycle and connected workflow checks on the preserved runtime."""
 from __future__ import annotations
 
 import argparse
@@ -16,6 +16,12 @@ import time
 
 TARGET_TESTS = ["test_temporal.py", "test_motion_guides.py", "test_video_r2.py",
                 "test_application_update_dependencies.py", "test_opaque_directional.py"]
+UPGRADE_TESTS = ["test_assets_upgrade.py", "test_geometry_upgrade.py", "test_provenance_upgrade.py",
+                 "test_portability_upgrade.py", "test_recipe_upgrade.py", "test_job_upgrade.py",
+                 "test_video_upgrade.py", "test_workflow_upgrade.py", "test_narrative_upgrade.py",
+                 "test_service_upgrade.py", "test_review_upgrade.py", "test_store.py", "test_service.py", "test_assets.py",
+                 "test_geometry.py", "test_physics.py", "test_bindings.py", "test_recipes.py",
+                 "test_animation_pipeline.py"]
 CLEAN_EXIT_RUNS = 5
 
 
@@ -57,7 +63,8 @@ def main():
     if not python.is_file():
         raise FileNotFoundError(python)
     tests = [root / "tests" / filename for filename in TARGET_TESTS]
-    for test in tests:
+    upgrade_tests = [root / "tests" / filename for filename in UPGRADE_TESTS]
+    for test in tests + upgrade_tests:
         if not test.is_file():
             raise FileNotFoundError(test)
     probe = root / "tools/verify_r2_runtime.py"
@@ -202,6 +209,14 @@ def main():
                         "scope": "Diagnostic only; original five-process gate failure is preserved",
                         "heap_request": "Standard Windows heap: _NO_DEBUG_HEAP=1 in observed children only",
                         "observer_sha256": sha256(observer), "captures": observed}
+        label = "connected-workflow-tests"
+        completed = execute([*bootstrap, *map(str, upgrade_tests), "-q", "--junitxml=" + str(out / (label + ".xml"))], label)
+        lifecycle = lifecycle_order(label, require_last_marker=True)
+        report["checks"]["connected_workflow"] = {"exit_code": completed.returncode,
+            "tests": UPGRADE_TESTS, **lifecycle,
+            "scope": "Actual import/export, geometry, closure, job ownership, media, goal and accepted-state regressions"}
+        if completed.returncode or not all(lifecycle.values()):
+            failures.append("Connected workflow regression process failed or native release ordering was not verified")
         command = [str(python), "-I", "-B", "-X", "utf8", "-X", "faulthandler", str(probe),
                    "--output", str(out / "native-r2.json"), "--work-dir", str(out / "native-r2-work")]
         completed = execute(command, "native-r2")

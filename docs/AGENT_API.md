@@ -29,7 +29,11 @@ Chuyển động: timeline_set, timeline_key, timeline_clip. Model GLTF/GLB gi�
 
 Hình học: mesh_create nhận vertices/faces và UV/normal tùy chọn. model_import nhập GLB/glTF/OBJ. recipe_run chạy file Python build(scene) rõ ràng hoặc code được cung cấp, sau đó commit nguồn một lần.
 
-Quan sát: render_start/status/list/cancel, frame_observe, frame_pick, reference_add, annotation_add.
+Quan sát: render_start/status/list/cancel/resume, frame_observe, frame_pick, reference_add, annotation_add.
+
+Quy trình: workflow_configure lưu goal và tiêu chí trong source, workflow_check thu các view còn thiếu và chạy phép kiểm, workflow_status đọc acceptance hiện tại. repair_begin nhận expected_revision cùng contract gồm allowed_targets và protected_targets; repair_end đóng phạm vi sửa. Export thông thường tự chạy các kiểm bắt buộc và kiểm view đã khai báo. Xem WORKFLOW_v0.4.0.md để phân biệt bằng chứng camera, hình học và likeness chưa có evaluator.
+
+NCL: ncl_commit nhận event_id, expected_version, kind và delta; subjective cần actor_id. ncl_branch nhận name, parent và expected_version; ncl_replay nhận branch tùy chọn. Accepted canon và subjective state có version và hash chain riêng trong workflow của source. Physical outcome chưa có EngineHost adapter sẽ bị từ chối.
 
 Xuất: export_glb, export_video, project_bundle. physics_sweep truy vấn capsule FCL với hình học biên dịch. studio_capabilities mô tả thiết bị, renderer và thao tác thực tế.
 
@@ -39,8 +43,12 @@ Tool schemas đầy đủ được công bố từ tools/list. Các trường so
 
 ## Khớp revision và bằng chứng
 
-Mỗi ảnh giữ source.json, snapshot.json, frame.json, settings và output. Ảnh revision cũ được đánh dấu stale khi nguồn đổi. Camera chọn ảnh là camera của chính ảnh đó, không phải camera hiện tại sau một lần di chuyển.
+Mỗi ảnh giữ source.json, snapshot.json, frame.json, settings, output và closure của asset đã dùng. Identity gồm source, byte dependency và implementation. Sửa texture ở cùng revision vẫn làm ảnh cũ trở thành stale. Camera chọn ảnh là camera của chính ảnh đó, không phải camera hiện tại sau một lần di chuyển.
 
-Job có trạng thái queued, compiling, rendering, completed/completed_stale, cancelled hoặc failed. Không trả một ảnh có sẵn như kết quả của job mới. RenderManager tái sử dụng scene native cho thay đổi pose camera, nhưng mỗi frame đều bắn các tia mới. Sửa hình học/vật liệu hoặc đổi tài nguyên làm mất hiệu lực cache.
+Job có trạng thái queued, compiling, rendering, finalizing, completed/completed_stale, candidate, interrupted, cancelled hoặc failed; video có thể trả validation_failed. Render completion và goal acceptance được ghi riêng. RenderManager tái sử dụng scene native khi dữ liệu cho phép, nhưng mỗi frame đều bắn tia mới. Sửa hình học/vật liệu hoặc đổi tài nguyên làm mất hiệu lực cache.
 
-Các tác vụ nặng được xếp theo slot render trong cùng ứng dụng để giải phóng cache native trước khi một tiến trình export tải cảnh mới. CLI từ nhiều tiến trình độc lập vẫn cần người gọi phân bổ tài nguyên máy ảo.
+Các tác vụ nặng dùng khóa hệ điều hành theo project cùng slot trong tiến trình. Job nền có owner riêng và tiếp tục sau khi CLI gửi lệnh thoát. Phiên CLI/MCP khác đọc được trạng thái và hủy bằng job_id. Đây là điều phối theo project, chưa có ngân sách tài nguyên chung cho nhiều project trên cả máy.
+
+export_video mặc định wait=true để giữ tương thích; wait=false trả job_id để tiếp tục status/cancel. render_start mặc định wait=false. render_resume giữ basis đã lưu: video tiếp tục checkpoint, still được khởi động lại rõ ràng, không nhận là tiếp tục sample cũ.
+
+Các lệnh compute/export nhận expected_revision và expected_basis. Queue UI gửi cả hai để phát hiện thay đổi trước khi bắt đầu công việc. GLB/ZIP chưa đạt goal trả status=candidate và path của candidate; requested_path vẫn là đích người dùng yêu cầu. File đã chấp nhận trước đó chỉ được thay khi lần xuất mới đạt điều kiện công bố.

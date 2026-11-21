@@ -15,7 +15,8 @@ class Builder:
         self.source=empty_project(name);self.source['seed']=seed
         self.source['render'].update(width=960,height=540,spp=32,denoise=True,max_depth=12,batch_spp=8,tile_size=256,integrator='volpath')
         self.source['camera'].update(distortion=0,chromatic_aberration=0,grain=0)
-        self.catalog=json.loads((LIBRARY/'manifest.json').read_text())['assets'];self.imported={};self.counts={}
+        manifest=LIBRARY/'manifest.json'
+        self.catalog=json.loads(manifest.read_text())['assets'] if manifest.is_file() else {};self.imported={};self.counts={}
     def rel(self,path):return os.path.relpath(Path(path).resolve(),self.project_dir)
     def id(self,name):
         n=self.counts.get(name,0);existing={e['id'] for e in self.source['entities']}|{l['id'] for l in self.source['lights']}
@@ -37,8 +38,16 @@ class Builder:
         props={'name':item['name'],'textures':textures,'texture_scale':[1/size[0],1/size[1]],'native':{'bump_scale':.0015},'source_asset':asset}
         props.update(values);self.material(mid,**props);self.register_asset(asset);return mid
     def register_asset(self,id):
-        if any(a['id']==id for a in self.source['assets']):return
-        a=self.catalog[id];self.source['assets'].append({'id':id,'name':a.get('name',id),'license':a.get('license'),'source_url':a.get('source_page'),'kind':a['kind'],'files':[{'path':self.rel(LIBRARY/f['path']),'sha256':f['sha256']} for f in a.get('files',[])]})
+        a=self.catalog[id];files=[]
+        for entry in a.get('files',[]):
+            path=LIBRARY/entry['path'];sha=hashlib.sha256(path.read_bytes()).hexdigest()
+            item={'path':self.rel(path),'sha256':sha}
+            if entry.get('sha256')!=sha:item['catalog_sha256']=entry.get('sha256')
+            files.append(item)
+        record={'id':id,'name':a.get('name',id),'license':a.get('license'),'source_url':a.get('source_page'),'kind':a['kind'],'files':files}
+        existing=next((i for i,item in enumerate(self.source['assets']) if item['id']==id),None)
+        if existing is None:self.source['assets'].append(record)
+        else:self.source['assets'][existing]=record
     def add(self,id,kind,material='default',position=(0,0,0),rotation=(0,0,0),scale=(1,1,1),params=None,geometry=None,tags=None):
         eid=self.id(id);self.source['entities'].append({'id':eid,'name':id.replace('_',' ').title(),'kind':kind,'visible':True,'position':list(position),'rotation':list(rotation),'scale':list(scale),'material':material,'params':params or {},'geometry':geometry or {},'tags':tags or [],'parent':None});return eid
     def box(self,id,size,material,position=(0,0,0),rotation=(0,0,0),bevel=.008):
@@ -72,28 +81,33 @@ class Builder:
         path=self.project_dir/'geometry'/(id+'-'+digest({'size':size,'seed':seed})[:12]+'.ply');write_ply(path,*puddle_mesh(*size,seed=seed))
         return self.add(id,'mesh',material,position,geometry={'path':self.rel(path),'authoring':{'type':'flat_water_pool','radius_xy_m':list(size),'seed':seed}},tags=['no_collision'])
     def import_asset(self,asset,position=(0,0,0),rotation=(0,0,0),scale=1,instance=None,material_override=None,import_options=None):
-        from .assets import import_model
+        from .assets import import_model,register_imported_clip_binding
+        if asset not in self.catalog:raise ValueError('Catalog asset is not installed: '+str(asset))
         item=self.catalog[asset];files=item['files'];source=next(f for f in files if Path(f['path']).suffix.lower() in ['.gltf','.glb','.obj'])
         overrides=copy.deepcopy(item.get('material_overrides') or {})
         for props in overrides.values():
             if props.get('opacity'):props['opacity']=str(LIBRARY/props['opacity'])
-        import_key=digest({'asset':asset,'files':files,'overrides':overrides,'options':import_options,
-                           'importer_sha256':hashlib.sha256(Path(__file__).with_name('assets.py').read_bytes()).hexdigest()})
-        if import_key not in self.imported:
-            cache=self.project_dir/'assets'/('import-'+asset+'-'+import_key[:12]+'.json')
-            if cache.exists():self.imported[import_key]=json.loads(cache.read_text())
-            else:
-                imported=import_model(LIBRARY/source['path'],self.project_dir,asset_id=asset,material_overrides=overrides,import_options=import_options)
-                atomic_json(cache,imported);self.imported[import_key]=imported
-        imported=copy.deepcopy(self.imported[import_key]);prefix=instance or self.id(asset)
+        # The importer hashes actual source/dependency/override bytes and verifies
+        # every cached output. A catalog-only outer cache cannot make that check.
+        imported=import_model(LIBRARY/source['path'],self.project_dir,asset_id=asset,material_overrides=overrides,import_options=import_options)
+        self.imported[imported['metadata']['cache_key']]=copy.deepcopy(imported)
+        imported=copy.deepcopy(imported);prefix=instance or self.id(asset)
+        proposed={prefix+'__'+e['id'] for e in imported['entities']}
+        if proposed & {e['id'] for e in self.source['entities']}:
+            raise ValueError('Imported instance ID already exists: '+prefix)
         self.source['materials'].update(imported['materials']);scale3=[scale]*3 if isinstance(scale,(int,float)) else list(scale)
         ids=[]
         for e in imported['entities']:
             e['id']=prefix+'__'+e['id'];e['name']=prefix.replace('_',' ').title()+' / '+e.get('name','Mesh');e['position']=list(position);e['rotation']=list(rotation);e['scale']=scale3;e['parent']=None
+            e.setdefault('params',{}).setdefault('import',{})['instance_id']=prefix
             if material_override:e['material']=material_override
             self.source['entities'].append(e);ids.append(e['id'])
+        assets={a['id']:a for a in self.source['assets']}
+        assets.update({a['id']:a for a in imported.get('assets',[])})
+        self.source['assets']=list(assets.values())
+        binding=register_imported_clip_binding(self.source,imported.get('metadata',{}),ids,prefix)
         self.register_asset(asset)
-        return {'ids':ids,'metadata':imported.get('metadata',{}),'materials':list(imported['materials'])}
+        return {'ids':ids,'metadata':imported.get('metadata',{}),'materials':list(imported['materials']),'clip_binding':binding}
     def finish(self):
         from .bindings import resolve_opening_bindings
         resolve_opening_bindings(self.source)

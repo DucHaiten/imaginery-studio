@@ -4,7 +4,13 @@ Studio 3D chỉnh sửa được với bộ chạy Windows x64 và Linux x86_64,
 
 [Tải bản đóng gói](https://github.com/DucHaiten/imaginery-studio/releases) · [Windows](docs/WINDOWS.md) · [Cập nhật Linux](docs/LINUX_GPU_UPDATE.md) · [Thiết bị render](docs/NATIVE_RENDER_BACKENDS.md) · [Ảnh và video thử nghiệm](docs/GALLERY.md) · [Hướng dẫn sử dụng](docs/RUNNING.md)
 
-## Bản mới nhất: v0.3.0 R2
+## Nhánh nâng cấp ứng dụng: v0.4.0
+
+Mã nguồn 0.4.0 bổ sung goal và acceptance trong project, repair scope CPS, accepted-state NCL, retained job inputs, công việc nền có owner riêng, cùng các sửa import/export, hình học, cache, animation, video và bundle. [Phạm vi đã triển khai](docs/RELEASE_v0.4.0.md) · [Hợp đồng quy trình](docs/WORKFLOW_v0.4.0.md) · [Cách cài gói ứng dụng](docs/APPLICATION_UPDATE_v0.4.0.md).
+
+Đây là đợt triển khai có kiểm chứng từ thiết kế nâng cấp toàn Studio. Các phần tái tạo đa ảnh, đo likeness, full CPS/CCA, world-outcome NCL và session recording còn được ghi chưa triển khai. Receipt đúng commit trong evidence/workflow_v040 và CI phân biệt source đã sửa với nền tảng thực sự đã chạy.
+
+## Bản đã phát hành: v0.3.0 R2
 
 [Phát hành v0.3.0](https://github.com/DucHaiten/imaginery-studio/releases/tag/v0.3.0) · [Tải ZIP cập nhật cho Windows x64 / Linux x86-64](https://github.com/DucHaiten/imaginery-studio/releases/download/v0.3.0/Imaginery_Studio_Application_Update_v0.3.0.zip) · [SHA-256](https://github.com/DucHaiten/imaginery-studio/releases/download/v0.3.0/Imaginery_Studio_Application_Update_v0.3.0.zip.sha256) · [Cách cài và khôi phục](docs/APPLICATION_UPDATE_v0.3.0.md)
 

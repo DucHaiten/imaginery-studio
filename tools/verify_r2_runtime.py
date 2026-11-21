@@ -128,12 +128,26 @@ def compare_native_sequences(work_dir, resumed, uninterrupted, source, backend='
                 prefix = f'{name}.frame[{index}]'
                 check(prefix + '.time', record['index'] == index and record['time'] == index / fps and
                       meta.get('frame_time') == index / fps)
+                derived_fields = ('source_hash', 'compiled_revision', 'compiler', 'compiler_hash',
+                                  'compiler_identity', 'geometry_diagnostics',
+                                  'geometry_requirements_status', 'geometry_requirements_report')
                 check(prefix + '.source', {k: v for k, v in snapshot.items() if k not in
-                      ('source_hash', 'compiled_revision', 'compiler', 'compiler_hash')} == expected_snapshot)
+                      derived_fields} == expected_snapshot)
                 check(prefix + '.compiled_source', snapshot.get('source_hash') == digest(source) and
                       snapshot.get('compiled_revision') == source['revision'] and
-                      snapshot.get('compiler') == 'Imaginery source compiler v1' and
+                      snapshot.get('compiler') == 'Imaginery source compiler v2' and
                       bool(snapshot.get('compiler_hash')) and digest(snapshot) == meta.get('snapshot_sha256'))
+                # This fixed fixture uses only native primitives and declares
+                # no geometry requirements. Derived v2 fields are verified,
+                # not silently ignored while checking the authored source.
+                compiler_hash = snapshot.get('compiler_hash')
+                check(prefix + '.compiler_identity', isinstance(compiler_hash, str) and
+                      len(compiler_hash) == 64 and all(c in '0123456789abcdef' for c in compiler_hash) and
+                      snapshot.get('compiler_identity') == {'schema_version': 1, 'scope': 'python-native-only',
+                                                            'sha256': compiler_hash})
+                check(prefix + '.geometry_checks', snapshot.get('geometry_diagnostics') == [] and
+                      snapshot.get('geometry_requirements_status') == 'not_requested' and
+                      snapshot.get('geometry_requirements_report') == {'status': 'not_requested', 'checks': []})
                 check(prefix + '.metadata', meta.get('status') == 'completed' and meta.get('finite') is True and
                       meta.get('source_id') == source['id'] and meta.get('revision') == source['revision'] and
                       meta.get('dimensions') == [width, height] and meta.get('width') == width and meta.get('height') == height and
@@ -204,7 +218,7 @@ def compare_native_sequences(work_dir, resumed, uninterrupted, source, backend='
                             for key in ('raw_linear', 'reconstructed_linear', 'png')) for frame in frames)
     equivalent = bool(not failures and numeric_passed)
     identical = all(frame.get('png_byte_identical', False) for frame in frames)
-    return {'comparison_version': 'r2-native-fixture-equivalence-v1',
+    return {'comparison_version': 'r2-native-fixture-equivalence-v2',
             'comparison_tool_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             'status': 'passed' if equivalent else 'failed',
             'scope': 'Only the fixed 128x80, six-frame, 6 FPS, 12 SPP moving-sphere fixture with two warmups and resume after frame 2; not full-film QA or general renderer tolerances',
@@ -219,6 +233,7 @@ def compare_native_sequences(work_dir, resumed, uninterrupted, source, backend='
             'source_hash': digest(source), 'render_identity': resumed.get('render_identity'),
             'implementation_basis_sha256': digest(resumed.get('implementation', {})),
             'source_time_sample_shape_contracts_unchanged': not failures,
+            'numeric_buffers_equivalent': bool(numeric_passed),
             'contracts': contracts, 'contract_failures': failures,
             'resume_pixel_identical': identical,
             'resume_native_numerically_equivalent': equivalent, 'frames': frames}

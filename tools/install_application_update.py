@@ -188,8 +188,8 @@ def validate_package(package):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("schema_version") != 2 or manifest.get("kind") != "application-only":
         raise RuntimeError("Unsupported application update manifest")
-    if manifest.get("version") != "0.3.0" or manifest.get("runtime_files_replaced") != 0:
-        raise RuntimeError("This installer requires an application-only v0.3.0 package")
+    if manifest.get("version") != "0.4.0" or manifest.get("runtime_files_replaced") != 0:
+        raise RuntimeError("This installer requires an application-only v0.4.0 package")
     paths = [item["path"] for item in manifest["files"]]
     if len({p.casefold() for p in paths}) != len(paths):
         raise RuntimeError("Duplicate or case-colliding update paths")

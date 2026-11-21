@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-21T04:24:58.847236+00:00",
+  "status": "resolved_verifier_schema_migration",
+  "failed_gate": "tests/test_video_r2.py::R2VideoTests::test_native_export_and_checkpoint_continuation",
+  "root_cause": "Verifier expected source compiler v1 and treated four compiler v2 derived fields as authored-source changes. Native numerical continuation was unchanged.",
+  "original_reproduction": {
+    "report": "r2_native_equivalence_original_verifier.json",
+    "status": "failed",
+    "contract_failures": [
+      {
+        "contract": "resumed.frame[0].source",
+        "details": null
+      },
+      {
+        "contract": "resumed.frame[0].compiled_source",
+        "details": null
+      },
+      {
+        "contract": "uninterrupted.frame[0].source",
+        "details": null
+      },
+      {
+        "contract": "uninterrupted.frame[0].compiled_source",
+        "details": null
+      },
+      {
+        "contract": "resumed.frame[1].source",
+        "details": null
+      },
+      {
+        "contract": "resumed.frame[1].compiled_source",
+        "details": null
+      },
+      {
+        "contract": "uninterrupted.frame[1].source",
+        "details": null
+      },
+      {
+        "contract": "uninterrupted.frame[1].compiled_source",
+        "details": null
+      },
+      {
+        "contract": "resumed.frame[2].source",
+        "details": null
+      },
+      {
+        "contract": "resumed.frame[2].compiled_source",
+        "details": null
+      },
+      {
+        "contract": "uninterrupted.frame[2].source",
+        "details": null
+      },
+      {
+        "contract": "uninterrupted.frame[2].compiled_source",
+        "details": null
+      },
+      {
+        "contract": "resumed.frame[3].source",
+        "details": null
+      },
+      {
+        "contract": "resumed.frame[3].compiled_source",
+        "details": null
+      },
+      {
+        "contract": "uninterrupted.frame[3].source",
+        "details": null
+      },
+      {
+        "contract": "uninterrupted.frame[3].compiled_source",
+        "details": null
+      },
+      {
+        "contract": "resumed.frame[4].source",
+        "details": null
+      },
+      {
+        "contract": "resumed.frame[4].compiled_source",
+        "details": null
+      },
+      {
+        "contract": "uninterrupted.frame[4].source",
+        "details": null
+      },
+      {
+        "contract": "uninterrupted.frame[4].compiled_source",
+        "details": null
+      },
+      {
+        "contract": "resumed.frame[5].source",
+        "details": null
+      },
+      {
+        "contract": "resumed.frame[5].compiled_source",
+        "details": null
+      },
+      {
+        "contract": "uninterrupted.frame[5].source",
+        "details": null
+      },
+      {
+        "contract": "uninterrupted.frame[5].compiled_source",
+        "details": null
+      }
+    ],
+    "numeric_metrics": {
+      "raw_linear": {
+        "frames": 6,
+        "max_absolute_error": 0.0,
+        "changed_pixels": 0,
+        "all_exact_array_equal": true,
+        "all_equivalent": true,
+        "values_outside_tolerance": 0
+      },
+      "reconstructed_linear": {
+        "frames": 6,
+        "max_absolute_error": 0.0,
+        "changed_pixels": 0,
+        "all_exact_array_equal": true,
+        "all_equivalent": true,
+        "values_outside_tolerance": 0
+      },
+      "png": {
+        "frames": 6,
+        "max_absolute_error": 0.0,
+        "changed_pixels": 0,
+        "all_exact_array_equal": true,
+        "all_equivalent": true
+      }
+    },
+    "all_png_byte_identical": true
+  },
+  "migration": {
+    "modified_file": "tools/verify_r2_runtime.py",
+    "compiler_expected": "Imaginery source compiler v2",
+    "authored_source_comparison": "Exact after excluding only explicitly enumerated compiler metadata; no authored field excluded.",
+    "additional_derived_fields_checked": [
+      "compiler_identity",
+      "geometry_diagnostics",
+      "geometry_requirements_status",
+      "geometry_requirements_report"
+    ],
+    "compiler_identity_check": "Exact native-only schema version/scope and valid 64-character SHA-256 matching compiler_hash.",
+    "geometry_check": "For this fixture only: empty diagnostics, not_requested status, exact empty checks report.",
+    "numeric_tolerances_unchanged": true,
+    "tolerances": {
+      "raw_linear": {
+        "rtol": 1e-06,
+        "atol": 2e-07
+      },
+      "reconstructed_linear": {
+        "rtol": 0,
+        "atol": 3e-06
+      },
+      "png": {
+        "max_absolute_channel_delta_255": 1,
+        "max_changed_pixel_fraction": 0.001
+      }
+    },
+    "numeric_acceptance_unchanged": true,
+    "video_or_temporal_algorithm_modified_for_this_fix": false,
+    "verifier_sha256": "72b10d1f708d66a981e709b66a245b14fca61fc510847b44f1f32cd89e02d255"
+  },
+  "same_buffer_recheck": {
+    "report": "r2_native_equivalence_v2_verifier.json",
+    "status": "passed",
+    "rerendered": false,
+    "frames_identical_to_original_report": true,
+    "contract_failures": [],
+    "numeric_buffers_equivalent": true,
+    "resume_native_numerically_equivalent": true
+  },
+  "fresh_native_pytest": {
+    "status": "passed",
+    "passed": 1,
+    "duration_seconds": 3.34,
+    "command": "PYTHONPATH=app IMAGINERY_FFMPEG=/usr/bin/ffmpeg IMAGINERY_FAILED_VIDEO_EVIDENCE=/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/r2_failures /workspace/scratch/31feb1446d71/work/head_rebuild_20261121/runtime_env/bin/python -m pytest tests/test_video_r2.py -q",
+    "log": "r2_targeted_pytest.txt",
+    "fixture": "128x80, 6 frames, 6 FPS, 12 SPP, two warmups; cancel after frame 2 then resume; compare native raw/R2/PNG and decode MP4",
+    "backend": "Mitsuba LLVM CPU with OIDN CPU and FFmpeg",
+    "fresh_success_temporary_outputs": "Deleted by the unchanged original unittest TemporaryDirectory scope; retained original reproduction buffers prove exact numeric metrics separately."
+  },
+  "artifact_relocation": {
+    "original_location": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/studio/evidence/workflow_v040/r2_reproduction",
+    "retained_location": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/r2_reproduction",
+    "reason": "Keep intermediate raw/frame buffers out of source tree; preserve original reports unchanged.",
+    "files": 179,
+    "bytes": 10586048
+  },
+  "compact_report_sha256": {
+    "r2_native_equivalence_original_verifier.json": "cad8f612f6b1d809ff6b7c914a904af8ece86d891e48b69076d986eca3a357d0",
+    "r2_native_equivalence_v2_verifier.json": "a81675eb0ca60efb62a0e04924ab97632541610daa2cec1cd1905796b0c07ddf"
+  },
+  "limits": [
+    "One fixed CPU fixture; not Windows/GPU qualification.",
+    "Original failure report and v2 recheck use exactly the same retained buffers.",
+    "Fresh native pytest is a separate current-code success; no claim that its discarded buffers are the original retained run."
+  ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package the v0.3 application overlay without copying runtimes or projects."""
+"""Package the v0.4 application overlay without copying runtimes or projects."""
 from __future__ import annotations
 
 import argparse
@@ -15,8 +15,8 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.3.0"
-NAME = "Imaginery_Studio_Application_Update_v0.3.0.zip"
+VERSION = "0.4.0"
+NAME = "Imaginery_Studio_Application_Update_v0.4.0.zip"
 
 
 def sha256(path):
@@ -34,7 +34,7 @@ def runtime_dependencies_by_platform(dependencies):
 def build(source, output, source_commit=None):
     from install_application_update import ALLOWED_ROOT, safe_path, app_version
     if app_version(source) != VERSION:
-        raise RuntimeError("Application source must declare v0.3.0 before packaging")
+        raise RuntimeError("Application source must declare v" + VERSION + " before packaging")
     if source_commit is not None and not re.fullmatch(r"[0-9a-f]{40}", source_commit):
         raise ValueError("Source commit must be a full 40-character Git SHA")
     dependencies = {}
@@ -88,7 +88,7 @@ def build(source, output, source_commit=None):
              for path in sorted(payload.rglob("*")) if path.is_file()]
     manifest = {"schema_version": 2, "kind": "application-only", "version": VERSION,
                 "source_commit": source_commit, "application_payload_sha256": code_hash,
-                "compatible_application_versions": ["0.2.0", "0.3.0"],
+                "compatible_application_versions": ["0.2.0", "0.3.0", "0.4.0"],
                 "runtime_baseline": "0.2.0", "runtime_dependencies": dependencies,
                 "runtime_dependencies_by_platform": runtime_dependencies_by_platform(dependencies),
                 "runtime_files_replaced": 0, "project_and_asset_files_replaced": 0,
@@ -97,7 +97,7 @@ def build(source, output, source_commit=None):
     for name in ("install_application_update.py", "Install-Application-Update.cmd", "Install-Application-Update.ps1", "install-application-update.sh"):
         shutil.copy2(source / "tools" / name, stage / name)
     (stage / "install-application-update.sh").chmod(0o755)
-    shutil.copy2(source / "docs/APPLICATION_UPDATE_v0.3.0.md", stage / "README_UPDATE.md")
+    shutil.copy2(source / ("docs/APPLICATION_UPDATE_v" + VERSION + ".md"), stage / "README_UPDATE.md")
     with zipfile.ZipFile(archive_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in sorted(stage.rglob("*")):
             if path.is_file():

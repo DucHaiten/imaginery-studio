@@ -1,0 +1,93 @@
+{
+  "goal": "Upgrade actual Imaginery Studio v0.3.0 source using the reviewed whole-engine CPS design, connect audited workflows and verify normal routes; retain unimplemented design units explicitly.",
+  "base_commit": "a061dc40401ae7821f1b6d064e914cd522fc291b",
+  "target_version": "0.4.0",
+  "source_plan": "../studio_upgrade_20261121/deliverables/implementation_plan.json",
+  "status": "local_implementation_qualified_remote_publication_in_progress",
+  "steps": [
+    {
+      "id": "I01",
+      "goal": "Verified isolated source and runnable environment",
+      "dependencies": [],
+      "check": "actual code hashes match base and runtime preflight",
+      "status": "verified_in_declared_scope"
+    },
+    {
+      "id": "I02",
+      "goal": "Project goal, dependency identity, automatic validation and evidence lifecycle in native normal route",
+      "dependencies": [
+        "I01"
+      ],
+      "check": "UI/CLI/MCP through shared service, invalidation and final candidate acceptance",
+      "status": "verified_in_declared_scope"
+    },
+    {
+      "id": "I03",
+      "goal": "Asset/import/export/material/animation semantics and closure fixes",
+      "dependencies": [
+        "I01"
+      ],
+      "check": "actual imported and decoded exported files and relocation",
+      "status": "verified_in_declared_scope"
+    },
+    {
+      "id": "I04",
+      "goal": "Geometry/field/cache/invariant fixes",
+      "dependencies": [
+        "I01"
+      ],
+      "check": "meaningful changed inputs and invalid geometry counterexamples",
+      "status": "verified_in_declared_scope"
+    },
+    {
+      "id": "I05",
+      "goal": "Jobs/render/video/device and host lifecycle fixes",
+      "dependencies": [
+        "I01"
+      ],
+      "check": "real native renders, CLI process ownership, video decoding and stale basis",
+      "status": "verified_in_declared_scope"
+    },
+    {
+      "id": "I06",
+      "goal": "CPS repair scope and NCL accepted-state adapter using single source authority",
+      "dependencies": [
+        "I02"
+      ],
+      "check": "normal mutations, exact revision, accepted canon/event/replay boundaries",
+      "status": "verified_in_declared_scope"
+    },
+    {
+      "id": "I07",
+      "goal": "Integrated native multi-domain qualification and independent review",
+      "dependencies": [
+        "I02",
+        "I03",
+        "I04",
+        "I05",
+        "I06"
+      ],
+      "check": "real asset/scene/motion/video/package routes plus audit closure evidence",
+      "status": "verified_in_declared_scope"
+    },
+    {
+      "id": "I08",
+      "goal": "Versioned application update, docs and durable repository commit",
+      "dependencies": [
+        "I07"
+      ],
+      "check": "changes preserved, update installation verified, commit and artifacts accessible",
+      "status": "in_progress"
+    }
+  ],
+  "acceptance": [
+    "Production code changes rather than another reference-only prototype",
+    "Automatic related checks at shared entrypoints",
+    "No final acceptance from self-written manual PASS",
+    "Preserve renderer/R2 and existing Windows/device paths",
+    "All48audit dispositions linked to actual evidence or explicit remaining work; unimplemented841units not silently closed",
+    "No publish/merge until implementation and verification complete"
+  ],
+  "qualification": "evidence/workflow_v040/qualification.json",
+  "remaining_gate": "Publish source branch, run preserved-runtime Windows CI, retain exact update package and reviewable change."
+}

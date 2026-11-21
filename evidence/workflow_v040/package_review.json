@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "local_package_and_transaction_review_passed_after_test_fixture_correction",
+  "scope": "Independent application-update packaging, installer transaction and Windows CI configuration review. App modules were not edited by this review.",
+  "reviewed_files": [
+    {
+      "path": "docs/APPLICATION_UPDATE_v0.4.0.md",
+      "sha256": "9be7ee77182c343af56f71e3cef55dc8b30c15a3b511ac271df5b9d7b793548f"
+    },
+    {
+      "path": "tools/package_application_update.py",
+      "sha256": "a5fd931e491bd4a33742b40eedb26e7ffda04ef200962047f4777e5339096681"
+    },
+    {
+      "path": "tools/install_application_update.py",
+      "sha256": "f0c09be8d629ca4833bf9c72cdf728894edf50cab8312201462ce4fd253722a9"
+    },
+    {
+      "path": "tools/run_application_update_checks.py",
+      "sha256": "83b62507fe03af1bf8fdd3404d783bfd2e4e707374363ae72a5899cb6513b30a"
+    },
+    {
+      "path": ".github/workflows/application-update.yml",
+      "sha256": "c1b0dc9620f3dc73640f0cd2eba35ecff59b944771cf1f6bc0236bfc95af032a"
+    }
+  ],
+  "package_snapshot": {
+    "archive_sha256": "17a4902d25d8f9abcc8b7af76fe560b8750a4fdaf756d19b90a7c480f6ca0015",
+    "archive_bytes": 860851,
+    "payload_files": 150,
+    "payload_bytes": 2652615,
+    "application_payload_sha256": "ed83986c6bec9c3fd574a4a2722a86eb8a99825eb5f0cd0c119bb21ac8b89073",
+    "source_commit": null,
+    "zip_crc_verified": true,
+    "payload_hashes_verified": true,
+    "source_unchanged": true
+  },
+  "package_snapshot_is_final_release": false,
+  "package_snapshot_note": "This local package preceded the fixture correction and final source freeze. It must be rebuilt from the final publication commit; it has source_commit=null.",
+  "checks": {
+    "zip_extracted_and_validate_package_passed": true,
+    "installed_payload_hashes_verified": 150,
+    "runtime_project_asset_sentinels_unchanged": true,
+    "rollback_later_edit_rejected": true,
+    "rollback_original_bytes_exact": true,
+    "tampered_payload_rejected": true,
+    "dependency_pin_tests": {
+      "passed": 3,
+      "subtests_passed": 4,
+      "exit_code": 0
+    },
+    "corrected_gltf_fixture_tests": {
+      "passed": 2,
+      "deselected": 11,
+      "exit_code": 0,
+      "command": "PYTHONPATH=app <runtime-python> -m pytest tests/test_portability_upgrade.py -k external_gltf -q"
+    }
+  },
+  "fixture_correction": {
+    "path": "tests/test_portability_upgrade.py",
+    "sha256": "9f8aa6260e000cfb50a4c4cbdbedf140aa08e7848e7e1d95f036261861053bdf",
+    "finding": "The original glTF image URI used str(Path). On Windows a drive-letter path parses with scheme c and is rejected by the local URI parser before relocation.",
+    "reproduction": "Nonlocal model dependency: C:\\Users\\runneradmin\\AppData\\Local\\Temp\\external\\space image.png",
+    "change": "Parameterized an escaped relative URI on every platform and the original POSIX absolute path with an explicit Windows skip. Both cases delete original external files, reopen the portable project, check exact buffer bytes and the image SHA-256, verify ZIP CRC and dependency containment.",
+    "windows_skip_scope": "Only the POSIX absolute-URI fixture; the escaped-relative consumer remains required on Windows."
+  },
+  "limitations": [
+    "The installer smoke called the low-level transaction API on an isolated fixture; validate_base and a full bundled-runtime installation were not exercised.",
+    "No Windows process, Windows DLL, GPU or actual CI run was executed by this review.",
+    "The existing source-only Linux test runtime requires PYTHONPATH=app; the first scoped test invocation omitted it and failed collection, then passed with the correct environment.",
+    "CI keeps five required native lifecycle runs and adds the connected workflow test list. Its success must be evaluated on the exact final commit."
+  ],
+  "transaction_evidence": "work/studio_v040_20261121/evidence/package_review/smoke_result.json"
+}

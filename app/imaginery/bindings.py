@@ -1,6 +1,92 @@
 """Deterministic architectural dependencies over stable source identities."""
 from __future__ import annotations
 import copy
+import hashlib
+import json
+import math
+
+
+def resolve_field_bindings(source):
+    """Resolve the supported material-to-geometry field contract on wall fronts.
+
+    This runs on a snapshot copy. A private front material uses the wall's metric
+    chart; other objects sharing the authored material keep their own chart.
+    Binding an unsupported surface/field is an error, not an implied deformation.
+    """
+    records = []
+    materials = source.get("materials", {})
+    for entity in source.get("entities", []):
+        params = entity.setdefault("params", {})
+        link = params.get("field_binding")
+        if link is None:
+            continue
+        if not isinstance(link, dict) or set(link) - {"material_id", "field"}:
+            raise ValueError("Field binding requires material_id and field")
+        if entity.get("kind") != "wall" or link.get("field") != "peel":
+            raise ValueError("Geometric field binding currently supports wall/front peel only")
+        material_id = link.get("material_id", entity.get("material", "default"))
+        if material_id not in materials:
+            raise ValueError("Field binding refers to a missing material")
+        original = materials[material_id]
+        fields = original.get("fields", {})
+        if "peel" not in fields:
+            raise ValueError("Field binding requires the material's peel field")
+        peel = copy.deepcopy(fields["peel"])
+        if isinstance(peel, (int, float)) and not isinstance(peel, bool):
+            peel = {"amount": peel}
+        if not isinstance(peel, dict):
+            raise ValueError("Bound peel field requires a parameter object or amount")
+        peel.setdefault("amount", 0)
+        if "origin" in peel and peel["origin"] != [0, 0]:
+            raise ValueError("Bound peel uses wall-local metric coordinates; a separate peel origin is unsupported")
+        width, height = float(params.get("width", 4)), float(params.get("height", 3))
+        if not math.isfinite(width) or not math.isfinite(height) or min(width, height) <= 0:
+            raise ValueError("Bound wall field requires positive finite width and height")
+        chart = {"size_m": [width, height], "origin": [-width / 2, 0, 0]}
+        canonical_scale, canonical_offset = [1 / width, 1 / height], [0.5, 0]
+        for name, expected in (("texture_scale", canonical_scale), ("texture_offset", canonical_offset)):
+            if name in original and list(original[name]) != expected:
+                raise ValueError("Bound peel requires a single wall/front chart; authored " + name + " differs")
+        for texture in original.get("textures", {}).values():
+            if isinstance(texture, dict) and (list(texture.get("uv_scale", canonical_scale)) != canonical_scale
+                    or list(texture.get("uv_offset", canonical_offset)) != canonical_offset
+                    or texture.get("uv_rotation", 0) != 0):
+                raise ValueError("Bound peel does not support a separate per-texture UV transform")
+        declared = fields.get("mapping", original.get("field_domain"))
+        if declared:
+            expected_origin = list(declared.get("origin", chart["origin"]))
+            expected_size = list(declared.get("size_m", chart["size_m"]))
+            if expected_size != chart["size_m"] or expected_origin[:2] != chart["origin"][:2]:
+                raise ValueError("Bound field mapping must match the wall/front metric chart")
+        if "peel_displacement" in params and params["peel_displacement"] != peel:
+            raise ValueError("A bound peel field cannot have a conflicting independent peel_displacement")
+        params["peel_displacement"] = copy.deepcopy(peel)
+        record = {"entity_id": entity["id"], "material_id": material_id, "field": "peel", "surface": "front",
+                  "seed": int(source.get("seed", 0)), "chart": chart,
+                  "scope": "wall/front normal displacement and material peel mask; no overhang solver"}
+        record["field_sha256"] = hashlib.sha256(json.dumps({"peel": peel, "seed": record["seed"], "chart": chart}, sort_keys=True, allow_nan=False).encode()).hexdigest()
+        base_id = material_id + "__field_" + hashlib.sha256(entity["id"].encode()).hexdigest()[:12]
+        derived_id = base_id
+        suffix = 1
+        while derived_id in materials:
+            derived_id = base_id + "_" + str(suffix)
+            suffix += 1
+        derived = copy.deepcopy(original)
+        derived["id"] = derived_id
+        derived["fields"]["peel"] = copy.deepcopy(peel)
+        derived["fields"]["mapping"] = chart
+        # Wall UVs store x,z in metres. These explicit transforms also apply
+        # when a source image is retained in the same canonical chart.
+        derived["texture_scale"] = canonical_scale
+        derived["texture_offset"] = canonical_offset
+        derived["_geometry_field_binding"] = copy.deepcopy(record)
+        materials[derived_id] = derived
+        params.setdefault("materials", {})["front"] = derived_id
+        params["resolved_field_binding"] = copy.deepcopy(record)
+        records.append(record)
+    if records:
+        source["field_bindings"] = records
+    return records
 
 def resolve_opening_bindings(source):
     entities={e['id']:e for e in source.get('entities',[])};changed=[]

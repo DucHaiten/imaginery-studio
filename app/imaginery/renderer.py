@@ -745,50 +745,8 @@ def _primitive_mesh(kind, desc, params, transform):
     Closed cylinders are meshed so their end caps are real medium boundaries.
     """
     mi, _ = _runtime()
-    vertices, normals, texcoords, faces = [], [], [], []
-    segments = 256
-    if kind == "sphere":
-        rings = 128
-        radius = float(params.get("radius", .5))
-        for i in range(rings + 1):
-            theta = math.pi * i / rings
-            for j in range(segments + 1):
-                phi = 2 * math.pi * j / segments
-                n = [math.sin(theta) * math.cos(phi), math.sin(theta) * math.sin(phi), math.cos(theta)]
-                normals.append(n)
-                vertices.append([v * radius for v in n])
-                texcoords.append([j / segments, i / rings])
-        for i in range(rings):
-            for j in range(segments):
-                a = i * (segments + 1) + j
-                b = a + segments + 1
-                if i != rings - 1:
-                    faces.append([a, b, b + 1])
-                if i != 0:
-                    faces.append([a, b + 1, a + 1])
-    else:
-        radius = float(params.get("radius", .5))
-        length = float(params.get("length", params.get("height", 1)))
-        for z in (-length / 2, length / 2):
-            for j in range(segments + 1):
-                phi = 2 * math.pi * j / segments
-                vertices.append([radius * math.cos(phi), radius * math.sin(phi), z])
-                normals.append([math.cos(phi), math.sin(phi), 0])
-                texcoords.append([j / segments, z / length + .5])
-        for j in range(segments):
-            a, b = j, j + segments + 1
-            faces.extend([[a, a + 1, b + 1], [a, b + 1, b]])
-        if params.get("capped", True):
-            for sign in (-1, 1):
-                center = len(vertices)
-                vertices.append([0, 0, sign * length / 2]); normals.append([0, 0, sign]); texcoords.append([.5, .5])
-                for j in range(segments + 1):
-                    phi = 2 * math.pi * j / segments
-                    vertices.append([radius * math.cos(phi), radius * math.sin(phi), sign * length / 2])
-                    normals.append([0, 0, sign]); texcoords.append([.5 + .5 * math.cos(phi), .5 + .5 * math.sin(phi)])
-                for j in range(segments):
-                    a, b = center + 1 + j, center + 2 + j
-                    faces.append([center, a, b] if sign > 0 else [center, b, a])
+    from .meshes import primitive_mesh_arrays
+    vertices, faces, normals, texcoords = primitive_mesh_arrays(kind, params)
     matrix = np.asarray(transform.matrix, dtype=np.float64)
     vertices = np.asarray(vertices) @ matrix[:3, :3].T + matrix[:3, 3]
     normals = np.asarray(normals) @ np.linalg.inv(matrix[:3, :3])
@@ -843,10 +801,9 @@ def _build(snapshot, project_dir, settings=None):
         transform_for(str(entity["id"]))
         if not visible[str(entity["id"])]:
             continue
-        used_materials.add(entity.get("material"))
-        for part in (entity.get("geometry", {}) or {}).get("parts", []):
-            if part.get("material"):
-                used_materials.add(part["material"])
+        from .meshes import active_geometry_parts, effective_material_id
+        for part in active_geometry_parts(entity):
+            used_materials.add(effective_material_id(entity,part))
     material_objects = {}
     material_extra = {}
     texture_cache = {}
@@ -884,14 +841,13 @@ def _build(snapshot, project_dir, settings=None):
         if not visible[eid]:
             continue
         geometry = e.get("geometry", {}) or {}
-        parts = geometry.get("parts", [])
-        render_parts = [p for p in parts if p.get("path")]
-        if not render_parts:
-            render_parts = [None]
+        from .meshes import active_geometry_parts
+        active_parts = active_geometry_parts(e)
+        render_parts = [None] if not geometry.get('parts') or geometry.get('render_parts') is False else active_parts
         for part in render_parts:
             kind = "mesh" if part else e.get("kind", "box")
             params = e.get("params", {}) or {}
-            mid = (part.get("material") if part else None) or e.get("material")
+            mid = effective_material_id(e,part)
             if mid and mid not in material_objects:
                 raise RendererError(f"Unknown material {mid} on entity {eid}")
             shape = {"to_world": to_world, "bsdf": material_objects.get(mid, default)}
@@ -1281,7 +1237,7 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
         return result
     s = _settings(snapshot, settings)
     from .devices import select_backend
-    selection = select_backend(s)
+    selection = select_backend(s, source=snapshot)
     if selection["backend"] == "luxcore":
         from .luxcore_backend import render_snapshot as render_luxcore
         return render_luxcore(snapshot, project_dir, output_dir, s,

@@ -1,12 +1,15 @@
 """Shared application operations used by desktop, CLI and MCP agents."""
 from __future__ import annotations
-import base64,copy,hashlib,json,os,shutil,time,zipfile,subprocess,sys,platform
+import base64,copy,hashlib,json,os,shutil,time,zipfile,subprocess,sys,platform,uuid
 from pathlib import Path
 from .store import ProjectStore,COMMANDS,atomic_json,digest,new_id
 from .jobs import RenderManager
 from .process_utils import process_group_options, terminate_process_tree
 
 EXTRA_TOOLS={
+ 'workflow.check':'Automatically run the current goal checks and required native observation views; return current evidence and unresolved capabilities.',
+ 'workflow.status':'Read goal acceptance separately from render job completion; changed source/assets/implementation invalidate old evidence.',
+ 'render.resume':'Resume a retained video checkpoint or explicitly restart an interrupted still on the same source and asset basis.',
  'recipe.run':'Run an explicitly supplied local Python build(scene) recipe in a separate process, then commit its source as one undo step.',
  'render.start':'Compile the current source and start a native CPU/GPU render on the selected device. Returns a real job ID.',
  'render.devices':'Discover installed native render backends and compatible CPU/GPU devices.',
@@ -27,30 +30,57 @@ EXTRA_TOOLS={
 class StudioService:
     def __init__(self,store,manager=None):
         self.store=store;self.manager=manager or RenderManager()
+        self.manager.attach_project(self.store.project_dir)
+        from .workflow import ProjectWorkflow
+        self.workflow=ProjectWorkflow(self.store)
         self.store.subscribe(lambda e:self.manager.set_current_revision(e['revision']))
 
     def call(self,name,args=None,*,_external=False):
+        args=dict(args or {})
+        self.store.refresh()
+        expected=args.get('expected_revision');expected_basis=args.get('expected_basis')
+        if expected is not None and expected!=self.store.source['revision']:
+            from .store import RevisionConflict
+            raise RevisionConflict(f'Expected revision {expected}; current is {self.store.source["revision"]}')
+        if expected_basis is not None:
+            from .provenance import source_basis
+            if source_basis(self.store.snapshot(),self.store.project_dir)['fingerprint']!=expected_basis:
+                from .store import RevisionConflict
+                raise RevisionConflict('Expected source/assets/implementation basis has changed')
         # A retained native scene can occupy several GB. Heavy operations wait
         # for active renders and release that scene before loading another.
-        heavy=name in ['recipe.run','model.import','export.glb','export.video','project.bundle','physics.sweep','frame.pick'] or (name=='frame.observe' and (args or {}).get('pick'))
+        if not _external and name in {'export.glb','project.bundle'}:
+            self.store.refresh()
+            self.workflow.ensure_observations(self.manager)
+        heavy=name in ['recipe.run','model.import','export.glb','project.bundle','physics.sweep','frame.pick'] or (name=='frame.observe' and (args or {}).get('pick'))
         if not _external and heavy:
             with self.manager.external_job():return self.call(name,args,_external=True)
-        args=dict(args or {});expected=args.pop('expected_revision',None)
+        expected=args.pop('expected_revision',None);expected_basis=args.pop('expected_basis',None)
         self.store.refresh()
+        if expected_basis is not None:
+            from .provenance import source_basis
+            if source_basis(self.store.snapshot(),self.store.project_dir)['fingerprint']!=expected_basis:
+                from .store import RevisionConflict
+                raise RevisionConflict('Expected source/assets/implementation basis has changed')
         if name=='scene.read' and args.get('scope','full')!='full':
             source=self.store.snapshot();scope=args['scope']
             if scope=='summary':
                 entities=[{k:e.get(k) for k in ['id','name','kind','position','rotation','scale','material','visible','parent']} for e in source['entities']]
-                return {'revision':source['revision'],'name':source['name'],'units':source['units'],'entities':entities,'materials':[{k:m.get(k) for k in ['id','name','type','roughness','metallic','clearcoat','transmission','fields']} for m in source['materials'].values()],'lights':source['lights'],'camera':source['camera'],'render':source['render'],'timeline':source['timeline']}
-            if scope in ['entities','materials','lights','camera','timeline','assets']:return {'revision':source['revision'],scope:source[scope]}
+                return {'revision':source['revision'],'name':source['name'],'units':source['units'],'entities':entities,'materials':[{k:m.get(k) for k in ['id','name','type','roughness','metallic','clearcoat','transmission','fields']} for m in source['materials'].values()],'lights':source['lights'],'camera':source['camera'],'render':source['render'],'timeline':source['timeline'],'workflow':source.get('workflow',{}),'geometry_requirements':source.get('geometry_requirements',{})}
+            if scope in ['entities','materials','lights','camera','timeline','assets','workflow','geometry_requirements']:return {'revision':source['revision'],scope:source.get(scope,{})}
             raise ValueError('Unknown scene scope')
         if name in COMMANDS:return self.store.execute(name,args,expected)
         if expected is not None and expected!=self.store.source['revision']:
             from .store import RevisionConflict
             raise RevisionConflict(f'Expected revision {expected}; current is {self.store.source["revision"]}')
+        if name=='workflow.status':return self.workflow.status()
+        if name=='workflow.check':
+            if args.get('observe',True):self.workflow.ensure_observations(self.manager)
+            return self.workflow.evaluate()
         if name=='studio.capabilities':
             from .devices import device_report
-            return {'version':'0.3.0','platform':platform.platform(),'renderer':'Mitsuba LLVM/Embree and CUDA/OptiX; LuxCore PATHCPU and OpenCL PATHOCL','devices':device_report(),'source_units':'metres Z up','geometry':'Ink pre-pixel mesh, native primitives and imported GLB/glTF/OBJ/PLY','materials':['principled','metal','glass','water','skin','hair','leaf','emissive'],'ai':'External agent through MCP stdio or CLI; no bundled language-model weights','commands':{**COMMANDS,**EXTRA_TOOLS},'render_modes':['native CPU/GPU path tracing','native final PNG and linear EXR','R2 geometry-guided temporal video reconstruction'],'picking':'Primary geometric hit in retained source revision; reflections and shadow causes require additional inspection'}
+            from . import __version__
+            return {'version':__version__,'platform':platform.platform(),'renderer':'Mitsuba LLVM/Embree and CUDA/OptiX; LuxCore PATHCPU and OpenCL PATHOCL','devices':device_report(),'source_units':'metres Z up','geometry':'Ink pre-pixel mesh, native primitives and imported GLB/glTF/OBJ/PLY','materials':['principled','metal','glass','water','skin','hair','leaf','emissive'],'ai':'External agent through MCP stdio or CLI; no bundled language-model weights','commands':{**COMMANDS,**EXTRA_TOOLS},'render_modes':['native CPU/GPU path tracing','native final PNG and linear EXR','R2 geometry-guided temporal video reconstruction'],'picking':'Primary geometric hit in retained source revision; reflections and shadow causes require additional inspection','workflow':{'automatic':['structural guard','dependency closure','geometry requirements','retained job inputs','final output checks'],'goal_profiles':['generic','asset','reference_asset'],'cps':'native scoped repair and goal contracts; creative reasoning remains in external host','ncl':'accepted delta storage, isolated branches and deterministic replay; physical outcome/model adapters not bundled','unimplemented_providers':['calibrated reference fidelity','general reconstruction inference','full CCA world-outcome adapter','full CPS execution kernel','raw radiance convergence executor','session_capture'],'completion':'render completion is separate from current goal acceptance'}}
         if name=='render.devices':
             from .devices import device_report
             return device_report(refresh=bool(args.get('refresh',False)))
@@ -64,6 +94,9 @@ class StudioService:
             logdir=folder/'runs'/new_id('run');logdir.mkdir(parents=True);stdout=logdir/'result.json';stderr=logdir/'stderr.txt'
             env=dict(os.environ);env['PYTHONPATH']=os.pathsep.join(dict.fromkeys(str(p) for p in sys.path if p))
             command=[sys.executable,'-X','utf8','-m','imaginery.recipe_worker','--project',str(self.store.project_dir),'--script',str(path),'--expected-revision',str(self.store.source['revision'] if expected is None else expected),'--cancel-path',str(cancel)]
+            if args.get('input_files') is not None:
+                inputs=logdir/'declared-inputs.json';atomic_json(inputs,args['input_files'])
+                command+=['--inputs-json',str(inputs)]
             started=time.monotonic();cancelled=False
             with stdout.open('w') as out,stderr.open('w') as err:
                 child=subprocess.Popen(command,stdout=out,stderr=err,env=env,**process_group_options())
@@ -84,16 +117,19 @@ class StudioService:
             validate_source(self.store.source)
             return {'ok':True,'revision':self.store.source['revision'],'entities':len(self.store.source['entities']),'materials':len(self.store.source['materials']),'lights':len(self.store.source['lights']),'source_hash':digest(self.store.source)}
         if name=='render.start':
-            jid=self.manager.submit(self.store.snapshot(),self.store.project_dir,args.get('settings',{}))
+            jid=self.manager.submit(self.store.snapshot(),self.store.project_dir,args.get('settings',{}),detached=not args.get('wait',False))
             if args.get('wait',False):return self.manager.wait(jid,timeout=args.get('timeout',7200))
             return self.manager.status(jid)
         if name=='render.cancel':return self.manager.cancel(args['job_id'])
+        if name=='render.resume':
+            jid=self.manager.resume(args['job_id'],detached=not args.get('wait',False))
+            return self.manager.wait(jid,timeout=args.get('timeout',7200)) if args.get('wait',False) else self.manager.status(jid)
         if name=='render.status':return self.job(args['job_id'])
         if name=='render.list':return self.list_jobs()
         if name in ['frame.observe','frame.pick']:
             job=self.job(args.get('job_id','latest'));out=Path(job['output_dir'])
             meta=json.loads((out/'frame.json').read_text(encoding='utf-8'));compiled=json.loads((out/'snapshot.json').read_text(encoding='utf-8'))
-            result={'job_id':job['id'],'revision':meta['revision'],'current_revision':self.store.source['revision'],'is_current':meta['revision']==self.store.source['revision'],'dimensions':meta['dimensions'],'camera':meta['camera'],'image_path':str(out/'frame.png'),'source_hash':compiled.get('source_hash'),'hit_semantics':'primary camera ray, not reflected object or shadow-light attribution'}
+            result={'job_id':job['id'],'revision':meta['revision'],'current_revision':self.store.source['revision'],'is_current':job.get('is_current',False),'input_basis':job.get('input_basis'),'dimensions':meta['dimensions'],'camera':meta['camera'],'image_path':str(out/'frame.png'),'source_hash':compiled.get('source_hash'),'hit_semantics':'primary camera ray, not reflected object or shadow-light attribution'}
             if name=='frame.pick' or args.get('pick',False):
                 from .query_worker import run_native_query
                 x=args.get('x',meta['width']/2);y=args.get('y',meta['height']/2)
@@ -117,26 +153,63 @@ class StudioService:
             return self.store.execute('source.merge',{'entities':imported['entities'],'materials':imported['materials'],'assets':imported.get('assets',[]),'metadata':imported.get('metadata',{})},expected)
         if name=='mesh.create':
             import numpy as np,trimesh
-            eid=args.get('id',new_id('mesh'));vertices=np.asarray(args['vertices'],dtype=float);faces=np.asarray(args['faces'],dtype=int)
-            if vertices.ndim!=2 or vertices.shape[1]!=3 or faces.ndim!=2 or faces.shape[1]!=3:raise ValueError('Mesh requires Nx3 vertices and Mx3 triangle indices')
-            if not np.isfinite(vertices).all() or faces.min()<0 or faces.max()>=len(vertices):raise ValueError('Invalid vertex or triangle index')
+            from .meshes import validate_mesh_arrays
+            eid=args.get('id',new_id('mesh'))
+            checked=validate_mesh_arrays(args['vertices'],args['faces'],args.get('normals'),args.get('uv'))
+            vertices,faces,normals,uv=[checked[k] for k in ('vertices','faces','normals','uv')]
             mesh=trimesh.Trimesh(vertices,faces,process=False)
-            if args.get('normals') is not None:mesh.vertex_normals=np.asarray(args['normals'])
-            if args.get('uv') is not None:mesh.visual=trimesh.visual.texture.TextureVisuals(uv=np.asarray(args['uv']))
+            if normals is not None:mesh.vertex_normals=normals
+            if uv is not None:mesh.visual=trimesh.visual.texture.TextureVisuals(uv=uv)
             path=self.store.project_dir/'geometry'/(eid+'-'+digest(args)[:12]+'.ply');path.write_bytes(trimesh.exchange.ply.export_ply(mesh,include_attributes=True))
             entity={'id':eid,'name':args.get('name',eid),'kind':'mesh','material':args.get('material','default'),'geometry':{'path':str(path.relative_to(self.store.project_dir)),'format':'ply'},'position':args.get('position',[0,0,0]),'rotation':args.get('rotation',[0,0,0]),'scale':args.get('scale',[1,1,1]),'params':{'source_mesh':{'vertices':args['vertices'],'faces':args['faces'],'uv':args.get('uv'),'normals':args.get('normals')}}}
             return self.store.execute('entity.add',{'entity':entity},expected)
         if name=='export.glb':
             from .snapshot import prepare_snapshot
             from .assets import export_glb
-            compiled=prepare_snapshot(self.store.snapshot(),self.store.project_dir)
-            path=Path(args.get('path',self.store.project_dir/'exports'/'scene.glb'));path.parent.mkdir(parents=True,exist_ok=True)
-            result=export_glb(compiled,self.store.project_dir,path)
-            return {'path':str(path),'revision':compiled['revision'],'result':result}
-        if name=='project.bundle':return bundle_project(self.store,Path(args.get('path',self.store.project_dir.parent/(self.store.project_dir.name+'.imaginery.zip'))))
+            from .provenance import freeze_source,verify_retained
+            run_id=uuid.uuid4().hex[:12]
+            retained_root=self.store.project_dir/'history'/'workflow'/'exports'/run_id
+            authored=freeze_source(self.store.snapshot(),self.store.project_dir,retained_root/'authored')
+            input_basis=authored['basis'];source=authored['source']
+            mode=args.get('export_mode')
+            bindings=source.get('timeline',{}).get('clips',[])
+            if mode is None and any((not b.get('enabled',True)) or b.get('start',0)!=0 or b.get('speed',1)!=1 or b.get('clip',0)!=0 for b in bindings):
+                mode='animated'
+            sample_time=args.get('time',source.get('timeline',{}).get('time',0)) if mode=='static_snapshot' else None
+            compiled=prepare_snapshot(source,self.store.project_dir,time=sample_time)
+            # Relocate authored and compiled states together so animation
+            # bindings and preserved import records retain one path identity.
+            captured=freeze_source({'authored':source,'compiled':compiled},self.store.project_dir,retained_root/'consumer')
+            source=captured['source']['authored'];compiled=captured['source']['compiled']
+            verify_retained(authored['manifest_path']);verify_retained(captured['manifest_path'])
+            path=Path(args.get('path',self.store.project_dir/'exports'/'scene.glb')).resolve();path.parent.mkdir(parents=True,exist_ok=True)
+            candidate=path.parent/'candidates'/(path.stem+'-'+run_id+path.suffix);candidate.parent.mkdir(parents=True,exist_ok=True)
+            result=export_glb(compiled,self.store.project_dir,candidate,export_mode=mode,source_snapshot=source,
+                              require_material_fidelity=bool(args.get('require_material_fidelity',False)))
+            from .assets import _read_gltf
+            document,buffers,images=_read_gltf(candidate)
+            verify_retained(authored['manifest_path']);verify_retained(captured['manifest_path'])
+            receipt=self.workflow.finalize(candidate,'glb',observed_validation={'consumer':'glTF binary decode','meshes':len(document.get('meshes',[])),'buffers':len(buffers),'images':len(images),'export_report':result,'retained_source_manifest':authored['manifest_path'],'retained_compiled_manifest':captured['manifest_path']},input_basis=input_basis,publish_to=path)
+            actual_path=receipt['path']
+            result['path']=actual_path
+            actual_sidecar=Path(actual_path).with_suffix('.export.json')
+            atomic_json(actual_sidecar,result)
+            candidate_sidecar=candidate.with_suffix('.export.json')
+            if candidate_sidecar!=actual_sidecar:candidate_sidecar.unlink(missing_ok=True)
+            return {'path':actual_path,'requested_path':str(path),'revision':compiled['revision'],'result':result,'status':receipt['status'],'acceptance':receipt['acceptance'],'receipt_path':actual_path+'.receipt.json'}
+        if name=='project.bundle':
+            from .provenance import source_basis
+            input_basis=source_basis(self.store.snapshot(),self.store.project_dir)
+            path=Path(args.get('path',self.store.project_dir.parent/(self.store.project_dir.name+'.imaginery.zip'))).resolve()
+            candidate=path.parent/'candidates'/(path.stem+'-'+uuid.uuid4().hex[:12]+path.suffix)
+            result=bundle_project(self.store,candidate,expected_basis=input_basis)
+            receipt=self.workflow.finalize(result['path'],'project',observed_validation={'consumer':'ZIP closure and CRC','files':result.get('files')},input_basis=input_basis,publish_to=path)
+            return {**result,'path':receipt['path'],'requested_path':str(path),'status':receipt['status'],'acceptance':receipt['acceptance']}
         if name=='export.video':
-            from .video import export_video
-            return export_video(self.store.snapshot(),self.store.project_dir,args.get('path'),args.get('settings'),args.get('cancel_path'))
+            jid=self.manager.submit_export(self.store.snapshot(),self.store.project_dir,args.get('path'),args.get('settings'),detached=not args.get('wait',True),cancel_path=args.get('cancel_path'))
+            job=self.manager.wait(jid,timeout=args.get('timeout',7200)) if args.get('wait',True) else self.manager.status(jid)
+            if args.get('wait',True):job={**job.get('result',{}),**job}
+            return job
         if name=='physics.sweep':
             from .physics import CollisionWorld
             from .snapshot import prepare_snapshot
@@ -146,94 +219,21 @@ class StudioService:
 
     def job(self,jid):
         if jid=='latest':
-            jobs=[j for j in self.list_jobs() if j.get('status') in ['completed','completed_stale']]
+            jobs=[j for j in self.list_jobs() if j.get('kind','render')=='render' and j.get('status') in ['completed','completed_stale'] and (Path(j['output_dir'])/'frame.json').is_file()]
             if not jobs:raise ValueError('No completed render in this project')
             return max(jobs,key=lambda j:j.get('finished_at') or 0)
-        if jid in self.manager.jobs:
-            job=self.manager.status(jid)
-            if job['project_dir']!=str(self.store.project_dir):raise ValueError('Render job belongs to another project')
-            return job
-        path=self.store.project_dir/'renders'/jid/'job.json'
-        job=json.loads(path.read_text(encoding='utf-8'));job['output_dir']=str(path.parent);job['project_dir']=str(self.store.project_dir);return job
+        job=self.manager.status(jid,self.store.project_dir)
+        if Path(job['project_dir']).resolve()!=self.store.project_dir.resolve():raise ValueError('Render job belongs to another project')
+        return job
 
     def list_jobs(self):
-        jobs={}
-        for path in (self.store.project_dir/'renders').glob('*/job.json'):
-            try:
-                job=json.loads(path.read_text(encoding='utf-8'));job['output_dir']=str(path.parent);job['project_dir']=str(self.store.project_dir);jobs[job['id']]=job
-            except (ValueError,OSError):continue
-        jobs.update({j['id']:j for j in self.manager.list_jobs() if j['project_dir']==str(self.store.project_dir)})
-        return sorted(jobs.values(),key=lambda j:j.get('created_at',0))
+        return self.manager.list_jobs(self.store.project_dir)
 
-def bundle_project(store,output_path):
-    """Collect referenced source files and normalize paths into one project ZIP."""
-    from urllib.parse import unquote,urlparse
-    store.execute('project.save');source=store.snapshot();root=store.project_dir;files={};rewritten_json={};asset_root=Path(__file__).resolve().parents[2]/'assets'
-    # A retained original.gltf is a byte-provenance archive; only the adjacent
-    # canonical source_path has normalized, bundled dependency URIs. Identify
-    # this role from metadata, never from a coincidental filename.
-    archived_sources=set()
-    for path in (root/'assets'/'imports').rglob('import.json'):
-        metadata=json.loads(path.read_text(encoding='utf-8')).get('metadata',{})
-        if metadata.get('original_path'):archived_sources.add((root/metadata['original_path']).resolve())
-    def collect(p):
-        p=p.resolve()
-        if not p.is_file():raise FileNotFoundError('Missing project dependency: '+str(p))
-        try:rel=p.relative_to(root).as_posix()
-        except ValueError:
-            try:rel='assets/'+p.relative_to(asset_root).as_posix()
-            except ValueError:rel='assets/external/'+hashlib.sha256(str(p.parent).encode()).hexdigest()[:12]+'/'+p.name
-        if rel in files:return rel
-        files[rel]=p
-        # Keep glTF/OBJ source dependencies next to their source file.
-        if p.suffix.lower()=='.gltf' and p not in archived_sources:
-            document=json.loads(p.read_text(encoding='utf-8'))
-            for item in document.get('buffers',[])+document.get('images',[]):
-                uri=item.get('uri','')
-                if uri and not uri.startswith('data:'):
-                    parsed=urlparse(uri)
-                    if parsed.scheme or parsed.netloc:raise ValueError('Project source dependencies must be local: '+uri)
-                    collect(p.parent/unquote(uri))
-        if p.suffix.lower()=='.json' and p.is_relative_to(root):
-            document=json.loads(p.read_text(encoding='utf-8'))
-            if p.name=='import.json' and document.get('metadata',{}).get('source_path'):
-                metadata=document['metadata']
-                for asset in document.get('assets',[]):collect(root/asset['path'])
-                for key in ['source_path','original_path']:
-                    if metadata.get(key):collect(root/metadata[key])
-            # Import records and field manifests use the same project-relative
-            # paths as project.json. Recurse and rewrite their dependencies too.
-            rewritten_json[rel]=rewrite(document)
-        if p.suffix.lower() in ['.obj','.mtl']:
-            for line in p.read_text(errors='replace').splitlines():
-                fields=line.split()
-                if fields and fields[0] in ['mtllib','map_Kd','map_Ks','map_Bump','bump','norm'] and len(fields)>1:
-                    target=p.parent/fields[-1]
-                    if target.is_file():collect(target)
-        return rel
-    def rewrite(value):
-        if isinstance(value,dict):return {k:rewrite(v) for k,v in value.items()}
-        if isinstance(value,list):return [rewrite(v) for v in value]
-        if isinstance(value,str) and len(value)<4096 and not value.startswith(('https://','http://','data:')):
-            try:
-                p=Path(value);p=p if p.is_absolute() else root/p
-                exists=p.is_file()
-            except (OSError,ValueError):return value
-            # Fail if an existing source declares a missing dependency. Do not
-            # turn errors from collect() into an apparently valid partial ZIP.
-            if exists:return collect(p)
-        return value
-    portable=rewrite(source);history=rewrite({'undo':store.history,'redo':store.redo_stack})
-    for path in (root/'recipes').rglob('*.py'):collect(path)
-    output_path=Path(output_path).resolve();output_path.parent.mkdir(parents=True,exist_ok=True)
-    with zipfile.ZipFile(output_path,'w',zipfile.ZIP_DEFLATED,compresslevel=4) as z:
-        z.writestr('project.json',json.dumps(portable,ensure_ascii=False,indent=2))
-        z.writestr('history/undo.json',json.dumps(history,ensure_ascii=False,indent=2))
-        for name,path in files.items():
-            if name in rewritten_json:z.writestr(name,json.dumps(rewritten_json[name],ensure_ascii=False,indent=2))
-            else:z.write(path,name)
-        z.writestr('README.txt','Open this folder with Imaginery Studio. Editable source, metres, Z up.\n')
-    return {'path':str(output_path),'revision':source['revision'],'files':len(files)+3,'bytes':output_path.stat().st_size,'sha256':hashlib.sha256(output_path.read_bytes()).hexdigest()}
+def bundle_project(store,output_path,expected_basis=None):
+    """Shared portable producer; retained as the public import for old callers."""
+    from .portability import bundle_project as produce_bundle
+    return produce_bundle(store,output_path,expected_basis=expected_basis)
+
 
 def tool_definitions():
     vec={'type':'array','items':{'type':'number'},'minItems':3,'maxItems':3}
@@ -242,9 +242,16 @@ def tool_definitions():
     settings={'type':'object','properties':{'backend':{'enum':['auto','mitsuba','luxcore']},'device':{'type':'string','pattern':'^(auto|cpu|gpu|cuda(:[0-9]+)?|opencl(:[0-9]+)?)$'},'width':{'type':'integer','minimum':1,'maximum':16384},'height':{'type':'integer','minimum':1,'maximum':16384},'spp':{'type':'integer','minimum':1},'max_depth':{'type':'integer'},'denoise':{'type':'boolean'},'integrator':{'enum':['path','volpath']},'batch_spp':{'type':'integer','minimum':1},'tile_size':{'type':'integer','minimum':1}},'additionalProperties':True}
     settings['properties'].update(reconstruction={'enum':['r2','oidn','off']},warmup_frames={'type':'integer','minimum':0,'maximum':32},temporal_samples={'type':'integer','minimum':2,'maximum':32},r2={'type':'object'},resume={'type':'boolean'})
     schemas={
-     'scene.read':({'scope':{'enum':['summary','full','entities','materials','lights','camera','timeline','assets'],'default':'summary'}},[]),
+     'scene.read':({'scope':{'enum':['summary','full','entities','materials','lights','camera','timeline','assets','workflow','geometry_requirements'],'default':'summary'}},[]),
+     'workflow.configure':({'goal':obj,'criteria':{'type':'array','items':obj},'cps':obj,'new_goal':{'type':'boolean','default':False}},[]),
+     'workflow.check':({'observe':{'type':'boolean','default':True}},[]),'workflow.status':({},[]),
+     'repair.begin':({'contract':{'type':'object','properties':{'allowed_targets':obj,'protected_targets':{'type':'array','items':id},'reason':{'type':'string'}},'required':['allowed_targets'],'additionalProperties':True}},['contract']),
+     'repair.end':({'reason':{'type':'string'}},[]),
+     'ncl.commit':({'event_id':id,'branch':id,'kind':{'enum':['authored_canon','subjective']},'delta':obj,'actor_id':id,'stimulus_refs':{'type':'array','items':id},'expected_version':{'type':'integer','minimum':0}},['event_id','delta','expected_version']),
+     'ncl.branch':({'name':id,'parent':id,'expected_version':{'type':'integer','minimum':0},'activate':{'type':'boolean','default':True}},['name','expected_version']),
+     'ncl.replay':({'branch':id},[]),
      'source.replace':({'source':obj,'script':id},['source']),
-     'recipe.run':({'path':id,'code':{'type':'string'},'timeout':number,'cancel_path':id},[]),
+     'recipe.run':({'path':id,'code':{'type':'string'},'input_files':{'type':'object','additionalProperties':{'type':'string'}},'timeout':number,'cancel_path':id},[]),
      'source.merge':({'entities':{'type':'array','items':entity},'materials':obj,'assets':{'type':'array','items':obj}},['entities','materials']),
      'entity.add':({'entity':entity},['entity']),
      'entity.update':({'id':id,'patch':entity},['id','patch']),
@@ -262,18 +269,22 @@ def tool_definitions():
      'annotation.add':({'text':{'type':'string'},'job_id':id,'roi':{'type':'array','items':number,'minItems':4,'maxItems':4}},['text']),
      'render.start':({'settings':settings,'wait':{'type':'boolean','default':False},'timeout':number},[]),
      'render.status':({'job_id':id},['job_id']),'render.cancel':({'job_id':id},['job_id']),
+     'render.resume':({'job_id':id,'wait':{'type':'boolean','default':False},'timeout':number},['job_id']),
      'render.devices':({'refresh':{'type':'boolean','default':False}},[]),
      'frame.observe':({'job_id':{'type':'string','default':'latest'},'roi':{'type':'array','items':{'type':'integer'},'minItems':4,'maxItems':4,'description':'x,y,width,height in native presented pixels'},'pick':{'type':'boolean'},'x':number,'y':number},[]),
      'frame.pick':({'job_id':{'type':'string','default':'latest'},'x':number,'y':number},['x','y']),
      'model.import':({'path':id,'asset_id':id,'material_overrides':obj,'import_options':obj},['path']),
      'mesh.create':({'id':id,'name':id,'vertices':{'type':'array','items':vec},'faces':{'type':'array','items':{'type':'array','items':{'type':'integer'},'minItems':3,'maxItems':3}},'uv':{'type':'array','items':{'type':'array','items':number,'minItems':2,'maxItems':2}},'normals':{'type':'array','items':vec},'material':id,'position':vec,'rotation':vec,'scale':vec},['vertices','faces']),
-     'export.glb':({'path':id},[]),'project.bundle':({'path':id},[]),'export.video':({'path':id,'settings':settings,'cancel_path':id},[]),
+     'export.glb':({'path':id,'export_mode':{'enum':['source','animated','static_snapshot']},'time':number,'require_material_fidelity':{'type':'boolean','default':False}},[]),'project.bundle':({'path':id},[]),'export.video':({'path':id,'settings':settings,'cancel_path':id,'wait':{'type':'boolean','default':True},'timeout':number},[]),
      'physics.sweep':({'start':vec,'end':vec,'radius':number,'height':number,'max_step':number},['start','end'])}
     definitions=[]
     for name,description in {**COMMANDS,**EXTRA_TOOLS}.items():
         props,required=schemas.get(name,({},[]));props=dict(props)
         if name in COMMANDS and name not in ['scene.read','project.save']:props['expected_revision']={'type':'integer','minimum':0,'description':'Reject a stale edit instead of silently editing another revision'}
-        definitions.append({'name':name.replace('.','_'),'description':description,'inputSchema':{'type':'object','properties':props,'required':required,'additionalProperties':True},'annotations':{'readOnlyHint':name in ['scene.read','scene.validate','studio.capabilities','render.devices','render.status','render.list','frame.observe','frame.pick'],'destructiveHint':name in ['entity.remove','source.replace'],'idempotentHint':False,'openWorldHint':name=='recipe.run'}})
+        if name in {'recipe.run','export.glb','project.bundle','export.video','render.start'}:
+            props['expected_revision']={'type':'integer','minimum':0}
+            props['expected_basis']={'type':'string','description':'Source/assets/implementation fingerprint captured when the command was queued'}
+        definitions.append({'name':name.replace('.','_'),'description':description,'inputSchema':{'type':'object','properties':props,'required':required,'additionalProperties':True},'annotations':{'readOnlyHint':name in ['scene.read','scene.validate','studio.capabilities','render.devices','render.status','render.list','frame.observe','frame.pick','workflow.status','ncl.replay'],'destructiveHint':name in ['entity.remove','source.replace'],'idempotentHint':False,'openWorldHint':name=='recipe.run'}})
     return definitions
 
 def serve_mcp(service,instream=None,outstream=None):
@@ -286,8 +297,9 @@ def serve_mcp(service,instream=None,outstream=None):
         try:
             message=json.loads(line);method=message.get('method');params=message.get('params',{});rid=message.get('id');result={}
             if method=='initialize':
+                from . import __version__
                 version=params.get('protocolVersion','2025-06-18');version=version if version in ['2024-11-05','2025-03-26','2025-06-18'] else '2025-06-18'
-                result={'protocolVersion':version,'capabilities':{'tools':{'listChanged':False}},'serverInfo':{'name':'imaginery-studio','version':'0.3.0'},'instructions':'Read scene source, edit with expected_revision, render, observe retained frame and inspect crop/pick. Pixels report actual native renders with recorded backend and device. Reflections/shadows are not treated as unique primary hits. Use source schema in docs/AGENT_API.md.'};initialized=True
+                result={'protocolVersion':version,'capabilities':{'tools':{'listChanged':False}},'serverInfo':{'name':'imaginery-studio','version':__version__},'instructions':'Read the source and preserve the user goal with workflow_configure. Edit with expected_revision, use repair_begin for a scoped repair, render and observe retained native frames. Required structure, dependency and geometry checks run on ordinary final export; configured view coverage runs automatically. workflow_status separates job completion from goal acceptance and reports unresolved providers. Use ncl_commit only for authored canon or subjective accepted deltas; physical outcomes need a world adapter. Reflections and shadows are not unique primary hits. See docs/AGENT_API.md.'};initialized=True
             elif method=='notifications/initialized':ready=True;continue
             elif method=='ping':result={}
             elif not initialized or not ready:raise ValueError('Complete initialize and notifications/initialized first')

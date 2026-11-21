@@ -1,0 +1,187 @@
+{
+  "status": "passed",
+  "checks": {
+    "video_output_default_4k_256_for_new_and_legacy_projects": true,
+    "inspector_undo_redo": true,
+    "external_source_refresh": true,
+    "timeline_interpolation_and_nonmutating_playback": true,
+    "material_camera_and_json_commands": true,
+    "native_render_png_exr": true,
+    "relocated_job_image_preferred_over_existing_original_metadata_path": true,
+    "immutable_frame_pixel_pick_after_source_camera_change": true,
+    "pixel_pick_runs_in_separate_process_after_releasing_idle_renderer": true,
+    "walk_capsule_blocks_actual_mesh": true,
+    "fly_keyboard_and_focus": true,
+    "video_preset_persists_independently_of_image_and_render_settings": true,
+    "export_queued_without_cancelling_active_render": true,
+    "idle_native_worker_released_before_export": true,
+    "video_ui_action_uses_explicit_saved_video_preset": true,
+    "glb_project_zip_and_two_frame_native_mp4": true,
+    "running_render_cancelled_by_ui": true,
+    "reference_separation": true,
+    "native_worker_reuse_and_respawn_after_cancel": true,
+    "save_reopen_source_identity": true,
+    "reopened_retained_frame_and_job_history": true,
+    "window_close_stops_cached_native_process": true
+  },
+  "project_dir": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/ui-qualified/qtest-141457065080",
+  "screenshot": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/ui-qualified/studio-qtest.png",
+  "render_jobs": [
+    "render_ab6b50d72a48",
+    "render_4dbb112cb1f6",
+    "render_b75c7c772b32",
+    "render_fb37abb0d134"
+  ],
+  "cancelled_render_job": "render_04e3ef331b53",
+  "exports": {
+    "export.glb": {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/ui-qualified/qtest-141457065080/exports/test.glb",
+      "bytes": 1847528,
+      "job": "export_eb261d9de8a0"
+    },
+    "project.bundle": {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/ui-qualified/qtest-141457065080/exports/test.zip",
+      "bytes": 8130,
+      "job": "export_2598541c1edb"
+    },
+    "export.video": {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/ui-qualified/qtest-141457065080/exports/test.mp4",
+      "bytes": 3486,
+      "job": "export_c5856253fcb3"
+    }
+  },
+  "retained_pick": {
+    "hit": true,
+    "revision": 10,
+    "camera": {
+      "position": [
+        0.0,
+        -3.0,
+        1.2
+      ],
+      "target": [
+        0.35,
+        0.0,
+        0.5
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "fov": 42.0,
+      "near_clip": 0.02,
+      "far_clip": 1000,
+      "aperture_radius": 0.0,
+      "focus_distance": 10.0,
+      "exposure": 0.0,
+      "profile": "neutral",
+      "distortion": 0.0,
+      "chromatic_aberration": 0.0,
+      "grain": 0.0,
+      "shutter": 0.0,
+      "vignette": 0.0,
+      "contrast": 1.0
+    },
+    "pixel": [
+      160.0,
+      90.0
+    ],
+    "image_size": [
+      320,
+      180
+    ],
+    "ray_uv": [
+      0.5015625,
+      0.5027777777777778
+    ],
+    "selection_model": "first native geometric surface on the central-aperture camera ray, green lens channel; no alpha or transmission traversal",
+    "material_bitmaps_loaded": false,
+    "entity_id": "subject",
+    "part_id": null,
+    "material_id": "subject",
+    "source_path": null,
+    "native_type": "sphere",
+    "native_id": "[\"subject\",null]",
+    "primitive_id": 0,
+    "position": [
+      0.29892584681510925,
+      -0.4856346845626831,
+      0.6074721813201904
+    ],
+    "normal": [
+      -0.10214831680059433,
+      -0.9712696075439453,
+      0.21494440734386444
+    ],
+    "uv": [
+      0.7333229780197144,
+      0.4310428500175476
+    ],
+    "distance": 2.580476760864258,
+    "job_id": "render_ab6b50d72a48",
+    "project_dir": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/evidence/ui-qualified/qtest-141457065080",
+    "project_id": "project_18215b20164c"
+  },
+  "walk": {
+    "revision": 13,
+    "blocked": true,
+    "hits": [
+      {
+        "entity_id": "walk_blocker",
+        "part_id": null
+      }
+    ],
+    "collider_coverage": {
+      "complete": true,
+      "entries": [
+        {
+          "entity_id": "ground",
+          "part_id": null,
+          "status": "covered",
+          "scope": "native_planar_surface",
+          "triangles": 2
+        },
+        {
+          "entity_id": "subject",
+          "part_id": null,
+          "status": "covered",
+          "scope": "tessellated_analytic_surface",
+          "triangles": 65024
+        },
+        {
+          "entity_id": "backdrop",
+          "part_id": null,
+          "status": "covered",
+          "scope": "native_planar_surface",
+          "triangles": 12
+        },
+        {
+          "entity_id": "walk_blocker",
+          "part_id": null,
+          "status": "covered",
+          "scope": "native_planar_surface",
+          "triangles": 12
+        }
+      ],
+      "unsupported_entity_ids": [],
+      "method": "active geometry parts; triangle-surface BVH; analytic curves unsupported"
+    },
+    "position": [
+      0.0,
+      -1.77,
+      0.002
+    ],
+    "requested_position": [
+      0.0,
+      -1.6300000000000001,
+      0.002
+    ],
+    "distance": 0.08000000000000007,
+    "steps": 6,
+    "max_step_m": 0.02,
+    "method": "FCL triangle-mesh capsule discrete sweep"
+  },
+  "qt_platform": "offscreen",
+  "note": "UI and integration evidence. The small regression fixture is not evidence of final photoreal scene quality."
+}

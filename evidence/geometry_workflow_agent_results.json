@@ -1,0 +1,72 @@
+{
+  "scope": "geometry, shared field bindings/cache, collision coverage, project workflow and accepted narrative adapter",
+  "baseline_commit": "a061dc40401ae7821f1b6d064e914cd522fc291b",
+  "implemented_files": [
+    "app/imaginery/geometry.py",
+    "app/imaginery/meshes.py",
+    "app/imaginery/fields.py",
+    "app/imaginery/bindings.py",
+    "app/imaginery/snapshot.py",
+    "app/imaginery/physics.py",
+    "app/imaginery/store.py",
+    "app/imaginery/workflow.py",
+    "app/imaginery/narrative.py"
+  ],
+  "test_files": [
+    "tests/test_geometry_upgrade.py",
+    "tests/test_workflow_upgrade.py",
+    "tests/test_narrative_upgrade.py"
+  ],
+  "validation_runs": [
+    {
+      "command": "pytest -q tests/test_geometry_upgrade.py tests/test_geometry.py tests/test_physics.py tests/test_bindings.py",
+      "passed": 33,
+      "seconds": 17.44,
+      "scope_note": "Geometry/field baseline plus new regression run before the later opaque-format and cube-UV review fixes."
+    },
+    {
+      "command": "pytest -q tests/test_narrative_upgrade.py tests/test_workflow_upgrade.py tests/test_store.py tests/test_geometry_upgrade.py -k 'not native_asset and not native_camera and not native_video'",
+      "passed": 42,
+      "deselected": 3,
+      "seconds": 5.49,
+      "scope_note": "Includes opaque native-format preservation. Later added unsupported criterion-parameter regression is covered by next run."
+    },
+    {
+      "command": "pytest -q tests/test_workflow_upgrade.py tests/test_narrative_upgrade.py -k 'not native_asset and not native_camera and not native_video'",
+      "passed": 19,
+      "deselected": 3,
+      "seconds": 0.32,
+      "scope_note": "Includes unsupported criterion parameters returning UNKNOWN."
+    },
+    {
+      "command": "pytest -q tests/test_workflow_upgrade.py -k 'native_asset or native_camera or native_video'",
+      "passed": 3,
+      "deselected": 9,
+      "seconds": 5.95,
+      "scope_note": "Executed after the coordinated source freeze with actual native render workers, native export, FCL/compiled inputs and FFmpeg decoding."
+    }
+  ],
+  "counts_note": "Runs overlap and must not be added together. Root integrated-suite results supersede these bounded verification counts.",
+  "native_witnesses": [
+    "Original surfaceNets two-sphere fixture rejected before manifest publication: radius 0.15 m, centers ±0.105 m in X/Y, sampling 0.09 m, exactly four nonmanifold edges.",
+    "Actual FCL contact: 0.002 m gap fails a 0.0005 m threshold; 0.0002 m gap passes.",
+    "Native asset-profile workflow produced seven declared views for a missing-neck candidate, preserved existing publication, then produced seven updated views after neck creation and published the accepted GLB.",
+    "Optional unknown likeness and optional failed ornament criteria remained visible without blocking satisfied required criteria.",
+    "Two native camera views at each of two timeline times proved observer camera overrides animated camera tracks; pose change forced new evidence.",
+    "Modifying a retained input copy invalidated previously accepted workflow status.",
+    "Native two-frame video used two shutter strata per frame, including -0.025 s and +0.025 s at source start; built-in decoder confirmed timing and source-frame comparison.",
+    "Temporal acceptance was bound to the current candidate SHA, not another video receipt. Mutating encoded bytes made status pending and reevaluation incomplete."
+  ],
+  "limits": [
+    "SDF validation rejects invalid Studio worker output; the standalone vendor fromSdf implementation was not rewritten.",
+    "Topology checks cover exact welded edges, winding, connected components and vertex fans. Self-intersection is not evaluated.",
+    "Simplification is not implemented in the active Ink recipe route. Unsupported simplification requests fail explicitly; triangle budgets are measured.",
+    "Shared geometric field binding currently supports wall/front peel only, with one canonical chart and no double application to tangent normals.",
+    "Native serialized/hair/curve payloads retain renderer ownership. Unsupported topology/collision measurement is UNKNOWN, not a preview rejection.",
+    "Collision is triangle-surface BVH and a bounded discrete capsule sweep; curves remain explicitly unsupported.",
+    "Native view receipts prove retained camera/state coverage, not identity likeness or complete visible-surface quality.",
+    "Encoded video provider proves decode/timing/source-frame integrity, not flicker or motion quality. Session recording has no registered provider and remains UNKNOWN.",
+    "Narrative adapter stores authored and subjective accepted deltas, validates project/version/hashchain and replays with zero model calls. It does not infer physical outcomes or claim the full external NCL/CPS product is implemented."
+  ],
+  "git_publication": "No commit or push performed by this agent."
+}

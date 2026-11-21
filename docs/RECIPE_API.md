@@ -43,3 +43,13 @@ scene.track(target, property, values) thêm track keyframe từ các cặp thờ
 ## Tương tác sâu
 
 scene.source là dict nguồn đầy đủ có entities, materials, lights, camera, environment, timeline. Source phải qua validate trước commit. Sửa một source có revision cũ bị từ chối để không ghi đè thay đổi mới từ UI hoặc agent khác.
+
+## Dữ liệu của recipe từ v0.4.0
+
+recipe_run nhận input_files là mapping tên sang đường dẫn. File recipe có thể khai INPUT_FILES ở cấp module bằng literal mapping, với đường dẫn tương đối theo thư mục script. Trong build(scene), scene.input_path(tên) trả đường dẫn dữ liệu đã được giữ cho lượt chạy.
+
+Runner giữ script, byte input khai báo và output theo nội dung. Một lần chạy sau ghi lại cùng tên mesh không làm đổi dữ liệu đã gắn với revision trước. Record recipe chứa input_files cùng SHA-256 và phạm vi dependency để bundle có thể chuyển máy và chạy lại từ input đã giữ.
+
+Runner từ chối commit khi quan sát được Python đọc file ngoài closure đã khai báo. Các đường đọc trong thư viện native, mạng và môi trường chưa được xác minh; cơ chế lưu input không phải sandbox hoặc chứng minh hermetic cho mọi code Python. Recipe tạo hình procedural không cần catalog tài nguyên có thể chạy khi chưa có manifest library; recipe gọi asset catalog vẫn cần tài nguyên tương ứng.
+
+Nếu project đang có active repair, source đề xuất từ recipe chịu cùng phép kiểm target và field như sửa từ UI/MCP. Mục tiêu và tiêu chí của project không được thay ngầm qua source.replace.

@@ -49,6 +49,49 @@ def validate_source(source):
             seen.add(parent);parent=entities[parent].get('parent')
     light_ids=[l['id'] for l in source.get('lights',[])]
     if len(light_ids)!=len(set(light_ids)):raise ValueError('Duplicate light ID')
+    if set(ids)&set(light_ids):raise ValueError('Entity and light IDs share one target namespace')
+    if (set(ids)|set(light_ids))&{'camera','environment','timeline'} or any(str(x).startswith('material:') for x in ids+light_ids):raise ValueError('Object ID collides with a reserved source target')
+    for mid,material in source['materials'].items():
+        if material.get('id',mid)!=mid:raise ValueError('Material dictionary key differs from its stable ID')
+    targets={**entities,**{l['id']:l for l in source.get('lights',[])},
+             'camera':source.get('camera',{}),'environment':source.get('environment',{})}
+    authored_time=source.get('timeline',{}).get('time',0)
+    if isinstance(authored_time,bool) or not isinstance(authored_time,(float,int)) or not math.isfinite(authored_time) or authored_time<0:raise ValueError('Authored timeline time must be finite and nonnegative')
+    track_keys=set()
+    for track in source.get('timeline',{}).get('tracks',[]):
+        if track.get('target') not in targets:raise ValueError('Timeline target does not exist: '+str(track.get('target')))
+        interpolation=track.get('interpolation','linear')
+        if not isinstance(interpolation,str) or interpolation.lower() not in {'linear','step'}:raise ValueError('Unsupported timeline interpolation')
+        identity=(track['target'],track.get('property'))
+        if identity in track_keys:raise ValueError('Duplicate timeline target/property track')
+        track_keys.add(identity)
+        obj=targets[track['target']]
+        for part in track.get('property','').split('.'):
+            if not part or not isinstance(obj,dict) or part not in obj:raise ValueError('Timeline property does not exist: '+str(track.get('property')))
+            obj=obj[part]
+        keys=track.get('keyframes',[])
+        times=[k.get('time') for k in keys]
+        if any(isinstance(t,bool) or not isinstance(t,(float,int)) or not math.isfinite(t) or t<0 for t in times) or len(times)!=len(set(times)):
+            raise ValueError('Timeline key times must be finite, nonnegative and unique')
+        def same_shape(value,template):
+            if isinstance(template,list):return isinstance(value,list) and len(value)==len(template) and all(same_shape(a,b) for a,b in zip(value,template))
+            if isinstance(template,bool):return type(value) is bool
+            if isinstance(template,(float,int)):return not isinstance(value,bool) and isinstance(value,(float,int)) and math.isfinite(value)
+            return type(value) is type(template)
+        if any('value' not in key or not same_shape(key['value'],obj) for key in keys):raise ValueError('Timeline values must match their target property shape and type')
+        if interpolation.lower()=='linear' and any(isinstance(key['value'],(bool,str,dict)) for key in keys):raise ValueError('Non-numeric timeline values require STEP interpolation')
+    for clip in source.get('timeline',{}).get('clips',[]):
+        if any(eid not in entities for eid in clip.get('entity_ids',[])):raise ValueError('Clip references a missing entity')
+    for entity in entities.values():
+        mesh=entity.get('params',{}).get('source_mesh')
+        if mesh:
+            from .meshes import validate_mesh_arrays
+            validate_mesh_arrays(mesh['vertices'],mesh['faces'],mesh.get('normals'),mesh.get('uv'))
+    from .workflow import validate_contract
+    validate_contract(source.get('workflow',{}))
+    if source.get('workflow',{}).get('ncl'):
+        from .narrative import validate_narrative
+        validate_narrative(source['workflow']['ncl'],project_id=source['id'])
     json.dumps(source,allow_nan=False)
     return True
 
@@ -113,6 +156,8 @@ class ProjectStore:
     def _commit(self, before, action, args, changed_ids, history=True):
         from .bindings import resolve_opening_bindings
         changed_ids=list(dict.fromkeys(changed_ids+resolve_opening_bindings(self.source)))
+        from .workflow import check_repair_scope,effect_report
+        check_repair_scope(before,self.source,action)
         validate_source(self.source)
         self.source['revision']=before['revision']+1
         if history:self.history.append({'state':before,'action':action,'args':clone(args)});self.redo_stack=[]
@@ -120,22 +165,41 @@ class ProjectStore:
         with (self.project_dir/'history/journal.ndjson').open('a',encoding='utf-8') as f:
             f.write(json.dumps(entry,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n');f.flush();os.fsync(f.fileno())
         self.save()
-        event={'ok':True,'revision':self.source['revision'],'result':{'action':action},'changed_ids':changed_ids}
+        event={'ok':True,'revision':self.source['revision'],'result':{'action':action},'changed_ids':changed_ids,
+               'effects':effect_report(before,self.source)}
         self._publish(event);return event
 
-    def undo(self):
-        with self.lock:
-            if not self.history:return {'ok':False,'error':'Nothing to undo','revision':self.source['revision']}
-            current=self.snapshot();item=self.history.pop();self.redo_stack.append({'state':current,'action':item['action'],'args':item.get('args',{})})
-            self.source=clone(item['state']);self.source['revision']=current['revision']
-            return self._commit(current,'undo',{},['*'],history=False)
+    def undo(self):return self.execute('undo')
 
-    def redo(self):
-        with self.lock:
-            if not self.redo_stack:return {'ok':False,'error':'Nothing to redo','revision':self.source['revision']}
-            current=self.snapshot();item=self.redo_stack.pop();self.history.append({'state':current,'action':item['action'],'args':item.get('args',{})})
-            self.source=clone(item['state']);self.source['revision']=current['revision']
-            return self._commit(current,'redo',{},['*'],history=False)
+    def redo(self):return self.execute('redo')
+
+    def _history_step(self,direction):
+        stack=self.history if direction=='undo' else self.redo_stack
+        if not stack:return {'ok':False,'error':'Nothing to '+direction,'revision':self.source['revision']}
+        current=self.snapshot();history_before=clone(self.history);redo_before=clone(self.redo_stack)
+        item=stack[-1]
+        try:
+            candidate=clone(item['state']);candidate['revision']=current['revision']
+            repair=current.get('workflow',{}).get('active_repair')
+            if repair:
+                if item['action'] in {'repair.begin','repair.end','workflow.configure'}:
+                    raise ValueError('Active repair lifecycle and goal changes require explicit repair/workflow commands')
+                # A scene undo does not rewind the active scope's revision clock.
+                candidate.setdefault('workflow',{})['active_repair']=clone(repair)
+            elif candidate.get('workflow',{}).get('active_repair'):
+                raise ValueError('Undo/redo cannot reactivate an expired repair contract; begin a new repair explicitly')
+            if item['action']!='workflow.configure' and current.get('workflow'):
+                for key in ('goal','criteria','cps'):
+                    if candidate.get('workflow',{}).get(key)!=current['workflow'].get(key):
+                        raise ValueError('Scene history cannot remove or change the active goal contract')
+            self.source=candidate
+            stack.pop()
+            destination=self.redo_stack if direction=='undo' else self.history
+            destination.append({'state':current,'action':item['action'],'args':item.get('args',{})})
+            return self._commit(current,direction,{},['*'],history=False)
+        except Exception:
+            self.source=current;self.history=history_before;self.redo_stack=redo_before
+            raise
 
     def refresh(self):
         """Observe source commits from another CLI/MCP/UI process."""
@@ -161,8 +225,11 @@ class ProjectStore:
             if expected_revision is not None and expected_revision!=self.source['revision']:raise RevisionConflict(f'Expected revision {expected_revision}; current is {self.source["revision"]}')
             if name=='project.save':return {'ok':True,'result':self.save(),'revision':self.source['revision'],'changed_ids':[]}
             if name=='scene.read':return {'ok':True,'result':self.snapshot(),'revision':self.source['revision'],'changed_ids':[]}
-            if name=='undo':return self.undo()
-            if name=='redo':return self.redo()
+            if name=='ncl.replay':
+                from .narrative import replay
+                return {'ok':True,'result':replay(self.source.get('workflow',{}).get('ncl',{}),args.get('branch'),project_id=self.source['id']),'revision':self.source['revision'],'changed_ids':[]}
+            if name=='undo':return self._history_step('undo')
+            if name=='redo':return self._history_step('redo')
             if name=='selection.set':
                 available={e['id'] for e in self.source['entities']}|{l['id'] for l in self.source['lights']}
                 selection=args.get('ids',[])
@@ -170,10 +237,43 @@ class ProjectStore:
                 self.source['selection']=selection
                 event={'ok':True,'revision':self.source['revision'],'result':{'action':name},'changed_ids':[]}
                 self._publish(event);return event
-            before=self.snapshot();changed=[];result={}
+            before=self.snapshot();history_before=clone(self.history);redo_before=clone(self.redo_stack);changed=[];result={}
             try:
                 if name=='source.replace':
-                    proposal=clone(args['source']);proposal['id']=before['id'];proposal['revision']=before['revision'];self.source=proposal;changed=['*'];result={'script':args.get('script')}
+                    proposal=clone(args['source']);proposal['id']=before['id'];proposal['revision']=before['revision']
+                    if before.get('workflow'):
+                        if 'workflow' in proposal and proposal['workflow']!=before['workflow']:raise ValueError('Use workflow commands to revise goals or accepted narrative state')
+                        proposal['workflow']=clone(before['workflow'])
+                    self.source=proposal;changed=['*'];result={'script':args.get('script')}
+                elif name=='workflow.configure':
+                    if self.source.get('workflow',{}).get('active_repair'):raise ValueError('Finish the active repair before changing its goal contract')
+                    from .workflow import configure
+                    self.source['workflow']=configure(self.source,args);changed=['workflow']
+                elif name=='repair.begin':
+                    if expected_revision is None:raise ValueError('repair.begin requires expected_revision')
+                    if self.source.get('workflow',{}).get('active_repair'):raise ValueError('A repair is already active')
+                    from .workflow import configure
+                    workflow=self.source.setdefault('workflow',configure(self.source,{}))
+                    contract=clone(args['contract'])
+                    contract['base_revision']=before['revision']+1;contract['expected_revision']=before['revision']+1
+                    contract['origin_revision']=before['revision'];workflow['active_repair']=contract;changed=['workflow']
+                elif name=='repair.end':
+                    if expected_revision is None:raise ValueError('repair.end requires expected_revision')
+                    repair=self.source.get('workflow',{}).pop('active_repair',None)
+                    if not repair:raise ValueError('No active repair')
+                    self.source['workflow']['last_repair']=repair;changed=['workflow']
+                elif name in {'ncl.commit','ncl.branch'}:
+                    from .workflow import configure
+                    from .narrative import apply_event,create_branch
+                    workflow=self.source.setdefault('workflow',configure(self.source,{}))
+                    previous=workflow.get('ncl',{})
+                    if name=='ncl.commit':updated=apply_event(previous,args,self.source['id'])
+                    else:updated=create_branch(previous,args,self.source['id'])
+                    if updated==previous:
+                        self.source=before
+                        return {'ok':True,'revision':before['revision'],'result':{'action':name,'idempotent':True},'changed_ids':[]}
+                    workflow['ncl']=updated
+                    changed=['ncl']
                 elif name=='source.merge':
                     incoming=clone(args)
                     existing={e['id'] for e in self.source['entities']}
@@ -182,8 +282,8 @@ class ProjectStore:
                     self.source['entities'].extend(incoming.get('entities',[]))
                     self.source['assets'].extend(incoming.get('assets',[]))
                     meta=incoming.get('metadata',{})
-                    if meta.get('clips') and meta.get('import_record'):
-                        self.source['timeline'].setdefault('clips',[]).append({'id':new_id('clip'),'asset_id':meta['asset_id'],'import_record':meta['import_record'],'clip':0,'start':0,'speed':1,'loop':True,'enabled':True,'entity_ids':[e['id'] for e in incoming.get('entities',[])],'available_clips':meta['clips']})
+                    from .assets import register_imported_clip_binding
+                    register_imported_clip_binding(self.source,meta,[e['id'] for e in incoming.get('entities',[])])
                     changed=[e['id'] for e in incoming.get('entities',[])];result={'entity_ids':changed,'metadata':incoming.get('metadata',{})}
                 elif name=='entity.add':
                     entity=clone(args.get('entity',args));entity.setdefault('id',new_id());entity.setdefault('name',entity.get('kind','Object').title())
@@ -203,6 +303,14 @@ class ProjectStore:
                         remove|=children
                     self.source['entities']=[e for e in self.source['entities'] if e['id'] not in remove];changed=sorted(remove)
                     self.source['selection']=[x for x in self.source['selection'] if x not in remove]
+                    self.source['timeline']['tracks']=[t for t in self.source['timeline']['tracks'] if t['target'] not in remove]
+                    clips=[]
+                    for clip in self.source['timeline'].get('clips',[]):
+                        if clip.get('entity_ids'):
+                            clip['entity_ids']=[x for x in clip['entity_ids'] if x not in remove]
+                            if not clip['entity_ids']:continue
+                        clips.append(clip)
+                    self.source['timeline']['clips']=clips
                 elif name=='entity.duplicate':
                     entity=clone(self.entity(args['id']));entity['id']=new_id();entity['name']+=' copy';offset=args.get('offset',[.25,0,0]);entity['position']=[a+b for a,b in zip(entity['position'],offset)]
                     self.source['entities'].append(entity);changed=[entity['id']];result={'entity_id':entity['id']}
@@ -217,9 +325,13 @@ class ProjectStore:
                 elif name=='light.add':
                     light=clone(args.get('light',args));light.setdefault('id',new_id('light'));light.setdefault('name','Area light');light.setdefault('enabled',True);light.setdefault('type','area');light.setdefault('position',[0,0,4]);light.setdefault('rotation',[180,0,0]);light.setdefault('color',[1,1,1]);light.setdefault('intensity',10);light.setdefault('size',[2,2]);self.source['lights'].append(light);changed=[light['id']]
                 elif name=='light.update':
-                    light=next(x for x in self.source['lights'] if x['id']==args['id']);merge_dict(light,args['patch']);changed=[light['id']]
+                    light=next(x for x in self.source['lights'] if x['id']==args['id'])
+                    if args['patch'].get('id',light['id'])!=light['id']:raise ValueError('Stable light ID cannot be changed')
+                    merge_dict(light,args['patch']);changed=[light['id']]
                 elif name=='light.remove':
                     light=next(x for x in self.source['lights'] if x['id']==args['id']);self.source['lights'].remove(light);changed=[light['id']]
+                    self.source['timeline']['tracks']=[t for t in self.source['timeline']['tracks'] if t['target']!=light['id']]
+                    self.source['selection']=[x for x in self.source['selection'] if x!=light['id']]
                 elif name=='camera.set':merge_dict(self.source['camera'],args.get('patch',args));self.source['timeline']['evaluate']=False;changed=['camera']
                 elif name=='environment.set':merge_dict(self.source['environment'],args.get('patch',args));changed=['environment']
                 elif name=='render.set':merge_dict(self.source['render'],args.get('patch',args));changed=['render']
@@ -237,6 +349,7 @@ class ProjectStore:
                     target=args.get('target','camera');prop=args['property'];tracks=self.source['timeline']['tracks']
                     track=next((t for t in tracks if t['target']==target and t['property']==prop),None)
                     if track is None:track={'target':target,'property':prop,'interpolation':'linear','keyframes':[]};tracks.append(track)
+                    if 'interpolation' in args:track['interpolation']=args['interpolation']
                     at=float(args['time']);track['keyframes']=[k for k in track['keyframes'] if abs(k['time']-at)>.000001]
                     if not args.get('remove'):track['keyframes'].append({'time':at,'value':clone(args['value'])})
                     track['keyframes'].sort(key=lambda k:k['time']);changed=['timeline',target]
@@ -264,7 +377,7 @@ class ProjectStore:
                 else:raise KeyError('Unsupported command: '+name)
                 event=self._commit(before,name,args,changed);event['result'].update(result);return event
             except Exception:
-                self.source=before;raise
+                self.source=before;self.history=history_before;self.redo_stack=redo_before;raise
 
     def entity(self, entity_id):
         for entity in self.source['entities']:
@@ -283,6 +396,7 @@ class ProjectStore:
         return str(dst.relative_to(self.project_dir))
 
 def evaluate_timeline(snapshot, seconds):
+    if isinstance(seconds,bool) or not isinstance(seconds,(float,int)) or not math.isfinite(seconds):raise ValueError('Evaluation time must be finite')
     source=clone(snapshot);source['timeline']['time']=float(seconds)
     def lerp(a,b,t):
         if isinstance(a,list):return [lerp(x,y,t) for x,y in zip(a,b)]
@@ -294,8 +408,8 @@ def evaluate_timeline(snapshot, seconds):
         if seconds<=keys[0]['time']:value=keys[0]['value']
         elif seconds>=keys[-1]['time']:value=keys[-1]['value']
         else:
-            a,b=next((a,b) for a,b in zip(keys,keys[1:]) if a['time']<=seconds<=b['time'])
-            value=lerp(a['value'],b['value'],(seconds-a['time'])/(b['time']-a['time']))
+            a,b=next((a,b) for a,b in zip(keys,keys[1:]) if a['time']<=seconds<b['time'])
+            value=clone(a['value']) if track.get('interpolation','linear').lower()=='step' else lerp(a['value'],b['value'],(seconds-a['time'])/(b['time']-a['time']))
         target=track['target']
         obj=source.get(target) if target in ['camera','environment'] else next((e for e in source['entities']+source['lights'] if e['id']==target),None)
         if obj is None:continue
@@ -305,6 +419,12 @@ def evaluate_timeline(snapshot, seconds):
     return source
 
 COMMANDS={
+ 'workflow.configure':'Bind the current user goal, required parts, observation views and criteria to the canonical project source',
+ 'repair.begin':'Begin a scoped CPS repair at expected_revision; all ordinary edits and recipes obey its allowed fields and protected targets',
+ 'repair.end':'Finish the active scoped repair at expected_revision; quality remains pending until actual checks run',
+ 'ncl.commit':'Commit an authored or subjective accepted narrative delta with event id and expected narrative version; does not change physical world state',
+ 'ncl.branch':'Create an isolated accepted-narrative branch from frozen ancestry',
+ 'ncl.replay':'Replay accepted narrative deltas without model inference',
  'source.replace':'Commit a complete validated authored source proposal in one undo step',
  'source.merge':'Atomically merge imported source entities, materials and assets as one undo step',
  'scene.read':'Read source, IDs, dimensions, materials and current revision',

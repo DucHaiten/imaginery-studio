@@ -214,7 +214,50 @@ def enumerate_devices(refresh=False):
     return device_report(refresh)["devices"]
 
 
-def select_backend(settings=None, *, devices=None):
+def scene_requirements(source=None, settings=None):
+    """Features with established native-adapter incompatibilities, before launch."""
+    source = source or {}
+    effective = {**source.get('render', {}), **(settings or {})}
+    requirements = []
+    if int(effective.get('max_depth', 16)) == -1:
+        requirements.append('unlimited_path_depth')
+    from .meshes import active_geometry_parts
+    materials = source.get('materials', {})
+    entities = source.get('entities', [])
+    by_id = {str(entity['id']): entity for entity in entities if 'id' in entity}
+    for entity in entities:
+        # Match inherited visibility and part material overrides in the native
+        # adapter. Inactive imported parts must not disqualify another backend.
+        current = entity
+        visited = set()
+        visible = True
+        while current is not None:
+            if not current.get('visible', True):
+                visible = False
+                break
+            parent = current.get('parent')
+            if not parent or str(parent) in visited:
+                break  # Parent integrity is checked by the scene compiler.
+            visited.add(str(parent))
+            current = by_id.get(str(parent))
+        if not visible:
+            continue
+        geometry=entity.get('geometry') or {}
+        uses_parts=bool(geometry.get('parts')) and geometry.get('render_parts') is not False
+        for part in active_geometry_parts(entity):
+            material = (part.get('material') if uses_parts else None) or entity.get('material')
+            record = materials.get(material, {})
+            if record.get('type') == 'hair':
+                requirements.append('pigment_hair_bsdf')
+            for texture in record.get('textures', {}).values():
+                if isinstance(texture,dict) and texture.get('path') and texture.get('wrap') in {'mirror','black','white'}:
+                    requirements.append('texture_wrap_'+texture['wrap'])
+            if Path(part.get('path', '')).suffix.lower() == '.serialized':
+                requirements.append('mitsuba_serialized_geometry')
+    return sorted(set(requirements))
+
+
+def select_backend(settings=None, *, devices=None, source=None):
     """Resolve a request to a real native device; explicit GPU failure is fatal.
 
     ``devices`` is an injection point for deterministic policy tests. Production
@@ -236,11 +279,32 @@ def select_backend(settings=None, *, devices=None):
                       (not index or d.get("device_index") == int(index))]
     elif request == "gpu":
         candidates = [d for d in candidates if d["device_type"] != "cpu"]
+    requirements = scene_requirements(source, settings)
+    rejected = []
+    compatible = []
+    exclusions = {
+        'luxcore': {'unlimited_path_depth','pigment_hair_bsdf','mitsuba_serialized_geometry','texture_wrap_mirror'},
+        'mitsuba': {'texture_wrap_black','texture_wrap_white'},
+    }
+    for candidate in candidates:
+        unsupported = [feature for feature in requirements if feature in exclusions[candidate['backend']]]
+        if unsupported:
+            rejected.append({'backend': candidate['backend'], 'device_type': candidate['device_type'],
+                             'device_index': candidate.get('device_index'), 'unsupported_features': unsupported})
+        else:
+            compatible.append(candidate)
+    candidates = compatible
     rank = {("mitsuba", "cuda"): 0, ("luxcore", "opencl"): 1,
             ("mitsuba", "cpu"): 2, ("luxcore", "cpu"): 3}
     candidates.sort(key=lambda d: (rank.get((d["backend"], d["device_type"]), 9), d.get("device_index") or 0))
     if not candidates:
         requested = f"backend={backend}, device={request}"
+        if rejected:
+            error = DeviceError('No scene-compatible native device for ' + requested + ': ' +
+                                json.dumps({'required_features': requirements, 'rejected_devices': rejected}))
+            error.requirements = requirements
+            error.rejected_devices = rejected
+            raise error
         raise DeviceError(f"No available native render device matches {requested}. "
             "Install the selected renderer and its hardware vendor driver. "
             "An explicit GPU request does not fall back to CPU.")
@@ -248,6 +312,8 @@ def select_backend(settings=None, *, devices=None):
     selected["requested_backend"] = backend
     selected["requested_device"] = request
     selected["automatic_cpu_selection"] = request == "auto" and selected["device_type"] == "cpu"
+    selected['required_features'] = requirements
+    selected['feature_rejections'] = rejected
     return selected
 
 

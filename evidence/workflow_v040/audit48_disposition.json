@@ -1,0 +1,932 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "a061dc40401ae7821f1b6d064e914cd522fc291b",
+  "target_application_version": "0.4.0",
+  "source_audit_sha256": "d0a4a5443e23c20faef79485326e922d9842945d8a7382f28de2aec6d6cebb4b",
+  "scope": "All 48 original IDs retained. Dispositions describe bounded code predicates and explicit unimplemented scope, not full Studio parity or exhaustive bug freedom.",
+  "count": 48,
+  "items": [
+    {
+      "id": "01",
+      "original_codes": [
+        "G01"
+      ],
+      "original_title": "Chưa có hợp đồng đầu ra và cổng nghiệm thu dùng chung trong workflow dự án (G01)",
+      "original_acceptance": "Một tác vụ khai báo đầu, cổ và áo không được ghi đã đạt phạm vi nếu không có bằng chứng cho phần cổ/áo. Sửa phần đang được kiểm phải làm bằng chứng tương ứng hết hiệu lực. Preview và bản nháp vẫn là những trạng thái hợp lệ; không buộc toàn bộ 107 bước nghiên cứu vào mỗi thao tác.",
+      "original_section_sha256": "f7aeda568240c5d921e50cadab8701a3cb28275c2f091a2cdb9bae77b93da8e6",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Goal, required AND, content-bound acceptance, candidate publication and scoped repair on shared service. No automatic semantic quality oracle.",
+      "source_files": [
+        "app/imaginery/workflow.py",
+        "app/imaginery/service.py",
+        "app/imaginery/store.py"
+      ],
+      "test_files": [
+        "tests/test_workflow_upgrade.py",
+        "tests/test_service_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "02",
+      "original_codes": [
+        "V05"
+      ],
+      "original_title": "Chưa triển khai quy trình dựng và kiểm hình học theo nhiều ảnh đã hiệu chỉnh camera (V05)",
+      "original_acceptance": "Với ảnh trước và nghiêng đã hiệu chỉnh, sửa độ nhô chỉ nhìn thấy ở góc nghiêng phải tạo sai số/overlay ở góc đó. Không có camera hoặc điểm đối chiếu thì ghi thiếu bằng chứng, không tạo điểm số giả.",
+      "original_section_sha256": "2791ccde85bec4c9590227d449ffe0c61d71ec4e4e9a4ca53785b3698f771030",
+      "implementation_state": "not_implemented",
+      "implemented_scope_and_limit": "Calibrated multi-image reconstruction and reference-fidelity evaluator remain unimplemented. reference_asset keeps required likeness UNKNOWN.",
+      "source_files": [
+        "app/imaginery/workflow.py"
+      ],
+      "test_files": [
+        "tests/test_workflow_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "03",
+      "original_codes": [
+        "V07"
+      ],
+      "original_title": "Nhập depth đã hiệu chỉnh có thật nhưng chỉ được nối qua Ink CLI (V07)",
+      "original_acceptance": "Fixture depth có calibration phải cho cùng kích thước/hình học qua Studio như qua fromMap, giữ nguồn và có một bước undo tương ứng.",
+      "original_section_sha256": "8b899b76a301979f1d20854826fcbc80c0b78b39db53fe05b0a821a9b92fdb0a",
+      "implementation_state": "not_implemented",
+      "implemented_scope_and_limit": "Ink CLI calibrated-depth functionality has not been routed into the native Studio reference pipeline in this update.",
+      "source_files": [],
+      "test_files": [],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "04",
+      "original_codes": [
+        "V08"
+      ],
+      "original_title": "Review nhiều góc chưa thành job native tự chạy ở checkpoint giao mô hình (V08)",
+      "original_acceptance": "Review 360 có trước, bên, sau của đúng revision; đổi phần liên quan làm bằng chứng đó hết hiệu lực. Không cần render tất cả góc sau mỗi thao tác kéo tạm.",
+      "original_section_sha256": "cc63e99afc8accfc38c28d5594b0b6e69d1e5d2db3e95fc90e9178fb214ab265",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Required native camera observations are collected automatically and bound to source pose/implementation/output hashes. This is view/state coverage, not complete surface visibility or likeness.",
+      "source_files": [
+        "app/imaginery/workflow.py",
+        "app/imaginery/jobs.py"
+      ],
+      "test_files": [
+        "tests/test_workflow_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "05",
+      "original_codes": [
+        "G04"
+      ],
+      "original_title": "Quy trình hội tụ raw đã được đặc tả nhưng chưa có executor trong đường render (G04)",
+      "original_acceptance": "Fixture nhiễu không thể được coi đạt chỉ nhờ metadata 4K/256 spp; tất cả vùng khai báo phải có số đo qua hai lần tăng mẫu và cặp seed. Đổi source, tracer hoặc mask làm chuỗi cũ hết hiệu lực.",
+      "original_section_sha256": "ac0b244c2feb96ca966ad2aa0dbb5a16fd785d2ea330bd0cf79707d47a7ef168",
+      "implementation_state": "not_implemented",
+      "implemented_scope_and_limit": "Raw-radiance convergence executor remains absent; sample count and denoising do not substitute for it.",
+      "source_files": [],
+      "test_files": [],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "06",
+      "original_codes": [
+        "V09"
+      ],
+      "original_title": "Capability registry chưa mô tả khi nào phải chạy và capability đã nối đến đâu (V09)",
+      "original_acceptance": "Hỏi về depth/reference/contact phải trả đúng entrypoint cùng trạng thái triển khai. Meshing khối kín phải công bố và thực thi postcondition topology. Các công cụ tạo hình tùy chọn vẫn là tùy chọn.",
+      "original_section_sha256": "43ad68cd0f0e88b4544d2ee7a1294c75e0614a8adc94dad549d7dc0b248df09d",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Built-in criterion providers, applicability by goal and explicit missing provider diagnostics. Not the complete v1.5 capability registry or Factory qualification/reuse pipeline.",
+      "source_files": [
+        "app/imaginery/workflow.py",
+        "app/imaginery/service.py"
+      ],
+      "test_files": [
+        "tests/test_workflow_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "07",
+      "original_codes": [
+        "G02"
+      ],
+      "original_title": "Kiểm tra source chưa bảo vệ namespace ID chung và các tham chiếu timeline (G02)",
+      "original_acceptance": "Fixture shared phải bị từ chối hoặc phân giải theo kiểu rõ ràng. Xóa entity không làm track của nó tự điều khiển light. Target absent không được nhận như một binding đã hợp lệ.",
+      "original_section_sha256": "4f3e79f3cf6c69f9d2d05a457ed9d8ab3b0d27a1f067db9491babb37aff01ab1",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Shared entity/light target namespace, immutable IDs, material key identity, timeline target/property/finite-time validation and reference cleanup.",
+      "source_files": [
+        "app/imaginery/store.py"
+      ],
+      "test_files": [
+        "tests/test_workflow_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "08",
+      "original_codes": [
+        "G03"
+      ],
+      "original_title": "Chống ghi đè từ bản source cũ có sẵn nhưng chưa tự gắn với mọi editor (G03)",
+      "original_acceptance": "Thay đổi bên ngoài trùng trường phải báo xung đột hoặc merge có quy tắc; đổi tên trong inspector không được âm thầm hoàn tác vị trí mới. Kiểm cả inspector thường và editor JSON.",
+      "original_section_sha256": "29e01671e14e4890f6de28d36f07fd6c16fff4a6faca43131fd20005da743856",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Qt inspector captures edit basis before apply; stale edits are rejected.",
+      "source_files": [
+        "app/imaginery/ui.py"
+      ],
+      "test_files": [
+        "tests/test_job_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "09",
+      "original_codes": [
+        "A04",
+        "V02"
+      ],
+      "original_title": "Mesh validation chỉ có ở một số entry point, không thành invariant của snapshot (A04, V02)",
+      "original_acceptance": "3 vertices với face[0,1,8] phải bị từ chối ở mọi entry point trước publish. Normal/UV NaN và sai cardinality phải có cùng kết quả. Probe hiện service từ chối, validate_source nhận, prepare_snapshot ghi max index8.",
+      "original_section_sha256": "739910666f7df66a350dc2af92d5cf65b5d4b025cbb3561d9e6dcf3b31f6dab3",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Shared structural mesh validator runs on source mesh, mesh.create, procedural output and supported direct triangle files. Opaque native formats retain native load validation and explicit measurement gaps.",
+      "source_files": [
+        "app/imaginery/meshes.py",
+        "app/imaginery/snapshot.py",
+        "app/imaginery/store.py",
+        "app/imaginery/service.py"
+      ],
+      "test_files": [
+        "tests/test_geometry_upgrade.py",
+        "tests/test_service_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "10",
+      "original_codes": [
+        "V01"
+      ],
+      "original_title": "Kiểm manifold bị bỏ qua đúng ở nhánh tạo khối Studio đang dùng (V01)",
+      "original_acceptance": "Fixture hai cầu phải bị từ chối với chẩn đoán cạnh hoặc được chuyển qua phương pháp được phép có kết quả hợp lệ. Khối hợp lệ phải qua; không tự bịt mọi mặt hở.",
+      "original_section_sha256": "bc9cdbd72f1f98d1ccf94b3037b96a6a091ae2a0900b1b88bc02fe6a42fe42e9",
+      "implementation_state": "guarded_partial",
+      "implemented_scope_and_limit": "Actual worker triangulation output is checked for edge and vertex-fan manifold requirements. Invalid boolean fixture is rejected; the upstream triangulator algorithm itself is not repaired.",
+      "source_files": [
+        "app/imaginery/geometry.py",
+        "app/imaginery/meshes.py"
+      ],
+      "test_files": [
+        "tests/test_geometry_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "11",
+      "original_codes": [
+        "A22",
+        "V06"
+      ],
+      "original_title": "Chưa có vòng kiểm topology, tiếp xúc và khoảng hở theo yêu cầu đầu ra (A22, V06)",
+      "original_acceptance": "Fixture yêu cầu2 parts nối với gap tối đa0.5 mm phải fail ở gap2 mm và pass khi dưới ngưỡng; fixture declared closed phải fail boundary edges, open-sheet fixture được miễn đúng condition. Chưa có runtime probe vì gate/requirements schema này chưa có trong paths được kiểm.",
+      "original_section_sha256": "f1227d0d975b9dc650fcba8a59c5a0ebe35690c2f8d90e58afa5095e077fbcf3",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Declared closed/components/triangle count/required parts/contact-gap checks and actual FCL distance. No general self-intersection or rigid-body solver.",
+      "source_files": [
+        "app/imaginery/physics.py",
+        "app/imaginery/snapshot.py",
+        "app/imaginery/workflow.py"
+      ],
+      "test_files": [
+        "tests/test_geometry_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "12",
+      "original_codes": [
+        "A21"
+      ],
+      "original_title": "Material field và geometric peel có implementations nhưng không có dependency binding chung (A21)",
+      "original_acceptance": "Sửa một field amount/seed phải đổi cả mesh và baked maps; tại các sample metric points height của mesh phải khớp sample_fields trong dung sai đã chọn. tests/test_geometry.py hiện chứng minh thuật toán có thể khớp khi config được đưa đúng bằng tay.",
+      "original_section_sha256": "b54bfc0d00e077017c5ac70912a8707bf2e7264ebf6108f1e975a3f5ba7d49e0",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Field binding shares supported wall-front geometric and material field inputs. Other unsupported surfaces are reported.",
+      "source_files": [
+        "app/imaginery/bindings.py",
+        "app/imaginery/fields.py",
+        "app/imaginery/geometry.py"
+      ],
+      "test_files": [
+        "tests/test_geometry_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "13",
+      "original_codes": [
+        "V03"
+      ],
+      "original_title": "Chẩn đoán địa hình thiếu mật độ lấy mẫu đã được tính nhưng chưa đưa ra workflow (V03)",
+      "original_acceptance": "Fixture thiếu mật độ phải xuất hiện chẩn đoán khi compile/render bình thường, không cần gọi một tool riêng. Trường hợp amplitude bằng 0 hoặc đủ mật độ không báo sai.",
+      "original_section_sha256": "bd178a3d18391ae278a664fb81a16acb1d0e5fbc94a5c1b351b6866908db8036",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Terrain undersampling diagnostic is retained in compiled snapshot and workflow geometry measurements. It does not synthesize missing geometry automatically.",
+      "source_files": [
+        "app/imaginery/geometry.py",
+        "app/imaginery/snapshot.py"
+      ],
+      "test_files": [
+        "tests/test_geometry_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "14",
+      "original_codes": [
+        "V04"
+      ],
+      "original_title": "Đơn giản hóa mesh đã chạy tự động nhưng trạng thái không đạt ngân sách bị bỏ (V04)",
+      "original_acceptance": "Plane 2 tam giác với target 1, giữ boundary, phải báo constrained và số đạt được là 2. Trường hợp đạt target báo ok.",
+      "original_section_sha256": "59b568a252b4eda5860923a66ac6d8ce0b1564b2960311d96e0d81581bcaf47f",
+      "implementation_state": "guarded_partial",
+      "implemented_scope_and_limit": "Native declared triangle budget is measured and unsupported simplify is explicit. Vendor fromSculpt QEM completion/diagnostic pipeline is not fully routed or repaired.",
+      "source_files": [
+        "app/imaginery/geometry.py",
+        "app/imaginery/physics.py"
+      ],
+      "test_files": [
+        "tests/test_geometry_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "15",
+      "original_codes": [
+        "A01"
+      ],
+      "original_title": "Cache vật liệu field không theo bytes đầu vào và không kiểm tra đầu ra (A01)",
+      "original_acceptance": "Probe đổi ảnh đỏ thành xanh cùng path: output phải đổi hash và trùng direct rebake. Xóa một generated texture: prepare_snapshot phải tái tạo hoặc báo lỗi trước khi trả snapshot; không trả missing path.",
+      "original_section_sha256": "4ffe2a1db634935c63d1b2d00a7d3649ebbb9b262056d4164f6332ff0866a5e0",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Field cache identity includes dependency bytes and implementation, and cached output files are verified before reuse.",
+      "source_files": [
+        "app/imaginery/fields.py",
+        "app/imaginery/snapshot.py"
+      ],
+      "test_files": [
+        "tests/test_geometry_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "16",
+      "original_codes": [
+        "A02"
+      ],
+      "original_title": "Cache import không kiểm tra dependency closure; Builder còn che mất hash nguồn hiện tại (A02)",
+      "original_acceptance": "Xóa cached PLY rồi import cùng source phải rebuild hoặc fail có tên file. Đổi source bytes giữ catalog metadata cũ phải tạo cache key mới. Vế file bị xóa đã probe; vế catalog stale mới xác nhận bằng trace.",
+      "original_section_sha256": "5242ef4e98ab9daad8dd6757654f0d4aaff753c9c587376926b5a6ba7d1ff41a",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Import closure/derived files/override bytes verified; Builder re-enters importer with actual catalog source bytes.",
+      "source_files": [
+        "app/imaginery/assets.py",
+        "app/imaginery/scene_builder.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "17",
+      "original_codes": [
+        "V10"
+      ],
+      "original_title": "Cache hình học chưa theo worker được chọn và toàn bộ implementation thực sự chạy (V10)",
+      "original_acceptance": "Đổi worker hoặc module geometry làm cache hết hiệu lực hoặc báo identity mismatch. Implementation giữ nguyên vẫn được cache hit. Việc kiểm hash payload sau compile không thay kiểm nguồn đã dùng để tạo payload.",
+      "original_section_sha256": "810dcc5c789d4b9d8f735acc1392adff2fd5349ee4503094b41ee05f2337be28",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Actual selected geometry worker and dependencies enter compiler identity; compiled output hashes/layout and PLY structure are verified.",
+      "source_files": [
+        "app/imaginery/geometry.py",
+        "app/imaginery/snapshot.py"
+      ],
+      "test_files": [
+        "tests/test_geometry_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "18",
+      "original_codes": [
+        "A03"
+      ],
+      "original_title": "Recipe commit source nguyên tử nhưng không giữ nguyên bytes asset của revision cũ (A03)",
+      "original_acceptance": "Chạy cloth drape10 mm, sau đó rerun drape250 mm rồi raise: source hash, revision và tất cả asset hashes reachable từ revision cũ đều phải giữ nguyên. Probe hiện chỉ source giữ nguyên, mesh hash đổi.",
+      "original_section_sha256": "d2affb07e5cfe24d449dea5c14e3045a804d088a6f93b0e18098a4e9c7a17878",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Recipe workspace and content-addressed retained outputs preserve earlier revision bytes. Arbitrary Python side effects outside declared source remain outside transactional ownership.",
+      "source_files": [
+        "app/imaginery/recipe_worker.py",
+        "app/imaginery/provenance.py",
+        "app/imaginery/scene_builder.py"
+      ],
+      "test_files": [
+        "tests/test_recipe_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "19",
+      "original_codes": [
+        "R03"
+      ],
+      "original_title": "Retained render snapshot chưa đóng băng asset file trực tiếp (R03)",
+      "original_acceptance": "Đổi file PLY/texture cùng path sau render không làm pick trên retained frame đổi kết quả; hoặc query từ chối rõ asset mismatch thay vì trả hit sai. Thay asset trong video hoặc lúc resume phải giữ byte cũ hoặc dừng với mismatch được ghi nhận; không xác nhận identity cũ cho byte mới.",
+      "original_section_sha256": "078e89121a611f110f49434c23a96ee4aad55a5c5c3dd7995248ca0b1854b00d",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Normal render/video jobs retain declared source and compiled dependency bytes; same-revision edits invalidate current status.",
+      "source_files": [
+        "app/imaginery/provenance.py",
+        "app/imaginery/jobs.py",
+        "app/imaginery/video.py"
+      ],
+      "test_files": [
+        "tests/test_provenance_upgrade.py",
+        "tests/test_job_upgrade.py",
+        "tests/test_video_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "20",
+      "original_codes": [
+        "A05"
+      ],
+      "original_title": "Native primitive và GLB dùng geometry/UV adapters khác hợp đồng (A05)",
+      "original_acceptance": "Default sphere/disk phải giữ bán kính 500 mm ở native và GLB. Cylinder bán kính 250 mm, height 2 m, capped=False phải giữ chiều cao 2 m, không thêm nắp và giữ cùng ý nghĩa UV. Số 512 so với 1.024 tam giác là kết quả fixture đã đo, không phải yêu cầu mọi exporter phải dùng cùng mật độ tessellation.",
+      "original_section_sha256": "7479a157aa652e6e9230f8bca8221823cdeffa49b5bf530158b79733843ec282",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Shared primitive tessellation/UV contract for mesh render fallback, exporter and collider. Analytic curved surfaces remain approximated by the declared tessellation.",
+      "source_files": [
+        "app/imaginery/meshes.py",
+        "app/imaginery/renderer.py",
+        "app/imaginery/assets.py",
+        "app/imaginery/physics.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py",
+        "tests/test_renderer.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "21",
+      "original_codes": [
+        "A06"
+      ],
+      "original_title": "Mesh đọc trực tiếp được native render chấp nhận nhưng không đi qua adapter GLB (A06)",
+      "original_acceptance": "Tiny OBJ 3 vertices render thành1 native shape phải export thành1 mesh với cùng bounds và winding. Serialized cần adapter thực hoặc lỗi unsupported trước bắt đầu ghi artifact.",
+      "original_section_sha256": "61de535b696c8506246c67203509e08103b87467c55d7b354d17107fc83a752b",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Direct OBJ export has a real mesh adapter. Unsupported serialized GLB conversion fails preflight while native rendering remains available.",
+      "source_files": [
+        "app/imaginery/assets.py",
+        "app/imaginery/snapshot.py",
+        "app/imaginery/physics.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py",
+        "tests/test_geometry_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "22",
+      "original_codes": [
+        "A07"
+      ],
+      "original_title": "Textured import thiếu UV bị nhận với một UV duy nhất và không có compatibility diagnostic (A07)",
+      "original_acceptance": "Fixture có base texture nhưng bỏ TEXCOORD_0 phải sinh diagnostic có entity/material ID và mapping-required status. Không được trả empty render_limitations với unique_uv_count=1.",
+      "original_section_sha256": "5fb9e914b705c54c81df72d939970a18a19810204c05c9d08456e892921120ce",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Missing/nonfinite/wrong-cardinality requested UV sets are identified by material and primitive; authored constant UV is preserved.",
+      "source_files": [
+        "app/imaginery/assets.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "23",
+      "original_codes": [
+        "A08"
+      ],
+      "original_title": "OBJ unit assumption không được phân biệt với unit đã xác nhận (A08)",
+      "original_acceptance": "Fixture dài1000 đơn vị với provenance mm phải thành1 m; fixture m giữ nguyên. Assumption không nguồn phải hiện rõ trong metadata. Chưa chạy unit-conversion probe vì chức năng này chưa có trong source.",
+      "original_section_sha256": "f7e2a96088aa85c61e2c7ad07b50e7738383ae1f0447aefffacf1e7b924fa0f5",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "OBJ unit scale records declared versus assumed provenance; declared unit conversion is applied once.",
+      "source_files": [
+        "app/imaginery/assets.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "24",
+      "original_codes": [
+        "A24"
+      ],
+      "original_title": "render_parts flag không được render/physics/export diễn giải thống nhất (A24)",
+      "original_acceptance": "Fixture main ởX0,part ởX10,render_parts=False phải cùng dùng main ở mọi path. Probe actual native scene chọnX10 trong khi GLB X0. Physics divergence từ source trace; chưa runtime do thiếu fcl.",
+      "original_section_sha256": "15a836ec910ff4ec7aac8a9edc7deb285f2898bec7d475c922810d4b962fc409",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "active_geometry_parts is shared by renderer, export, collision, device requirements and required-part checks.",
+      "source_files": [
+        "app/imaginery/meshes.py",
+        "app/imaginery/renderer.py",
+        "app/imaginery/physics.py",
+        "app/imaginery/assets.py",
+        "app/imaginery/devices.py",
+        "app/imaginery/workflow.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py",
+        "tests/test_geometry_upgrade.py",
+        "tests/test_job_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "25",
+      "original_codes": [
+        "A23"
+      ],
+      "original_title": "Collision result không công bố coverage của scene shapes bị bỏ qua (A23)",
+      "original_acceptance": "Visible rectangle/disk declared collidable phải có collider hoặc explicit unsupported coverage, không báo kết quả toàn scene âm thầm. Runtime probe không chạy được vì môi trường thiếu fcl; không có claim đo va chạm.",
+      "original_section_sha256": "16e73af136f4714c0de15b6acf05265966dda084c9fdd2da073614ddc244174d",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Collision reports explicit coverage including unsupported curves/opaque formats; rectangle and disk supported. Discrete capsule sweep remains bounded and not CCD.",
+      "source_files": [
+        "app/imaginery/physics.py"
+      ],
+      "test_files": [
+        "tests/test_geometry_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "26",
+      "original_codes": [
+        "A09"
+      ],
+      "original_title": "GLB không áp texture_factors đang được native shader sử dụng (A09)",
+      "original_acceptance": "Hai materials chỉ khác base_color factor[0.1,0.2,0.3] và roughness0.2 phải cho exported evaluated texels tương ứng. Không được GLB byte-identical; alpha và clamp cần test kèm.",
+      "original_section_sha256": "d0f874d24763b2d03888f380ffd9ee2b24d5f9945297871b7b000e65f9e68ace",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Texture factors baked in linear texel space; nonlinear filter/clamp discrepancy is reported and strict material fidelity rejects it.",
+      "source_files": [
+        "app/imaginery/assets.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "27",
+      "original_codes": [
+        "A10"
+      ],
+      "original_title": "Export image không tôn trọng color_space khai báo cho PNG/JPEG (A10)",
+      "original_acceptance": "PNG128 với linear spec và sRGB spec phải export khác bytes/representation và khi decode phục hồi0.502/0.216 tương ứng trong dung sai8-bit. Probe hiện hai GLB giống byte và limitations rỗng.",
+      "original_section_sha256": "5c9034d733804b6d801e8517cf5f71a0a43fd85a552a9d178b3cc22c71348277",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Declared linear versus sRGB color channels are encoded once for glTF; quantization reported.",
+      "source_files": [
+        "app/imaginery/assets.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "28",
+      "original_codes": [
+        "A11"
+      ],
+      "original_title": "Packing nhiều texture channel bỏ transform độc lập của channel còn lại (A11)",
+      "original_acceptance": "Checker metallic đổi uv_scale[1,1] thành[2,3] với roughness giữ nguyên phải làm exported metallic samples đổi tương ứng. Probe hiện GLB không đổi byte, limitations=[]. Alpha/base cần cùng invariants.",
+      "original_section_sha256": "a0e8d26668a06dae24d68001d47e154820ec7ea015e1a82509bc10a8f220ba05",
+      "implementation_state": "guarded_partial",
+      "implemented_scope_and_limit": "Packing checks every channel sampling transform/wrap/filter and rejects non-equivalent mappings. Common-chart bake remains unimplemented.",
+      "source_files": [
+        "app/imaginery/assets.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "29",
+      "original_codes": [
+        "A12"
+      ],
+      "original_title": "KHR_materials_specular được đánh dấu known nhưng scalar factors không được map hoặc báo mất (A12)",
+      "original_acceptance": "specularFactor0/color[0.2,0.4,0.6] và factor1/color[1,1,1] phải khác native material hoặc có explicit unmapped status. Probe hiện native properties giống nhau ngoài gltf_source.",
+      "original_section_sha256": "fc6c6f0db52cb60cec01cde28a45d3e2a607a42a1b04b2b6f2e6f41f2c769cf6",
+      "implementation_state": "guarded_partial",
+      "implemented_scope_and_limit": "KHR_materials_specular losses are recorded at property/value level. Exact native mapping remains unimplemented.",
+      "source_files": [
+        "app/imaginery/assets.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "30",
+      "original_codes": [
+        "A13"
+      ],
+      "original_title": "Export không kiểm coverage của material semantics nên báo thiếu các mất mát (A13)",
+      "original_acceptance": "Probe thay anisotropic/sheen/specular phải đổi export hoặc có exact loss records. Có bump+normal phải báo bump không được map dù normal tồn tại. Loss coverage là yêu cầu tự chạy; lựa chọn conversion phụ thuộc target.",
+      "original_section_sha256": "24a8b8d68f0df987b2d26997bccb5594e0eb9916241df4f906e51f1fe9e7e388",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Material coverage/loss report with strict preflight gate. Full material-system equivalence remains unimplemented.",
+      "source_files": [
+        "app/imaginery/assets.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "31",
+      "original_codes": [
+        "A14"
+      ],
+      "original_title": "Nhánh giữ imported animation bỏ qua material reassignment của entity (A14)",
+      "original_acceptance": "Animated fixture đổi entity.material thành replacement red phải export primitive dùng replacement red và vẫn giữ clip. Probe hiện source replacement nhưng GLB Test Surface,1 animation,limitations=[].",
+      "original_section_sha256": "de52f7952f2892575be18f221a7c4d84d5a0069475320ee66512b48e63885297",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Current per-entity/per-primitive material reassignment is used in imported-deformation preservation.",
+      "source_files": [
+        "app/imaginery/assets.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "32",
+      "original_codes": [
+        "A15"
+      ],
+      "original_title": "Builder.import_asset không nối clip registration và instance mapping đang có ở service (A15)",
+      "original_acceptance": "Cùng animated fixture qua service và Builder phải đều có1 clip binding. Instance prefix/placement thông thường phải giữ source clip hoặc explicit static-output intent. Probe: Builder0 bindings/0 exported animations; service1 binding.",
+      "original_section_sha256": "a43f6f0ecaf71e7f7df81373dc3c813f8b29fc03297b1c089824173b6501292a",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Builder and store share clip registration and preserve separate instance placement/identity.",
+      "source_files": [
+        "app/imaginery/assets.py",
+        "app/imaginery/scene_builder.py",
+        "app/imaginery/store.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py",
+        "tests/test_animation_pipeline.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "33",
+      "original_codes": [
+        "A16"
+      ],
+      "original_title": "Native timeline tracks không được xuất GLB và không có animation-intent gate (A16)",
+      "original_acceptance": "Box position track0→1 giây phải còn animation samples đúng endpoints trong animated mode. Static mode phải ghi lựa chọn và pose time. Probe hiện source_tracks=1,exported_animations=0,limitations=[].",
+      "original_section_sha256": "9f98a2aade6597a497f253a71cd5eda9ab0a7bf3f0f3d9e53c3bd8a1125248c7",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Native position/scale LINEAR/STEP channels serialize and roundtrip. Euler rotation and composed retimed imported animation remain unsupported and fail preflight.",
+      "source_files": [
+        "app/imaginery/assets.py",
+        "app/imaginery/store.py",
+        "app/imaginery/service.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py",
+        "tests/test_service_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "34",
+      "original_codes": [
+        "A17"
+      ],
+      "original_title": "Skin/morph không có animation clip bị strip dù asset giữ nguyên (A17)",
+      "original_acceptance": "Fixture1 skin,1 morph primitive,0 clip phải giữ1 skin/1 morph nếu export deformable. Probe hiện export0 skins/0 morph primitives/limitations=[].",
+      "original_section_sha256": "04d14678207b5a6c28a9a42d49affd55dca430c4e71fb057f0549e36e3ae988c",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Skin and morph preservation does not depend on animation clip count.",
+      "source_files": [
+        "app/imaginery/assets.py"
+      ],
+      "test_files": [
+        "tests/test_assets_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "35",
+      "original_codes": [
+        "R01"
+      ],
+      "original_title": "Bare CLI render ghi đè preset đã lưu, khác UI và service (R01)",
+      "original_acceptance": "Cùng project và không override cho ra cùng width/height/spp/denoise trên UI render, CLI render và MCP render_start. Cờ được truyền rõ vẫn thắng preset; nếu CLI có preset riêng thì phải là lựa chọn được khai rõ trong request/receipt.",
+      "original_section_sha256": "ae46589a4ff45c920b914260f62b429c807382b8cd5e86150d9f928f648eee32",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Bare CLI render preserves project settings; only supplied flags override.",
+      "source_files": [
+        "app/imaginery/cli.py"
+      ],
+      "test_files": [
+        "tests/test_job_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "36",
+      "original_codes": [
+        "R02"
+      ],
+      "original_title": "UI queued export không giữ snapshot hoặc expected revision của lúc xếp hàng (R02)",
+      "original_acceptance": "Queue export, thay đổi source trước khi worker có slot: phải xuất đúng snapshot đã queue hoặc báo conflict rõ; không âm thầm ghép settings cũ với source mới. Receipt giữ requested_revision và actual_source_revision; UI/CLI/MCP đi qua cùng chính sách.",
+      "original_section_sha256": "021c464c7ae14487297bf6fe64b7b17982050ca27efe1d8b03b24c3dc06a53d6",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Queued UI exports carry exact requested revision and dependency/implementation basis; admission rejects changes before compute.",
+      "source_files": [
+        "app/imaginery/ui.py",
+        "app/imaginery/service.py"
+      ],
+      "test_files": [
+        "tests/test_job_upgrade.py",
+        "tests/test_service_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "37",
+      "original_codes": [
+        "R04"
+      ],
+      "original_title": "CLI command render.start bất đồng bộ bị chính CLI đóng khi vừa trả job (R04)",
+      "original_acceptance": "CLI command render.start không thể trả thành công một async job rồi tự hủy nó trong finally. Test CLI subprocess thật, để process kết thúc, sau đó kiểm job vẫn chạy/hoàn tất hoặc CLI công bố foreground/rejected semantics; không chỉ test trong service sống lâu.",
+      "original_section_sha256": "512a5e8db27180621d11d750dfa8f3e295f604cd29f49c794f66c01d830697bf",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Detached render owner survives requesting CLI termination.",
+      "source_files": [
+        "app/imaginery/jobs.py",
+        "app/imaginery/service.py",
+        "app/imaginery/cli.py"
+      ],
+      "test_files": [
+        "tests/test_job_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "38",
+      "original_codes": [
+        "R05"
+      ],
+      "original_title": "Checkpoint/resume có sẵn nhưng retry mặc định và UI không nối vào (R05)",
+      "original_acceptance": "Sequence cũ có cùng identity và checkpoint hợp lệ được tự phát hiện trước ghi; retry tiếp tục hoặc trả lựa chọn resume/restart rõ. Không ghi đè record cũ chỉ vì một attempt mới bị cancel trước frame đầu. Identity khác bị từ chối resume; explicit restart dùng thư mục/attempt mới hoặc lưu record cũ để review.",
+      "original_section_sha256": "abd746a51b9de1050a78e7d367d3e87828394e14be3d5296f0f931caf21adbd3",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Shared resume/retry path uses native video checkpoints and exact input basis; still jobs explicitly restart rather than claiming sample-level resume.",
+      "source_files": [
+        "app/imaginery/jobs.py",
+        "app/imaginery/video.py",
+        "app/imaginery/service.py"
+      ],
+      "test_files": [
+        "tests/test_job_upgrade.py",
+        "tests/test_video_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "39",
+      "original_codes": [
+        "R06"
+      ],
+      "original_title": "Auto device chọn theo hardware rank trước khi xét feature của scene (R06)",
+      "original_acceptance": "Với inventory giả lập OpenCL + Mitsuba CPU và hair/unlimited-depth source, auto chọn ứng viên hỗ trợ đầy đủ hoặc trả cấu trúc requirements thiếu rõ ràng trước native launch. Explicit backend/device giữ nguyên yêu cầu và báo unsupported, không âm thầm thay feature hay hạ quality. Test policy riêng và smoke thực trên phần cứng phù hợp trước khẳng định GPU runtime.",
+      "original_section_sha256": "e25a609063d46df4c6af309bf3ba0b9c668044d3f88e73aa5be9e34fcd37cbb5",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Backend selection filters implemented scene feature requirements and active-part sampling semantics before hardware rank. Hardware absence and unsupported features remain explicit.",
+      "source_files": [
+        "app/imaginery/devices.py",
+        "app/imaginery/renderer.py"
+      ],
+      "test_files": [
+        "tests/test_job_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "40",
+      "original_codes": [
+        "R07"
+      ],
+      "original_title": "completed_stale phụ thuộc memory của owner, không xác minh revision hiện tại khi publish (R07)",
+      "original_acceptance": "External commit xảy ra trước native job kết thúc thì result/status công bố is_current=false hoặc completed_stale. Status lookup sau một commit mới phản ánh stale dù job đã completed trước đó. Retained frame vẫn xem/pick được theo đúng source của nó; không xóa bằng chứng cũ.",
+      "original_section_sha256": "4d388bce13126e4e29d006fd7426a29995a55bf5358098920d7e4f520f3847e2",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Cross-process current/stale status revalidates source, asset bytes and implementation at observation/publication.",
+      "source_files": [
+        "app/imaginery/jobs.py",
+        "app/imaginery/workflow.py"
+      ],
+      "test_files": [
+        "tests/test_job_upgrade.py",
+        "tests/test_workflow_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "41",
+      "original_codes": [
+        "R08"
+      ],
+      "original_title": "Status, cancel và UI discovery của render job chưa chia sẻ owner giữa process (R08)",
+      "original_acceptance": "Một CLI/MCP instance khác status/list/cancel job đang sống của UI hoặc CLI phải dùng cùng contract, không KeyError vì owner khác. UI mở lại không gán interrupted cho owner đang sống; job mới từ agent tự xuất hiện. Chỉ báo interrupted khi đã xác minh owner ngừng; resource ownership/budget được khai rõ khi có nhiều process.",
+      "original_section_sha256": "cefde901ebd475c505ed362ba374d2e411e3462bd29dd0e3edf5c0fcea67f8b2",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Persisted ownership includes PID creation identity, project OS slot and shared status/cancel/discovery. Cancellation includes media decode and final publication.",
+      "source_files": [
+        "app/imaginery/jobs.py",
+        "app/imaginery/video.py",
+        "app/imaginery/ui.py"
+      ],
+      "test_files": [
+        "tests/test_job_upgrade.py",
+        "tests/test_video_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "42",
+      "original_codes": [
+        "R09"
+      ],
+      "original_title": "Media validation có ở tools/tests nhưng export completed không gọi nó (R09)",
+      "original_acceptance": "Encoder return 0 nhưng output không decode được phải failed/validation_failed, không completed. Kiểm decoded count/dimensions/timing và so nguồn PNG theo tiêu chí verifier đã khai; lưu validator/decoder identity. Cùng gate được dùng từ UI, CLI và MCP; phân biệt file/encoding integrity với đánh giá chất lượng thị giác.",
+      "original_section_sha256": "f246b0587ff1e98af47a46fc7dbc61a0f6f0b8afc32baf6580d01c1cdcdefe37",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Actual encoded candidate metadata/full-frame decoding/source-frame comparison run before atomic media publication.",
+      "source_files": [
+        "app/imaginery/video.py",
+        "app/imaginery/workflow.py"
+      ],
+      "test_files": [
+        "tests/test_video_upgrade.py",
+        "tests/test_job_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "43",
+      "original_codes": [
+        "R10"
+      ],
+      "original_title": "Long video export có job orchestration ở UI nhưng chưa qua shared service/MCP (R10)",
+      "original_acceptance": "MCP export bắt đầu trả jobID và cho status/progress/cancel hoạt động trong cùng session trong khi native export chạy. UI và CLI đọc cùng persisted job/result/revision/checkpoint contract. Cờ wait rõ vẫn được hỗ trợ cho caller muốn foreground; không đánh đồng synchronous call với missing native export implementation.",
+      "original_section_sha256": "444a6fa6da9db6cf21ffcffda28a5c507a45bd1dbe0e66ecc27ad4d037f77486",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "UI/CLI/MCP video use shared persistent job APIs with status/cancel/resume and goal acceptance.",
+      "source_files": [
+        "app/imaginery/service.py",
+        "app/imaginery/jobs.py",
+        "app/imaginery/ui.py",
+        "app/imaginery/video.py"
+      ],
+      "test_files": [
+        "tests/test_job_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "44",
+      "original_codes": [
+        "A18"
+      ],
+      "original_title": "Project bundle bỏ qua declared path bị thiếu trước khi gọi collect (A18)",
+      "original_acceptance": "Declared textures/not_present.png phải làm bundle fail trước publish kèm material/path, không tạo ZIP thành công chứa unresolved reference. Probe hiện bundle_success=true,dependency_in_zip=false.",
+      "original_section_sha256": "24ae6aa972565ccd242f3a82da23bcf768056dbe804c048caf69b6951210a323",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "Typed declared missing dependencies fail bundling before replacing output.",
+      "source_files": [
+        "app/imaginery/portability.py",
+        "app/imaginery/provenance.py"
+      ],
+      "test_files": [
+        "tests/test_portability_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "45",
+      "original_codes": [
+        "A19"
+      ],
+      "original_title": "External source dependencies được copy nhưng relative URIs không còn trỏ đúng sau bundle (A19)",
+      "original_acceptance": "Archive glTF reference nested/buffer.bin phải resolve tới file thực trong ZIP dưới parent mới; unpack ở thư mục mới rồi _read_gltf phải thành công. Probe tìm expected path không có, buffer ở hash folder khác.",
+      "original_section_sha256": "cfc0a3ea22ae0f8ce0d74127312acc4b31a9c21a525c16225546162c331de57f",
+      "implementation_state": "implemented_predicate",
+      "implemented_scope_and_limit": "glTF and OBJ/MTL dependency paths are relocated through one mapping, with independent extraction/reopen/import verification.",
+      "source_files": [
+        "app/imaginery/portability.py",
+        "app/imaginery/provenance.py"
+      ],
+      "test_files": [
+        "tests/test_portability_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "46",
+      "original_codes": [
+        "A20"
+      ],
+      "original_title": "Bundle giữ recipe code nhưng không bảo đảm đủ inputs để chạy lại sau relocation (A20)",
+      "original_acceptance": "Recipe đọc external source_dimensions.json, dựng box, bundle rồi giấu external input: recipe archive trong ZIP phải rerun thành công sau unpack, cùng output source/mesh hashes theo deterministic contract. Probe hiện FileNotFoundError.",
+      "original_section_sha256": "6fd55a3b3feb4858965375597903c2a485b29172115ba614c5f3fdb3bc923b2d",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Recipe declared input bytes and script are portable and rerunnable. Hidden arbitrary Python reads/native dependencies are explicitly unverified.",
+      "source_files": [
+        "app/imaginery/recipe_worker.py",
+        "app/imaginery/portability.py",
+        "app/imaginery/provenance.py"
+      ],
+      "test_files": [
+        "tests/test_recipe_upgrade.py",
+        "tests/test_portability_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "47",
+      "original_codes": [
+        "G06"
+      ],
+      "original_title": "Ghi lại toàn bộ phiên làm việc chưa phải lifecycle của tác vụ khi được yêu cầu (G06)",
+      "original_acceptance": "Bắt đầu một tác vụ ghi trên project bất kỳ phải bắt được những thao tác thực trong khoảng đã khai, xuất file xem được và chỉ rõ nếu có khoảng trống. Không ghi lại một demo thay cho phiên thật.",
+      "original_section_sha256": "930a9522f6e8302b4b920f690d63e653496d4da626c7b81625835d1108f08c43",
+      "implementation_state": "not_implemented",
+      "implemented_scope_and_limit": "Full task session capture provider remains absent; requested recording criterion stays UNKNOWN.",
+      "source_files": [
+        "app/imaginery/workflow.py"
+      ],
+      "test_files": [
+        "tests/test_workflow_upgrade.py"
+      ],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    },
+    {
+      "id": "48",
+      "original_codes": [
+        "G05"
+      ],
+      "original_title": "CI cập nhật toàn bộ app chưa tự chạy các bộ regression ngoài nhóm R2 đã chọn (G05)",
+      "original_acceptance": "Thay đổi asset exporter hoặc test_assets phải kích hoạt job có test_assets; lỗi fixture phải làm workflow fail. Receipt giữ commit và kết quả thực tế. Không bắt CI chức năng tự chấm chất lượng thị giác chưa có metric.",
+      "original_section_sha256": "6e12bd77d3a8c37a4509fb18a717c9d2833eda131dd89e87326c9361d90855b2",
+      "implementation_state": "scoped_implementation",
+      "implemented_scope_and_limit": "Application-update CI now selects connected-workflow regressions beyond the existing R2 gate. Execution status is recorded per actual platform/commit, separately from workflow configuration.",
+      "source_files": [],
+      "test_files": [],
+      "qualification": "See exact-source verification.json and JUnit; a code change alone does not certify a pass."
+    }
+  ]
+}

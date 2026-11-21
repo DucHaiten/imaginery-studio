@@ -172,7 +172,10 @@ class NativeStudioUITests(unittest.TestCase):
                 # build(scene), and verify that its pending source is not saved.
                 blocking='def build(scene):\n    import os, time\n    (scene.project_dir / "recipe_started.txt").write_text(str(os.getpid()))\n    time.sleep(30)\n    scene.box("cancelled_box", [1, 1, 1], "default")\n'
                 w.bottom_tabs.setCurrentWidget(w.recipe_panel);w.recipe_editor.setPlainText(blocking);self.click(w.recipe_run_button);cancel_id=list(w.export_jobs)[-1]
-                self.wait_for(lambda:(store.project_dir/'recipe_started.txt').is_file(),30,'Recipe process did not enter build(scene)');recipe_pid=int((store.project_dir/'recipe_started.txt').read_text());w._refresh_jobs()
+                # Recipes now author into an isolated staging directory. Wait
+                # for the real child to enter build(scene) before cancelling.
+                markers=lambda:list((store.project_dir/'recipes'/'staging').glob('run-*/recipe_started.txt'))
+                self.wait_for(lambda:bool(markers()),30,'Recipe process did not enter build(scene)');recipe_pid=int(markers()[0].read_text());w._refresh_jobs()
                 for i in range(w.job_tree.topLevelItemCount()):
                     item=w.job_tree.topLevelItem(i)
                     if item.data(0,Qt.UserRole)==cancel_id:w.job_tree.setCurrentItem(item)

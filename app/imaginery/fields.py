@@ -18,8 +18,78 @@ import tempfile
 import numpy as np
 from PIL import Image
 
-FIELD_VERSION = 1
+FIELD_VERSION = 2
 FIELD_NAMES = ("wetness", "peel", "wear", "dust", "grain")
+
+
+def _file_hash(path):
+    value = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            value.update(chunk)
+    return value.hexdigest()
+
+
+def _canonical_hash(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
+def field_input_fingerprint(material, project_dir):
+    """Resolve texture bytes before *any* field cache lookup, including snapshot caches."""
+    project = Path(project_dir).resolve()
+    images = {}
+    for channel, value in material.get("textures", {}).items():
+        if not value:
+            continue
+        name = value.get("path") if isinstance(value, dict) else value
+        if not isinstance(name, str) or not name:
+            raise ValueError(f"Field texture {channel} requires a path")
+        path = (project / name).resolve()
+        if not path.is_file():
+            raise ValueError(f"Source texture is missing: {name}")
+        images[channel] = {"path": name, "sha256": _file_hash(path)}
+    return {"version": FIELD_VERSION, "source_code_hash": _FIELD_SOURCE_HASH, "source_images": images}
+
+
+def validate_baked_field_material(material, project_dir):
+    """Verify the complete generated payload and its material/manifest association.
+
+    The outer snapshot cache uses the same validator as the inner field cache.
+    Invalid or older cache entries are rebuilt, never treated as accepted output.
+    """
+    project = Path(project_dir).resolve()
+    name = material.get("field_manifest")
+    if not isinstance(name, str) or not name:
+        raise ValueError("Baked field material has no manifest")
+    manifest_path = (project / name).resolve()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("compiled_material_sha256") != _canonical_hash(material):
+        raise ValueError("Field material does not match its output manifest")
+    if manifest.get("algorithm_version") != FIELD_VERSION or manifest.get("source_code_hash") != _FIELD_SOURCE_HASH:
+        raise ValueError("Field cache uses a different implementation")
+    for source in manifest.get("source_images", {}).values():
+        path = project / source["path"]
+        if not path.is_file() or _file_hash(path) != source["sha256"]:
+            raise ValueError("Field source texture bytes changed after compilation")
+    output = manifest_path.parent
+    hashes = manifest.get("artifact_hashes")
+    if not isinstance(hashes, dict) or not hashes:
+        raise ValueError("Field cache has no output integrity witness")
+    for relative, expected in hashes.items():
+        path = (output / relative).resolve()
+        if not path.is_relative_to(output) or not path.is_file() or _file_hash(path) != expected:
+            raise ValueError(f"Field output is missing or changed: {relative}")
+    expected_outputs = [manifest["height_map"]["path"], manifest["height_map"]["encoded_path"]]
+    expected_outputs.extend(item["path"] for item in manifest["channels"].values())
+    expected_outputs.extend(manifest.get("masks", {}).values())
+    for relative in expected_outputs:
+        path = (project / relative).resolve()
+        if not path.is_relative_to(output) or path.relative_to(output).as_posix() not in hashes:
+            raise ValueError("Field manifest refers to an unverified generated output")
+    for value in material.get("textures", {}).values():
+        if value and not (project / (value.get("path") if isinstance(value, dict) else value)).is_file():
+            raise ValueError("Baked material references a missing texture")
+    return manifest
 
 
 class _FloatImage:
@@ -294,9 +364,13 @@ def bake_field_material(material, project_dir, seed=0, resolution=1024, size_m=(
         path = project / texture_path
         if not path.is_file():
             raise ValueError(f"Source texture is missing: {texture_path}")
+        source_sha256 = _file_hash(path)
         image = _read_image(path)
+        if _file_hash(path) != source_sha256:
+            image.close()
+            raise ValueError("Source texture changed while loading its field input")
         width, height = max(width, image.width), max(height, image.height)
-        source_info[channel] = {"path": texture_path, "width": image.width, "height": image.height, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+        source_info[channel] = {"path": texture_path, "width": image.width, "height": image.height, "sha256": source_sha256}
         if channel in {"base_color", "roughness", "normal"}:
             images[channel] = image
         else:
@@ -315,9 +389,15 @@ def bake_field_material(material, project_dir, seed=0, resolution=1024, size_m=(
     output = root / f"{label}-{digest[:20]}"
     cached = output / "material.json"
     if cached.is_file():
-        for image in images.values():
-            image.close()
-        return json.loads(cached.read_text(encoding="utf-8"))
+        try:
+            compiled = json.loads(cached.read_text(encoding="utf-8"))
+            validate_baked_field_material(compiled, project)
+        except (OSError, ValueError, KeyError, TypeError):
+            shutil.rmtree(output)
+        else:
+            for image in images.values():
+                image.close()
+            return compiled
     temporary = Path(tempfile.mkdtemp(prefix=f".{label}-", dir=root))
     try:
         rough_image = images.get("roughness")
@@ -347,9 +427,18 @@ def bake_field_material(material, project_dir, seed=0, resolution=1024, size_m=(
             yy = origin[1] + (np.arange(start - 1, end + 1, dtype=np.float64)[:, None] + 0.5) * dy
             sampled = sample_fields(fields, xx, yy, seed=seed, size_m=size_m)
             h_all = sampled["height_m"]
+            if not np.isfinite(h_all).all():
+                raise ValueError("Field height contains non-finite values")
             hh = h_all[1:-1]
-            dhdy = (h_all[2:] - h_all[:-2]) / (2 * dy)
-            dhdx = np.gradient(hh, dx, axis=1)
+            # A bound field already supplies the geometric normal. Only the
+            # remaining field heights belong in the tangent normal texture.
+            residual = h_all
+            binding = material.get("_geometry_field_binding", {})
+            if binding.get("field") == "peel":
+                represented = sample_fields({"peel": fields["peel"]}, xx, yy, seed=seed, size_m=size_m)["height_m"]
+                residual = h_all - represented
+            dhdy = (residual[2:] - residual[:-2]) / (2 * dy)
+            dhdx = np.gradient(residual[1:-1], dx, axis=1)
             masks = {name: values[1:-1] for name, values in sampled["masks"].items()}
             if "base_color" in images:
                 base = _stripe(images["base_color"], start, end, width, rgb=True)
@@ -375,6 +464,8 @@ def bake_field_material(material, project_dir, seed=0, resolution=1024, size_m=(
             n[..., 0] -= dhdx * n[..., 2]
             n[..., 1] -= dhdy * n[..., 2]
             n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 0.000001)
+            if not all(np.isfinite(values).all() for values in (base, r, n)):
+                raise ValueError("Material field channels contain non-finite values")
             rgb[start:end] = np.clip(np.rint(_srgb(base) * 255), 0, 255).astype(np.uint8)
             rough[start:end] = np.clip(np.rint(r * rough_maximum), 0, rough_maximum).astype(rough.dtype)
             normals[start:end] = np.clip(np.rint((n * 0.5 + 0.5) * 255), 0, 255).astype(np.uint8)
@@ -437,6 +528,13 @@ def bake_field_material(material, project_dir, seed=0, resolution=1024, size_m=(
         default_offset = [0.0, 0.0] if textures else [-origin[0] / size_m[0], -origin[1] / size_m[1]]
         result["texture_offset"] = copy.deepcopy(material.get("texture_offset", default_offset))
         manifest = {"schema_version": 1, "algorithm_version": FIELD_VERSION, "source_code_hash": _FIELD_SOURCE_HASH, "kind": "seeded_metric_authoring_fields", "physical_simulation": False, "geometry_displaced": False, "seed": int(seed), "width": width, "height": height, "requested_resolution": list(dimensions), "source_images": source_info, "source_dimensions_preserved": True, "chart": {"size_m": list(size_m), "origin": list(origin), "uv_units": "m"}, "fields": fields, "mask_statistics": stats, "height_map": {"path": (relative / "height_m.npy").as_posix(), "encoded_path": (relative / "height.png").as_posix(), "units": "m", "minimum": min_height, "maximum": max_height, "encoding": "uint16: h = minimum + value/65535 * (maximum-minimum)"}, "normal": {"space": "tangent", "convention": "+X,+Y,+Z", "source_normal_preserved": source_normal_present}, "channels": {name: {"path": result["textures"][name]["path"] if isinstance(result["textures"][name], dict) else result["textures"][name], "color_space": "sRGB" if name == "base_color" and not native_float else "linear"} for name in ("base_color", "roughness", "normal")}, "masks": {name: (relative / f"mask_{name}.png").as_posix() for name in mask_images}, "cache_key": digest}
+        binding = material.get("_geometry_field_binding")
+        if binding:
+            manifest["geometry_displaced"] = True
+            manifest["geometry_binding"] = copy.deepcopy(binding)
+            manifest["normal"]["excluded_geometry_fields"] = [binding["field"]]
+        manifest["artifact_hashes"] = {path.name: _file_hash(path) for path in sorted(temporary.iterdir()) if path.is_file()}
+        manifest["compiled_material_sha256"] = _canonical_hash(result)
         (temporary / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         (temporary / "material.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         try:
@@ -444,6 +542,8 @@ def bake_field_material(material, project_dir, seed=0, resolution=1024, size_m=(
         except OSError:
             if not cached.is_file():
                 raise
+            result = json.loads(cached.read_text(encoding="utf-8"))
+        validate_baked_field_material(result, project)
         return result
     finally:
         for image in images.values():

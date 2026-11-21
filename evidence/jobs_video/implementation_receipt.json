@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "scope": "Owned jobs/video/CLI/UI/device upgrade regression evidence; Linux native CPU, real process control and FFmpeg",
+  "baseline_commit": "a061dc40401ae7821f1b6d064e914cd522fc291b",
+  "owned_files": [
+    {
+      "path": "app/imaginery/jobs.py",
+      "sha256": "485e957b4f6a16970fa4f74db11aa8971d2a6d096d27bb784ab7f77685ce1c95"
+    },
+    {
+      "path": "app/imaginery/video.py",
+      "sha256": "2f11a6323121884744f54502326d90973e7ad368a4d235a4c4ac87512ade6fb1"
+    },
+    {
+      "path": "app/imaginery/ui.py",
+      "sha256": "f60aed88ffd940957acdfa4667a8240574a409d7ac186a123df17dfd6fbdcbe3"
+    },
+    {
+      "path": "app/imaginery/cli.py",
+      "sha256": "2b49ea634edf7d7dab854cd921d3b6576cef92db39880773b9a3a4cf239ee986"
+    },
+    {
+      "path": "app/imaginery/devices.py",
+      "sha256": "d84e36e0bd894a84b50af65840d35996517c61adbfbcfef5c4b550c56f893fd2"
+    },
+    {
+      "path": "tests/test_job_upgrade.py",
+      "sha256": "e249058425d6d8c91e10b1d524dbcf4f85e18a67ae1e9d5e9d2af314d52a350c"
+    },
+    {
+      "path": "tests/test_video_upgrade.py",
+      "sha256": "8aab788529a7b533a66a96e1a830baf0b09e2482959cc2bd8b532906c5eb860e"
+    }
+  ],
+  "verification": {
+    "command": "PYTHONPATH=app /workspace/scratch/31feb1446d71/work/head_rebuild_20261121/runtime_env/bin/python -m pytest tests/test_job_upgrade.py tests/test_video_upgrade.py tests/test_jobs.py -q",
+    "exit_code": 0,
+    "passed": 24,
+    "new_upgrade_cases": 21,
+    "preserved_baseline_job_cases": 3,
+    "elapsed_seconds": 13.19,
+    "warnings": [
+      "Environment anyio plugin PytestRemovedIn10Warning; no product failure"
+    ],
+    "runtime": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "test_output": "24 passed, 1 warning in 13.19s",
+    "evidence_kind": [
+      "deterministic_policy",
+      "native_Mitsuba_CPU",
+      "native_R2_checkpoint",
+      "real_FFmpeg_full_decode",
+      "real_CLI_processes",
+      "real_MCP_stdio_session",
+      "offscreen_Qt"
+    ]
+  },
+  "predicates": [
+    {
+      "audit": 8,
+      "closed": "Inspector remembers revision at first field edit; external source update rejects stale Apply without overwriting external change",
+      "tests": [
+        "test_ui_inspector_stale_edit_is_rejected"
+      ]
+    },
+    {
+      "audit": 35,
+      "closed": "Unspecified CLI render flags do not replace saved preset; explicit no-denoise/width/spp override applied by native renderer",
+      "tests": [
+        "test_cli_preset_and_explicit_override_use_real_native_render"
+      ]
+    },
+    {
+      "audit": 36,
+      "closed": "Render/video retain captured source and files; queued generic UI exports reject changed captured basis before subprocess and service rechecks admission",
+      "tests": [
+        "test_retained_queued_assets_native_result_and_external_stale",
+        "test_ui_queued_glb_rejects_source_changed_before_admission"
+      ],
+      "qualification": "Generic UI GLB/bundle/recipe use conflict-safe admission, not replay from retained source"
+    },
+    {
+      "audit": 37,
+      "closed": "Detached owner survives requesting CLI exit; terminal state written only after resource retirement",
+      "tests": [
+        "test_detached_cli_owner_survives_exit_and_cross_process_cancel",
+        "test_actual_mcp_video_session_can_status_cancel_and_complete"
+      ]
+    },
+    {
+      "audit": 38,
+      "closed": "Retry auto-resumes verified sequence/checkpoint; incompatible identity does not overwrite progress; explicit restart archives earlier sequence",
+      "tests": [
+        "test_default_retry_preserves_completed_native_frame_and_resumes",
+        "test_r2_checkpoint_survives_cancelled_retry_and_resumes_native_state",
+        "test_existing_sequence_identity_conflict_does_not_overwrite_progress"
+      ]
+    },
+    {
+      "audit": 39,
+      "closed": "Feature filtering precedes hardware rank; active parts/inherited visibility/material override apply; hair/unlimited depth/serialized and backend-specific texture wrap are checked",
+      "tests": [
+        "test_auto_device_filters_scene_features_before_hardware_rank",
+        "test_device_requirements_match_active_parts_and_inherited_visibility",
+        "test_device_texture_wrapping_contract_is_backend_specific"
+      ],
+      "qualification": "Established native adapter feature exclusions, not a complete capability proof for arbitrary source/native extensions; GPU inventory policy tested, no GPU hardware run"
+    },
+    {
+      "audit": 40,
+      "closed": "Status recomputes original input basis using source and dependency bytes; same-revision same-length disk edit marks stale; output artifacts hashed for workflow evidence",
+      "tests": [
+        "test_retained_queued_assets_native_result_and_external_stale",
+        "test_completed_status_rechecks_current_project_after_external_commit"
+      ]
+    },
+    {
+      "audit": 41,
+      "closed": "Durable process identity, project job discovery/status/cancel/resume across CLI/MCP; per-project OS native lock; decoder cancellation retires actual process",
+      "tests": [
+        "test_detached_cli_owner_survives_exit_and_cross_process_cancel",
+        "test_wrong_owner_creation_identity_is_not_treated_as_live",
+        "test_cancel_stops_a_blocked_decoder_and_keeps_existing_publication"
+      ],
+      "qualification": "One active native computation per project, process-local idle cache; no global RAM/VRAM admission scheduler claim; still resume restarts samples"
+    },
+    {
+      "audit": 42,
+      "closed": "Every encoded frame decoded; dimensions/count/timing/duration and source PNG RGB MAE checked; exact input/compiled closures verified; invalid/blocked decoder cannot replace old publication",
+      "tests": [
+        "test_native_video_has_actual_full_decode_receipt",
+        "test_native_shutter_strata_retain_every_compiled_input",
+        "test_zero_exit_bad_encoder_cannot_publish_over_existing_video",
+        "test_cancel_stops_a_blocked_decoder_and_keeps_existing_publication"
+      ],
+      "qualification": "Default MAE <=16 in 8-bit RGB is gross encoding color-integrity threshold; not likeness, convergence, flicker or perceptual quality"
+    },
+    {
+      "audit": 43,
+      "closed": "UI/CLI/MCP export.video share durable service job with status/cancel and pre-publication workflow finalize; unresolved required goal keeps candidate and preserves approved media/sidecar",
+      "tests": [
+        "test_actual_mcp_video_session_can_status_cancel_and_complete",
+        "test_async_video_candidate_preserves_previous_accepted_media_and_sidecar"
+      ]
+    }
+  ],
+  "runtime_limits": [
+    "Windows process/locking paths implemented but not executed here",
+    "CUDA/OpenCL hardware rendering not executed here",
+    "Required view/temporal provider semantics owned and separately qualified by workflow tests",
+    "No production render quality/portrait likeness assertion"
+  ],
+  "retained_runtime_artifacts": [
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/studio/evidence/jobs_video/test_actual_mcp_video_session_current-actual.mp4",
+      "sha256": "173478c149f6039d03e21eb39921cf9c13856340906511aa9a7e7a730dc3e287",
+      "bytes": 1635,
+      "origin": "/tmp/pytest-of-agent/pytest-30/test_actual_mcp_video_session_current/actual.mp4"
+    },
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/studio/evidence/jobs_video/test_actual_mcp_video_session_0-actual.mp4",
+      "sha256": "173478c149f6039d03e21eb39921cf9c13856340906511aa9a7e7a730dc3e287",
+      "bytes": 1635,
+      "origin": "/tmp/pytest-of-agent/pytest-30/test_actual_mcp_video_session_0/actual.mp4"
+    },
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/studio/evidence/jobs_video/test_actual_mcp_video_session_current-actual.mp4.receipt.json",
+      "sha256": "e5a5f0ca5cd58daa3fc38595c5b150f08274d2b9f3a06154a02febc36e2e58e4",
+      "bytes": 14319,
+      "origin": "/tmp/pytest-of-agent/pytest-30/test_actual_mcp_video_session_current/actual.mp4.receipt.json"
+    },
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/studio/evidence/jobs_video/test_actual_mcp_video_session_0-actual.mp4.receipt.json",
+      "sha256": "e5a5f0ca5cd58daa3fc38595c5b150f08274d2b9f3a06154a02febc36e2e58e4",
+      "bytes": 14319,
+      "origin": "/tmp/pytest-of-agent/pytest-30/test_actual_mcp_video_session_0/actual.mp4.receipt.json"
+    },
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/studio/evidence/jobs_video/test_async_video_candidate_precurrent-publication.mp4",
+      "sha256": "173478c149f6039d03e21eb39921cf9c13856340906511aa9a7e7a730dc3e287",
+      "bytes": 1635,
+      "origin": "/tmp/pytest-of-agent/pytest-30/test_async_video_candidate_precurrent/publication.mp4"
+    },
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/studio/evidence/jobs_video/test_async_video_candidate_pre0-publication.mp4",
+      "sha256": "173478c149f6039d03e21eb39921cf9c13856340906511aa9a7e7a730dc3e287",
+      "bytes": 1635,
+      "origin": "/tmp/pytest-of-agent/pytest-30/test_async_video_candidate_pre0/publication.mp4"
+    },
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/studio/evidence/jobs_video/test_async_video_candidate_precurrent-publication.candidate-138dd6b2e0.mp4",
+      "sha256": "173478c149f6039d03e21eb39921cf9c13856340906511aa9a7e7a730dc3e287",
+      "bytes": 1635,
+      "origin": "/tmp/pytest-of-agent/pytest-30/test_async_video_candidate_precurrent/publication.candidate-138dd6b2e0.mp4"
+    },
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/studio/evidence/jobs_video/test_async_video_candidate_pre0-publication.candidate-138dd6b2e0.mp4",
+      "sha256": "173478c149f6039d03e21eb39921cf9c13856340906511aa9a7e7a730dc3e287",
+      "bytes": 1635,
+      "origin": "/tmp/pytest-of-agent/pytest-30/test_async_video_candidate_pre0/publication.candidate-138dd6b2e0.mp4"
+    },
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/studio/evidence/jobs_video/test_r2_checkpoint_survives_cacurrent-r2.mp4",
+      "sha256": "9813134b135870330ab766a265e7f24d757adda7ca266eee02790f6303d6bc26",
+      "bytes": 1835,
+      "origin": "/tmp/pytest-of-agent/pytest-30/test_r2_checkpoint_survives_cacurrent/r2.mp4"
+    },
+    {
+      "path": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/studio/evidence/jobs_video/test_r2_checkpoint_survives_ca0-r2.mp4",
+      "sha256": "9813134b135870330ab766a265e7f24d757adda7ca266eee02790f6303d6bc26",
+      "bytes": 1835,
+      "origin": "/tmp/pytest-of-agent/pytest-30/test_r2_checkpoint_survives_ca0/r2.mp4"
+    }
+  ],
+  "post_verification_changes": [
+    {
+      "change": "Optional camera_override on RenderManager.submit, copied into retained job metadata and applied after timeline evaluation before compiled-input freeze; preserved by resume",
+      "reason": "Workflow owner requested correction for observation cameras with timeline camera tracks",
+      "qualification": "Normal default path unchanged; workflow owner runs its camera-track/pose integration regression"
+    },
+    {
+      "change": "Added first-frame shutter pre-roll native-video regression",
+      "reason": "Independent review found a store.evaluate_timeline regression; owner restored finite negative evaluated time",
+      "qualification": "This native-video regression passed within the bounded independent review run"
+    }
+  ],
+  "current_full_suite_qualification": "Parent owns the final stable-source combined test run; the earlier 24-case receipt remains tied to its recorded code hashes.",
+  "independent_review": "/workspace/scratch/31feb1446d71/work/studio_v040_20261121/studio/evidence/workflow_v040/independent_review.json"
+}

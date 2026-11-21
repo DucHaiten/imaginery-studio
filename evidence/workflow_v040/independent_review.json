@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "review_kind": "one bounded independent production-diff and normal-route review",
+  "baseline_commit": "a061dc40401ae7821f1b6d064e914cd522fc291b",
+  "recorded_at_utc": "2026-11-21T04:16:53.789913+00:00",
+  "scope": [
+    "normal source, preview/render, import/export and publication boundaries",
+    "source/dependency identity and retained artifact witnesses",
+    "active geometry/material dispatch and native/export UV consistency",
+    "repair/narrative schema and declared authority boundaries"
+  ],
+  "not_claimed": [
+    "Exhaustive review or correctness of every changed line",
+    "Full v1.5, Blender, Unity or Unreal capability qualification",
+    "Windows, CUDA or OpenCL native execution",
+    "Portrait likeness, semantic visual quality, flicker quality or convergence acceptance"
+  ],
+  "already_reported_elsewhere_not_duplicated": [
+    "Serialized native geometry must not be forced through trimesh",
+    "Observation pose time and timeline-camera override"
+  ],
+  "findings": [
+    {
+      "id": "RV01",
+      "severity": "high",
+      "component": "store.evaluate_timeline / video._temporal_frame",
+      "observed_failure": "A normal start=0 export with shutter=.1 and two temporal strata raised ValueError: Timeline time must be finite and nonnegative. First stratum is -0.025 s.",
+      "evidence_kind": "actual native video route reproduction",
+      "correction": "Allow finite negative evaluated time for shutter pre-roll; authored timeline/key time validation stays nonnegative.",
+      "status": "resolved",
+      "regression": "tests/test_video_upgrade.py::test_first_video_frame_supports_native_shutter_preroll",
+      "verified_result": "Native one-frame video completes, FFmpeg decodes it, retained strata times are -0.025 and +0.025 s."
+    },
+    {
+      "id": "RV02",
+      "severity": "medium",
+      "component": "renderer._build used_materials / shared effective_material_id",
+      "observed_failure": "Valid primary geometry metadata material=unused replaced entity.material=default in used-material discovery but not shape binding. Native render raised RendererError: Unknown material default on entity ball.",
+      "evidence_kind": "actual Mitsuba CPU render reproduction",
+      "correction": "Use the same effective_material_id in renderer and exporter; part material overrides only when parts are active.",
+      "status": "resolved",
+      "regression": "tests/test_review_upgrade.py::test_primary_geometry_material_metadata_does_not_override_entity_binding",
+      "verified_result": "Native CPU frame completes for the previously failing valid source; actual PNG exists."
+    },
+    {
+      "id": "RV03",
+      "severity": "medium",
+      "component": "StudioService.call export.glb publication/report path",
+      "observed_failure": "Completed scene.glb existed, but nested result.path pointed at a moved candidate and scene.export.json was absent. Only candidate-name report remained.",
+      "evidence_kind": "actual shared service GLB export and filesystem consumer",
+      "correction": "Remap nested report to receipt.path and write the export report beside the actual artifact; remove only the consumed candidate sidecar after accepted publication.",
+      "status": "resolved",
+      "regression": "tests/test_review_upgrade.py::test_service_published_glb_report_paths_and_sidecar_match_actual_artifact",
+      "verified_result": "Top-level and nested paths equal the actual GLB; sidecar path and SHA-256 match; consumed candidate report is gone."
+    },
+    {
+      "id": "RV04",
+      "severity": "high",
+      "component": "StudioService.call export.glb retained source closure",
+      "observed_failure": "A controlled concurrent live-texture edit red->blue during the real exporter and restore blue->red before finalization produced completed publication with a blue embedded texture, although captured and final source basis both referenced red bytes.",
+      "evidence_kind": "actual GLB producer/embedded-PNG decode with a controlled transient filesystem edit",
+      "correction": "Freeze authored inputs before compile, then freeze authored and compiled states together before the GLB consumer; verify both closures before/after output and bind finalization to the original captured basis.",
+      "status": "resolved",
+      "regression": "tests/test_review_upgrade.py::test_glb_export_reads_captured_texture_bytes_during_transient_live_edit",
+      "verified_result": "The published GLB keeps captured red pixels while the live file is temporarily blue during export; original source bytes are restored and unchanged."
+    },
+    {
+      "id": "RV05",
+      "severity": "high",
+      "component": "meshes.primitive_mesh_arrays box UV / native renderer-export consistency",
+      "observed_failure": "Actual ray UV comparison at identical hit positions found five of six shared box face charts disagreeing with native Mitsuba cube. Rectangle matched. Disk polar tessellation had bounded approximation at the sampled point.",
+      "evidence_kind": "actual native Mitsuba scene ray intersections, not an image heuristic",
+      "correction": "Map each shared box face UV chart to native cube orientation while retaining seam vertices.",
+      "status": "resolved",
+      "regression": "tests/test_review_upgrade.py::test_shared_box_uv_matches_actual_native_cube_on_all_faces",
+      "verified_result": "Two off-centre points on all six faces agree in hit position and UV within 0.000002 absolute tolerance.",
+      "additional_scope": {
+        "rectangle": "Observed exact match at one off-centre point",
+        "disk": "Observed UV difference up to 0.000235 for 256-wedge polar interpolation at one sample; this remains tessellation, not analytic equivalence"
+      }
+    },
+    {
+      "id": "RV06",
+      "severity": "high",
+      "component": "luxcore_backend.SceneAdapter.build active parts/material dispatch",
+      "observed_failure": "render_parts=False still loaded inactive part material and dispatched the inactive part in the LuxCore source adapter. Device preflight already excluded inactive parts, so adapter behavior contradicted selected scene requirements.",
+      "evidence_kind": "source-confirmed and deterministic production adapter dispatch with a recording native boundary",
+      "correction": "Use active_geometry_parts and effective_material_id for both used-material selection and shape dispatch in LuxCore, matching renderer/export/physics contracts.",
+      "status": "resolved",
+      "regression": "tests/test_review_upgrade.py::test_luxcore_dispatch_uses_active_representation_only",
+      "verified_result": "After owner fix, production SceneAdapter.build dispatch loads only active/default materials and dispatches active.ply; deterministic boundary test passes. Native LuxCore/GPU execution remains untested because pyluxcore is unavailable."
+    }
+  ],
+  "findings_count": 6,
+  "resolved": 6,
+  "remaining": [],
+  "additional_bounded_probe": {
+    "name": "Temporal finalization candidate identity",
+    "observed": "Actual 1 FPS candidate remains candidate under a required 2 FPS contract even when a previously accepted 2 FPS receipt is ordered last in a controlled glob enumeration. Current code binds finalization to candidate artifact hash.",
+    "same_input_basis": true,
+    "native_media_executed": true,
+    "persistent_regression": "No duplicate regression was added; result was observed through a standalone actual-media probe."
+  },
+  "reviewed_file_identity": [
+    {
+      "path": "app/imaginery/assets.py",
+      "sha256": "0cdde4167bd068058d2cc2511352f2a043990780aa5563700e249bdaba436249"
+    },
+    {
+      "path": "app/imaginery/meshes.py",
+      "sha256": "b859e4c2e1c4e889c1a27732482d2870066669574403312471cbe377febca06b"
+    },
+    {
+      "path": "app/imaginery/geometry.py",
+      "sha256": "a915c9fd2f1dbd48281b758445e2a585af7ab8562708c72f8f4a52976df4bf51"
+    },
+    {
+      "path": "app/imaginery/snapshot.py",
+      "sha256": "fadb35af5e5ef322b3e6defac384e87ee440f8fda973bed7762703177b9410c7"
+    },
+    {
+      "path": "app/imaginery/physics.py",
+      "sha256": "bbc9f140a21d66fa3eaa44260f5dc3b26264901f4704fa33d854535bd8e39928"
+    },
+    {
+      "path": "app/imaginery/renderer.py",
+      "sha256": "9af67df1bf6011ff396bf7b5b266f8fcc6a7e478e4e4d767a1fab49919ce6806"
+    },
+    {
+      "path": "app/imaginery/luxcore_backend.py",
+      "sha256": "db04daaa45f09fd2c868092ef75a4711f138aa8abc0c29a07c14baef4f1934e9"
+    },
+    {
+      "path": "app/imaginery/service.py",
+      "sha256": "b810c1703748116f09edfc14feceaf8e439891db8c2fe0b6ddf40d9c7c5ace9f"
+    },
+    {
+      "path": "app/imaginery/store.py",
+      "sha256": "30f37cbe8bb4d1b6c39d6396c0e299f722dfb15325940c5e7543fe3a4ca767ba"
+    },
+    {
+      "path": "app/imaginery/workflow.py",
+      "sha256": "231517ca9afd58fa7b9e0bb300ae694a182e14be15652809879e133af866b053"
+    },
+    {
+      "path": "app/imaginery/narrative.py",
+      "sha256": "5bcff783e06d00a6fe38963b77643862623bbfefe09cbe3a93a623b4c3a8d840"
+    },
+    {
+      "path": "app/imaginery/portability.py",
+      "sha256": "996d793bfd3952cd5a87cc8a6260b7f2061775fef6cc90acabd92fdc263a5dae"
+    },
+    {
+      "path": "tests/test_review_upgrade.py",
+      "sha256": "3f9ff336d228115869b3cf50446c96570f972c899eb5d4c0e680d0b35d59d465"
+    },
+    {
+      "path": "tests/test_video_upgrade.py",
+      "sha256": "4402f902e2a76e93c2dbfc69fc05d2596ef1fa978cc3c337c6bed2266ba95281"
+    }
+  ],
+  "review_status": "bounded_review_complete_known_findings_resolved",
+  "regression_history": [
+    {
+      "command": "PYTHONPATH=app /workspace/scratch/31feb1446d71/work/head_rebuild_20261121/runtime_env/bin/python -m pytest tests/test_review_upgrade.py tests/test_video_upgrade.py::test_first_video_frame_supports_native_shutter_preroll -q",
+      "passed": 5,
+      "failed": 1,
+      "elapsed_seconds": 1.06,
+      "exit_code": 1,
+      "failure": "RV06 before owner fix",
+      "environment_warning": "anyio pytest plugin deprecation only"
+    },
+    {
+      "command": "PYTHONPATH=app /workspace/scratch/31feb1446d71/work/head_rebuild_20261121/runtime_env/bin/python -m pytest tests/test_review_upgrade.py -q",
+      "passed": 5,
+      "failed": 0,
+      "elapsed_seconds": 0.62,
+      "exit_code": 0,
+      "environment_warning": "anyio pytest plugin deprecation only"
+    }
+  ],
+  "final_recorded_at_utc": "2026-11-21T04:19:10.651627+00:00"
+}
