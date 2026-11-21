@@ -38,6 +38,29 @@ def strict_triangle_masks(width, height):
     return np.all(barycentric > .02, axis=-1), np.any(barycentric < -.02, axis=-1)
 
 
+def independent_triangle_sample(request,x,y):
+    """Solve barycentrics from the documented 1/256-pixel raster grid.
+
+    D3D11.3 section 3.4.1, inherited by D3D12, requires exactly eight
+    fractional bits for coordinate snapping before attribute interpolation.
+    This oracle reads the original input only, never the native output or the
+    provider's packed buffers. Existing floating-point tolerances are unchanged.
+    https://microsoft.github.io/DirectX-Specs/d3d/archive/D3D11_3_FunctionalSpec.htm
+    """
+    mesh=request['meshes'][0]
+    positions=np.asarray(mesh['positions'],dtype=np.float32).astype(float)
+    transform=np.asarray(mesh['transform'],dtype=np.float32).astype(float)
+    world=np.column_stack([positions,np.ones(len(positions))])@transform.T
+    projection=np.asarray(request.get('camera',{}).get('view_projection',np.eye(4)),dtype=np.float32).astype(float)
+    clip=world@projection.T;ndc=clip[:,:3]/clip[:,3:4]
+    screen=np.column_stack([(ndc[:,0]+1)*request['width']/2,(1-ndc[:,1])*request['height']/2])
+    snapped=np.rint(screen*256)/256
+    barycentric=np.linalg.solve(np.vstack([snapped.T,np.ones(3)]),[x+.5,y+.5,1])
+    depth=float(barycentric@ndc[:,2])
+    perspective=barycentric/clip[:,3];perspective/=perspective.sum()
+    return perspective@world[:,:3],depth
+
+
 def test_image_provider_checks_real_format_bytes_and_truncation(tmp_path):
     pixels = np.array([[[20, 40, 60, 255], [80, 100, 120, 128]],
                        [[140, 160, 180, 64], [200, 220, 240, 0]]], dtype=np.uint8)
@@ -283,7 +306,7 @@ def test_actual_standard_closure_and_inverse_transpose_match_double_oracle():
     request['lighting'] = {'direction': [0, 0, -1], 'radiance': [1.2, .8, .4], 'ambient': .05}
     result = execute(request, ROOT)
     n = np.linalg.inv(transform[:3, :3]).T @ [0, 0, 1]; n /= np.linalg.norm(n)
-    world = np.array([.03125, -.03125, .4 * .03125 + .368])
+    world,expected_depth = independent_triangle_sample(request,16,16)
     v = np.array([0, 0, 2]) - world; v /= np.linalg.norm(v)
     light = np.array([0, 0, 1.]); half = v + light; half /= np.linalg.norm(half)
     nv, nl, nh, vh = [max(0, float(x)) for x in [n @ v, n @ light, n @ half, v @ half]]
@@ -296,7 +319,7 @@ def test_actual_standard_closure_and_inverse_transpose_match_double_oracle():
     diffuse = (1 - fresnel) * (1 - metalness) * albedo / np.pi
     expected = (diffuse + specular) * [1.2, .8, .4] * nl + albedo * .05
     np.testing.assert_allclose(result['color'][16][16], [*expected, 1], rtol=0, atol=2e-6)
-    np.testing.assert_allclose(result['normal_depth'][16][16], [*n, world[2]], rtol=0, atol=2e-6)
+    np.testing.assert_allclose(result['normal_depth'][16][16], [*n, expected_depth], rtol=0, atol=2e-6)
 
 
 @native
