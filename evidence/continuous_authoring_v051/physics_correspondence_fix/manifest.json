@@ -1,0 +1,131 @@
+{
+  "status": "final_source_frozen_verified",
+  "changed_source_files": [
+    "app/imaginery/physics.py"
+  ],
+  "new_test_files": [
+    "tests/test_physics_mesh_correspondence_v051.py"
+  ],
+  "prepatch": {
+    "path": "prepatch.xml",
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.834,
+    "expected_failure": true,
+    "meaning": "First retained-unused-row PLY fixture reproduced the actual normal count mismatch before the fix; stopped at first failure."
+  },
+  "final_regressions": [
+    {
+      "path": "postpatch.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.686
+    },
+    {
+      "path": "producer_regression/producer_final.xml",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 71.308
+    }
+  ],
+  "final_unique_test_count": 28,
+  "final_failures": 0,
+  "final_errors": 0,
+  "final_skipped": 0,
+  "source_unchanged_during_each_run": true,
+  "source_sha256": {
+    "app/imaginery/physics.py": "f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626",
+    "tests/test_physics_mesh_correspondence_v051.py": "8df5d0d4f2180ec9e234f1718e9a00f2286c66812ee93264aa996468321a20a2",
+    "app/imaginery/meshes.py": "b859e4c2e1c4e889c1a27732482d2870066669574403312471cbe377febca06b",
+    "app/imaginery/portrait_progress.py": "71399d5202d1b0a0a65adb987cfffe8d9b65a41702e3463aff82c0088ec645b5",
+    "app/imaginery/reconstruction_portrait.py": "011f76f5b352b8484b0c170f1b39fe72a171081625d67fcd1a6d7106f12821d1"
+  },
+  "fix": [
+    "PLY-only fix_texture=False preserves indexed vertex rows before authored normal validation",
+    "Read complete raw u/v, s/t or texture_u/texture_v arrays so nonfinite unused-row UV cannot be hidden by Trimesh zero fill",
+    "Existing validate_mesh_arrays and material loading retained; other mesh formats unchanged"
+  ],
+  "verification_scope": [
+    "Real file I/O and actual Trimesh loader for all 7 new parameterized cases",
+    "Existing 21 producer/geometry cases replay real editable PLY data across process boundaries",
+    "No mocked contact success, no full portrait completion or native render quality claim from these suites"
+  ],
+  "artifacts": [
+    {
+      "path": "physics.patch",
+      "bytes": 1685,
+      "sha256": "c044351b284e795af9cde42dae6b9b008ad6aa734e51545fee30617a8eaf7ade"
+    },
+    {
+      "path": "physics_before.py",
+      "bytes": 16229,
+      "sha256": "6e92872dd23c0b34b8bd9cedac351548565d5a1237dd84a3401521cac811ebc5"
+    },
+    {
+      "path": "postpatch.log",
+      "bytes": 803,
+      "sha256": "fe14d0f0bd8fff28e473bb6de79dee2c4dfa10ecf294d65a05d7baf55bf3ab0e"
+    },
+    {
+      "path": "postpatch.xml",
+      "bytes": 1360,
+      "sha256": "6d64b4597db37ad3b889660be0616e0aa0780e9a199310ebabb12a87fdba81b0"
+    },
+    {
+      "path": "postpatch_run.json",
+      "bytes": 793,
+      "sha256": "b4e715a20e564c61de446e920278f58f8a133eac8db8c742945ddc39bed4086b"
+    },
+    {
+      "path": "postpatch_source.json",
+      "bytes": 540,
+      "sha256": "bf6d567830d3e20592f8aabbd410e70de0d2301d571420e4b55cd1a79000b236"
+    },
+    {
+      "path": "prepatch.log",
+      "bytes": 4904,
+      "sha256": "137cd1c203400d0d234d374caeaf47b51d7f68201c43ef5dd492f1731b40a615"
+    },
+    {
+      "path": "prepatch.xml",
+      "bytes": 4292,
+      "sha256": "c300337280d4b709877ded0c7f2ec2000ff9d0ab32d4144c3e7279f641b8686b"
+    },
+    {
+      "path": "prepatch_source.json",
+      "bytes": 221,
+      "sha256": "dd0b2f8b4605a7834927a1e7899e0d467f68e425d557c2bf8aad46183978f1ed"
+    },
+    {
+      "path": "producer_regression/producer_final.xml",
+      "bytes": 3576,
+      "sha256": "b8154427ee16506a32f1136e7c1c2628140305e71874a07a32b9e7a2af0a1a07"
+    },
+    {
+      "path": "producer_regression/pytest.log",
+      "bytes": 815,
+      "sha256": "ec1cc11e63b66e1e4bcc57e02c0a787925b60472bc7618e59e46df30287a0de8"
+    },
+    {
+      "path": "producer_regression/run.json",
+      "bytes": 1095,
+      "sha256": "fe19f9a6fcdbcc0ade5ef3d7358a9f97207e0f33209da7ce85f6be7f63c365db"
+    },
+    {
+      "path": "producer_regression/source_after.json",
+      "bytes": 11941,
+      "sha256": "fb4ad6da99802ff452a9485f8a05a613de09668dfdc9d08da9f0c7c980901f3e"
+    },
+    {
+      "path": "producer_regression/source_before.json",
+      "bytes": 11941,
+      "sha256": "fb4ad6da99802ff452a9485f8a05a613de09668dfdc9d08da9f0c7c980901f3e"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/637f13332ed1/recovery/tools/portrait_native_authoring_demo.py", line 228, in <module>
+    main()
+  File "/workspace/scratch/637f13332ed1/recovery/tools/portrait_native_authoring_demo.py", line 201, in main
+    state, receipt = native_observe(service, work, state, label=args.label, size=args.size, spp=args.spp)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/637f13332ed1/recovery/tools/portrait_native_authoring_demo.py", line 64, in native_observe
+    state = retain(work, label + '-observe', service.call('authoring.observe', {
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/637f13332ed1/recovery/app/imaginery/service.py", line 69, in call
+    result=self._call(name,request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/637f13332ed1/recovery/app/imaginery/service.py", line 125, in _call
+    return dispatch(self,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/637f13332ed1/recovery/app/imaginery/extension_routes.py", line 178, in dispatch
+    return dispatch_authoring(service,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/637f13332ed1/recovery/app/imaginery/authoring_session.py", line 629, in dispatch_authoring
+    return getattr(AuthoringSession(service), operations[name])(copy.deepcopy(args or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/637f13332ed1/recovery/app/imaginery/authoring_session.py", line 512, in observe
+    raise RuntimeError('Intermediate native observation failed: ' + str(job.get('status')))
+RuntimeError: Intermediate native observation failed: failed

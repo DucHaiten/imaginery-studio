@@ -1,0 +1,253 @@
+{
+  "schema": "imaginery.continuous-authoring.native-summary.v051",
+  "input": "Existing portrait reference fixture; actual detector and held calibrated camera",
+  "local_edit": {
+    "selected_vertices": 239,
+    "changed_vertices": 239,
+    "unselected_vertices": 4407,
+    "unselected_changed": 0,
+    "unselected_bitwise_equal": true,
+    "faces_bitwise_equal": true,
+    "uv_bitwise_equal": true,
+    "source_outside_target_geometry_unchanged": true,
+    "max_actual_displacement_m": 0.0010137934732149152,
+    "max_actual_upward_m": 0.000999999586734762,
+    "before_sha256": "61a9dfd1c240008bbed2e98a2a722c3909483a49751dbf205b34add97950d51d",
+    "after_sha256": "c7b64ac522684cf9f62f339ff59cb9e4dd627038864682cf09ae8fc419ddf596"
+  },
+  "paired_native_images": {
+    "image_before_sha256": "439d3716f419790e8abead337c504a2a4046352b6fd6a9452e458c4e7f2607f2",
+    "image_after_sha256": "5544e61d297e9d2f13236fbc4a4a38a0691f93526a21f9ad11fe22317c055d8f",
+    "camera_exact": true,
+    "settings_exact": true,
+    "settings": {
+      "backend": "mitsuba",
+      "device": "cpu",
+      "width": 384,
+      "height": 384,
+      "spp": 64,
+      "batch_spp": 4,
+      "seed": 17,
+      "integrator": "path",
+      "max_depth": 2,
+      "denoise": false,
+      "aov": false
+    },
+    "roi_xywh": [
+      144,
+      93,
+      47,
+      29
+    ],
+    "roi_definition": "Bounding rectangle of projected before/after vertices on triangles incident to the changed-normal neighbourhood, plus2px; derived from topology before comparing image values",
+    "geometry_changed_vertices": 239,
+    "shading_neighbourhood_vertices": 445,
+    "rgb_absolute_difference_8bit": {
+      "inside": {
+        "pixels": 1363,
+        "changed_pixels": 81,
+        "mean_channel_difference": 0.21472242602103203,
+        "max_channel_difference": 35
+      },
+      "outside": {
+        "pixels": 146093,
+        "changed_pixels": 0,
+        "mean_channel_difference": 0.0,
+        "max_channel_difference": 0
+      }
+    },
+    "scope": "Paired fixed-camera fixed-seed image comparison; final portrait fidelity not assessed"
+  },
+  "next_stage": {
+    "stage": "surfaces",
+    "next_stage": "contacts",
+    "resumed_in_new_process": true,
+    "public_mesh_sha_matched_before_advance": true,
+    "consumed_positions_equal_edited_ply_world_positions": true,
+    "consumed_position_max_error_m": 0.0,
+    "output_anatomy": {
+      "path": "geometry/portrait_progress/4f73fcccdb7febbdf554d5a302c9bec3109d7357aceadcac92ce9d678ed03d4e.ply",
+      "sha256": "13209f33c7e8662d31195511240ed83b6f0a7a288aeca99f307d9ba0aeb67761",
+      "vertices": 74917,
+      "triangles": 138998
+    },
+    "counterfactual_scope": "The unedited comparison is the linear anatomical refinement only; the full unedited envelope pipeline was not rerun.",
+    "edited_input_influence_output_vertices": 5858,
+    "actual_surface_minus_edited_refinement": {
+      "all_lineage_max_m": 0.051333412809313285,
+      "edit_influenced_neighbourhood_max_m": 3.815512385336023e-09,
+      "edit_influenced_neighbourhood_mean_m": 1.3079384454309608e-09
+    },
+    "semantic_mouth_corners": [
+      {
+        "name": "face_61",
+        "output_vertex": 1555,
+        "refined_ancestor": 1555,
+        "coarse_vertex": 1555,
+        "refined_from_unedited_input_m": [
+          -0.022861638170070364,
+          -0.002043725718579026,
+          -0.058157684426987544
+        ],
+        "refined_from_edited_input_m": [
+          -0.02301805359275022,
+          -0.0021022616734285293,
+          -0.05722019269524026
+        ],
+        "actual_delivered_position_m": [
+          -0.02301805280148983,
+          -0.0021022616419941187,
+          -0.05722019448876381
+        ],
+        "predicted_edit_influence_m": [
+          -0.00015641542267985642,
+          -5.853595484950347e-05,
+          0.0009374917317472864
+        ],
+        "predicted_edit_influence_norm_m": 0.000952251536914899,
+        "actual_minus_unedited_refinement_m": [
+          -0.00015641463141946588,
+          -5.853592341509284e-05,
+          0.0009374899382237345
+        ],
+        "actual_minus_unedited_refinement_norm_m": 0.0009522496392873491,
+        "extra_surface_stage_offset_m": [
+          7.912603905424476e-10,
+          3.143441063002683e-11,
+          -1.7935235518962145e-09
+        ],
+        "extra_surface_stage_offset_norm_m": 1.9605631484396155e-09,
+        "actual_projected_pixel": [
+          154.5646387170769,
+          107.66452547408912
+        ],
+        "subdivision_support_vertices": [
+          434,
+          436,
+          526,
+          528,
+          543,
+          545,
+          1554,
+          1555,
+          1556
+        ],
+        "subdivision_support_weights": [
+          0.0244140625,
+          0.0244140625,
+          0.107421875,
+          0.107421875,
+          0.0244140625,
+          0.0244140625,
+          0.107421875,
+          0.47265625,
+          0.107421875
+        ]
+      },
+      {
+        "name": "face_291",
+        "output_vertex": 3838,
+        "refined_ancestor": 3838,
+        "coarse_vertex": 3838,
+        "refined_from_unedited_input_m": [
+          0.02348174888174981,
+          -0.0020178851362402384,
+          -0.058031522243254585
+        ],
+        "refined_from_edited_input_m": [
+          0.02363845955551369,
+          -0.002076476046568132,
+          -0.057093922812782694
+        ],
+        "actual_delivered_position_m": [
+          0.02363845892250538,
+          -0.00207647611387074,
+          -0.057093922048807144
+        ],
+        "predicted_edit_influence_m": [
+          0.00015671067376388237,
+          -5.859091032789365e-05,
+          0.0009375994304718915
+        ],
+        "predicted_edit_influence_norm_m": 0.000952409482347691,
+        "actual_minus_unedited_refinement_m": [
+          0.00015671004075556993,
+          -5.8590977630501584e-05,
+          0.000937600194447441
+        ],
+        "actual_minus_unedited_refinement_norm_m": 0.0009524101344280149,
+        "extra_surface_stage_offset_m": [
+          -6.330083124339581e-10,
+          -6.730260793119669e-11,
+          7.639755494892597e-10
+        ],
+        "extra_surface_stage_offset_norm_m": 9.944283809617686e-10,
+        "actual_projected_pixel": [
+          179.8677388424702,
+          108.88572407296337
+        ],
+        "subdivision_support_vertices": [
+          2795,
+          2797,
+          2872,
+          2874,
+          2887,
+          2889,
+          3837,
+          3838,
+          3839
+        ],
+        "subdivision_support_weights": [
+          0.0244140625,
+          0.0244140625,
+          0.107421875,
+          0.107421875,
+          0.0244140625,
+          0.0244140625,
+          0.107421875,
+          0.47265625,
+          0.107421875
+        ]
+      }
+    ],
+    "contacts_stage_executed": false,
+    "outer_layer_binding_executed": false,
+    "garment_support_conform_executed": true
+  },
+  "final_native_observation": {
+    "checkpoint_id": "2d2b7acc6e26430dad76f7b5bc3ed113",
+    "observation_id": "64df33b36732499b9fb3f60deeefe3c0",
+    "implementation_hash": "cac6d6264e132dafee5780fdc20d0cecc67ad7efcf6436f5c88644cf4f85eefe",
+    "physics_sha256": "f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626",
+    "render_completed": true,
+    "render_finite": true,
+    "render_job_id": "render_5153d23a5ba2",
+    "camera_and_settings_match_before_edit": true,
+    "public_read_image_exact": true,
+    "image_sha256": "3bc7339531c64e46a428a85ba154579d25480f7800fa4e62dc70a9ccfe8e5518",
+    "all_geometry_assets_unchanged_after_loader_adoption_and_render": true
+  },
+  "host_observation": {
+    "session_id": "a5e44fd1683d4e718d491f6e95c819e9",
+    "base_revision": 3,
+    "expected_checkpoint": "2d2b7acc6e26430dad76f7b5bc3ed113",
+    "action_id": "root-review-surfaces-20261122",
+    "observation_ids": [
+      "64df33b36732499b9fb3f60deeefe3c0"
+    ],
+    "decision": "revise",
+    "reviewer": "connected-host/root",
+    "notes": "The native surfaces frame now shows the head, hair and upper clothing together. Fragmented dark marks remain near the forehead and temples, and the eyes and mouth are still intermediate surfaces without final appearance. Keep this checkpoint for further authoring; this is not final portrait approval."
+  },
+  "current_state": {
+    "session_id": "a5e44fd1683d4e718d491f6e95c819e9",
+    "checkpoint_id": "2d2b7acc6e26430dad76f7b5bc3ed113",
+    "base_revision": 3,
+    "stage": "surfaces",
+    "status": "needs_revision",
+    "can_advance": false
+  },
+  "final_product_accepted": false,
+  "artifacts": "native_probe/final-manifest.json",
+  "failed_render_and_reader_fix": "native_probe/surfaces-blocker-manifest.json; physics_correspondence_fix/manifest.json"
+}

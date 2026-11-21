@@ -1,0 +1,43 @@
+{
+  "image_before_sha256": "439d3716f419790e8abead337c504a2a4046352b6fd6a9452e458c4e7f2607f2",
+  "image_after_sha256": "5544e61d297e9d2f13236fbc4a4a38a0691f93526a21f9ad11fe22317c055d8f",
+  "camera_exact": true,
+  "settings_exact": true,
+  "settings": {
+    "backend": "mitsuba",
+    "device": "cpu",
+    "width": 384,
+    "height": 384,
+    "spp": 64,
+    "batch_spp": 4,
+    "seed": 17,
+    "integrator": "path",
+    "max_depth": 2,
+    "denoise": false,
+    "aov": false
+  },
+  "roi_xywh": [
+    144,
+    93,
+    47,
+    29
+  ],
+  "roi_definition": "Bounding rectangle of projected before/after vertices on triangles incident to the changed-normal neighbourhood, plus2px; derived from topology before comparing image values",
+  "geometry_changed_vertices": 239,
+  "shading_neighbourhood_vertices": 445,
+  "rgb_absolute_difference_8bit": {
+    "inside": {
+      "pixels": 1363,
+      "changed_pixels": 81,
+      "mean_channel_difference": 0.21472242602103203,
+      "max_channel_difference": 35
+    },
+    "outside": {
+      "pixels": 146093,
+      "changed_pixels": 0,
+      "mean_channel_difference": 0.0,
+      "max_channel_difference": 0
+    }
+  },
+  "scope": "Paired fixed-camera fixed-seed image comparison; final portrait fidelity not assessed"
+}

@@ -1,199 +1,767 @@
 {
   "schema": "imaginery.continuous-authoring.validation.v051",
-  "basis": "Fresh runs against recovered application source; original pre-loss JUnit and PNG bytes are unavailable and not used here.",
-  "application_checkpoint": "9b421cf003cbbdb820383bab7554c449a0cfe568",
-  "distinct_tests": 137,
-  "passed": 137,
+  "status": "focused_validation_passed",
+  "basis": "Distinct cases on the final application code, selected from explicit fresh runs. Superseded environment-restoration failures remain retained. These results do not reuse pre-loss JUnit or image bytes.",
+  "application_physics_sha256": "f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626",
+  "distinct_tests": 165,
+  "passed": 165,
   "failed": 0,
   "errors": 0,
   "skipped": 0,
   "new_authoring_tests": 42,
-  "new_authoring_passed": 42,
+  "new_reader_regression_tests": 7,
+  "new_tests": 49,
   "runs": [
     {
-      "path": "recovery_validation/authoring.xml",
-      "sha256": "a3f611e3f3c42ea8f852daf70510947817ce62db14635a66d60c3db10672f401",
-      "tests": 11,
-      "passed": 11,
-      "failed": 0,
-      "errors": 0,
-      "skipped": 0
+      "path": "final_validation/control/junit.xml",
+      "sha256": "83db01b009f54e2c4bb284307cd9ede5ef86197abb1becc6cdc194aaab1ed3c8",
+      "executed_cases": 116,
+      "run_outcomes": {
+        "passed": 115,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "selected_cases": 95,
+      "excluded_modules_replaced_by_later_run": [
+        "test_geometry_upgrade",
+        "test_physics"
+      ]
     },
     {
-      "path": "recovery_validation/producers/portrait_progress_recovered.xml",
-      "sha256": "7abd48b6b096786d76e1b04ae3e87d666eea44e69dc5e5d440bbf99931812b12",
-      "tests": 21,
-      "passed": 21,
-      "failed": 0,
-      "errors": 0,
-      "skipped": 0
+      "path": "final_validation/control/reader-restored.xml",
+      "sha256": "5a856e76a0bef0a10d4e97916278fe7bce63ecc840ece5f6a7c7daebfc5407ef",
+      "executed_cases": 21,
+      "run_outcomes": {
+        "passed": 21,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "selected_cases": 21,
+      "excluded_modules_replaced_by_later_run": []
     },
     {
-      "path": "recovery_validation/regression.xml",
-      "sha256": "b84eec1ce61b25a94a8a1d3c77ac3e67af32033c722d5f672006ffb808d6991a",
-      "tests": 84,
-      "passed": 84,
-      "failed": 0,
-      "errors": 0,
-      "skipped": 0
+      "path": "final_validation/runtime/runtime-authoring-final.xml",
+      "sha256": "767fda6354dde6248001157ed777a8808e302cd24eaef5564c0554412d32b85b",
+      "executed_cases": 21,
+      "run_outcomes": {
+        "passed": 21,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "selected_cases": 21,
+      "excluded_modules_replaced_by_later_run": []
     },
     {
-      "path": "recovery_validation/runtime-authoring.xml",
-      "sha256": "20d65c58fd048a4bda3913134a2bb9b71be309ca4f69fb24a58e9471170dce6d",
-      "tests": 21,
-      "passed": 21,
-      "failed": 0,
-      "errors": 0,
-      "skipped": 0
+      "path": "physics_correspondence_fix/producer_regression/producer_final.xml",
+      "sha256": "b8154427ee16506a32f1136e7c1c2628140305e71874a07a32b9e7a2af0a1a07",
+      "executed_cases": 21,
+      "run_outcomes": {
+        "passed": 21,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "selected_cases": 21,
+      "excluded_modules_replaced_by_later_run": []
+    },
+    {
+      "path": "physics_correspondence_fix/postpatch.xml",
+      "sha256": "6d64b4597db37ad3b889660be0616e0aa0780e9a199310ebabb12a87fdba81b0",
+      "executed_cases": 7,
+      "run_outcomes": {
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "selected_cases": 7,
+      "excluded_modules_replaced_by_later_run": []
     }
   ],
-  "scope": [
-    "Revision-bound local geometry edits and exact unselected positions",
-    "Checkpoint crash reconciliation and session ownership",
-    "Native image bytes through ordinary MCP and CLI disposition",
-    "Task waiting_host, owned continuation and unchanged final predicates",
-    "Real staged portrait contact, source correspondence and process persistence",
-    "Existing verification, task, proof and workflow integrity regressions"
+  "superseded_failed_cases": [
+    {
+      "test": "tests.test_geometry_upgrade::test_geometry_cache_repairs_changed_part_payload_and_sdf_is_measured_closed",
+      "run": "final_validation/control/junit.xml",
+      "status": "failed",
+      "resolved_by": "final_validation/control/reader-restored.xml",
+      "cause": "Restored baseline dependency vendor/ink/src/kit/p78-quadric-preview.js, then rebuilt Ink with its normal loader."
+    }
   ],
+  "environment_restoration": "One baseline Ink source file was missing in the recovered environment. Restoring its exact Git blob and rebuilding resolved the affected case. The rebuilt checked-in bundle also incorporates the UV-preservation logic already present in the unchanged baseline source.",
+  "source_changes_during_final_application_runs": false,
   "complete_release_qualification": false,
-  "known_unresolved_prior_failure": "Full single-photo portrait completion previously stopped at 79 zero-area triangles after Float32 conversion; its original validation remains unchanged and this fresh focused suite does not rerun that full benchmark.",
+  "known_unresolved_prior_failure": "Full single-photo portrait completion previously stopped at 79 zero-area triangles after Float32 conversion. The original geometry validator is unchanged; the complete portrait benchmark was not rerun in these focused runs.",
+  "scope": [
+    "Revision-bound geometry edits and exact unselected positions",
+    "Checkpoint reconciliation, scene ownership and native observation",
+    "Ordinary CLI/MCP/task continuation and unchanged final predicates",
+    "Actual portrait stage persistence and contact consumers",
+    "PLY row correspondence and rejection of invalid authored normals or UV",
+    "Existing verification, workflow, collision and geometry regressions"
+  ],
   "test_nodes": {
-    "tests.test_authoring_session_v051::test_public_session_edits_observes_and_reopens_the_same_mesh": "passed",
-    "tests.test_authoring_session_v051::test_scopes_stale_edits_and_explicit_adoption_keep_original_goal": "passed",
-    "tests.test_authoring_session_v051::test_one_review_one_stage_failure_is_recoverable_and_consumes_current_edit": "passed",
-    "tests.test_authoring_session_v051::test_concurrent_source_change_wins_over_a_computed_stage": "passed",
-    "tests.test_authoring_session_v051::test_hiding_existing_geometry_does_not_bypass_the_observation_review_gate": "passed",
-    "tests.test_authoring_session_v051::test_durable_store_commit_reconciles_without_reapplying_action[before_head_publication]": "passed",
-    "tests.test_authoring_session_v051::test_durable_store_commit_reconciles_without_reapplying_action[after_head_publication]": "passed",
-    "tests.test_authoring_session_v051::test_asset_change_during_checkpoint_retention_cannot_publish_a_new_head": "passed",
-    "tests.test_authoring_task_v051::test_owned_task_pauses_observes_edits_and_resumes_one_shared_scene": "passed",
-    "tests.test_authoring_task_v051::test_backend_completion_does_not_replace_original_final_predicate": "passed",
-    "tests.test_authoring_task_v051::test_configured_host_receives_pending_authoring_when_final_review_is_unavailable": "passed",
-    "tests.test_portrait_progress_v051::test_real_contact_resume_uses_edited_mesh_in_new_process_and_relocated_project": "passed",
-    "tests.test_portrait_progress_v051::test_checkpoint_refuses_changed_dependencies_without_advancing[missing_input]": "passed",
-    "tests.test_portrait_progress_v051::test_checkpoint_refuses_changed_dependencies_without_advancing[changed_input]": "passed",
-    "tests.test_portrait_progress_v051::test_checkpoint_refuses_changed_dependencies_without_advancing[implementation]": "passed",
-    "tests.test_portrait_progress_v051::test_checkpoint_refuses_changed_dependencies_without_advancing[checkpoint_array]": "passed",
-    "tests.test_portrait_progress_v051::test_edit_cannot_silently_change_bound_triangle_correspondence": "passed",
-    "tests.test_portrait_progress_v051::test_real_contact_failure_retains_inspectable_editable_checkpoint": "passed",
-    "tests.test_portrait_progress_v051::test_stage_preserves_host_camera_material_binding_and_entity_metadata": "passed",
-    "tests.test_portrait_progress_v051::test_reference_edit_is_not_silently_replaced_by_retained_observations": "passed",
-    "tests.test_portrait_progress_v051::test_array_codec_preserves_shapes_and_cannot_confuse_user_mapping_with_array_marker": "passed",
-    "tests.test_portrait_body_contact_v051::test_lower_prior_conforms_to_real_garment_without_changing_head_skin_or_topology[0]": "passed",
-    "tests.test_portrait_body_contact_v051::test_lower_prior_conforms_to_real_garment_without_changing_head_skin_or_topology[1]": "passed",
-    "tests.test_portrait_body_contact_v051::test_source_garment_change_alters_delivered_positions_and_missing_evidence_keeps_prior": "passed",
-    "tests.test_portrait_body_contact_v051::test_actual_lower_skin_observation_is_fixed_and_heldout_clothing_cannot_authorize_change": "passed",
-    "tests.test_portrait_body_contact_v051::test_observed_skin_patch_is_exactly_fixed_while_adjacent_supported_prior_moves": "passed",
-    "tests.test_portrait_detail_v051::test_outer_layer_has_real_anatomical_contacts_without_moving_unrelated_surface[0]": "passed",
-    "tests.test_portrait_detail_v051::test_outer_layer_has_real_anatomical_contacts_without_moving_unrelated_surface[1]": "passed",
-    "tests.test_portrait_repair_v051::test_current_template_socket_bags_become_true_spherical_lid_apertures[0.123-angles0]": "passed",
-    "tests.test_portrait_repair_v051::test_current_template_socket_bags_become_true_spherical_lid_apertures[0.19-angles1]": "passed",
-    "tests.test_portrait_repair_v051::test_refinement_preserves_protected_anatomical_faces_not_only_positions[0.123-angles0]": "passed",
-    "tests.test_portrait_repair_v051::test_refinement_preserves_protected_anatomical_faces_not_only_positions[0.19-angles1]": "passed",
-    "tests.test_verification_loop_v051::test_actual_work_two_independent_process_checks_and_sealed_final_acceptance": "passed",
-    "tests.test_verification_loop_v051::test_returning_an_artifact_path_without_a_final_file_predicate_cannot_authorize_publication": "passed",
-    "tests.test_verification_loop_v051::test_hidden_early_input_fails_external_final_rewinds_whole_causal_history_and_repairs": "passed",
-    "tests.test_verification_loop_v051::test_missing_local_review_input_repairs_only_review_without_rebuilding_current_ancestors": "passed",
-    "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[missing_gate-Missing required gate mapping]": "passed",
-    "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[missing_final-Missing required final mapping]": "passed",
-    "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[empty_checks-actual checks]": "passed",
-    "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[empty_assertions-actual nonempty assertions]": "passed",
-    "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[caller_pass-Unsupported contract fields]": "passed",
-    "tests.test_verification_loop_v051::test_contract_weakening_and_unchanged_tail_retry_escalate_without_execution": "passed",
-    "tests.test_verification_loop_v051::test_stale_produced_bytes_block_readonly_publication_and_reopen_gates": "passed",
-    "tests.test_verification_loop_v051::test_current_input_and_exact_producer_body_are_part_of_reusable_evidence[input]": "passed",
-    "tests.test_verification_loop_v051::test_current_input_and_exact_producer_body_are_part_of_reusable_evidence[producer_body]": "passed",
-    "tests.test_verification_loop_v051::test_finite_budget_and_cancel_resume_never_repeat_completed_producer": "passed",
-    "tests.test_verification_loop_v051::test_crash_after_real_mutation_retains_unknown_effect_and_requires_causal_repair": "passed",
-    "tests.test_verification_loop_v051::test_crash_after_durable_receipt_advances_without_repeating_the_effect": "passed",
-    "tests.test_verification_loop_v051::test_one_gate_can_perform_multiple_real_scene_edits_before_its_checks": "passed",
-    "tests.test_verification_loop_v051::test_repair_cannot_replace_a_previously_executed_checker_with_a_lying_body": "passed",
-    "tests.test_verification_loop_v051::test_receipt_tampering_reopens_and_event_chain_tampering_never_replays_as_success": "passed",
-    "tests.test_verification_loop_v051::test_check_phase_cannot_mutate_authored_scene_and_report_clean_values": "passed",
-    "tests.test_verification_loop_v051::test_replay_reconciles_missing_context_event_and_context_corruption_blocks_completion": "passed",
-    "tests.test_verification_loop_v051::test_large_real_result_retains_exact_replay_without_copying_payload_into_every_event": "passed",
-    "tests.test_verification_loop_v051::test_host_summary_reads_actual_failure_result_and_declares_omissions": "passed",
-    "tests.test_verification_loop_v051::test_exact_state_pages_pin_owned_event_and_preserve_full_contract_across_later_work": "passed",
-    "tests.test_verification_loop_v051::test_publication_acceptance_never_creates_history_for_a_missing_loop": "passed",
-    "tests.test_verification_loop_v051::test_local_repair_cannot_replace_declared_shell_or_extensionless_checker_body[review.sh-420]": "passed",
-    "tests.test_verification_loop_v051::test_local_repair_cannot_replace_declared_shell_or_extensionless_checker_body[review_command-420]": "passed",
-    "tests.test_verification_loop_v051::test_local_repair_cannot_replace_declared_shell_or_extensionless_checker_body[review.data-493]": "passed",
-    "tests.test_verification_routes_v051::test_public_binding_is_immutable_and_source_replace_preserves_it": "passed",
-    "tests.test_verification_routes_v051::test_loop_work_cannot_start_a_new_goal_to_remove_its_own_publication_guard": "passed",
-    "tests.test_verification_routes_v051::test_completed_evidence_is_bound_to_the_original_goal_and_criteria[new_goal]": "passed",
-    "tests.test_verification_routes_v051::test_completed_evidence_is_bound_to_the_original_goal_and_criteria[new_criterion]": "passed",
-    "tests.test_verification_routes_v051::test_workflow_checks_are_provisional_inside_only_and_cannot_publish_mid_loop": "passed",
-    "tests.test_verification_routes_v051::test_cli_and_mcp_use_the_same_owned_loop_and_budget_exit_code": "passed",
-    "tests.test_verification_routes_v051::test_later_mesh_and_asset_mutations_invalidate_public_current_evidence": "passed",
-    "tests.test_verification_routes_v051::test_recording_stop_inside_loop_does_not_wait_for_its_parent_run": "passed",
-    "tests.test_verification_routes_v051::test_default_reference_final_goal_controls_publication_after_real_consumers[complete_owner_goal]": "passed",
-    "tests.test_verification_routes_v051::test_default_reference_final_goal_controls_publication_after_real_consumers[missing_owner_part]": "passed",
-    "tests.test_verification_routes_v051::test_real_candidate_final_consumer_controls_same_bytes_publication[True]": "passed",
-    "tests.test_verification_routes_v051::test_real_candidate_final_consumer_controls_same_bytes_publication[False]": "passed",
-    "tests.test_verification_context_v051::test_replay_preserves_failure_and_idempotent_observation": "passed",
-    "tests.test_verification_context_v051::test_late_repair_keeps_original_failure_and_goal": "passed",
-    "tests.test_verification_context_v051::test_modified_contract_or_history_is_rejected": "passed",
-    "tests.test_verification_continuation_v051::test_actual_host_reads_original_contract_repairs_earliest_failure_and_finishes_same_owned_loop": "passed",
-    "tests.test_verification_continuation_v051::test_configured_host_cannot_read_or_repair_a_foreign_loop": "passed",
-    "tests.test_task_continuation_v050::test_progressive_views_preserve_omissions_and_immutable_full_universe": "passed",
-    "tests.test_task_continuation_v050::test_oversized_record_uses_exact_handle_and_bounded_byte_chunks": "passed",
-    "tests.test_task_continuation_v050::test_duplicate_reordered_events_reconstruct_and_actual_gap_resyncs": "passed",
-    "tests.test_task_continuation_v050::test_no_adapter_does_not_turn_written_work_into_background_execution": "passed",
-    "tests.test_task_continuation_v050::test_actual_configured_process_continues_normal_factory_and_current_scope": "passed",
-    "tests.test_task_continuation_v050::test_adapter_cannot_author_its_own_success_or_mutate_its_pinned_body": "passed",
-    "tests.test_task_continuation_v050::test_original_budget_is_not_reset_by_resume_or_larger_request": "passed",
-    "tests.test_task_continuation_v050::test_original_deadline_terminates_the_actual_adapter_turn": "passed",
-    "tests.test_task_continuation_v050::test_owner_stop_drains_actual_adapter_and_survives_other_task": "passed",
-    "tests.test_task_continuation_v050::test_changed_current_source_blocks_action_from_earlier_adapter_context": "passed",
-    "tests.test_task_continuation_v050::test_real_host_interruption_keeps_uncertain_action_without_duplicate_effect": "passed",
-    "tests.test_task_continuation_routes_v050::test_actual_cli_continuation_retains_public_service_views_and_receipts": "passed",
-    "tests.test_task_continuation_routes_v050::test_unavailable_host_is_incomplete_on_actual_cli_and_keeps_required_work": "passed",
-    "tests.test_task_continuation_routes_v050::test_real_mcp_session_discovers_and_reads_progressive_task_and_event_views": "passed",
-    "tests.test_wiring_control_v051::test_ui_edit_uses_public_service_once_and_preserves_stale_revision": "passed",
-    "tests.test_wiring_control_v051::test_builtin_semantic_mesh_measurement_executes_as_a_normal_task": "passed",
-    "tests.test_wiring_control_v051::test_calibration_semantics_use_actual_result_path_without_scene_mutation": "passed",
-    "tests.test_wiring_control_v051::test_existing_task_run_automatically_repairs_after_releasing_its_lock": "passed",
-    "tests.test_wiring_control_v051::test_repeated_task_run_cannot_reset_exhausted_continuation_budget": "passed",
-    "tests.test_wiring_control_v051::test_causal_repair_compare_and_set_preserves_newer_work_and_original_checks": "passed",
-    "tests.test_wiring_control_v051::test_native_review_bytes_reach_configured_host_and_keep_visual_obligation_open": "passed",
-    "tests.test_wiring_control_v051::test_retained_diagnosis_maps_only_existing_causal_transform_and_rechecks": "passed",
-    "tests.test_proof_closure_v050::test_actual_revocation_stales_consumed_descendants_but_preserves_order_only_work": "passed",
-    "tests.test_proof_closure_v050::test_new_equivalent_execution_does_not_replace_actual_old_consumed_support": "passed",
-    "tests.test_proof_closure_v050::test_actual_missing_positive_remains_unknown_and_retrospective_receipt_is_rejected": "passed",
-    "tests.test_proof_closure_v050::test_canonical_support_cannot_be_omitted_from_actual_bound_arguments": "passed",
-    "tests.test_proof_closure_v050::test_changed_declared_read_stales_only_its_exact_support_branch": "passed",
-    "tests.test_proof_closure_v050::test_explicit_typed_prior_state_is_support_without_current_work_order": "passed",
-    "tests.test_proof_closure_v050::test_wrong_typed_prior_state_blocks_actual_dispatch": "passed",
-    "tests.test_proof_closure_v050::test_reverse_closure_uses_immutable_support_even_if_derived_index_is_missing": "passed",
-    "tests.test_proof_closure_v050::test_unknown_read_footprint_expands_to_current_source_without_a_fake_precise_claim": "passed",
-    "tests.test_workflow_upgrade::test_required_fail_unknown_and_optional_fail_unknown_are_distinct": "passed",
-    "tests.test_workflow_upgrade::test_scoped_repair_failure_preserves_source_history_journal_and_redo": "passed",
-    "tests.test_workflow_upgrade::test_step_exact_key_boundary_and_reference_cleanup": "passed",
-    "tests.test_workflow_upgrade::test_assets_source_and_implementation_identity_invalidate_receipts": "passed",
-    "tests.test_workflow_upgrade::test_receipt_integrity_and_unavailable_recording_temporal_providers": "passed",
-    "tests.test_workflow_upgrade::test_unimplemented_criterion_parameters_are_not_silently_passed": "passed",
-    "tests.test_workflow_upgrade::test_finalization_keeps_old_publication_for_failed_unknown_or_stale_input": "passed",
-    "tests.test_workflow_upgrade::test_field_dependency_effect_includes_geometry_with_default_material_binding": "passed",
-    "tests.test_authoring_geometry_v051::test_scoped_edit_keeps_uv_faces_unselected_regions_and_original_files": "passed",
-    "tests.test_authoring_geometry_v051::test_native_pick_face_and_paged_vertex_reads_preserve_indices": "passed",
-    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change0-duplicates]": "passed",
-    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change1-range]": "passed",
-    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change2-integer]": "passed",
-    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change3-stale]": "passed",
-    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change4-finite]": "passed",
-    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change5-No selected]": "passed",
-    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change6-protected]": "passed",
-    "tests.test_authoring_geometry_v051::test_float32_orientation_and_collapsed_triangle_are_rejected": "passed",
-    "tests.test_authoring_geometry_v051::test_affected_triangle_is_checked_against_unselected_geometry": "passed",
-    "tests.test_authoring_geometry_v051::test_shared_vertex_does_not_hide_a_folded_fan": "passed",
-    "tests.test_authoring_geometry_v051::test_legitimate_uv_seam_boundaries_do_not_become_false_self_intersections": "passed",
-    "tests.test_authoring_geometry_v051::test_existing_unrelated_intersection_does_not_become_a_global_quality_claim": "passed",
-    "tests.test_authoring_geometry_v051::test_all_edits_validate_before_any_candidate_is_written": "passed",
-    "tests.test_authoring_geometry_v051::test_source_mesh_owner_is_updated_so_snapshot_cannot_restore_original_positions": "passed",
-    "tests.test_authoring_geometry_v051::test_native_before_after_frames_consume_the_edited_part_without_touching_other_parts": "passed",
-    "tests.test_authoring_protocol_v051::test_all_nine_authoring_routes_have_discoverable_contracts_and_read_permissions": "passed",
-    "tests.test_authoring_protocol_v051::test_stdio_observe_emits_exact_native_png_while_retaining_needs_review": "passed",
-    "tests.test_authoring_protocol_v051::test_cli_unreviewed_session_is_incomplete_but_read_is_a_successful_query": "passed",
-    "tests.test_authoring_protocol_v051::test_cli_bridge_waiting_for_host_is_not_an_operation_completion": "passed"
+    "tests.test_authoring_session_v051::test_public_session_edits_observes_and_reopens_the_same_mesh": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_authoring_session_v051::test_scopes_stale_edits_and_explicit_adoption_keep_original_goal": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_authoring_session_v051::test_one_review_one_stage_failure_is_recoverable_and_consumes_current_edit": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_authoring_session_v051::test_concurrent_source_change_wins_over_a_computed_stage": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_authoring_session_v051::test_hiding_existing_geometry_does_not_bypass_the_observation_review_gate": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_authoring_session_v051::test_durable_store_commit_reconciles_without_reapplying_action[before_head_publication]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_authoring_session_v051::test_durable_store_commit_reconciles_without_reapplying_action[after_head_publication]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_authoring_session_v051::test_asset_change_during_checkpoint_retention_cannot_publish_a_new_head": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_authoring_task_v051::test_owned_task_pauses_observes_edits_and_resumes_one_shared_scene": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_authoring_task_v051::test_backend_completion_does_not_replace_original_final_predicate": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_authoring_task_v051::test_configured_host_receives_pending_authoring_when_final_review_is_unavailable": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_actual_work_two_independent_process_checks_and_sealed_final_acceptance": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_returning_an_artifact_path_without_a_final_file_predicate_cannot_authorize_publication": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_hidden_early_input_fails_external_final_rewinds_whole_causal_history_and_repairs": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_missing_local_review_input_repairs_only_review_without_rebuilding_current_ancestors": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[missing_gate-Missing required gate mapping]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[missing_final-Missing required final mapping]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[empty_checks-actual checks]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[empty_assertions-actual nonempty assertions]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[caller_pass-Unsupported contract fields]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_contract_weakening_and_unchanged_tail_retry_escalate_without_execution": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_stale_produced_bytes_block_readonly_publication_and_reopen_gates": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_current_input_and_exact_producer_body_are_part_of_reusable_evidence[input]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_current_input_and_exact_producer_body_are_part_of_reusable_evidence[producer_body]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_finite_budget_and_cancel_resume_never_repeat_completed_producer": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_crash_after_real_mutation_retains_unknown_effect_and_requires_causal_repair": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_crash_after_durable_receipt_advances_without_repeating_the_effect": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_one_gate_can_perform_multiple_real_scene_edits_before_its_checks": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_repair_cannot_replace_a_previously_executed_checker_with_a_lying_body": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_receipt_tampering_reopens_and_event_chain_tampering_never_replays_as_success": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_check_phase_cannot_mutate_authored_scene_and_report_clean_values": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_replay_reconciles_missing_context_event_and_context_corruption_blocks_completion": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_large_real_result_retains_exact_replay_without_copying_payload_into_every_event": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_host_summary_reads_actual_failure_result_and_declares_omissions": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_exact_state_pages_pin_owned_event_and_preserve_full_contract_across_later_work": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_publication_acceptance_never_creates_history_for_a_missing_loop": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_local_repair_cannot_replace_declared_shell_or_extensionless_checker_body[review.sh-420]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_local_repair_cannot_replace_declared_shell_or_extensionless_checker_body[review_command-420]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_loop_v051::test_local_repair_cannot_replace_declared_shell_or_extensionless_checker_body[review.data-493]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_routes_v051::test_public_binding_is_immutable_and_source_replace_preserves_it": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_routes_v051::test_loop_work_cannot_start_a_new_goal_to_remove_its_own_publication_guard": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_routes_v051::test_completed_evidence_is_bound_to_the_original_goal_and_criteria[new_goal]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_routes_v051::test_completed_evidence_is_bound_to_the_original_goal_and_criteria[new_criterion]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_routes_v051::test_workflow_checks_are_provisional_inside_only_and_cannot_publish_mid_loop": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_routes_v051::test_cli_and_mcp_use_the_same_owned_loop_and_budget_exit_code": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_routes_v051::test_later_mesh_and_asset_mutations_invalidate_public_current_evidence": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_routes_v051::test_recording_stop_inside_loop_does_not_wait_for_its_parent_run": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_routes_v051::test_default_reference_final_goal_controls_publication_after_real_consumers[complete_owner_goal]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_routes_v051::test_default_reference_final_goal_controls_publication_after_real_consumers[missing_owner_part]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_routes_v051::test_real_candidate_final_consumer_controls_same_bytes_publication[True]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_routes_v051::test_real_candidate_final_consumer_controls_same_bytes_publication[False]": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_context_v051::test_replay_preserves_failure_and_idempotent_observation": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_context_v051::test_late_repair_keeps_original_failure_and_goal": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_context_v051::test_modified_contract_or_history_is_rejected": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_continuation_v051::test_actual_host_reads_original_contract_repairs_earliest_failure_and_finishes_same_owned_loop": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_verification_continuation_v051::test_configured_host_cannot_read_or_repair_a_foreign_loop": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_v050::test_progressive_views_preserve_omissions_and_immutable_full_universe": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_v050::test_oversized_record_uses_exact_handle_and_bounded_byte_chunks": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_v050::test_duplicate_reordered_events_reconstruct_and_actual_gap_resyncs": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_v050::test_no_adapter_does_not_turn_written_work_into_background_execution": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_v050::test_actual_configured_process_continues_normal_factory_and_current_scope": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_v050::test_adapter_cannot_author_its_own_success_or_mutate_its_pinned_body": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_v050::test_original_budget_is_not_reset_by_resume_or_larger_request": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_v050::test_original_deadline_terminates_the_actual_adapter_turn": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_v050::test_owner_stop_drains_actual_adapter_and_survives_other_task": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_v050::test_changed_current_source_blocks_action_from_earlier_adapter_context": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_v050::test_real_host_interruption_keeps_uncertain_action_without_duplicate_effect": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_routes_v050::test_actual_cli_continuation_retains_public_service_views_and_receipts": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_routes_v050::test_unavailable_host_is_incomplete_on_actual_cli_and_keeps_required_work": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_task_continuation_routes_v050::test_real_mcp_session_discovers_and_reads_progressive_task_and_event_views": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_wiring_control_v051::test_ui_edit_uses_public_service_once_and_preserves_stale_revision": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_wiring_control_v051::test_builtin_semantic_mesh_measurement_executes_as_a_normal_task": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_wiring_control_v051::test_calibration_semantics_use_actual_result_path_without_scene_mutation": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_wiring_control_v051::test_existing_task_run_automatically_repairs_after_releasing_its_lock": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_wiring_control_v051::test_repeated_task_run_cannot_reset_exhausted_continuation_budget": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_wiring_control_v051::test_causal_repair_compare_and_set_preserves_newer_work_and_original_checks": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_wiring_control_v051::test_native_review_bytes_reach_configured_host_and_keep_visual_obligation_open": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_wiring_control_v051::test_retained_diagnosis_maps_only_existing_causal_transform_and_rechecks": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_proof_closure_v050::test_actual_revocation_stales_consumed_descendants_but_preserves_order_only_work": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_proof_closure_v050::test_new_equivalent_execution_does_not_replace_actual_old_consumed_support": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_proof_closure_v050::test_actual_missing_positive_remains_unknown_and_retrospective_receipt_is_rejected": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_proof_closure_v050::test_canonical_support_cannot_be_omitted_from_actual_bound_arguments": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_proof_closure_v050::test_changed_declared_read_stales_only_its_exact_support_branch": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_proof_closure_v050::test_explicit_typed_prior_state_is_support_without_current_work_order": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_proof_closure_v050::test_wrong_typed_prior_state_blocks_actual_dispatch": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_proof_closure_v050::test_reverse_closure_uses_immutable_support_even_if_derived_index_is_missing": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_proof_closure_v050::test_unknown_read_footprint_expands_to_current_source_without_a_fake_precise_claim": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_workflow_upgrade::test_required_fail_unknown_and_optional_fail_unknown_are_distinct": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_workflow_upgrade::test_scoped_repair_failure_preserves_source_history_journal_and_redo": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_workflow_upgrade::test_step_exact_key_boundary_and_reference_cleanup": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_workflow_upgrade::test_assets_source_and_implementation_identity_invalidate_receipts": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_workflow_upgrade::test_receipt_integrity_and_unavailable_recording_temporal_providers": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_workflow_upgrade::test_unimplemented_criterion_parameters_are_not_silently_passed": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_workflow_upgrade::test_finalization_keeps_old_publication_for_failed_unknown_or_stale_input": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_workflow_upgrade::test_field_dependency_effect_includes_geometry_with_default_material_binding": {
+      "status": "passed",
+      "run": "final_validation/control/junit.xml"
+    },
+    "tests.test_physics::test_ink_door_edit_changes_actual_capsule_passage": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces0-None-None]": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces1-None-None]": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces2-None-None]": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces3-None-None]": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces4-normals4-None]": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces5-normals5-None]": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces6-None-uv6]": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_mesh_rejects_nonfinite_vertices_and_retains_optional_attributes": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_closed_sphere_seams_and_intentionally_open_sheet": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_vertex_touching_closed_shells_are_not_a_manifold": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_declared_topology_parts_budget_and_unknown_methods": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_actual_fcl_contact_threshold_changes_acceptance": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_terrain_sampling_diagnostic_is_consumed_by_declared_requirement": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_bound_wall_field_uses_one_mask_chart_and_does_not_double_normal": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_outer_field_cache_tracks_source_bytes_and_rebuilds_missing_or_corrupt_outputs": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_geometry_cache_repairs_changed_part_payload_and_sdf_is_measured_closed": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_original_surface_nets_two_sphere_nonmanifold_fixture_is_rejected": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_worker_override_and_dependency_content_change_cache_identity": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_active_parts_collision_coverage_includes_planar_primitives": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_geometry_upgrade::test_native_opaque_format_is_retained_without_claiming_triangle_validation": {
+      "status": "passed",
+      "run": "final_validation/control/reader-restored.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_scoped_edit_keeps_uv_faces_unselected_regions_and_original_files": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_native_pick_face_and_paged_vertex_reads_preserve_indices": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change0-duplicates]": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change1-range]": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change2-integer]": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change3-stale]": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change4-finite]": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change5-No selected]": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change6-protected]": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_float32_orientation_and_collapsed_triangle_are_rejected": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_affected_triangle_is_checked_against_unselected_geometry": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_shared_vertex_does_not_hide_a_folded_fan": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_legitimate_uv_seam_boundaries_do_not_become_false_self_intersections": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_existing_unrelated_intersection_does_not_become_a_global_quality_claim": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_all_edits_validate_before_any_candidate_is_written": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_source_mesh_owner_is_updated_so_snapshot_cannot_restore_original_positions": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_geometry_v051::test_native_before_after_frames_consume_the_edited_part_without_touching_other_parts": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_protocol_v051::test_all_nine_authoring_routes_have_discoverable_contracts_and_read_permissions": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_protocol_v051::test_stdio_observe_emits_exact_native_png_while_retaining_needs_review": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_protocol_v051::test_cli_unreviewed_session_is_incomplete_but_read_is_a_successful_query": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_authoring_protocol_v051::test_cli_bridge_waiting_for_host_is_not_an_operation_completion": {
+      "status": "passed",
+      "run": "final_validation/runtime/runtime-authoring-final.xml"
+    },
+    "tests.test_portrait_progress_v051::test_real_contact_resume_uses_edited_mesh_in_new_process_and_relocated_project": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_progress_v051::test_checkpoint_refuses_changed_dependencies_without_advancing[missing_input]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_progress_v051::test_checkpoint_refuses_changed_dependencies_without_advancing[changed_input]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_progress_v051::test_checkpoint_refuses_changed_dependencies_without_advancing[implementation]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_progress_v051::test_checkpoint_refuses_changed_dependencies_without_advancing[checkpoint_array]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_progress_v051::test_edit_cannot_silently_change_bound_triangle_correspondence": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_progress_v051::test_real_contact_failure_retains_inspectable_editable_checkpoint": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_progress_v051::test_stage_preserves_host_camera_material_binding_and_entity_metadata": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_progress_v051::test_reference_edit_is_not_silently_replaced_by_retained_observations": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_progress_v051::test_array_codec_preserves_shapes_and_cannot_confuse_user_mapping_with_array_marker": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_body_contact_v051::test_lower_prior_conforms_to_real_garment_without_changing_head_skin_or_topology[0]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_body_contact_v051::test_lower_prior_conforms_to_real_garment_without_changing_head_skin_or_topology[1]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_body_contact_v051::test_source_garment_change_alters_delivered_positions_and_missing_evidence_keeps_prior": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_body_contact_v051::test_actual_lower_skin_observation_is_fixed_and_heldout_clothing_cannot_authorize_change": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_body_contact_v051::test_observed_skin_patch_is_exactly_fixed_while_adjacent_supported_prior_moves": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_detail_v051::test_outer_layer_has_real_anatomical_contacts_without_moving_unrelated_surface[0]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_detail_v051::test_outer_layer_has_real_anatomical_contacts_without_moving_unrelated_surface[1]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_repair_v051::test_current_template_socket_bags_become_true_spherical_lid_apertures[0.123-angles0]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_repair_v051::test_current_template_socket_bags_become_true_spherical_lid_apertures[0.19-angles1]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_repair_v051::test_refinement_preserves_protected_anatomical_faces_not_only_positions[0.123-angles0]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_portrait_repair_v051::test_refinement_preserves_protected_anatomical_faces_not_only_positions[0.19-angles1]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/producer_regression/producer_final.xml"
+    },
+    "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_preserves_retained_ply_vertex_indices[u_v]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/postpatch.xml"
+    },
+    "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_preserves_retained_ply_vertex_indices[s_t]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/postpatch.xml"
+    },
+    "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_preserves_retained_ply_vertex_indices[texture_u_texture_v]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/postpatch.xml"
+    },
+    "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_rejects_nonfinite_uv_on_retained_unused_vertex[u_v]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/postpatch.xml"
+    },
+    "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_rejects_nonfinite_uv_on_retained_unused_vertex[s_t]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/postpatch.xml"
+    },
+    "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_rejects_nonfinite_uv_on_retained_unused_vertex[texture_u_texture_v]": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/postpatch.xml"
+    },
+    "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_rejects_zero_normal_on_retained_unused_vertex": {
+      "status": "passed",
+      "run": "physics_correspondence_fix/postpatch.xml"
+    }
   }
 }

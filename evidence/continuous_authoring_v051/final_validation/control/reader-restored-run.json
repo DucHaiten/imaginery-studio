@@ -1,0 +1,28 @@
+{
+  "scope": "Fresh rerun of the 21 affected baseline physics/geometry-upgrade cases after exact p78 source restoration and normal Ink bundle rebuild. Initial 115-pass/1-fail evidence is retained.",
+  "started_at": "2026-11-21T20:53:48.465636+00:00",
+  "cwd": "/workspace/scratch/637f13332ed1/recovery",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_physics.py",
+    "tests/test_geometry_upgrade.py",
+    "-q",
+    "--junitxml=/workspace/scratch/637f13332ed1/recovery/evidence/continuous_authoring_v051/final_validation/control/reader-restored.xml"
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "environment": {
+    "IMAGINERY_ROOT": "/workspace/scratch/637f13332ed1/recovery",
+    "PYTHONPATH": "/workspace/scratch/637f13332ed1/recovery/app:/workspace/scratch/637f13332ed1/recovery/runtime/python",
+    "QT_QPA_PLATFORM": "offscreen",
+    "IMAGINERY_RENDER_THREADS": "2",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "dependency_restoration": "dependency-restoration.json",
+  "hash_scope": "All regular app and vendor/ink files excluding generated Python caches, node_modules and .git; selected tests.",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T20:53:57.095951+00:00",
+  "source_changes": []
+}

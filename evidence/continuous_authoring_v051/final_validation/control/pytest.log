@@ -1,0 +1,131 @@
+........................................................................ [ 62%]
+.......................................F....                             [100%]
+=================================== FAILURES ===================================
+_ test_geometry_cache_repairs_changed_part_payload_and_sdf_is_measured_closed __
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-7/test_geometry_cache_repairs_ch0')
+
+    def test_geometry_cache_repairs_changed_part_payload_and_sdf_is_measured_closed(tmp_path):
+        rock=entity('rock','rock',{'radii':[0.3,0.25,0.2],'resolution':0.05})
+        result=compile_entity(rock,tmp_path,seed=7)
+        assert result['mesh_validation']['topology']['closed']
+        path=tmp_path/result['parts'][0]['path'];original=path.read_bytes();path.write_bytes(b'broken part')
+        repeated=compile_entity(rock,tmp_path,seed=7)
+        assert repeated['cache_key']==result['cache_key'] and path.read_bytes()==original
+        rock['params']['simplify']={'targetTriangles':40}
+>       simplified=compile_entity(rock,tmp_path)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_geometry_upgrade.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/imaginery/geometry.py:196: in compile_entity
+    manifest=simplify_compiled_manifest(json.loads(completed.stdout),temporary,entity)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/imaginery/geometry_v050.py:647: in simplify_compiled_manifest
+    result = process_mesh(arrays['positions'], arrays['indices'], [{'op': 'simplify', **spec}], arrays['normals'], arrays['uv'], groups)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/imaginery/geometry_v050.py:568: in process_mesh
+    current = simplify_mesh(v, f, n, tex, face_groups=groups, **args)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+vertices = array([[ 0.02038816, -0.02783311, -0.250591  ],
+       [ 0.07743175, -0.02929679, -0.24978301],
+       [ 0.0747    , -...4291,  0.05365721,  0.2493143 ],
+       [-0.05986233,  0.05365721,  0.2493143 ]],
+      shape=(3936, 3), dtype=float32)
+faces = array([[   0,    1,    2],
+       [   3,    4,    5],
+       [   6,    7,    8],
+       ...,
+       [3927, 3928, 3929],
+       [3930, 3931, 3932],
+       [3933, 3934, 3935]], shape=(1312, 3), dtype=int32)
+normals = array([[-0.09521104, -0.05031255, -0.99418485],
+       [ 0.10356694, -0.03570768, -0.9939813 ],
+       [ 0.0253868 , -...8099,  0.09543862,  0.99424917],
+       [-0.05845252,  0.17104882,  0.9835271 ]],
+      shape=(3936, 3), dtype=float32)
+uv = array([[ 0.02038816, -0.02783311],
+       [ 0.07743175, -0.02929679],
+       [ 0.0747    , -0.0515011 ],
+       ...,
+ ... ,  0.02770455],
+       [-0.04304291,  0.05365721],
+       [-0.05986233,  0.05365721]], shape=(3936, 2), dtype=float32)
+target_triangles = 40
+face_groups = [{'owner': 'rock', 'surface': 'rock', 'material': 'default', 'part': 'body'}, {'owner': 'rock', 'surface': 'rock', 'ma...aterial': 'default', 'part': 'body'}, {'owner': 'rock', 'surface': 'rock', 'material': 'default', 'part': 'body'}, ...]
+preserve_boundary = True, preserve_seams = True, preserve_normals = False
+max_error_m = None, max_pairs = 1700000
+
+    def simplify_mesh(vertices, faces, normals=None, uv=None, *, target_triangles,
+                      face_groups=None, preserve_boundary=True, preserve_seams=True,
+                      preserve_normals=False, max_error_m=None, max_pairs=1700000):
+        """Run pinned QEM, preserve group/UV seams, and keep constrained/budget status."""
+        checked = validate_mesh_arrays(vertices, faces, normals, uv)
+        v, f, n, tex = [checked[k] for k in ('vertices', 'faces', 'normals', 'uv')]
+        if type(target_triangles) is not int or not 1 <= target_triangles <= len(f):
+            raise ValueError('target_triangles must be in the inclusive range 1..input triangles')
+        if type(max_pairs) is not int or not 1 <= max_pairs <= 8000000:
+            raise ValueError('max_pairs must be an integer in 1..8000000')
+        if max_error_m is not None:
+            _positive(max_error_m, 'max_error_m', zero=True)
+        groups = face_groups or [{} for _ in f]
+        if len(groups) != len(f):
+            raise ValueError('face_groups must match face count')
+        v, f, n, tex, point_alias = _weld(v, f, n, tex, preserve_normals=preserve_normals)
+        groups = [{**(g if isinstance(g, dict) else {'material': str(g)}), '_source_face': i} for i, g in enumerate(groups)]
+        from .geometry import compiler_identity
+        identity = compiler_identity()
+        vendor = Path(__file__).resolve().parents[2] / 'vendor' / 'ink'
+        script = "const fs=require('node:fs'), ink=require(process.argv[1]), q=JSON.parse(fs.readFileSync(0,'utf8'));const r=ink.load().KIT.procedural.geometry.simplifyQEM(q.mesh,q.options);process.stdout.write(JSON.stringify(r));"
+        options = {'target': target_triangles, 'preserveBoundary': bool(preserve_boundary), 'preserveSeams': bool(preserve_seams), 'maxPairs': max_pairs, 'groups': groups}
+        if max_error_m is not None:
+            options['maxError'] = max_error_m
+        mesh_input = {'points': v.tolist(), 'triangles': f.tolist()}
+        if tex is not None:
+            mesh_input['uv'] = tex.tolist()
+        options['preserveUV'] = bool(preserve_seams)
+        completed = subprocess.run([identity['node'], '-e', script, str(vendor / 'index.js')], input=json.dumps({'mesh': mesh_input, 'options': options}, allow_nan=False), capture_output=True, text=True, timeout=180)
+        if completed.returncode:
+>           raise ValueError('QEM failed: ' + completed.stderr[-1500:])
+E           ValueError: QEM failed: [eval]:1
+E           const fs=require('node:fs'), ink=require(process.argv[1]), q=JSON.parse(fs.readFileSync(0,'utf8'));const r=ink.load().KIT.procedural.geometry.simplifyQEM(q.mesh,q.options);process.stdout.write(JSON.stringify(r));
+E                                                                                                                                                         ^
+E           
+E           TypeError: ink.load(...).KIT.procedural.geometry.simplifyQEM is not a function
+E               at [eval]:1:143
+E               at runScriptInThisContext (node:internal/vm:219:10)
+E               at node:internal/process/execution:451:12
+E               at [eval]-wrapper:6:24
+E               at runScriptInContext (node:internal/process/execution:449:60)
+E               at evalFunction (node:internal/process/execution:283:30)
+E               at evalTypeScript (node:internal/process/execution:295:3)
+E               at node:internal/main/eval_string:71:3
+E           
+E           Node.js v24.22.3
+
+app/imaginery/geometry_v050.py:146: ValueError
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/test_verification_routes_v051.py: 48 warnings
+  /workspace/scratch/637f13332ed1/recovery/runtime/python/skimage/measure/_marching_cubes_lewiner.py:237: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    ar.shape = shape
+
+tests/test_verification_routes_v051.py::test_default_reference_final_goal_controls_publication_after_real_consumers[complete_owner_goal]
+tests/test_verification_routes_v051.py::test_default_reference_final_goal_controls_publication_after_real_consumers[missing_owner_part]
+  /workspace/scratch/637f13332ed1/recovery/runtime/python/skimage/measure/_marching_cubes_lewiner.py:213: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    faces.shape = -1, 3
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_geometry_upgrade.py::test_geometry_cache_repairs_changed_part_payload_and_sdf_is_measured_closed
+1 failed, 115 passed, 51 warnings in 148.23s (0:02:28)

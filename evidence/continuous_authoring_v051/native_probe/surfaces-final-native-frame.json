@@ -1,0 +1,301 @@
+{
+  "status": "completed",
+  "revision": 3,
+  "source_id": "project_074b92fbf606",
+  "snapshot_sha256": "fb53a1ca81e810c4235a3d24904b28bb4e09b72005fe0e51c5718178cf4ccb05",
+  "camera": {
+    "position": [
+      0.00013035430058312258,
+      -0.8105130214129179,
+      -0.015832291735523567
+    ],
+    "target": [
+      0.00013035430058312258,
+      0.03948697858708203,
+      -0.030832291735523567
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 28,
+    "near_clip": 0.001,
+    "far_clip": 1000,
+    "aperture_radius": 0,
+    "focus_distance": 0.85,
+    "exposure": 0,
+    "profile": "neutral",
+    "distortion": 0,
+    "chromatic_aberration": 0,
+    "grain": 0,
+    "shutter": 0,
+    "projection": "orthographic",
+    "width": 384,
+    "height": 384,
+    "fx": 543.0166687862894,
+    "fy": 543.0166687862894,
+    "cx": 168.55688049284316,
+    "cy": 77.5096594868893,
+    "world_to_camera": [
+      [
+        0.9985883718268603,
+        0.023229576935629145,
+        0.04776662441047938,
+        0.0
+      ],
+      [
+        0.050958522209788706,
+        -0.1653098890767003,
+        -0.984924296373911,
+        0.0
+      ],
+      [
+        -0.014983079335523425,
+        0.9859680660796478,
+        -0.16626027789217923,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "distortion_coefficients": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "near_m": 1e-06,
+    "calibration": "supplied_fixture_camera",
+    "scale_status": "assumed_fixture_gauge",
+    "units": "m",
+    "world_up": "Z",
+    "camera_axes": "right_down_forward"
+  },
+  "display_profile": {
+    "distortion": 0.0,
+    "chromatic_aberration": 0.0,
+    "grain": 0.0,
+    "vignette": 0.0,
+    "contrast": 1.0,
+    "name": "neutral",
+    "exposure_ev": 0.0,
+    "view_transform": "fixed ACES fitted RGB curve then sRGB OETF",
+    "auto_exposure": false,
+    "lens_crop_scale": 1,
+    "lens_edge_policy": "inscribed lens crop; no stretched edge pixels"
+  },
+  "dimensions": [
+    384,
+    384
+  ],
+  "width": 384,
+  "height": 384,
+  "settings": {
+    "width": 384,
+    "height": 384,
+    "spp": 64,
+    "seed": 17,
+    "max_depth": 2,
+    "integrator": "path",
+    "denoise": false,
+    "batch_spp": 4,
+    "tile_size": 512,
+    "aov": false,
+    "transparent_background": false,
+    "release_native_before_postprocess": "auto",
+    "backend": "mitsuba",
+    "device": "cpu"
+  },
+  "paths": {
+    "snapshot": "/workspace/scratch/637f13332ed1/recovery/evidence/continuous_authoring_v051/fresh_portrait_r2/project/renders/render_5153d23a5ba2/snapshot.json",
+    "metadata": "/workspace/scratch/637f13332ed1/recovery/evidence/continuous_authoring_v051/fresh_portrait_r2/project/renders/render_5153d23a5ba2/frame.json",
+    "preview": "/workspace/scratch/637f13332ed1/recovery/evidence/continuous_authoring_v051/fresh_portrait_r2/project/renders/render_5153d23a5ba2/preview.png",
+    "progress": "/workspace/scratch/637f13332ed1/recovery/evidence/continuous_authoring_v051/fresh_portrait_r2/project/renders/render_5153d23a5ba2/progress.json",
+    "linear_exr": "/workspace/scratch/637f13332ed1/recovery/evidence/continuous_authoring_v051/fresh_portrait_r2/project/renders/render_5153d23a5ba2/linear.exr",
+    "png": "/workspace/scratch/637f13332ed1/recovery/evidence/continuous_authoring_v051/fresh_portrait_r2/project/renders/render_5153d23a5ba2/frame.png"
+  },
+  "renderer": {
+    "name": "Mitsuba",
+    "version": "3.9.1",
+    "drjit_version": "1.5.0",
+    "implementation_sha256": "63b6f75ef76459c1c4bca083061b75138ea726954317078eb58641fad6a49828",
+    "native_core_identity": null,
+    "variant": "llvm_ad_rgb",
+    "device": "CPU · Mitsuba LLVM/Embree",
+    "backend": "mitsuba",
+    "device_type": "cpu",
+    "device_selection": {
+      "id": "mitsuba:cpu",
+      "backend": "mitsuba",
+      "device": "cpu",
+      "device_type": "cpu",
+      "device_index": null,
+      "variant": "llvm_ad_rgb",
+      "label": "CPU · Mitsuba LLVM/Embree",
+      "name": "x86_64",
+      "vendor": "CPU",
+      "available": true,
+      "hardware_render_verified": true,
+      "requested_backend": "mitsuba",
+      "requested_device": "cpu",
+      "automatic_cpu_selection": false,
+      "required_features": [],
+      "feature_rejections": []
+    },
+    "native_curve_backend": null,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "thread_count": 2
+  },
+  "scene_audit": {
+    "materials": {
+      "demo_portrait_progress_b250f319": {
+        "source_type": "principled",
+        "source_id": "demo_portrait_progress_b250f319",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      }
+    },
+    "shapes": {
+      "[\"demo_portrait\",\"hair\"]": {
+        "entity_id": "demo_portrait",
+        "part_id": "hair",
+        "material_id": "demo_portrait_progress_b250f319",
+        "source_path": "/workspace/scratch/637f13332ed1/recovery/evidence/continuous_authoring_v051/fresh_portrait_r2/project/renders/render_5153d23a5ba2/compiled-input/files/0e74eb76da7c1b1ee148/cfa62a704250099db45f82cc0426fb06788b4bce2c0c51b1fb06600f5b0ef723.ply",
+        "native_type": "ply"
+      },
+      "[\"demo_portrait\",\"clothing\"]": {
+        "entity_id": "demo_portrait",
+        "part_id": "clothing",
+        "material_id": "demo_portrait_progress_b250f319",
+        "source_path": "/workspace/scratch/637f13332ed1/recovery/evidence/continuous_authoring_v051/fresh_portrait_r2/project/renders/render_5153d23a5ba2/compiled-input/files/0e74eb76da7c1b1ee148/54b946ff901238621642b09ffcb1584cb888c20f46c6fda8837733854cdec310.ply",
+        "native_type": "ply"
+      },
+      "[\"demo_portrait\",\"accessories\"]": {
+        "entity_id": "demo_portrait",
+        "part_id": "accessories",
+        "material_id": "demo_portrait_progress_b250f319",
+        "source_path": "/workspace/scratch/637f13332ed1/recovery/evidence/continuous_authoring_v051/fresh_portrait_r2/project/renders/render_5153d23a5ba2/compiled-input/files/0e74eb76da7c1b1ee148/ac287a441f472a9cf59cfbe12b3e88e88e20c3b5ff36f559a39b3091c12214c5.ply",
+        "native_type": "ply"
+      },
+      "[\"demo_portrait\",\"anatomy\"]": {
+        "entity_id": "demo_portrait",
+        "part_id": "anatomy",
+        "material_id": "demo_portrait_progress_b250f319",
+        "source_path": "/workspace/scratch/637f13332ed1/recovery/evidence/continuous_authoring_v051/fresh_portrait_r2/project/renders/render_5153d23a5ba2/compiled-input/files/0e74eb76da7c1b1ee148/4f73fcccdb7febbdf554d5a302c9bec3109d7357aceadcac92ce9d678ed03d4e.ply",
+        "native_type": "ply"
+      },
+      "[\"demo_portrait\",\"eye_0\"]": {
+        "entity_id": "demo_portrait",
+        "part_id": "eye_0",
+        "material_id": "demo_portrait_progress_b250f319",
+        "source_path": "/workspace/scratch/637f13332ed1/recovery/evidence/continuous_authoring_v051/fresh_portrait_r2/project/renders/render_5153d23a5ba2/compiled-input/files/0e74eb76da7c1b1ee148/af501d6c8fdd1cde0d8876c0689b1c26284d7b31d166400311a7a1484388a205.ply",
+        "native_type": "ply"
+      },
+      "[\"demo_portrait\",\"eye_1\"]": {
+        "entity_id": "demo_portrait",
+        "part_id": "eye_1",
+        "material_id": "demo_portrait_progress_b250f319",
+        "source_path": "/workspace/scratch/637f13332ed1/recovery/evidence/continuous_authoring_v051/fresh_portrait_r2/project/renders/render_5153d23a5ba2/compiled-input/files/0e74eb76da7c1b1ee148/02ae8d2591b8e56301301e2c41d7c78686a9057380606c33eb7426d6d9b27590.ply",
+        "native_type": "ply"
+      }
+    },
+    "lights": {},
+    "coordinate_system": "metres, right handed, Z up",
+    "rotation_order": "local X then Y then Z, degrees",
+    "camera_fov_axis": "vertical",
+    "integrator_selection": {
+      "requested": "path",
+      "native": "path",
+      "has_participating_media": false,
+      "reason": "surface path transport is physically equivalent when no participating medium exists"
+    },
+    "unused_source_materials_not_loaded": [
+      "default"
+    ],
+    "directional_emitters": [],
+    "shape_index_mapping": [
+      {
+        "index": 1,
+        "native_id": "[\"demo_portrait\",\"hair\"]"
+      },
+      {
+        "index": 2,
+        "native_id": "[\"demo_portrait\",\"clothing\"]"
+      },
+      {
+        "index": 3,
+        "native_id": "[\"demo_portrait\",\"accessories\"]"
+      },
+      {
+        "index": 4,
+        "native_id": "[\"demo_portrait\",\"anatomy\"]"
+      },
+      {
+        "index": 5,
+        "native_id": "[\"demo_portrait\",\"eye_0\"]"
+      },
+      {
+        "index": 6,
+        "native_id": "[\"demo_portrait\",\"eye_1\"]"
+      }
+    ],
+    "shape_index_warning": "AOV indices may mix under partial pixel coverage; exact selection uses a native camera ray and source IDs.",
+    "unique_native_bitmap_objects": 0,
+    "scene_cache": {
+      "hit": false,
+      "content_sha256": "78f5a510f75b91db18b149e6d562c5a9f0ba569f4bd9aca052a68da09804f41e",
+      "camera_pose_updated": true,
+      "key_excludes": "camera pose, display controls, source revision, sampling count and random seed",
+      "asset_validation": "resolved path, byte size and modification timestamp"
+    }
+  },
+  "color": {
+    "raw_exr": "linear RGB scene radiance, no exposure or lens effects",
+    "png": "fixed camera exposure + ACES fitted + sRGB + selected display profile"
+  },
+  "motion_blur": {
+    "applied": false,
+    "shutter_seconds_requested": 0,
+    "method": "instantaneous source snapshot; timeline motion blur requires external temporal supersampling"
+  },
+  "memory": {
+    "released_before_postprocess": false,
+    "release_native_before_postprocess_policy": "auto",
+    "automatic_release_pixel_threshold": 8000000,
+    "peak_rss_bytes": 206548992,
+    "scope": "this native worker process"
+  },
+  "sampling": {
+    "requested_spp": 64,
+    "max_wavefront_samples_per_batch": 1048576,
+    "tile_size": 512,
+    "complete_pixel_samples": 9437184,
+    "tile_mapping": "opaque tile coordinates delegated to the unchanged native full-frame camera; no upscaling",
+    "native_batches": 16
+  },
+  "timing": {
+    "build_seconds": 0.47535984599971925,
+    "render_seconds_synchronized": 0.7625025650008865,
+    "total_seconds": 1.320042820999788
+  },
+  "finite": true,
+  "mean_linear_rgb": [
+    0.23271942138671875,
+    0.28926628828048706,
+    0.3747256398200989
+  ]
+}

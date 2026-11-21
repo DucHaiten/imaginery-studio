@@ -1,0 +1,26 @@
+{
+  "status": "incomplete_missing_recovered_dependency",
+  "passed": 115,
+  "failed": 1,
+  "failed_cases": [
+    {
+      "classname": "tests.test_geometry_upgrade",
+      "name": "test_geometry_cache_repairs_changed_part_payload_and_sdf_is_measured_closed",
+      "time": "1.949"
+    }
+  ],
+  "control_95": "passed",
+  "reader_21": {
+    "passed": 20,
+    "failed": 1
+  },
+  "cause": {
+    "missing_path": "vendor/ink/src/kit/p78-quadric-preview.js",
+    "baseline_git_blob": "583da311169d40c59c61bc0a8000a1bb2fcf90ca",
+    "bytes": 9460,
+    "failure": "Ink rebuild omitted this missing source file; KIT.procedural.geometry.simplifyQEM was undefined.",
+    "changed_generated_file": "vendor/ink/dist/standalone.js"
+  },
+  "application_fix": "Physics PLY correspondence fix SHA256 f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626 was present for the entire run.",
+  "release_qualified": false
+}
