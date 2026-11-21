@@ -1,0 +1,629 @@
+"""Persistent authoring over the ordinary editable project and native frames.
+
+The session owns publication of staged proposals, not another scene. A producer
+checkpoint is private until the ordinary Store transaction has accepted it.
+An observed, explicitly reviewed checkpoint grants only one producer advance.
+Final product acceptance remains owned by the original workflow checks.
+"""
+from __future__ import annotations
+
+import base64
+import copy
+import json
+from pathlib import Path
+import re
+import time
+import uuid
+
+from .file_lock import exclusive_file_lock
+from .provenance import file_sha256, freeze_source, source_basis, verify_retained
+from .store import RevisionConflict, atomic_json, digest, merge_dict, validate_source
+
+SCHEMA = 'imaginery.authoring-session.v051'
+MAX_IMAGE_PAGE = 12000
+
+
+def _identity(value, label='identity'):
+    if not isinstance(value, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}', value):
+        raise ValueError('Invalid authoring ' + label)
+    return value
+
+
+def _revision(value):
+    if type(value) is not int or value < 0:
+        raise ValueError('Authoring requires a nonnegative integer base_revision')
+    return value
+
+
+def _strings(value, label):
+    if not isinstance(value, list) or any(not isinstance(item, str) or not item for item in value) or len(set(value)) != len(value):
+        raise ValueError(label + ' must be a list of unique nonempty strings')
+    return value
+
+
+def _goal(source):
+    workflow = source.get('workflow', {})
+    return {'goal': workflow.get('goal'), 'criteria': workflow.get('criteria')}
+
+
+def _field(source, pointer):
+    if not isinstance(pointer, str) or not pointer.startswith('/') or pointer == '/':
+        raise ValueError('Protected fields require an explicit JSON pointer')
+    value = source
+    for token in pointer[1:].split('/'):
+        token = token.replace('~1', '/').replace('~0', '~')
+        if isinstance(value, dict):
+            if token not in value:
+                raise ValueError('Protected field does not exist: ' + pointer)
+            value = value[token]
+        elif isinstance(value, list):
+            matches = [row for row in value if isinstance(row, dict) and row.get('id') == token]
+            if len(matches) == 1:
+                value = matches[0]
+            elif token.isdecimal() and int(token) < len(value):
+                value = value[int(token)]
+            else:
+                raise ValueError('Protected field needs a stable existing item: ' + pointer)
+        else:
+            raise ValueError('Protected field is not traversable: ' + pointer)
+    return value
+
+
+def _has_geometry(source, owned):
+    # Visibility is an authored choice, not a way to skip the next review.
+    return any(entity['id'] in owned for entity in source.get('entities', []))
+
+
+def _provider():
+    from . import portrait_progress
+    return portrait_progress
+
+
+def _bounded(value, depth=0):
+    """A context summary points to retained data instead of copying full arrays."""
+    if depth > 5:
+        return {'retained_type': type(value).__name__, 'summary_truncated': True}
+    if isinstance(value, dict):
+        rows = list(value.items())
+        result = {key: _bounded(item, depth + 1) for key, item in rows[:40]}
+        if len(rows) > 40:
+            result['omitted_keys'] = len(rows) - 40
+        return result
+    if isinstance(value, list):
+        if len(value) > 32:
+            return {'count': len(value), 'sample': [_bounded(item, depth + 1) for item in value[:8]], 'summary_truncated': True}
+        return [_bounded(item, depth + 1) for item in value]
+    return value[:1600] + '...' if isinstance(value, str) and len(value) > 1600 else value
+
+
+def _observation_handle(row):
+    keys = ('id', 'checkpoint_id', 'job_id', 'image_path', 'sha256', 'dimensions', 'camera')
+    result = {key: copy.deepcopy(row[key]) for key in keys}
+    result['image_sha256'] = row['sha256']
+    result['read_operation'] = {'operation': 'authoring.read_image', 'arguments': {
+        'session_id': row['session_id'], 'expected_checkpoint': row['checkpoint_id'],
+        'observation_id': row['id']}}
+    result['frame'] = {key: _bounded(row['frame'][key]) for key in
+                       ('revision', 'current_revision', 'is_current', 'hit_semantics', 'pick', 'roi', 'roi_scale')
+                       if key in row['frame']}
+    return result
+
+
+class AuthoringSession:
+    def __init__(self, service):
+        self.service = service
+        self.store = service.store
+        self.root = self.store.project_dir
+        self.folder = self.root / 'history' / 'authoring'
+        self.folder.mkdir(parents=True, exist_ok=True)
+
+    def _folder(self, identity):
+        folder = self.folder / _identity(identity, 'session identity')
+        if not folder.is_dir():
+            raise ValueError('Unknown authoring session')
+        return folder
+
+    def _save(self, state):
+        state['updated_at'] = time.time()
+        atomic_json(self._folder(state['id']) / 'session.json', state)
+
+    def _load(self, identity):
+        state = json.loads((self._folder(identity) / 'session.json').read_text(encoding='utf-8'))
+        if state.get('schema') != SCHEMA or state.get('project_id') != self.store.snapshot()['id']:
+            raise ValueError('Authoring session does not belong to this project')
+        self.store.refresh()
+        if state.get('pending'):
+            self._recover(state)
+        return state
+
+    def _head_source(self, state):
+        head = state['checkpoint']
+        source = json.loads(Path(head['source_path']).read_text(encoding='utf-8'))
+        if digest(source) != head['source_hash']:
+            raise ValueError('Authoring checkpoint source changed')
+        verify_retained(head['retained_manifest'])
+        return source
+
+    def _current(self, state):
+        self.store.refresh()
+        source = self.store.snapshot()
+        basis = source_basis(source, self.root)
+        return source, basis, basis['fingerprint'] == state['checkpoint']['basis']['fingerprint']
+
+    def _guard(self, state, before, proposal, *, material_ids=()):
+        if digest(_goal(proposal)) != state['original_goal_hash']:
+            raise ValueError('Authoring cannot change the original workflow goal or checks')
+        mutable = {'entities', 'materials', 'camera', 'assets', 'references', 'reference_pipeline', 'revision', 'selection'}
+        for key in set(before) | set(proposal):
+            if key not in mutable and before.get(key) != proposal.get(key):
+                raise ValueError('Authoring changed a protected source field: ' + key)
+        owned = set(state['owned_entity_ids'])
+        old = {entity['id']: entity for entity in before.get('entities', [])}
+        new = {entity['id']: entity for entity in proposal.get('entities', [])}
+        for identity in set(old) | set(new):
+            if identity not in owned and old.get(identity) != new.get(identity):
+                raise ValueError('Authoring changed an unrelated entity: ' + identity)
+        # A provider's receipt may name a pre-existing material for consumption;
+        # naming it does not silently grant permission to rewrite that material.
+        editable = set(state['editable_material_ids']) | (set(material_ids) - set(state['initial_material_ids']))
+        for identity, material in before.get('materials', {}).items():
+            if identity not in editable and material != proposal.get('materials', {}).get(identity):
+                raise ValueError('Authoring changed an unrelated material: ' + identity)
+        for pointer, original in state['protected_fields'].items():
+            if digest(_field(proposal, pointer)) != original:
+                raise ValueError('Authoring changed a protected field: ' + pointer)
+        # Existing reference/asset records must survive a staged addition.
+        for key in ('references', 'assets'):
+            available = {digest(item) for item in proposal.get(key, [])}
+            if any(digest(item) not in available for item in before.get(key, [])):
+                raise ValueError('Authoring replaced an existing ' + key + ' record')
+        validate_source(proposal)
+
+    def _require(self, state, request, *, allow_changed=False):
+        if request.get('expected_checkpoint') != state['checkpoint']['id']:
+            raise RevisionConflict('Authoring checkpoint is stale')
+        source, basis, matches = self._current(state)
+        if _revision(request.get('base_revision')) != source['revision']:
+            raise RevisionConflict('Authoring base_revision is stale')
+        if digest(_goal(source)) != state['original_goal_hash']:
+            raise RevisionConflict('Original authoring goal or checks changed')
+        if not matches and not allow_changed:
+            raise RevisionConflict('Current source or asset bytes differ from the authoring checkpoint; adopt the current edit explicitly')
+        return source, basis
+
+    def _action(self, state, request, operation):
+        action_id = _identity(request.get('action_id'), 'action identity')
+        request_hash = digest({'operation': operation, 'request': request})
+        previous = state['actions'].get(action_id)
+        if previous:
+            if previous['request_hash'] != request_hash:
+                raise ValueError('Authoring action identity was reused with a different request')
+            result = json.loads(Path(previous['response_path']).read_text(encoding='utf-8'))
+            return action_id, request_hash, {**result, 'replayed': True}
+        return action_id, request_hash, None
+
+    def _remember(self, state, action_id, request_hash, result):
+        path = self._folder(state['id']) / ('action-' + action_id + '.json')
+        atomic_json(path, result)
+        state['actions'][action_id] = {'request_hash': request_hash, 'response_path': str(path)}
+        if state.get('pending', {}).get('action_id') == action_id:
+            state.pop('pending')
+        self._save(state)
+        return result
+
+    def _checkpoint(self, state, source, producer, action_id):
+        identity = uuid.uuid4().hex
+        folder = self._folder(state['id']) / 'checkpoints' / identity
+        retained = freeze_source(source, self.root, folder / 'retained')
+        source_path = folder / 'source.json'
+        atomic_json(source_path, source)
+        atomic_json(folder / 'retained-source.json', retained['source'])
+        return {'id': identity, 'parent_id': state.get('checkpoint', {}).get('id'),
+                'source_path': str(source_path), 'source_hash': digest(source),
+                'revision': source['revision'], 'basis': retained['basis'],
+                'retained_manifest': retained['manifest_path'], 'action_id': action_id,
+                'producer': copy.deepcopy(producer), 'created_at': time.time()}
+
+    def _publish(self, state, head, protected_fields=None):
+        state['checkpoint'] = head
+        if protected_fields is not None:
+            state['protected_fields'] = protected_fields
+        state['producer'] = copy.deepcopy(head['producer'])
+        created_materials = [identity for identity in head['producer'].get('material_ids', [])
+                             if identity not in state['initial_material_ids']]
+        state['editable_material_ids'] = list(dict.fromkeys(state['editable_material_ids'] + created_materials))
+        state['observations'] = []
+        state['review'] = None
+        state.pop('stage_error', None)
+        # Keep a prepared transaction until its action response and ledger are
+        # durable. Recovery then also covers a crash after head publication.
+        source = self._head_source(state)
+        state['status'] = 'needs_observation' if _has_geometry(source, state['owned_entity_ids']) else 'ready_to_advance'
+        self._save(state)
+
+    def _commit(self, state, before, proposal, producer, action_id, request_hash, *, protected_fields=None, adopt=False, before_basis=None):
+        proposal = copy.deepcopy(proposal)
+        from .bindings import resolve_opening_bindings
+        resolve_opening_bindings(proposal)
+        self._guard(state, before, proposal, material_ids=producer.get('material_ids', []))
+        self.store.refresh()
+        expected_basis = before_basis or state['checkpoint']['basis']
+        if source_basis(self.store.snapshot(), self.root)['fingerprint'] != expected_basis['fingerprint']:
+            raise RevisionConflict('Source or assets changed during the authoring stage')
+        changed = digest(proposal) != digest(before) and not adopt
+        candidate = copy.deepcopy(proposal)
+        candidate['revision'] = before['revision'] + int(changed)
+        head = self._checkpoint(state, candidate, producer, action_id)
+        self.store.refresh()
+        if source_basis(self.store.snapshot(), self.root)['fingerprint'] != expected_basis['fingerprint']:
+            raise RevisionConflict('Source or assets changed while retaining the authoring checkpoint')
+        marker = 'authoring:' + state['id'] + ':' + action_id
+        state['pending'] = {'phase': 'prepared', 'action_id': action_id, 'request_hash': request_hash,
+                            'marker': marker, 'commit_required': changed,
+                            'head': head, 'protected_fields': protected_fields,
+                            'base_revision': before['revision']}
+        self._save(state)
+        if changed:
+            self.store.execute('source.replace', {'source': proposal, 'script': marker}, before['revision'])
+        self._publish(state, head, protected_fields)
+
+    def _recover(self, state):
+        pending = state['pending']
+        if pending.get('phase') == 'prepared':
+            head = pending['head']
+            committed = not pending['commit_required']
+            if not committed:
+                journal = self.root / 'history' / 'journal.ndjson'
+                if journal.is_file():
+                    for line in journal.read_text(encoding='utf-8').splitlines():
+                        try:
+                            event = json.loads(line)
+                        except ValueError:
+                            break
+                        if event.get('args', {}).get('script') == pending['marker'] and event.get('state_hash') == head['source_hash']:
+                            committed = True
+            if committed:
+                self._publish(state, head, pending.get('protected_fields'))
+                result = self._response(state)
+                self._remember(state, pending['action_id'], pending['request_hash'], {**result, 'recovered': True})
+                return
+        # An interrupted pure stage has no published source or session head.
+        state.pop('pending', None)
+        state['status'] = 'stage_failed'
+        state['stage_error'] = {'type': 'InterruptedStage', 'message': 'The interrupted stage has no committed checkpoint; current source remains authoritative.'}
+        self._remember(state, pending['action_id'], pending['request_hash'], self._response(state))
+
+    def _response(self, state, **extra):
+        source, basis, matches = self._current(state)
+        status = state['status'] if matches else 'requires_adoption'
+        geometry = _has_geometry(source, state['owned_entity_ids'])
+        review = state.get('review')
+        can_advance = (matches and state['provider'] != 'manual' and not state['producer'].get('complete') and
+                       (not geometry or bool(review and review.get('decision') == 'advance' and
+                        not review.get('consumed_by') and review.get('checkpoint_id') == state['checkpoint']['id'])))
+        pending = []
+        if not matches:
+            pending.append({'operation': 'authoring.edit', 'arguments': {'adopt_current': True}})
+        elif status == 'needs_observation':
+            pending.append({'operation': 'authoring.observe'})
+        elif status in {'needs_review', 'needs_revision', 'stage_failed'} and geometry:
+            pending.extend([{'operation': 'authoring.edit'}, {'operation': 'authoring.review'}])
+        elif status == 'ready_to_advance' and not state['producer'].get('complete') and state['provider'] != 'manual':
+            pending.append({'operation': 'authoring.advance'})
+        head = state['checkpoint']
+        checkpoint = {key: copy.deepcopy(head[key]) for key in
+                      ('id', 'parent_id', 'source_path', 'source_hash', 'revision', 'basis', 'retained_manifest', 'action_id', 'created_at')}
+        entities = []
+        for entity in source['entities']:
+            if entity['id'] not in state['owned_entity_ids']:
+                continue
+            row = {key: copy.deepcopy(entity.get(key)) for key in ('id', 'kind', 'position', 'rotation', 'scale', 'material', 'visible', 'parent')}
+            geometry_record = entity.get('geometry', {})
+            parts = geometry_record.get('parts') if geometry_record.get('render_parts') is not False and geometry_record.get('parts') else [geometry_record]
+            row['parts'] = [{key: part.get(key) for key in ('id', 'path', 'bounds', 'material') if key in part} for part in parts]
+            entities.append(row)
+        return {'schema': SCHEMA, 'session_id': state['id'], 'status': status,
+                'base_revision': source['revision'], 'checkpoint_id': state['checkpoint']['id'],
+                'stage': state['producer'].get('stage'), 'next_stage': state['producer'].get('next_stage'),
+                'can_advance': can_advance, 'has_geometry': geometry,
+                'needs_observation': matches and status == 'needs_observation',
+                'expected_checkpoint': state['checkpoint']['id'], 'checkpoint': checkpoint,
+                'current': {'revision': source['revision'], 'basis': basis, 'matches_checkpoint': matches,
+                            'project_path': str(self.root / 'project.json'), 'entities': entities,
+                            'entity_count': len(source['entities']), 'camera': copy.deepcopy(source['camera'])},
+                'producer': _bounded(state['producer']), 'producer_complete': bool(state['producer'].get('complete')),
+                'owned_entity_ids': state['owned_entity_ids'], 'editable_material_ids': state['editable_material_ids'],
+                'protected_fields': list(state['protected_fields']), 'observations': [_observation_handle(row) for row in state['observations'][-16:]],
+                'observation_count': len(state['observations']),
+                'review': copy.deepcopy(state.get('review')), 'stage_error': copy.deepcopy(state.get('stage_error')),
+                'last_error': copy.deepcopy(state.get('stage_error')),
+                'pending_controls': pending, 'goal_status': 'not_assessed',
+                'scope': 'Editable intermediate project; producer completion does not accept the original product goal.', **extra}
+
+    def create(self, request):
+        request = copy.deepcopy(request)
+        action_id = _identity(request.get('action_id'), 'action identity')
+        request_hash = digest(request)
+        index = self.folder / ('create-' + digest(action_id) + '.json')
+        with exclusive_file_lock(self.folder / 'create.lock'):
+            if index.is_file():
+                previous = json.loads(index.read_text(encoding='utf-8'))
+                if previous['request_hash'] != request_hash:
+                    raise ValueError('Authoring creation identity was reused')
+                return self.read({'session_id': previous['session_id']})
+            self.store.refresh()
+            source = self.store.snapshot()
+            initial_basis = source_basis(source, self.root)
+            if _revision(request.get('base_revision')) != source['revision']:
+                raise RevisionConflict('Authoring creation base_revision is stale')
+            provider = request.get('producer', 'manual')
+            if provider not in {'manual', 'portrait'}:
+                raise ValueError('Unsupported staged authoring provider')
+            args = copy.deepcopy(request.get('producer_args', {}))
+            if not isinstance(args, dict):
+                raise ValueError('producer_args must be an object')
+            owned = _strings(request.get('owned_entity_ids', [args.get('entity_id', 'reconstructed_portrait')] if provider == 'portrait' else []), 'owned_entity_ids')
+            if not owned:
+                raise ValueError('Authoring needs explicit owned_entity_ids')
+            editable = _strings(request.get('editable_material_ids', []), 'editable_material_ids')
+            protected = {pointer: digest(_field(source, pointer)) for pointer in _strings(request.get('protected_fields', []), 'protected_fields')}
+            identity = uuid.uuid4().hex
+            (self.folder / identity).mkdir()
+            state = {'schema': SCHEMA, 'id': identity, 'project_id': source['id'], 'provider': provider,
+                     'producer_args': args, 'original_goal_hash': digest(_goal(source)),
+                     'owned_entity_ids': owned, 'editable_material_ids': editable, 'protected_fields': protected,
+                     'initial_material_ids': list(source['materials']),
+                     'actions': {}, 'observations': [], 'review': None, 'created_at': time.time(),
+                     'status': 'ready_to_advance', 'producer': {'stage': 'manual', 'complete': False, 'material_ids': []}}
+            state['checkpoint'] = self._checkpoint(state, source, state['producer'], action_id + '-initial')
+            self._save(state)
+            atomic_json(index, {'session_id': identity, 'request_hash': request_hash})
+            if provider == 'portrait':
+                state['pending'] = {'phase': 'running', 'action_id': action_id, 'request_hash': request_hash}
+                self._save(state)
+                try:
+                    outcome = _provider().begin(args, source, self.root)
+                    producer = self._validate_producer(state, outcome)
+                    self._commit(state, source, outcome['source'], producer, action_id, request_hash, before_basis=initial_basis)
+                except Exception as exc:
+                    self._failure(state, exc)
+            else:
+                self._publish(state, state['checkpoint'])
+            return self._remember(state, action_id, request_hash, self._response(state))
+
+    def _validate_producer(self, state, outcome):
+        if not isinstance(outcome, dict) or not isinstance(outcome.get('source'), dict) or not isinstance(outcome.get('result'), dict):
+            raise ValueError('Staged provider must return a source proposal and retained metadata')
+        producer = outcome['result']
+        if set(producer.get('owned_entity_ids', [])) != set(state['owned_entity_ids']):
+            raise ValueError('Staged producer changed source ownership')
+        if type(producer.get('complete')) is not bool or not producer.get('checkpoint_id') or not producer.get('progress_id'):
+            raise ValueError('Staged provider needs an immutable checkpoint identity')
+        inspected = _provider().inspect(producer['progress_id'], self.root, checkpoint_id=producer['checkpoint_id'])
+        if digest(inspected) != digest(producer):
+            raise ValueError('Staged producer receipt differs from its immutable checkpoint')
+        return producer
+
+    def _failure(self, state, exc):
+        # A prepared commit may already be durable if publication was interrupted.
+        if state.get('pending', {}).get('phase') == 'prepared':
+            self._recover(state)
+            if state['status'] != 'stage_failed':
+                return
+        state.pop('pending', None)
+        state['status'] = 'stage_failed'
+        state['stage_error'] = {'type': type(exc).__name__, 'message': str(exc)}
+        for key in ('progress_id', 'checkpoint_id', 'stage', 'failure_path'):
+            value = getattr(exc, key, None)
+            if isinstance(value, (str, int, float, bool)):
+                state['stage_error'][key] = value
+        self._save(state)
+
+    def read(self, request):
+        folder = self._folder(request['session_id'])
+        with exclusive_file_lock(folder / 'session.lock'):
+            state = self._load(request['session_id'])
+            result = self._response(state)
+            if request.get('geometry'):
+                from .authoring_geometry import read_mesh_part
+                result['geometry'] = read_mesh_part(self.store.snapshot(), self.root, **request['geometry'])
+            return result
+
+    def edit(self, request):
+        with exclusive_file_lock(self._folder(request['session_id']) / 'session.lock'):
+            state = self._load(request['session_id'])
+            action_id, request_hash, previous = self._action(state, request, 'edit')
+            if previous:
+                return previous
+            adopt = request.get('adopt_current', False)
+            if type(adopt) is not bool:
+                raise ValueError('adopt_current must be boolean')
+            source, before_basis = self._require(state, request, allow_changed=adopt)
+            patches = request.get('patches', [])
+            edits = request.get('geometry_edits', [])
+            if not isinstance(patches, list) or not isinstance(edits, list):
+                raise ValueError('Authoring edits must be explicit lists')
+            if adopt and (patches or edits):
+                raise ValueError('Adopting current source cannot also submit a new mutation')
+            proposal = copy.deepcopy(source)
+            measurements = []
+            for item in patches:
+                if not isinstance(item, dict) or set(item) != {'target', 'patch'} or not isinstance(item['patch'], dict):
+                    raise ValueError('Authoring patch needs one target and object patch')
+                target = item['target']
+                if target.startswith('entity:'):
+                    identity = target[7:]
+                    if identity not in state['owned_entity_ids']:
+                        raise ValueError('Patch targets an unrelated entity')
+                    found = [entity for entity in proposal['entities'] if entity['id'] == identity]
+                    if len(found) != 1 or 'id' in item['patch']:
+                        raise ValueError('Patch requires one existing stable entity')
+                    value = found[0]
+                elif target.startswith('material:'):
+                    identity = target[9:]
+                    if identity not in state['editable_material_ids'] or identity not in proposal['materials'] or 'id' in item['patch']:
+                        raise ValueError('Patch requires an owned existing material')
+                    value = proposal['materials'][identity]
+                elif target == 'camera':
+                    value = proposal['camera']
+                else:
+                    raise ValueError('Unsupported authoring patch target')
+                merge_dict(value, item['patch'])
+            if edits:
+                if any(edit.get('entity_id') not in state['owned_entity_ids'] for edit in edits):
+                    raise ValueError('Geometry edit targets an unrelated entity')
+                from .authoring_geometry import apply_mesh_edits
+                outcome = apply_mesh_edits(proposal, self.root, edits)
+                proposal = outcome['source']
+                measurements = outcome['measurements']
+            before = self._head_source(state) if adopt else source
+            self._guard(state, before, proposal)
+            protected = copy.deepcopy(state['protected_fields'])
+            for pointer in _strings(request.get('protect_fields', []), 'protect_fields'):
+                protected[pointer] = digest(_field(proposal, pointer))
+            if not adopt and not patches and not edits and protected == state['protected_fields']:
+                raise ValueError('Authoring edit needs a change or explicit protected field')
+            # Adoption accepts the live source as-is after comparing it with the old checkpoint.
+            self._commit(state, source, proposal, state['producer'], action_id, request_hash,
+                         protected_fields=protected, adopt=adopt, before_basis=before_basis)
+            return self._remember(state, action_id, request_hash, self._response(state, measurements=measurements))
+
+    def observe(self, request):
+        with exclusive_file_lock(self._folder(request['session_id']) / 'session.lock'):
+            state = self._load(request['session_id'])
+            action_id, request_hash, previous = self._action(state, request, 'observe')
+            if previous:
+                return previous
+            source, basis = self._require(state, request)
+            if not _has_geometry(source, state['owned_entity_ids']):
+                raise ValueError('This checkpoint has no intermediate owned geometry to observe')
+            settings = {'width': 256, 'height': 256, 'spp': 4, 'batch_spp': 4,
+                        'integrator': 'path', 'max_depth': 3, 'denoise': False, 'aov': False,
+                        'backend': source.get('render', {}).get('backend', 'auto'),
+                        'device': source.get('render', {}).get('device', 'auto'),
+                        **copy.deepcopy(request.get('settings', {}))}
+            camera = copy.deepcopy(request.get('camera'))
+            timeout = request.get('timeout_seconds', 120)
+            if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not 1 <= timeout <= 7200:
+                raise ValueError('Invalid authoring observation timeout')
+            job_id = self.service.manager.submit(source, self.root, settings, camera_override=camera)
+            job = self.service.manager.wait(job_id, timeout=timeout)
+            if job.get('status') not in {'completed', 'completed_stale'}:
+                raise RuntimeError('Intermediate native observation failed: ' + str(job.get('status')))
+            args = {key: copy.deepcopy(request[key]) for key in ('pick', 'x', 'y', 'roi') if key in request}
+            frame = self.service.call('frame.observe', {'job_id': job_id, **args})
+            if job.get('input_basis', {}).get('fingerprint') != basis['fingerprint']:
+                raise ValueError('Native observation does not bind the requested source checkpoint')
+            image = Path(frame['image_path'])
+            from PIL import Image
+            with Image.open(image) as picture:
+                picture.load()
+                dimensions = list(picture.size)
+            observation = {'id': uuid.uuid4().hex, 'session_id': state['id'], 'checkpoint_id': state['checkpoint']['id'],
+                           'basis': basis, 'job_id': job_id, 'image_path': str(image),
+                           'sha256': file_sha256(image), 'dimensions': dimensions,
+                           'camera': copy.deepcopy(frame['camera']), 'frame': frame}
+            atomic_json(self._folder(state['id']) / ('observation-' + observation['id'] + '.json'), observation)
+            state['observations'].append(observation)
+            state['review'] = None
+            if self._current(state)[2]:
+                state['status'] = 'needs_review'
+            self._save(state)
+            return self._remember(state, action_id, request_hash,
+                                  self._response(state, observation=_observation_handle(observation), image_path=str(image), job_id=job_id))
+
+    def review(self, request):
+        with exclusive_file_lock(self._folder(request['session_id']) / 'session.lock'):
+            state = self._load(request['session_id'])
+            action_id, request_hash, previous = self._action(state, request, 'review')
+            if previous:
+                return previous
+            self._require(state, request)
+            decision = request.get('decision')
+            if decision not in {'advance', 'revise'}:
+                raise ValueError('Review decision must be advance or revise')
+            reviewer = request.get('reviewer')
+            notes = request.get('notes')
+            if not isinstance(reviewer, str) or not reviewer.strip() or not isinstance(notes, str) or not notes.strip():
+                raise ValueError('An intermediate review needs the host identity and actual review notes')
+            ids = _strings(request.get('observation_ids'), 'observation_ids')
+            if not ids:
+                raise ValueError('Review requires an actual current native observation')
+            available = {item['id']: item for item in state['observations']}
+            for identity in ids:
+                observation = available.get(identity)
+                if observation is None or observation['checkpoint_id'] != state['checkpoint']['id']:
+                    raise ValueError('Review observation is not part of this checkpoint')
+                if file_sha256(observation['image_path']) != observation['sha256']:
+                    raise ValueError('Review observation image bytes changed')
+            state['review'] = {'action_id': action_id, 'checkpoint_id': state['checkpoint']['id'],
+                               'observation_ids': ids, 'decision': decision, 'reviewer': reviewer,
+                               'notes': notes, 'consumed_by': None, 'created_at': time.time()}
+            state['status'] = ('ready_for_verification' if state['producer'].get('complete') else 'ready_to_advance') if decision == 'advance' else 'needs_revision'
+            self._save(state)
+            return self._remember(state, action_id, request_hash, self._response(state))
+
+    def advance(self, request):
+        with exclusive_file_lock(self._folder(request['session_id']) / 'session.lock'):
+            state = self._load(request['session_id'])
+            action_id, request_hash, previous = self._action(state, request, 'advance')
+            if previous:
+                return previous
+            source, before_basis = self._require(state, request)
+            if state['provider'] == 'manual':
+                raise ValueError('A manual authoring session has no automatic producer stage')
+            if state['producer'].get('complete'):
+                return self._remember(state, action_id, request_hash, self._response(state))
+            if _has_geometry(source, state['owned_entity_ids']):
+                review = state.get('review')
+                if not review or review.get('decision') != 'advance' or review.get('consumed_by') or review.get('checkpoint_id') != state['checkpoint']['id']:
+                    raise ValueError('The current intermediate geometry needs observation and an explicit unconsumed host review')
+                review['consumed_by'] = action_id
+            state['pending'] = {'phase': 'running', 'action_id': action_id, 'request_hash': request_hash}
+            self._save(state)
+            try:
+                prior = state['producer']
+                if not prior.get('progress_id'):
+                    outcome = _provider().begin(state['producer_args'], source, self.root)
+                else:
+                    outcome = _provider().advance(prior['progress_id'], source, self.root,
+                                                  expected_checkpoint=prior['checkpoint_id'])
+                producer = self._validate_producer(state, outcome)
+                self._commit(state, source, outcome['source'], producer, action_id, request_hash, before_basis=before_basis)
+            except Exception as exc:
+                self._failure(state, exc)
+            return self._remember(state, action_id, request_hash, self._response(state))
+
+    def read_image(self, request):
+        with exclusive_file_lock(self._folder(request['session_id']) / 'session.lock'):
+            state = self._load(request['session_id'])
+            if request.get('expected_checkpoint') != state['checkpoint']['id'] or not self._current(state)[2]:
+                raise RevisionConflict('Authoring image belongs to a stale checkpoint')
+            rows = [item for item in state['observations'] if item['id'] == request.get('observation_id')]
+            if len(rows) != 1:
+                raise ValueError('Image is not an observation owned by this session checkpoint')
+            row = rows[0]
+            payload = Path(row['image_path']).read_bytes()
+            import hashlib
+            if hashlib.sha256(payload).hexdigest() != row['sha256']:
+                raise ValueError('Authoring observation image bytes changed')
+            offset, size = request.get('offset', 0), request.get('max_bytes', MAX_IMAGE_PAGE)
+            if type(offset) is not int or not 0 <= offset <= len(payload) or type(size) is not int or not 1 <= size <= MAX_IMAGE_PAGE:
+                raise ValueError('Invalid authoring image byte page')
+            data = payload[offset:offset + size]
+            following = offset + len(data)
+            return {'status': 'image_bytes', 'session_id': state['id'], 'checkpoint_id': state['checkpoint']['id'],
+                    'observation_id': row['id'], 'sha256': row['sha256'], 'mime_type': 'image/png',
+                    'dimensions': row['dimensions'], 'encoding': 'base64', 'data': base64.b64encode(data).decode('ascii'),
+                    'offset': offset, 'returned_bytes': len(data), 'total_bytes': len(payload),
+                    'next_offset': following if following < len(payload) else None,
+                    'complete': offset == 0 and following == len(payload)}
+
+
+def dispatch_authoring(service, name, args):
+    operations = {'authoring.create': 'create', 'authoring.read': 'read', 'authoring.edit': 'edit',
+                  'authoring.observe': 'observe', 'authoring.review': 'review',
+                  'authoring.advance': 'advance', 'authoring.read_image': 'read_image'}
+    if name not in operations:
+        raise KeyError(name)
+    return getattr(AuthoringSession(service), operations[name])(copy.deepcopy(args or {}))

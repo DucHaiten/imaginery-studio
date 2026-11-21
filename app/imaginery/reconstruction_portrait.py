@@ -906,8 +906,8 @@ def _refine_outer_surface(vertices,faces,protected_vertices,face_height,*,relax_
         'original_semantic_vertex_indices_preserved':True,'protected_vertices':int(protected.sum())}
 
 
-def build_portrait_surfaces(anatomy,coarse_fitted,views,categories,*,options=None):
-    """Assemble the same complete anatomical and observed layer geometry used for delivery.
+def prepare_portrait_surfaces(anatomy,coarse_fitted,views,categories,*,options=None):
+    """Prepare production anatomy and observed layers before their contact binding.
 
     This stage is independently callable for native clay observation before
     expensive detail growth and photo baking.  It changes no project files.
@@ -1022,6 +1022,18 @@ def build_portrait_surfaces(anatomy,coarse_fitted,views,categories,*,options=Non
         parts, anatomy, views, categories, current_frame,
         max_iterations=args.get('garment_support_iterations', 16))
     face_envelope_receipt['garment_support_conform'] = garment_support_receipt
+    # Eyeballs are independent editable surfaces anchored to template eye joints.
+    for eye_index,eye in enumerate(fitted_eyes):
+        centre,radius,clearance=eye['centre'],eye['radius'],eye['clearance']
+        sphere=trimesh.creation.uv_sphere(radius=radius,count=[24,24]);ev=np.asarray(sphere.vertices)+centre
+        parts['eye_'+str(eye_index)]={'vertices':ev,'faces':np.asarray(sphere.faces),
+            'method':'anatomical sphere fitted behind the complete current eyelid aperture','radius_m':radius,'rim_clearance_m':clearance}
+    return {'parts':parts,'anatomy':anatomy,'fitted':fitted,'face_envelope_receipt':face_envelope_receipt,'offset':offset}
+
+
+def finish_portrait_contacts(surface):
+    """Bind the current editable layers with the unchanged production mesh gates."""
+    parts=surface['parts'];anatomy=surface['anatomy'];face_envelope_receipt=surface['face_envelope_receipt']
     from .portrait_detail import bind_outer_layer
     face_envelope_receipt['layer_contact']={}
     for name in ('hair','clothing'):
@@ -1029,13 +1041,15 @@ def build_portrait_surfaces(anatomy,coarse_fitted,views,categories,*,options=Non
         parts[name],contact_receipt=bind_outer_layer(parts[name],parts['anatomy'],face_height=anatomy['face_height_m'],kind=name)
         face_envelope_receipt['layer_contact'][name]=contact_receipt
     parts={'anatomy':parts.pop('anatomy'),**parts}
-    # Eyeballs are independent editable surfaces anchored to template eye joints.
-    for eye_index,eye in enumerate(fitted_eyes):
-        centre,radius,clearance=eye['centre'],eye['radius'],eye['clearance']
-        sphere=trimesh.creation.uv_sphere(radius=radius,count=[24,24]);ev=np.asarray(sphere.vertices)+centre
-        parts['eye_'+str(eye_index)]={'vertices':ev,'faces':np.asarray(sphere.faces),
-            'method':'anatomical sphere fitted behind the complete current eyelid aperture','radius_m':radius,'rim_clearance_m':clearance}
-    return parts,anatomy,fitted,face_envelope_receipt,offset
+    surface['parts']=parts
+    return surface
+
+
+def build_portrait_surfaces(anatomy,coarse_fitted,views,categories,*,options=None):
+    """Compatibility wrapper over the exact resumable production stages."""
+    surface=prepare_portrait_surfaces(anatomy,coarse_fitted,views,categories,options=options)
+    surface=finish_portrait_contacts(surface)
+    return surface['parts'],surface['anatomy'],surface['fitted'],surface['face_envelope_receipt'],surface['offset']
 
 
 def _merge_portrait_payload(payload,source,args):
@@ -1049,28 +1063,11 @@ def _merge_portrait_payload(payload,source,args):
     return proposal
 
 
-def reconstruct_portrait(args,source,root,*,detections=None):
-    from .reference import _resolve,_asset,_array,_persist_array,_write_mesh_entity,_sha,evaluate_reference
-    from .reconstruction_images import foreground_mask,visual_hull
-    from .meshes import write_ply
-    root=Path(root);started=time.perf_counter();package,manifest=portrait_package(args.get('portrait_package'))
+def prepare_portrait_observations(args,root,folder,*,detections=None):
+    """Decode and register the actual source observations for both entrypoints."""
+    from .reference import _resolve,_asset,_array,_persist_array
+    root=Path(root);folder=Path(folder);package,_=portrait_package(args.get('portrait_package'))
     records=[{'path':v} if isinstance(v,str) else copy.deepcopy(v) for v in args['images']]
-    input_identity=[]
-    for record in records:
-        item={'record':record,'sha256':_sha(_resolve(record['path'],root))}
-        mask=record.get('mask')
-        if isinstance(mask,(str,dict)):
-            item['mask_sha256']=_sha(_resolve(mask['path'] if isinstance(mask,dict) else mask,root))
-        input_identity.append(item)
-    identity={'images':input_identity,
-              'options':{k:v for k,v in args.items() if k not in {'replace','cancel_path','images'}},
-              'implementation':{name:_sha(Path(__file__).with_name(name)) for name in ('reconstruction_portrait.py','reconstruction_appearance.py','reconstruction_surface.py','portrait_detail.py','portrait_body_contact.py','portrait_observations.py','reconstruction.py','reconstruction_images.py','reference.py')},'model_package':digest(manifest)}
-    folder=root/'history'/'portrait'/digest(identity);cache=folder/'reconstruction.json'
-    if cache.is_file():
-        payload=json.loads(cache.read_text())
-        if payload['identity']==identity and all(_resolve(r['path'],root).is_file() and _sha(_resolve(r['path'],root))==r['sha256'] for r in payload['artifacts']):
-            proposal=_merge_portrait_payload(payload,source,args);result=copy.deepcopy(payload['result']);result['cache_hit']=True;result['elapsed_seconds']=time.perf_counter()-started
-            return {'source':proposal,'result':result}
     folder.mkdir(parents=True,exist_ok=True);anatomy=load_anatomy(package,face_height_m=args.get('assumed_face_height_m',.14605),neck_extent_face_heights=args.get('neck_extent_face_heights',.8))
     vertices=anatomy['vertices'];faces=anatomy['faces'];anchors=anatomy['landmark_vertices'];views=[];images=[];categories=[];masks=[];receipts=[];detected_points=[]
     timing={};stage=time.perf_counter();max_dimension=int(args.get('working_image_size',960))
@@ -1140,6 +1137,14 @@ def reconstruct_portrait(args,source,root,*,detections=None):
             _shared_silhouette_framing(view['camera'],view['mask'],vertices,span,z_top)
             view['framing_assumption']='training views depict the same vertical extent of the subject'
     timing['input_segmentation_and_cameras']=time.perf_counter()-stage;stage=time.perf_counter()
+    return {'anatomy':anatomy,'views':views,'images':images,'categories':categories,
+            'receipts':receipts,'detected_points':detected_points,'timing':timing}
+
+
+def fit_portrait_observations(context,args):
+    """Fit the registered cage; callers may retain this exact editable result."""
+    anatomy=context['anatomy'];vertices=anatomy['vertices'];faces=anatomy['faces'];anchors=anatomy['landmark_vertices']
+    views=context['views'];categories=context['categories'];timing=context['timing'];stage=time.perf_counter()
     fitting_views=[{**{k:v for k,v in view.items() if k!='depth'},'landmarks':copy.deepcopy(view.get('landmarks',[])),
         'silhouette_mode':'containment',
         'silhouette_weights':np.where(np.isin(labels,[2,3]),1.,.2),
@@ -1163,12 +1168,16 @@ def reconstruct_portrait(args,source,root,*,detections=None):
         if view['id'] in fit['camera_updates']:
             update=fit['camera_updates'][view['id']];view['camera']=copy.deepcopy(update['camera']);view['camera_estimation_after']=copy.deepcopy(update)
     timing['joint_anatomical_fit']=time.perf_counter()-stage;stage=time.perf_counter()
-    parts,anatomy,fitted,face_envelope_receipt,offset=build_portrait_surfaces(
-        anatomy,coarse_fitted,views,categories,options=args)
+    context.update(fit=fit,coarse_fitted=coarse_fitted)
+    return context
+
+
+def build_portrait_detail_stage(context,args,root):
+    """Grow the final detail from the current production support geometry."""
+    root=Path(root);surface=context['surface'];parts=surface['parts'];anatomy=surface['anatomy'];fitted=surface['fitted']
+    views=context['views'];images=context['images'];categories=context['categories'];detected_points=context['detected_points']
+    timing=context['timing'];stage=time.perf_counter()
     anchors=anatomy['landmark_vertices']
-    timing['semantic_hair_clothing_volume']=time.perf_counter()-stage;stage=time.perf_counter()
-    entity_id=args.get('entity_id','reconstructed_portrait');geometry_parts=[];materials={};artifacts=[];part_reports={};anatomy_vertex_map=None
-    from .reconstruction_appearance import appearance_context,fused_projective_texture
     from .portrait_observations import prepare_appearance_observations
     appearance_sources=prepare_appearance_observations(views,images,categories,root=root,
         max_dimension=int(args.get('appearance_image_size',2048)))
@@ -1177,7 +1186,6 @@ def reconstruct_portrait(args,source,root,*,detections=None):
     for source_index,pixel_map in zip(appearance_sources['source_indices'],appearance_sources['pixel_maps']):
         points=detected_points[source_index]
         appearance_points.append(None if points is None else np.asarray(points,float)[:,:2]*pixel_map['scale_xy']+pixel_map['offset_xy'])
-    appearance=appearance_context(parts,appearance_views,appearance_images,appearance_categories)
     from .portrait_detail import build_portrait_details,add_material_detail_maps
     detail=build_portrait_details(parts,anatomy=anatomy,fitted_vertices=fitted,views=appearance_views,
                                  images=appearance_images,categories=appearance_categories,detected_landmarks=appearance_points,
@@ -1185,6 +1193,24 @@ def reconstruct_portrait(args,source,root,*,detections=None):
     timing['production_detail_geometry']=time.perf_counter()-stage;stage=time.perf_counter()
     output_parts={name:part for name,part in parts.items() if name not in detail['replace_parts']}
     output_parts.update(detail['parts'])
+    context.update(appearance_sources=appearance_sources,detail=detail,output_parts=output_parts)
+    return context
+
+
+def complete_portrait_appearance(context,args,source,root,*,identity=None,started=None,authoring_overrides=None):
+    """Bake and validate the current editable geometry using the original final checks."""
+    from .reference import _asset,_persist_array,evaluate_reference
+    from .meshes import write_ply
+    from .reconstruction_appearance import appearance_context,fused_projective_texture
+    from .portrait_detail import add_material_detail_maps
+    root=Path(root);started=time.perf_counter() if started is None else started;stage=time.perf_counter()
+    _,manifest=portrait_package(args.get('portrait_package'))
+    surface=context['surface'];parts=surface['parts'];anatomy=surface['anatomy'];fitted=surface['fitted'];anchors=anatomy['landmark_vertices']
+    face_envelope_receipt=surface['face_envelope_receipt'];offset=surface['offset'];views=context['views']
+    fit=context['fit'];timing=context['timing'];receipts=context['receipts'];detail=context['detail'];output_parts=context['output_parts']
+    appearance_sources=context['appearance_sources'];appearance_views=appearance_sources['views'];appearance_images=appearance_sources['images'];appearance_categories=appearance_sources['categories']
+    appearance=appearance_context(parts,appearance_views,appearance_images,appearance_categories)
+    entity_id=args.get('entity_id','reconstructed_portrait');geometry_parts=[];materials={};artifacts=[];part_reports={};anatomy_vertex_map=None
     for name,part in output_parts.items():
         category=1 if name.startswith('hair') else 4 if name.startswith('clothing') else 5 if name=='accessories' else 3
         samples=[im[(labels==category)&view['mask']] for view,im,labels in zip(appearance_views,appearance_images,appearance_categories)]
@@ -1319,6 +1345,54 @@ def reconstruct_portrait(args,source,root,*,detections=None):
              'references':[{'id':'portrait-'+v['id'],**v['original_image']} for v in normalized],
              'artifacts':artifacts,'result':result}
     proposal=_merge_portrait_payload(payload,source,args)
+    if authoring_overrides:
+        delivered=next(e for e in proposal['entities'] if e['id']==entity_id)
+        forbidden={'id','kind','geometry','params','position','rotation','scale','parent'}
+        if set(authoring_overrides.get('entity',{}))&forbidden:
+            raise ValueError('Portrait authored metadata cannot replace produced geometry')
+        delivered.update(copy.deepcopy(authoring_overrides.get('entity',{})))
+        for part in delivered['geometry']['parts']:
+            if part['id'] in authoring_overrides.get('part_materials',{}):
+                material=authoring_overrides['part_materials'][part['id']]
+                if material is not None and material not in proposal['materials']:
+                    raise ValueError('Authored portrait material is missing at appearance publication')
+                part['material']=material
+        payload['entity']=copy.deepcopy(delivered)
+        result['authoring_overrides']=copy.deepcopy(authoring_overrides)
     evaluation=evaluate_reference(proposal,root);result['evaluation']=evaluation;result['elapsed_seconds']=time.perf_counter()-started
-    payload['result']=result;atomic_json(cache,payload)
-    return {'source':proposal,'result':result}
+    payload['result']=result
+    return {'source':proposal,'result':result,'payload':payload}
+
+
+def reconstruct_portrait(args,source,root,*,detections=None):
+    from .reference import _resolve,_asset,_array,_persist_array,_write_mesh_entity,_sha,evaluate_reference
+    from .reconstruction_images import foreground_mask,visual_hull
+    from .meshes import write_ply
+    root=Path(root);started=time.perf_counter();package,manifest=portrait_package(args.get('portrait_package'))
+    records=[{'path':v} if isinstance(v,str) else copy.deepcopy(v) for v in args['images']]
+    input_identity=[]
+    for record in records:
+        item={'record':record,'sha256':_sha(_resolve(record['path'],root))}
+        mask=record.get('mask')
+        if isinstance(mask,(str,dict)):
+            item['mask_sha256']=_sha(_resolve(mask['path'] if isinstance(mask,dict) else mask,root))
+        input_identity.append(item)
+    identity={'images':input_identity,
+              'options':{k:v for k,v in args.items() if k not in {'replace','cancel_path','images'}},
+              'implementation':{name:_sha(Path(__file__).with_name(name)) for name in ('reconstruction_portrait.py','reconstruction_appearance.py','reconstruction_surface.py','portrait_detail.py','portrait_body_contact.py','portrait_observations.py','reconstruction.py','reconstruction_images.py','reference.py')},'model_package':digest(manifest)}
+    folder=root/'history'/'portrait'/digest(identity);cache=folder/'reconstruction.json'
+    if cache.is_file():
+        payload=json.loads(cache.read_text())
+        if payload['identity']==identity and all(_resolve(r['path'],root).is_file() and _sha(_resolve(r['path'],root))==r['sha256'] for r in payload['artifacts']):
+            proposal=_merge_portrait_payload(payload,source,args);result=copy.deepcopy(payload['result']);result['cache_hit']=True;result['elapsed_seconds']=time.perf_counter()-started
+            return {'source':proposal,'result':result}
+    context=prepare_portrait_observations(args,root,folder,detections=detections)
+    context=fit_portrait_observations(context,args)
+    stage=time.perf_counter()
+    surface=prepare_portrait_surfaces(context['anatomy'],context['coarse_fitted'],context['views'],context['categories'],options=args)
+    context['surface']=finish_portrait_contacts(surface)
+    context['timing']['semantic_hair_clothing_volume']=time.perf_counter()-stage
+    context=build_portrait_detail_stage(context,args,root)
+    response=complete_portrait_appearance(context,args,source,root,identity=identity,started=started)
+    atomic_json(cache,response['payload'])
+    return {'source':response['source'],'result':response['result']}
