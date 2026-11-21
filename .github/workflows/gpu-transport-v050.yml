@@ -1,0 +1,54 @@
+name: Actual Direct3D12 queue scan and indirect checks
+on:
+  workflow_dispatch:
+  push:
+    branches: ['verification/**', 'upgrade/**']
+    paths:
+      - 'app/imaginery/gpu_transport*'
+      - 'app/imaginery/shaders/transport_queue.hlsl'
+      - 'tools/build_gpu_transport.py'
+      - 'tests/test_gpu_transport_v050.py'
+      - '.github/workflows/gpu-transport-v050.yml'
+permissions:
+  contents: read
+jobs:
+  native-queue:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Bind exact source and build actual native queue worker
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence/gpu-queue | Out-Null
+          $files = @('app/imaginery/gpu_transport.py', 'app/imaginery/gpu_transport_native.cpp', 'app/imaginery/shaders/transport_queue.hlsl', 'tools/build_gpu_transport.py', 'tests/test_gpu_transport_v050.py', '.github/workflows/gpu-transport-v050.yml')
+          $hashes = @{}
+          foreach ($file in $files) { $hashes[$file] = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower() }
+          @{source_commit=$env:GITHUB_SHA; source_files=$hashes} | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 evidence/gpu-queue/SOURCE.json
+          python tools/build_gpu_transport.py --root .
+          if ($LASTEXITCODE -ne 0) { throw 'Native queue worker failed to build' }
+      - name: Execute recursive scan, full scatter and actual indirect work
+        shell: pwsh
+        run: |
+          python -m pip install numpy==2.5.5 pillow==13.0.0 pytest==9.0.2
+          if ($LASTEXITCODE -ne 0) { throw 'Test dependencies failed to install' }
+          $env:PYTHONPATH = Join-Path $pwd 'app'
+          $env:IMAGINERY_ROOT = "$pwd"
+          $env:ORT_DISABLE_TELEMETRY = '1'
+          python -m pytest tests/test_gpu_transport_v050.py -v --tb=short --basetemp=evidence/gpu-queue/work --junitxml=evidence/gpu-queue/native.xml
+          if ($LASTEXITCODE -ne 0) { throw 'Actual native queue did not satisfy its checks' }
+      - name: Retain actual queue and physical adapter evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Imaginery-v050-D3D12-queue-evidence
+          path: |
+            evidence/gpu-queue
+            runtime/bin/imaginery-gpu-transport.exe
+            runtime/bin/imaginery-gpu-transport.json
