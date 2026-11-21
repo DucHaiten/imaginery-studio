@@ -359,6 +359,22 @@ def _prepare_images(args,root):
     return views,images,masks,segmentation,camera_receipt,sparse_points
 
 
+def select_image_provider(args,root):
+    from .reference import _resolve
+    provider=args.get('provider','auto')
+    if provider not in {'auto','object','portrait'}:
+        raise ValueError('Unknown raw image reconstruction provider')
+    if provider!='auto':return provider
+    from .reconstruction_portrait import detect_portrait
+    package=Path(args['portrait_package']) if args.get('portrait_package') else Path(__file__).resolve().parents[2]/'runtime'/'models'/'portrait'
+    if (package/'manifest.json').is_file():
+        first=args['images'][0];first={'path':first} if isinstance(first,str) else first
+        with Image.open(_resolve(first['path'],root)) as im:
+            im=im.convert('RGB');im.thumbnail((960,960));probe=detect_portrait(np.asarray(im),package,segment=False,face_index=first.get('face_index'))
+        if probe['detected_faces']:return 'portrait'
+    return 'object'
+
+
 def dispatch_images(name,args,source,root):
     from .reference import _resolve,_array,_persist_array,_asset,_write_mesh_entity,_replace_or_add
     from .reconstruction_depth import estimate_depth
@@ -384,20 +400,10 @@ def dispatch_images(name,args,source,root):
             views.append(v)
         segmentation=[];camera_receipt={'method':'supplied_camera_calibration'};depth_receipts=[]
     else:
-        provider=args.get('provider','auto')
-        if provider not in {'auto','object','portrait'}:raise ValueError('Unknown raw image reconstruction provider')
+        provider=select_image_provider(args,root)
         if provider=='portrait':
             from .reconstruction_portrait import reconstruct_portrait
             return reconstruct_portrait(args,source,root)
-        if provider=='auto':
-            from .reconstruction_portrait import detect_portrait,reconstruct_portrait
-            package=Path(args['portrait_package']) if args.get('portrait_package') else Path(__file__).resolve().parents[2]/'runtime'/'models'/'portrait'
-            if (package/'manifest.json').is_file():
-                first=args['images'][0];first={'path':first} if isinstance(first,str) else first
-                with Image.open(_resolve(first['path'],root)) as im:
-                    im=im.convert('RGB');im.thumbnail((960,960));probe=detect_portrait(np.asarray(im),package,segment=False,face_index=first.get('face_index'))
-                if probe['detected_faces']:
-                    return reconstruct_portrait(args,source,root)
         views,images,masks,segmentation,camera_receipt,points=_prepare_images(args,root);depth_receipts=[]
         if len(views)==1 or args.get('monocular_depth',False):
             for view in views:

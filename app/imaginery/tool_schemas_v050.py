@@ -6,6 +6,32 @@ def schemas():
     objects={'type':'array','items':obj};strings={'type':'array','items':text};num={'type':'number'};integer={'type':'integer','minimum':0};positive={'type':'number','exclusiveMinimum':0};boolean={'type':'boolean'}
     vec={'type':'array','items':num,'minItems':3,'maxItems':3};points={'type':'array','items':vec};result={}
     def add(name,properties=None,required=()):result[name]=(properties or {},list(required))
+    authoring_basis={'session_id':text,'base_revision':integer,'expected_checkpoint':text,'action_id':text}
+    authoring_required=list(authoring_basis)
+    add('authoring.create',{'producer':{'enum':['manual','portrait']},'producer_args':obj,
+        'owned_entity_ids':strings,'editable_material_ids':strings,'protected_fields':strings,
+        'action_id':text,'base_revision':integer},['producer','action_id','base_revision'])
+    add('authoring.read',{'session_id':text,'geometry':{'type':'object','properties':{
+        'entity_id':text,'part_id':text,'vertex_indices':{'type':'array','items':integer},
+        'face_indices':{'type':'array','items':integer},'offset':integer,
+        'limit':{'type':'integer','minimum':1,'maximum':4096},'include_faces':boolean},
+        'required':['entity_id']}},['session_id'])
+    add('authoring.edit',{**authoring_basis,'patches':objects,'geometry_edits':{'type':'array','items':{
+        'type':'object','properties':{'entity_id':text,'part_id':text,
+            'vertex_indices':{'type':'array','items':integer,'minItems':1},
+            'displacement_m':vec,'positions_m':points,
+            'protected_vertex_indices':{'type':'array','items':integer},'expected_mesh_sha256':text},
+        'required':['entity_id','vertex_indices']}},'adopt_current':boolean,'protect_fields':strings},authoring_required)
+    add('authoring.observe',{**authoring_basis,'settings':obj,'camera':obj,'timeout_seconds':positive,
+        'pick':boolean,'x':num,'y':num,'roi':{'type':'array','items':integer,'minItems':4,'maxItems':4}},authoring_required)
+    add('authoring.review',{**authoring_basis,'observation_ids':{'type':'array','items':text,'minItems':1},
+        'decision':{'enum':['advance','revise']},'reviewer':text,'notes':text},
+        authoring_required+['observation_ids','decision','reviewer','notes'])
+    add('authoring.advance',authoring_basis,authoring_required)
+    add('authoring.read_image',{'session_id':text,'expected_checkpoint':text,'observation_id':text,
+        'offset':integer,'max_bytes':{'type':'integer','minimum':1,'maximum':12000}},
+        ['session_id','expected_checkpoint','observation_id'])
+    add('authoring.resume',{'session_id':text},['session_id'])
     # These producers already implement their own input checks. Expose the same
     # clock and asset contract through CLI/MCP rather than a separate wrapper.
     rational={'oneOf':[num,{'type':'string','minLength':1}]}
@@ -132,6 +158,8 @@ def schemas():
     add('reconstruction.visual_hull',{'views':objects,'bounds':array,'resolution':{},'entity_id':text},['views','bounds'])
     for name in ('reconstruction.from_images','reconstruction.portrait'):
         add(name,{'images':array,'entity_id':text,'provider':{'enum':['auto','object','portrait']},'criteria':obj,'scale':positive,'assumed_face_height_m':positive,'working_image_size':integer,'envelope_fit_iterations':integer,'envelope_rigidity':positive,'detail_options':obj,'replace':boolean},['images'])
+    add('authoring.produce',{**result['reconstruction.from_images'][0],'authoring':obj},
+        result['reconstruction.from_images'][1])
     add('reconstruction.from_video',{'video':text,'entity_id':text,'frame_indices':array,'frame_count':integer,'provider':text,'criteria':obj},['video'])
     geometry={'entity_id':text,'vertices':points,'faces':array,'normals':points,'uv':array,'expected_revision':integer}
     for operation,fields in {'simplify':{'target_triangles':integer,'max_error_m':num,'preserve_boundary':boolean,'preserve_seams':boolean,'preserve_normals':boolean,'max_pairs':integer,'face_groups':array},'repair':{'weld_tolerance_m':num,'fill_holes':boolean,'remove_duplicates':boolean,'remove_degenerate':boolean,'orient':boolean,'cap_tolerance_m':positive},'uv':{'padding':num},'intersections':{'max_pairs':integer,'tolerance_m':positive},'field':{'fields':obj,'scale':num,'seed':integer,'chart':{'enum':['xy','xz','yz','uv']},'size_m':array,'origin':array},'refine':{'samples_per_wavelength':positive,'max_resolution':integer}}.items():add('geometry.'+operation,{**geometry,**fields})

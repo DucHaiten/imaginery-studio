@@ -5,6 +5,15 @@ import os
 from pathlib import Path
 
 TOOLS={
+ 'authoring.create':'Create an owned editable production session with retained stage checkpoints',
+ 'authoring.read':'Read the current editable checkpoint, native observation handles and bounded geometry pages',
+ 'authoring.edit':'Apply a revision-bound local geometry or source edit while retaining protected scene fields',
+ 'authoring.observe':'Render and retain a native image of the current intermediate scene for host inspection',
+ 'authoring.read_image':'Read exact bounded image bytes from an owned intermediate observation',
+ 'authoring.review':'Record the host observation and authorize one subsequent production stage or request revision',
+ 'authoring.advance':'Run the next actual producer stage from the current observed and reviewed geometry',
+ 'authoring.produce':'Start or resume an ordinary image task through an editable intermediate production session',
+ 'authoring.resume':'Resume the owned production checkpoint after its host observation and decision',
  'production.review_context':'Read the current immutable visual-review manifest and exact verified image handles for the configured host',
  'production.review_image':'Read a bounded base64 page of exact original image bytes from the current visual-review manifest',
  'verification.repair_from_diagnosis':'Remeasure a retained diagnosis transform trial and map it into one existing causal work item while preserving every original check',
@@ -161,6 +170,12 @@ TOOLS={
 }
 
 def dispatch(service,name,args):
+    if name in {'authoring.produce','authoring.resume'}:
+        from .authoring_production import dispatch_production
+        return dispatch_production(service,name,args)
+    if name.startswith('authoring.'):
+        from .authoring_session import dispatch_authoring
+        return dispatch_authoring(service,name,args)
     if name in {'production.review_context','production.review_image','verification.repair_from_diagnosis'}:
         from .control_wiring import review_context,review_image,repair_from_diagnosis
         return {'production.review_context':review_context,'production.review_image':review_image,

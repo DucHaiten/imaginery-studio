@@ -30,6 +30,8 @@ VERIFICATION_QUERIES={'verification.status','verification.history','verification
                       'production.review_request','production.inspect_review',
                       'production.review_context','production.review_image'}
 VERIFICATION_ACTIONS=VERIFICATION_QUERIES|{'verification.repair','verification.repair_from_diagnosis','production.record_review'}
+AUTHORING_QUERIES={'authoring.read','authoring.read_image'}
+AUTHORING_ACTIONS=AUTHORING_QUERIES|{'authoring.edit','authoring.observe','authoring.review','authoring.advance'}
 
 
 def _integer(value,name,minimum=0,maximum=1000000):
@@ -126,6 +128,7 @@ class TaskContinuation:
             requirements.extend({'id':'semantic:'+str(index),'kind':'required_semantic_goal','contract':copy.deepcopy(goal)} for index,goal in enumerate(semantic['request']['goals']))
         planned={step['operation'] for step in steps if step.get('required',True)}
         verification=None
+        authoring=None
         binding=task.get('verification_loop')
         if binding:
             from .verification_loop import summarize_for_host
@@ -136,6 +139,12 @@ class TaskContinuation:
                 raise ValueError('Continuation cannot transfer a verification task to another active goal')
             current_loop=self.service.call('verification.status',{'loop_id':binding['loop_id']})
             verification=summarize_for_host(current_loop)
+            pending=current_loop.get('pending') or {}
+            poll=pending.get('poll') or {}
+            if pending.get('spec',{}).get('operation')=='authoring.produce' and poll.get('operation')=='authoring.resume':
+                session_id=poll.get('args',{}).get('session_id')
+                if session_id:
+                    authoring=self.service.call('authoring.read',{'session_id':session_id})
             planned.update(spec['operation'] for gate in contract['gates'] for spec in gate['work']+gate['checks'])
             planned.update(spec['operation'] for spec in contract['final_checks'])
             requirements.extend({'id':'verification:'+row['id'],'kind':'required_verification_predicate',
@@ -148,6 +157,7 @@ class TaskContinuation:
                  'steps':rows,'required_unplanned_operations':unplanned,
                  'required_remaining_steps':[step['id'] for step in steps if step.get('required',True) and task['items'][step['id']]['status']!='completed']}
         if verification is not None:capture['verification']=verification
+        if authoring is not None:capture['authoring']=authoring
         identity=digest(capture);path=self.views/(identity+'.json')
         if path.is_file():
             if json.loads(path.read_text())!=capture:raise ValueError('Owned immutable continuation capture bytes changed')
@@ -354,9 +364,15 @@ class TaskContinuation:
             return operation,{'task_id':task_id,
                 'max_steps':_integer(arguments.get('max_steps',1),'task step budget',1,32),
                 'workers':_integer(arguments.get('workers',1),'task worker count',1,8)}
-        if not capture.get('verification') or operation not in VERIFICATION_ACTIONS:
+        if not capture.get('verification') or operation not in VERIFICATION_ACTIONS|AUTHORING_ACTIONS:
             raise ValueError('Configured continuation adapter cannot invoke an ungranted operation')
         binding=capture['task']['verification_loop']
+        if operation in AUTHORING_ACTIONS:
+            owned=capture.get('authoring') or {}
+            session_id=owned.get('session_id')
+            if not session_id or arguments.get('session_id',session_id)!=session_id:
+                raise ValueError('Continuation cannot edit or review a foreign authoring session')
+            arguments['session_id']=session_id
         if operation.startswith('verification.'):
             if arguments.get('loop_id',binding['loop_id'])!=binding['loop_id']:
                 raise ValueError('Continuation cannot act on a foreign verification loop')
@@ -459,13 +475,16 @@ class TaskContinuation:
                          'withheld_values_in_context':False,'budget':copy.deepcopy(record['budget'])}
                 if capture.get('verification'):
                     context['verification']=copy.deepcopy(capture['verification'])
+                    if capture.get('authoring'):
+                        context['authoring']=copy.deepcopy(capture['authoring'])
                     context['previous_action_results']=copy.deepcopy(record['turns'][-1].get('execution_results',[])) if record['turns'] else []
                     contract=capture['task'].get('production_contract',{})
                     specs=[spec for gate in contract.get('gates',[]) for spec in gate.get('work',[])+gate.get('checks',[])]+contract.get('final_checks',[])
-                    if any(spec.get('operation') in {'production.review_request','production.inspect_review'} for spec in specs):
+                    if not capture.get('authoring') and any(spec.get('operation') in {'production.review_request','production.inspect_review'} for spec in specs):
                         from .control_wiring import review_context
                         context['visual_review']=review_context(self.service,{'limit':8})
                 allowed=['task.run']+(sorted(VERIFICATION_ACTIONS) if capture.get('verification') else [])
+                if capture.get('authoring'):allowed+=sorted(AUTHORING_ACTIONS)
                 message={'protocol':PROTOCOL,'request_id':identity,'kind':'propose','context':context,'allowed_actions':allowed}
                 turn={'request_id':identity,'number':number,'status':'adapter_running','context_sha256':digest(context),'basis_event':event['event_hash']}
                 record['budget']['turns_started']=number;record['turns'].append(turn);record['status']='running';atomic_json(path,record)
@@ -496,12 +515,12 @@ class TaskContinuation:
                             record['status']='budget_exhausted';break
                         if self._body_basis(config)!=config['body_basis']:raise ValueError('Configured adapter bytes changed before action dispatch')
                         record['active_action']={'request_id':identity,'operation':operation,'task_id':task_id,
-                                                 'arguments_sha256':digest(arguments),'read_only':operation in VERIFICATION_QUERIES,
+                                                 'arguments_sha256':digest(arguments),'read_only':operation in VERIFICATION_QUERIES|AUTHORING_QUERIES,
                                                  'before_task_sha256':before,'started_at':time.time()};atomic_json(path,record)
                         result=self._dispatch_owned_action(operation,arguments,task_id,current)
                         answer=self._action_result(operation,result,self.runs/run_id/identity,len(results))
                         results.append(answer)
-                        if operation in VERIFICATION_QUERIES or operation=='production.record_review':
+                        if operation in VERIFICATION_QUERIES|AUTHORING_ACTIONS or operation=='production.record_review':
                             fingerprint=digest({'operation':operation,'arguments':arguments,'result':answer})
                             seen=record.setdefault('inquiry_results',[])
                             if fingerprint not in seen:inquiry_progress=True;seen.append(fingerprint)

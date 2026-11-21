@@ -6,6 +6,10 @@ Studio 3D chỉnh sửa được với bộ chạy Windows x64 và Linux x86_64,
 
 ## Nhánh đang phát triển: v0.5.1
 
+Studio đang phát triển theo hướng để AI nhìn, suy nghĩ, sửa và dựng tiếp trên cùng một cảnh đang hình thành. Trạng thái trung gian phải chỉnh được và các bước sau phải nhận chính dữ liệu đã sửa. [Định hướng phát triển](docs/DEVELOPMENT_DIRECTION.md).
+
+Vòng authoring mới mở các chặng dựng chân dung thành checkpoint: khớp hình, dựng bề mặt, xử lý tiếp xúc, chi tiết và ngoại hình. Host đọc hình học, nhận ảnh native, sửa cục bộ và quyết định tiếp tục ngay giữa quá trình dựng. Tác vụ mặc định nối vào cùng phiên này, giữ chỉnh sửa qua các chặng và khi mở lại bằng tiến trình mới. [Cơ chế và phạm vi đã triển khai](docs/upgrade_v051/continuous_authoring.md).
+
 v0.5.1 đưa vòng làm, kiểm, sửa vào command service và TaskDriver. Hợp đồng giữ yêu cầu gốc, tiêu chí từng cửa và kiểm cuối; mỗi cửa cần hai lượt kiểm riêng còn hiệu lực. Kiểm cuối thất bại sẽ đọc lại lịch sử, mở lại nguyên nhân sớm và các bước thực sự dùng đầu ra của nó. CPS giữ bản ghi kiểm/sửa; NCL giữ các sự kiện vận hành đã nhận. Lịch sử, kết quả lớn và hợp đồng đều đọc lại được theo trang có định danh, để host tiếp tục sửa cùng công việc.
 
 Tác vụ dựng từ ảnh theo đường mặc định dùng cùng vòng kiểm, gồm dữ liệu nguồn, cấu trúc chỉnh sửa được, ảnh render native, nhận xét trực quan, GLB đọc bằng consumer khác và dự án ZIP mở lại sau khi di chuyển. Chỉ file ứng với bằng chứng kiểm cuối còn hiệu lực mới được xuất thành kết quả hoàn thành. [Quy trình v0.5.1](docs/upgrade_v051/workflow.md) · [Phạm vi gốc](docs/upgrade_v051/contract.md) · [Cửa phát hành](docs/upgrade_v051/qualification.md).

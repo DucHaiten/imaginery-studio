@@ -17,7 +17,8 @@ def reference_contract(store, intent, producer, *, record_process=False, visual_
     producer_bodies = [str(Path(__file__).with_name(name)) for name in (
         'reference.py', 'reconstruction.py', 'reconstruction_images.py', 'reconstruction_depth.py',
         'reconstruction_portrait.py', 'reconstruction_appearance.py', 'reconstruction_surface.py', 'portrait_detail.py',
-        'portrait_body_contact.py', 'portrait_observations.py')]
+        'portrait_body_contact.py', 'portrait_observations.py', 'portrait_progress.py',
+        'authoring_session.py', 'authoring_geometry.py', 'authoring_production.py')]
     requirements = [
         ('observed_shape', 'Reconstruct the supplied image observations under their original measured fidelity thresholds.'),
         ('editable_structure', 'Retain editable native geometry and every applicable portrait component, with attached surface detail and continuous eyes.'),
@@ -50,8 +51,8 @@ def reference_contract(store, intent, producer, *, record_process=False, visual_
                            dependencies=[review_index])
     gates = [
         {'id': 'reconstruct', 'requirement_ids': ['observed_shape', 'editable_structure', 'material_channels'],
-         'depends_on': [], 'reads': [], 'effects': ['entities', 'materials', 'camera', 'reference_pipeline', 'references'],
-         'work': [{'operation': 'reconstruction.from_images', 'args': producer, 'dependencies': producer_bodies}],
+         'depends_on': [], 'reads': [], 'effects': ['entities', 'materials', 'camera', 'reference_pipeline', 'references', 'assets'],
+         'work': [{'operation': 'authoring.produce', 'args': producer, 'dependencies': producer_bodies}],
          'checks': [inspect_geometry, inspect_reference]},
         {'id': 'observe', 'requirement_ids': ['native_views'], 'depends_on': ['reconstruct'],
          'consumes': ['reconstruct'], 'reads': ['$source'], 'effects': [],

@@ -380,7 +380,7 @@ def tool_definitions():
         if name in {'recipe.run','export.glb','project.bundle','export.video','render.start'}:
             props['expected_revision']={'type':'integer','minimum':0}
             props['expected_basis']={'type':'string','description':'Source/assets/implementation fingerprint captured when the command was queued'}
-        definitions.append({'name':name.replace('.','_'),'description':description,'inputSchema':{'type':'object','properties':props,'required':required,'additionalProperties':True},'annotations':{'readOnlyHint':name in ['scene.read','scene.validate','studio.capabilities','render.devices','render.status','render.list','frame.observe','frame.pick','workflow.status','ncl.replay'],'destructiveHint':name in ['entity.remove','source.replace'],'idempotentHint':False,'openWorldHint':name=='recipe.run'}})
+        definitions.append({'name':name.replace('.','_'),'description':description,'inputSchema':{'type':'object','properties':props,'required':required,'additionalProperties':True},'annotations':{'readOnlyHint':name in ['scene.read','scene.validate','studio.capabilities','render.devices','render.status','render.list','frame.observe','frame.pick','workflow.status','ncl.replay','authoring.read','authoring.read_image'],'destructiveHint':name in ['entity.remove','source.replace'],'idempotentHint':False,'openWorldHint':name=='recipe.run'}})
     return definitions
 
 def serve_mcp(service,instream=None,outstream=None):
@@ -404,7 +404,7 @@ def serve_mcp(service,instream=None,outstream=None):
                 name=names[params['name']]
                 try:
                     answer=service.call(name,params.get('arguments',{}));content=[{'type':'text','text':json.dumps(answer,ensure_ascii=False,allow_nan=False)}]
-                    if name=='frame.observe' and answer.get('image_path'):
+                    if name in {'frame.observe','authoring.observe'} and answer.get('image_path'):
                         content.append({'type':'image','mimeType':'image/png','data':base64.b64encode(Path(answer['image_path']).read_bytes()).decode()})
                     result={'content':content,'isError':False}
                 except Exception as exc:result={'content':[{'type':'text','text':json.dumps({'error':type(exc).__name__,'message':str(exc)})}],'isError':True}

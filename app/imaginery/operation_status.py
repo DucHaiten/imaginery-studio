@@ -15,9 +15,11 @@ INCOMPLETE={'needs_repair','needs_bindings','space_unresolved','incomplete','par
             'requires_probe','probe_selected','ambiguity_retained',
             'provider_not_available','requires_reassessment','requires_reconfiguration','requires_reconciliation','resync_required',
             'not_converged','ambiguous','unsolved','constrained','cancelled','owner_stopped',
-            'limit_constrained','contact_unresolved','invalid_evidence','escalated','contract_mismatch'}
+            'limit_constrained','contact_unresolved','invalid_evidence','escalated','contract_mismatch',
+            'needs_observation','needs_review','needs_advance','needs_revision','requires_adoption',
+            'ready_to_advance','stage_failed','ready_for_verification','producer_done','revise'}
 PENDING={'ready','queued','running','starting','compiling','rendering',
-         'waiting_resources','finalizing','sampling','optimizing','pending'}
+         'waiting_resources','finalizing','sampling','optimizing','pending','waiting_host'}
 
 
 def result_exit_code(result,*,allow_pending=True):
@@ -45,4 +47,4 @@ def is_query(operation):
                          'verification.history','verification.result','verification.read','verification.context','production.inspect_project',
                          'production.inspect_export','production.inspect_portable','production.inspect_views',
                          'production.review_request','production.inspect_review','production.review_context',
-                         'production.review_image'} or operation.endswith(('.status','.state','.list','.devices','_status'))
+                         'production.review_image','authoring.read','authoring.read_image'} or operation.endswith(('.status','.state','.list','.devices','_status'))

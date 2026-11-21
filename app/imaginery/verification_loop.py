@@ -42,6 +42,7 @@ PATH_KEYS = {'path', 'source_path', 'input_path', 'input_files', 'dependencies',
              'output_path', 'image_path', 'mesh_path', 'texture_path', 'preview',
              'manifest_path', 'receipt_path', 'candidate_path', 'alignment_path'}
 ASYNC = {'render.start': ('render.status', 'job_id'),
+         'authoring.produce': ('authoring.resume', 'session_id'),
          'render.resume': ('render.status', 'job_id'),
          'export.video': ('render.status', 'job_id'),
          'convergence.run': ('convergence.status', 'run_id'),
@@ -980,13 +981,14 @@ class VerificationLoop:
         state['inflight'] = None
         attempt = self._node(state, identity)['attempts'][-1]
         attempt['receipt_ids'].append(receipt_id)
+        original_spec = copy.deepcopy((poll or {}).get('spec', spec))
         if pending:
-            state['pending'] = {'gate_id': identity, 'spec': copy.deepcopy(spec), 'poll': pending,
+            state['pending'] = {'gate_id': identity, 'spec': original_spec, 'poll': pending,
                                 'phase': phase, 'round': round_number,
                                 'original_receipt_id': (poll or {}).get('original_receipt_id', receipt_id)}
         else:
             state['pending'] = None
-        state['completed_transition'] = {'gate_id': identity, 'spec': copy.deepcopy(spec),
+        state['completed_transition'] = {'gate_id': identity, 'spec': original_spec,
                                          'receipt_id': receipt_id, 'phase': phase, 'round': round_number}
         self._append(state, 'invocation_finished', {'receipt_id': receipt_id, 'receipt_hash': receipt['receipt_hash'],
                                                    'status': receipt['status'], 'gate_id': identity})

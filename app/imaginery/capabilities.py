@@ -31,6 +31,7 @@ class VerificationIncomplete(RuntimeError):
 
 def builtin_specs():
     groups={
+      'authoring':('authoring_session','interactive-authoring',['create','read','edit','observe','read_image','review','advance']),
       'verification':('verification_loop','verified-production',['create','run','status','repair','history','result','read','cancel','context']),
       'production':('production_check','production',['export_candidate','inspect_project','inspect_export','inspect_portable','inspect_views','review_request','record_review','inspect_review']),
       'reference':('reference','reference', ['configure','calibrate','fit','evaluate','segment','match']),
@@ -60,6 +61,7 @@ def builtin_specs():
     entries.append(('gpu','gpu_raster','gpu-raster',['raster']))
     entries.append(('factory','tool_proposal','tool-proposal',['configure_proposer','propose','proposal_status']))
     entries.extend([
+        ('authoring','authoring_production','interactive-production',['produce','resume']),
         ('media','media_projection','media-projection',['project_3d','normalize_frames','vector_clip']),
         ('gpu','gpu_preview','gpu-preview',['preview']),
         ('gpu','gpu_queue','gpu-queue',['queue']),
@@ -80,6 +82,8 @@ def builtin_specs():
     # These adapters carry counts, byte handles or mixed control data. Their
     # registry lookup contract must not inherit metre coordinates by prefix.
     route_dimensions={
+        **{('authoring.'+name):('mixed','Z_UP') for name in ('create','read','edit','observe','review','advance','produce','resume')},
+        'authoring.read_image':('mixed','none'),
         'gpu.queue':('1','none'),
         'gpu.preview':('mixed','Z_UP'),
         'production.review_context':('mixed','none'),
@@ -629,6 +633,17 @@ class TaskDriver:
         if code==2 and provider['kind']!='factory':
             pending=self._deferred_publication(operation,args,result)
             if pending:return {**result,'_task_pending_publication':pending}
+        if code==3 and provider.get('id')=='verification.run' and result.get('status')=='incomplete':
+            pending=result.get('pending') or {}
+            if (not result.get('current_blockers') and not result.get('context_error')
+                    and pending.get('phase')=='work'
+                    and pending.get('spec',{}).get('operation')=='authoring.produce'
+                    and pending.get('poll',{}).get('operation')=='authoring.resume'
+                    and pending.get('poll',{}).get('args',{}).get('session_id')):
+                # The same verification cursor owns the editable producer.
+                # Waiting for observation/edit/review is not a failed gate,
+                # nor does it release downstream work or final predicates.
+                return {**result,'_task_waiting_host':True}
         if step.get('checks') and not all(_check_result(result,c) for c in step['checks']):raise ValueError('Task output failed declared acceptance predicates')
         if code and provider.get('id')=='verification.run':raise VerificationIncomplete(result)
         if code:raise RuntimeError('Producer did not satisfy its completion contract: '+str(result)[:1500])
@@ -675,7 +690,7 @@ class TaskDriver:
                         p['semantic_revalidation']=CapabilityPlanner(self.store).revalidate(p['semantic_plan'])
                         if not p['semantic_revalidation']['valid_for_dispatch']:
                             p['status']='requires_replanning';break
-                    eligible=[s for s in p['steps'] if p['items'][s['id']]['status'] in {'pending','requires_implementation'} and all(p['items'][d]['status'] in {'completed','produced_pending_delivery','produced_unqualified'} for d in s.get('depends_on',[]))]
+                    eligible=[s for s in p['steps'] if p['items'][s['id']]['status'] in {'pending','requires_implementation','waiting_host'} and all(p['items'][d]['status'] in {'completed','produced_pending_delivery','produced_unqualified'} for d in s.get('depends_on',[]))]
                     eligible.sort(key=lambda s:(p['items'][s['id']]['created_at'],s['id']));batch=[]
                     from .resource_pool import ResourcePool
                     pool=ResourcePool();scope='task:'+digest([p['project_id'],str(self.store.project_dir),tid])
@@ -723,9 +738,10 @@ class TaskDriver:
                         try:
                             result=future.result();pending=result.pop('_task_pending_publication',None) if isinstance(result,dict) else None
                             unqualified=result.pop('_task_unqualified_synthesis',False) if isinstance(result,dict) else False
-                            if item['proof_preparation'].get('status')=='prepared':
+                            waiting=result.pop('_task_waiting_host',False) if isinstance(result,dict) else False
+                            if not waiting and item['proof_preparation'].get('status')=='prepared':
                                 result['proof_occurrence']=proof.record(item['proof_preparation'],result)
-                            p['results'][step['id']]=result;item['status']='produced_pending_delivery' if pending else 'produced_unqualified' if unqualified else 'completed'
+                            p['results'][step['id']]=result;item['status']='waiting_host' if waiting else 'produced_pending_delivery' if pending else 'produced_unqualified' if unqualified else 'completed'
                             if pending:item['pending_publication']=pending
                             attempt.update(status=item['status'],output_hash=digest(result));item['artifact_hashes']=self._artifacts(result)
                         except Exception as exc:
@@ -751,9 +767,10 @@ class TaskDriver:
                             item['resume_basis']=refreshed
                     atomic_json(path,p)
                     if p['status'] in {'needs_repair','cancelled'}:break
+                    if any(p['items'][step['id']]['status']=='waiting_host' for step,_,_,_,_ in batch):break
             required=[s for s in p['steps'] if s.get('required',True)]
             if p['status'] not in {'cancelled','needs_repair','requires_replanning'}:
-                p['status']='completed' if all(p['items'][s['id']]['status']=='completed' for s in required) else 'needs_repair' if any(i['status']=='failed' for i in p['items'].values()) else 'WAIT_HOST_PULL' if any(i['status']=='requires_implementation' for i in p['items'].values()) else 'requires_qualification' if any(i['status']=='produced_unqualified' for i in p['items'].values()) else 'ready'
+                p['status']='completed' if all(p['items'][s['id']]['status']=='completed' for s in required) else 'needs_repair' if any(i['status']=='failed' for i in p['items'].values()) else 'waiting_host' if any(i['status']=='waiting_host' for i in p['items'].values()) else 'WAIT_HOST_PULL' if any(i['status']=='requires_implementation' for i in p['items'].values()) else 'requires_qualification' if any(i['status']=='produced_unqualified' for i in p['items'].values()) else 'ready'
             if p['status']=='completed':
                 if p.get('discovery'):
                     from .capability_planner import GoalPlanner

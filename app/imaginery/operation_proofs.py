@@ -21,6 +21,7 @@ from .operation_status import PENDING, is_query, result_exit_code
 INVOCATIONS=ContextVar('imaginery_dispatch_invocations',default=())
 PREFLIGHT={'workflow.check','workflow.publish','task.run','verification.run'}
 ASYNC={
+    'authoring.produce':('authoring.read','session_id'),
     'render.start':('render.status','job_id'),'render.resume':('render.status','job_id'),
     'export.video':('render.status','job_id'),
     'convergence.run':('convergence.status','run_id'),'convergence.resume':('convergence.status','run_id'),
@@ -149,12 +150,26 @@ class OperationProofs:
             query=record['pending_query']
             try:result=reader(query['operation'],query['args'])
             except (OSError,ValueError,KeyError,RuntimeError):continue
+            authoring_completion=None
+            if record['operation']=='authoring.produce':
+                # Assess the owned checkpoint without advancing a producer as
+                # a side effect of workflow.check or another read evaluation.
+                if (result.get('session_id')!=query['args']['session_id']
+                        or not result.get('producer_complete')
+                        or not result.get('current',{}).get('matches_checkpoint')):continue
+                authoring_completion={key:result[key] for key in ('session_id','checkpoint_id')}
+                authoring_completion['source_hash']=result['checkpoint']['source_hash']
+                result={'status':'completed','authoring':result,
+                        'scope':'Completed producer checkpoint; original product checks remain required.'}
             if str(result.get('status','')).lower() in PENDING:continue
             if result_exit_code(result,allow_pending=False) or result.get('is_current') is False:continue
             saved=self.record(record['operation'],record['arguments'],result,record_id=record['id'])
             if saved:
                 saved['source_before']=record['source_before'];saved['input_files']=record['input_files']
                 saved['submitted_source_basis']=record['source_after']
+                if authoring_completion:
+                    saved['authoring_completion']=authoring_completion
+                    saved['presence']=copy.deepcopy(record.get('presence',[]))+saved['presence']
                 self.workflow._seal(self.folder/(saved['id']+'.json'),saved)
 
     def native(self,kind,path,sha,basis,validation):

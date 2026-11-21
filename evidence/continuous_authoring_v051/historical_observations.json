@@ -1,0 +1,196 @@
+{
+  "schema": "imaginery.runtime-observed-history.v051",
+  "provenance": "Transcribed from actual tool outputs and root review messages before filesystem loss; this is not a regenerated native artifact or a rerun after recovery.",
+  "original_artifact_bytes_available": false,
+  "tests_before_loss": [
+    {
+      "suite": "tests/test_authoring_geometry_v051.py",
+      "passed": 17,
+      "duration_seconds": 2.32,
+      "native": "Two actual Mitsuba CPU render jobs,48x48,4spp; retained snapshot and exact mesh tested"
+    },
+    {
+      "suite": "tests/test_authoring_protocol_v051.py",
+      "passed": 4,
+      "duration_seconds": 1.83,
+      "native": "Actual MCP authoring.observe emitted the retained native PNG; public CLI waiting_host returns3"
+    }
+  ],
+  "portrait_demo": {
+    "input": "existing tests/fixtures/reference_v050/astronaut.png,actual detector+supplied calibrated camera fixture",
+    "session_id": "0f834cf19c294e3b9ad812137ebd3f6b",
+    "fit_checkpoint": "104f1edebbfb4319b82b686554da3bc2",
+    "fit_revision": 1,
+    "vertices": 4646,
+    "triangles": 9228,
+    "before_mesh_sha256": "8468a41e13ea38bfdcd912c4555cd489dcf63efb8294461a597628a749b655d5",
+    "topology_sha256": "5e2c5e3522f789a8f7ff379ae691d4fdedd25aa6abc2d16461dc659496fb62e1",
+    "before_png_sha256": "1bfac05fc1064c7d0eedda37d45ba374e1859827b14263efece3799b1e91b272",
+    "before_job_id": "render_b2ff8eec8dcf",
+    "render_settings": {
+      "backend": "mitsuba",
+      "device": "cpu",
+      "width": 384,
+      "height": 384,
+      "spp": 64,
+      "seed": 17,
+      "integrator": "path",
+      "max_depth": 2,
+      "denoise": false,
+      "aov": false
+    },
+    "root_initial_review": "Viewed native and source images: clay head/shoulders exist, mouth is nearly horizontal whereas source smile corners rise. Decision revise.",
+    "control": {
+      "labels": [
+        "face_61",
+        "face_291"
+      ],
+      "vertex_indices": [
+        1555,
+        3838
+      ],
+      "radius_m": 0.01,
+      "falloff": "compact smoothstep",
+      "initial_up_m": 0.003,
+      "initial_outward_m": 0.0005,
+      "outward_definition": "facial lateral direction away from mouth midpoint"
+    },
+    "rejected_step": {
+      "gate": "Float32 reference orientation",
+      "selected_vertices": 242,
+      "affected_triangles": 576,
+      "flipped_face_indices": [
+        671,
+        5282
+      ],
+      "committed": false,
+      "source_unchanged": true
+    },
+    "accepted_scale": {
+      "first_orientation_zero_scale": 0.6880433458133925,
+      "limiting_face_index": 671,
+      "second_root_scale": 0.7210131683970988,
+      "second_face_index": 5282,
+      "selected_scale": 0.3333333333333333,
+      "rule": "min(half_first_root,1/3)",
+      "minimum_float32_normal_cosine": 0.944406157495048,
+      "full_helper_validation": "pass"
+    },
+    "accepted_edit": {
+      "checkpoint_id": "bc94510bfd5e4e2b90e17aaf11ede63c",
+      "revision": 2,
+      "selected_vertices": 242,
+      "changed_vertices": 242,
+      "unselected_vertices": 4404,
+      "changed_unselected_vertices": 0,
+      "positions_unselected_bitwise_unchanged": true,
+      "faces_bitwise_unchanged": true,
+      "uv_bitwise_unchanged": true,
+      "source_outside_target_geometry_unchanged": true,
+      "max_displacement_m": 0.0010137953264345847,
+      "max_superior_component_m": 0.0010000014948593503,
+      "max_lateral_component_m": 0.00016666725587121564,
+      "mesh_sha256": "47b0ccf46a2b0a5f0f6cd5ebf519a2093637febc4a1f02b0c93fe84c17fdad06"
+    },
+    "after_png_sha256": "24c2f0213262711fc292476888230de9df0088cf096d949f0058bb53b31ec021",
+    "after_job_id": "render_24b4049d60fd",
+    "after_observation_id": "9310c16e0ef3428499b84ee9b989ce8d",
+    "image_difference": {
+      "same_camera": true,
+      "same_settings_seed": true,
+      "roi_xywh": [
+        144,
+        93,
+        48,
+        30
+      ],
+      "roi_definition": "Projection of affected geometry and incident normal neighbourhood with two-pixel padding",
+      "inside_pixels": 1440,
+      "inside_changed_pixels": 72,
+      "inside_mean_absolute_channel_difference_8bit": 0.19490740740740742,
+      "inside_maximum_channel_difference_8bit": 45,
+      "outside_pixels": 146016,
+      "outside_changed_pixels": 0
+    },
+    "corners": [
+      {
+        "label": "face_61",
+        "before_pixel": [
+          154.72963855683437,
+          108.26061438601623
+        ],
+        "after_pixel": [
+          154.66395559027671,
+          107.72782321305452
+        ]
+      },
+      {
+        "label": "face_291",
+        "before_pixel": [
+          179.6663797584017,
+          109.49275466681506
+        ],
+        "after_pixel": [
+          179.78145358853737,
+          108.96905070113415
+        ]
+      }
+    ],
+    "root_after_review": "Viewed actual after PNG384/64: light mouth change, head/shoulder outline and eye/nose positions retained, no new opening visible from this view. Authorized one surfaces stage only; no final-product acceptance.",
+    "resumed_stage": {
+      "stage": "surfaces",
+      "checkpoint_id": "8bb6e3ff22ab48ebb59a3771449fd484",
+      "revision": 3,
+      "status": "needs_observation",
+      "stage_error": null,
+      "next_stage": "contacts",
+      "can_advance": false,
+      "new_process_public_read_confirmed_edited_mesh": true,
+      "consumed_mesh_sha256": "47b0ccf46a2b0a5f0f6cd5ebf519a2093637febc4a1f02b0c93fe84c17fdad06",
+      "consumed_positions_sha256": "17521450e071f259b9322b118c0f18bf2d926d7f7d3f29afdfc906aec1a48f2a",
+      "positions_sha_matches_independent_input": true,
+      "max_input_change_m": 0.0010137964912938743,
+      "contacts_executed": false,
+      "native_surfaces_png": "not verified; render interrupted by filesystem loss",
+      "semantic_output_coordinate_measurement": "not completed: standalone evidence script had tuple-unpack error after successful source commit; subsequent correction could not execute after filesystem loss"
+    },
+    "final_quality": "not_assessed"
+  },
+  "verification_before_loss": {
+    "raw_result": {
+      "passed": 311,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0,
+      "duration_seconds": 550.36
+    },
+    "subsequent_final_task_module": {
+      "passed": 3,
+      "failed": 0,
+      "duration_seconds": 7.44
+    },
+    "deduplicated_total": {
+      "tests": 313,
+      "passed": 312,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0
+    },
+    "new_authoring_tests": {
+      "passed": 42,
+      "failed": 0
+    },
+    "raw_files_available": false,
+    "retained_hashes_only": {
+      "broad_junit_sha256": "bc16bebbb5f38b501a9687dc3c330a9403eb74c03c0ffa8170330311d2d8c9d2",
+      "task_junit_sha256": "06434d75d54fa9d4e7d97b54ba7ef9accbe132a125774ae66048e17819ec3845"
+    },
+    "known_failure": {
+      "test": "tests/test_reference_v050.py::test_single_photo_preserves_supplied_calibration_through_complete_reconstruction",
+      "exception": "MeshValidationError",
+      "predicate": "79 zero-area triangles after Float32 conversion",
+      "stage": "finish_portrait_contacts -> bind_outer_layer -> validate_mesh_arrays",
+      "status": "unresolved; original gate retained"
+    }
+  }
+}
