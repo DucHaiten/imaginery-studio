@@ -41,15 +41,20 @@ def builtin_specs():
       'capability':('capability_planner','typed-planning',['plan','revalidate']),
       'task':('capability_planner','goal-discovery',['discover','assess_goal']),
       'diagnosis':('diagnosis','causal-diagnosis',['create','plan','execute','repair']),
+      'proof':('proof_closure','proof-closure',['assess','revoke']),
       'space':('space_tools','space',['generate','from_floorplan','edit','validate']),
       'session':('session_modes','view-play',['mode','input','state','snapshot']),
     }
+    entries=[(prefix,*group) for prefix,group in groups.items()]
+    entries.append(('task','task_continuation','task-continuation',
+                    ['view','view_record','events','configure_host','continue','continuation_status']))
+    entries.append(('gpu','gpu_raster','gpu-raster',['raster']))
     out=[]
-    for prefix,(module,domain,operations) in groups.items():
+    for prefix,module,domain,operations in entries:
         path=Path(__file__).parent/(module+'.py')
         for op in operations:
             out.append({'id':prefix+'.'+op,'version':'0.5.0','command':prefix+'.'+op,'module':module,
-              'domain':domain,'input_type':'object','output_type':'object','units':('mixed' if prefix in {'media','recording','convergence','material','session','library','factory','capability','task'} else 'm'),'frame':('none' if prefix in {'media','recording','convergence','library','factory','capability','task'} else 'Z_UP'),
+              'domain':domain,'input_type':'object','output_type':'object','units':('mixed' if prefix in {'media','recording','convergence','material','session','library','factory','capability','task','proof'} else 'm'),'frame':('none' if prefix in {'media','recording','convergence','library','factory','capability','task','proof'} else 'Z_UP'),
               'implementation_path':str(path),'implementation_hash':file_sha256(path) if path.is_file() else None,
               'state':'BODY_IMPLEMENTED' if path.is_file() else 'DESIGN_ONLY','cost':1,
               'scope':'see command schema and per-invocation measurements','kind':'builtin'})
@@ -188,8 +193,12 @@ class ToolFactory:
         with admitted(resources or {'cpu':1,'ram_bytes':256000000},label='factory:'+path.stem,cancel=cancel,
                       lineage_id=lineage['lineage_id'],lineage_scope=lineage['owner_scope']) as lease:
             allocation=lease.record();env['OMP_NUM_THREADS']=str(max(1,allocation['resources']['cpu']));env['OPENBLAS_NUM_THREADS']=env['OMP_NUM_THREADS']
-            process=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env,cwd=run,**process_group_options())
+            process=subprocess.Popen(command+['--admission-lease',lease.id],stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env,cwd=run,**process_group_options())
             try:
+                lease.bind_process(process.pid,owns_process_group=True)
+                process.stdin.write(json.dumps({'lease_id':lease.id,'owner_pid':os.getpid(),'worker_pid':process.pid})+'\n')
+                process.stdin.flush();process.stdin.close();process.stdin=None
                 while True:
                     if cancel and cancel():raise InterruptedError('Factory execution cancelled')
                     if time.perf_counter()-started>timeout:raise TimeoutError('Factory body exceeded its execution deadline')
@@ -203,9 +212,15 @@ class ToolFactory:
                 (run/'stdout.txt').write_text(locals().get('stdout',''));(run/'stderr.txt').write_text(locals().get('stderr',''))
                 lease.measured(pid=process.pid,peak_rss_bytes=peak)
         if process.returncode or not (run/'output.json').is_file():raise RuntimeError('Factory body failed: '+stderr[-2000:])
+        admission=json.loads((run/'admission.json').read_text())
+        if admission['lease_id']!=lease.id or admission['worker_pid']!=process.pid:
+            raise ValueError('Factory worker admission differs from its actual process reservation')
         result=json.loads((run/'output.json').read_text());elapsed=time.perf_counter()-started
         receipt={'input_hash':digest(arguments),'output_hash':digest(result),'body_hash':file_sha256(path),
-                 'elapsed_seconds':elapsed,'process_exit_code':process.returncode,'run_path':str(run),'resource_admission':allocation,'peak_worker_rss_bytes':peak}
+                 'elapsed_seconds':elapsed,'process_exit_code':process.returncode,'run_path':str(run),'resource_admission':allocation,
+                 'worker_admission':admission,'peak_worker_rss_bytes':peak}
+        if admission['loaded_body_sha256']!=receipt['body_hash']:
+            raise ValueError('Factory body bytes changed between actual loading and result publication')
         atomic_json(run/'receipt.json',receipt);return result,receipt
 
     def build(self,request):
@@ -397,10 +412,18 @@ class TaskDriver:
                 for item in value:visit(item)
         visit(result);return files
 
-    def _invalidate(self,p,changed,reason):
+    def _invalidate(self,p,changed,reason,*,support_only=False):
         changed=set(changed)
+        def result_sources(value):
+            if isinstance(value,dict):
+                if set(value)=={'$result'}:return {value['$result'].split('.',1)[0]}
+                return set().union(*(result_sources(child) for child in value.values())) if value else set()
+            if isinstance(value,list):return set().union(*(result_sources(child) for child in value)) if value else set()
+            return set()
         while True:
-            before=len(changed);changed.update(s['id'] for s in p['steps'] if any(d in changed for d in s.get('depends_on',[])))
+            before=len(changed)
+            changed.update(s['id'] for s in p['steps'] if any(d in changed for d in
+                (result_sources(s.get('args',{})) if support_only else s.get('depends_on',[]))))
             if len(changed)==before:break
         for key in changed:
             item=p['items'][key];item['status']='pending';item['invalidated_reason']=reason;item.pop('pending_publication',None);p['results'].pop(key,None)
@@ -526,6 +549,8 @@ class TaskDriver:
         if not 1<=workers<=32 or limit is not None and (type(limit) is not int or limit<0):raise ValueError('Task execution requires workers1..32 and a nonnegative step budget')
         with exclusive_file_lock(self.folder/(tid+'.lock')):
             p=self.read(tid);started=time.perf_counter();count=0;changed=[]
+            from .proof_closure import ProofClosure
+            proof=ProofClosure(self.store);proof_changed=[]
             if p.get('semantic_plan'):
                 from .capability_planner import CapabilityPlanner
                 p['semantic_revalidation']=CapabilityPlanner(self.store).revalidate(p['semantic_plan'])
@@ -542,7 +567,16 @@ class TaskDriver:
                         same=same and all(Path(file).is_file() and file_sha256(file)==sha for file,sha in item.get('artifact_hashes',{}).items())
                     except (OSError,KeyError,ValueError):same=False
                     if not same:changed.append(step['id'])
+                    retained=p['results'].get(step['id'],{})
+                    handle=retained.get('proof_occurrence',{}) if isinstance(retained,dict) else {}
+                    if isinstance(handle,dict) and handle.get('occurrence_id'):
+                        assessment=proof.assess({'occurrence_id':handle['occurrence_id']})
+                        item['proof_revalidation']=assessment
+                        if assessment['status']=='stale':proof_changed.append(step['id'])
             if changed:p['invalidated_steps']=self._invalidate(p,changed,'inputs, implementation, artifact bytes or interrupted ownership changed')
+            if proof_changed:
+                invalidated=self._invalidate(p,proof_changed,'actual consumed proof support was revoked or became stale',support_only=True)
+                p['invalidated_steps']=sorted(set(p.get('invalidated_steps',[]))|set(invalidated))
             p['status']='running';p['generation']=p.get('generation',0)+1;atomic_json(path,p)
             with ThreadPoolExecutor(max_workers=workers,thread_name_prefix='imaginery-task') as executor:
                 while limit is None or count<limit:
@@ -581,6 +615,12 @@ class TaskDriver:
                         parallel=provider.get('kind')=='factory' and provider.get('pure') is True and not provider.get('effects')
                         if batch and (not parallel or not batch[0][4]):break
                         args=_resolve_values(step.get('args',{}),p['results']);basis=self._basis(step,args,provider)
+                        preparation=proof.prepare(p,step,args,provider);item['proof_preparation']=preparation
+                        if preparation.get('dispatch_allowed') is False:
+                            item['status']='failed';item['attempts'].append({'status':'failed','generation':p['generation'],
+                                'phase':'proof_admission','error':'Actual consumed proof support is stale or the prior-state binding is unadmitted',
+                                'proof_preparation':preparation,'started_at':time.time(),'finished_at':time.time()})
+                            p['status']='needs_repair';continue
                         batch.append((step,args,provider,basis,parallel));item['status']='running';item['started_at']=time.time()
                         if not parallel or len(batch)>=workers or limit is not None and count+len(batch)>=limit:break
                     atomic_json(path,p)
@@ -591,6 +631,8 @@ class TaskDriver:
                         try:
                             result=future.result();pending=result.pop('_task_pending_publication',None) if isinstance(result,dict) else None
                             unqualified=result.pop('_task_unqualified_synthesis',False) if isinstance(result,dict) else False
+                            if item['proof_preparation'].get('status')=='prepared':
+                                result['proof_occurrence']=proof.record(item['proof_preparation'],result)
                             p['results'][step['id']]=result;item['status']='produced_pending_delivery' if pending else 'produced_unqualified' if unqualified else 'completed'
                             if pending:item['pending_publication']=pending
                             attempt.update(status=item['status'],output_hash=digest(result));item['artifact_hashes']=self._artifacts(result)

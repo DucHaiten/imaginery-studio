@@ -13,7 +13,8 @@ CANDIDATE={'candidate','completed_stale','stale'}
 INCOMPLETE={'needs_repair','incomplete','partial','unknown','undetermined','fail','mismatch',
             'requires_implementation','requires_qualification','requires_replanning','requires_inquiry','wait_host_pull','budget','budget_exhausted',
             'requires_probe','probe_selected','ambiguity_retained',
-            'not_converged','ambiguous','unsolved','constrained','cancelled',
+            'provider_not_available','requires_reassessment','requires_reconfiguration','requires_reconciliation','resync_required',
+            'not_converged','ambiguous','unsolved','constrained','cancelled','owner_stopped',
             'limit_constrained','contact_unresolved','invalid_evidence'}
 PENDING={'ready','queued','running','starting','compiling','rendering',
          'waiting_resources','finalizing','sampling','optimizing','pending'}
@@ -39,4 +40,5 @@ def result_exit_code(result,*,allow_pending=True):
 def is_query(operation):
     return operation in {'scene.read','scene.validate','studio.capabilities','runtime.resources',
                          'frame.observe','frame.pick','ncl.replay','library.query',
-                         'capability.resolve','cps.specs','world.snapshot','session.snapshot'} or operation.endswith(('.status','.state','.list','.devices','_status'))
+                         'capability.resolve','cps.specs','world.snapshot','session.snapshot',
+                         'task.view','task.view_record','task.events','proof.assess'} or operation.endswith(('.status','.state','.list','.devices','_status'))

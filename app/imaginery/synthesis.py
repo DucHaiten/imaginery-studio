@@ -587,10 +587,20 @@ def _cases(spec,cases,minimum=2):
     keys=set()
     for case in cases:
         if not isinstance(case,dict) or not {'input','expected'}<=set(case):raise ValueError('Observations require input and measured expected output')
-        _public_input(spec,case['input']);_value_components(case['expected'],value_type(spec['output']))
-        keys.add(digest(case['input']))
+        _value_components(case['expected'],value_type(spec['output']))
+        keys.add(_validation_input_identity(spec,case['input']))
     if len(keys)!=len(cases):raise ValueError('Observation inputs must be distinct')
     return keys
+
+
+def _validation_input_identity(spec,values):
+    # The interpreter consumes numeric values, so JSON integer/float spelling
+    # and signed zero cannot create a supposedly independent observation.
+    normalized=_public_input(spec,values)
+    def numeric(value):
+        if isinstance(value,list):return [numeric(x) for x in value]
+        return 0. if value==0 else value
+    return digest({key:numeric(value) for key,value in normalized.items()})
 
 
 def _partitions(total,count):
@@ -752,22 +762,53 @@ class SynthesisFactory:
     def qualify(self,request):
         folder,record,seal=self._read(request['candidate_id']);cases=copy.deepcopy(request['validation_cases']);spec=record['spec']
         if digest(cases)!=record['validation_commitment']:raise ValueError('Validation values differ from the presealed independent split')
-        validation_inputs=_cases(spec,cases);training_inputs={digest(c['input']) for c in record['training_cases']}
+        validation_inputs=_cases(spec,cases);training_inputs=_cases(spec,record['training_cases'])
         if validation_inputs&training_inputs:raise ValueError('Independent validation repeats public training inputs')
         used_path=self.folder/'validation-use.json'
         with exclusive_file_lock(self.folder/'validation-use.lock'):
-            used=json.loads(used_path.read_text()) if used_path.is_file() else {}
-            prior=used.get(record['validation_commitment'])
+            old=json.loads(used_path.read_text()) if used_path.is_file() else {}
+            if old.get('schema')=='imaginery.validation-exposure/3':used=old
+            else:
+                # Recover input identities from retained earlier qualifications.
+                # A legacy interrupted exposure without those identities cannot
+                # establish a new candidate's validation independence.
+                splits=old['splits'] if old.get('schema')=='imaginery.validation-exposure/2' else old
+                used={'schema':'imaginery.validation-exposure/3','splits':dict(splits),'inputs':{},'unresolved_legacy':[]}
+                for commitment,prior_id in splits.items():
+                    prior_path=self._path(prior_id)/'qualification.json'
+                    if not prior_path.is_file():used['unresolved_legacy'].append(prior_id);continue
+                    prior_result=json.loads(prior_path.read_text())
+                    if prior_result.get('validation_commitment')!=commitment:
+                        raise ValueError('Legacy validation exposure differs from its retained qualification')
+                    checks=prior_result.get('checks',[])
+                    if not checks:used['unresolved_legacy'].append(prior_id)
+                    for checked in checks:
+                        identity=checked.get('typed_input_sha256')
+                        if not isinstance(identity,str) or len(identity)!=64:
+                            used['unresolved_legacy'].append(prior_id);continue
+                        used['inputs'][identity]=prior_id
+            prior=used['splits'].get(record['validation_commitment'])
             if prior and prior!=record['candidate_id']:
                 raise ValueError('This withheld split was already exposed; a new candidate needs fresh validation')
-            used[record['validation_commitment']]=record['candidate_id'];atomic_json(used_path,used)
+            if any(identity!=record['candidate_id'] for identity in used.get('unresolved_legacy',[])):
+                raise ValueError('Cannot establish validation independence from a legacy interrupted exposure')
+            overlap={identity:used['inputs'][identity] for identity in validation_inputs
+                     if identity in used['inputs'] and used['inputs'][identity]!=record['candidate_id']}
+            if overlap:
+                raise ValueError('Validation inputs were already exposed; reordering, relabelling or mixing a split cannot make them independent')
+            used['splits'][record['validation_commitment']]=record['candidate_id']
+            for identity in validation_inputs:used['inputs'][identity]=record['candidate_id']
+            # Commit all exposure identities before evaluating any expected value,
+            # so a crash between observations does not restore heldout status.
+            atomic_json(used_path,used)
         if (folder/'qualification.json').is_file():
             return json.loads((folder/'qualification.json').read_text())
         tolerance=spec.get('tolerance',{});absolute=tolerance.get('absolute',1e-9);relative=tolerance.get('relative',1e-9)
         receipts=[]
         for case in cases:
             actual=execute_ir(record['result']['ir'],case['input'])
-            receipts.append({'input_sha256':digest(case['input']),'expected_sha256':digest(case['expected']),
+            receipts.append({'input_sha256':digest(case['input']),'typed_input_sha256':_validation_input_identity(spec,case['input']),
+                'expected_sha256':digest(case['expected']),
                 'observed':actual,'passed':_matches(actual['value'],case['expected'],absolute,relative)})
         passed=all(x['passed'] for x in receipts)
         result={'candidate_id':record['candidate_id'],'status':'passed' if passed else 'failed',

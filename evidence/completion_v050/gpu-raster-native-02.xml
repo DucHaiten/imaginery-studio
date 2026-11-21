@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="1" tests="27" time="1.321" timestamp="2026-11-21T11:40:45.512115+00:00" hostname="runnervmhh3zg"><testcase classname="tests.test_gpu_raster_v050" name="test_image_provider_checks_real_format_bytes_and_truncation" time="0.111" /><testcase classname="tests.test_gpu_raster_v050" name="test_odd_even_mips_preserve_every_texel_and_association" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_srgb_color_and_data_follow_distinct_explicit_rules" time="0.000" /><testcase classname="tests.test_gpu_raster_v050" name="test_draw_groups_preserve_actual_single_and_multi_material_semantics" time="0.002" /><testcase classname="tests.test_gpu_raster_v050" name="test_single_material_grouped_box_uses_complete_geometry_and_defined_corner_normals" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_semantic_tokens_survive_mesh_reorder_and_packed_transforms" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_invalid_complete_inputs_reject_before_native_work[&lt;lambda&gt;-late invalid]" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_invalid_complete_inputs_reject_before_native_work[&lt;lambda&gt;-stale0]" time="0.000" /><testcase classname="tests.test_gpu_raster_v050" name="test_invalid_complete_inputs_reject_before_native_work[&lt;lambda&gt;-stale1]" time="0.000" /><testcase classname="tests.test_gpu_raster_v050" name="test_invalid_complete_inputs_reject_before_native_work[&lt;lambda&gt;-No admitted]" time="0.000" /><testcase classname="tests.test_gpu_raster_v050" name="test_invalid_complete_inputs_reject_before_native_work[&lt;lambda&gt;-singular after]" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_invalid_complete_inputs_reject_before_native_work[&lt;lambda&gt;-fragment capacity]" time="0.000" /><testcase classname="tests.test_gpu_raster_v050" name="test_required_physical_transport_has_explicit_native_route" time="0.000" /><testcase classname="tests.test_gpu_raster_v050" name="test_material_graph_compiles_real_typed_operations_without_external_code" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_material_intermediate_overflow_rejects_before_shader_execution" time="0.000" /><testcase classname="tests.test_gpu_raster_v050" name="test_actual_d3d12_triangle_depth_normal_id_hdr_and_reflection" time="0.129"><failure message="RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes">tests\test_gpu_raster_v050.py:176: in test_actual_d3d12_triangle_depth_normal_id_hdr_and_reflection
+    result = execute(scene(), ROOT, output_dir=tmp_path / 'native-raster')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\imaginery\gpu_raster.py:463: in execute
+    raise RuntimeError('Native raster failed: ' + stderr[-3000:])
+E   RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_clip_cull_and_mirrored_winding_controls" time="0.058"><failure message="RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes">tests\test_gpu_raster_v050.py:199: in test_actual_clip_cull_and_mirrored_winding_controls
+    mirrored = execute(request, ROOT); assert mirrored['object_ids'][16][16] == 1
+               ^^^^^^^^^^^^^^^^^^^^^^
+app\imaginery\gpu_raster.py:463: in execute
+    raise RuntimeError('Native raster failed: ' + stderr[-3000:])
+E   RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_complete_transparency_matches_independent_depth_sorted_over" time="0.057"><failure message="RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes">tests\test_gpu_raster_v050.py:217: in test_actual_complete_transparency_matches_independent_depth_sorted_over
+    first = execute(request, ROOT); request['meshes'].reverse(); second = execute(request, ROOT)
+            ^^^^^^^^^^^^^^^^^^^^^^
+app\imaginery\gpu_raster.py:463: in execute
+    raise RuntimeError('Native raster failed: ' + stderr[-3000:])
+E   RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_opaque_depth_prevents_hidden_fragment_allocation" time="0.058"><failure message="RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes">tests\test_gpu_raster_v050.py:231: in test_actual_opaque_depth_prevents_hidden_fragment_allocation
+    result = execute(request, ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^^
+app\imaginery\gpu_raster.py:463: in execute
+    raise RuntimeError('Native raster failed: ' + stderr[-3000:])
+E   RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_duplicate_groups_preserve_equal_depth_draw_order" time="0.114"><failure message="RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes">tests\test_gpu_raster_v050.py:243: in test_actual_duplicate_groups_preserve_equal_depth_draw_order
+    result = execute(request, ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^^
+app\imaginery\gpu_raster.py:463: in execute
+    raise RuntimeError('Native raster failed: ' + stderr[-3000:])
+E   RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_fragment_excess_returns_incomplete_without_publishing_image[global]" time="0.058"><failure message="RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes">tests\test_gpu_raster_v050.py:254: in test_actual_fragment_excess_returns_incomplete_without_publishing_image
+    output = tmp_path / 'unpublished'; result = execute(request, ROOT, output_dir=output)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\imaginery\gpu_raster.py:463: in execute
+    raise RuntimeError('Native raster failed: ' + stderr[-3000:])
+E   RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_fragment_excess_returns_incomplete_without_publishing_image[per_pixel]" time="0.059"><failure message="RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes">tests\test_gpu_raster_v050.py:254: in test_actual_fragment_excess_returns_incomplete_without_publishing_image
+    output = tmp_path / 'unpublished'; result = execute(request, ROOT, output_dir=output)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\imaginery\gpu_raster.py:463: in execute
+    raise RuntimeError('Native raster failed: ' + stderr[-3000:])
+E   RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_provider_texture_mip_and_generated_composition" time="0.068"><failure message="RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes">tests\test_gpu_raster_v050.py:269: in test_actual_provider_texture_mip_and_generated_composition
+    result = execute(request, ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^^
+app\imaginery\gpu_raster.py:463: in execute
+    raise RuntimeError('Native raster failed: ' + stderr[-3000:])
+E   RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_standard_closure_and_inverse_transpose_match_double_oracle" time="0.065"><failure message="RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes">tests\test_gpu_raster_v050.py:284: in test_actual_standard_closure_and_inverse_transpose_match_double_oracle
+    result = execute(request, ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^^
+app\imaginery\gpu_raster.py:463: in execute
+    raise RuntimeError('Native raster failed: ' + stderr[-3000:])
+E   RuntimeError: Native raster failed: Reflected CBV layout differs from packed frame bytes</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_raw_native_abi_rejects_late_index_before_shader_or_device" time="0.009" /><testcase classname="tests.test_gpu_raster_v050" name="test_physical_adapter_request_cannot_accept_warp_identity" time="0.049" /><testcase classname="tests.test_gpu_raster_v050" name="test_actual_physical_gpu_triangle_readback_positive" time="0.012"><skipped type="pytest.skip" message="Required physical GPU substrate is absent; WARP does not satisfy this positive domain">D:\a\imaginery-studio\imaginery-studio\tests\test_gpu_raster_v050.py:328: Required physical GPU substrate is absent; WARP does not satisfy this positive domain</skipped></testcase></testsuite></testsuites>

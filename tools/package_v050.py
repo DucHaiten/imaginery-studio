@@ -109,6 +109,8 @@ def qualification_identity(root):
 def validate_qualification(root, receipt):
     if receipt.get('status') != 'passed' or receipt.get('version') != '0.5.0':
         raise RuntimeError('Full package validation did not pass for v0.5.0')
+    if receipt.get('source_overlays'):
+        raise RuntimeError('Qualification contains source overlays; qualify the exact committed release source')
     checks = receipt.get('checks', [])
     names = [check.get('name') for check in checks]
     if (len(names) != len(set(names)) or set(names) != REQUIRED_CHECKS or

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="1" tests="27" time="3.563" timestamp="2026-11-21T11:44:32.059448+00:00" hostname="runnervmhh3zg"><testcase classname="tests.test_gpu_raster_v050" name="test_image_provider_checks_real_format_bytes_and_truncation" time="0.165" /><testcase classname="tests.test_gpu_raster_v050" name="test_odd_even_mips_preserve_every_texel_and_association" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_srgb_color_and_data_follow_distinct_explicit_rules" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_draw_groups_preserve_actual_single_and_multi_material_semantics" time="0.003" /><testcase classname="tests.test_gpu_raster_v050" name="test_single_material_grouped_box_uses_complete_geometry_and_defined_corner_normals" time="0.002" /><testcase classname="tests.test_gpu_raster_v050" name="test_semantic_tokens_survive_mesh_reorder_and_packed_transforms" time="0.002" /><testcase classname="tests.test_gpu_raster_v050" name="test_invalid_complete_inputs_reject_before_native_work[&lt;lambda&gt;-late invalid]" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_invalid_complete_inputs_reject_before_native_work[&lt;lambda&gt;-stale0]" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_invalid_complete_inputs_reject_before_native_work[&lt;lambda&gt;-stale1]" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_invalid_complete_inputs_reject_before_native_work[&lt;lambda&gt;-No admitted]" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_invalid_complete_inputs_reject_before_native_work[&lt;lambda&gt;-singular after]" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_invalid_complete_inputs_reject_before_native_work[&lt;lambda&gt;-fragment capacity]" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_required_physical_transport_has_explicit_native_route" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_material_graph_compiles_real_typed_operations_without_external_code" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_material_intermediate_overflow_rejects_before_shader_execution" time="0.001" /><testcase classname="tests.test_gpu_raster_v050" name="test_actual_d3d12_triangle_depth_normal_id_hdr_and_reflection" time="1.197"><failure message="AssertionError: &#10;Not equal to tolerance rtol=0, atol=2e-06&#10;&#10;Mismatched elements: 1152 / 1152 (100%)&#10;First 5 mismatches are at indices:&#10; [0, 0]: 0.0 (ACTUAL), 2.0 (DESIRED)&#10; [0, 1]: 0.0 (ACTUAL), 0.25 (DESIRED)&#10; [0, 2]: 0.0 (ACTUAL), 0.125 (DESIRED)&#10; [0, 3]: 0.0 (ACTUAL), 1.0 (DESIRED)&#10; [1, 0]: 0.0 (ACTUAL), 2.0 (DESIRED)&#10;Max absolute difference among violations: 2.&#10;Max relative difference among violations: 1.&#10; ACTUAL: array([[0., 0., 0., 0.],&#10;       [0., 0., 0., 0.],&#10;       [0., 0., 0., 0.],...&#10; DESIRED: array([[2.   , 0.25 , 0.125, 1.   ],&#10;       [2.   , 0.25 , 0.125, 1.   ],&#10;       [2.   , 0.25 , 0.125, 1.   ],...">tests\test_gpu_raster_v050.py:180: in test_actual_d3d12_triangle_depth_normal_id_hdr_and_reflection
+    np.testing.assert_allclose(color[inside], np.broadcast_to([2, .25, .125, 1], (inside.sum(), 4)), atol=2e-6, rtol=0)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=2e-06
+E   
+E   Mismatched elements: 1152 / 1152 (100%)
+E   First 5 mismatches are at indices:
+E    [0, 0]: 0.0 (ACTUAL), 2.0 (DESIRED)
+E    [0, 1]: 0.0 (ACTUAL), 0.25 (DESIRED)
+E    [0, 2]: 0.0 (ACTUAL), 0.125 (DESIRED)
+E    [0, 3]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E    [1, 0]: 0.0 (ACTUAL), 2.0 (DESIRED)
+E   Max absolute difference among violations: 2.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([[0., 0., 0., 0.],
+E          [0., 0., 0., 0.],
+E          [0., 0., 0., 0.],...
+E    DESIRED: array([[2.   , 0.25 , 0.125, 1.   ],
+E          [2.   , 0.25 , 0.125, 1.   ],
+E          [2.   , 0.25 , 0.125, 1.   ],...</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_clip_cull_and_mirrored_winding_controls" time="0.146"><failure message="assert 0 == 1">tests\test_gpu_raster_v050.py:199: in test_actual_clip_cull_and_mirrored_winding_controls
+    mirrored = execute(request, ROOT); assert mirrored['object_ids'][16][16] == 1
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert 0 == 1</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_complete_transparency_matches_independent_depth_sorted_over" time="0.287"><failure message="AssertionError: assert ('completed' == 'completed'&#10;  &#10;    completed and 0 == 3)">tests\test_gpu_raster_v050.py:219: in test_actual_complete_transparency_matches_independent_depth_sorted_over
+    assert result['status'] == 'completed' and result['fragment_counts'][16][16] == 3
+E   AssertionError: assert ('completed' == 'completed'
+E     
+E       completed and 0 == 3)</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_opaque_depth_prevents_hidden_fragment_allocation" time="0.158"><failure message="AssertionError: &#10;Not equal to tolerance rtol=0, atol=2e-06&#10;&#10;Mismatched elements: 4 / 4 (100%)&#10;Mismatch at indices:&#10; [0]: 0.0 (ACTUAL), 2.0 (DESIRED)&#10; [1]: 0.0 (ACTUAL), 0.25 (DESIRED)&#10; [2]: 0.0 (ACTUAL), 0.125 (DESIRED)&#10; [3]: 0.0 (ACTUAL), 1.0 (DESIRED)&#10;Max absolute difference among violations: 2.&#10;Max relative difference among violations: 1.&#10; ACTUAL: array([0., 0., 0., 0.])&#10; DESIRED: array([2.   , 0.25 , 0.125, 1.   ])">tests\test_gpu_raster_v050.py:233: in test_actual_opaque_depth_prevents_hidden_fragment_allocation
+    np.testing.assert_allclose(result['color'][16][16], [2, .25, .125, 1], rtol=0, atol=2e-6)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=2e-06
+E   
+E   Mismatched elements: 4 / 4 (100%)
+E   Mismatch at indices:
+E    [0]: 0.0 (ACTUAL), 2.0 (DESIRED)
+E    [1]: 0.0 (ACTUAL), 0.25 (DESIRED)
+E    [2]: 0.0 (ACTUAL), 0.125 (DESIRED)
+E    [3]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E   Max absolute difference among violations: 2.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([0., 0., 0., 0.])
+E    DESIRED: array([2.   , 0.25 , 0.125, 1.   ])</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_duplicate_groups_preserve_equal_depth_draw_order" time="0.149"><failure message="assert 0 == 2">tests\test_gpu_raster_v050.py:244: in test_actual_duplicate_groups_preserve_equal_depth_draw_order
+    assert result['fragment_counts'][16][16] == 2
+E   assert 0 == 2</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_fragment_excess_returns_incomplete_without_publishing_image[global]" time="0.165"><failure message="AssertionError: assert ('completed' == 'incomplete'&#10;  &#10;  - incomplete&#10;  ? --&#10;  + completed&#10;  ?         +)">tests\test_gpu_raster_v050.py:255: in test_actual_fragment_excess_returns_incomplete_without_publishing_image
+    assert result['status'] == 'incomplete' and result['receipt']['fragments']['overflow'] &gt; 0
+E   AssertionError: assert ('completed' == 'incomplete'
+E     
+E     - incomplete
+E     ? --
+E     + completed
+E     ?         +)</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_fragment_excess_returns_incomplete_without_publishing_image[per_pixel]" time="0.152"><failure message="AssertionError: assert ('completed' == 'incomplete'&#10;  &#10;  - incomplete&#10;  ? --&#10;  + completed&#10;  ?         +)">tests\test_gpu_raster_v050.py:255: in test_actual_fragment_excess_returns_incomplete_without_publishing_image
+    assert result['status'] == 'incomplete' and result['receipt']['fragments']['overflow'] &gt; 0
+E   AssertionError: assert ('completed' == 'incomplete'
+E     
+E     - incomplete
+E     ? --
+E     + completed
+E     ?         +)</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_provider_texture_mip_and_generated_composition" time="0.181"><failure message="AssertionError: &#10;Not equal to tolerance rtol=0, atol=2e-06&#10;&#10;Mismatched elements: 4 / 4 (100%)&#10;Mismatch at indices:&#10; [0]: 0.0 (ACTUAL), 0.13872549019607844 (DESIRED)&#10; [1]: 0.0 (ACTUAL), 0.21380718954248362 (DESIRED)&#10; [2]: 0.0 (ACTUAL), 0.2927015250544662 (DESIRED)&#10; [3]: 0.0 (ACTUAL), 0.625 (DESIRED)&#10;Max absolute difference among violations: 0.625&#10;Max relative difference among violations: 1.&#10; ACTUAL: array([0., 0., 0., 0.])&#10; DESIRED: array([0.138725, 0.213807, 0.292702, 0.625   ])">tests\test_gpu_raster_v050.py:273: in test_actual_provider_texture_mip_and_generated_composition
+    np.testing.assert_allclose(result['color'][16][16], expected, rtol=0, atol=2e-6)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=2e-06
+E   
+E   Mismatched elements: 4 / 4 (100%)
+E   Mismatch at indices:
+E    [0]: 0.0 (ACTUAL), 0.13872549019607844 (DESIRED)
+E    [1]: 0.0 (ACTUAL), 0.21380718954248362 (DESIRED)
+E    [2]: 0.0 (ACTUAL), 0.2927015250544662 (DESIRED)
+E    [3]: 0.0 (ACTUAL), 0.625 (DESIRED)
+E   Max absolute difference among violations: 0.625
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([0., 0., 0., 0.])
+E    DESIRED: array([0.138725, 0.213807, 0.292702, 0.625   ])</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_actual_standard_closure_and_inverse_transpose_match_double_oracle" time="0.174"><failure message="AssertionError: &#10;Not equal to tolerance rtol=0, atol=2e-06&#10;&#10;Mismatched elements: 4 / 4 (100%)&#10;Mismatch at indices:&#10; [0]: 0.0 (ACTUAL), 0.10165013042654833 (DESIRED)&#10; [1]: 0.0 (ACTUAL), 0.09393097302452871 (DESIRED)&#10; [2]: 0.0 (ACTUAL), 0.06955108345521528 (DESIRED)&#10; [3]: 0.0 (ACTUAL), 1.0 (DESIRED)&#10;Max absolute difference among violations: 1.&#10;Max relative difference among violations: 1.&#10; ACTUAL: array([0., 0., 0., 0.])&#10; DESIRED: array([0.10165 , 0.093931, 0.069551, 1.      ])">tests\test_gpu_raster_v050.py:298: in test_actual_standard_closure_and_inverse_transpose_match_double_oracle
+    np.testing.assert_allclose(result['color'][16][16], [*expected, 1], rtol=0, atol=2e-6)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=2e-06
+E   
+E   Mismatched elements: 4 / 4 (100%)
+E   Mismatch at indices:
+E    [0]: 0.0 (ACTUAL), 0.10165013042654833 (DESIRED)
+E    [1]: 0.0 (ACTUAL), 0.09393097302452871 (DESIRED)
+E    [2]: 0.0 (ACTUAL), 0.06955108345521528 (DESIRED)
+E    [3]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E   Max absolute difference among violations: 1.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([0., 0., 0., 0.])
+E    DESIRED: array([0.10165 , 0.093931, 0.069551, 1.      ])</failure></testcase><testcase classname="tests.test_gpu_raster_v050" name="test_raw_native_abi_rejects_late_index_before_shader_or_device" time="0.012" /><testcase classname="tests.test_gpu_raster_v050" name="test_physical_adapter_request_cannot_accept_warp_identity" time="0.062" /><testcase classname="tests.test_gpu_raster_v050" name="test_actual_physical_gpu_triangle_readback_positive" time="0.019"><skipped type="pytest.skip" message="Required physical GPU substrate is absent; WARP does not satisfy this positive domain">D:\a\imaginery-studio\imaginery-studio\tests\test_gpu_raster_v050.py:328: Required physical GPU substrate is absent; WARP does not satisfy this positive domain</skipped></testcase></testsuite></testsuites>

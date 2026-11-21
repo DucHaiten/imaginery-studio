@@ -1,0 +1,92 @@
+{
+  "scope": "Exact frozen checkpoint; failures remain failures after later targeted repairs",
+  "checkpoints": [
+    {
+      "platform": "windows",
+      "source_commit": "248c6dde03ba2f3123d4dd29f504b9c8e1938da3",
+      "workflow_run": 44898151917,
+      "status": "failed",
+      "validation_sha256": "e01b28c7b85690c24cd50e2253d15e08c35c929df6616a1b0472993bbb7595a8",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "6",
+          "skipped": "3",
+          "tests": "592",
+          "time": "1006.243",
+          "timestamp": "2026-11-21T11:19:56.986096+00:00",
+          "hostname": "runnervmhh3zg"
+        }
+      ],
+      "failures": [
+        {
+          "classname": "tests.test_file_io_v050",
+          "name": "test_competing_json_writers_and_live_reader_never_observe_partial_record",
+          "reason": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\runneradmin\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-runneradmin\\\\pytest-5\\\\test_competing_json_writers_an0\\\\job.json.tmp-5j1819z7' -> 'C:\\\\Users\\\\runneradmin\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-runneradmin\\\\pytest-5\\\\test_competing_json_writers_an0\\\\job.json'"
+        },
+        {
+          "classname": "tests.test_file_io_v050",
+          "name": "test_shared_reader_keeps_previous_bytes_without_blocking_publication[job_json]",
+          "reason": "TimeoutError"
+        },
+        {
+          "classname": "tests.test_file_io_v050",
+          "name": "test_shared_reader_keeps_previous_bytes_without_blocking_publication[render_json]",
+          "reason": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\runneradmin\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-runneradmin\\\\pytest-5\\\\test_shared_reader_keeps_previ1\\\\ti\u1ebfn_\u0111\u1ed9.json.tmp-ancpn4ik' -> 'C:\\\\Users\\\\runneradmin\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-runneradmin\\\\pytest-5\\\\test_shared_reader_keeps_previ1\\\\ti\u1ebfn_\u0111\u1ed9.json'"
+        },
+        {
+          "classname": "tests.test_file_io_v050",
+          "name": "test_shared_reader_keeps_previous_bytes_without_blocking_publication[preview_png]",
+          "reason": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\runneradmin\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-runneradmin\\\\pytest-5\\\\test_shared_reader_keeps_previ2\\\\khung_h\u00ecnh.png.tmp-zmxf4m3b' -> 'C:\\\\Users\\\\runneradmin\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-runneradmin\\\\pytest-5\\\\test_shared_reader_keeps_previ2\\\\khung_h\u00ecnh.png'"
+        },
+        {
+          "classname": "tests.test_runtime_telemetry_v050",
+          "name": "test_runtime_reasserts_supported_preinit_opt_out",
+          "reason": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\runneradmin\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-runneradmin\\\\pytest-5\\\\test_runtime_reasserts_support0\\\\runtime\\\\lib\\\\LLVM-C.dll'"
+        },
+        {
+          "classname": "tests.test_ui_v050",
+          "name": "test_recorded_task_runs_across_native_window_and_background_process",
+          "reason": "AssertionError: {\n    \"id\": \"export_1ae95037f050\",\n    \"kind\": \"task.run\",\n    \"status\": \"needs_repair\",\n    \"revision\": 1,\n    \"requested_revision\": 1,\n    \"source_id\": \"project_a3bb0d22d378\",\n    \"basis\": {\n      \"source_hash\": \"0f9b8c2f674773ff6574e0618cb2e56dd66a31fd2cce693bc304e729bb32994b\",\n      \"assets\": [],\n      \"implementation_hash\": \"aa6eab6396fae3d5c09f1ff5120e18111078d5ec08b96c543b14d701aad457fd\",\n[+166 more lines; full report in element text]"
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "source_commit": "248c6dde03ba2f3123d4dd29f504b9c8e1938da3",
+      "workflow_run": null,
+      "status": "failed",
+      "validation_sha256": "02ecda5cf76fb5d49a69d5c9a8c9ab6810e765a1be6bd7c8933e728623cfad00",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "3",
+          "skipped": "14",
+          "tests": "592",
+          "time": "762.999",
+          "timestamp": "2026-11-21T18:16:34.897674+07:00",
+          "hostname": "3485f582108e"
+        }
+      ],
+      "failures": [
+        {
+          "classname": "tests.test_job_upgrade",
+          "name": "test_cli_preset_and_explicit_override_use_real_native_render",
+          "reason": "AssertionError: ('{\n    \"id\": \"render_4c963daa032f\",\n    \"kind\": \"render\",\n    \"status\": \"failed\",\n    \"source_id\": \"project_802976cfcb51\"...maginery/renderer.py\", line 24, in <module>\n      import numpy as np\n  ModuleNotFoundError: No module named \\'numpy\\'\n  ')\nassert 1 == 0\n[+1 more line; full report in element text]"
+        },
+        {
+          "classname": "tests.test_job_upgrade",
+          "name": "test_detached_cli_owner_survives_exit_and_cross_process_cancel",
+          "reason": "AssertionError: ('{\n    \"id\": \"render_5bf5f0c787c0\",\n    \"kind\": \"render\",\n    \"status\": \"queued\",\n    \"source_id\": \"project_8bb965728f4a\"...maginery/renderer.py\", line 24, in <module>\n      import numpy as np\n  ModuleNotFoundError: No module named \\'numpy\\'\n  ')\nassert 1 == 0\n[+1 more line; full report in element text]"
+        },
+        {
+          "classname": "tests.test_job_upgrade",
+          "name": "test_actual_mcp_video_session_can_status_cancel_and_complete",
+          "reason": "assert 99719.990301007 < 99719.940339944\n +  where 99719.990301007 = <built-in function monotonic>()\n +    where <built-in function monotonic> = time.monotonic"
+        }
+      ]
+    }
+  ]
+}

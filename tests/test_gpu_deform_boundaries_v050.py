@@ -30,6 +30,24 @@ def triangle_request():
     }
 
 
+def test_oversized_logical_numpy_views_reject_before_array_materialization():
+    import tracemalloc
+    request=triangle_request();count=4000000
+    # These are real NumPy views with large logical tables. Their compact
+    # backing storage makes it possible to measure whether prepare allocates
+    # expanded copies before noticing the established native memory budget.
+    request['rest_positions']=np.broadcast_to(np.zeros((1,3),dtype=np.float32),(count,3))
+    request['influences']={'offsets':range(count+1),
+        'joints':np.broadcast_to(np.zeros(1,dtype=np.uint32),(count,)),
+        'weights':np.broadcast_to(np.ones(1,dtype=np.float32),(count,))}
+    tracemalloc.start()
+    try:
+        with pytest.raises(ValueError,match='worker memory budget'):prepare(request)
+        _,peak=tracemalloc.get_traced_memory()
+    finally:tracemalloc.stop()
+    assert peak<1000000,'Oversized tables were expanded before count admission'
+
+
 @pytest.mark.parametrize('damage', ['collapsed_uv', 'singular_palette'])
 def test_float32_domain_is_validated_after_input_quantization(damage, monkeypatch):
     request = triangle_request()

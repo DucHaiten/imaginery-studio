@@ -1,0 +1,51 @@
+{
+  "schema": "imaginery.native-checkpoint-review.v1",
+  "source_commit": "ef4758f80d2dd806e42b3cf1f8fb389e11b83fa2",
+  "run_id": 44894602357,
+  "artifact_id": 14703427729,
+  "artifact_sha256": "50864e53b5078a2bf49bac97d24003387d5ff3b3fd266edbe2b1d4043ac64fb1",
+  "raw_test_result": "15 passed",
+  "independent_receipt_review": {
+    "native_software_execution": "observed",
+    "physical_gpu_claim": "REJECTED",
+    "reason": "Both enumerated devices are the documented Microsoft Basic Render Driver vendor 0x1414 / device 0x8c; the primary display-backed instance has SOFTWARE flag clear. The raw pass result must not be used as physical GPU evidence.",
+    "native_profile_incomplete": "Independent boundary tests found float32 admission, missing adjacency and sequential accumulation defects; fixed in next checkpoint, not retroactively accepted."
+  },
+  "superseding_source_commit": "29154f741bd92ae05a09faecc2334a122b69fe56",
+  "physical_gpu_qualified": false,
+  "source_reference": "https://learn.microsoft.com/en-gb/windows/win32/direct3ddxgi/d3d10-graphics-programming-guide-dxgi",
+  "later_verified_checkpoints": [
+    {
+      "source_commit": "29154f741bd92ae05a09faecc2334a122b69fe56",
+      "run_id": 44895357535,
+      "artifact_id": 14703523239,
+      "artifact_sha256": "4d6583c5da400340dec56c20084deb1a6c412b6dde177ac52ba06e3c3b49cf47",
+      "tests": 21,
+      "passed": 20,
+      "skipped": 1,
+      "physical_gpu_qualified": false
+    },
+    {
+      "source_commit": "f8b5760736c7e1ce73f5310972e296820dd9cebe",
+      "run_id": 44898386236,
+      "artifact_id": 14705175023,
+      "artifact_sha256": "088a87f0245e7ef8b7964a47259e9ea0993e6bed76bb9d564a2167a7f65bc7f4",
+      "tests": 22,
+      "passed": 21,
+      "skipped": 1,
+      "skipped_test": "test_actual_hardware_gpu_positive_is_required_separately",
+      "physical_gpu_qualified": false,
+      "adapter": {
+        "vendor_id": 5140,
+        "device_id": 140,
+        "description": "Microsoft Basic Render Driver",
+        "software_flag": true
+      },
+      "verified_domains": [
+        "actualCPU",
+        "native"
+      ],
+      "scope": "actual Windows D3D12 WARP, full influence/morph/gather/readback and preallocation boundaries; no physical GPU proof"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ TOOLS={
  'runtime.resources':'Read cross-process CPU/RAM/VRAM reservations, queued admission and measured resident ownership',
  'gpu.devices':'Read actual Direct3D12 adapters and distinguish physical devices from software adapters',
  'gpu.deform':'Execute all-influence morph and skin deformation, seam-aware normal gather and fenced readback on an explicit Direct3D12 substrate',
+ 'gpu.raster':'Render owned indexed triangles, typed materials and complete bounded transparency on an explicitly selected Direct3D12 substrate',
  'cps.status':'Read the persisted CPS semantic state, records, gates and current assurance',
  'cps.specs':'Read the exact canonical CPS gate specifications enforced by the kernel',
  'capability.list':'Enumerate installed implementation bodies, domains and actual reuse states',
@@ -26,6 +27,14 @@ TOOLS={
  'task.retry':'Reopen a failed producer and affected dependent consumers while preserving completed work',
  'task.discover':'Expand a supported structured owner goal into required work before provider lookup',
  'task.assess_goal':'Rebuild the original required universe and measure the current produced spatial result',
+ 'task.view':'Read an immutable bounded task view with exact membership, omission counts and a continuation cursor',
+ 'task.view_record':'Read exact byte ranges of a retained task record without dropping oversized required content',
+ 'task.events':'Read ordered retained task observations and detect gaps requiring authoritative resynchronization',
+ 'task.configure_host':'Bind and probe an explicitly configured local continuation process with declared dependencies and resource limits',
+ 'task.continue':'Continue the original task through an actual configured process within its persistent granted budget',
+ 'task.continuation_status':'Read retained continuation receipts and reassess their current task basis',
+ 'proof.assess':'Recheck exact immutable execution occurrences and their consumed support against current requirements',
+ 'proof.revoke':'Revoke an identified execution occurrence and report the exact transitive consumed-support closure',
  'diagnosis.create':'Bind exact retained source, ambiguous contributors and the complete original observation contract',
  'diagnosis.plan':'Choose a finite affordable intervention by uncertainty-enclosed minimax discrimination',
  'diagnosis.execute':'Run the chosen private source intervention in an independent native process and retain remaining hypotheses',
@@ -119,6 +128,10 @@ TOOLS={
 
 def dispatch(service,name,args):
     store=service.store
+    if name in {'proof.assess','proof.revoke'}:
+        from .proof_closure import ProofClosure
+        collector=ProofClosure(store)
+        return collector.assess(args) if name=='proof.assess' else collector.revoke(args)
     if name.startswith('diagnosis.'):
         from .diagnosis import Diagnosis
         driver=Diagnosis(service)
@@ -127,6 +140,10 @@ def dispatch(service,name,args):
     if name.startswith('gpu.'):
         from .gpu_deform import execute,probe
         root=Path(os.environ.get('IMAGINERY_ROOT',Path(__file__).resolve().parents[2]))
+        if name=='gpu.raster':
+            import uuid
+            from .gpu_raster import execute as raster
+            return raster(args,root,output_dir=store.project_dir/'history'/'gpu-raster'/uuid.uuid4().hex)
         if name=='gpu.devices':return probe(root)
         if name=='gpu.deform':
             import uuid
@@ -145,6 +162,12 @@ def dispatch(service,name,args):
         return gates()
     if name.startswith(('capability.','factory.','task.')):
         from .capabilities import CapabilityRegistry,ToolFactory,TaskDriver
+        if name in {'task.view','task.view_record','task.events','task.configure_host','task.continue','task.continuation_status'}:
+            from .task_continuation import TaskContinuation
+            continuation=TaskContinuation(service)
+            return {'task.view':continuation.view,'task.view_record':continuation.view_record,
+                    'task.events':continuation.events,'task.configure_host':continuation.configure,
+                    'task.continue':continuation.run,'task.continuation_status':continuation.status}[name](args)
         if name in {'capability.plan','capability.revalidate','task.discover','task.assess_goal'}:
             from .capability_planner import CapabilityPlanner,GoalPlanner
             if name=='capability.plan':return CapabilityPlanner(store).plan(args)

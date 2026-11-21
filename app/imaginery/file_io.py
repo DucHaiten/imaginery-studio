@@ -32,7 +32,13 @@ def _retry_windows_sharing(operation, *, timeout=2.0):
 
 def replace_file(source, target, *, timeout=2.0):
     """Replace the target atomically or raise with its prior bytes intact."""
-    return _retry_windows_sharing(lambda: os.replace(source, target), timeout=timeout)
+    return _retry_windows_sharing(lambda: _replace_once(source, target), timeout=timeout)
+
+
+def _replace_once(source, target):
+    if os.name == 'nt':
+        return _windows_replace_file(source, target)
+    return os.replace(source, target)
 
 
 @lru_cache(maxsize=1)
@@ -46,7 +52,62 @@ def _windows_file_api():
     kernel.CreateFileW.restype = wintypes.HANDLE
     kernel.CloseHandle.argtypes = [wintypes.HANDLE]
     kernel.CloseHandle.restype = wintypes.BOOL
+    kernel.SetFileInformationByHandle.argtypes = [wintypes.HANDLE, ctypes.c_int,
+        ctypes.c_void_p, wintypes.DWORD]
+    kernel.SetFileInformationByHandle.restype = wintypes.BOOL
     return kernel
+
+
+def _windows_filename(path):
+    filename = os.fsdecode(os.path.abspath(os.fspath(path)))
+    if not filename.startswith('\\\\?\\'):
+        filename = ('\\\\?\\UNC\\' + filename[2:] if filename.startswith('\\\\')
+                    else '\\\\?\\' + filename)
+    return filename
+
+
+def _windows_replace_file(source, target):
+    """Atomic name replacement retaining open, delete-sharing old readers.
+
+    FILE_SHARE_DELETE alone does not make MoveFileEx/os.replace equivalent to
+    POSIX replacement. FileRenameInfoEx with REPLACE_IF_EXISTS|POSIX_SEMANTICS
+    explicitly retains old handles and makes later opens see the new file.
+    https://learn.microsoft.com/windows-hardware/drivers/ddi/ntifs/ns-ntifs-_file_rename_information
+    No delete-then-rename or in-place overwrite is used as a fallback.
+    """
+    import ctypes
+    from ctypes import wintypes
+
+    class RenameInfo(ctypes.Structure):
+        _fields_ = [('Flags', wintypes.DWORD), ('RootDirectory', wintypes.HANDLE),
+                    ('FileNameLength', wintypes.DWORD), ('FileName', wintypes.WCHAR * 1)]
+
+    name = _windows_filename(target).encode('utf-16-le', errors='surrogatepass')
+    # FileNameLength is bytes, not Python code points; astral characters take
+    # two WCHARs. Native alignment puts FileName at offset 20 on Windows x64.
+    size = max(ctypes.sizeof(RenameInfo), RenameInfo.FileName.offset + len(name) + 2)
+    storage = ctypes.create_string_buffer(size)
+    info = RenameInfo.from_buffer(storage)
+    info.Flags = 0x00000001 | 0x00000002
+    info.RootDirectory = None
+    info.FileNameLength = len(name)
+    ctypes.memmove(ctypes.addressof(storage) + RenameInfo.FileName.offset, name, len(name))
+    kernel = _windows_file_api()
+    # DELETE is the documented rename access. OPEN_REPARSE_POINT preserves
+    # rename semantics for a link itself rather than opening its referent.
+    handle = kernel.CreateFileW(_windows_filename(source), 0x00010000, 1 | 2 | 4,
+                                None, 3, 0x00200000, None)
+    if handle == ctypes.c_void_p(-1).value:
+        error = ctypes.WinError(ctypes.get_last_error())
+        error.filename, error.filename2 = os.fspath(source), os.fspath(target)
+        raise error
+    try:
+        if not kernel.SetFileInformationByHandle(handle, 22, storage, size):
+            error = ctypes.WinError(ctypes.get_last_error())
+            error.filename, error.filename2 = os.fspath(source), os.fspath(target)
+            raise error
+    finally:
+        kernel.CloseHandle(handle)
 
 
 def _windows_read_descriptor(path):
@@ -54,10 +115,7 @@ def _windows_read_descriptor(path):
     import msvcrt
 
     kernel = _windows_file_api()
-    filename = os.fsdecode(os.path.abspath(os.fspath(path)))
-    if not filename.startswith('\\\\?\\'):
-        filename = ('\\\\?\\UNC\\' + filename[2:] if filename.startswith('\\\\')
-                    else '\\\\?\\' + filename)
+    filename = _windows_filename(path)
     # CRT open() does not include FILE_SHARE_DELETE. A continuously polling
     # reader can therefore starve atomic replacement, and opening a new CRT
     # reader can itself fail while a rename holds DELETE access. Declare the

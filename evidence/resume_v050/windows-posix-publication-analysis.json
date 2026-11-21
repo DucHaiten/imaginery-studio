@@ -1,0 +1,62 @@
+{
+  "status": "actual_windows_atomic_publication_passed",
+  "failed_baseline": {
+    "run": 44898151917,
+    "commit": "248c6dde03ba2f3123d4dd29f504b9c8e1938da3",
+    "report": "/workspace/scratch/ec6ef353ed9e/windows_05/build/v050-validation/all-tests.xml",
+    "failures_owned": [
+      "competing JSON writers with a delete-sharing reader",
+      "three held shared reader variants",
+      "recorded task session.json read sharing",
+      "telemetry test fixture passed nonexistent runtime root"
+    ]
+  },
+  "mechanism": {
+    "reader": "CreateFileW GENERIC_READ with SHARE_READ|SHARE_WRITE|SHARE_DELETE",
+    "publisher": "CreateFileW DELETE source handle; SetFileInformationByHandle(FileRenameInfoEx=22); FILE_RENAME_REPLACE_IF_EXISTS|FILE_RENAME_POSIX_SEMANTICS=3",
+    "contract": "One atomic pathname replacement; existing handles retain their original complete bytes; new opens see replacement. No delete-and-rename or in-place overwrite fallback.",
+    "errors": "Preserve actual WinError and source/target paths. Existing 2-second bounded sharing retry unchanged. Nonsharing readers and ACL denial remain failures until released/at deadline."
+  },
+  "primary_sources": [
+    "https://learn.microsoft.com/windows-hardware/drivers/ddi/ntifs/ns-ntifs-_file_rename_information",
+    "https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-file_rename_info",
+    "https://learn.microsoft.com/windows/win32/api/minwinbase/ne-minwinbase-file_info_by_handle_class",
+    "https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle"
+  ],
+  "test_changes": {
+    "stress_reader_and_writers": "unchanged",
+    "held_readers": "unchanged",
+    "deadlines": "unchanged",
+    "fault_injection": "same assertions and load; inject _replace_once because Windows production now uses FileRenameInfoEx",
+    "telemetry_fixture": "same opt-out assertions against actual owned runtime; no fake empty LLVM installation"
+  },
+  "local_validation": {
+    "report": "evidence/resume_v050/posix-rename-recording-host-linux.xml",
+    "passed": 15,
+    "windows_only_skipped": 3,
+    "physical_windows_execution": "not_established_here"
+  },
+  "file_sha256": {
+    "app/imaginery/file_io.py": "8b0b823b5e253fe6d8a7e6fee1a7221d5c576bdde5874e252794135686a8f01c",
+    "app/imaginery/recording.py": "f4e7f1470bf4bec9c3c339a2ff0c35ec5bf027b284418c1fff300e2c2e25f062",
+    "tests/test_file_io_v050.py": "628887cfcc5fa7ba134806ee72ccdf7023c8aea554e3296d75c429de1c66b359",
+    "tests/test_runtime_telemetry_v050.py": "c7d67cd20e32380993fd723eadf1f1a4ed0739211be83eec4bb72340eefebdc1"
+  },
+  "native_validation": {
+    "run_id": 44900877199,
+    "job_id": 136836305149,
+    "commit": "fd6a334445bacdedb64ee6fe7eeb6f6f2f5d37ef",
+    "branch": "verification/v050-windows-io",
+    "platform": "Windows-2022Server-10.0.20348-SP0",
+    "python": "3.12.10",
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "report": "evidence/resume_v050/windows-posix-publication-native.xml",
+    "source_identity": "evidence/resume_v050/windows-posix-publication-source.json",
+    "artifact_id": 14705258314,
+    "artifact_sha256": "0405df1dd8f1ade0d8268151853380d96066bcb3eae7a4d69f2866c3f0231709",
+    "elapsed_seconds": 0.83
+  },
+  "remaining": "Packaged Windows recorded UI and telemetry fixture must pass the next full frozen application run."
+}

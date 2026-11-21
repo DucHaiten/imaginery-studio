@@ -67,8 +67,34 @@ def _float32(value,name):
     return result
 
 
+def _preflight_tables(request):
+    """Reject oversized logical tables before materializing their array copies."""
+    n=len(request['rest_positions']);t=len(request['faces']);b=len(request['bone_rest_world'])
+    if not 1<=n<=MAX_ELEMENTS or not 1<=t<=MAX_ELEMENTS or not 1<=b<=65536:
+        raise ValueError('Deformation counts are outside the finite allocation domain')
+    if len(request['bone_pose_world'])!=b:raise ValueError('Rest and pose palette counts differ')
+    influences=request['influences'];count=len(influences['joints'])
+    if not 1<=count<=MAX_ELEMENTS or len(influences['weights'])!=count or len(influences['offsets'])!=n+1:
+        raise ValueError('Complete influence tables have inconsistent or oversized counts')
+    morph_count=0
+    for target in request.get('morphs',[]):
+        length=len(target['indices']) if 'indices' in target else n
+        if length>MAX_ELEMENTS or len(target['positions'])!=length:
+            raise ValueError('Morph input has inconsistent or oversized counts')
+        morph_count+=length
+        if morph_count>MAX_ELEMENTS:raise ValueError('Morph input exceeds the finite allocation budget')
+    if 3*t>MAX_ELEMENTS:raise ValueError('Complete adjacency exceeds the finite allocation budget')
+    sizes=[16*n,4*(n+1),8*count,64*b,4*(n+1),32*morph_count,16*t,8*n,4*(n+1),12*t]
+    minima=[4,4,8,4,4,32,4,4,4,4];groups=(n+255)//256
+    native_bytes=48+sum(sizes)+2*sum(max(size,minimum) for size,minimum in zip(sizes,minima))+16*(6*n+3*t+4*groups)+64
+    if native_bytes+128000000>512000000:
+        raise ValueError('Deformation tables and native copies exceed the admitted worker memory budget')
+    return native_bytes
+
+
 def prepare(request):
     """Validate every input before an executable or device is contacted."""
+    preflight_bytes=_preflight_tables(request)
     rest=np.asarray(request['rest_positions'],dtype=float)
     if rest.ndim!=2 or rest.shape[1]!=3 or not 1<=len(rest)<=MAX_ELEMENTS or not np.isfinite(rest).all():
         raise ValueError('Rest positions require a finite nonempty Nx3 array')
@@ -140,7 +166,9 @@ def prepare(request):
     payload=header+b''.join(x.tobytes() for x in arrays)
     groups=(n+255)//256
     native_bytes=len(payload)+2*sum(max(array.nbytes,array.dtype.itemsize) for array in arrays)+16*(6*n+3*t+4*groups)+64
+    if native_bytes!=preflight_bytes:raise ValueError('Prepared native allocations differ from the admitted table counts')
     resource_contract={'worker_reserved_ram_bytes':512000000,'known_native_allocation_bytes':native_bytes,
+                       'allocation_preflight':'logical counts checked before NumPy copies, morph bucketing and triangle adjacency',
                        'driver_and_compiler_allowance_bytes':128000000,'resident_monitor':'sampled, not an OS allocation guarantee'}
     if native_bytes+resource_contract['driver_and_compiler_allowance_bytes']>resource_contract['worker_reserved_ram_bytes']:
         raise ValueError('Deformation tables and native copies exceed the admitted worker memory budget')

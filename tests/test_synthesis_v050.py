@@ -3,6 +3,7 @@ import asyncio
 import copy
 from decimal import Decimal
 import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -130,6 +131,33 @@ def test_training_equivalence_does_not_prove_heldout_equivalence(tmp_path):
     second=factory.synthesize({'spec':spec,'training_cases':training,'validation_commitment':digest(withheld)})
     with pytest.raises(ValueError,match='already exposed'):
         factory.qualify({'candidate_id':second['candidate_id'],'validation_cases':withheld})
+
+
+@pytest.mark.parametrize('reuse',['reorder','partial_overlap','changed_expected','numeric_encoding','legacy_reorder'])
+def test_exposed_input_cannot_become_fresh_by_changing_split_encoding(tmp_path,reuse):
+    spec={'id':'ambiguous.selection','inputs':{'x':descriptor({},-10,10),'y':descriptor({},-10,10)},
+          'output':{'kind':'scalar'},'required_inputs':[],
+          'grammar':{'operations':['add'],'constants':[]},'limits':{'max_nodes':3}}
+    training=[{'input':{'x':2,'y':2},'expected':2},{'input':{'x':3,'y':3},'expected':3}]
+    withheld=[{'input':{'x':4,'y':-2},'expected':-2},{'input':{'x':-3,'y':5},'expected':5}]
+    store=ProjectStore.create(tmp_path/'split-exposure');factory=SynthesisFactory(store)
+    first=factory.synthesize({'spec':spec,'training_cases':training,'validation_commitment':digest(withheld)})
+    failed=factory.qualify({'candidate_id':first['candidate_id'],'validation_cases':withheld})
+    assert failed['status']=='failed'
+    if reuse=='legacy_reorder':
+        (factory.folder/'validation-use.json').write_text(json.dumps({digest(withheld):first['candidate_id']}))
+    changed=copy.deepcopy(list(reversed(withheld)))
+    if reuse=='partial_overlap':changed[1]={'input':{'x':8,'y':-7},'expected':-7}
+    elif reuse=='changed_expected':
+        for row in changed:row['expected']=row['input']['x']
+    elif reuse=='numeric_encoding':
+        for row in changed:row['input']={key:float(value) for key,value in row['input'].items()}
+    assert digest(changed)!=digest(withheld)
+    another=factory.synthesize({'spec':{**spec,'id':'renamed.selection'},'training_cases':training,
+                                'validation_commitment':digest(changed)})
+    with pytest.raises(ValueError,match='already exposed'):
+        factory.qualify({'candidate_id':another['candidate_id'],'validation_cases':changed})
+    assert factory.qualify({'candidate_id':first['candidate_id'],'validation_cases':withheld})==failed
 
 
 def test_sealed_body_and_fresh_independent_qualification_then_real_factory_reuse(tmp_path):

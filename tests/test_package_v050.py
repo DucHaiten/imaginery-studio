@@ -78,6 +78,14 @@ def test_new_runtime_manifest_does_not_requalify_changed_runtime(payload):
         PACKAGE.validate_qualification(root, receipt)
 
 
+def test_integration_with_explicit_source_overlays_cannot_qualify_a_release(payload):
+    root, receipt = payload
+    receipt['source_overlays'] = {'base_commit': '4' * 40,
+                                 'files': [{'path': 'tools/verify_owned_native.py', 'sha256': '5' * 64}]}
+    with pytest.raises(RuntimeError, match='source overlays'):
+        PACKAGE.validate_qualification(root, receipt)
+
+
 def test_missing_or_incomplete_validation_cannot_be_packaged(payload, tmp_path):
     root, receipt = payload
     with pytest.raises(RuntimeError, match='receipt is required'):

@@ -1,0 +1,102 @@
+{
+  "status": "native_warp_profile_qualified",
+  "physical_gpu_qualified": false,
+  "checkpoints": [
+    {
+      "checkpoint": 1,
+      "artifact_id": 14705650635,
+      "archive_sha256": "48c53c403d48a92724475e8997a06f4f27e5a30917d35eedc15695c91aa33dcc",
+      "source_commit": "a77e1c3a78976770f556559e9dc6176c2edc140a",
+      "run_id": 44899358791,
+      "counts": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "9",
+        "skipped": "0",
+        "tests": "25",
+        "time": "2.102",
+        "timestamp": "2026-11-21T11:30:25.232540+00:00",
+        "hostname": "runnervmhh3zg"
+      }
+    },
+    {
+      "checkpoint": 2,
+      "artifact_id": 14705223731,
+      "archive_sha256": "6b39b64bc12f5bfbd3d1544ed0ac46cd8885fe7c51783464545811847c60f23e",
+      "source_commit": "ddbf0de6bbebcaa681a02af15a26ae013179b818",
+      "run_id": 44900193155,
+      "counts": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "9",
+        "skipped": "1",
+        "tests": "27",
+        "time": "1.321",
+        "timestamp": "2026-11-21T11:40:45.512115+00:00",
+        "hostname": "runnervmhh3zg"
+      }
+    },
+    {
+      "checkpoint": 3,
+      "artifact_id": 14705827532,
+      "archive_sha256": "5298ac117889c94aa64126c56df2c34cc10f5b10d1f6de37f5a147f1f0aa51da",
+      "source_commit": "dc9724f1cdcaceab866bdec7448894cb9406a7e1",
+      "run_id": 44900483089,
+      "counts": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "9",
+        "skipped": "1",
+        "tests": "27",
+        "time": "3.563",
+        "timestamp": "2026-11-21T11:44:32.059448+00:00",
+        "hostname": "runnervmhh3zg"
+      }
+    },
+    {
+      "checkpoint": 4,
+      "artifact_id": 14705534223,
+      "archive_sha256": "f767fb2a0e630981eb267aa42dacb055aeae8f69d4737039a41f8975aa873a30",
+      "source_commit": "ec2b3a1929dcdd572e194b22b63d422b984c9b57",
+      "run_id": 44900771978,
+      "counts": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "1",
+        "skipped": "1",
+        "tests": "27",
+        "time": "2.817",
+        "timestamp": "2026-11-21T11:48:14.650823+00:00",
+        "hostname": "runnervmhh3zg"
+      }
+    },
+    {
+      "checkpoint": 5,
+      "artifact_id": 14706003066,
+      "archive_sha256": "7f3486ecc71f9ac22f34cfe8f0e365fc4ddc371c622760b546c323dd7867598d",
+      "source_commit": "0ae02b5e8db9b0dd88d068c1eeedc72d893c03ff",
+      "run_id": 44901048295,
+      "counts": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "1",
+        "tests": "27",
+        "time": "3.223",
+        "timestamp": "2026-11-21T11:51:47.221060+00:00",
+        "hostname": "runnervmhh3zg"
+      }
+    }
+  ],
+  "original_failures_preserved": true,
+  "oracle_correction": {
+    "reason": "Documented Direct3D 8-bit subpixel coordinate snapping before interpolation was absent from the analytic depth oracle",
+    "original_expected_depth": 0.3805,
+    "independent_documented_prediction": 0.38049233627793966,
+    "native_observation": 0.38049235939979553,
+    "absolute_tolerance_unchanged": 2e-06,
+    "source": "https://microsoft.github.io/DirectX-Specs/d3d/archive/D3D11_3_FunctionalSpec.htm",
+    "section": "3.4.1 Coordinate Snapping"
+  },
+  "scope": "Owned static indexed triangle raster, finite typed material closures and bounded complete transparency on explicit WARP; no physical GPU or whole original kernel qualification."
+}

@@ -201,6 +201,12 @@ def configure_runtime(root=None):
         ort.disable_telemetry_events()
     root = Path(root or os.environ.get("IMAGINERY_ROOT") or Path(__file__).resolve().parents[2]).resolve()
     key = str(root)
+    packages = root / "runtime/python"
+    # Direct ``python -m imaginery.cli`` and detached owners may inherit only
+    # the application path. Bind the same owned packages as the launcher before
+    # any native import. Repeated configuration restores a removed path too.
+    if packages.is_dir() and str(packages) not in sys.path:
+        sys.path.insert(0, str(packages))
     if key in _CONFIGURED:
         return root
     native, binaries, packages = root / "runtime/lib", root / "runtime/bin", root / "runtime/python"
