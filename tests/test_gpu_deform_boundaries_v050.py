@@ -48,6 +48,13 @@ def test_oversized_logical_numpy_views_reject_before_array_materialization():
     assert peak<1000000,'Oversized tables were expanded before count admission'
 
 
+@pytest.mark.parametrize('timeout', [float('nan'), float('inf'), 0, -1, 301])
+def test_unbounded_or_invalid_deadlines_reject_before_worker_lookup(timeout):
+    request=triangle_request();request['timeout_seconds']=timeout
+    with pytest.raises(ValueError,match='timeout must be positive, finite'):
+        execute(request,ROOT)
+
+
 @pytest.mark.parametrize('damage', ['collapsed_uv', 'singular_palette'])
 def test_float32_domain_is_validated_after_input_quantization(damage, monkeypatch):
     request = triangle_request()
@@ -134,6 +141,10 @@ def test_native_large_complete_influence_set_preserves_oracle_accuracy(tmp_path,
     assert result['receipt']['all_influences_consumed'] == 3 * count
     assert result['receipt']['native']['hardware_gpu'] is False
     assert result['receipt']['proof_domains'] == ['actualCPU', 'native']
+    admission = result['receipt']['resource_admission']
+    assert admission['owner_pid'] == os.getpid() and admission['worker_identity']
+    assert admission['measured_pid'] != os.getpid() and admission['owns_process_group'] is True
+    assert admission['resources']['ram_bytes'] == result['receipt']['resource_contract']['worker_reserved_ram_bytes']
     assert np.allclose(result['positions'], expected, atol=2e-6, rtol=0)
     record_property('physical_gpu_verified', False)
     record_property('native_receipt', result['receipt'])
