@@ -180,7 +180,24 @@ class NativeStudioUITests(unittest.TestCase):
                     item=w.job_tree.topLevelItem(i)
                     if item.data(0,Qt.UserRole)==cancel_id:w.job_tree.setCurrentItem(item)
                 self.click(w.cancel_button);self.wait_for(lambda:w.export_jobs[cancel_id]['status'] in TERMINAL,15,'Recipe process did not cancel');self.assertEqual(w.export_jobs[cancel_id]['status'],'cancelled');w._poll();self.assertEqual(digest(store.snapshot()),unchanged)
-                with self.assertRaises(ProcessLookupError):os.kill(recipe_pid,0)
+                if os.name=='nt':
+                    # Windows os.kill(pid, 0) does not implement the POSIX
+                    # existence probe. Observe the native exit state instead.
+                    import ctypes
+                    from ctypes import wintypes
+                    kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+                    kernel.OpenProcess.argtypes=[wintypes.DWORD,wintypes.BOOL,wintypes.DWORD];kernel.OpenProcess.restype=wintypes.HANDLE
+                    kernel.GetExitCodeProcess.argtypes=[wintypes.HANDLE,ctypes.POINTER(wintypes.DWORD)]
+                    kernel.CloseHandle.argtypes=[wintypes.HANDLE]
+                    process=kernel.OpenProcess(0x1000,False,recipe_pid)
+                    if process:
+                        try:
+                            code=wintypes.DWORD();self.assertTrue(kernel.GetExitCodeProcess(process,ctypes.byref(code)))
+                            self.assertNotEqual(code.value,259,'Cancelled recipe is still running')
+                        finally:kernel.CloseHandle(process)
+                    else:self.assertEqual(ctypes.get_last_error(),87,'Process exit could not be established')
+                else:
+                    with self.assertRaises(ProcessLookupError):os.kill(recipe_pid,0)
                 w.bottom_tabs.setCurrentWidget(w.recipe_panel);w.recipe_editor.setPlainText(code);self.click(w.findChild(QPushButton,'saveRecipe'));w.close();self.app.processEvents()
                 reopened=StudioWindow(ProjectStore.open(store.project_dir),auto_render=False);reopened.live.setChecked(False)
                 try:self.assertEqual(reopened.recipe_editor.toPlainText(),code);self.assertFalse(reopened.store.source['entities'])

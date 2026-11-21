@@ -132,3 +132,42 @@ def test_internal_anatomy_never_becomes_an_outer_hair_or_garment_handle():
     assert set(range(len(outer.vertices),len(vertices))).issubset(set(protected))
     assert np.count_nonzero(protected<len(outer.vertices))<len(outer.vertices)*.1
     assert receipt['temporary_caps_delivered'] is False
+
+
+def test_facing_landmark_behind_an_occluder_is_not_a_visible_observation():
+    from imaginery.reconstruction import project_points
+    from imaginery.reconstruction_portrait import _visible_landmarks
+    vertices,faces,view,_=folded_surface_fixture()
+    # The first anchor faces the camera but lies behind the foreground face.
+    anchors=np.array([3,5]);observed=project_points(vertices[anchors],view['camera'])[0]
+    records=_visible_landmarks(vertices,faces,anchors,observed,view['camera'],np.ones(2),np.zeros(2,bool))
+    assert [record['vertex'] for record in records]==[5]
+
+
+def test_small_anatomical_fold_cannot_stall_an_independent_surface_region():
+    from imaginery.reconstruction import fit_mesh_multiview,project_points
+    vertices=np.array([[-1,0,1],[-.5,0,1],[-1,.01,1],
+                       [1,0,1],[1.5,0,1],[1,.5,1]],float)
+    faces=np.array([[0,1,2],[3,4,5]])
+    camera=camera_model({'projection':'orthographic','width':128,'height':96,
+        'fx':20,'fy':20,'cx':64,'cy':48,'world_to_camera':np.eye(4).tolist()})
+    target=vertices.copy();target[2,1]=-.1;target[3:,1]+=.7
+    xy,_=project_points(target,camera)
+    view={'id':'fit','camera':camera,'landmarks':[{'vertex':i,'xy':p.tolist()} for i,p in enumerate(xy)]}
+    result=fit_mesh_multiview(vertices,faces,[view],iterations=12,rigidity=.001,prior_weight=.000001,
+        protected_vertices=[0,1],displacement_directions=np.tile([0,1,0],(6,1)),preserve_reference_orientation=True)
+    assert result['topology_active_set_restarts']>0
+    assert result['vertices'][2,1]>.00019
+    assert np.max(np.abs(result['vertices'][3:]-target[3:]))<.0001
+
+
+def test_outer_surface_refinement_is_conforming_and_retains_facial_controls():
+    import trimesh
+    from imaginery.reconstruction_portrait import _refine_outer_surface
+    original=trimesh.creation.icosphere(subdivisions=1,radius=.1)
+    vertices,faces,receipt=_refine_outer_surface(original.vertices,original.faces,[0,7],.14605)
+    mesh=trimesh.Trimesh(vertices,faces,process=False)
+    assert mesh.is_watertight and mesh.is_winding_consistent
+    assert np.array_equal(vertices[[0,7]],np.asarray(original.vertices)[[0,7]])
+    assert len(vertices)>len(original.vertices) and len(faces)>len(original.faces)
+    assert receipt['original_semantic_vertex_indices_preserved'] is True

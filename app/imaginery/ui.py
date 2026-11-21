@@ -31,6 +31,7 @@ from PySide6.QtWidgets import (
 
 from .store import ProjectStore, empty_project, evaluate_timeline, new_id, COMMANDS, digest, atomic_json, EXPORT_DEFAULTS
 from .jobs import RenderManager
+from .file_io import read_bytes, read_text
 from .process_utils import process_group_options, terminate_process_tree
 
 ROOT = Path(os.environ.get('IMAGINERY_ROOT', Path(__file__).resolve().parents[2]))
@@ -42,6 +43,9 @@ TERMINAL = {'completed', 'completed_stale', 'failed', 'cancelled', 'interrupted'
 BACKGROUND_COMMANDS = {
     'export.glb', 'export.video', 'project.bundle', 'recipe.run', 'task.run',
     'factory.build', 'factory.invoke', 'reference.calibrate', 'reference.fit',
+    'factory.synthesize', 'factory.synthesis_qualify', 'factory.synthesis_invoke',
+    'gpu.deform', 'gpu.devices',
+    'capability.plan', 'capability.revalidate', 'task.discover', 'task.assess_goal',
     'reference.evaluate', 'reference.segment', 'reference.match',
     'depth.import', 'depth.estimate', 'reconstruction.triangulate',
     'reconstruction.visual_hull', 'reconstruction.from_images',
@@ -57,6 +61,7 @@ BACKGROUND_COMMANDS = {
     'space.generate', 'space.from_floorplan', 'space.edit', 'space.validate',
     'convergence.run', 'convergence.resume', 'material.fit',
     'material.fit_resume', 'library.capture', 'library.instantiate',
+    'library.resolve', 'library.adapt', 'library.migrate',
     'library.verify', 'workflow.observe', 'workflow.check', 'workflow.publish',
 }
 
@@ -219,7 +224,7 @@ class RenderViewport(QWidget):
         self.setToolTip('Click: select a rendered surface. Right drag: orbit. Middle drag: pan. Wheel: dolly. Alt + wheel: image zoom. WASD: move camera. F: frame selection.')
 
     def set_frame(self,path,caption='',binding=None):
-        try:encoded=Path(path).read_bytes()
+        try:encoded=read_bytes(path)
         except OSError:return False
         pix=QPixmap();pix.loadFromData(encoded)
         if pix.isNull(): return False
@@ -1144,7 +1149,7 @@ class StudioWindow(QMainWindow):
         candidates=sorted(self.store.project_dir.glob('renders/*/frame.json'),key=lambda p:p.stat().st_mtime,reverse=True)
         for meta in candidates:
             try:
-                result=json.loads(meta.read_text(encoding='utf-8'));job={'id':meta.parent.name,'output_dir':str(meta.parent),'project_dir':str(self.store.project_dir),'revision':result.get('revision',0),'status':'completed','result':result}
+                result=json.loads(read_text(meta));job={'id':meta.parent.name,'output_dir':str(meta.parent),'project_dir':str(self.store.project_dir),'revision':result.get('revision',0),'status':'completed','result':result}
                 path=self._resolve_frame_path(job,'png')
                 if path and self._present(job,path):return
             except (OSError,json.JSONDecodeError):continue
@@ -1403,7 +1408,7 @@ class StudioWindow(QMainWindow):
                     time.sleep(.05)
                 if job.get('cancel_requested'):
                     self.bridge.exportFinished.emit({'id':jid,'status':'cancelled','error':None,'result':None});return
-                current=json.loads((Path(job['project_dir'])/'project.json').read_text(encoding='utf-8'))
+                current=json.loads(read_text(Path(job['project_dir'])/'project.json'))
                 if source_basis(current,job['project_dir'])['fingerprint']!=job['input_basis']['fingerprint']:
                     raise RuntimeError('Queued export source changed; expected captured revision and asset basis')
                 job['status']='running';job['started_at']=time.time();atomic_json(out/'job.json',{k:v for k,v in job.items() if not k.startswith('_')})
@@ -1447,7 +1452,7 @@ class StudioWindow(QMainWindow):
             path=Path(job['request'].get('path',''));report=path.parent/(path.stem+'-frames')/'sequence.json'
             if report.is_file():
                 try:
-                    record=json.loads(report.read_text(encoding='utf-8'));job['progress']=record;total=record.get('frame_count',1);self.progress.setValue(round(record.get('completed_frames',0)/max(1,total)*1000));self.progress.setFormat(f'{record.get("completed_frames",0)} / {total} video frames')
+                    record=json.loads(read_text(report));job['progress']=record;total=record.get('frame_count',1);self.progress.setValue(round(record.get('completed_frames',0)/max(1,total)*1000));self.progress.setFormat(f'{record.get("completed_frames",0)} / {total} video frames')
                 except (ValueError,OSError):pass
 
     def _export_finished(self,payload):

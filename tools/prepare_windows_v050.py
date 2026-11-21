@@ -276,6 +276,7 @@ def assemble(root, cache, commit):
         'preserved_core_files':before, 'dependency_resolution':audit, 'models':models, 'offline_assets':assets,
         'source_commit':commit, 'python_distributions':distributions}, indent=2))
     from package_v050 import runtime_manifest
+    command([sys.executable,str(ROOT/'tools/build_gpu_deform.py'),'--root',str(root)],receipts/'gpu-deformation-build.log')
     runtime_manifest(root, distributions=distributions, dependency_resolution=audit)
     print(json.dumps({'status':'assembled', 'root':str(root), 'packages':len(distributions),
                       'preserved_core_files':len(before), 'seconds':time.monotonic()-started}), flush=True)

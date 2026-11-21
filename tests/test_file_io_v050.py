@@ -97,7 +97,7 @@ def test_competing_json_writers_and_live_reader_never_observe_partial_record(tmp
 
     def reader():
         while not finished.is_set():
-            with target.open('r', encoding='utf-8') as stream:
+            with file_io.open_shared(target, 'r', encoding='utf-8') as stream:
                 record = json.load(stream)
                 # Hold a real read handle while another thread publishes.
                 time.sleep(.0005)
@@ -132,11 +132,12 @@ def test_competing_png_writers_publish_complete_decodable_frames(tmp_path):
 
     def reader():
         while not finished.is_set():
-            with Image.open(target) as image:
-                pixels = np.asarray(image)
-                assert pixels.shape == (24, 32, 3)
-                assert np.all(pixels == pixels[0, 0])
-                reads.append(pixels[0, 0].tolist())
+            with file_io.open_shared(target, 'rb') as stream:
+                with Image.open(stream) as image:
+                    pixels = np.asarray(image)
+                    assert pixels.shape == (24, 32, 3)
+                    assert np.all(pixels == pixels[0, 0])
+                    reads.append(pixels[0, 0].tolist())
 
     def writer(color):
         for _ in range(30):
@@ -153,6 +154,45 @@ def test_competing_png_writers_publish_complete_decodable_frames(tmp_path):
         observing.result(timeout=5)
     assert reads
     assert not list(tmp_path.glob('*.tmp-*'))
+
+
+@pytest.mark.parametrize('writer', ['job_json', 'render_json', 'preview_png'])
+def test_shared_reader_keeps_previous_bytes_without_blocking_publication(tmp_path, writer):
+    target = tmp_path / ('khung_hình.png' if writer == 'preview_png' else 'tiến_độ.json')
+    if writer == 'preview_png':
+        _png_write(target, np.full((9, 13, 3), 17, dtype=np.uint8))
+        publish = lambda: _png_write(target, np.full((9, 13, 3), 83, dtype=np.uint8))
+    else:
+        write = atomic_json if writer == 'job_json' else _json_write
+        write(target, {'generation': 1, 'text': 'Ảnh trước'})
+        publish = lambda: write(target, {'generation': 2, 'text': 'Ảnh sau'})
+    previous = file_io.read_bytes(target)
+    # Keep the same actual OS handle open throughout publication. On Windows
+    # this proves FILE_SHARE_DELETE, rather than hoping for a gap in polling.
+    with file_io.open_shared(target, 'rb') as retained:
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            pool.submit(publish).result(timeout=2)
+        assert retained.read() == previous
+        current = file_io.read_bytes(target)
+        assert current != previous
+    assert retained.closed
+    if writer == 'preview_png':
+        with file_io.open_shared(target, 'rb') as stream, Image.open(stream) as image:
+            assert image.size == (13, 9) and np.all(np.asarray(image) == 83)
+    else:
+        assert json.loads(file_io.read_text(target)) == {'generation': 2, 'text': 'Ảnh sau'}
+    assert not list(tmp_path.glob('*.tmp-*'))
+
+
+def test_shared_snapshot_mode_and_missing_file_preserve_normal_errors(tmp_path):
+    target = tmp_path / 'source.json'
+    target.write_bytes(b'accepted source')
+    for mode in ('w', 'wb', 'a', 'r+'):
+        with pytest.raises(ValueError, match='read-only'):
+            file_io.open_shared(target, mode)
+    assert target.read_bytes() == b'accepted source'
+    with pytest.raises(FileNotFoundError):
+        file_io.read_bytes(tmp_path / 'missing.json')
 
 
 @pytest.mark.skipif(os.name != 'nt', reason='Requires a real Windows handle without FILE_SHARE_DELETE')

@@ -163,7 +163,11 @@ are expressed relative to semantic forehead/chin landmarks and declared options.
 
 The default face-height gauge is 146.05 mm and is explicitly assumed. An image
 does not establish metric face size. Weak-perspective cameras are estimated from
-the detected facial correspondences; nonfacial views can supply a camera or
+the detected facial correspondences. An initial pose is followed by two
+registrations using landmarks that face the camera and pass actual z-buffer
+visibility against the fitted anatomical support. A detector prediction through
+a nose, cheek or eyelid occluder is not treated as a visible pixel observation.
+Nonfacial views can supply a camera or
 view role. Sharing subject framing across nonfacial views is also recorded as a
 prior. A supplied calibrated camera is authoritative even when a face is
 detected; detector landmarks do not replace its extrinsics. Working image size
@@ -181,10 +185,21 @@ separable. Hair and clothing are semantic parts of one continuous anatomical
 envelope, derived from the shared three-dimensional silhouette volume and
 multi-view semantic assignment. An outward anatomical envelope prior is
 explicit, including its maximum offset. The envelope is jointly refined against
-training silhouettes with facial anchor vertices fixed and outer-boundary
-correspondences. The defaults are 12 iterations, rigidity 18 and a displacement
-step limit of 15 percent of the assumed face height. This bounds unconstrained
+training silhouettes with facial neighborhoods and observed skin fixed and
+outer-boundary correspondences. Declared crop edges do not become silhouette
+constraints. Displacements follow the anatomical surface normals and cannot
+cross inward through the support. The defaults are 12 iterations, rigidity 65,
+a step limit of 15 percent and a total offset limit of 40 percent of the assumed
+face height. A global orientation check uses the original anatomy, not only the
+preceding iteration. This bounds unconstrained
 cropped regions instead of extruding an infinite curtain from an image edge.
+
+The outer envelope cannot use oral or orbital interiors as hair or clothing
+controls. Fourteen canonical views of temporarily capped anatomy identify
+internal or unresolved surfaces; anatomical creases and open rims remain fixed.
+Semantic eye-rim and mouth controls also protect the open orbital and oral
+cavities. The temporary visibility caps are never delivered as anatomy. The
+actual template skin and its internal topology remain editable source geometry.
 
 Image-edge foreground is treated as a cropped observation. The corresponding
 outside-image region is unknown, rather than definite background. Anatomical
@@ -194,9 +209,12 @@ support parts. Two fitted eyeball surfaces use the target's actual fitted eye
 rims. Source facial topology takes precedence over a segmentation network's
 hair label on beard pixels.
 
-Visible-view photo atlases retain actual source appearance. Their assignments
-use surface facing, source foreground and z-buffer visibility. The atlas has
-eight-pixel border padding to prevent background bleed. Unobserved regions use
+Photo atlases retain actual source appearance. Every triangle has its own
+disjoint surface chart, baked from world-space samples using surface facing,
+source foreground and complete-target z-buffer visibility. A partly occluded
+triangle therefore cannot read another triangle's foreground texels through an
+overlapping projective chart. Three-pixel gutters extend the same surface's edge
+samples; hidden faces never borrow a neighbor's chart. Unobserved regions use
 observed class-colour priors. Continuous-envelope triangles can cross a semantic
 boundary, so their visible foreground photo samples are not discarded merely
 because the triangle's editable part label differs from a pixel's class. The
@@ -312,6 +330,12 @@ RGBA hashes. It rejects fractional, nonpositive and boolean duration ticks. The
 video-reconstruction regression executes the actual frame decoder through both
 frame-selection spellings and checks original PTS, rational times and pixels;
 only the downstream image reconstruction is substituted in that routing test.
+
+tests/test_reconstruction_appearance_v050.py includes an actual folded mesh
+whose partly hidden face shares a projected footprint with its occluder. It
+checks the baked surface colors, held-out texture exclusion, protected facial
+neighborhoods, crop-edge constraint exclusion, surface-normal displacement,
+outward bounds, hidden anatomical interiors and visibility through an occluder.
 
 evidence/reference_v050/portrait_depth contains actual learned depth from the
 previous portrait input and cold/warm timings. portrait_general contains the

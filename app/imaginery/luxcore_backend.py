@@ -23,6 +23,7 @@ import time
 import numpy as np
 
 from .devices import DeviceError, select_backend
+from .file_io import read_text
 
 _LUX = None
 _LOCK = threading.RLock()
@@ -607,7 +608,7 @@ def _render_isolated(snapshot, project_dir, output_dir, settings, cancel_path, c
         try:
             while process.poll() is None:
                 if progress_path.is_file():
-                    encoded = progress_path.read_text(encoding="utf-8")
+                    encoded = read_text(progress_path)
                     if encoded != last_progress:
                         last_progress = encoded
                         if callback:
@@ -632,7 +633,7 @@ def _render_isolated(snapshot, project_dir, output_dir, settings, cancel_path, c
                 process.wait()
             raise
     if metadata_path.is_file():
-        result = json.loads(metadata_path.read_text(encoding="utf-8"))
+        result = json.loads(read_text(metadata_path))
     else:
         result = {"revision": snapshot.get("revision", 0), "paths": {"metadata": str(metadata_path)}}
     result.setdefault("paths", {})["native_log"] = str(log_path)
@@ -669,7 +670,7 @@ def _main():
                          request.get("settings"), request.get("cancel_path"), None)
     except Exception as exc:
         target = Path(request["output_dir"]) / "frame.json"
-        result = json.loads(target.read_text(encoding="utf-8")) if target.is_file() else {}
+        result = json.loads(read_text(target)) if target.is_file() else {}
         result.update(status="failed", message=str(exc), error_type=type(exc).__name__)
         result.setdefault("paths", {})["metadata"] = str(target)
         _json_write(target, result)

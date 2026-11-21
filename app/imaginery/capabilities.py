@@ -35,7 +35,11 @@ def builtin_specs():
       'face':('face_performance','face',['build_rig','from_video','from_audio','evaluate']),
       'media':('media_tools','media',['vector','atlas','particles','audio','speech','align','features','transcribe','forced_align']),
       'material':('inverse_material','inverse-render',['fit','fit_status','fit_cancel','fit_resume','fit_apply','fit_verify']),
-      'library':('semantic_assets','semantic-library',['capture','query','list','instantiate','verify']),
+      'library':('semantic_assets','semantic-library',['capture','query','list','instantiate','verify','resolve','adapt','migrate','dependencies']),
+      'factory':('synthesis','tool-synthesis',['synthesize','synthesis_qualify','synthesis_invoke']),
+      'gpu':('gpu_deform','gpu-deformation',['deform','devices']),
+      'capability':('capability_planner','typed-planning',['plan','revalidate']),
+      'task':('capability_planner','goal-discovery',['discover','assess_goal']),
       'space':('space_tools','space',['generate','from_floorplan','edit','validate']),
       'session':('session_modes','view-play',['mode','input','state','snapshot']),
     }
@@ -44,7 +48,7 @@ def builtin_specs():
         path=Path(__file__).parent/(module+'.py')
         for op in operations:
             out.append({'id':prefix+'.'+op,'version':'0.5.0','command':prefix+'.'+op,'module':module,
-              'domain':domain,'input_type':'object','output_type':'object','units':('mixed' if prefix in {'media','recording','convergence','material','session','library'} else 'm'),'frame':('none' if prefix in {'media','recording','convergence','library'} else 'Z_UP'),
+              'domain':domain,'input_type':'object','output_type':'object','units':('mixed' if prefix in {'media','recording','convergence','material','session','library','factory','capability','task'} else 'm'),'frame':('none' if prefix in {'media','recording','convergence','library','factory','capability','task'} else 'Z_UP'),
               'implementation_path':str(path),'implementation_hash':file_sha256(path) if path.is_file() else None,
               'state':'BODY_IMPLEMENTED' if path.is_file() else 'DESIGN_ONLY','cost':1,
               'scope':'see command schema and per-invocation measurements','kind':'builtin'})
@@ -127,8 +131,8 @@ class CapabilityRegistry:
         self.path=self.folder/'registry.json'
 
     def records(self):
-        local=json.loads(self.path.read_text()) if self.path.exists() else {'generation':0,'providers':{}}
-        return local
+        from .capability_transactions import CapabilityCoordinator
+        return CapabilityCoordinator(self.store).records()
 
     def list(self):
         local=self.records();providers=builtin_specs()+list(local['providers'].values())
@@ -159,11 +163,10 @@ class CapabilityRegistry:
 
     def register(self,provider):
         if not re.fullmatch(r'[a-zA-Z][a-zA-Z0-9_.-]+',provider.get('id','')):raise ValueError('Invalid provider ID')
-        with exclusive_file_lock(self.folder/'registry.lock'):
-            r=self.records();old=r['providers'].get(provider['id'])
-            if old and provider.get('expected_hash')!=old.get('implementation_hash'):raise ValueError('Factory replacement needs exact predecessor implementation')
-            r['providers'][provider['id']]=copy.deepcopy(provider);r['generation']+=1;atomic_json(self.path,r)
-        return provider
+        from .capability_transactions import CapabilityCoordinator
+        promoted=CapabilityCoordinator(self.store).promote(provider,expected_hash=provider.get('expected_hash'))
+        if promoted['activation']!='activated':raise RuntimeError('Provider decision is committed and awaits actual activation reconciliation')
+        return promoted['provider']
 
 class ToolFactory:
     def __init__(self,store):
@@ -225,25 +228,22 @@ class ToolFactory:
         if provider.get('kind')!='factory':raise ValueError('Factory execution requires a qualified implementation body')
         path=self.store.resolve(provider['path'])
         if file_sha256(path)!=provider['implementation_hash']:raise ValueError('Factory body changed since qualification')
+        from .capability_transactions import CapabilityCoordinator
+        coordinator=CapabilityCoordinator(self.store)
+        lease=coordinator.acquire(provider['id'],provider['implementation_hash'],input_hash=digest(arguments));outcome='failed'
         from .workflow import ProjectWorkflow
-        workflow=ProjectWorkflow(self.store);before=self.store.snapshot()
-        started=workflow.operations.begin(provider['id'],arguments,before)
-        if started is not None:started['files'][str(path.resolve())]=provider['implementation_hash']
-        value,receipt=self._run(path,arguments,provider.get('timeout',60),provider.get('resources'),cancel)
-        if provider.get('output_checks') and not all(_check_result(value,x) for x in provider['output_checks']):raise ValueError('Factory normal-route output predicate failed')
-        if receipt['input_hash'] in {x['input_hash'] for x in provider['qualification']}:
-            receipt['reuse_kind']='qualification_input_repeated'
-        else:receipt['reuse_kind']='independent_normal_route'
-        with exclusive_file_lock(self.registry.folder/'registry.lock'):
-            r=self.registry.records();current=r['providers'][provider['id']]
-            if current['implementation_hash']!=provider['implementation_hash']:raise ValueError('Provider changed during execution')
-            current['uses'].append(receipt)
-            independent={x['input_hash'] for x in current['uses'] if x.get('reuse_kind')=='independent_normal_route'}
-            if len(independent)>=2:current['state']='QUALIFIED_NORMAL_REUSE'
-            atomic_json(self.registry.path,r)
-        result={'output':value,'receipt':receipt,'provider_state':current['state']}
-        workflow.operations.record(provider['id'],arguments,result,before=before,started=started)
-        return result
+        try:
+            workflow=ProjectWorkflow(self.store);before=self.store.snapshot()
+            started=workflow.operations.begin(provider['id'],arguments,before)
+            if started is not None:started['files'][str(path.resolve())]=provider['implementation_hash']
+            value,receipt=self._run(path,arguments,provider.get('timeout',60),provider.get('resources'),cancel)
+            if provider.get('output_checks') and not all(_check_result(value,x) for x in provider['output_checks']):raise ValueError('Factory normal-route output predicate failed')
+            recorded=coordinator.record_use(provider['id'],provider['implementation_hash'],receipt,lease=lease)
+            result={'output':value,'receipt':recorded['receipt'],'provider_state':recorded['provider_state'],
+                    'coordinator_version_id':recorded['version_id'],'execution_lease_id':lease['lease_id']}
+            workflow.operations.record(provider['id'],arguments,result,before=before,started=started)
+            outcome='completed';return result
+        finally:coordinator.release(lease,outcome)
 
 class TaskDriver:
     def __init__(self,service):
@@ -254,6 +254,23 @@ class TaskDriver:
         intent=request.get('intent') or self.store.source.get('workflow',{}).get('goal',{}).get('intent')
         if not isinstance(intent,str) or not intent.strip():raise ValueError('Task needs the original goal text')
         steps=copy.deepcopy(request.get('steps',[]))
+        if request.get('semantic_plan') and request.get('discovery'):
+            raise ValueError('A task must bind one explicit semantic plan or one structured goal discovery')
+        if request.get('semantic_plan'):
+            from .capability_planner import CapabilityPlanner
+            selected=request['semantic_plan'];checked=CapabilityPlanner(self.store).revalidate(selected)
+            if selected.get('status')!='planned' or not checked['valid_for_dispatch']:
+                raise ValueError('Semantic plan has unresolved work or a stale dispatch basis')
+            if steps and steps!=selected['steps']:raise ValueError('Task steps differ from the retained semantic plan')
+            steps=copy.deepcopy(selected['steps'])
+        if request.get('discovery'):
+            from .capability_planner import GoalPlanner
+            selected=request['discovery'];canonical=GoalPlanner(self.store).discover(selected['request'],persist=False)
+            if any(selected.get(k)!=canonical.get(k) for k in ('owner_text','mode','requirements','steps','coverage','unresolved','request_sha256')):
+                raise ValueError('Goal discovery changed its independently expanded required work')
+            if canonical['status']!='discovered':raise ValueError('Goal discovery still requires evidence or implementation')
+            if steps and steps!=selected['steps']:raise ValueError('Task steps omit or change discovered required work')
+            steps=copy.deepcopy(selected['steps'])
         # Profiles expand obligations before registry lookup. Availability cannot
         # delete a requested producer, including unbuilt rooms or actor parts.
         if not steps:
@@ -306,6 +323,8 @@ class TaskDriver:
           'created_at':now,'status':'ready','results':{},'items':{s['id']:{'status':'pending','created_at':now,'attempts':[]} for s in steps},
           'original_requirements':goal['required_operations'],'source_basis':source_basis(self.store.snapshot(),self.store.project_dir),
           'host_mode':request.get('host_mode','INTERACTIVE_PULL_ONLY'),'generation':0}
+        if request.get('semantic_plan'):plan['semantic_plan']=copy.deepcopy(request['semantic_plan'])
+        if request.get('discovery'):plan['discovery']=copy.deepcopy(request['discovery'])
         atomic_json(self.folder/(tid+'.json'),plan);return plan
 
     def read(self,tid):
@@ -337,14 +356,17 @@ class TaskDriver:
                 if path.is_file():files[str(path)]=file_sha256(path)
         collect(args);collect(step.get('input_files',[]),'input_files');collect(observed)
         external={}
-        if step['operation'] in {'library.query','library.list','library.verify','library.instantiate'}:
+        if step['operation'] in {'library.query','library.list','library.verify','library.instantiate','library.resolve','library.adapt','library.migrate','library.dependencies'}:
             from .semantic_assets import SemanticLibrary
             from .store import ProjectStore
             library_store=ProjectStore.open(args['source_project']) if args.get('source_project') else self.store
-            entry_id=args.get('id') if step['operation'] in {'library.verify','library.instantiate'} and not args.get('query_basis') else None
-            try:external['semantic_library']=SemanticLibrary(library_store).dependency_basis(entry_id=entry_id,include_uses=step['operation']=='library.list')
+            entry_id=args.get('id') if step['operation'] in {'library.verify','library.instantiate','library.adapt','library.dependencies'} and not args.get('query_basis') else None
+            try:external['semantic_library']=SemanticLibrary(library_store).dependency_basis(entry_id=entry_id,include_uses=step['operation'] in {'library.list','library.dependencies','library.migrate'})
             except (OSError,ValueError,KeyError,TypeError) as exc:
                 external['semantic_library']={'integrity':'invalid','error':type(exc).__name__+': '+str(exc)}
+        if step['operation'] in {'factory.synthesis_qualify','factory.synthesis_invoke'}:
+            from .synthesis import SynthesisFactory
+            external['synthesis_candidate']=SynthesisFactory(self.store).dependency_basis(args['candidate_id'],include_qualification=step['operation']=='factory.synthesis_invoke')
         # A public provider delegates to other app modules and native payloads.
         # The dispatch file alone cannot certify those consumed implementations.
         runtime_hash=implementation_hash()
@@ -361,7 +383,7 @@ class TaskDriver:
                 # bytes retained while waiting for recording finalization.
                 if value.get('kind')=='recording' and value.get('outcome') not in {None,'PASS'}:return
                 for key,item in value.items():
-                    if isinstance(item,str) and key in {'path','output_path','image_path','alignment_path','manifest_path','input_manifest','compiled_manifest','preview','receipt_path','publication_receipt_path'}:
+                    if isinstance(item,str) and key in {'path','output_path','image_path','alignment_path','manifest_path','input_manifest','compiled_manifest','preview','receipt_path','publication_receipt_path','candidate_path'}:
                         path=self.store.resolve(item)
                         if path.is_file():files[str(path)]=file_sha256(path)
                     elif isinstance(item,(list,dict)):visit(item)
@@ -377,6 +399,30 @@ class TaskDriver:
         for key in changed:
             item=p['items'][key];item['status']='pending';item['invalidated_reason']=reason;item.pop('pending_publication',None);p['results'].pop(key,None)
         return sorted(changed)
+
+    def _finish_syntheses(self,p):
+        """A generated program becomes complete only after exact-body qualification."""
+        for step in p['steps']:
+            item=p['items'][step['id']]
+            if item['status']!='produced_unqualified':continue
+            result=p['results'][step['id']];candidate_id=result['candidate_id']
+            witnesses=[p['results'].get(other['id'],{}) for other in p['steps']
+                       if other['operation']=='factory.synthesis_qualify'
+                       and p['items'][other['id']]['status']=='completed']
+            witness=next((x for x in witnesses if x.get('candidate_id')==candidate_id and x.get('status')=='passed'),None)
+            if witness is None:continue
+            from .synthesis import SynthesisFactory
+            factory=SynthesisFactory(self.store);folder,record,seal=factory._read(candidate_id)
+            retained=json.loads((folder/'qualification.json').read_text())
+            if retained!=witness or retained.get('candidate_sha256')!=seal['candidate_sha256']:
+                raise ValueError('Task synthesis qualification differs from its retained exact-body receipt')
+            result.update(status='completed',search_status='candidate',qualification='passed',
+                          qualification_receipt=str(folder/'qualification.json'))
+            item['status']='completed';item['qualification_basis']=factory.dependency_basis(candidate_id,include_qualification=True)
+            item['artifact_hashes']=self._artifacts(result)
+            item['artifact_hashes'][str(folder/'qualification.json')]=file_sha256(folder/'qualification.json')
+            item['attempts'][-1].update(status='completed',output_hash=digest(result))
+            self.service.workflow.operations.record(step['operation'],_resolve_values(step.get('args',{}),p['results']),result,before=self.store.snapshot())
 
     def _deferred_publication(self,operation,args,result):
         kinds={'export.glb':'glb','project.bundle':'project','export.video':'video'}
@@ -426,6 +472,9 @@ class TaskDriver:
                 p['status']='cancelled' if item['status']=='cancelled' else 'needs_repair'
 
     def _execute(self,step,args,provider,cancel):
+        binding=step.get('semantic_binding')
+        if binding and binding.get('implementation_hash')!=provider.get('implementation_hash'):
+            raise ValueError('The selected semantic provider body changed before dispatch')
         if provider['kind']=='factory':result=ToolFactory(self.store).invoke(provider,args,cancel=cancel.exists)
         else:
             operation=provider.get('command',provider['id'])
@@ -447,6 +496,13 @@ class TaskDriver:
                 self.service.workflow.operations.record(operation,args,result,before=producer_before)
         from .operation_status import result_exit_code
         code=result_exit_code(result,allow_pending=False)
+        if (code==2 and provider['id']=='factory.synthesize' and result.get('status')=='candidate'
+                and result.get('candidate_id') and result.get('sealed')):
+            from .synthesis import SynthesisFactory
+            SynthesisFactory(self.store)._read(result['candidate_id'])
+            if step.get('checks') and not all(_check_result(result,c) for c in step['checks']):
+                raise ValueError('Generated candidate failed declared stage predicates')
+            return {**result,'_task_unqualified_synthesis':True}
         if code==2 and provider['kind']!='factory':
             pending=self._deferred_publication(operation,args,result)
             if pending:return {**result,'_task_pending_publication':pending}
@@ -459,11 +515,16 @@ class TaskDriver:
         if not 1<=workers<=32 or limit is not None and (type(limit) is not int or limit<0):raise ValueError('Task execution requires workers1..32 and a nonnegative step budget')
         with exclusive_file_lock(self.folder/(tid+'.lock')):
             p=self.read(tid);started=time.perf_counter();count=0;changed=[]
+            if p.get('semantic_plan'):
+                from .capability_planner import CapabilityPlanner
+                p['semantic_revalidation']=CapabilityPlanner(self.store).revalidate(p['semantic_plan'])
+                if not p['semantic_revalidation']['valid_for_dispatch']:
+                    p['status']='requires_replanning';atomic_json(path,p);return p
             if request.get('resume'):cancel.unlink(missing_ok=True)
             for step in p['steps']:
                 item=p['items'][step['id']]
                 if item['status'] in {'running','cancelled'}:changed.append(step['id'])
-                elif item['status'] in {'completed','produced_pending_delivery'}:
+                elif item['status'] in {'completed','produced_pending_delivery','produced_unqualified'}:
                     provider=self.registry.resolve({'operation':step['operation'],**step.get('need',{})})['provider']
                     try:
                         args=_resolve_values(step.get('args',{}),p['results']);same=provider and self._basis(step,args,provider)==item.get('resume_basis')
@@ -475,10 +536,28 @@ class TaskDriver:
             with ThreadPoolExecutor(max_workers=workers,thread_name_prefix='imaginery-task') as executor:
                 while limit is None or count<limit:
                     if cancel.exists():p['status']='cancelled';break
-                    eligible=[s for s in p['steps'] if p['items'][s['id']]['status'] in {'pending','requires_implementation'} and all(p['items'][d]['status'] in {'completed','produced_pending_delivery'} for d in s.get('depends_on',[]))]
+                    if p.get('semantic_plan'):
+                        p['semantic_revalidation']=CapabilityPlanner(self.store).revalidate(p['semantic_plan'])
+                        if not p['semantic_revalidation']['valid_for_dispatch']:
+                            p['status']='requires_replanning';break
+                    eligible=[s for s in p['steps'] if p['items'][s['id']]['status'] in {'pending','requires_implementation'} and all(p['items'][d]['status'] in {'completed','produced_pending_delivery','produced_unqualified'} for d in s.get('depends_on',[]))]
                     eligible.sort(key=lambda s:(p['items'][s['id']]['created_at'],s['id']));batch=[]
                     for step in eligible:
                         item=p['items'][step['id']];need={'operation':step['operation'],**step.get('need',{})};resolution=self.registry.resolve(need);item['resolution']=resolution;provider=resolution['provider']
+                        if not provider and step.get('synthesis'):
+                            from .synthesis import SynthesisFactory
+                            synthesis=_resolve_values(step['synthesis'],p['results']);request_hash=digest(synthesis)
+                            if synthesis.get('spec',{}).get('id')!=step['operation']:
+                                raise ValueError('Missing-body synthesis must target the exact requested operation')
+                            # A failed heldout split cannot become another search
+                            # attempt just because the caller resumes the task.
+                            if item.get('factory_attempt',{}).get('request_hash')!=request_hash:
+                                item['factory_attempt']={'request_hash':request_hash,'started_at':time.time()}
+                                atomic_json(path,p)
+                                try:item['factory_attempt']['receipt']=SynthesisFactory(self.store).resolve_missing(synthesis)
+                                except Exception as exc:item['factory_attempt']['error']=type(exc).__name__+': '+str(exc)
+                                item['factory_attempt']['finished_at']=time.time()
+                                resolution=self.registry.resolve(need);item['resolution']=resolution;provider=resolution['provider']
                         if not provider:
                             item['status']='requires_implementation';item['factory_request']={'need':need,'input':step.get('args',{}),'required':step.get('required',True),'acceptance':step.get('checks',[]),'intent':p['intent']};continue
                         parallel=provider.get('kind')=='factory' and provider.get('pure') is True and not provider.get('effects')
@@ -493,31 +572,37 @@ class TaskDriver:
                         step,args,provider,basis,t=futures[future];item=p['items'][step['id']];attempt={'input_basis':basis,'args_hash':digest(args),'started_at':item['started_at'],'finished_at':time.time(),'elapsed_seconds':time.perf_counter()-t,'generation':p['generation']}
                         try:
                             result=future.result();pending=result.pop('_task_pending_publication',None) if isinstance(result,dict) else None
-                            p['results'][step['id']]=result;item['status']='produced_pending_delivery' if pending else 'completed'
+                            unqualified=result.pop('_task_unqualified_synthesis',False) if isinstance(result,dict) else False
+                            p['results'][step['id']]=result;item['status']='produced_pending_delivery' if pending else 'produced_unqualified' if unqualified else 'completed'
                             if pending:item['pending_publication']=pending
                             attempt.update(status=item['status'],output_hash=digest(result));item['artifact_hashes']=self._artifacts(result)
                         except Exception as exc:
                             item['status']='cancelled' if isinstance(exc,InterruptedError) else 'failed';attempt.update(status=item['status'],error=str(exc));p['status']='cancelled' if item['status']=='cancelled' else 'needs_repair'
                         item['attempts'].append(attempt);count+=1;atomic_json(path,p)
                     self._finish_deliveries(p,cancel)
+                    self._finish_syntheses(p)
                     # Refresh only after task-owned effects. External edits are
                     # compared against this exact continuation boundary.
                     for step in p['steps']:
                         item=p['items'][step['id']]
-                        if item['status'] in {'completed','produced_pending_delivery'}:
+                        if item['status'] in {'completed','produced_pending_delivery','produced_unqualified'}:
                             refreshed=self._basis(step,_resolve_values(step.get('args',{}),p['results']),item['resolution']['provider'])
                             # A later capture/use is not a new observation by
                             # an earlier query. Preserve its actual read basis.
-                            if step['operation'] in {'library.query','library.list','library.verify'}:
+                            if step['operation'] in {'library.query','library.list','library.verify','library.dependencies'}:
                                 prior=item.get('resume_basis',item['attempts'][-1]['input_basis'])
                                 refreshed['external_dependencies']=copy.deepcopy(prior.get('external_dependencies',{}))
                             item['resume_basis']=refreshed
                     atomic_json(path,p)
                     if p['status'] in {'needs_repair','cancelled'}:break
             required=[s for s in p['steps'] if s.get('required',True)]
-            if p['status'] not in {'cancelled','needs_repair'}:
-                p['status']='completed' if all(p['items'][s['id']]['status']=='completed' for s in required) else 'needs_repair' if any(i['status']=='failed' for i in p['items'].values()) else 'WAIT_HOST_PULL' if any(i['status']=='requires_implementation' for i in p['items'].values()) else 'ready'
+            if p['status'] not in {'cancelled','needs_repair','requires_replanning'}:
+                p['status']='completed' if all(p['items'][s['id']]['status']=='completed' for s in required) else 'needs_repair' if any(i['status']=='failed' for i in p['items'].values()) else 'WAIT_HOST_PULL' if any(i['status']=='requires_implementation' for i in p['items'].values()) else 'requires_qualification' if any(i['status']=='produced_unqualified' for i in p['items'].values()) else 'ready'
             if p['status']=='completed':
+                if p.get('discovery'):
+                    from .capability_planner import GoalPlanner
+                    p['goal_assessment']=GoalPlanner(self.store).assess(p['discovery'])
+                    if not p['goal_assessment']['passed']:p['status']='needs_repair'
                 p['acceptance']=self.service.call('workflow.check',{'observe':False})
                 if p['acceptance']['status']!='accepted':p['status']='needs_repair'
             p['last_run_seconds']=time.perf_counter()-started;p['updated_at']=time.time();atomic_json(path,p);return p

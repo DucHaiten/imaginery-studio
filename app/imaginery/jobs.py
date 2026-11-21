@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse,contextlib,copy,hashlib,json,math,os,re,signal,subprocess,sys,threading,time,uuid,weakref
 from pathlib import Path
 from .store import atomic_json
+from .file_io import read_text
 from .process_utils import process_group_options, terminate_process_tree
 
 TERMINAL={'completed','completed_stale','failed','cancelled','interrupted','validation_failed','candidate'}
@@ -83,7 +84,7 @@ def current_job_state(job, current_source=None, basis_context=None):
     result=copy.deepcopy({k:v for k,v in job.items() if not k.startswith('_')})
     project=Path(result['project_dir'])
     if current_source is None and (project/'project.json').is_file():
-        try:current_source=json.loads((project/'project.json').read_text(encoding='utf-8'))
+        try:current_source=json.loads(read_text(project/'project.json'))
         except (ValueError,OSError):current_source=None
     if current_source is not None:
         from .provenance import source_basis
@@ -116,7 +117,7 @@ def persisted_job(project_dir,jid):
     for parent in ('renders','exports'):
         path=project/parent/jid/'job.json'
         if path.is_file():
-            value=json.loads(path.read_text(encoding='utf-8'))
+            value=json.loads(read_text(path))
             value.update(output_dir=str(path.parent),project_dir=str(project))
             return current_job_state(value)
     raise KeyError(jid)
@@ -293,7 +294,7 @@ class RenderManager:
         if job['status'] not in TERMINAL:raise ValueError('Cannot resume a live job')
         from .provenance import source_basis,verify_retained
         verify_retained(job['input_manifest'])
-        source=json.loads((Path(job['project_dir'])/'project.json').read_text(encoding='utf-8'))
+        source=json.loads(read_text(Path(job['project_dir'])/'project.json'))
         if source_basis(source,job['project_dir'])['fingerprint']!=job['basis']['fingerprint']:
             raise ValueError('Cannot resume: original source, assets or implementation changed')
         if job.get('kind')=='export.video':
@@ -397,7 +398,7 @@ class RenderManager:
             elif (job.get('result') or {}).get('status')=='failed':raise RuntimeError(job['result'].get('error','Native render failed'))
             else:
                 metadata=out/'frame.json'
-                if metadata.exists():job['result']=json.loads(metadata.read_text(encoding='utf-8'))
+                if metadata.exists():job['result']=json.loads(read_text(metadata))
                 if not job['result']:raise RuntimeError('Worker returned no retained frame metadata')
                 verify_retained(job['input_manifest']);verify_retained(job['compiled_manifest'])
                 job['output_artifacts']={}
@@ -505,7 +506,7 @@ class RenderManager:
             for parent in ('renders','exports'):
                 for path in (Path(root)/parent).glob('*/job.json'):
                     try:
-                        data=json.loads(path.read_text(encoding='utf-8'));data.update(output_dir=str(path.parent),project_dir=root)
+                        data=json.loads(read_text(path));data.update(output_dir=str(path.parent),project_dir=root)
                         records[data['id']]=current_job_state(data,basis_context=basis_context)
                     except (ValueError,OSError,KeyError):continue
         for jid,job in self.jobs.items():
@@ -564,7 +565,7 @@ def _run_persisted(path):
     while not (path.parent/'start.request').exists():
         if time.monotonic()-started>30:raise RuntimeError('Owner handoff was not committed')
         time.sleep(.01)
-    job=json.loads(path.read_text(encoding='utf-8'))
+    job=json.loads(read_text(path))
     if job.get('owner_pid')!=os.getpid() or job.get('owner_identity')!=_process_identity(os.getpid()):
         raise RuntimeError('Persisted job owner identity mismatch')
     manager=RenderManager(job['project_dir']);job['_done']=threading.Event();job['_detached_owner']=True

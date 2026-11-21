@@ -36,6 +36,13 @@ def _native_implementation_files(module):
     """
     from .runtime_paths import active_drjit_core_path, native_core_identity
     files = []
+    native_root=Path(os.environ.get('IMAGINERY_ROOT',module.parents[1]))
+    for relative,path in (
+        ('native/deformation/worker.cpp',module/'gpu_deform_native.cpp'),
+        ('native/deformation/deform.hlsl',module/'shaders/deform.hlsl'),
+        ('native/deformation/worker.exe',native_root/'runtime/bin/imaginery-gpu-deform.exe'),
+        ('native/deformation/build.json',native_root/'runtime/bin/imaginery-gpu-deform.json')):
+        if path.is_file():files.append((relative,path))
     identity = native_core_identity()
     if identity is not None:
         core = active_drjit_core_path()

@@ -11,7 +11,7 @@ from __future__ import annotations
 ERROR={'failed','validation_failed','error','interrupted'}
 CANDIDATE={'candidate','completed_stale','stale'}
 INCOMPLETE={'needs_repair','incomplete','partial','unknown','undetermined','fail','mismatch',
-            'requires_implementation','wait_host_pull','budget','budget_exhausted',
+            'requires_implementation','requires_qualification','requires_replanning','requires_inquiry','wait_host_pull','budget','budget_exhausted',
             'not_converged','ambiguous','unsolved','constrained','cancelled',
             'limit_constrained','contact_unresolved','invalid_evidence'}
 PENDING={'ready','queued','running','starting','compiling','rendering',

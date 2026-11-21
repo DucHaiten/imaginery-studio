@@ -327,7 +327,7 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
                        depth_samples=256, min_improvement=1e-6, cancel=None,
                        displacement_directions=None,max_total_displacement_m=None,
                        displacement_origin=None,minimum_offset_m=None,offset_smoothing=0.,
-                       preserve_reference_orientation=False):
+                       preserve_reference_orientation=False,prevent_self_intersection=False):
     """Joint sparse deformation against all training views; held-out views never fit.
 
     Landmark anchors are vertex IDs or triangle+barycentric coordinates. Boundary
@@ -365,6 +365,13 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
     regularizer=sparse.kron(lap,sparse.eye(3),format='csr')*(float(rigidity)/scale)
     prior=sparse.eye(len(base)*3,format='csr')*(float(prior_weight)/scale)
     history=[];rejected_steps=0
+    if prevent_self_intersection:
+        from .reconstruction_surface import nonadjacent_intersections
+        collision_clearance=float(max(float(np.ptp(base,axis=0).max()),1e-6)*float(np.finfo(np.float32).eps)*8)
+        def surface_collisions(positions):
+            return nonadjacent_intersections(np.asarray(positions,np.float32),faces,clearance_m=collision_clearance)
+        if len(surface_collisions(base)):
+            raise ValueError('Nonintersecting reference fit requires an initially nonintersecting mesh')
     def constraints(positions):
         rr=[];cc=[];vv=[];targets=[];labels=[]
         def add(anchor_ids,anchor_weights,row,rhs,weight,label):
@@ -428,7 +435,8 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
                         add(faces[fid],rendered['barycentric'][y,x],transform[2,:3],observed[y,x]-transform[2,3],weight,view['id']+':depth')
         a=sparse.coo_matrix((vv,(rr,cc)),shape=(len(targets),len(base)*3)).tocsr()
         return a,np.asarray(targets),labels
-    for iteration in range(int(iterations)):
+    iteration=0;topology_locked=np.zeros(len(base),bool);topology_restarts=0
+    while iteration<int(iterations):
         if cancel and cancel():raise InterruptedError('Reference fitting cancelled')
         a,target,labels=constraints(current)
         if not len(target):raise ValueError('No visible fitting constraints remain')
@@ -442,6 +450,7 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
         variables=len(base)*3 if basis is None else len(base)
         free=np.ones(variables,dtype=bool)
         if len(protected):free[(protected[:,None]*3+np.arange(3)).ravel() if basis is None else protected]=False
+        if basis is not None:free[topology_locked]=False
         delta=np.zeros(variables)
         if free.any():
             reduced=(system if basis is None else system@basis)[:,free]
@@ -462,6 +471,7 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
             total=current-origin+delta
             total*=np.minimum(1,max_total_displacement_m/np.maximum(np.linalg.norm(total,axis=1),1e-12))[:,None]
             delta=origin+total-current
+        delta[topology_locked]=0
         max_move=float(np.linalg.norm(delta,axis=1).max())
         if max_step_m is not None and max_move>max_step_m:delta*=float(max_step_m)/max_move
         old_error=float(np.mean((a@current.ravel()-target)**2));old_normal=np.cross(current[faces[:,1]]-current[faces[:,0]],current[faces[:,2]]-current[faces[:,0]])
@@ -469,23 +479,45 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
         # smallest global step. Dampen only incident vertices of an inversion,
         # then retain the global descent check for the coupled objective.
         damped=np.zeros(len(base),bool)
-        for _ in range(0 if preserve_reference_orientation else 14):
+        collision_damped=np.zeros(len(base),bool)
+        for _ in range(24 if prevent_self_intersection else 0 if preserve_reference_orientation else 14):
             candidate=current+delta;candidate_normal=np.cross(candidate[faces[:,1]]-candidate[faces[:,0]],candidate[faces[:,2]]-candidate[faces[:,0]])
             bad=np.einsum('ij,ij->i',candidate_normal,old_normal)<=0
-            if not bad.any():break
-            affected=np.unique(faces[bad]);delta[affected]*=.5;damped[affected]=True
+            affected=np.unique(faces[bad])
+            if prevent_self_intersection:
+                collisions=surface_collisions(candidate)
+                if len(collisions):
+                    collided=np.unique(faces[collisions.ravel()]);collision_damped[collided]=True
+                    affected=np.union1d(affected,collided)
+            if not len(affected):break
+            delta[affected]*=.5;damped[affected]=True
         alpha=1.;accepted=False
         for _ in range(12):
             candidate=current+delta*alpha;new_normal=np.cross(candidate[faces[:,1]]-candidate[faces[:,0]],candidate[faces[:,2]]-candidate[faces[:,0]])
             safe=np.all(np.einsum('ij,ij->i',new_normal,old_normal)>0)
             if preserve_reference_orientation:safe&=np.all(np.einsum('ij,ij->i',new_normal,reference_normal)>np.einsum('ij,ij->i',reference_normal,reference_normal)*.02)
+            if safe and prevent_self_intersection:safe=not len(surface_collisions(candidate))
             error=float(np.mean((a@candidate.ravel()-target)**2))
             if safe and error<=old_error+1e-12:accepted=True;break
             alpha*=.5;rejected_steps+=1
+        if preserve_reference_orientation and basis is not None and (not accepted or alpha<.01) and topology_restarts<32:
+            full=current+delta;full_normal=np.cross(full[faces[:,1]]-full[faces[:,0]],full[faces[:,2]]-full[faces[:,0]])
+            bad=np.einsum('ij,ij->i',full_normal,reference_normal)<=np.einsum('ij,ij->i',reference_normal,reference_normal)*.02
+            affected=np.unique(faces[bad]);new=affected[~topology_locked[affected]&free[affected]]
+            if len(new):
+                # Retain an anatomical feature at its current feasible offset,
+                # then solve the coupled field again. Multiplying isolated
+                # deltas would introduce a crease; shrinking every vertex to
+                # this feature's step would stall unrelated hair and shoulders.
+                topology_locked[new]=True;topology_restarts+=1
+                continue
         if not accepted:break
         current=candidate;history.append({'iteration':iteration+1,'weighted_rms_before':math.sqrt(old_error),'weighted_rms_after':math.sqrt(error),
             'accepted_step':alpha,'max_vertex_step_m':float(np.linalg.norm(delta*alpha,axis=1).max()),'equations':len(target),
-            'lsqr_iterations':solver_iterations,'locally_damped_vertices':int(damped.sum()),'views':sorted({x.split(':')[0] for x in labels})})
+            'lsqr_iterations':solver_iterations,'locally_damped_vertices':int(damped.sum()),
+            'collision_damped_vertices':int(collision_damped.sum()),
+            'topology_active_vertices':int(topology_locked.sum()),'views':sorted({x.split(':')[0] for x in labels})})
+        iteration+=1
         if old_error-error<min_improvement or np.linalg.norm(delta*alpha)<scale*1e-8:break
     return {'vertices':current,'faces':faces,'history':history,'elapsed_seconds':time.perf_counter()-start,
             'training_views':[v['id'] for v in active],'heldout_views':[v['id'] for v in views if v.get('role')=='heldout'],
@@ -494,4 +526,9 @@ def fit_mesh_multiview(vertices, faces, views, *, iterations=12, rigidity=1., pr
             'max_total_displacement_m':max_total_displacement_m,
             'minimum_offset_m':minimum_offset_m,'offset_smoothing':float(offset_smoothing),
             'preserve_reference_orientation':bool(preserve_reference_orientation),
+            'prevent_self_intersection':bool(prevent_self_intersection),
+            'nonadjacent_intersections':0 if prevent_self_intersection else None,
+            'collision_coordinate_precision':'float32_output' if prevent_self_intersection else None,
+            'collision_clearance_m':collision_clearance if prevent_self_intersection else None,
+            'topology_active_vertices':int(topology_locked.sum()),'topology_active_set_restarts':topology_restarts,
             'method':'joint sparse projective constraints with Laplacian displacement and positive-orientation line search'}

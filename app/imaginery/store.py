@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy, hashlib, json, math, os, shutil, threading, time, uuid
 from pathlib import Path
 from .file_lock import exclusive_file_lock
-from .file_io import atomic_output
+from .file_io import atomic_output, read_text
 
 SCHEMA_VERSION = 1
 EXPORT_DEFAULTS={'image_width':3840,'image_height':2160,'image_spp':256,
@@ -119,11 +119,11 @@ class ProjectStore:
     def open(cls, project_dir):
         p=Path(project_dir)
         if p.is_file():p=p.parent
-        source=json.loads((p/'project.json').read_text(encoding='utf-8'))
+        source=json.loads(read_text(p/'project.json'))
         obj=cls(p,source)
         hist=p/'history'/'undo.json'
         if hist.exists():
-            data=json.loads(hist.read_text(encoding='utf-8'));obj.history=data.get('undo',[]);obj.redo_stack=data.get('redo',[])
+            data=json.loads(read_text(hist));obj.history=data.get('undo',[]);obj.redo_stack=data.get('redo',[])
         # Only complete checksummed journal records can recover committed state.
         journal=p/'history'/'journal.ndjson'
         if journal.exists():
@@ -206,7 +206,7 @@ class ProjectStore:
         """Observe source commits from another CLI/MCP/UI process."""
         path=self.project_dir/'project.json'
         if path.exists():
-            data=json.loads(path.read_text(encoding='utf-8'))
+            data=json.loads(read_text(path))
             if data.get('revision',0)>self.source['revision']:
                 reopened=type(self).open(self.project_dir)
                 self.source=reopened.source;self.history=reopened.history;self.redo_stack=reopened.redo_stack

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
+from functools import lru_cache
 import os
 from os import path as _path
 from pathlib import Path
@@ -32,6 +33,78 @@ def _retry_windows_sharing(operation, *, timeout=2.0):
 def replace_file(source, target, *, timeout=2.0):
     """Replace the target atomically or raise with its prior bytes intact."""
     return _retry_windows_sharing(lambda: os.replace(source, target), timeout=timeout)
+
+
+@lru_cache(maxsize=1)
+def _windows_file_api():
+    import ctypes
+    from ctypes import wintypes
+
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+        ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    kernel.CreateFileW.restype = wintypes.HANDLE
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    kernel.CloseHandle.restype = wintypes.BOOL
+    return kernel
+
+
+def _windows_read_descriptor(path):
+    import ctypes
+    import msvcrt
+
+    kernel = _windows_file_api()
+    filename = os.fsdecode(os.path.abspath(os.fspath(path)))
+    if not filename.startswith('\\\\?\\'):
+        filename = ('\\\\?\\UNC\\' + filename[2:] if filename.startswith('\\\\')
+                    else '\\\\?\\' + filename)
+    # CRT open() does not include FILE_SHARE_DELETE. A continuously polling
+    # reader can therefore starve atomic replacement, and opening a new CRT
+    # reader can itself fail while a rename holds DELETE access. Declare the
+    # read/write/delete sharing required by immutable snapshot publication.
+    handle = kernel.CreateFileW(filename, 0x80000000, 1 | 2 | 4, None, 3, 0x80, None)
+    if handle == ctypes.c_void_p(-1).value:
+        error = ctypes.WinError(ctypes.get_last_error())
+        error.filename = os.fspath(path)
+        raise error
+    try:
+        # open_osfhandle transfers ownership to the descriptor. Its final file
+        # object closes both descriptor and native handle on every exit path.
+        return msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+    except BaseException:
+        kernel.CloseHandle(handle)
+        raise
+
+
+def open_shared(path, mode='rb', *, encoding=None, errors=None, newline=None):
+    """Open a live publication for reading without preventing atomic replace.
+
+    An open reader retains its original complete file while subsequent opens
+    see the newest publication. Callers must publish through atomic_output;
+    sharing cannot make an unrelated in-place writer atomic.
+    """
+    if mode not in {'r', 'rt', 'rb'}:
+        raise ValueError('Shared snapshot access is read-only')
+    if os.name != 'nt':
+        return open(path, mode, encoding=encoding, errors=errors, newline=newline)
+    descriptor = _retry_windows_sharing(lambda: _windows_read_descriptor(path))
+    try:
+        return os.fdopen(descriptor, mode, encoding=encoding, errors=errors, newline=newline)
+    except BaseException:
+        os.close(descriptor)
+        raise
+
+
+def read_bytes(path):
+    """Read exactly one published byte snapshot with Windows delete sharing."""
+    with open_shared(path, 'rb') as stream:
+        return stream.read()
+
+
+def read_text(path, *, encoding='utf-8', errors=None):
+    """Decode one live text publication while allowing concurrent replacement."""
+    with open_shared(path, 'r', encoding=encoding, errors=errors) as stream:
+        return stream.read()
 
 
 @contextmanager

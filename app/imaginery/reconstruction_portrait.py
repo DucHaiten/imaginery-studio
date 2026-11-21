@@ -194,11 +194,20 @@ def _visible_landmarks(vertices,faces,anchors,observed,camera,weights,contour):
     mesh=trimesh.Trimesh(vertices=vertices,faces=faces,process=False);normals=np.asarray(mesh.vertex_normals)
     direction=-np.asarray(camera['world_to_camera'])[2,:3]
     facing=normals[anchors]@direction
+    projected,depth=project_points(vertices[anchors],camera)
+    rendered=rasterize_mesh(vertices,faces,camera);mask=rendered['mask']
+    distance,nearest=ndimage.distance_transform_edt(~mask,return_indices=True)
+    x,y=np.rint(projected).astype(int).T
+    inside=(x>=0)&(x<camera['width'])&(y>=0)&(y<camera['height'])&(depth>camera['near_m'])
+    x=np.clip(x,0,camera['width']-1);y=np.clip(y,0,camera['height']-1)
+    visible_depth=rendered['depth'][nearest[0,y,x],nearest[1,y,x]]
+    tolerance=np.maximum(.0015,2.2*(depth if camera['projection']=='perspective' else 1)/camera['fx'])
+    visible=inside&(distance[y,x]<=1.5)&(depth<=visible_depth+tolerance)
     records=[]
     # Side-view far-side points are predictions through an occluder. They must
     # not become measured surface constraints simply because the model emits 478.
     for index,(anchor,xy,confidence,normal_dot) in enumerate(zip(anchors,observed,weights,facing)):
-        if anchor<0 or normal_dot<-.05:continue
+        if anchor<0 or normal_dot<-.05 or not visible[index]:continue
         weight=float(confidence)*(.35 if contour[index] else 1.)
         records.append({'id':'face_'+str(index),'vertex':int(anchor),'xy':xy[:2].tolist(),'weight':weight,
                         'producer':'MediaPipe Face Landmarker','observation':'automatic_2d_estimate'})
@@ -297,7 +306,7 @@ def _semantic_hull_parts(hull,views,categories,face_height,chin_z,locked_skin_ve
     if len(locked_skin_vertices):semantic[np.isin(f,np.asarray(locked_skin_vertices,int)).any(axis=1)]=3
     for label,name in ((1,'hair'),(4,'clothing'),(5,'accessories'),(-1,'skin_envelope')):
         selected=~np.isin(semantic,[1,4,5]) if label==-1 else semantic==label
-        if selected.sum()<4:continue
+        if not selected.any():continue
         used=np.unique(f[selected]);remap=np.full(len(v),-1,int);remap[used]=np.arange(len(used))
         parts[name]={'vertices':v[used],'faces':remap[f[selected]],'normals':np.asarray(mesh.vertex_normals)[used],
                      'original_vertices':used,'observed_triangles':int(np.count_nonzero(observed&selected)),
@@ -324,7 +333,7 @@ def _visible_skin_support(vertices,faces,views,categories):
     return np.flatnonzero(protected)
 
 
-def _anatomical_envelope_protection(vertices,faces):
+def _anatomical_envelope_protection(vertices,faces,landmark_vertices=()):
     """Keep cavities, open rims and sharp anatomical features out of an outer coat.
 
     MakeHuman's body includes the inside of the mouth and eye sockets. They are
@@ -361,10 +370,26 @@ def _anatomical_envelope_protection(vertices,faces):
     if len(sharp):features[np.unique(faces[sharp.ravel()])]=True
     if len(boundary):features[np.unique(boundary)]=True
     for _ in range(2):features[np.unique(faces[features[faces].any(1)])]=True
-    protected=(~outer)|features
+    cavities=np.zeros(len(vertices),bool)
+    anchors=np.asarray(landmark_vertices,int)
+    if len(anchors)>=468:
+        # Open sockets are externally visible until the separate eyeballs are
+        # installed. Use their semantic anatomical controls to keep orbital
+        # walls fixed as well; visibility alone cannot classify these bowls.
+        for ids in ([33,133,159,145],[263,362,386,374]):
+            rim=vertices[anchors[ids]];radius=float(np.linalg.norm(rim[0]-rim[1])*.53)
+            eye=rim.mean(0);eye[1]+=radius*.78
+            cavities|=np.linalg.norm(vertices-eye,axis=1)<=radius*1.8
+        mouth=vertices[anchors[[13,14,78,308]]];centre=mouth.mean(0)
+        mouth_width=float(np.linalg.norm(mouth[2]-mouth[3]))
+        face_height=abs(float(vertices[anchors[10],2]-vertices[anchors[152],2]))
+        relative=vertices-centre
+        cavities|=(np.abs(relative[:,0])<mouth_width*.6)&(np.abs(relative[:,2])<mouth_width*.5)&(relative[:,1]>=0)&(relative[:,1]<face_height*.65)
+    protected=(~outer)|features|cavities
     return np.flatnonzero(protected),{'method':'capped anatomical exterior visibility and protected anatomical creases',
         'exterior_directions':len(directions),'internal_or_unresolved_vertices':int((~outer).sum()),
         'crease_or_open_rim_vertices':int(features.sum()),'protected_vertices':int(protected.sum()),
+        'semantic_orbital_or_oral_vertices':int(cavities.sum()),
         'temporary_caps_delivered':False}
 
 
@@ -452,6 +477,55 @@ def _anatomical_face_on_envelope(hull,vertices,faces,views):
                         'warped_envelope_vertices':int(selected.sum()),'retained_facial_triangles':int(keep.sum())}
 
 
+def _refine_outer_surface(vertices,faces,protected_vertices,face_height,*,relax_surface=True):
+    """Resolve coarse scalp/garment facets while retaining every facial control.
+
+    Every selected edge is split in all incident triangles, so adaptive
+    subdivision introduces neither cracks nor independent part boundaries.
+    Original vertex indices remain stable for semantic facial correspondence.
+    """
+    from .reconstruction import laplacian_matrix
+    vertices=np.asarray(vertices,float).copy();faces=np.asarray(faces,int).copy()
+    original_count=len(vertices);protected=np.zeros(len(vertices),bool);protected[np.asarray(protected_vertices,int)]=True
+    limit=float(face_height)*.06;rounds=0
+    for _ in range(3):
+        edges=np.sort(np.stack([faces[:,[0,1]],faces[:,[1,2]],faces[:,[2,0]]],axis=1).reshape(-1,2),axis=1)
+        unique,inverse=np.unique(edges,axis=0,return_inverse=True)
+        split=np.linalg.norm(vertices[unique[:,0]]-vertices[unique[:,1]],axis=1)>limit
+        if not split.any():break
+        selected=unique[split];midpoints=np.full(len(unique),-1,int);midpoints[split]=np.arange(len(selected))+len(vertices)
+        vertices=np.vstack([vertices,vertices[selected].mean(1)])
+        protected=np.r_[protected,protected[selected].any(1)]
+        mids=midpoints[inverse].reshape(-1,3);new_faces=[]
+        for face,mid in zip(faces,mids):
+            count=int(np.count_nonzero(mid>=0));a,b,c=map(int,face);m0,m1,m2=map(int,mid)
+            if count==0:new_faces.append([a,b,c])
+            elif count==3:new_faces.extend([[a,m0,m2],[m0,b,m1],[m2,m1,c],[m0,m1,m2]])
+            elif count==1:
+                k=int(np.flatnonzero(mid>=0)[0]);a,b,c=map(int,np.roll(face,-k));m=int(mid[k])
+                new_faces.extend([[a,m,c],[m,b,c]])
+            else:
+                missing=int(np.flatnonzero(mid<0)[0]);k=(missing+1)%3
+                a,b,c=map(int,np.roll(face,-k));m0,m1,_=map(int,np.roll(mid,-k))
+                new_faces.extend([[b,m1,m0],[a,m0,c],[m0,m1,c]])
+        faces=np.asarray(new_faces,int);rounds+=1
+    before=vertices.copy();lap=laplacian_matrix(vertices,faces)
+    for amount in ((.3,-.31,.3,-.31) if relax_surface else ()):
+        delta=-amount*(lap@vertices);delta[protected]=0
+        normal=np.cross(vertices[faces[:,1]]-vertices[faces[:,0]],vertices[faces[:,2]]-vertices[faces[:,0]])
+        step=1.
+        for _ in range(12):
+            candidate=vertices+delta*step
+            changed=np.cross(candidate[faces[:,1]]-candidate[faces[:,0]],candidate[faces[:,2]]-candidate[faces[:,0]])
+            if np.all(np.einsum('ij,ij->i',normal,changed)>0):vertices=candidate;break
+            step*=.5
+    return vertices,faces,{'method':'conforming adaptive subdivision and protected Taubin surface relaxation',
+        'original_vertices':original_count,'vertices':len(vertices),'triangles':len(faces),'subdivision_rounds':rounds,
+        'target_edge_m':limit,'max_relaxation_m':float(np.linalg.norm(vertices-before,axis=1).max()),
+        'relax_surface':bool(relax_surface),
+        'original_semantic_vertex_indices_preserved':True,'protected_vertices':int(protected.sum())}
+
+
 def _merge_portrait_payload(payload,source,args):
     from .reference import _replace_or_add
     proposal=_replace_or_add(source,payload['entity'],args)
@@ -478,7 +552,7 @@ def reconstruct_portrait(args,source,root,*,detections=None):
         input_identity.append(item)
     identity={'images':input_identity,
               'options':{k:v for k,v in args.items() if k not in {'replace','cancel_path','images'}},
-              'implementation':{name:_sha(Path(__file__).with_name(name)) for name in ('reconstruction_portrait.py','reconstruction_appearance.py','reconstruction.py','reconstruction_images.py','reference.py')},'model_package':digest(manifest)}
+              'implementation':{name:_sha(Path(__file__).with_name(name)) for name in ('reconstruction_portrait.py','reconstruction_appearance.py','reconstruction_surface.py','reconstruction.py','reconstruction_images.py','reference.py')},'model_package':digest(manifest)}
     folder=root/'history'/'portrait'/digest(identity);cache=folder/'reconstruction.json'
     if cache.is_file():
         payload=json.loads(cache.read_text())
@@ -519,6 +593,14 @@ def reconstruct_portrait(args,source,root,*,detections=None):
                 view['detected_face_landmarks']=_persist_array(detected,root,image_id+'-detected-landmarks')
         elif detected is not None:
             receipt=fit_portrait_camera(vertices[anchors],detected[:468],image.width,image.height,view_role=record.get('view_role'))
+            initialization=receipt;registration=[]
+            for _ in range(2):
+                visible_points=_visible_landmarks(vertices,faces,anchors,detected[:468],receipt['camera'],anatomy['landmark_weights'],anatomy['contour'])
+                if len(visible_points)<6:break
+                receipt=fit_portrait_camera(vertices[[p['vertex'] for p in visible_points]],np.asarray([p['xy'] for p in visible_points]),
+                    image.width,image.height,initial=receipt['camera'])
+                registration.append({'visible_landmarks':len(visible_points),'rms_px':receipt['rms_px']})
+            receipt['initial_all_landmark_rms_px']=initialization['rms_px'];receipt['visibility_registration']=registration
             view['camera']=receipt['camera'];view['landmarks']=_visible_landmarks(vertices,faces,anchors,detected[:468],view['camera'],anatomy['landmark_weights'],anatomy['contour'])
             view['detected_face_landmarks']=_persist_array(detected,root,image_id+'-detected-landmarks');view['camera_estimation']=receipt
         elif record.get('view_role'):
@@ -540,7 +622,8 @@ def reconstruct_portrait(args,source,root,*,detections=None):
     fitting_views=[{**{k:v for k,v in view.items() if k!='depth'},'silhouette_mode':'containment','silhouette_weight':.2} for view in views]
     fit=fit_mesh_multiview(vertices,faces,fitting_views,iterations=int(args.get('fit_iterations',8)),
         rigidity=float(args.get('rigidity',65)),prior_weight=float(args.get('prior_weight',.2)),
-        max_step_m=float(args.get('max_step_m',.012)),robust_px=float(args.get('robust_px',4.)))
+        max_step_m=float(args.get('max_step_m',.012)),robust_px=float(args.get('robust_px',4.)),
+        prevent_self_intersection=True)
     fitted=fit['vertices'];timing['joint_anatomical_fit']=time.perf_counter()-stage;stage=time.perf_counter()
     # Refit camera only from the fitted anatomy. A held-out camera can be
     # registered to its own detections, but its image never alters the mesh.
@@ -563,30 +646,24 @@ def reconstruct_portrait(args,source,root,*,detections=None):
     trimesh.smoothing.filter_taubin(smoothed,lamb=.4,nu=.42,iterations=6)
     hull['smoothing_max_displacement_m']=float(np.linalg.norm(smoothed.vertices-hull['vertices'],axis=1).max())
     hull['vertices']=np.asarray(smoothed.vertices)
-    skin_support=_visible_skin_support(fitted,faces,views,categories)
-    anatomical_protection,protection_receipt=_anatomical_envelope_protection(fitted,faces)
-    support=np.union1d(skin_support,anatomical_protection)
-    continuous,face_envelope_receipt=_continuous_anatomical_envelope(fitted,faces,hull,anchors,anatomy['face_height_m'],protected_vertices=support)
-    # Nearest envelope transfer alone does not preserve the silhouettes: the
-    # anatomical shoulder/garment proportions can remain well inside a measured
-    # outline. Refine the same connected topology against every training outline
-    # jointly, retaining every face correspondence exactly. No held-out view is
-    # present in this solve.
-    envelope_views=[{**{k:v for k,v in view.items() if k not in {'landmarks','depth'}},'silhouette_mode':'outer_boundary'} for view in training]
-    facial_neighborhood=np.flatnonzero(cKDTree(fitted[np.unique(anchors[anchors>=0])]).query(fitted)[0]<=anatomy['face_height_m']*.075)
-    protected_support=np.union1d(facial_neighborhood,support)
-    envelope_fit=fit_mesh_multiview(continuous,faces,envelope_views,iterations=int(args.get('envelope_fit_iterations',12)),
-        rigidity=float(args.get('envelope_rigidity',18)),prior_weight=.05,
-        protected_vertices=protected_support,max_step_m=anatomy['face_height_m']*.15,
-        displacement_directions=np.asarray(anatomical_mesh.vertex_normals),max_total_displacement_m=anatomy['face_height_m']*.4,
-        displacement_origin=fitted,minimum_offset_m=0.,offset_smoothing=8.,preserve_reference_orientation=True,
-        silhouette_samples=512,min_improvement=.000001)
-    continuous=envelope_fit['vertices'];face_envelope_receipt['silhouette_refinement']={k:v for k,v in envelope_fit.items() if k not in {'vertices','faces'}}
-    face_envelope_receipt['observed_skin_support_vertices']=len(skin_support)
-    face_envelope_receipt['anatomical_protection']=protection_receipt
+    # A garment envelope has different topology and curvature from bare-neck
+    # support. Pushing a small set of body-template vertices along their normals
+    # made collar spikes even when every triangle kept its original orientation.
+    # Cut the measured outer surface, insert the intact fitted face, and join the
+    # two actual edge rings. There is one continuous surface and no face backing.
+    from .reconstruction_surface import graft_projected_surface,nonadjacent_intersections
+    continuous,faces,face_envelope_receipt=graft_projected_surface(hull['vertices'],hull['faces'],
+        fitted,faces,anchors,anchor_view['camera'],detail_scale_m=anatomy['face_height_m'],
+        detail_boundary_controls=anchors[anatomy['contour']])
+    protected_support=np.unique(faces[:face_envelope_receipt['retained_detail_triangles']])
+    continuous,faces,surface_receipt=_refine_outer_surface(continuous,faces,protected_support,anatomy['face_height_m'],relax_surface=False)
+    face_envelope_receipt['surface_refinement']=surface_receipt
+    collisions=nonadjacent_intersections(continuous.astype(np.float32),faces)
+    if len(collisions):raise ValueError('Portrait surface joining introduced nonadjacent intersections: '+str(len(collisions)))
+    face_envelope_receipt['nonadjacent_intersections']=0
     parts=_semantic_hull_parts({'vertices':continuous,'faces':faces},views,categories,anatomy['face_height_m'],float(fitted[anchors[152],2]),locked_skin_vertices=anchors)
     parts['anatomy']=parts.pop('skin_envelope')
-    for part in parts.values():part['method']='continuous fitted anatomical bust, visible semantic evidence and joint silhouette envelope'
+    for part in parts.values():part['method']='continuous observed bust envelope with a conforming fitted anatomical face graft'
     timing['semantic_hair_clothing_volume']=time.perf_counter()-stage;stage=time.perf_counter()
     parts={'anatomy':parts.pop('anatomy'),**parts}
     # Eyeballs are independent editable surfaces anchored to template eye joints.

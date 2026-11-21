@@ -189,3 +189,46 @@ def test_semantic_opening_binding_tracks_its_private_wall_after_relocation(studi
         scene=prepare_snapshot(destination.store.snapshot(),destination.store.project_dir)
         assert not CollisionWorld(scene,destination.store.project_dir).sweep_capsule([5.2,-.6,.02],[5.2,.6,.02])['blocked']
     finally:destination.manager.close()
+
+
+def test_task_resume_rechecks_an_empty_library_lookup_after_capture(studio):
+    s,_=studio
+    s.call('entity.add',{'id':'seat','kind':'box','params':{'size':[.4,.4,.1]}})
+    task=s.call('task.create',{'intent':'Read current seat candidates','steps':[
+        {'id':'lookup','operation':'library.query','args':{'need':{'domain':'furniture','roles':['seat']}}}]})
+    empty=s.call('task.run',{'task_id':task['id']})
+    assert empty['status']=='completed' and empty['results']['lookup']['eligible']==[]
+    cached=s.call('task.run',{'task_id':task['id'],'resume':True})
+    assert len(cached['items']['lookup']['attempts'])==1
+    revision=s.store.source['revision']
+    record=s.call('library.capture',{'id':'seat-v1','entity_ids':['seat'],
+        'semantics':{'domain':'furniture','roles':['seat']}})
+    assert s.store.source['revision']==revision
+    refreshed=s.call('task.run',{'task_id':task['id'],'resume':True})
+    assert refreshed['status']=='completed' and refreshed['results']['lookup']['eligible']==['seat-v1']
+    assert refreshed['invalidated_steps']==['lookup'] and len(refreshed['items']['lookup']['attempts'])==2
+    retained=s.store.resolve(record['source_path']);retained.write_bytes(retained.read_bytes()+b' ')
+    rejected=s.call('task.run',{'task_id':task['id'],'resume':True})
+    assert rejected['status']=='needs_repair' and rejected['items']['lookup']['status']=='failed'
+
+
+def test_semantic_need_does_not_ignore_state_rights_or_unknown_contract_fields(studio):
+    s,_=studio
+    s.call('entity.add',{'id':'seat','kind':'box'})
+    s.call('library.capture',{'id':'restricted-seat','entity_ids':['seat'],'semantics':{
+        'domain':'furniture','roles':['seat'],'state':'authored','clock':'static',
+        'rights':{'adapt':True,'commercial':False}}})
+    need={'domain':'furniture','roles':['seat'],'rights':{'commercial':True}}
+    rejected=s.call('library.query',{'need':need})
+    assert rejected['eligible']==[] and rejected['results'][0]['applicability']=='FALSE'
+    assert 'rights' in rejected['results'][0]['incompatible']
+    revision=s.store.source['revision']
+    with pytest.raises(ValueError,match='not applicable'):
+        s.call('library.instantiate',{'id':'restricted-seat','prefix':'copy','need':need})
+    assert s.store.source['revision']==revision
+    unknown=s.call('library.query',{'need':{'domain':'furniture','collision_class':'capsule'}})
+    assert unknown['eligible']==[] and unknown['results'][0]['unknown']==['collision_class']
+    wrong_state=s.call('library.query',{'need':{'domain':'furniture','state':'rigged'}})
+    assert wrong_state['results'][0]['incompatible']==['state']
+    accepted=s.call('library.query',{'need':{'domain':'furniture','rights':{'adapt':True},'clock':'static'}})
+    assert accepted['eligible']==['restricted-seat']

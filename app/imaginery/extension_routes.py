@@ -1,21 +1,31 @@
 """Shared v0.5 service operations; UI, CLI and MCP use the same producers."""
 from __future__ import annotations
 import copy
+import os
 from pathlib import Path
 
 TOOLS={
  'runtime.resources':'Read cross-process CPU/RAM/VRAM reservations, queued admission and measured resident ownership',
+ 'gpu.devices':'Read actual Direct3D12 adapters and distinguish physical devices from software adapters',
+ 'gpu.deform':'Execute all-influence morph and skin deformation, seam-aware normal gather and fenced readback on an explicit Direct3D12 substrate',
  'cps.status':'Read the persisted CPS semantic state, records, gates and current assurance',
  'cps.specs':'Read the exact canonical CPS gate specifications enforced by the kernel',
  'capability.list':'Enumerate installed implementation bodies, domains and actual reuse states',
  'capability.resolve':'Resolve a typed need against compatibility and implementation evidence',
+ 'capability.plan':'Compose actual admitted providers using typed meanings, owned facts and a finite declared cost search',
+ 'capability.revalidate':'Recheck exact provider bytes, owned facts and positive or empty lookup membership before dispatch',
  'factory.build':'Build and execute a reusable Python tool against distinct measured qualification inputs',
  'factory.invoke':'Execute a qualified tool through the ordinary route and record independent reuse',
+ 'factory.synthesize':'Enumerate typed finite program bodies from public examples and seal the candidate before independent validation',
+ 'factory.synthesis_qualify':'Check a sealed synthesized body against its precommitted independent validation split',
+ 'factory.synthesis_invoke':'Invoke an independently qualified synthesized body through the ordinary reusable provider',
  'task.create':'Expand an original goal into an executable dependency plan before provider lookup',
  'task.run':'Execute ready plan steps with durable input/output receipts and oldest-feasible scheduling',
  'task.status':'Read a durable task, required frontier and per-step actual execution evidence',
  'task.cancel':'Cancel a durable task before its next operation',
  'task.retry':'Reopen a failed producer and affected dependent consumers while preserving completed work',
+ 'task.discover':'Expand a supported structured owner goal into required work before provider lookup',
+ 'task.assess_goal':'Rebuild the original required universe and measure the current produced spatial result',
  'reference.configure':'Bind calibrated reference views, target geometry, masks, depth and held-out observations',
  'reference.calibrate':'Fit camera parameters to measured 3D/2D correspondences',
  'reference.fit':'Optimize target geometry jointly against all fit views and retain protected geometry',
@@ -89,6 +99,10 @@ TOOLS={
  'library.list':'Read semantic asset records and actual reuse instances',
  'library.instantiate':'Create an independently editable asset instance with copied dependencies and provenance',
  'library.verify':'Verify immutable semantic asset metadata and retained dependency bytes',
+ 'library.resolve':'Resolve a typed reusable asset and measure any required supported adaptation before instantiation',
+ 'library.adapt':'Create an immutable asset successor using an independently qualified typed adaptation',
+ 'library.migrate':'Migrate an editable instance to an identified asset successor with revision and private-edit checks',
+ 'library.dependencies':'Read exact asset versions and the instances that depend on them',
  'session.mode':'Select authored editing, observer-only camera, or isolated ManualPlay input ownership',
  'session.input':'Apply actual observer or collision-checked player input without changing authored source',
  'session.state':'Read current view/Play owner and camera state',
@@ -101,6 +115,13 @@ TOOLS={
 
 def dispatch(service,name,args):
     store=service.store
+    if name.startswith('gpu.'):
+        from .gpu_deform import execute,probe
+        root=Path(os.environ.get('IMAGINERY_ROOT',Path(__file__).resolve().parents[2]))
+        if name=='gpu.devices':return probe(root)
+        if name=='gpu.deform':
+            import uuid
+            return execute(args,root,output_dir=store.project_dir/'history'/'gpu-deformation'/uuid.uuid4().hex)
     if name=='runtime.resources':
         from .resource_pool import ResourcePool
         return ResourcePool().status()
@@ -115,8 +136,18 @@ def dispatch(service,name,args):
         return gates()
     if name.startswith(('capability.','factory.','task.')):
         from .capabilities import CapabilityRegistry,ToolFactory,TaskDriver
+        if name in {'capability.plan','capability.revalidate','task.discover','task.assess_goal'}:
+            from .capability_planner import CapabilityPlanner,GoalPlanner
+            if name=='capability.plan':return CapabilityPlanner(store).plan(args)
+            if name=='capability.revalidate':return CapabilityPlanner(store).revalidate(args['plan'],args.get('facts'))
+            if name=='task.discover':return GoalPlanner(store).discover(args)
+            return GoalPlanner(store).assess(args['discovery'])
         if name=='capability.list':return CapabilityRegistry(store).list()
         if name=='capability.resolve':return CapabilityRegistry(store).resolve(args.get('need',args))
+        if name in {'factory.synthesize','factory.synthesis_qualify','factory.synthesis_invoke'}:
+            from .synthesis import SynthesisFactory
+            factory=SynthesisFactory(store)
+            return {'factory.synthesize':factory.synthesize,'factory.synthesis_qualify':factory.qualify,'factory.synthesis_invoke':factory.invoke}[name](args)
         if name=='factory.build':return ToolFactory(store).build(args)
         if name=='factory.invoke':
             r=CapabilityRegistry(store).resolve({'operation':args['provider_id']})
