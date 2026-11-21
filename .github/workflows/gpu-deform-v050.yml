@@ -1,0 +1,49 @@
+name: Actual Direct3D12 deformation implementation checks
+on:
+  workflow_dispatch:
+  push:
+    branches: ['upgrade/**', 'verification/**']
+    paths:
+      - 'app/imaginery/gpu_deform*'
+      - 'app/imaginery/shaders/deform.hlsl'
+      - 'tools/build_gpu_deform.py'
+      - 'tests/test_gpu_deform_v050.py'
+      - '.github/workflows/gpu-deform-v050.yml'
+permissions:
+  contents: read
+jobs:
+  native-deformation:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Build actual native worker
+        shell: pwsh
+        run: |
+          python tools/build_gpu_deform.py --root .
+          if ($LASTEXITCODE -ne 0) { throw 'Native compute worker failed to build' }
+      - name: Execute actual HLSL and independent CPU oracles
+        shell: pwsh
+        run: |
+          python -m pip install numpy==2.5.5 pytest==9.0.2
+          if ($LASTEXITCODE -ne 0) { throw 'Test dependencies failed to install' }
+          $env:PYTHONPATH = Join-Path $pwd 'app'
+          $env:IMAGINERY_ROOT = "$pwd"
+          New-Item -ItemType Directory -Force evidence/gpu-deform | Out-Null
+          python -m pytest tests/test_gpu_deform_v050.py -v --tb=short --basetemp=evidence/gpu-deform/work --junitxml=evidence/gpu-deform/native.xml
+          if ($LASTEXITCODE -ne 0) { throw 'Actual native deformation did not satisfy its checks' }
+      - name: Retain actual execution and adapter evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Imaginery-v050-D3D12-deformation-evidence
+          path: |
+            evidence/gpu-deform
+            runtime/bin/imaginery-gpu-deform.exe
+            runtime/bin/imaginery-gpu-deform.json
