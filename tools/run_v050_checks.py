@@ -16,17 +16,19 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root',required=True,type=Path)
     parser.add_argument('--output',required=True,type=Path)
+    parser.add_argument('--source-commit')
     args=parser.parse_args();root=args.root.resolve();out=args.output.resolve()
     if out.exists():raise FileExistsError('Use a new validation directory')
     out.mkdir(parents=True)
     python=root/('runtime/cpython/python.exe' if sys.platform=='win32' else 'runtime/cpython/bin/python3.12')
     env=dict(os.environ,IMAGINERY_ROOT=str(root),PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',
-             QT_QPA_PLATFORM='offscreen',IMAGINERY_RENDER_THREADS='2')
+             QT_QPA_PLATFORM='offscreen',IMAGINERY_RENDER_THREADS='2',HF_HUB_OFFLINE='1',
+             TRANSFORMERS_OFFLINE='1',HF_DATASETS_OFFLINE='1')
     for name in ('PYTHONPATH','PYTHONHOME','VIRTUAL_ENV'):env.pop(name,None)
     if sys.platform.startswith('linux'):
         env['LD_LIBRARY_PATH']=str(root/'runtime/lib')+os.pathsep+str(root/'runtime/cpython/lib')
     report={'status':'running','version':'0.5.0','started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            'checks':[],'gpu_hardware_revalidated':False}
+            'checks':[],'gpu_hardware_revalidated':False,'source_commit':args.source_commit}
     started=time.monotonic()
     def execute(command,label,extra=None,timeout=2400):
         current=dict(env,**(extra or {}))
@@ -46,8 +48,9 @@ def main():
                'finally:\n    from imaginery.renderer import release_native_resources\n    release_native_resources()\n'
                'raise SystemExit(result)')
     try:
-        from package_v050 import verify_runtime
+        from package_v050 import verify_runtime, qualification_identity
         report['runtime_before']=verify_runtime(root)
+        report['identity_before']=qualification_identity(root)
         execute([python,'-I','-B','-X','utf8',root/'tools/verify_runtime_v050.py','--root',root,'--output',out/'native-model-media'],
                 'native-model-media',timeout=600)
         targeted=['test_temporal.py','test_motion_guides.py','test_video_r2.py','test_opaque_directional.py']
@@ -61,6 +64,9 @@ def main():
         execute([python,'-I','-B','-X','utf8','-c',bootstrap,root,root/'tests','-q',
                  '--junitxml='+str(out/'all-tests.xml')],'all-tests',{'DRJIT_CACHE_DIR':str(out/'all-tests-kernel-cache')},timeout=3600)
         report['runtime_after']=verify_runtime(root)
+        report['identity_after']=qualification_identity(root)
+        if report['identity_after'] != report['identity_before']:
+            raise RuntimeError('Application inputs changed while qualification was running')
         report['status']='passed'
     except Exception as error:
         report['status']='failed';report['error']=str(error);raise

@@ -273,7 +273,11 @@ def build(output):
         raise RuntimeError('This builder targets CPython 3.12 Linux; Windows uses build_windows.py')
     output=Path(output).resolve();output.mkdir(parents=True,exist_ok=True)
     selected,dependency_audit=distributions()
-    packages=output/'python';packages.mkdir(exist_ok=True)
+    packages=output/'python'
+    if any(Path(dist.locate_file('')).resolve()==packages.resolve() for dist in selected):
+        raise RuntimeError('Build the runtime using an independent environment, not the output being replaced')
+    if packages.exists():shutil.rmtree(packages)
+    packages.mkdir(exist_ok=True)
     print('Copying '+str(len(selected))+' exact Python distributions',flush=True)
     records=[copy_distribution(dist,packages) for dist in selected]
     # Never retain environment injection files from a previous local build.

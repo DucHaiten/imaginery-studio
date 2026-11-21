@@ -24,6 +24,15 @@ from urllib.request import Request, urlopen
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+ICU_SYSTEM_ALIASES = {'icudt.dll', 'icuin.dll', 'icuio.dll', 'icutest.dll', 'icutu.dll', 'icuuc.dll'}
+
+
+def retained_cairo_dll(name):
+    # Qt6Core uses the Windows ICU ABI (ucnv_open, not ucnv_open_75).
+    # Conda's unversioned aliases contain the versioned ICU75 exports and would
+    # shadow the OS DLL through AddDllDirectory. Conda consumers import the
+    # versioned names directly, so retain those binaries and omit the aliases.
+    return name.lower().endswith('.dll') and name.lower() not in ICU_SYSTEM_ALIASES
 
 
 def sha(path):
@@ -104,16 +113,30 @@ def install_python(root, cache, receipts, log):
         source = json.loads((ROOT/'tools/windows_runtime_v050_sources.json').read_text())['pybullet']
         archive = download(source, cache/'sources')
         wheel_dir = cache/'bullet-wheel'; wheel_dir.mkdir(exist_ok=True)
-        command([sys.executable, '-m', 'pip', 'wheel', '--no-deps', '--no-build-isolation', '--wheel-dir', wheel_dir, archive], log)
+        build_basis = {'source_sha256':source['sha256'], 'python':sys.version,
+                       'compiler_toolset':os.environ.get('VCToolsVersion'),
+                       'build_packages':{name:metadata.version(name) for name in ('setuptools','wheel','Cython','numpy')}}
+        cached_receipt = wheel_dir/'BULLET_WINDOWS_WHEEL.json'
         built = list(wheel_dir.glob('pybullet-3.2.7-cp312-cp312-win_amd64.whl'))
+        retained = json.loads(cached_receipt.read_text()) if cached_receipt.is_file() else {}
+        reuse = (len(built) == 1 and retained.get('build_basis') == build_basis and
+                 retained.get('sha256') == sha(built[0]) and retained.get('bytes') == built[0].stat().st_size)
+        if not reuse:
+            for path in built:
+                path.unlink()
+            command([sys.executable, '-m', 'pip', 'wheel', '--no-cache-dir', '--no-deps', '--no-build-isolation', '--wheel-dir', wheel_dir, archive], log)
+            built = list(wheel_dir.glob('pybullet-3.2.7-cp312-cp312-win_amd64.whl'))
         if len(built) != 1:
             raise RuntimeError('Bullet build did not produce the required CPython3.12 x64 wheel')
+        cached_receipt.write_text(json.dumps({'build_basis':build_basis, 'sha256':sha(built[0]),
+                                             'bytes':built[0].stat().st_size}, indent=2))
         command([sys.executable, '-m', 'pip', 'install', '--no-deps', '--no-compile', '--upgrade', '--target', target,
                  '--report', receipts/'bullet-install.json', built[0]], log)
         source_dir = root/'runtime/sources/native-python'; source_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy2(archive, source_dir/archive.name)
         (source_dir/'BULLET_WINDOWS_BUILD.json').write_text(json.dumps({'source':source, 'compiler':'MSVC x64',
-            'python':sys.version, 'wheel':built[0].name, 'wheel_sha256':sha(built[0]), 'bytes':built[0].stat().st_size}, indent=2))
+            'python':sys.version, 'wheel':built[0].name, 'wheel_sha256':sha(built[0]), 'bytes':built[0].stat().st_size,
+            'build_basis':build_basis, 'verified_cached_wheel_reused':reuse}, indent=2))
         shutil.copy2(log, source_dir/'build.log')
     actual = {normalized(dist.metadata['Name']):dist for dist in metadata.distributions(path=[str(target)])}
     from packaging.requirements import Requirement
@@ -158,7 +181,12 @@ def extract_conda(archive):
 
 def install_native_tools(root, cache, receipts):
     sources = json.loads((ROOT/'tools/windows_runtime_v050_sources.json').read_text())
-    extracted = []
+    extracted, omitted = [], []
+    cairo_bin = root/'runtime/cairo/bin'
+    if cairo_bin.is_dir():
+        for path in cairo_bin.iterdir():
+            if path.name.lower() in ICU_SYSTEM_ALIASES:
+                path.unlink()
     for package in sources['cairo']['packages']:
         archive = download(package, cache/'cairo')
         for relative,data in extract_conda(archive):
@@ -167,6 +195,10 @@ def install_native_tools(root, cache, receipts):
                 raise ValueError('Native archive path escapes its package')
             target = None
             if relative.startswith('Library/bin/') and path.suffix.lower() == '.dll':
+                if not retained_cairo_dll(path.name):
+                    omitted.append({'path':relative, 'package':package['name'],
+                                    'reason':'versioned ICU alias would shadow the Windows ICU ABI used by Qt'})
+                    continue
                 target = root/'runtime/cairo/bin'/path.name
             elif relative.startswith('info/'):
                 target = root/'runtime/licenses/cairo'/package['name']/relative
@@ -191,6 +223,7 @@ def install_native_tools(root, cache, receipts):
         raise RuntimeError('FFmpeg source archive did not contain ffprobe')
     (receipts/'native-sources.json').write_text(json.dumps(sources, indent=2))
     (receipts/'cairo-files.json').write_text(json.dumps(extracted, indent=2))
+    (receipts/'cairo-omitted-aliases.json').write_text(json.dumps(omitted, indent=2))
 
 
 def assemble(root, cache, commit):

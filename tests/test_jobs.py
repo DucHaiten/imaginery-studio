@@ -46,7 +46,7 @@ def test_stdout_eof_reaps_delayed_exit_and_retains_diagnostics(tmp_path,monkeypa
     import imaginery.snapshot
     monkeypatch.setattr(imaginery.snapshot,'prepare_snapshot',lambda source,*args,**kwargs:copy.deepcopy(source))
     manager=RenderManager();children=[];poll_at_reap=[];release=tmp_path/'allow-worker-exit'
-    def worker():
+    def worker(resource_lease=None):
         end='os._exit(7)' if exit_code==7 else 'os.kill(os.getpid(),signal.SIGTERM)'
         code="import os,sys,time,signal\nsys.stdin.readline()\nprint('retained diagnostic before stdout EOF',flush=True)\nos.close(1)\nos.close(2)\ndeadline=time.monotonic()+5\nwhile not os.path.exists(sys.argv[1]) and time.monotonic()<deadline:time.sleep(.005)\n"+end
         child=subprocess.Popen([sys.executable,'-I','-u','-c',code,str(release)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',bufsize=1)

@@ -130,7 +130,9 @@ def compare_native_sequences(work_dir, resumed, uninterrupted, source, backend='
                       meta.get('frame_time') == index / fps)
                 derived_fields = ('source_hash', 'compiled_revision', 'compiler', 'compiler_hash',
                                   'compiler_identity', 'geometry_diagnostics',
-                                  'geometry_requirements_status', 'geometry_requirements_report')
+                                  'geometry_requirements_status', 'geometry_requirements_report',
+                                  'actor_geometry_results', 'geometry_operation_results',
+                                  'geometry_sampling_resolutions')
                 check(prefix + '.source', {k: v for k, v in snapshot.items() if k not in
                       derived_fields} == expected_snapshot)
                 check(prefix + '.compiled_source', snapshot.get('source_hash') == digest(source) and
@@ -148,6 +150,9 @@ def compare_native_sequences(work_dir, resumed, uninterrupted, source, backend='
                 check(prefix + '.geometry_checks', snapshot.get('geometry_diagnostics') == [] and
                       snapshot.get('geometry_requirements_status') == 'not_requested' and
                       snapshot.get('geometry_requirements_report') == {'status': 'not_requested', 'checks': []})
+                check(prefix + '.v050_native_compilation', snapshot.get('actor_geometry_results') == [] and
+                      snapshot.get('geometry_operation_results') == [] and
+                      snapshot.get('geometry_sampling_resolutions') == [])
                 check(prefix + '.metadata', meta.get('status') == 'completed' and meta.get('finite') is True and
                       meta.get('source_id') == source['id'] and meta.get('revision') == source['revision'] and
                       meta.get('dimensions') == [width, height] and meta.get('width') == width and meta.get('height') == height and

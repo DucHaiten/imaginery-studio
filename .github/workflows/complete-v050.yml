@@ -85,6 +85,40 @@ jobs:
         with:
           path: build/runtime-base
           key: windows-runtime-v0.2.0-7b748b1a653c41fc7c723fde4602f3a6eecd279d-r2-v1
+      - name: Restore the exact released asset library
+        id: asset-library
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            build/runtime-base/assets/library
+            build/runtime-base/LIBRARY_RESTORE_RECORD.json
+          key: windows-library-v0.2.0-7b748b1a653c41fc7c723fde4602f3a6eecd279d-v050-v1
+      - name: Recover the released library when its cache is absent
+        if: steps.asset-library.outputs.cache-hit != 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force build/library-download | Out-Null
+          gh release download v0.2.0 --repo $env:GITHUB_REPOSITORY --pattern 'Imaginery_Studio_v0.2.0_Windows_x64.zip*' --dir build/library-download
+          if ($LASTEXITCODE -ne 0) { throw 'Released library archive download failed' }
+          python tools/prepare_windows_update_base.py --library-only --archive build/library-download/Imaginery_Studio_v0.2.0_Windows_x64.zip --destination build/runtime-base --delete-parts-after-extract
+          if ($LASTEXITCODE -ne 0) { throw 'Released library byte verification failed' }
+      - name: Retain the exact released asset library
+        if: steps.asset-library.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            build/runtime-base/assets/library
+            build/runtime-base/LIBRARY_RESTORE_RECORD.json
+          key: windows-library-v0.2.0-7b748b1a653c41fc7c723fde4602f3a6eecd279d-v050-v1
+      - name: Retain exact released portrait source for offline recovery
+        uses: actions/upload-artifact@v4
+        with:
+          name: Imaginery-v050-offline-source-recovery
+          path: build/runtime-base/assets/library/models/lee_perry_smith_original/
+          if-no-files-found: error
+          retention-days: 30
       - name: Copy the baseline and install pinned build tools
         shell: pwsh
         run: |
@@ -131,15 +165,27 @@ jobs:
         with:
           path: app/imaginery/_native/windows
           key: windows-owned-context-drjit150-v050-${{ hashFiles('tools/build_drjit_windows.py', 'tools/build_application_native.py') }}
+      - name: Restore pinned dependency downloads and verified Bullet wheel
+        id: v050-dependencies
+        uses: actions/cache/restore@v4
+        with:
+          path: build/v050-downloads
+          key: windows-v050-dependencies-v1-${{ hashFiles('requirements-runtime-v050-windows.lock', 'tools/windows_python_v050_wheels.json', 'tools/windows_runtime_v050_sources.json') }}
       - name: Add exact v0.5 Python, native, speech and reference dependencies
         shell: pwsh
         run: |
           python tools/prepare_windows_v050.py --root build/windows-v050 --cache build/v050-downloads --source-commit $env:GITHUB_SHA
           if ($LASTEXITCODE -ne 0) { throw 'Complete v0.5 runtime assembly failed' }
+      - name: Retain pinned dependency downloads and verified Bullet wheel
+        if: steps.v050-dependencies.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: build/v050-downloads
+          key: windows-v050-dependencies-v1-${{ hashFiles('requirements-runtime-v050-windows.lock', 'tools/windows_python_v050_wheels.json', 'tools/windows_runtime_v050_sources.json') }}
       - name: Run actual packaged native, model, media and application checks
         shell: pwsh
         run: |
-          python tools/run_v050_checks.py --root build/windows-v050 --output build/v050-validation
+          python tools/run_v050_checks.py --root build/windows-v050 --output build/v050-validation --source-commit $env:GITHUB_SHA
           if ($LASTEXITCODE -ne 0) { throw 'Actual Windows v0.5 qualification failed' }
       - name: Package the complete verified Windows application
         shell: pwsh

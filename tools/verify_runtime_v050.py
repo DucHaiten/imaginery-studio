@@ -20,22 +20,17 @@ def main():
         raise RuntimeError('Relocation verification must run with PYTHONPATH unset')
     if not Path(sys.executable).resolve().is_relative_to(root/'runtime/cpython'):
         raise RuntimeError('Verification did not start the packaged CPython executable')
-    sys.path[:0]=[str(root/'app'),str(root/'runtime/python')]
+    sys.path[:0]=[str(root/'app'),str(root/'runtime/python'),str(root/'tools')]
     os.environ['IMAGINERY_ROOT']=str(root);os.environ['QT_QPA_PLATFORM']='offscreen';os.environ['IMAGINERY_RENDER_THREADS']='2'
     from imaginery.runtime_paths import configure_runtime
     configure_runtime(root)
     started=time.monotonic();checks=[]
     def record(name,**details):
         checks.append({'name':name,'status':'passed',**details});print(name+' passed',flush=True)
-    manifest=json.loads((root/'runtime/PACKAGE_MANIFEST_v050.json').read_text())
-    for entry in manifest['files']:
-        path=root/'runtime'/entry['path']
-        if path.is_symlink() or not path.is_file() or path.stat().st_size!=entry['bytes']:
-            raise RuntimeError('Runtime path/size differs from manifest: '+str(path))
-        with path.open('rb') as stream:
-            if hashlib.file_digest(stream,'sha256').hexdigest()!=entry['sha256']:
-                raise RuntimeError('Runtime bytes differ from manifest: '+str(path))
-    record('byte_identity',files=len(manifest['files']),bytes=manifest['bytes'],symlinks=0)
+    from package_v050 import verify_runtime
+    verified=verify_runtime(root)
+    record('byte_identity',files=verified['files'],bytes=verified['bytes'],symlinks=0,
+           manifest_sha256=verified['manifest_sha256'])
     import numpy as np
     modules={}
     for name in ('numpy','PIL','PySide6.QtWidgets','fcl','trimesh','scipy','pygltflib','pyoidn','pyluxcore',
@@ -70,6 +65,10 @@ def main():
     job=manager.wait(manager.submit(store.snapshot(),store.project_dir),timeout=60)
     assert job['status']=='completed',job
     record('mitsuba_native_render',job_id=job['id'],frame=job['result']['paths']['png'])
+    denoised=manager.wait(manager.submit(store.snapshot(),store.project_dir,{'denoise':True,'aov':True}),timeout=60)
+    assert denoised['status']=='completed' and denoised['result']['denoise']['raw_linear_unchanged'],denoised
+    record('oidn_native_denoise',job_id=denoised['id'],method=denoised['result']['denoise'],
+           raw_exr=denoised['result']['paths']['linear_exr'],denoised_exr=denoised['result']['paths']['denoised_exr'])
     curve=store.project_dir/'hair.curves';curve.write_text('-.2 0 1 .02\n0 0 1.2 .02\n.1 0 1.4 .02\n.2 0 1.5 .02\n')
     store.execute('material.add',{'material':{'id':'hair','type':'hair','roughness':.3}})
     store.execute('entity.add',{'entity':{'id':'hair','kind':'curves','material':'hair','geometry':{'path':'hair.curves'}}})
