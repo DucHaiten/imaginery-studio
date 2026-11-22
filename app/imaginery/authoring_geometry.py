@@ -93,7 +93,8 @@ def _read(part, root):
 
 
 def read_mesh_part(source, root, *, entity_id, part_id=None, vertex_indices=None,
-                   face_indices=None, offset=0, limit=256, include_faces=False, include_uv=False):
+                   face_indices=None, offset=0, limit=256, include_faces=False, include_uv=False,
+                   include_surface_domain=False):
     """Read an exact vertex page, explicit indices, or a native pick's faces."""
     entity, part = _target(source, entity_id, part_id)
     arrays = _read(part, root)
@@ -102,6 +103,8 @@ def read_mesh_part(source, root, *, entity_id, part_id=None, vertex_indices=None
         raise AuthoringMeshError('Vertex pages require offset >= 0 and limit between 1 and 4096')
     if type(include_uv) is not bool:
         raise AuthoringMeshError('include_uv must be boolean')
+    if type(include_surface_domain) is not bool:
+        raise AuthoringMeshError('include_surface_domain must be boolean')
     if vertex_indices is not None and face_indices is not None:
         raise AuthoringMeshError('Select vertex_indices or face_indices, not both')
     next_offset = None
@@ -130,6 +133,18 @@ def read_mesh_part(source, root, *, entity_id, part_id=None, vertex_indices=None
     if include_uv:
         result['uv'] = None if arrays['uv'] is None else arrays['uv'][selected].tolist()
         result['uv_binding'] = 'one UV per retained vertex; seam vertices keep their separate indices'
+    if include_surface_domain:
+        result['surface_domain'] = None
+        if part.get('surface_domain') is not None:
+            from .surface_domain import read_surface_domain, measure_surface_domain
+            reference = {'path': arrays['path'], 'sha256': arrays['sha256'], 'immutable': True}
+            domain = read_surface_domain(root, part['surface_domain'], entity_id=entity_id,
+                part_id=part.get('id'), mesh_ref=reference)
+            result['surface_domain'] = {'reference': copy.deepcopy(part['surface_domain']),
+                'domain_id': domain['domain_id'], 'coordinate_space': 'material_surface_m',
+                'vertex_indices': selected.tolist(), 'uv_m': np.asarray(domain['uv_m'])[selected].tolist(),
+                'measurement': measure_surface_domain(root, part['surface_domain'], reference,
+                    entity_id=entity_id, part_id=part.get('id'))}
     return result
 
 

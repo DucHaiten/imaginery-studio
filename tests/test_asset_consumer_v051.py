@@ -151,3 +151,72 @@ def test_portable_restore_compares_every_ply_and_retains_failed_uv_change(tmp_pa
     assert not last['checks']['uv_exact']
     assert not last['checks']['ply_bytes_exact']
     assert last['checks']['vertices_exact'] and last['checks']['faces_exact']
+
+
+def domain_fixture(tmp_path):
+    from imaginery.authoring_surface_domain import apply_surface_domains
+    from imaginery.authoring_uv import apply_uv_atlas
+    from imaginery.snapshot import prepare_snapshot
+    store, path = fixture(tmp_path)
+    root = store.project_dir
+    source = apply_surface_domains(store.snapshot(), root, [{
+        'entity_id': 'child', 'part_id': 'second',
+        'expected_mesh_sha256': consumer.sha(root / 'second.ply'),
+        'uv_units': 'metres', 'metre_scale': [1, 1]}])['source']
+    source = apply_uv_atlas(source, root, [{
+        'entity_id': 'child', 'part_id': 'second',
+        'expected_mesh_sha256': consumer.sha(root / 'second.ply')}])['source']
+    compiled = prepare_snapshot(source, root)
+    export_glb(compiled, root, path, export_mode='source', source_snapshot=source)
+    return source, compiled, root, path
+
+
+def test_bound_atlas_compares_retained_material_uv_in_both_glb_decoders(tmp_path):
+    source, _, root, path = domain_fixture(tmp_path)
+    report = consumer.compare_glb(source, root, path)
+    assert report['passed'], report
+    row = next(row for row in report['parts'] if row['binding'] == ['child', 'second'])
+    assert row['source']['surface_domain']['domain_id']
+    assert row['source']['uv'] != row['source']['presentation_uv']
+    assert row['checks']['raw_uv'] and row['checks']['independent_trimesh_instance']
+    assert row['measurements']['raw_uv']['maximum_error'] <= consumer.DEFAULT_TOLERANCES['uv_unitless']
+
+
+def test_bound_export_using_presentation_atlas_uv_is_rejected(tmp_path):
+    source, _, root, _ = domain_fixture(tmp_path)
+    wrong = tmp_path / 'wrong-material-coordinates.glb'
+    export_glb(source, root, wrong, export_mode='source', source_snapshot=source)
+    report = consumer.compare_glb(source, root, wrong)
+    assert not report['passed']
+    row = next(row for row in report['parts'] if row['binding'] == ['child', 'second'])
+    assert row['checks']['raw_world_positions'] and row['checks']['faces_exact']
+    assert not row['checks']['raw_uv']
+    assert not row['checks']['independent_trimesh_instance']
+
+
+def test_compiled_snapshot_reads_actual_material_uv_without_weakening_relocation(tmp_path):
+    from imaginery.meshes import write_ply
+    source, compiled, root, _ = domain_fixture(tmp_path)
+    assert consumer.compare_relocated_source(source, root, source, root)['passed']
+    strict = consumer.compare_relocated_source(source, root, compiled, root)
+    assert not strict['passed']
+    row = next(row for row in strict['parts'] if row['binding'] == ['child', 'second'])
+    assert not row['checks']['ply_bytes_exact']
+    actual = consumer.compare_relocated_source(source, root, compiled, root, consumer_snapshot=True)
+    assert actual['passed'], actual
+    decoded = consumer.source_geometry(compiled, root, resolve_domains=False)[('child', 'second')]
+    uv = decoded['uv'].copy()
+    uv[-1, 0] += .02
+    damaged = root / 'bad-compiled-domain.ply'
+    write_ply(damaged, decoded['vertices'], decoded['faces'], decoded['normals'], uv)
+    changed = copy.deepcopy(compiled)
+    part = next(part for entity in changed['entities'] if entity['id'] == 'child'
+                for part in entity['geometry']['parts'] if part['id'] == 'second')
+    part.update(path=damaged.name, artifact_sha256=consumer.sha(damaged))
+    if 'sha256' in part:
+        part['sha256'] = consumer.sha(damaged)
+    rejected = consumer.compare_relocated_source(source, root, changed, root, consumer_snapshot=True)
+    assert not rejected['passed']
+    row = next(row for row in rejected['parts'] if row['binding'] == ['child', 'second'])
+    assert row['checks']['surface_domain_exact'] and row['checks']['vertices_exact']
+    assert not row['checks']['uv_exact']

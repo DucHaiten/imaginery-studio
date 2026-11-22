@@ -29,7 +29,8 @@ def schemas():
     add('authoring.read',{'session_id':text,'geometry':{'type':'object','properties':{
         'entity_id':text,'part_id':text,'vertex_indices':{'type':'array','items':integer},
         'face_indices':{'type':'array','items':integer},'offset':integer,
-        'limit':{'type':'integer','minimum':1,'maximum':4096},'include_faces':boolean,'include_uv':boolean},
+        'limit':{'type':'integer','minimum':1,'maximum':4096},'include_faces':boolean,'include_uv':boolean,
+        'include_surface_domain':boolean},
         'required':['entity_id']}},['session_id'])
     add('authoring.inspect',{'session_id':text},['session_id'])
     authoring_patch={'type':'object','properties':{
@@ -62,12 +63,17 @@ def schemas():
             'max_surface_error_m':{'type':'number','minimum':0,
                 'description':'Maximum serialized geometric surface error in entity-local metres; instance scaling is not included in this bound.'}},
             'required':['entity_id','expected_mesh_sha256','face_indices','max_surface_error_m'],'additionalProperties':False}},
+        'surface_domains':{'type':'array','items':{'type':'object','properties':{
+            'entity_id':text,'part_id':text,'expected_mesh_sha256':{'type':'string','pattern':'^[0-9a-f]{64}$'},
+            'uv_units':{'enum':['metres','scaled']},
+            'metre_scale':{'type':'array','items':positive,'minItems':2,'maxItems':2}},
+            'required':['entity_id','expected_mesh_sha256','uv_units','metre_scale'],'additionalProperties':False}},
         'adopt_current':boolean,'protect_fields':strings},authoring_required)
     authoring_observation={'settings':obj,'camera':obj,'timeout_seconds':{'type':'number','minimum':1,'maximum':7200},
         'pick':boolean,'x':num,'y':num,'roi':{'type':'array','items':{'type':'integer'},'minItems':4,'maxItems':4}}
     add('authoring.observe',{**authoring_basis,**authoring_observation},authoring_required)
     add('authoring.step',{**authoring_basis,**{key:result['authoring.edit'][0][key] for key in
-        ('patches','geometry_edits','geometry_brushes','uv_edits','uv_atlas','topology_refinements')},'observation':{
+        ('patches','geometry_edits','geometry_brushes','uv_edits','uv_atlas','topology_refinements','surface_domains')},'observation':{
             'type':'object','properties':authoring_observation,'additionalProperties':False}},authoring_required)
     add('authoring.review',{**authoring_basis,'observation_ids':{'type':'array','items':text,'minItems':1},
         'decision':{'enum':['advance','revise']},'reviewer':text,'notes':text},

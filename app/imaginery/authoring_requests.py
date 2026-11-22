@@ -7,6 +7,7 @@ authoritative session's responsibility after this structural preflight.
 from __future__ import annotations
 
 import re
+import math
 
 from .request_errors import RequestEnvelopeRejected
 
@@ -42,12 +43,12 @@ def validate_edit_request(request):
     adopt = request.get('adopt_current', False)
     if type(adopt) is not bool:
         reject('adopt_type', 'adopt_current must be boolean')
-    names = ('patches', 'geometry_edits', 'geometry_brushes', 'uv_edits', 'uv_atlas', 'topology_refinements')
+    names = ('patches', 'geometry_edits', 'geometry_brushes', 'uv_edits', 'uv_atlas', 'topology_refinements', 'surface_domains')
     lists = {key: request.get(key, []) for key in names}
     if any(not isinstance(value, list) for value in lists.values()):
         reject('edit_lists', 'Authoring edits must be explicit lists')
     if sum(bool(lists[key]) for key in names[1:]) > 1:
-        reject('exclusive_geometry', 'Choose one geometry edit, brush, UV edit, UV atlas or topology refinement per transaction')
+        reject('exclusive_geometry', 'Choose one geometry edit, brush, UV edit, UV atlas, topology refinement or surface binding per transaction')
     if adopt and any(lists.values()):
         reject('adopt_with_edit', 'Adopting current source cannot also submit a new mutation')
     for item in lists['patches']:
@@ -62,6 +63,20 @@ def validate_edit_request(request):
         if any(not isinstance(item, dict) or not isinstance(item.get('entity_id'), str)
                or not item['entity_id'] for item in lists[key]):
             reject('geometry_envelope', 'Each authoring geometry, UV or topology operation needs an entity_id object')
+    for item in lists['surface_domains']:
+        required = {'entity_id', 'expected_mesh_sha256', 'uv_units', 'metre_scale'}
+        if not required <= set(item) or set(item) - (required | {'part_id'}):
+            reject('surface_binding_envelope', 'Surface binding needs a mesh identity, explicit UV units and metre scale')
+        if (not isinstance(item['expected_mesh_sha256'], str) or
+                not re.fullmatch('[0-9a-f]{64}', item['expected_mesh_sha256']) or
+                item['uv_units'] not in ('metres', 'scaled')):
+            reject('surface_binding_envelope', 'Surface binding needs a SHA256 mesh identity and metres or scaled UV units')
+        scale = item['metre_scale']
+        if (not isinstance(scale, list) or len(scale) != 2 or
+                any(isinstance(value, bool) or not isinstance(value, (int, float)) or
+                    not math.isfinite(value) or value <= 0 for value in scale) or
+                item['uv_units'] == 'metres' and scale != [1, 1]):
+            reject('surface_binding_envelope', 'Surface metre_scale must be two finite positive numbers, or [1, 1] for metres')
     protected = request.get('protect_fields', [])
     if (not isinstance(protected, list) or any(not isinstance(value, str) or not value for value in protected)
             or len(set(protected)) != len(protected)):

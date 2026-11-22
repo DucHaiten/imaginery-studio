@@ -1,0 +1,87 @@
+{
+  "schema": "imaginery.asset-export-consumption.v051",
+  "passed": true,
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "started_unix": 1795371588.4680707,
+  "consumer_script": {
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/tools/consume_asset_exports_v051.py",
+    "bytes": 46904,
+    "sha256": "850b4a66e9081c8777ad7cb613816827ea50459c8d3044edd2f7e4f33efdd136"
+  },
+  "process_id": 6,
+  "failures": [],
+  "versions": {
+    "numpy": "2.5.5",
+    "trimesh": "4.8.3",
+    "pygltflib": "1.16.5",
+    "Pillow": "13.0.0"
+  },
+  "scope": "Every static PLY part, two independent GLB decoders, exact portable closure and fresh-interpreter native render",
+  "active_authoring_session_relocation_tested": false,
+  "visual_acceptance_claimed": false,
+  "production_acceptance_created": false,
+  "source": {
+    "project": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/surface_domain_v051/compass_attempt_a/project",
+    "id": "project_cec1c6b13780",
+    "revision": 15,
+    "sha256": "13efe959e0fb16e7da55f8b291e23c4fb5975cdc1e59c69db82db7c3a2e7785a"
+  },
+  "glb": {
+    "passed": true,
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/surface_domain_v051/compass_consumer_attempt_a/glb-comparison.json",
+    "artifact": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/surface_domain_v051/compass_attempt_a/candidates/surface-survey-compass-62c706142bd0.glb",
+      "bytes": 8239528,
+      "sha256": "61633d42816e62a7c04dff82cdc3d1582972b3866745e934e075c5745b42aff2"
+    },
+    "counts": {
+      "source_parts": 13,
+      "glb_mesh_nodes": 13,
+      "raw_primitives": 13,
+      "trimesh_instances": 13,
+      "source_vertices": 6840,
+      "source_triangles": 7152,
+      "compared_trimesh_instances": 13
+    }
+  },
+  "portable_archive": {
+    "passed": true,
+    "artifact": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/surface_domain_v051/compass_attempt_a/candidates/surface-survey-compass.imaginery-4bcddba5ef68.zip",
+      "bytes": 7543524,
+      "sha256": "e1bb454205455224724d423cecb7be88833e8888e150218781064c67421642cb"
+    },
+    "destination": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/surface_domain_v051/compass_consumer_attempt_a/relocated-project",
+    "member_count": 28
+  },
+  "portable_source": {
+    "passed": true,
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/surface_domain_v051/compass_consumer_attempt_a/portable-source-comparison.json"
+  },
+  "portable_process": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "/workspace/scratch/4e40bba42bb2/imaginery-studio/tools/consume_asset_exports_v051.py",
+      "_portable-worker",
+      "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/surface_domain_v051/compass_consumer_attempt_a/portable-worker-request.json"
+    ],
+    "cwd": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/surface_domain_v051/compass_consumer_attempt_a/relocated-project",
+    "timeout_seconds": 720.0,
+    "returncode": 0
+  },
+  "portable_render": {
+    "passed": true,
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/surface_domain_v051/compass_consumer_attempt_a/portable-worker-result.json",
+    "image": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/surface_domain_v051/compass_consumer_attempt_a/portable-native.png",
+      "bytes": 335549,
+      "sha256": "5f67f400540028856ce96aa588a5740e584c56aa0a6856690dd78a22fe6db23d"
+    },
+    "separate_interpreter_pid": 23
+  },
+  "ordinary_service_preserved_scene": true,
+  "original_source_unchanged": true,
+  "export_bytes_unchanged": true,
+  "consumer_script_unchanged": true,
+  "elapsed_seconds": 11.854069709777832
+}

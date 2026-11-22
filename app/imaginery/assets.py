@@ -1818,6 +1818,11 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
         if mode == "static_snapshot":
             limits.append({"asset": meta["asset_id"], "feature": "source_deformation", "status": "explicit static_snapshot flatten", "skins": len(doc.get("skins", [])), "animations": len(doc.get("animations", []))})
             continue
+        if any(part.get('surface_domain') is not None for entity in imported
+               for candidate in (entity, authored_ids.get(entity['id'], entity))
+               for part in active_geometry_parts(candidate)):
+            raise AssetError('Deformation preservation cannot replace retained surface-domain material coordinates; '
+                             'use an explicit rigid source or static_snapshot')
         for asset in record.get("assets", []):
             if asset.get("kind") == "model-source":
                 source_file = project / asset["path"]

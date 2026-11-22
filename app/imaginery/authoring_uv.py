@@ -162,9 +162,69 @@ def apply_uv_edits(source, root, edits):
     return _finish(proposal, list(groups.values()), root)
 
 
-def apply_uv_atlas(source, root, requests):
-    """Build existing deterministic charts and retain exact face correspondence."""
+def atlas_arrays(original, *, padding=.01):
+    """Run the real atlas producer and derive exact indexed surface ancestry.
+
+    Face provenance disambiguates coincident seam vertices. Matching is exact
+    within each declared source triangle, never a spatial nearest-neighbour
+    search. A shared output row must name the same source row at every corner.
+    Cyclic corner permutations preserve winding and remain explicit in the map.
+    """
     from .geometry_v050 import project_uv
+    if len(original['vertices']) > 200000 or len(original['faces']) > 400000:
+        raise AuthoringMeshError('The admitted UV atlas profile is bounded to 200000 vertices and 400000 triangles')
+    result = project_uv(original['vertices'], original['faces'], original['normals'], padding=padding)
+    arrays = validate_mesh_arrays(result['vertices'], result['faces'], result['normals'], result['uv'])
+    if len(arrays['vertices']) > 200000 or len(arrays['faces']) > 400000:
+        raise AuthoringMeshError('UV atlas output exceeds 200000 vertices or 400000 triangles')
+    face_sources = np.asarray(result['face_sources'])
+    if (face_sources.ndim != 1 or face_sources.dtype.kind not in 'iu' or
+            len(face_sources) != len(original['faces']) or
+            not np.array_equal(np.sort(face_sources), np.arange(len(original['faces'])))):
+        raise AuthoringMeshError('UV atlas failed exact source face correspondence')
+    source_faces = original['faces'][face_sources]
+    output_corners = arrays['vertices'][arrays['faces']]
+    source_corners = original['vertices'][source_faces]
+    matches = np.all(output_corners[:, :, None, :] == source_corners[:, None, :, :], axis=3)
+    if not np.all(matches.sum(axis=2) == 1):
+        raise AuthoringMeshError('UV atlas failed exact source surface corner correspondence')
+    corner_sources = matches.argmax(axis=2)
+    if (not np.all(np.sort(corner_sources, axis=1) == [0, 1, 2]) or
+            not np.all((corner_sources[:, 1:] - corner_sources[:, :-1]) % 3 == 1)):
+        raise AuthoringMeshError('UV atlas changed source triangle orientation')
+    corner_vertices = np.take_along_axis(source_faces, corner_sources, axis=1)
+    lowest = np.full(len(arrays['vertices']), len(original['vertices']), dtype=np.int64)
+    highest = np.full(len(arrays['vertices']), -1, dtype=np.int64)
+    np.minimum.at(lowest, arrays['faces'].reshape(-1), corner_vertices.reshape(-1))
+    np.maximum.at(highest, arrays['faces'].reshape(-1), corner_vertices.reshape(-1))
+    if not np.array_equal(lowest, highest):
+        raise AuthoringMeshError('UV atlas has ambiguous or unused source vertex correspondence')
+    if (not np.array_equal(arrays['vertices'], original['vertices'][lowest]) or
+            original['normals'] is not None and
+            not np.array_equal(arrays['normals'], original['normals'][lowest])):
+        raise AuthoringMeshError('UV atlas failed exact source surface and normal correspondence')
+    if result['report']['uv']['status'] != 'pass':
+        raise AuthoringMeshError('Generated UV atlas contains degenerate charts')
+    mapping = {'input_vertices': len(original['vertices']), 'input_faces': len(original['faces']),
+               'vertex_sources': lowest.tolist(), 'face_sources': face_sources.tolist(),
+               'corner_sources': corner_sources.tolist()}
+    measurement = {'operation': 'uv_atlas', 'face_sources': face_sources.tolist(),
+        'surface_positions_unchanged': True,
+        'surface_normals_unchanged': original['normals'] is not None,
+        'normals_generated': original['normals'] is None, 'source_faces_covered_once': True,
+        'input_vertices': len(original['vertices']), 'output_vertices': len(arrays['vertices']),
+        'triangles_count': len(arrays['faces']), 'padding': result['report']['padding'],
+        'charts': result['report']['charts'],
+        'validation': {'status': 'pass', 'uv': result['report']['uv'],
+            'scope': 'Exact indexed geometric face/corner correspondence with seam topology and measured UV Jacobians',
+            'final_quality': 'not_assessed'}}
+    return {'arrays': arrays, 'mapping': mapping, 'measurement': measurement}
+
+
+def apply_uv_atlas(source, root, requests):
+    """Build deterministic charts within the retained surface-operation chain."""
+    from .authoring_topology import (MAX_HISTORY, append_correspondence, refinement_history,
+                                    validate_surface_domain_input)
     if not isinstance(requests, list) or not requests:
         raise AuthoringMeshError('uv_atlas must be a nonempty list')
     proposal = copy.deepcopy(source)
@@ -178,31 +238,20 @@ def apply_uv_atlas(source, root, requests):
         if key in seen:
             raise AuthoringMeshError('Repeated UV atlas target in one transaction')
         seen.add(key)
-        if len(original['vertices']) > 200000 or len(original['faces']) > 400000:
-            raise AuthoringMeshError('The admitted UV atlas profile is bounded to 200000 vertices and 400000 triangles')
-        result = project_uv(original['vertices'], original['faces'], original['normals'], padding=request.get('padding', .01))
-        arrays = validate_mesh_arrays(result['vertices'], result['faces'], result['normals'], result['uv'])
-        face_sources = np.asarray(result['face_sources'], dtype=np.int64)
-        if (len(face_sources) != len(original['faces']) or
-                not np.array_equal(np.sort(face_sources), np.arange(len(original['faces']))) or
-                not np.array_equal(arrays['vertices'][arrays['faces']], original['vertices'][original['faces'][face_sources]]) or
-                (original['normals'] is not None and
-                 not np.array_equal(arrays['normals'][arrays['faces']], original['normals'][original['faces'][face_sources]]))):
-            raise AuthoringMeshError('UV atlas failed exact source surface and normal correspondence')
-        if result['report']['uv']['status'] != 'pass':
-            raise AuthoringMeshError('Generated UV atlas contains degenerate charts')
+        history = refinement_history(part, root, entity_id=entity['id'])
+        if len(history) >= MAX_HISTORY:
+            raise AuthoringMeshError('Surface correspondence history reached its admitted depth of 32')
+        validate_surface_domain_input(root, entity, part, original)
+        result = atlas_arrays(original, padding=request.get('padding', .01))
+        arrays = result['arrays']
         if all(np.array_equal(arrays[name], original[name]) for name in ('vertices', 'faces', 'normals', 'uv')):
             raise AuthoringMeshError('UV atlas makes no source surface change')
-        receipt = {'operation': 'uv_atlas', 'entity_id': entity['id'], 'part_id': part.get('id'),
-            'before_path': original['path'], 'before_sha256': original['sha256'],
-            'face_sources': face_sources.tolist(), 'surface_positions_unchanged': True,
-            'surface_normals_unchanged': original['normals'] is not None,
-            'normals_generated': original['normals'] is None, 'source_faces_covered_once': True,
-            'input_vertices': len(original['vertices']), 'output_vertices': len(arrays['vertices']),
-            'triangles_count': len(arrays['faces']), 'padding': result['report']['padding'],
-            'charts': result['report']['charts'],
-            'validation': {'status': 'pass', 'uv': result['report']['uv'],
-                'scope': 'Exact geometric face correspondence with seam topology and measured UV Jacobians',
-                'final_quality': 'not_assessed'}}
-        groups.append({'entity': entity, 'part': part, 'original': original, 'arrays': arrays, 'receipt': receipt})
-    return _finish(proposal, groups, root)
+        receipt = copy.deepcopy(result['measurement'])
+        receipt.update(entity_id=entity['id'], part_id=part.get('id'),
+                       before_path=original['path'], before_sha256=original['sha256'])
+        groups.append({'entity': entity, 'part': part, 'original': original, 'arrays': arrays,
+                       'receipt': receipt, 'refined': result, 'history': history})
+    outcome = _finish(proposal, groups, root)
+    for group in groups:
+        append_correspondence(group, root, operation='uv_atlas')
+    return outcome

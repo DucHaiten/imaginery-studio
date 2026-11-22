@@ -47,7 +47,7 @@ def _identity(service,args):
         if not path.is_absolute():path=root/path
         if path.is_file():inputs[name]=file_sha256(path)
     modules=('authoring_production.py','authoring_session.py','authoring_requests.py','authoring_step.py',
-             'authoring_geometry.py','authoring_uv.py','authoring_topology.py',
+             'authoring_geometry.py','authoring_uv.py','authoring_topology.py','authoring_surface_domain.py','surface_domain.py',
              'portrait_progress.py','reconstruction_portrait.py','reconstruction_images.py',
              'procedural_progress.py','room_authoring.py','authoring_relations.py','authoring_sweep.py')
     bodies={name:file_sha256(Path(__file__).with_name(name)) for name in modules}

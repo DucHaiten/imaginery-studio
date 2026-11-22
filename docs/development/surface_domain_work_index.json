@@ -1,0 +1,156 @@
+{
+  "schema": "imaginery.work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
+  "technical_direction": "docs/development/ink_surface_authoring_direction.md",
+  "upstream_checked": "2044670f27e946f6fc3f99830870079d9ee38de1",
+  "previous_implementation_basis": "419b2063a7bbe8f1946ba084ef658decff8b4b67aef781434ed099287a5994ef",
+  "goal": "Keep authored metric surface detail through atlas changes, local refinement and compatible regeneration, and consume it in ordinary native rendering and export on a detailed bounded object.",
+  "source_owner": "ProjectStore through StudioService and existing AuthoringSession",
+  "steps": [
+    {
+      "id": "SD01",
+      "objective": "Persist an independent metric material-coordinate domain per mesh part",
+      "inputs": [
+        "Retained mesh bytes",
+        "Explicit UV units and metre scale",
+        "Stable entity and part identities"
+      ],
+      "action": "Bind immutable source coordinates, validate identity and topology, propagate exact vertex/barycentric correspondence and measure density",
+      "deliverable": "Reusable surface-domain module and focused source/retention tests",
+      "depends_on": [],
+      "check": "Coordinates survive declared topology maps, stale or altered data is refused, and relocation keeps the domain valid",
+      "state": "completed_for_declared_rigid_scope",
+      "evidence": [
+        "tests/test_surface_domain_v051.py",
+        "evidence/surface_domain_v051/compass_attempt_a/binding-checks.json"
+      ]
+    },
+    {
+      "id": "SD02",
+      "objective": "Compose atlas seam duplication and nested local refinement",
+      "inputs": [
+        "Existing UV atlas implementation",
+        "Existing centroid witnesses",
+        "Asset producer baselines"
+      ],
+      "action": "Retain a validated mixed operation history and replay compatible procedural baselines with manual position and UV deltas",
+      "deliverable": "Backward-compatible topology composition and producer integration",
+      "depends_on": [],
+      "check": "Both operation orders compose, prior witnesses remain valid, and incompatible or tampered correspondence is rejected",
+      "state": "completed_for_declared_rigid_scope",
+      "evidence": [
+        "tests/test_surface_topology_v051.py",
+        "evidence/surface_domain_v051/compass_attempt_a/atlas-native-comparison.json",
+        "evidence/surface_domain_v051/compass_attempt_a/reopened-final-regeneration-checks.json"
+      ]
+    },
+    {
+      "id": "SD03",
+      "objective": "Use the domain through ordinary authoring, native rendering and export",
+      "inputs": [
+        "SD01",
+        "SD02",
+        "Authoring ownership and checkpoint guards",
+        "Shared snapshot compiler"
+      ],
+      "action": "Expose owned domain binding and compile material-coordinate mesh derivatives without changing authored geometry",
+      "deliverable": "Public authoring operation, renderer/export integration and integration tests",
+      "depends_on": [
+        "SD01",
+        "SD02"
+      ],
+      "check": "Actual consumers read preserved detail coordinates after atlas/refinement, while source geometry and task ownership remain authoritative",
+      "state": "completed_for_declared_rigid_scope",
+      "evidence": [
+        "tests/test_surface_domain_integration_v051.py",
+        "evidence/surface_domain_v051/compass_consumer_attempt_a/consumer-summary.json"
+      ]
+    },
+    {
+      "id": "SD04",
+      "objective": "Demonstrate retained detail on one complete bounded object",
+      "inputs": [
+        "SD03",
+        "Detailed procedural object",
+        "Frozen application basis"
+      ],
+      "action": "Run native before/after observations, add a part, edit and regenerate, decode export and reopen the portable project",
+      "deliverable": "Editable project, actual images, measured detail retention and independent consumer evidence",
+      "depends_on": [
+        "SD03"
+      ],
+      "check": "Same-view comparison exposes material retention; visible refinement and detail are inspected; exports and reopening agree with current source",
+      "state": "completed_for_declared_rigid_scope",
+      "evidence": [
+        "evidence/surface_domain_v051/compass_attempt_a/qualification-summary.json",
+        "evidence/surface_domain_v051/compass_consumer_attempt_a/continuation-consumer-verification.json"
+      ]
+    },
+    {
+      "id": "SD05",
+      "objective": "Publish a distinct verified progress version",
+      "inputs": [
+        "SD04",
+        "Affected regression",
+        "Current upstream HEAD"
+      ],
+      "action": "Retain failed and successful attempts, update current indexes and increasing repo version, publish the exact verified overlay",
+      "deliverable": "Versioned source, assets and evidence on GitHub",
+      "depends_on": [
+        "SD04"
+      ],
+      "check": "Published selected bytes match, unrelated remote files remain, and claims match the demonstrated scope",
+      "state": "prepared_for_atomic_publication",
+      "publication_identity": "The containing versioned Git commit and its externally verified publication receipt identify the actual publication; this preparation record does not assert a completed ref update.",
+      "evidence": [
+        "evidence/surface_domain_publication_manifest_v051.json",
+        "evidence/surface_domain_retention_roundtrip_v051.json"
+      ]
+    }
+  ],
+  "full_P1_complete": false,
+  "full_P2_complete": false,
+  "product_accepted": false,
+  "status": "bounded_surface_mechanism_qualified_publication_prepared",
+  "implementation_hash": "2d4030730dbfecfb9f7d18e6d4017580bbd3513afc450a637c143ee3bc82eae2",
+  "repository_version": "v0.5.1-progress.2",
+  "native_qualification": "evidence/surface_domain_v051/compass_attempt_a/qualification-summary.json",
+  "affected_validation": "evidence/surface_domain_v051/final_validation_attempt_c/summary.json",
+  "current_limits": [
+    "Native sampling noise remains visible on the dial and brass.",
+    "Dial text contrast is restrained; this view establishes retained detail and assembly continuity.",
+    "The deliberate lower-right dial warp is part of the geometry-change witness, not a claimed functional planar instrument.",
+    "GLB geometry, normal and UV correspondence are consumed by two decoders; full exported material appearance fidelity is not claimed.",
+    "Rigid editable surface parts only; deforming actor and morph surface adapters remain separate obligations.",
+    "Active authoring session relocation, splat preview, GPU/Windows execution and final character/game/film qualification are outside this measured scope."
+  ],
+  "next_dependency_ready_work": {
+    "goal": "Add persistent local material strokes through ordinary owned authoring, using the retained metric domain and the existing compass source.",
+    "starts_from": "Current2d403 metric domain, mixed atlas/refinement history, owned sessions and independently consumed native/export source.",
+    "work_index": "docs/development/surface_domain_work_index.json",
+    "preserve": [
+      "Existing task contracts and historical reviews, with future qualification scope governed by the current dated user policy.",
+      "Room revision 10 source, 40 mm manual mesh edit and both spatial contracts",
+      "All failed production attempts, rejected requests, raw measurements and actual image observations",
+      "Do not rebind historical evidence to later application bytes"
+    ],
+    "exit_condition": "An authored base-color/roughness stroke is editable, isolated to its part and retained through geometry continuation, then visibly consumed by native rendering, GLB material export and fresh portable reopening.",
+    "subsequent_frontier": "Continue WP05/WP06 dependent authoring and shared-source observation, then explicit rest/posed surface adapters before character deformation qualification.",
+    "original_route_status": "This is an implementation frontier. Original B07-S26, N-SP-K-SP01-Q and route qualification nodes remain pending; do not mark UC-C03-03 wiring qualified while its UC-C03-02 qualification predecessor is still pending.",
+    "original_obligation_ids": [
+      "DC04",
+      "W-C03",
+      "GO-C03",
+      "UC-C03-03/NR-SP-10",
+      "AC18",
+      "PF06",
+      "Q02",
+      "Q09",
+      "Q10"
+    ],
+    "qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
+    "technical_direction": "docs/development/ink_surface_authoring_direction.md",
+    "progress_publication": "Each useful implemented slice can be published with its own increasing repository version and actual evidence; it need not await all character, town and film outcomes."
+  }
+}

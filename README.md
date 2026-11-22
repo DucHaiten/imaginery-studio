@@ -1,10 +1,16 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.1](REPOSITORY_VERSION.json), ngày 23/11/2026, múi giờ Asia/Saigon. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.2](REPOSITORY_VERSION.json), ngày 23/11/2026, múi giờ Asia/Saigon. Phiên bản ứng dụng: 0.5.1.
 
-Đợt này cập nhật phạm vi benchmark, chính sách kiểm chất lượng và cách đánh phiên bản cho từng lần cập nhật repo theo [quyết định ngày 23/11/2026](docs/development/qualification_policy_2026_11_23.md). Mỗi mốc ghi rõ thay đổi và bằng chứng quan sát được; các bản tiến độ có thể phát hành trước khi đạt chất lượng cuối. Mục tiêu sản phẩm đầy đủ tiếp tục được theo dõi trong chỉ mục triển khai.
+Bản này bổ sung miền vật liệu theo mét riêng với UV đang chỉnh sửa. Chi tiết trên mặt la bàn được giữ qua đổi atlas, chia nhỏ lưới, nặn cục bộ, thêm núm chỉnh và dựng lại khối nguồn. Cùng dữ liệu được dùng trong renderer native, GLB và dự án di động.
 
-Bản ứng dụng được kiểm chứng gần nhất mang mã `419b2063`: 502 ca hồi quy đạt, tác vụ dựng và sửa ê tô qua renderer native hoàn tất, cùng bằng chứng chỉnh lưới cục bộ và consumer độc lập. [Chỉ mục bằng chứng hiện hành](docs/development/production_asset_work_index.json) giữ kết quả và mã băm đầy đủ của từng lượt.
+Bài kiểm có 13 bộ phận, 6.840 đỉnh và 7.152 tam giác. Ảnh trước/sau đổi atlas trùng byte; ảnh render từ dự án mở lại và bản portable cũng trùng byte. Phần nặn có dịch chuyển tối đa 1,425 mm; 142 đỉnh mặt trên đã chỉnh và tọa độ vật liệu được giữ khi thay độ dày đáy. Hai bộ đọc GLB kiểm độc lập hình học, normal và tọa độ vật liệu. Đây là mốc lưới cứng và giữ chi tiết, chưa phải nghiệm thu hình ảnh sản phẩm cuối.
+
+![La bàn native sau chỉnh lưới và dựng lại](evidence/surface_domain_v051/compass_attempt_a/reopened-final.png)
+
+[GLB la bàn](evidence/surface_domain_v051/compass_attempt_a/candidates/surface-survey-compass-62c706142bd0.glb?raw=true) · [Dự án có thể mở lại](evidence/surface_domain_v051/compass_attempt_a/candidates/surface-survey-compass.imaginery-4bcddba5ef68.zip?raw=true) · [Bằng chứng và phạm vi](evidence/surface_domain_v051/README.md) · [API miền bề mặt](docs/development/surface_domain_api_v051.md)
+
+Hồi quy hiện hành: 376 ca đạt, 0 lỗi, 1 ca bỏ qua vì checkout không có đúng file head.OBJ gốc của bài nhập model. Implementation được kiểm là 2d403073; [receipt đầy đủ](evidence/surface_domain_v051/final_validation_attempt_c/summary.json) giữ danh sách nguồn, điều kiện chạy và ca bỏ qua. Mốc 419b2063 cùng 502 ca kiểm trước đó tiếp tục được giữ theo phạm vi lịch sử.
 
 Studio 3D chỉnh sửa được với bộ chạy Windows x64 và Linux x86_64, lựa chọn CPU hoặc GPU trong giao diện, CLI và MCP. Ứng dụng có giao diện Qt, nguồn cảnh có revision, recipe Python, timeline, nhập model, xuất ảnh/video và các adapter render Mitsuba, LuxCore. Công cụ hình học Ink được giữ cùng nguồn và giấy phép MIT.
 

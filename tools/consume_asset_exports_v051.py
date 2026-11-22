@@ -1,8 +1,9 @@
 """Independently consume every static PLY part in an asset delivery.
 
-The geometry verifier does not import Studio mesh, transform, GLB, or production
-inspection helpers. It decodes PLY through Trimesh, binary glTF accessors through
-pygltflib/NumPy, and the complete GLB scene independently through Trimesh.
+The geometry verifier decodes PLY through Trimesh, binary glTF accessors through
+pygltflib/NumPy, and the complete GLB scene independently through Trimesh. Bound
+material coordinates are read from the validated retained SurfaceDomain, never
+from a compiled consumer receipt. Unbound parts keep their authored PLY UVs.
 
 The portable consumer restores the exact archive into a new directory and
 launches an ordinary StudioService in a fresh interpreter to render it. This
@@ -88,7 +89,7 @@ def compare_values(actual, expected, tolerance, *, vectors=False):
             'maximum_error': error, 'tolerance': tolerance}
 
 
-def source_geometry(source, root, *, retain=None):
+def source_geometry(source, root, *, retain=None, resolve_domains=True):
     """Read all visible authored PLY parts and evaluate source ancestry directly."""
     from trimesh.exchange.ply import load_ply
     from trimesh.transformations import euler_matrix
@@ -155,6 +156,25 @@ def source_geometry(source, root, *, retain=None):
                 raise ValueError('Invalid or nontriangle source geometry: ' + identity)
             if uv is not None and (uv.shape != (len(vertices), 2) or not np.isfinite(uv).all()):
                 raise ValueError('Invalid source UV coordinates: ' + identity)
+            normals = (np.column_stack([vertex['data'][name] for name in ('nx', 'ny', 'nz')])
+                       if {'nx', 'ny', 'nz'} <= names else None)
+            if normals is not None and (normals.shape != vertices.shape or not np.isfinite(normals).all()):
+                raise ValueError('Invalid source normals: ' + identity)
+            presentation_uv = uv
+            domain = None
+            if part.get('surface_domain') is not None:
+                from imaginery.surface_domain import read_surface_domain
+                document = read_surface_domain(root, part['surface_domain'], entity_id=identity,
+                    part_id=part.get('id'), mesh_ref={'path': str(path), 'sha256': file_sha, 'immutable': True})
+                material_uv = np.asarray(document['uv_m'], dtype=np.float32)
+                if material_uv.shape != (len(vertices), 2) or not np.isfinite(material_uv).all():
+                    raise ValueError('Invalid retained material coordinates: ' + identity)
+                domain = {'domain_id': document['domain_id'], 'owner': document['owner'],
+                          'generation': document['generation'], 'chart_ids': document['chart_ids'],
+                          'face_chart_ids': document['face_chart_ids'],
+                          'metric_uv': array_record(material_uv, '<f4')}
+                if resolve_domains:
+                    uv = material_uv
             binding = (identity, part.get('id'))
             if binding in rows:
                 raise ValueError('Source part IDs are not unique: ' + str(binding))
@@ -166,7 +186,9 @@ def source_geometry(source, root, *, retain=None):
             rows[binding] = {'entity_id': identity, 'part_id': part.get('id'), 'parent_id': entity.get('parent'),
                              'name': entity.get('name'), 'local': local, 'world': world,
                              'material_id': (part.get('material') if uses_parts else None) or entity.get('material'),
-                             'vertices': vertices, 'faces': faces, 'uv': uv, 'file': file_record(path),
+                             'vertices': vertices, 'faces': faces, 'normals': normals,
+                             'uv': uv, 'presentation_uv': presentation_uv, 'surface_domain': domain,
+                             'file': file_record(path),
                              'retained_path': str(retained_path) if retained_path else None}
     if not rows:
         raise ValueError('Static asset consumer requires at least one visible PLY part')
@@ -177,7 +199,10 @@ def source_record(row):
     return {key: row[key] for key in ('entity_id', 'part_id', 'parent_id', 'material_id', 'file', 'retained_path')} | {
         'local_transform': row['local'].tolist(), 'world_transform': row['world'].tolist(),
         'vertices': array_record(row['vertices'], '<f4'), 'faces': array_record(row['faces'], '<u4'),
-        'uv': array_record(row['uv'], '<f4')}
+        'normals': array_record(row['normals'], '<f4'),
+        'uv': array_record(row['uv'], '<f4'),
+        'presentation_uv': array_record(row['presentation_uv'], '<f4'),
+        'surface_domain': row['surface_domain']}
 
 
 def accessor(gltf, index):
@@ -292,7 +317,8 @@ def compare_glb(source, root, path, tolerances=None, *, retain=None):
         report['transform_representation'] = ('Parent hierarchy and converted local node transforms' if preserve
             else 'Source parent hierarchy baked into world-space mesh vertices; exported mesh nodes are roots with identity transforms')
         report['axis_conversion'] = 'Source Z-up metres to glTF Y-up metres: [x, z, -y]'
-        report['uv_conversion'] = 'Raw TEXCOORD_0 equals authored UV; inverse Trimesh presentation conversion is [u, 1-v]'
+        report['uv_conversion'] = ('Raw TEXCOORD_0 equals retained metric SurfaceDomain UV when bound, '
+            'otherwise authored PLY UV; inverse Trimesh presentation conversion is [u, 1-v]')
         scene, decoded = trimesh_instances(path)
         raw_mesh_nodes = [index for index, row in nodes.items() if row['node'].mesh is not None]
         if {nodes[index]['node'].mesh for index in raw_mesh_nodes} != set(range(len(gltf.meshes))):
@@ -485,10 +511,13 @@ def content_projection(value, root):
     return value
 
 
-def compare_relocated_source(original, original_root, relocated, relocated_root, *, include_camera=True):
-    report = {'passed': False, 'parts': [], 'checks': {}, 'failures': []}
+def compare_relocated_source(original, original_root, relocated, relocated_root, *, include_camera=True,
+                             consumer_snapshot=False):
+    report = {'passed': False, 'parts': [], 'checks': {}, 'failures': [],
+              'scope': 'actual compiled material-UV meshes' if consumer_snapshot else 'exact authored source relocation'}
     try:
-        before, after = source_geometry(original, original_root), source_geometry(relocated, relocated_root)
+        before = source_geometry(original, original_root)
+        after = source_geometry(relocated, relocated_root, resolve_domains=not consumer_snapshot)
         report['checks']['part_binding_set'] = set(before) == set(after)
         report['checks']['project_identity'] = original['id'] == relocated['id']
         keys = ('units', 'up_axis', 'materials', 'lights', 'environment', 'timeline') + (('camera',) if include_camera else ())
@@ -502,14 +531,20 @@ def compare_relocated_source(original, original_root, relocated, relocated_root,
                 continue
             actual = after[binding]
             checks = row['checks']
-            for key in ('vertices', 'faces', 'uv'):
+            for key in ('vertices', 'faces', 'normals', 'uv'):
                 checks[key + '_exact'] = ((actual[key] is None and expected[key] is None) or
                                         actual[key] is not None and expected[key] is not None and bool(np.array_equal(actual[key], expected[key])))
-            checks.update(ply_bytes_exact=actual['file']['sha256'] == expected['file']['sha256'],
+            checks.update(surface_domain_exact=actual['surface_domain'] == expected['surface_domain'],
                           parent_id=actual['parent_id'] == expected['parent_id'],
                           material_id=actual['material_id'] == expected['material_id'],
                           local_transform_exact=bool(np.array_equal(actual['local'], expected['local'])),
                           world_transform_exact=bool(np.array_equal(actual['world'], expected['world'])))
+            if not consumer_snapshot or expected['surface_domain'] is None:
+                checks['ply_bytes_exact'] = actual['file']['sha256'] == expected['file']['sha256']
+                checks['presentation_uv_exact'] = (
+                    actual['presentation_uv'] is None and expected['presentation_uv'] is None or
+                    actual['presentation_uv'] is not None and expected['presentation_uv'] is not None and
+                    bool(np.array_equal(actual['presentation_uv'], expected['presentation_uv'])))
             row.update(source=source_record(expected), relocated=source_record(actual))
         for row in report['parts']:
             row['passed'] = bool(row['checks']) and all(row['checks'].values())
@@ -577,7 +612,7 @@ def portable_worker(request_path):
         shutil.copy2(frame['image_path'], output / 'portable-native.png')
         report['presented_image'] = file_record(output / 'portable-native.png')
         snapshot = load(render_directory / 'snapshot.json')
-        comparison = compare_relocated_source(rendered_source, project, snapshot, project)
+        comparison = compare_relocated_source(rendered_source, project, snapshot, project, consumer_snapshot=True)
         write(output / 'portable-render-snapshot-comparison.json', comparison)
         report['checks']['render_consumed_every_relocated_mesh'] = comparison['passed']
         closure.verify_originals()

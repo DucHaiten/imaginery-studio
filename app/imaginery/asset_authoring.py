@@ -25,7 +25,7 @@ SCHEMA = 'imaginery.asset-authoring.v051'
 VERSION = 1
 IMPLEMENTATION_MODULES = ('authoring_geometry', 'authoring_relations', 'authoring_topology',
                           'authoring_uv', 'geometry_v050', 'reconstruction_surface',
-                          'meshes', 'physics', 'store')
+                          'surface_domain', 'meshes', 'physics', 'store')
 MAX_PARTS = 128
 _DEFAULT_MATERIAL = {'type': 'principled', 'base_color': [.5, .5, .5], 'roughness': .5,
                      'metallic': 0, 'ior': 1.5, 'clearcoat': 0, 'anisotropic': 0,
@@ -351,6 +351,14 @@ def _merge(existing, candidate, root):
     # Reading the baseline validates its retained byte identity even when the
     # new generation would use the same array shape.
     old_arrays = _read(baseline, root)
+    if existing['geometry'].get('authoring', {}).get('topology_refinement') is not None:
+        from .authoring_topology import refinement_history
+        refinement_history(existing['geometry'], root, entity_id=existing['id'])
+    if 'surface_domain' in existing['geometry']:
+        from .surface_domain import read_surface_domain
+        read_surface_domain(root, existing['geometry']['surface_domain'], entity_id=existing['id'],
+            part_id=existing['geometry'].get('id'), mesh_ref={'path': existing['geometry']['path'],
+                'sha256': existing['geometry']['artifact_sha256'], 'immutable': True})
     if baseline.get('artifact_sha256') == fresh['baseline_geometry']['artifact_sha256']:
         _read(existing['geometry'], root)
         candidate['geometry'] = copy.deepcopy(existing['geometry'])
@@ -378,6 +386,14 @@ def _merge(existing, candidate, root):
         uv = new['uv'].astype(float) + current['uv'].astype(float) - old_arrays['uv'].astype(float)
         merged = validate_mesh_arrays(vertices, current['faces'], uv=uv, require_closed=True)
         candidate['geometry'] = _geometry(merged, root, candidate['id'], fresh['part_id'])
+    if 'surface_domain' in existing['geometry']:
+        # A metric field belongs to its retained surface rows, independently
+        # of presentation UV and compatible producer dimension changes.
+        from .surface_domain import read_surface_domain
+        read_surface_domain(root, existing['geometry']['surface_domain'], entity_id=candidate['id'],
+            part_id=candidate['geometry'].get('id'), mesh_ref={'path': candidate['geometry']['path'],
+                'sha256': candidate['geometry']['artifact_sha256'], 'immutable': True})
+        candidate['geometry']['surface_domain'] = copy.deepcopy(existing['geometry']['surface_domain'])
     generated = old['generated_transform']
     for field in ('position', 'rotation'):
         candidate[field] = (np.asarray(candidate[field]) + np.asarray(existing[field]) - np.asarray(generated[field])).tolist()

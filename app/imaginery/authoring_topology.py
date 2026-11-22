@@ -1,4 +1,4 @@
-"""Owned local triangle refinement and replayable surface correspondence.
+"""Owned atlas/refinement operations and replayable surface correspondence.
 
 One selected triangle becomes three triangles around its rounded centroid.
 Original vertex/attribute rows and every unselected face retain their indices.
@@ -21,12 +21,14 @@ import tempfile
 import numpy as np
 
 from .authoring_geometry import AuthoringMeshError, _affected_intersections, _indices, _read
-from .authoring_uv import _finish, _stable_input, retained_surface
+from .authoring_uv import _finish, _stable_input, atlas_arrays, retained_surface
 from .meshes import topology_report, validate_mesh_arrays
 
 
 SCHEMA = 'imaginery.triangle-centroid-refinement.v051'
 VERSION = 1
+CORRESPONDENCE_SCHEMA = 'imaginery.surface-topology-correspondence.v051'
+CORRESPONDENCE_VERSION = 2
 MAX_SELECTED_FACES = 4096
 MAX_VERTICES = 200000
 MAX_FACES = 400000
@@ -211,13 +213,44 @@ def _read_ref(reference, root):
     return path, data
 
 
+def _operation(record):
+    return 'triangle_centroid_split' if record['schema'] == SCHEMA else record['operation']
+
+
+def _reproduce_operation(original, record):
+    operation = _operation(record)
+    if operation == 'triangle_centroid_split':
+        return centroid_refine_arrays(original, record['mapping']['selected_face_indices'],
+                                      record['measurement']['surface_error']['max_surface_error_m'])
+    if operation == 'uv_atlas':
+        return atlas_arrays(original, padding=record['measurement']['padding'])
+    raise AuthoringMeshError('Unknown retained surface operation')
+
+
+def _same_witness_document(actual, expected):
+    # Python equality alone treats True, 1 and 1.0 as the same map entry.
+    # Retained witnesses must reproduce both their values and their JSON types.
+    try:
+        return (json.dumps(actual, sort_keys=True, separators=(',', ':'), allow_nan=False) ==
+                json.dumps(expected, sort_keys=True, separators=(',', ':'), allow_nan=False))
+    except (TypeError, ValueError) as exc:
+        raise AuthoringMeshError('Topology correspondence contains noncanonical witness data') from exc
+
+
 def refinement_history(part, root, *, entity_id=None):
-    """Validate every retained operation, not just a caller-supplied map label."""
+    """Validate mixed operations, including unchanged historical v1 witnesses.
+
+    The public name and geometry head remain compatible with centroid callers.
+    Geometry/UV edits between retained steps may change attributes but cannot
+    change index correspondence without another validated operation record.
+    """
     head = part.get('authoring', {}).get('topology_refinement')
     if head is None:
         return []
     if (not isinstance(head, dict) or set(head) != {'schema', 'version', 'witness', 'depth'} or
-            head.get('schema') != SCHEMA or type(head.get('version')) is not int or head.get('version') != VERSION or
+            (head.get('schema'), head.get('version')) not in (
+                (SCHEMA, VERSION), (CORRESPONDENCE_SCHEMA, CORRESPONDENCE_VERSION)) or
+            type(head.get('version')) is not int or
             type(head.get('depth')) is not int or not 1 <= head['depth'] <= MAX_HISTORY):
         raise AuthoringMeshError('Unknown topology correspondence head')
     reference, records, seen = head['witness'], [], set()
@@ -230,9 +263,15 @@ def refinement_history(part, root, *, entity_id=None):
             record = json.loads(data)
         except (ValueError, UnicodeDecodeError) as exc:
             raise AuthoringMeshError('Topology correspondence is not valid JSON') from exc
-        if (not isinstance(record, dict) or set(record) != {'schema', 'version', 'entity_id', 'part_id',
-                'input_mesh', 'output_mesh', 'previous', 'mapping', 'measurement'} or
-                record.get('schema') != SCHEMA or type(record.get('version')) is not int or record.get('version') != VERSION or
+        legacy = isinstance(record, dict) and record.get('schema') == SCHEMA
+        expected_keys = {'schema', 'version', 'entity_id', 'part_id', 'input_mesh',
+                         'output_mesh', 'previous', 'mapping', 'measurement'}
+        if not legacy:
+            expected_keys.add('operation')
+        if (not isinstance(record, dict) or set(record) != expected_keys or
+                (record.get('schema'), record.get('version')) not in (
+                    (SCHEMA, VERSION), (CORRESPONDENCE_SCHEMA, CORRESPONDENCE_VERSION)) or
+                type(record.get('version')) is not int or
                 record.get('part_id') != part.get('id') or
                 entity_id is not None and record.get('entity_id') != entity_id):
             raise AuthoringMeshError('Topology correspondence does not match its source owner')
@@ -240,23 +279,27 @@ def refinement_history(part, root, *, entity_id=None):
             _read_ref(record[key], root)
         original, produced = _read(record['input_mesh'], root), _read(record['output_mesh'], root)
         try:
-            expected = centroid_refine_arrays(original, record['mapping']['selected_face_indices'],
-                                              record['measurement']['surface_error']['max_surface_error_m'])
+            expected = _reproduce_operation(original, record)
         except (KeyError, TypeError) as exc:
             raise AuthoringMeshError('Topology correspondence has incomplete witness data') from exc
-        if record['mapping'] != expected['mapping'] or record['measurement'] != expected['measurement']:
+        if (not _same_witness_document(record['mapping'], expected['mapping']) or
+                not _same_witness_document(record['measurement'], expected['measurement'])):
             raise AuthoringMeshError('Topology correspondence witness does not reproduce the declared operation')
         if any(not np.array_equal(produced[key], expected['arrays'][key]) for key in ('vertices', 'faces', 'normals', 'uv')):
-            raise AuthoringMeshError('Topology correspondence output differs from its real centroid construction')
+            raise AuthoringMeshError('Topology correspondence output differs from its real surface construction')
         records.append({'reference': copy.deepcopy(reference), 'record': record,
                         'original': original, 'produced': produced})
         reference = record['previous']
     records.reverse()
     if len(records) != head['depth']:
         raise AuthoringMeshError('Topology correspondence depth differs from the retained chain')
+    if ((records[-1]['record']['schema'], records[-1]['record']['version']) !=
+            (head['schema'], head['version']) or
+            head['schema'] == SCHEMA and any(item['record']['schema'] != SCHEMA for item in records)):
+        raise AuthoringMeshError('Topology correspondence head differs from its retained operation version')
     for previous, following in zip(records, records[1:]):
         if not _same_topology(previous['produced'], following['original']):
-            raise AuthoringMeshError('Sequential refinements have no compatible topology correspondence')
+            raise AuthoringMeshError('Sequential surface operations have no compatible topology correspondence')
     current = _read(part, root)
     if not _same_topology(records[-1]['produced'], current):
         raise AuthoringMeshError('Current topology changed outside the retained refinement correspondence')
@@ -288,6 +331,55 @@ def _persist_witness(root, document):
     return _ref(path.relative_to(Path(root).resolve()).as_posix(), signature)
 
 
+def topology_operation_sources(mapping, operation):
+    """Return exact vertex and face ancestry for an independent surface field."""
+    if operation == 'uv_atlas':
+        return {'vertex_sources': copy.deepcopy(mapping['vertex_sources']),
+                'barycentric_sources': None, 'face_sources': copy.deepcopy(mapping['face_sources'])}
+    if operation != 'triangle_centroid_split':
+        raise AuthoringMeshError('Unknown surface-domain correspondence operation')
+    vertices = list(range(mapping['input_vertices'])) + [-1] * len(mapping['appended_vertex_indices'])
+    barycentric = {str(index): {'vertices': copy.deepcopy(sources),
+                               'weight_numerators': copy.deepcopy(mapping['weight_numerators']),
+                               'weight_denominator': mapping['weight_denominator']}
+                   for index, sources in zip(mapping['appended_vertex_indices'], mapping['appended_vertex_sources'])}
+    faces = list(range(mapping['input_faces']))
+    for parent in mapping['selected_face_indices']:
+        faces.extend([parent, parent])
+    return {'vertex_sources': vertices, 'barycentric_sources': barycentric, 'face_sources': faces}
+
+
+def validate_surface_domain_input(root, entity, part, original):
+    if 'surface_domain' in part:
+        from .surface_domain import read_surface_domain
+        read_surface_domain(root, part['surface_domain'], entity_id=entity['id'],
+                            part_id=part.get('id'), mesh_ref=_ref(original['path'], original['sha256']))
+
+
+def append_correspondence(group, root, *, operation):
+    """Retain a checked operation and transport any separately bound domain."""
+    receipt, part, history = group['receipt'], group['part'], group['history']
+    before = _ref(receipt['before_path'], receipt['before_sha256'])
+    after = _ref(receipt['after_path'], receipt['after_sha256'])
+    document = {'schema': CORRESPONDENCE_SCHEMA, 'version': CORRESPONDENCE_VERSION,
+                'operation': operation, 'entity_id': group['entity']['id'], 'part_id': part.get('id'),
+                'input_mesh': before, 'output_mesh': after,
+                'previous': copy.deepcopy(history[-1]['reference']) if history else None,
+                'mapping': group['refined']['mapping'], 'measurement': group['refined']['measurement']}
+    reference = _persist_witness(root, document)
+    part.setdefault('authoring', {})['topology_refinement'] = {
+        'schema': CORRESPONDENCE_SCHEMA, 'version': CORRESPONDENCE_VERSION,
+        'witness': reference, 'depth': len(history) + 1}
+    if 'surface_domain' in part:
+        from .surface_domain import remap_surface_domain
+        part['surface_domain'] = remap_surface_domain(root, part['surface_domain'], before, after,
+            entity_id=group['entity']['id'], part_id=part.get('id'),
+            **topology_operation_sources(group['refined']['mapping'], operation))
+        receipt['surface_domain'] = copy.deepcopy(part['surface_domain'])
+    receipt['correspondence'] = copy.deepcopy(reference)
+    part['authoring']['surface_edit'] = copy.deepcopy(receipt)
+
+
 def apply_topology_refinements(source, root, refinements):
     if not isinstance(refinements, list) or not refinements:
         raise AuthoringMeshError('topology_refinements must be a nonempty list')
@@ -307,6 +399,7 @@ def apply_topology_refinements(source, root, refinements):
         history = refinement_history(part, root, entity_id=entity['id'])
         if len(history) >= MAX_HISTORY:
             raise AuthoringMeshError('Topology refinement history reached its admitted depth of 32')
+        validate_surface_domain_input(root, entity, part, original)
         refined = centroid_refine_arrays(original, request.get('face_indices'), limit)
         total += len(refined['mapping']['selected_face_indices'])
         if total > MAX_SELECTED_FACES:
@@ -333,20 +426,32 @@ def apply_topology_refinements(source, root, refinements):
         _stable_input(root, group['original'])
     result = _finish(proposal, groups, root)
     for group in groups:
-        receipt, part = group['receipt'], group['part']
-        history = group['history']
-        document = {'schema': SCHEMA, 'version': VERSION, 'entity_id': group['entity']['id'],
-                    'part_id': part.get('id'),
-                    'input_mesh': _ref(receipt['before_path'], receipt['before_sha256']),
-                    'output_mesh': _ref(receipt['after_path'], receipt['after_sha256']),
-                    'previous': copy.deepcopy(history[-1]['reference']) if history else None,
-                    'mapping': group['refined']['mapping'], 'measurement': group['refined']['measurement']}
-        reference = _persist_witness(root, document)
-        part.setdefault('authoring', {})['topology_refinement'] = {
-            'schema': SCHEMA, 'version': VERSION, 'witness': reference, 'depth': len(history) + 1}
-        receipt['correspondence'] = copy.deepcopy(reference)
-        part['authoring']['surface_edit'] = copy.deepcopy(receipt)
+        append_correspondence(group, root, operation='triangle_centroid_split')
     return result
+
+
+def _replay_operation(arrays, item):
+    record = item['record']
+    if not _same_topology(arrays, item['original']):
+        raise AuthoringMeshError('Replay input topology differs from the retained surface correspondence')
+    if _operation(record) == 'triangle_centroid_split':
+        return centroid_refine_arrays(arrays, record['mapping']['selected_face_indices'],
+                                      record['measurement']['surface_error']['max_surface_error_m'])
+    # Atlas UVs are authored layout, not a request to classify a new dominant
+    # axis on every regeneration. Reuse its verified index map and UV rows;
+    # producer positions/normals travel through the exact seam vertex sources.
+    from .geometry_v050 import _normals
+    indices = np.asarray(record['mapping']['vertex_sources'], dtype=np.int64)
+    normals = arrays['normals']
+    if normals is None:
+        normals = _normals(arrays['vertices'].astype(float), arrays['faces'])
+    produced = item['produced']
+    output = validate_mesh_arrays(arrays['vertices'][indices], produced['faces'],
+                                  normals[indices], produced['uv'])
+    return {'arrays': output, 'measurement': {'operation': 'replay_retained_uv_atlas',
+            'vertex_mapping': 'verified output-to-input source indices',
+            'uv_layout': 'retained authored atlas rows; no reprojection or chart reassignment',
+            'input_vertices': len(arrays['vertices']), 'output_vertices': len(output['vertices'])}}
 
 
 def replay_refinement_deltas(existing, old_baseline, new_baseline, root):
@@ -364,15 +469,15 @@ def replay_refinement_deltas(existing, old_baseline, new_baseline, root):
     if not _same_topology(old, fresh) or not _same_topology(old, history[0]['original']):
         raise AuthoringMeshError('Procedural baseline topology is incompatible with the retained refinement correspondence')
     old_refined, fresh_refined = old, fresh
-    bounds = []
+    bounds, operations = [], []
     for item in history:
         record = item['record']
-        selected = record['mapping']['selected_face_indices']
-        limit = record['measurement']['surface_error']['max_surface_error_m']
-        a = centroid_refine_arrays(old_refined, selected, limit)
-        b = centroid_refine_arrays(fresh_refined, selected, limit)
+        a = _replay_operation(old_refined, item)
+        b = _replay_operation(fresh_refined, item)
         old_refined, fresh_refined = a['arrays'], b['arrays']
-        bounds.append({'old': a['measurement']['surface_error'], 'new': b['measurement']['surface_error']})
+        operations.append(_operation(record))
+        if _operation(record) == 'triangle_centroid_split':
+            bounds.append({'old': a['measurement']['surface_error'], 'new': b['measurement']['surface_error']})
     if not _same_topology(current, old_refined):
         raise AuthoringMeshError('Edited source no longer matches the replayed refinement topology')
     delta = current['vertices'].astype(float) - old_refined['vertices'].astype(float)
@@ -400,7 +505,9 @@ def replay_refinement_deltas(existing, old_baseline, new_baseline, root):
     for original in (old, fresh, current):
         _stable_input(root, original)
     return {'arrays': arrays, 'authoring': copy.deepcopy(part.get('authoring', {})),
-            'measurement': {'operation': 'replay_centroid_refinement_deltas', 'entity_id': existing['id'],
+            'measurement': {'operation': ('replay_centroid_refinement_deltas' if 'uv_atlas' not in operations
+                                           else 'replay_surface_correspondence_deltas'),
+                'entity_id': existing['id'], 'operations': operations,
                 'part_id': part.get('id'), 'steps': len(history),
                 'coordinate_space': 'entity_local_m',
                 'old_baseline': _ref(old['path'], old['sha256']),
