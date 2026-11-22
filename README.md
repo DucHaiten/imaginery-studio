@@ -1,5 +1,11 @@
 # Imaginery Studio
 
+Phiên bản repo: [v0.5.1-progress.1](REPOSITORY_VERSION.json), ngày 23/11/2026, múi giờ Asia/Saigon. Phiên bản ứng dụng: 0.5.1.
+
+Đợt này cập nhật phạm vi benchmark, chính sách kiểm chất lượng và cách đánh phiên bản cho từng lần cập nhật repo theo [quyết định ngày 23/11/2026](docs/development/qualification_policy_2026_11_23.md). Mỗi mốc ghi rõ thay đổi và bằng chứng quan sát được; các bản tiến độ có thể phát hành trước khi đạt chất lượng cuối. Mục tiêu sản phẩm đầy đủ tiếp tục được theo dõi trong chỉ mục triển khai.
+
+Bản ứng dụng được kiểm chứng gần nhất mang mã `419b2063`: 502 ca hồi quy đạt, tác vụ dựng và sửa ê tô qua renderer native hoàn tất, cùng bằng chứng chỉnh lưới cục bộ và consumer độc lập. [Chỉ mục bằng chứng hiện hành](docs/development/production_asset_work_index.json) giữ kết quả và mã băm đầy đủ của từng lượt.
+
 Studio 3D chỉnh sửa được với bộ chạy Windows x64 và Linux x86_64, lựa chọn CPU hoặc GPU trong giao diện, CLI và MCP. Ứng dụng có giao diện Qt, nguồn cảnh có revision, recipe Python, timeline, nhập model, xuất ảnh/video và các adapter render Mitsuba, LuxCore. Công cụ hình học Ink được giữ cùng nguồn và giấy phép MIT.
 
 [Tải bản đóng gói](https://github.com/DucHaiten/imaginery-studio/releases) · [Windows](docs/WINDOWS.md) · [Cập nhật Linux](docs/LINUX_GPU_UPDATE.md) · [Thiết bị render](docs/NATIVE_RENDER_BACKENDS.md) · [Ảnh và video thử nghiệm](docs/GALLERY.md) · [Hướng dẫn sử dụng](docs/RUNNING.md)

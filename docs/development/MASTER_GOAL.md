@@ -18,14 +18,22 @@ Tiếp tục từ ProjectStore, Service, AuthoringSession, vòng kiểm chứng,
 
 Tài liệu và repo tham khảo hỗ trợ quyết định thiết kế. Chúng không tự thay mục tiêu hoặc xác nhận một tính năng đã có. Khi chọn áp dụng một phần, ghi phần mã được tích hợp, cách gọi lại và bằng chứng kiểm tương ứng.
 
-17 gói WP00 đến WP16 là cách tổ chức công việc. Các nghĩa vụ gốc, 841 bước, 83 đơn vị tính toán, 57 ca sử dụng, 29 gói nâng cấp, Q01 đến Q15 và các nghĩa vụ v0.5.1 vẫn được giữ trong kế hoạch tổng thể. Kết quả của một ca phòng hoặc chân dung chỉ đóng được phần nó thực sự kiểm.
+17 gói WP00 đến WP16 là cách tổ chức công việc. Các nghĩa vụ gốc, 841 bước, 83 đơn vị tính toán, 57 ca sử dụng, 29 gói nâng cấp, Q01 đến Q15 và các nghĩa vụ v0.5.1 được giữ để truy vết trong kế hoạch tổng thể. Phạm vi chứng minh năng lực và cách phát hành hiện hành tuân theo [chính sách ngày 23/11/2026](qualification_policy_2026_11_23.md); các tập bài cũ không được cộng thành yêu cầu mở rộng bộ đại diện mới. Kết quả của một bài chỉ đóng được phần nó thực sự kiểm.
+
+## Phạm vi kiểm chứng hiện hành
+
+Giữ mục tiêu chất lượng cao trong một bộ sản phẩm hữu hạn: nam, nữ và sinh vật trong hai phong cách photoreal và anime 3D nhìn như 2D; một game hoàn chỉnh có vòng chơi rõ trong một thị trấn nhỏ; một cảnh phim khoảng một phút do người dùng chọn được tái hiện bằng code; và video tạo bằng code từ prompt của người dùng. Phạm vi nhỏ cho phép tập trung vào hình ảnh, chi tiết, hành động, tương tác, câu chuyện và âm thanh của sản phẩm thực.
+
+Thực hiện từ dễ đến khó và dùng lại công cụ, tài sản, dữ liệu giữa các bài. Mỗi lần cập nhật repo có một phiên bản tiến độ riêng theo [REPOSITORY_VERSION.json](../../REPOSITORY_VERSION.json). Có thể phát hành phần đã làm tròn vai trước khi đạt chất lượng cuối hoặc hoàn tất cả bộ đại diện. Phạm vi thay đổi và bằng chứng của mỗi bản phải được ghi đúng; nghiệm thu sản phẩm cuối là quyết định riêng.
+
+Hướng dựng và hoàn thiện bề mặt dùng chung nguồn khối hoặc mesh cho biểu diễn Ink và lưới chỉnh sửa được ghi trong [quyết định kỹ thuật](ink_surface_authoring_direction.md). Phần đã tồn tại và phần cần triển khai được tách rõ trong tài liệu đó.
 
 ## Trạng thái phải đọc trước khi tiếp tục
 
-Đọc [chỉ mục triển khai](execution_index.json), [hợp đồng kế hoạch đã xác nhận](master_plan_contract.json) và bằng chứng của mốc đang xử lý. Kiểm HEAD thực tế trước khi sửa mã. Giữ các lượt thất bại và đánh dấu kết quả bị mất hiệu lực khi source, implementation hoặc consumer đổi.
+Đọc [chỉ mục triển khai](execution_index.json), [chính sách hiện hành](qualification_policy_2026_11_23.md), [hợp đồng kế hoạch đã xác nhận](master_plan_contract.json) và bằng chứng của mốc đang xử lý. Kiểm HEAD thực tế trước khi sửa mã. Giữ các lượt thất bại và đánh dấu kết quả bị mất hiệu lực khi source, implementation hoặc consumer đổi.
 
 Mỗi mốc phải ghi mục tiêu đang xử lý, đầu vào, thay đổi, phép kiểm, file thật, phạm vi đạt và việc còn mở. Chỉ ghi hoàn thành khi nghĩa vụ tương ứng có bằng chứng. Không dùng số dòng mã, số test hoặc việc export được một file để thay cho chất lượng sản phẩm.
 
-Người dùng đã nhắc lại ngày 22/11/2026 rằng hoàn tất một đợt cập nhật không phải điểm dừng của mục tiêu tổng thể. Sau khi một phần đã qua kiểm, tiếp tục phần việc có đủ đầu vào và quyền thực hiện. Mốc báo cáo giữ tiến độ liên tục; nó không tự đổi yêu cầu hoàn thành thành một bài kiểm nhỏ hơn.
+Người dùng đã nhắc lại ngày 22/11/2026 rằng hoàn tất một đợt cập nhật không phải điểm dừng của mục tiêu tổng thể. Sau khi một phần đã qua kiểm, tiếp tục phần việc có đủ đầu vào và quyền thực hiện. Chỉ đạo ngày 23/11/2026 xác lập quy mô bộ đại diện và cho phép công bố từng mốc có tiến bộ thực trước chất lượng cuối.
 
-Mốc hiện hành bắt đầu từ P1: cảnh phòng có cửa, bàn, ghế, đèn và rèm qua producer chung có checkpoint. Phạm vi triển khai và kết quả cụ thể nằm trong [tài liệu procedural authoring](../upgrade_v051/procedural_room_authoring.md).
+Mốc đã kiểm gần nhất gồm sản xuất tài sản có bộ phận chỉnh được, sửa lỗi qua checkpoint sở hữu tác vụ, tinh chỉnh lưới cục bộ và kiểm bản xuất bằng consumer độc lập. Phần tiếp nối là miền bề mặt bền vững và ánh xạ chi tiết qua thay đổi lưới, bắt đầu trên đồ vật hữu hạn. Trạng thái và bằng chứng nằm trong [chỉ mục công việc tài sản](production_asset_work_index.json). Bằng chứng cảnh phòng trước đó tiếp tục được giữ trong [tài liệu procedural authoring](../upgrade_v051/procedural_room_authoring.md).
