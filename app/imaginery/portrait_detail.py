@@ -853,6 +853,252 @@ def _boundary_loops(faces):
     return result
 
 
+def _collapse_float32_return_edges(vertices, faces, exterior_vertices, exterior_faces, roots):
+    """Triangulate collapsed return strips in their actual stored precision.
+
+    Adjacent return samples can share one nearest anatomical point. Welding
+    those zero-length edges turns the last quad into a triangle instead of
+    exporting a zero-area triangle. Exterior rows and faces keep their exact
+    identities. Distinct positions and merely small triangles are not merged.
+    """
+    vertices = np.asarray(vertices, float)
+    faces = np.asarray(faces, np.int64)
+    roots = np.asarray(roots, np.int64)
+    rounded = np.asarray(vertices, np.float32)
+    returned = faces[exterior_faces:]
+    edges = np.sort(np.concatenate([returned[:, [0, 1]], returned[:, [1, 2]], returned[:, [2, 0]]]), axis=1)
+    edges = np.unique(edges, axis=0)
+    coincident = edges[np.all(rounded[edges[:, 0]] == rounded[edges[:, 1]], axis=1)]
+    parent = np.arange(len(vertices))
+
+    def representative(index):
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    for a, b in coincident:
+        a, b = representative(a), representative(b)
+        if a == b:
+            continue
+        if a < exterior_vertices and b < exterior_vertices:
+            raise ValueError('Anatomical return collapse would merge distinct exterior vertices')
+        keep, remove = min(a, b), max(a, b)
+        parent[remove] = keep
+    mapping = np.asarray([representative(i) for i in range(len(vertices))])
+    triangles = mapping[returned]
+    retained = ((triangles[:, 0] != triangles[:, 1]) & (triangles[:, 1] != triangles[:, 2])
+                & (triangles[:, 2] != triangles[:, 0]))
+    output_faces = np.vstack([faces[:exterior_faces], triangles[retained]])
+    mapped_roots = mapping[roots]
+    used = np.unique(np.r_[output_faces.ravel(), mapped_roots])
+    kept = np.r_[np.arange(exterior_vertices), used[used >= exterior_vertices]]
+    remap = np.full(len(vertices), -1, int)
+    remap[kept] = np.arange(len(kept))
+    output_vertices = vertices[kept]
+    output_faces = remap[output_faces]
+    output_roots = remap[mapped_roots]
+    if not np.array_equal(output_vertices[output_roots].astype(np.float32), rounded[roots]):
+        raise ValueError('Anatomical return collapse changed a stored attachment position')
+    report = {'method': 'collapse only connected return edges with identical Float32 positions',
+              'coincident_return_edges': len(coincident),
+              'collapsed_return_vertices': len(vertices) - len(output_vertices),
+              'collapsed_return_triangles': int((~retained).sum()),
+              'exterior_positions_unchanged': np.array_equal(output_vertices[:exterior_vertices], vertices[:exterior_vertices]),
+              'exterior_faces_unchanged': np.array_equal(output_faces[:exterior_faces], faces[:exterior_faces]),
+              'float32_attachment_positions_unchanged': True,
+              'attachment_representative_max_change_m': float(np.linalg.norm(output_vertices[output_roots] - vertices[roots], axis=1).max()) if len(roots) else 0.}
+    return output_vertices, output_faces, output_roots, report
+
+
+def _anatomical_classification_support(anatomy):
+    """Close open support boundaries only to define a continuous signed field.
+
+    The caps are never delivered and never become attachment triangles. Query
+    their small mesh separately: a long cap triangle must not expand the
+    nearest-triangle search radius over the complete anatomical mesh.
+    """
+    import trimesh
+    from .reconstruction_surface import boundary_loops
+    directed=np.concatenate([anatomy.faces[:,[0,1]],anatomy.faces[:,[1,2]],anatomy.faces[:,[2,0]]])
+    _,inverse,count=np.unique(np.sort(directed,axis=1),axis=0,return_inverse=True,return_counts=True)
+    boundary=directed[count[inverse]==1]
+    vertices=anatomy.vertices.tolist();caps=[]
+    for ring in boundary_loops(anatomy.faces):
+        edges=boundary[np.isin(boundary,ring).all(1)]
+        centre=len(vertices);vertices.append(anatomy.vertices[ring].mean(0).tolist())
+        caps.extend([[int(b),int(a),centre] for a,b in edges])
+    vertices=np.asarray(vertices,float);caps=np.asarray(caps,int).reshape(-1,3)
+    faces=np.vstack([anatomy.faces,caps])
+    closed=trimesh.Trimesh(vertices,faces,process=False)
+    if not closed.is_watertight or not closed.is_winding_consistent:
+        raise ValueError('Anatomical side classification requires closed oriented temporary support')
+    support=None
+    if len(caps):
+        _,_,normals,_=_mesh_arrays({'vertices':vertices,'faces':faces})
+        used=np.unique(caps);mapping=np.full(len(vertices),-1,int);mapping[used]=np.arange(len(used))
+        support=SurfaceContact({'vertices':vertices[used],'faces':mapping[caps],'normals':normals[used]})
+    # Interpolated vertex normals do not define inside/outside, even on a
+    # convex tetrahedron. Use the native geometric first hit of the actual
+    # closed mesh, preserving an already initialized renderer/backend.
+    from .renderer import _runtime
+    mi,_=_runtime()
+    mesh=mi.Mesh('anatomical_side_classification',len(vertices),len(faces),
+                 has_vertex_normals=False,has_vertex_texcoords=False)
+    params=mi.traverse(mesh)
+    params['vertex_positions']=vertices.astype(np.float32).ravel()
+    params['faces']=faces.astype(np.uint32).ravel();params.update()
+    scene=mi.load_dict({'type':'scene','support':mesh})
+    return support,scene,{'temporary_cap_triangles':len(caps),'temporary_caps_delivered':False,
+        'attachment_support':'unchanged original anatomical triangles',
+        'sign_method':'native first geometric hit on closed oriented support in three ray directions',
+        'native_geometry_precision':'Float32','classification_samples':0,'ray_vote_disagreement_samples':0}
+
+
+def _anatomical_signed_distance(anatomy,points,classification):
+    caps,scene,receipt=classification
+    nearest=anatomy.closest_exact(points)
+    distance=nearest['distance'].copy()
+    if caps is not None:
+        distance=np.minimum(distance,caps.closest_exact(points)['distance'])
+    from .renderer import _runtime
+    mi,dr=_runtime();votes=[]
+    for value in ((1.,.371,.127),(-.213,1.,.519),(.427,-.273,1.)):
+        direction=mi.Vector3f(*value)
+        hit=scene.ray_intersect(mi.Ray3f(mi.Point3f(points.T),direction))
+        votes.append(np.asarray(hit.is_valid()&(dr.dot(direction,hit.n)>0),bool))
+    count=np.sum(votes,axis=0);ambiguous=(count!=0)&(count!=3)
+    receipt['classification_samples']+=len(points)
+    receipt['ray_vote_disagreement_samples']+=int(ambiguous.sum())
+    precision=max(float(np.abs(anatomy.vertices).max()),float(np.ptp(anatomy.vertices,axis=0).max()))*np.finfo(np.float32).eps*16
+    if np.any(ambiguous&(distance>precision)):
+        raise ValueError('Closed anatomical volume has ambiguous native ray classification away from its surface')
+    return np.where(count>=2,-distance,distance)
+
+
+def _construct_anatomical_return(vertices,faces,boundary,edges,target):
+    if not len(boundary):return vertices.copy(),faces.copy(),np.empty(0,int),{}
+    mapping=np.full(len(vertices),-1,int);mapping[boundary]=np.arange(len(boundary))
+    previous=np.arange(len(vertices));rows=[vertices];triangles=[faces];offset=len(vertices)
+    for step in range(1,7):
+        amount=step/6;position=vertices[boundary]*(1-amount)+target*amount
+        ids=offset+np.arange(len(boundary));rows.append(position);offset+=len(position)
+        a,b=edges.T;next_a=ids[mapping[a]];next_b=ids[mapping[b]]
+        triangles.append(np.vstack([np.column_stack([previous[b],previous[a],next_a]),
+                                    np.column_stack([previous[b],next_a,next_b])]))
+        previous=np.full(len(vertices),-1,int);previous[boundary]=ids
+    return _collapse_float32_return_edges(np.vstack(rows),np.vstack(triangles),len(vertices),len(faces),ids)
+
+
+def _uncross_anatomical_roots(vertices,faces,boundary,edges,contact,embedding,*,initial,budget,output,max_trials=16):
+    """Uncross a local root assignment, retaining its exact support tuples."""
+    from .meshes import validate_mesh_arrays
+    from .reconstruction_surface import surface_self_intersections
+    output_v,output_f,roots,topology,pairs=output
+    trials=[];accepted_count=0;maximum_reassignment=0.
+    while len(pairs) and len(trials)<max_trials:
+        root_columns={}
+        for column,vertex in enumerate(roots):root_columns.setdefault(int(vertex),[]).append(column)
+        candidates=set();candidate_checks=0
+        for pair in pairs[:max_trials*8]:
+            if candidate_checks>=max_trials*16:break
+            if np.any(pair<len(faces)):continue
+            sides=[]
+            for triangle in output_f[pair]:
+                root_ids=[int(vertex) for vertex in triangle if int(vertex) in root_columns]
+                sides.append([column for vertex in root_ids for column in root_columns[vertex][:8]] if len(set(root_ids))>=2 else [])
+            for a in sides[0]:
+                if candidate_checks>=max_trials*16:break
+                for b in sides[1]:
+                    if candidate_checks>=max_trials*16:break
+                    candidate_checks+=1
+                    if a==b or embedding[a]!=embedding[b] or contact['faces'][a]!=contact['faces'][b]:continue
+                    if np.linalg.norm(contact['points'][b]-initial[a])>budget[a] or np.linalg.norm(contact['points'][a]-initial[b])>budget[b]:continue
+                    if np.array_equal(contact['points'][a].astype(np.float32),contact['points'][b].astype(np.float32)):continue
+                    candidates.add(tuple(sorted((a,b))))
+        candidates=sorted(candidates,key=lambda pair:(float(np.linalg.norm(contact['points'][pair[0]]-contact['points'][pair[1]])),pair))
+        improved=False
+        for a,b in candidates[:max_trials-len(trials)]:
+            movement=float(np.linalg.norm(contact['points'][a]-contact['points'][b]))
+            for value in contact.values():value[[a,b]]=value[[b,a]]
+            target=contact['points']-contact['normals']*embedding[:,None]
+            candidate_v,candidate_f,candidate_roots,candidate_topology=_construct_anatomical_return(vertices,faces,boundary,edges,target)
+            candidate_pairs=surface_self_intersections(candidate_v.astype(np.float32),candidate_f)
+            admissible=len(candidate_pairs)<len(pairs)
+            if admissible:
+                try:validate_mesh_arrays(candidate_v,candidate_f)
+                except ValueError:admissible=False
+            trials.append({'columns':[int(a),int(b)],'support_face':int(contact['faces'][a]),
+                           'tuple_reassignment_m':movement,'float32_self_intersection_pairs':len(candidate_pairs),'accepted':admissible})
+            if admissible:
+                output_v,output_f,roots,topology,pairs=candidate_v,candidate_f,candidate_roots,candidate_topology,candidate_pairs
+                accepted_count+=1;maximum_reassignment=max(maximum_reassignment,movement);improved=True;break
+            for value in contact.values():value[[a,b]]=value[[b,a]]
+        if not improved:break
+    return output_v,output_f,roots,topology,pairs,{
+        'method':'bounded same-triangle root-edge assignment uncrossing','maximum_trials':max_trials,
+        'maximum_candidate_checks_per_round':max_trials*16,
+        'trials':trials,'accepted_reassignments':accepted_count,'maximum_tuple_reassignment_m':maximum_reassignment,
+        'support_point_normal_face_barycentric_tuples_preserved':True,'exterior_vertex_displacement_m':0.}
+
+
+def _regularize_anatomical_return(vertices,faces,boundary,edges,loops,contact,embedding,anatomy,height):
+    """Resolve a local noninjective nearest-point map within a metric budget.
+
+    Only inferred anatomical correspondences move. Every trial projects back
+    to actual support triangles and the complete Float32 layer is checked.
+    An unresolved return remains a hard geometry failure.
+    """
+    from .reconstruction_surface import surface_self_intersections
+    if not len(boundary):
+        output=_construct_anatomical_return(vertices,faces,boundary,edges,np.empty((0,3)))
+        return (*output,surface_self_intersections(vertices.astype(np.float32),faces),{'iterations':[],'root_displacement_max_m':0.})
+    initial=contact['points'].copy();outer=vertices[boundary]
+    budget=np.minimum(height*.01,np.maximum(height*.004,np.linalg.norm(initial-outer,axis=1)*.25))
+    lookup=np.full(len(vertices),-1,int);lookup[boundary]=np.arange(len(boundary))
+    neighbours=np.empty((len(boundary),2),int)
+    for loop in loops:
+        ids=lookup[loop];neighbours[ids,0]=np.roll(ids,1);neighbours[ids,1]=np.roll(ids,-1)
+    history=[];best=None
+    for attempt in range(9):
+        target=contact['points']-contact['normals']*embedding[:,None]
+        output_v,output_f,roots,topology=_construct_anatomical_return(vertices,faces,boundary,edges,target)
+        pairs=surface_self_intersections(output_v.astype(np.float32),output_f)
+        history.append({'iteration':attempt,'float32_self_intersection_pairs':len(pairs),
+                        'root_displacement_max_m':float(np.linalg.norm(contact['points']-initial,axis=1).max())})
+        if best is None or len(pairs)<best[0]:
+            best=(len(pairs),attempt,output_v,output_f,roots,topology,pairs,
+                  {key:value.copy() for key,value in contact.items()})
+        if not len(pairs) or attempt==8 or np.any((pairs<len(faces)).all(1)):break
+        affected=np.unique(output_f[pairs.ravel()]);affected=affected[affected>=len(vertices)]
+        if not len(affected):break
+        direction=target-outer;den=np.maximum(np.sum(direction*direction,axis=1),1e-30)
+        columns=[]
+        for start in range(0,len(affected),128):
+            delta=output_v[affected[start:start+128],None]-outer
+            amount=np.clip(np.einsum('nki,ki->nk',delta,direction)/den,0,1)
+            columns.extend(np.argmin(np.sum((delta-amount[:,:,None]*direction)**2,axis=2),axis=1))
+        columns=np.unique(columns);selected=np.unique(np.r_[columns,neighbours[columns].ravel()])
+        goal=(contact['points'][selected]+contact['points'][neighbours[selected]].mean(1))*.5
+        projected=anatomy.closest_exact(goal)
+        accepted=np.linalg.norm(projected['points']-initial[selected],axis=1)<=budget[selected]
+        if not accepted.any():break
+        for key in ('points','normals','faces','barycentric','distance'):
+            contact[key][selected[accepted]]=projected[key][accepted]
+    _,retained_iteration,output_v,output_f,roots,topology,pairs,retained_contact=best
+    for key,value in retained_contact.items():contact[key]=value
+    output_v,output_f,roots,topology,pairs,uncrossing=_uncross_anatomical_roots(
+        vertices,faces,boundary,edges,contact,embedding,initial=initial,budget=budget,
+        output=(output_v,output_f,roots,topology,pairs))
+    return output_v,output_f,roots,topology,pairs,{
+        'method':'bounded local anatomical root correspondence regularization','iterations':history,
+        'maximum_iterations':8,'retained_iteration':retained_iteration,
+        'best_float32_self_intersection_pairs':len(pairs),'root_displacement_budget_max_m':float(budget.max()),
+        'root_assignment_uncrossing':uncrossing,
+        'root_displacement_max_m':float(np.linalg.norm(contact['points']-initial,axis=1).max()),
+        'exterior_vertex_displacement_m':0.,'attachment_support':'actual anatomical triangles'}
+
+
 def bind_outer_layer(surface, anatomy_surface, *, face_height, kind):
     """Finish an observed hair/cloth layer against its current anatomical support.
 
@@ -863,7 +1109,7 @@ def bind_outer_layer(surface, anatomy_surface, *, face_height, kind):
     The contact return is part of this layer, not a cosmetic covering object.
     """
     import trimesh
-    from .reconstruction_surface import surface_cross_intersections,partition_surface_fields,split_surface_edges,simplify_boundary_sampling
+    from .reconstruction_surface import surface_cross_intersections,partition_surface_fields,split_surface_edges,simplify_boundary_sampling,surface_self_intersections
     vertices,faces,normals,_=_mesh_arrays(surface);vertices=vertices.copy();faces=faces.copy()
     anatomy=SurfaceContact({'vertices':anatomy_surface['vertices'],'faces':anatomy_surface['faces']})
     height=float(face_height)
@@ -872,39 +1118,29 @@ def bind_outer_layer(surface, anatomy_surface, *, face_height, kind):
     normals=normals[retained];original=vertices.copy()
     clearance=height*.002;embedding=height*.0008;history=[];distance_cache={}
     original_faces=faces.copy();initial_area=float(trimesh.Trimesh(vertices,faces,process=False).area)
-    anatomical_edges=np.sort(np.concatenate([anatomy.faces[:,[0,1]],anatomy.faces[:,[1,2]],anatomy.faces[:,[2,0]]]),axis=1)
-    edge_keys,edge_counts=np.unique(anatomical_edges,axis=0,return_counts=True)
-    open_edges={tuple(map(int,edge)) for edge in edge_keys[edge_counts==1]};open_vertices=set(np.asarray(list(open_edges),int).ravel())
-    boundary_edge=np.zeros((len(anatomy.faces),3),bool)
-    for corner in range(3):
-        edge=anatomy.faces[:,[(corner+1)%3,(corner+2)%3]]
-        boundary_edge[:,corner]=[tuple(sorted(map(int,row))) in open_edges for row in edge]
-    boundary_vertex=np.isin(anatomy.faces,list(open_vertices))
+    classification=_anatomical_classification_support(anatomy)
+    precision=max(float(np.abs(vertices).max()),float(np.ptp(vertices,axis=0).max()))*np.finfo(np.float32).eps*8
     initial_pairs=surface_cross_intersections(anatomy.vertices.astype(np.float32),anatomy.faces,vertices.astype(np.float32),faces)
     for iteration in range(9):
         keys=[np.ascontiguousarray(point).tobytes() for point in vertices]
         missing=np.asarray([i for i,key in enumerate(keys) if key not in distance_cache],int)
         if len(missing):
-            approximate=anatomy.closest(vertices[missing]);signed=np.einsum('ij,ij->i',vertices[missing]-approximate['points'],approximate['normals'])
-            refine=(signed<height*.05)
-            if refine.any():
-                exact=anatomy.closest_exact(vertices[missing[refine]])
-                signed[refine]=np.einsum('ij,ij->i',vertices[missing[refine]]-exact['points'],exact['normals'])
-                on_open_edge=((exact['barycentric']<1e-8)&boundary_edge[exact['faces']]).any(1)
-                on_open_vertex=((exact['barycentric']>1-1e-8)&boundary_vertex[exact['faces']]).any(1)
-                # An open anatomical bust is not a closed solid below its rim.
-                # Its outward side normal cannot classify cloth beneath that
-                # crop as internal anatomy or create a false attachment there.
-                values=signed[refine];values[on_open_edge|on_open_vertex]=exact['distance'][on_open_edge|on_open_vertex];signed[refine]=values
+            signed=_anatomical_signed_distance(anatomy,vertices[missing],classification)
             for index,value in zip(missing,signed):distance_cache[keys[index]]=float(value)
         signed=np.array([distance_cache[key] for key in keys]);margin=signed-clearance
+        # Reclassifying a Float32 boundary by sub-ULP arithmetic noise creates
+        # slivers on every repeated cut. Retain the existing position within
+        # its operation-error bound; the actual triangle contact gate below
+        # still decides whether this exterior is admissible.
+        stable=(margin<0)&(margin>=-precision);margin[stable]=0.
         if np.any(margin<0):
             values=np.column_stack([np.maximum(margin,0)+height*1e-12,np.maximum(-margin,0)+height*1e-12])
             partition,_=partition_surface_fields(vertices,faces,values)
             if 0 not in partition:raise ValueError('Observed outer layer lies entirely inside anatomical support')
             kept=partition[0];vertices=kept['vertices'];faces=kept['faces'];normals=kept['normals']
         pairs=surface_cross_intersections(anatomy.vertices.astype(np.float32),anatomy.faces,vertices.astype(np.float32),faces)
-        history.append({'iteration':iteration,'outer_triangle_contact_pairs':len(pairs),'vertices':len(vertices),'triangles':len(faces)})
+        history.append({'iteration':iteration,'outer_triangle_contact_pairs':len(pairs),'vertices':len(vertices),'triangles':len(faces),
+                        'precision_stabilized_boundary_vertices':int(stable.sum()),'precision_tolerance_m':float(precision)})
         if not len(pairs):break
         vertices,faces=split_surface_edges(vertices,faces,np.unique(pairs[:,1]))
     if len(pairs):
@@ -912,6 +1148,15 @@ def bind_outer_layer(surface, anatomy_surface, *, face_height, kind):
         error.geometry_diagnostic={'vertices':vertices,'faces':faces,'original_vertices':original,
                                    'pairs':pairs,'history':history}
         raise error
+    # Continuous trimming introduces boundary samples that the source-only
+    # sampling pass could not inspect. Admit the simplification only if its
+    # complete exported exterior retains both strict geometric properties.
+    candidate_v,candidate_f,_,post_sampling=simplify_boundary_sampling(vertices,faces,height*.002)
+    candidate_self=surface_self_intersections(candidate_v.astype(np.float32),candidate_f)
+    candidate_cross=surface_cross_intersections(anatomy.vertices.astype(np.float32),anatomy.faces,candidate_v.astype(np.float32),candidate_f)
+    post_sampling={**post_sampling,'candidate_self_intersection_pairs':len(candidate_self),
+                   'candidate_anatomical_contact_pairs':len(candidate_cross),'accepted':not len(candidate_self) and not len(candidate_cross)}
+    if post_sampling['accepted']:vertices,faces=candidate_v,candidate_f
     # Keep the source edge identity for folded facing/stitch construction even
     # after its open boundary has moved to the hidden anatomical attachment.
     loops=_boundary_loops(faces);contact_loops=loops
@@ -937,23 +1182,10 @@ def bind_outer_layer(surface, anatomy_surface, *, face_height, kind):
     directed=np.concatenate([faces[:,[0,1]],faces[:,[1,2]],faces[:,[2,0]]])
     _,inverse,counts=np.unique(np.sort(directed,axis=1),axis=0,return_inverse=True,return_counts=True)
     edges=directed[(counts[inverse]==1)&np.isin(directed,boundary).all(1)]
-    new_vertices=[vertices];new_faces=[faces];root_indices=np.empty(0,int)
     if len(boundary):
-        mapping=np.full(len(vertices),-1,int);mapping[boundary]=np.arange(len(boundary))
         contact=anatomy.closest_exact(contact['points'])
-        target=contact['points']-contact['normals']*root_embedding[:,None]
-        previous=np.arange(len(vertices));steps=6;offset=len(vertices)
-        for step in range(1,steps+1):
-            t=step/steps;position=vertices[boundary]*(1-t)+target*t
-            ids=offset+np.arange(len(boundary))
-            new_vertices.append(position);offset+=len(position)
-            a,b=edges.T;next_a=ids[mapping[a]];next_b=ids[mapping[b]]
-            wall=np.vstack([np.column_stack([previous[b],previous[a],next_a]),np.column_stack([previous[b],next_a,next_b])])
-            wall=wall[(wall[:,0]!=wall[:,1])&(wall[:,1]!=wall[:,2])&(wall[:,2]!=wall[:,0])]
-            new_faces.append(wall)
-            previous=np.full(len(vertices),-1,int);previous[boundary]=ids
-        root_indices=ids
-    output_v=np.vstack(new_vertices);output_f=np.vstack(new_faces)
+    output_v,output_f,root_indices,return_topology,self_pairs,correspondence=_regularize_anatomical_return(
+        vertices,faces,boundary,edges,contact_loops,contact,root_embedding,anatomy,height)
     cross=np.cross(output_v[output_f[:,1]]-output_v[output_f[:,0]],output_v[output_f[:,2]]-output_v[output_f[:,0]])
     output_n=np.zeros_like(output_v)
     for corner in range(3):np.add.at(output_n,output_f[:,corner],cross)
@@ -964,7 +1196,9 @@ def bind_outer_layer(surface, anatomy_surface, *, face_height, kind):
     self_pairs=surface_self_intersections(output_v.astype(np.float32),output_f)
     if len(self_pairs):
         error=ValueError('Anatomical layer return intersects itself: '+str(len(self_pairs)))
-        error.geometry_diagnostic={'vertices':output_v,'faces':output_f,'pairs':self_pairs,'history':history}
+        error.geometry_diagnostic={'vertices':output_v,'faces':output_f,'pairs':self_pairs,'history':history,
+                                   'root_correspondence':correspondence,'post_trim_boundary_sampling':post_sampling,
+                                   'classification':classification[2]}
         raise error
     result={**surface,'vertices':output_v,'faces':output_f,'normals':output_n,
             'construction_rim_loops':contact_loops,'skin_boundary_vertices':boundary,
@@ -986,7 +1220,10 @@ def bind_outer_layer(surface, anatomy_surface, *, face_height, kind):
         'contact_boundary_loops':len(contact_loops),'contact_root_vertices':len(root_indices),
         'semantic_rim_roots':int(semantic_roots.sum()),'anatomical_intersection_roots':int((~semantic_roots).sum()),
         'semantic_root_embedding_m':embedding,'anatomical_intersection_root_embedding_m':0.,
-        'boundary_sampling':boundary_sampling,'unique_contact_root_vertices':len(np.unique(root_indices)),
+        'boundary_sampling':boundary_sampling,'post_trim_boundary_sampling':post_sampling,
+        'root_correspondence':correspondence,'classification':classification[2],
+        'unique_contact_root_vertices':len(np.unique(root_indices)),
+        'return_topology':return_topology,
         'contact_is_intentional':'only the return ends enter the anatomical support; the exterior sheet has no triangle contacts',
         'hidden_construction':'anatomical attachment return is inferred from current geometry, not observed internal thickness',
         'repair_history':history}

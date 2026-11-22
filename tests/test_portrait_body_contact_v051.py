@@ -154,3 +154,36 @@ def test_observed_skin_patch_is_exactly_fixed_while_adjacent_supported_prior_mov
     assert receipt['observed_skin_displacement_max_m'] == 0
     assert receipt['changed_vertices'] > 100
     assert np.max(np.linalg.norm(output-case['vertices'], axis=1)) > case['height']*.01
+
+
+def test_one_active_orientation_constraint_does_not_freeze_distant_supported_body():
+    from imaginery.portrait_detail import SurfaceContact
+
+    case = _case(0, garment_width=.5)
+    output, receipt = _run(case)
+    # This unchanged ring fixture reaches the orientation barrier near its
+    # fixed shoulder. The independently supported lower body can still move.
+    lower = ((case['local'][:, 2] > -1.1*case['height'])
+             & (case['local'][:, 2] < -.8*case['height']))
+    garment = SurfaceContact({'vertices': case['outer'].astype(np.float32),
+                              'faces': case['outer_faces']})
+    delivered = output.astype(np.float32).astype(float)
+    contact = garment.closest_exact(delivered[lower])
+    outward = np.einsum('ij,ij->i', delivered[lower]-contact['points'], contact['normals'])
+    assert len(outward) > 100
+    assert np.max(outward) <= 0
+
+    fixed = receipt['protected_vertex_ids']
+    np.testing.assert_array_equal(output[fixed], case['vertices'][fixed])
+    np.testing.assert_array_equal(output[case['anchors']], case['vertices'][case['anchors']])
+    assert receipt['observed_skin_displacement_max_m'] == 0.
+    assert receipt['semantic_anchor_displacement_max_m'] == 0.
+    faces = case['faces']
+    initial = case['vertices'].astype(np.float32).astype(float)
+    before = np.cross(initial[faces[:, 1]]-initial[faces[:, 0]],
+                      initial[faces[:, 2]]-initial[faces[:, 0]])
+    after = np.cross(delivered[faces[:, 1]]-delivered[faces[:, 0]],
+                     delivered[faces[:, 2]]-delivered[faces[:, 0]])
+    ratio = np.einsum('ij,ij->i', before, after)/np.einsum('ij,ij->i', before, before)
+    assert np.min(ratio) > .02
+    assert len(surface_self_intersections(delivered, faces)) == 0

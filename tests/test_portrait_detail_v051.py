@@ -70,6 +70,84 @@ def test_outer_layer_has_real_anatomical_contacts_without_moving_unrelated_surfa
     assert not np.array_equal(other['vertices'],result['vertices'])
 
 
+@pytest.mark.parametrize('case', [0, 1])
+def test_anatomical_return_triangulates_coincident_roots_without_changing_exterior(case):
+    from imaginery.portrait_detail import bind_outer_layer
+    from imaginery.meshes import topology_report, validate_mesh_arrays
+    from imaginery.reconstruction_surface import boundary_loops
+
+    count = 192
+    angle = np.arange(count) * 2 * np.pi / count
+    vertices = np.vstack([[0., 0., .11], np.column_stack([
+        .15 * np.cos(angle), .15 * np.sin(angle), np.full(count, .11)])])
+    faces = np.column_stack([np.zeros(count, int), np.arange(count) + 1,
+                             np.roll(np.arange(count) + 1, -1)])
+    skin = trimesh.creation.box(extents=[.2, .2, .2])
+    rotation = Rotation.from_euler('xyz', [23, -17, 39], degrees=True).as_matrix() if case else np.eye(3)
+    origin = np.array([.31, -.22, .17]) if case else np.zeros(3)
+    scale = 1.7 if case else 1.
+    anatomy = {'vertices': np.asarray(skin.vertices) * scale @ rotation.T + origin,
+               'faces': np.asarray(skin.faces)}
+    layer = {'vertices': vertices * scale @ rotation.T + origin, 'faces': faces,
+             'normals': np.tile([0., 0., 1.], (len(vertices), 1)) @ rotation.T}
+    before = copy.deepcopy(layer)
+    result, receipt = bind_outer_layer(layer, anatomy, face_height=.14605 * scale, kind='clothing')
+    assert np.array_equal(layer['vertices'], before['vertices'])
+    assert np.array_equal(layer['faces'], before['faces'])
+    assert np.array_equal(result['vertices'][:len(vertices)], before['vertices'])
+    assert np.array_equal(result['faces'][:len(faces)], before['faces'])
+    collapse = receipt['return_topology']
+    assert collapse['collapsed_return_vertices'] > 0 and collapse['collapsed_return_triangles'] > 0
+    assert collapse['exterior_positions_unchanged'] and collapse['exterior_faces_unchanged']
+    assert collapse['float32_attachment_positions_unchanged']
+    checked = validate_mesh_arrays(result['vertices'], result['faces'], result['normals'])
+    assert checked['report']['degenerate_triangles'] == 0
+    topology = topology_report(checked['vertices'], checked['faces'])
+    assert topology['nonmanifold_edges'] == topology['nonmanifold_vertices'] == topology['inconsistent_winding_edges'] == 0
+    attachment = result['anatomical_layer_contact']
+    roots = attachment['root_vertices']
+    expected = attachment['root_points'] - attachment['root_normals'] * attachment['embedding_m'][:, None]
+    assert np.array_equal(result['vertices'][roots].astype(np.float32), expected.astype(np.float32))
+    assert len(np.unique(roots)) < len(roots)
+    assert set(np.concatenate(boundary_loops(result['faces']))) == set(roots)
+    assert receipt['actual_float32_self_intersection_pairs'] == 0
+
+
+@pytest.mark.parametrize('offset, collapsed', [(1e-9, True), (1e-7, False)])
+def test_return_precision_collapse_keeps_distinct_small_triangles(offset, collapsed):
+    from imaginery.portrait_detail import _collapse_float32_return_edges
+    from imaginery.meshes import validate_mesh_arrays
+
+    vertices = np.array([[0., 0., 0.], [1., 0., 0.], [.5, .5, 0.], [.5 + offset, .5, 0.]])
+    faces = np.array([[0, 1, 2], [1, 3, 2]])
+    output, triangles, roots, receipt = _collapse_float32_return_edges(vertices, faces, 2, 0, [2, 3])
+    assert np.array_equal(output[:2], vertices[:2])
+    assert np.array_equal(output[roots].astype(np.float32), vertices[[2, 3]].astype(np.float32))
+    assert len(triangles) == (1 if collapsed else 2)
+    assert receipt['collapsed_return_triangles'] == int(collapsed)
+    assert (roots[0] == roots[1]) == collapsed
+    assert validate_mesh_arrays(output, triangles)['report']['degenerate_triangles'] == 0
+
+
+def test_return_collapse_preserves_disconnected_ownership_and_does_not_hide_collinearity():
+    from imaginery.portrait_detail import _collapse_float32_return_edges
+    from imaginery.meshes import validate_mesh_arrays
+
+    vertices = np.array([[0., 0., 0.], [2., 0., 0.], [1., 1., 0.], [0., 1., 1.],
+                         [1., 1., 0.], [2., 1., 1.]])
+    faces = np.array([[0, 2, 3], [1, 4, 5]])
+    output, triangles, roots, receipt = _collapse_float32_return_edges(vertices, faces, 2, 0, [2, 4])
+    assert np.array_equal(output, vertices) and np.array_equal(triangles, faces)
+    assert roots[0] != roots[1] and receipt['collapsed_return_vertices'] == 0
+    assert validate_mesh_arrays(output, triangles)['report']['degenerate_triangles'] == 0
+
+    collinear = np.array([[0., 0., 0.], [.5, 0., 0.], [1., 0., 0.]])
+    output, triangles, _, receipt = _collapse_float32_return_edges(collinear, [[0, 1, 2]], 0, 0, [0, 2])
+    assert receipt['collapsed_return_triangles'] == 0
+    with pytest.raises(ValueError, match='zero-area'):
+        validate_mesh_arrays(output, triangles)
+
+
 def test_exact_contact_does_not_miss_a_large_triangle_with_a_distant_centroid():
     vertices=[[-10.,-1.,0.],[10.,-1.,0.],[10.,1.,0.]];faces=[[0,1,2]]
     for i in range(30):

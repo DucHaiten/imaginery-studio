@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage
-from scipy.optimize import least_squares
+from scipy.optimize import least_squares, linear_sum_assignment
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
 
@@ -119,10 +119,25 @@ def _anatomical_eye_correspondence(vertices,faces,anchors,reference,eye_centres,
         target=vertices[rim];target_low=target.min(0);target_high=target.max(0)
         ratio=(target_high-target_low)/np.maximum(source_high-source_low,1e-9)
         mapped=target_low+(reference-source_low)*ratio
-        controls=np.union1d(contour,np.flatnonzero(np.isin(anchors,inside)))
-        external=np.setdiff1d(np.unique(faces),inside);tree=cKDTree(vertices[external])
-        old=anchors[controls].copy();anchors[controls]=external[tree.query(mapped[controls])[1]]
+        # Rim-bound observations belong to this same correspondence change.
+        # Keeping an old brow control on a site reassigned to the lower lid
+        # makes two different observed pixels constrain one surface point.
+        controls=np.union1d(contour,np.flatnonzero(np.isin(anchors,np.union1d(inside,rim))))
+        external=np.setdiff1d(np.unique(faces),inside)
+        old=anchors[controls].copy()
         anchors[contour]=rim[cKDTree(vertices[rim]).query(mapped[contour])[1]]
+        outside=np.setdiff1d(np.arange(len(anchors)),controls)
+        free=np.setdiff1d(external,np.union1d(anchors[outside],anchors[contour]))
+        noncontour=np.setdiff1d(controls,contour)
+        # Reserve controls outside this aperture and the contour's rim sites.
+        # An independent nearest-vertex lookup can otherwise move a corrected
+        # brow onto its unchanged neighbour and create the same contradiction.
+        if len(free)<len(noncontour):raise ValueError('Anatomical periocular correspondence has too few free exterior vertices')
+        distance=np.sum((mapped[noncontour,None,:]-vertices[free][None,:,:])**2,axis=2)
+        rows,columns=linear_sum_assignment(distance)
+        anchors[noncontour[rows]]=free[columns]
+        if len(np.unique(anchors[controls]))!=len(controls) or np.isin(anchors[controls],anchors[outside]).any():
+            raise ValueError('Anatomical periocular observations cannot share a surface anchor')
         if np.isin(anchors,inside).any():raise ValueError('A facial landmark still constrains the socket interior')
         changes.extend({'landmark':int(i),'old_vertex':int(a),'vertex':int(anchors[i])} for i,a in zip(controls,old) if a!=anchors[i])
         regions.append({'centre':centre,'faces':socket,'rim':rim,'interior_vertices':inside,

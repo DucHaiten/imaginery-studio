@@ -318,13 +318,23 @@ def standard_asset_views(source):
     """Seven deterministic bounding-sphere cameras, never a likeness oracle."""
     import itertools
     import numpy as np
+    from .meshes import active_geometry_parts
     from .physics import scene_transforms
     transforms,visibility=scene_transforms(source);points=[]
     for entity in source.get('entities',[]):
         if not visibility[entity['id']]:continue
         bounds=entity.get('geometry',{}).get('bounds');params=entity.get('params',{})
-        if isinstance(bounds,dict):bounds=[bounds['min'],bounds['max']]
+        # Multipart meshes (including completed portraits) may retain bounds
+        # only on their active parts. Frame those actual extents instead of
+        # silently substituting the primitive one-metre fallback. Aggregate
+        # bounds remain authoritative when the producer explicitly supplies
+        # them; inactive part representations must not change the cameras.
+        part_bounds=[]
         if bounds is None:
+            parts=active_geometry_parts(entity)
+            if parts and all(part.get('bounds') is not None for part in parts):
+                part_bounds=[part['bounds'] for part in parts]
+        if bounds is None and not part_bounds:
             kind=entity['kind']
             if kind=='sphere':extent=[params.get('radius',.5)]*3
             elif kind=='cylinder':extent=[params.get('radius',.5)]*2+[params.get('length',params.get('height',1))/2]
@@ -334,11 +344,13 @@ def standard_asset_views(source):
                 if len(size)==2:size.append(0)
                 extent=np.asarray(size,dtype=float)/2
             bounds=[-np.asarray(extent),np.asarray(extent)]
-        low,high=np.asarray(bounds,dtype=float)
-        if low.shape!=(3,) or high.shape!=(3,) or not np.isfinite([low,high]).all():raise ValueError('Invalid geometry bounds for observation cameras')
-        corners=np.array(list(itertools.product(*zip(low,high))))
         transform=transforms[entity['id']]
-        points.append(corners@transform[:3,:3].T+transform[:3,3])
+        for bound in part_bounds or [bounds]:
+            if isinstance(bound,dict):bound=[bound['min'],bound['max']]
+            low,high=np.asarray(bound,dtype=float)
+            if low.shape!=(3,) or high.shape!=(3,) or not np.isfinite([low,high]).all():raise ValueError('Invalid geometry bounds for observation cameras')
+            corners=np.array(list(itertools.product(*zip(low,high))))
+            points.append(corners@transform[:3,:3].T+transform[:3,3])
     if not points:return []
     points=np.concatenate(points);low,high=points.min(axis=0),points.max(axis=0);center=(low+high)/2
     radius=float(np.linalg.norm(high-low)/2);distance=max(radius/math.sin(math.radians(20)),.1)

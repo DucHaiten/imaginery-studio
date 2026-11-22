@@ -265,7 +265,23 @@ def conform_observed_garment_support(anatomy_vertices, anatomy_faces,
     embedding = face_height * .004
     receipt['target_embedding_m'] = embedding
     remaining = np.empty(0)
+    topology_locked = np.zeros(len(initial), bool)
     for iteration in range(max_iterations):
+        # A local triangle at the original orientation barrier must not reduce
+        # every unrelated garment correction to its vanishing global step.
+        # Hold its incident vertices at their current feasible positions, then
+        # re-solve the remaining field with exact zero-displacement constraints.
+        # The orientation reference and both geometric acceptance gates remain
+        # the complete original anatomy throughout this operation.
+        current_cross = np.cross(positions[faces[:, 1]]-positions[faces[:, 0]],
+                                 positions[faces[:, 2]]-positions[faces[:, 0]])
+        current_ratio = np.einsum('ij,ij->i', original_cross, current_cross)/original_area_squared
+        near_barrier = np.flatnonzero(current_ratio <= .021)
+        if len(near_barrier):
+            topology_locked[np.unique(faces[near_barrier])] = True
+        free = np.flatnonzero(~topology_locked[ids])
+        if not len(free):
+            break
         nearest = witnessed_contact(positions[ids])
         witness = _clothing_witness(nearest['points'], observations, visibility_tolerance)
         signed = np.einsum('ij,ij->i', positions[ids]-nearest['points'], nearest['normals'])
@@ -276,7 +292,9 @@ def conform_observed_garment_support(anatomy_vertices, anatomy_faces,
         desired = np.zeros((len(ids), 3))
         desired[outside] = nearest['points'][outside] - nearest['normals'][outside]*embedding - positions[ids[outside]]
         weights = np.where(outside, 1., .05)
-        delta_free = spsolve(sparse.diags(weights) + free_laplacian * .8, weights[:, None]*desired)
+        system = sparse.diags(weights) + free_laplacian * .8
+        delta_free = np.zeros((len(ids), 3))
+        delta_free[free] = spsolve(system[free][:, free], (weights[:, None]*desired)[free])
         delta = np.zeros_like(initial)
         delta[ids] = delta_free
         accepted = False
@@ -297,9 +315,11 @@ def conform_observed_garment_support(anatomy_vertices, anatomy_faces,
         receipt['history'].append({'iteration': iteration+1, 'source_supported_outward_vertices': int(outside.sum()),
                                    'maximum_outward_gap_m': float(signed[outside].max()), 'accepted': accepted,
                                    'step': step if accepted else 0., 'backtrack_reasons': reasons,
+                                   'topology_active_vertices': int(topology_locked[ids].sum()),
                                    'maximum_step_m': float(np.linalg.norm(delta, axis=1).max()*step) if accepted else 0.})
         if not accepted or np.linalg.norm(delta, axis=1).max()*step <= coordinate_tolerance:
             break
+    receipt['topology_active_vertex_ids'] = np.flatnonzero(topology_locked & allowed).tolist()
     final_contact = witnessed_contact(positions[ids])
     final_witness = _clothing_witness(final_contact['points'], observations, visibility_tolerance)
     final_gap = np.einsum('ij,ij->i', positions[ids]-final_contact['points'], final_contact['normals'])
