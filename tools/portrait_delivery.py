@@ -79,9 +79,14 @@ def prepare(service, work, attempt, args):
     call(service, work, 'timeline.set', {'patch': {'duration': 6, 'fps': fps, 'time': 0,
          'evaluate': True, 'tracks': [{'target': 'camera', 'property': 'position',
                                       'interpolation': 'linear', 'keyframes': keys}]}})
-    call(service, work, 'render.set', {'patch': {'backend': 'mitsuba', 'device': 'cpu',
+    render_patch = {'backend': 'mitsuba', 'device': 'cpu',
          'width': 1200, 'height': 1200, 'spp': 64, 'batch_spp': 8,
-         'max_depth': 4, 'denoise': True}})
+         'max_depth': 4, 'denoise': True}
+    if args.memory_budget_bytes is not None:
+        if args.memory_budget_bytes <= 0:
+            raise ValueError('Memory budget must be a positive byte count')
+        render_patch['memory_budget_bytes'] = args.memory_budget_bytes
+    call(service, work, 'render.set', {'patch': render_patch})
     call(service, work, 'exports.set', {'patch': {'video_width': 720, 'video_height': 720,
          'video_spp': 64, 'fps': fps, 'duration': 6, 'video_temporal_samples': 1,
          'video_reconstruction': 'r2', 'video_warmup_frames': 4}})
@@ -101,6 +106,7 @@ def prepare(service, work, attempt, args):
               'original_producer_session_id': producer['session_id'],
               'baseline_illumination_source': str(args.baseline_source.resolve()),
               'baseline_illumination_source_sha256': sha(args.baseline_source),
+              'render_memory_budget_bytes': args.memory_budget_bytes,
               'visual_acceptance': 'PENDING_HUMAN_REVIEW',
               'scope': 'Actual native candidate; no goal acceptance asserted'}
     atomic_json(frozen_path, frozen)
@@ -117,6 +123,8 @@ def main():
     commands = parser.add_subparsers(dest='command', required=True)
     setup = commands.add_parser('prepare')
     setup.add_argument('--baseline-source', type=Path, required=True)
+    setup.add_argument('--memory-budget-bytes', type=int,
+                       help='Optional native scheduler reservation; measured RSS enforcement remains active')
     observe = commands.add_parser('observe')
     observe.add_argument('--views', nargs='+', default=['front', 'profile', 'back', 'elevated', 'bust', 'three_quarter'])
     observe.add_argument('--width', type=int, default=1200)

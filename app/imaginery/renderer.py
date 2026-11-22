@@ -647,12 +647,19 @@ def _settings(snapshot, settings=None):
     # A retained request is not evidence that the native renderer applied it.
     # Reject controls without an implementation instead of echoing them into
     # frame metadata while silently using different transport settings.
+    from .resource_pool import SCHEDULER_SETTINGS
+    # JobManager consumes these controls before starting the native worker and
+    # records its admission and measured RSS separately from transport settings.
+    # resource_timeout_seconds is not yet consumed there, so still reject it.
+    scheduler_controls = SCHEDULER_SETTINGS - {"resource_timeout_seconds"}
     requested = set(snapshot.get("render", {})) | set(settings or {})
-    unsupported = requested - set(s)
+    unsupported = requested - set(s) - scheduler_controls
     if unsupported:
         raise UnsupportedFeature("Unsupported render settings: " + ", ".join(sorted(unsupported)))
-    s.update(snapshot.get("render", {}))
-    s.update(settings or {})
+    s.update({key: value for key, value in snapshot.get("render", {}).items()
+              if key not in scheduler_controls})
+    s.update({key: value for key, value in (settings or {}).items()
+              if key not in scheduler_controls})
     for k in ("width", "height", "spp", "batch_spp", "tile_size"):
         s[k] = int(s[k])
         if s[k] < 1:
