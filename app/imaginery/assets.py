@@ -1722,6 +1722,8 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
     from .meshes import active_geometry_parts, effective_material_id, validate_mesh_arrays
     project = Path(project_dir).resolve()
     authored = source_snapshot if source_snapshot is not None else compiled_snapshot
+    if source_snapshot is None and any(actor.get('surface_binding') for actor in authored.get('actors', {}).values()):
+        raise AssetError('Native actor surfaces require their authoritative source_snapshot for export')
     timeline = authored.get("timeline", {})
     mode = export_mode or ("static_snapshot" if not preserve_animation else "animated" if timeline.get("tracks") or timeline.get("clips") else "source")
     if mode not in {"source", "animated", "static_snapshot"}:
@@ -1743,6 +1745,12 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
         raise AssetError("Export preflight: duplicate entity IDs")
     tracks = _export_tracks(authored, by_id) if mode == "animated" else []
     actor_by_entity = {actor['entity_id']: actor for actor in authored.get('actors', {}).values()} if mode != 'static_snapshot' else {}
+    actor_surface_rests = {}
+    for actor in authored.get('actors', {}).values():
+        entity_id = actor['entity_id']
+        if actor.get('surface_binding'):
+            from .actor_surface import export_rest
+            actor_surface_rests[entity_id] = export_rest(compiled_snapshot, authored, project, entity_id, export_mode=mode)
     preserved_transforms = set(actor_by_entity)
     for eid in list(preserved_transforms):
         parent = by_id[eid].get('parent')
@@ -1782,7 +1790,8 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
         if not shown(entity["id"]):
             continue
         actor = actor_by_entity.get(entity['id'])
-        parts = copy.deepcopy(actor['rest_mesh'].get('parts') or [{'id': entity['id'], 'material': entity.get('material', 'default'),
+        actor_rest = actor_surface_rests.get(entity['id'], actor['rest_mesh']) if actor else None
+        parts = copy.deepcopy(actor_rest.get('parts') or [{'id': entity['id'], 'material': entity.get('material', 'default'),
             'vertex_start': 0, 'vertex_count': len(actor['rest_mesh']['vertices']), 'face_start': 0, 'face_count': len(actor['rest_mesh']['faces'])}]) if actor else active_geometry_parts(entity)
         parts_by_entity[entity["id"]] = parts
         for part in parts:
@@ -1893,7 +1902,7 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
         for part in parts_by_entity[entity["id"]]:
             source = part.get("path")
             if actor:
-                rest = actor['rest_mesh']; start = part['vertex_start']; end = start+part['vertex_count']
+                rest = actor_surface_rests.get(entity['id'], actor['rest_mesh']); start = part['vertex_start']; end = start+part['vertex_count']
                 face_start = part['face_start']; face_end = face_start+part['face_count']
                 vertices = np.asarray(rest['vertices'])[start:end]
                 faces = np.asarray(rest['faces'], dtype=int)[face_start:face_end]-start

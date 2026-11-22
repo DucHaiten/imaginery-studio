@@ -1,0 +1,109 @@
+{
+  "implementation_hash": "89560d9031e19f1d959586db221deaa122de59d8e5884d99082e1f343186ed0d",
+  "script": {
+    "path": "/workspace/scratch/fd1dccedd6db/actor_surface_work/tools/qualify_actor_surface_v051.py",
+    "sha256": "c365bc46f6b59eebc7f1f4d2f4254690c61cbdd4fec531daf04c410fa77d1712",
+    "bytes": 25790
+  },
+  "consumer_dependencies": [
+    {
+      "path": "/workspace/scratch/fd1dccedd6db/actor_surface_work/tools/consume_asset_exports_v051.py",
+      "sha256": "850b4a66e9081c8777ad7cb613816827ea50459c8d3044edd2f7e4f33efdd136",
+      "bytes": 46904
+    },
+    {
+      "path": "/workspace/scratch/fd1dccedd6db/actor_surface_work/tools/qualify_surface_paint_v051.py",
+      "sha256": "895a2b6b66ef12fbb37bee82394fbf81727219c55fcaa26268aaeae85ee8f92f",
+      "bytes": 43219
+    },
+    {
+      "path": "/workspace/scratch/fd1dccedd6db/actor_surface_work/tools/qualify_surface_domain_v051.py",
+      "sha256": "19c27e1636694fefcd04446f9654463adf92bd4b9ecf3cc28e099cffcd4baaf3",
+      "bytes": 36063
+    }
+  ],
+  "sample_times_seconds": [
+    0,
+    1,
+    2
+  ],
+  "settings": {
+    "width": 384,
+    "height": 480,
+    "spp": 32,
+    "batch_spp": 8,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "threads": 2,
+    "seed": 183,
+    "max_depth": 5,
+    "denoise": false,
+    "aov": false
+  },
+  "cameras": {
+    "overview": {
+      "position": [
+        0.62,
+        -1.65,
+        0.95
+      ],
+      "target": [
+        0.05,
+        0,
+        0.43
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 34
+    },
+    "oblique": {
+      "position": [
+        -0.66,
+        -1.2,
+        0.67
+      ],
+      "target": [
+        0.035,
+        0,
+        0.43
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 42
+    }
+  },
+  "stroke": {
+    "stroke_id": "asymmetric-red-stripe",
+    "uv_path_m": [
+      [
+        0.03,
+        0.15
+      ],
+      [
+        0.055,
+        0.39
+      ],
+      [
+        0.14,
+        0.62
+      ]
+    ],
+    "radius_m": 0.018,
+    "opacity": 1.0,
+    "base_color": [
+      0.72,
+      0.018,
+      0.006
+    ],
+    "roughness": 0.82
+  },
+  "clock": "Existing actor.pose samples an authored motion at each declared timeline time",
+  "visual_acceptance": "pending_actual_observer",
+  "final_character_acceptance": false
+}

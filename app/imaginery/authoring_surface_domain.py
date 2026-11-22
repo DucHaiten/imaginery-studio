@@ -118,6 +118,10 @@ def compile_surface_domains(snapshot, source, root):
         bound = [part for part in original_parts if part.get('surface_domain') is not None]
         if not bound:
             continue
+        from .actor_surface import native_owner, compile_surface
+        if native_owner(source, authored['id']) is not None:
+            reports.extend(compile_surface(snapshot, source, root, authored['id']))
+            continue
         _surface_owner_check(source, authored, root)
         if authored.get('kind') != 'mesh' or authored['id'] not in compiled:
             raise AuthoringMeshError('Surface domain requires its retained mesh owner')

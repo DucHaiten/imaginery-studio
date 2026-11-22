@@ -52,10 +52,10 @@ The `consume-retained` phase can independently check exact candidates from an al
 
 ## Implemented scope
 
-The current adapter supports rigid editable parts, up to 128 operations per request, 256 strokes per stack, 1024 points per stroke and 8192 total points. Existing image maps are bounded to 16 megapixels. Repeated and mirrored domains must fit one sampling tile so a local mark has an unambiguous texture location.
+The rigid adapter supports editable parts, up to 128 operations per request, 256 strokes per stack, 1024 points per stroke and 8192 total points. Existing image maps are bounded to 16 megapixels. Repeated and mirrored domains must fit one sampling tile so a local mark has an unambiguous texture location.
 
 A clamped domain may extend outside the image when every active stroke's transformed continuous support stays inside the image with a half-texel border margin. The compiler derives that support from the complete path, radius and mapping matrix, including rotations and negative scale. It then verifies that all four decoded border rows and columns remain unchanged. Exterior faces therefore keep sampling the original edge pixels while the interior mark is edited. This retains the complete domain, original image dimensions and original transform.
 
-Explicit multi-tile rebaking, independent overlapping chart selection, marks crossing clamped boundaries and deforming rest/posed surface ownership remain separate implementation work.
+Explicit multi-tile rebaking, independent overlapping chart selection and marks crossing clamped boundaries remain separate implementation work. Native actors now use the explicit rest/posed ownership adapter described in [the actor surface API](native_actor_surface_api_v051.md); its measured CPU and export profile retains the same ordinary stroke operations.
 
 This API documents the implemented material mechanism. Character, town-game and film qualification remain governed by the accepted master goal and current qualification policy.

@@ -732,6 +732,10 @@ def prepare_actor_geometry(snapshot, project_dir):
         original_rest = actor['rest_mesh']; rest = original_rest; current = _rest_from_entity(snapshot, project, eid)
         if mesh_identity(current['vertices'], current['faces']) != actor['skin']['mesh_identity']:
             raise ValueError('Actor geometry changed; compute a new skin binding for the edited rest mesh')
+        surface = None
+        if actor.get('surface_binding'):
+            from .actor_surface import validate_binding
+            surface = validate_binding(snapshot, project, eid)
         composition = None
         if actor.get('facial_composition'):
             from .face_body_composition import compose_actor_rest
@@ -744,6 +748,10 @@ def prepare_actor_geometry(snapshot, project_dir):
         morph_offsets = (np.asarray(rest['vertices'], dtype=float) - np.asarray(original_rest['vertices'], dtype=float)
                          if composition else None)
         implementation = {'adapter': hashlib.sha256((Path(__file__).parent/'gpu_actor_adapter.py').read_bytes()).hexdigest()}
+        if surface:
+            if options['backend'] != 'cpu':
+                raise ValueError('Native actor surfaces require the measured CPU deformation path')
+            implementation['surface_adapter'] = hashlib.sha256((Path(__file__).parent/'actor_surface.py').read_bytes()).hexdigest()
         if options['backend'] != 'cpu':
             import os
             from .gpu_deform import _worker
@@ -753,6 +761,8 @@ def prepare_actor_geometry(snapshot, project_dir):
         geometry_input = {key: actor.get(key) for key in ('rest_mesh', 'rig', 'skin', 'pose', 'root_translation')}
         geometry_input.update(deformation=options, implementation=implementation, composition=composition,
                               effective_pose=pose, effective_root_translation=root_translation)
+        if surface:
+            geometry_input['surface_binding'] = surface['binding']['identity']
         identity = hashlib.sha256(json.dumps(geometry_input, sort_keys=True, allow_nan=False).encode() + Path(__file__).read_bytes()).hexdigest()
         directory = project / 'geometry' / ('actor-' + identity[:24]); cache = directory / 'manifest.json'; manifest = None
         if cache.is_file():
@@ -777,7 +787,8 @@ def prepare_actor_geometry(snapshot, project_dir):
                     groups[face] = {'part': part['id'], 'material': part['material']}
             vertices = np.asarray(deformed['vertices']); faces = np.asarray(deformed['faces'], dtype=int)
             normals = np.asarray(deformed['normals']) if deformed['normals'] is not None else _normals(vertices, faces)
-            result = {'vertices': vertices, 'faces': faces, 'normals': normals, 'uv': None if rest.get('uv') is None else np.asarray(rest['uv']),
+            material_uv = surface['material_uv'] if surface else None if rest.get('uv') is None else np.asarray(rest['uv'])
+            result = {'vertices': vertices, 'faces': faces, 'normals': normals, 'uv': material_uv,
                 'face_groups': groups, 'report': {'operations': [{'operation': 'actor_pose', 'actor_id': actor_id, 'rig_identity': actor['rig']['identity'], 'method': deformed['method']}]}}
             manifest = _write_compiled({'schema_version': 1, 'source_entity_id': eid, 'source_kind': entity['kind'], 'source': {'material': entity.get('material', 'default')}, 'features': {}}, directory, result)
             paths = {manifest[k] for k in ('path', 'binary_path', 'glb_path')} | {p['path'] for p in manifest['parts']}
@@ -813,8 +824,15 @@ def dispatch_actor(service, name, args):
         if entity_id:
             base = copy.deepcopy(source)
             base['actors'] = {key: value for key, value in actors.items() if value['entity_id'] != entity_id}
-            snapshot = prepare_snapshot(base, service.store.project_dir)
-            rest = _rest_from_entity(snapshot, service.store.project_dir, entity_id); v, f = rest['vertices'], rest['faces']
+            from .meshes import active_geometry_parts
+            entity = next(e for e in base['entities'] if e['id'] == entity_id)
+            if any(part.get('surface_domain') for part in active_geometry_parts(entity)):
+                from .actor_surface import rest_for_rig
+                rest = rest_for_rig(base, service.store.project_dir, entity_id)
+            else:
+                snapshot = prepare_snapshot(base, service.store.project_dir)
+                rest = _rest_from_entity(snapshot, service.store.project_dir, entity_id)
+            v, f = rest['vertices'], rest['faces']
             rig = autorig(v, f, body_plan=args.get('body_plan', 'chain'), joint_count=args.get('joint_count', 6),
                           up_axis=args.get('up_axis', [0, 0, 1]), forward_axis=args.get('forward_axis', [0, -1, 0]), limits=args.get('limits'))
             skin = skin_weights(v, f, rig, method=args.get('skin_method', 'diffusion'))
@@ -828,6 +846,11 @@ def dispatch_actor(service, name, args):
                 'position': [0, 0, 0], 'rotation': [0, 0, 0], 'scale': [1, 1, 1], 'visible': True, 'params': {'source_mesh': copy.deepcopy(rest)}, 'geometry': {}})
         actor = {'schema': 'imaginery.actor.v1', 'entity_id': entity_id, 'rig': rig, 'skin': skin, 'rest_mesh': rest, 'pose': {}, 'root_translation': [0, 0, 0], 'motions': {}}
         actors[actor_id] = actor; result = {'actor_id': actor_id, 'entity_id': entity_id, 'rig': rig, 'skin_summary': {k: value for k, value in skin.items() if k not in ('weights', 'joint_indices')}}
+        from .meshes import active_geometry_parts
+        entity = next(e for e in source['entities'] if e['id'] == entity_id)
+        if any(part.get('surface_domain') for part in active_geometry_parts(entity)):
+            from .actor_surface import attach_binding
+            result['surface_binding'] = attach_binding(source, service.store.project_dir, actor_id)
     else:
         actor = actors.get(actor_id)
         if actor is None:
@@ -844,11 +867,18 @@ def dispatch_actor(service, name, args):
             if args.get('rebind_current', True):
                 base = copy.deepcopy(source)
                 base['actors'] = {key: value for key, value in actors.items() if value['entity_id'] != actor['entity_id']}
-                snapshot = prepare_snapshot(base, service.store.project_dir)
-                rest = _rest_from_entity(snapshot, service.store.project_dir, actor['entity_id'])
+                if actor.get('surface_binding'):
+                    from .actor_surface import rest_for_rig
+                    rest = rest_for_rig(base, service.store.project_dir, actor['entity_id'])
+                else:
+                    snapshot = prepare_snapshot(base, service.store.project_dir)
+                    rest = _rest_from_entity(snapshot, service.store.project_dir, actor['entity_id'])
                 actor['rest_mesh'] = rest
             actor['skin'] = skin_weights(rest['vertices'], rest['faces'], rig, influences=args.get('influences', 4), method=args.get('method', 'diffusion'), smoothing=args.get('smoothing', 2))
             result = {'actor_id': actor_id, 'skin': actor['skin']}
+            if actor.get('surface_binding'):
+                from .actor_surface import attach_binding
+                result['surface_binding'] = attach_binding(source, service.store.project_dir, actor_id)
         elif name in {'actor.pose', 'actor.ik'}:
             if name == 'actor.ik':
                 result = inverse_kinematics(rig, args['targets'], initial_pose=args.get('initial_pose', actor.get('pose')),

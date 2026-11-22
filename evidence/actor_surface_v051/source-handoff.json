@@ -1,0 +1,172 @@
+{
+  "schema": "imaginery.actor-surface-isolated-handoff.v051",
+  "recorded_utc": "2026-11-22T19:15:36.901112+00:00",
+  "application_implementation_hash": "415e587662d3b47933a3e145e78b24e188c70799377dc8d2490d6ba0ef2132a7",
+  "static_paint_application_basis": "808bbf4452bffcde61e23ec260d429c610647cdfaba2552945b67a1851da0744",
+  "pending_upstream_integration": "Exact isolated successor of frozen main808bbf. No main merge or publication performed.",
+  "changed_files": [
+    {
+      "path": "app/imaginery/actor_surface.py",
+      "sha256": "56d5061b39b77428193fedda580cfe24bcbe5dec0c92902b12aaedd8dd691123",
+      "base_sha256": null,
+      "bytes": 20945
+    },
+    {
+      "path": "app/imaginery/actors.py",
+      "sha256": "0b070262adfe2794483fe03aad04dd726ad476fc112ae46223f0092c65fea785",
+      "base_sha256": "8d832fe77bf1408b3e42c57685093d4c0fe9aa7361e0906433d9b10c68b9348d",
+      "bytes": 68373
+    },
+    {
+      "path": "app/imaginery/assets.py",
+      "sha256": "291f5972974b69b8833213b8956dbe4cf2f405a0b8e31530c79422c545e90998",
+      "base_sha256": "824cf39c61017c0ae482858e85a350724604b4eb96aa1a9413e78651c21c888a",
+      "bytes": 123531
+    },
+    {
+      "path": "app/imaginery/authoring_surface_domain.py",
+      "sha256": "694901d8ad69463aee6c1c11497c09b4eec9d0354dcd32c298e768e16a95e140",
+      "base_sha256": "48e28bf4313293027ce3fa4d0aaf9553ab9676eb97694dfb13760285e3aab7aa",
+      "bytes": 8962
+    },
+    {
+      "path": "app/imaginery/authoring_surface_paint.py",
+      "sha256": "c94829c3c1f19a54a6affa29a5c7b8c3a062e69152d35df9bcb4c6420f39f389",
+      "base_sha256": "a99b3c934234f841433563cdd2c06f5d1d84d14365c0ae00e82a8a2823b2be2f",
+      "bytes": 13606
+    },
+    {
+      "path": "app/imaginery/snapshot.py",
+      "sha256": "2b9beb843e853c4823dcb2f8000eb4806300e595091e4441bff3354ecc754ba0",
+      "base_sha256": "54635060a4cdabd60acef1f0e0cb39a91e26cd941ee936d169875a4a3192e943",
+      "bytes": 9530
+    },
+    {
+      "path": "tests/test_actor_surface_v051.py",
+      "sha256": "7419ec0715349576bc147bf92e09c9c22e67a38f70050f8e10bb739ef6ce1f72",
+      "base_sha256": null,
+      "bytes": 25106
+    },
+    {
+      "path": "tools/qualify_actor_surface_v051.py",
+      "sha256": "6a5733b546843edeafe2c77a12f76cb89a283e6be07559a45c522ca1ee107c57",
+      "base_sha256": null,
+      "bytes": 26690
+    }
+  ],
+  "patch": {
+    "path": "/workspace/scratch/fd1dccedd6db/actor_surface_work/handoff_415e/actor-surface.patch",
+    "sha256": "d0c5caee3b3330f5643dc6780ab9748fd034797bc503b791eae1478f2fd77951"
+  },
+  "archive": {
+    "path": "/workspace/scratch/fd1dccedd6db/actor_surface_work/handoff_415e/actor-surface-changes.tar.gz",
+    "sha256": "514c9a2b3f5a59bd17fca8d9879080d198aa9642b8c82bec16445a64e9717d23"
+  },
+  "native_evidence_root": "/workspace/scratch/fd1dccedd6db/actor_surface_native/attempt_c",
+  "native_summary": {
+    "passed": true,
+    "checks": {
+      "surface_binding_identity_retained": true,
+      "rest_mesh_sha256_retained": true,
+      "skin_sha256_retained": true,
+      "uv_sha256_retained": true,
+      "corner_indices_sha256_retained": true,
+      "texture_sha256_retained": true,
+      "uncontrolled_source_retained": true,
+      "actual_bend": true,
+      "return_positions_exact": true,
+      "portable_surface_binding_identity": true,
+      "portable_rest_mesh_sha256": true,
+      "portable_skin_sha256": true,
+      "portable_uv_sha256": true,
+      "portable_corner_indices_sha256": true,
+      "portable_texture_sha256": true,
+      "portable_positions_exact": true,
+      "fresh_worker": true,
+      "implementation_unchanged": true,
+      "independent_glb_consumers": true,
+      "return_raw_frame": true,
+      "portable_raw_frame": true
+    },
+    "raw_comparisons": {
+      "return_mean_raw_error": 4.17693874280034e-13,
+      "return_max_raw_error": 2.9802322387695312e-08,
+      "portable_mean_raw_error": 3.3011289014839296e-13,
+      "portable_max_raw_error": 2.9802322387695312e-08
+    },
+    "implementation_hash": "415e587662d3b47933a3e145e78b24e188c70799377dc8d2490d6ba0ef2132a7",
+    "tool_sha256": "6a5733b546843edeafe2c77a12f76cb89a283e6be07559a45c522ca1ee107c57",
+    "scope": "Two-joint native rest/posed surface and material correspondence, static/animated export and fresh reopening",
+    "visual_acceptance": "pending_actual_observer",
+    "final_character_acceptance": false
+  },
+  "regression": {
+    "passed": 181,
+    "skipped": 1,
+    "skip_reason": "tests/test_assets.py:140: Curated source head is not included in this checkout",
+    "log_path": "/workspace/scratch/fd1dccedd6db/actor_surface_native/successor-regression.log",
+    "log_sha256": "54a9af8165ee4077f6a642a3ea54e93c5a3642db2a3b0937f716030f26a988f7",
+    "actor_surface_cases": 24
+  },
+  "mechanism_measurements": {
+    "source_rest_vertices": 258,
+    "source_rest_triangles": 292,
+    "joints": 2,
+    "vertices_with_multiple_positive_skin_weights": 258,
+    "front_render_corners": 288,
+    "maximum_bend_displacement_m": 0.21394930131798268,
+    "mean_bend_displacement_m": 0.11855253203504265
+  },
+  "admitted_support": [
+    "Explicit indexed retained PLY with fixed vertex/face correspondence; domains authored before actor.rig",
+    "Material-only ordinary owned surface strokes through validated native actor rest owner",
+    "CPU native and static posed snapshots, including geometry normals and morph-before-skin composition",
+    "Source and animated GLB for native CPU skin-normal actors without facial composition",
+    "Rest and skin source, original part ownership, metric material UV and actual channel bytes preserved across deindexing and portable reopen"
+  ],
+  "explicit_unsupported": [
+    "Imported glTF skin/morph owners",
+    "Active source mesh generators and changed topology after rig without explicit rebind",
+    "GPU native actor surface evaluation",
+    "Source/animated retained surface export with geometry normal policy or facial composition recomputed normals"
+  ],
+  "visual_acceptance": "pending_root_actual_observer",
+  "publication_performed": false,
+  "qualification_command": "PYTHONPATH=app:runtime/python \"$CODEX_PRIMARY_RUNTIME_PYTHON\" tools/qualify_actor_surface_v051.py --output NEW_DIRECTORY --expected-implementation 415e587662d3b47933a3e145e78b24e188c70799377dc8d2490d6ba0ef2132a7",
+  "regression_command": "PYTHONPATH=app:runtime/python PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q -rs tests/test_actor_surface_v051.py tests/test_actor_v050.py tests/test_surface_domain_deformation_v051.py tests/test_surface_paint_integration_v051.py tests/test_surface_domain_integration_v051.py tests/test_assets.py tests/test_assets_upgrade.py tests/test_asset_adoption_v051.py tests/test_asset_authoring_v051.py tests/test_surface_paint_qualification_v051.py",
+  "prior_failed_attempt": {
+    "path": "/workspace/scratch/fd1dccedd6db/actor_surface_native/attempt_a",
+    "reason": "Reusable harness initially called static scalar/vector accessor decoder for a MAT4 inverse-bind array. Application and native render passed; qualification stopped before portable bundle. Dedicated MAT4 binary decoder added to the new frozen tool; attempt_b ran from a new project."
+  },
+  "baseline_sync": {
+    "main_application_hash": "808bbf4452bffcde61e23ec260d429c610647cdfaba2552945b67a1851da0744",
+    "prior_actor_application_hash": "89560d9031e19f1d959586db221deaa122de59d8e5884d99082e1f343186ed0d",
+    "copied_baseline_files": [
+      {
+        "path": "app/imaginery/asset_authoring.py",
+        "old_sha256": "e4f87aa9a25176904d63f04c786bb3a3349b79f5e1a771a8cde6359fe98e0893",
+        "new_sha256": "19580ef20b9a85fa750a75c45a57c360c72ebd2112283cd9451d91ed2d9dc9ca"
+      },
+      {
+        "path": "tests/test_asset_adoption_v051.py",
+        "old_sha256": null,
+        "new_sha256": "5f700c1875b4c78923b44efec36e1f8b53da17ab286eef0c41b6b525cf873f09"
+      },
+      {
+        "path": "tools/qualify_surface_paint_v051.py",
+        "old_sha256": "895a2b6b66ef12fbb37bee82394fbf81727219c55fcaa26268aaeae85ee8f92f",
+        "new_sha256": "63d88a8a7fff24886eb1f920a3a4b5dedbeff75a36bb457094a0f640522bc6a0"
+      },
+      {
+        "path": "tools/validate_surface_paint_v051.py",
+        "old_sha256": "864bc60c1d2dac44e574404c8e1f7710d33d95ced309255279ce289b75e7f577",
+        "new_sha256": "04a07c17ef5278e828e22ccf074cc1ea625bdc3abc66e0b9f4c89370c9f0a5ce"
+      },
+      {
+        "path": "tests/test_surface_paint_qualification_v051.py",
+        "old_sha256": "e28414c530a310bd4525b26a8a75abe231afaf1bec4cdc052ad0187f2670d44c",
+        "new_sha256": "e28414c530a310bd4525b26a8a75abe231afaf1bec4cdc052ad0187f2670d44c"
+      }
+    ]
+  }
+}

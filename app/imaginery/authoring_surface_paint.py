@@ -86,8 +86,12 @@ def _bindings(entity):
 
 def _domain(source, root, entity_id, part_id=None):
     from .surface_domain import read_surface_domain
-    entity, part, original = retained_surface(source, root, entity_id, part_id)
-    _surface_owner_check(source, entity, root)
+    from .actor_surface import native_owner, retained_surface as retained_actor_surface
+    if native_owner(source, entity_id) is not None:
+        entity, part, original = retained_actor_surface(source, root, entity_id, part_id)
+    else:
+        entity, part, original = retained_surface(source, root, entity_id, part_id)
+        _surface_owner_check(source, entity, root)
     reference = part.get('surface_domain')
     if not isinstance(reference, dict):
         raise AuthoringMeshError('Surface stroke requires a bound retained surface domain')

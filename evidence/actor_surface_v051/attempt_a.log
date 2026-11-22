@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/fd1dccedd6db/actor_surface_work/tools/qualify_actor_surface_v051.py", line 414, in <module>
+    main()
+  File "/workspace/scratch/fd1dccedd6db/actor_surface_work/tools/qualify_actor_surface_v051.py", line 410, in main
+    print(json.dumps(run(args.output.resolve(), args.expected_implementation)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/fd1dccedd6db/actor_surface_work/tools/qualify_actor_surface_v051.py", line 355, in run
+    exports = verify_exports(output, project, samples)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/fd1dccedd6db/actor_surface_work/tools/qualify_actor_surface_v051.py", line 238, in verify_exports
+    vertices = posed(gltf, node, primitive, worlds)[faces.ravel()]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/fd1dccedd6db/actor_surface_work/tools/qualify_actor_surface_v051.py", line 217, in posed
+    inverse = consumer.accessor(gltf, skin.inverseBindMatrices).reshape(-1, 4, 4).transpose(0, 2, 1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/fd1dccedd6db/actor_surface_work/tools/consume_asset_exports_v051.py", line 218, in accessor
+    components = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}[value.type]
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'MAT4'

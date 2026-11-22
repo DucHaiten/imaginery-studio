@@ -1,18 +1,18 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.3](REPOSITORY_VERSION.json), ngày 23/11/2026, múi giờ Asia/Saigon. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.4](REPOSITORY_VERSION.json), ngày 23/11/2026, múi giờ Asia/Saigon. Phiên bản ứng dụng: 0.5.1.
 
-Bản này bổ sung nét sơn màu và độ nhám có thể thêm, thay hoặc xóa qua authoring thông thường. Nét sơn bám vào miền vật liệu theo mét và được giữ khi đổi UV, chia lưới hoặc dựng lại khối nguồn. Một dự án đã mở lại có thể tiếp tục bằng phiên dựng mới trên đúng tài sản đã lưu, giữ các chỉnh sửa trước đó.
+Bản này giữ tọa độ vật liệu và nét sơn trên mô hình có khớp. Chi tiết bề mặt đi theo chuyển động, giữ khi trở về tư thế nghỉ, xuất GLB động hoặc mở lại dự án. Nguồn rest, trọng số khớp, định danh bộ phận và chỉnh sửa vật liệu đều đi qua dữ liệu cùng API hiện có của Studio.
 
-Bài kiểm la bàn có 13 bộ phận, 6.843 đỉnh và 7.158 tam giác. Khi thay độ dày đáy, toàn bộ 278 đỉnh mặt trên được bảo vệ, nét sơn và 12 bộ phận còn lại giữ nguyên. Phép thử riêng độ nhám ghi nhận 587 pixel thay đổi ở ngưỡng bức xạ tuyến tính 0,01. Khôi phục nét sơn và ánh sáng cho dữ liệu render trùng từng byte. GLB đã được đọc độc lập theo đúng bộ phận, hình học, tọa độ vật liệu và các kênh ảnh; PNG cùng EXR từ gói dự án mở bằng tiến trình mới cũng trùng từng byte với nguồn cuối.
+Mẫu kiểm có hai khớp, 258 đỉnh nguồn và 292 tam giác. Độ dịch chuyển lớn nhất khi uốn là 213,949 mm; khi trả tư thế, vị trí khớp chính xác với nguồn nghỉ. Bộ đọc độc lập đo sai khác tối đa 50,17 nm giữa GLB động và hình học native tại ba mốc nghỉ, uốn và trở về. Các ảnh màu, độ nhám và normal được giữ ở 128 × 512 pixel với sai khác kênh đã giải mã bằng 0. PNG ở tư thế nghỉ, khi trở về và sau mở gói trùng từng byte.
 
-![La bàn với nét sơn được giữ qua dựng lại và mở gói](evidence/surface_paint_v051/consumer_attempt_f/portable-native.png)
+![Nét sơn và lưới bề mặt đi theo hai khớp](evidence/actor_surface_v051/attempt_c/bend-overview.png)
 
-[GLB la bàn, manifest hai phần](evidence/surface_paint_v051/native_attempt_e/candidates/painted-compass-3cb5be536730.glb.parts.json) · [Dự án có thể mở lại](evidence/surface_paint_v051/native_attempt_e/candidates/painted-compass.imaginery-3c422e5b613c.zip?raw=true) · [Bằng chứng và phạm vi](evidence/surface_paint_v051/README.md) · [API nét sơn](docs/development/surface_paint_api_v051.md)
+[GLB động](evidence/actor_surface_v051/attempt_c/candidates/animated-3e34b2a35e4c.glb?raw=true) · [GLB tư thế đã uốn](evidence/actor_surface_v051/attempt_c/candidates/static_snapshot-890bd6c6e8d7.glb?raw=true) · [Dự án có thể mở lại](evidence/actor_surface_v051/attempt_c/candidates/actor-surface.imaginery-b23eb9b562d2.zip?raw=true) · [Bằng chứng và phạm vi](evidence/actor_surface_v051/README.md) · [API bề mặt actor](docs/development/native_actor_surface_api_v051.md)
 
-GLB được chia thành hai phần nhị phân để tải qua repo. [Hướng dẫn ghép và kiểm SHA256](evidence/surface_paint_v051/README.md#reconstruct-the-downloadable-glb) tạo lại đúng file 14.655.296 byte đã qua kiểm; dữ liệu hình học và ảnh không đổi.
+Bản ứng dụng 415e5876 đã qua 181 ca kiểm liên quan, với một ca bỏ qua vì thiếu đúng model head.OBJ gốc. Sau tích hợp, [25 ca kiểm bộ đọc vật liệu hiện tại](evidence/actor_surface_checker_v051/summary.json) cũng đạt trên cùng mã ứng dụng. Các receipt giữ phạm vi riêng và không cộng các ca trùng nhau. [21 phép kiểm trên mẫu native](evidence/actor_surface_v051/attempt_c/summary.json), [bộ đọc GLB](evidence/actor_surface_v051/attempt_c/glb-consumer.json) và [nhận xét ảnh thực](evidence/actor_surface_v051/attempt_c/actual-native-review.json) xác nhận cơ chế bề mặt có khớp trong phạm vi đã khai báo. Mẫu này là bài kiểm chuyển động và vật liệu; bộ sản phẩm nhân vật, game và phim tiếp tục theo mục tiêu đã xác nhận.
 
-Hồi quy ứng dụng 808bbf44: 489 ca đạt trong 33 module, không có lỗi, một ca bỏ qua vì thiếu đúng file head.OBJ gốc. [Receipt hồi quy](evidence/surface_paint_v051/affected_regression_attempt_b/summary.json) giữ nguyên mã đã chạy; [25 ca kiểm bộ đọc cuối](evidence/surface_paint_v051/harness_recheck_attempt_c/summary.json) có receipt riêng. Hai tập kiểm có phần giao nhau và không được cộng thành một tổng. Nguồn native thuộc lần E; [lần kiểm consumer F](evidence/surface_paint_v051/consumer_attempt_f/consumer-summary.json) dùng đúng GLB, ZIP và ảnh của E, kiểm lại nguồn cùng bằng chứng rồi mở gói trong tiến trình mới. Phạm vi được xác nhận là sơn trên lưới cứng, tiếp tục dựng và các consumer đã khai báo. Các mốc nhân vật, game và phim tiếp tục theo mục tiêu đã xác nhận.
+Phần [nét sơn trên lưới cứng và tiếp tục dựng tài sản đã lưu](evidence/surface_paint_v051/README.md) của bản tiến độ trước được giữ nguyên cùng nguồn và bằng chứng của nó.
 
 Studio 3D chỉnh sửa được với bộ chạy Windows x64 và Linux x86_64, lựa chọn CPU hoặc GPU trong giao diện, CLI và MCP. Ứng dụng có giao diện Qt, nguồn cảnh có revision, recipe Python, timeline, nhập model, xuất ảnh/video và các adapter render Mitsuba, LuxCore. Công cụ hình học Ink được giữ cùng nguồn và giấy phép MIT.
 
