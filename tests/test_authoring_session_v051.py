@@ -270,8 +270,8 @@ def test_asset_change_during_checkpoint_retention_cannot_publish_a_new_head(auth
     path = service.store.resolve(entity['geometry']['path'])
     original = AuthoringSession._checkpoint
 
-    def capture_then_change_input(self, record, source, producer, action_id):
-        head = original(self, record, source, producer, action_id)
+    def capture_then_change_input(self, record, source, producer, action_id, **options):
+        head = original(self, record, source, producer, action_id, **options)
         with path.open('ab') as stream:
             stream.write(b'\n')
         return head
@@ -284,3 +284,93 @@ def test_asset_change_during_checkpoint_retention_cannot_publish_a_new_head(auth
     assert current['checkpoint_id'] == state['checkpoint_id']
     assert current['base_revision'] == state['base_revision']
     assert current['status'] == 'requires_adoption'
+
+
+def test_live_creation_serializes_a_second_service_read_and_edit(authoring_service, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+
+    service = authoring_service
+    service.call('mesh.create', {'id': 'subject', 'vertices': VERTICES, 'faces': FACES})
+    observer = StudioService(ProjectStore.open(service.store.project_dir))
+    provider = TinyStagedFixture()
+    begin_entered, release_begin, reader_entered = Event(), Event(), Event()
+    original_begin = provider.begin
+
+    def blocked_begin(args, source, root):
+        begin_entered.set()
+        if not release_begin.wait(10):
+            raise RuntimeError('Timed out waiting for concurrent creation test')
+        return original_begin(args, source, root)
+
+    monkeypatch.setattr(provider, 'begin', blocked_begin)
+    monkeypatch.setattr('imaginery.authoring_session._provider', lambda: provider)
+    create_args = {'producer': 'portrait', 'producer_args': {'entity_id': 'subject'},
+                   'owned_entity_ids': ['subject'], 'base_revision': service.store.source['revision'],
+                   'action_id': 'create-with-concurrent-reader'}
+
+    def read_then_edit(identity):
+        reader_entered.set()
+        current = observer.call('authoring.read', {'session_id': identity})
+        edited = observer.call('authoring.edit', request(current, 'edit-after-live-create',
+            patches=[{'target': 'entity:subject', 'patch': {'position': [0, 0, .125]}}]))
+        return current, edited
+
+    try:
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            creating = executor.submit(service.call, 'authoring.create', create_args)
+            try:
+                assert begin_entered.wait(10)
+                state_path = next((service.store.project_dir / 'history' / 'authoring').glob('*/session.json'))
+                session_id = state_path.parent.name
+                reading = executor.submit(read_then_edit, session_id)
+                assert reader_entered.wait(10)
+                # The reader may see the published session ID, but it must wait
+                # for creation to release ownership before recovery or edits.
+                from concurrent.futures import TimeoutError
+                with pytest.raises(TimeoutError):
+                    reading.result(timeout=.15)
+            finally:
+                release_begin.set()
+            created = creating.result(timeout=10)
+            observed, edited = reading.result(timeout=10)
+        assert observed['status'] == 'needs_observation' and observed['stage_error'] is None
+        assert observed['checkpoint_id'] == created['checkpoint_id']
+        assert edited['checkpoint']['parent_id'] == created['checkpoint_id']
+        assert edited['base_revision'] == created['base_revision'] + 1
+        latest = service.call('authoring.read', {'session_id': session_id})
+        assert latest['checkpoint_id'] == edited['checkpoint_id']
+        assert latest['current']['matches_checkpoint'] and latest['stage_error'] is None
+        assert next(entity for entity in service.store.source['entities'] if entity['id'] == 'subject')['position'] == [0, 0, .125]
+        retained = json.loads(state_path.read_text())
+        assert {'create-with-concurrent-reader', 'edit-after-live-create'} <= set(retained['actions'])
+        replay = service.call('authoring.edit', request(observed, 'edit-after-live-create',
+            patches=[{'target': 'entity:subject', 'patch': {'position': [0, 0, .125]}}]))
+        assert replay['replayed'] and replay['checkpoint_id'] == edited['checkpoint_id']
+    finally:
+        release_begin.set()
+        observer.manager.close()
+
+
+def test_interrupted_creation_releases_the_session_for_actual_recovery(authoring_service, monkeypatch):
+    service = authoring_service
+    provider = TinyStagedFixture()
+
+    def interrupted_begin(args, source, root):
+        raise KeyboardInterrupt('Fixture interrupted initial producer')
+
+    monkeypatch.setattr(provider, 'begin', interrupted_begin)
+    monkeypatch.setattr('imaginery.authoring_session._provider', lambda: provider)
+    before = (service.store.project_dir / 'project.json').read_bytes()
+    args = {'producer': 'portrait', 'producer_args': {'entity_id': 'subject'},
+            'owned_entity_ids': ['subject'], 'base_revision': service.store.source['revision'],
+            'action_id': 'interrupted-create'}
+    with pytest.raises(KeyboardInterrupt, match='initial producer'):
+        service.call('authoring.create', args)
+    state_path = next((service.store.project_dir / 'history' / 'authoring').glob('*/session.json'))
+    recovered = service.call('authoring.read', {'session_id': state_path.parent.name})
+    assert recovered['status'] == 'stage_failed'
+    assert recovered['stage_error']['type'] == 'InterruptedStage'
+    assert recovered['current']['matches_checkpoint']
+    assert (service.store.project_dir / 'project.json').read_bytes() == before
+    assert service.call('authoring.create', args)['checkpoint_id'] == recovered['checkpoint_id']

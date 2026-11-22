@@ -1,0 +1,1152 @@
+{
+  "schema": "imaginery.spatial-authoring-validation.v051",
+  "base_commit": "992882c9beedc78189b42b65f5a98aa0f8d594b3",
+  "started_at": 1795326585.5536985,
+  "elapsed_seconds": 109.14652490615845,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--junitxml=/workspace/scratch/637f13332ed1/recovery/evidence/spatial_authoring_v051/tests_after_resume/integration.xml",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_authoring_geometry_v051.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_authoring_brush_v051.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_authoring_relations_v051.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_authoring_session_v051.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_authoring_spatial_session_v051.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_authoring_step_v051.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_authoring_protocol_v051.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_authoring_task_v051.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_portrait_progress_v051.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_physics_mesh_correspondence_v051.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_task_continuation_v050.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_task_continuation_routes_v050.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_verification_loop_v051.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_capability_transactions_v050.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_physics.py",
+    "/workspace/scratch/637f13332ed1/recovery/tests/test_geometry_upgrade.py"
+  ],
+  "exit_code": 0,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "runtime_versions": {
+    "numpy": "2.5.5",
+    "trimesh": "4.8.3",
+    "python-fcl": "0.7.0.8",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "pytest": "9.2.0",
+    "Pillow": "13.0.0",
+    "pygltflib": "1.16.5"
+  },
+  "application_sources_unchanged": true,
+  "application_sources": {
+    "app/imaginery/__init__.py": "ec53574ad4d4e318d109e7e4c0f9d5ad8304d7a71b310063251db2dd2658e572",
+    "app/imaginery/actor_observations.py": "57f0b411b590a5d1d638ce5364192fb52abbf563a899c3d930437b00e1f91952",
+    "app/imaginery/actors.py": "8d832fe77bf1408b3e42c57685093d4c0fe9aa7361e0906433d9b10c68b9348d",
+    "app/imaginery/assets.py": "b35d6761f3b9560e8390d6a2760d6f7239470366356aee10f61aa7841c509f2f",
+    "app/imaginery/audio_analysis.py": "f6cd4b6a146ecfc12aad7c66343ff8d7953e88f996fa32a0b58d7706cb857ec4",
+    "app/imaginery/authoring_geometry.py": "941ad121f84de488f7b02e5d31cac1810024f3de1c455527bda5d52b91e9581f",
+    "app/imaginery/authoring_production.py": "aed34ec79b155e4184669de6cae8e26d4aa0bdb8e44e9d26316e9fb5eaa4362d",
+    "app/imaginery/authoring_relations.py": "266ea9ebc94f963949f743d799a2f1cb731d7d8bfc5a0dc68cb50ab7df73acb3",
+    "app/imaginery/authoring_session.py": "31c675f060772ffcb98b0475e244228193b2a77247d0731982d6a22cf26d0ffd",
+    "app/imaginery/authoring_step.py": "aef2f6b996ff2b2d3f704c82f27fd80b6ccde6e4a459416c8e78008aa22e93ca",
+    "app/imaginery/bindings.py": "a844880a413c3a2b25f3601caa0485da5058df40a61223540f6f7b6b5e4a6638",
+    "app/imaginery/builtin_semantics.py": "13db2e3edb08803c537022cbb0c2193f3caf72045f5576fd749852dd5add66cd",
+    "app/imaginery/calibrated_camera.py": "0e078863ba5b2d96dc230e3342d3b8acfb2420b1848e3c1fa35ec66ce0d03e84",
+    "app/imaginery/capabilities.py": "dd39ea3d008ba88113b4d9c8605a4c5705df36cb141b226d4917735c556f45c7",
+    "app/imaginery/capability_planner.py": "bf24387ecc2ce242686558d5e038684f3b8ffb35e011957e664a0868015932e0",
+    "app/imaginery/capability_transactions.py": "371b326ddf872887fe0ae29f0f05eeec0e865a61c90893cc3cad97b5e74afa0a",
+    "app/imaginery/cli.py": "739c3699b4593b36f4e2a453b3691998c92c4b36c504756d3c56e83ccf6f2ec4",
+    "app/imaginery/control_wiring.py": "d14772b679e1fb769c5fdb98bbe965f83758872ade290f0244d683352d3e6b10",
+    "app/imaginery/convergence.py": "5932beb3b8baacfeddcbeebcd9366f5ed901acdca5872de80669861a02a905b3",
+    "app/imaginery/cps.py": "83e6305e44c6e021ff8b179c54cd951ae83683c61f5a91347dc033a9007f9ebb",
+    "app/imaginery/devices.py": "25ab3a0159b1798d62e52b5a20d12e01edc432d3dfc718388815f1f9fdbf4f96",
+    "app/imaginery/diagnosis.py": "4da4f1a1e58bcad720be4e62e4fc8cf032977cd16f546908088736ded1ef46a6",
+    "app/imaginery/diagnosis_worker.py": "211747cba2b9c998363b853399625690712d70aa7fd10c3c2235595855f8a5d8",
+    "app/imaginery/engine_worker.py": "8799b9f6eb385213dffdb47daada0515e2e4e1b55ac20e76b851eecae7f92010",
+    "app/imaginery/enginehost.py": "97eb26a3fcba18173cf13a4037fc2916adc2195b682bda031bd76e40f112b7f7",
+    "app/imaginery/extension_routes.py": "08b595586d276671c17489f05a31e86ebc9a621fed77dbe1b643ba5f33bcf2e2",
+    "app/imaginery/face_body_composition.py": "2405aaff369ac1672bf13a5557af2d21a7b1ee1a8713457bd2316cbf4ecda9ad",
+    "app/imaginery/face_performance.py": "f202ff9249cd5a3e3615cff40e05241e79a9fd6dcdd8dc6328b9389236db17ec",
+    "app/imaginery/factory_worker.py": "fd2fb78aecf7106470940164447f6016da6a82327ab99ebc1e6b6be571a66ffb",
+    "app/imaginery/fields.py": "f1834aa2af9a99c1a72098b77026193f56f4593763f5f26090e8c3146299bbe2",
+    "app/imaginery/file_io.py": "8b0b823b5e253fe6d8a7e6fee1a7221d5c576bdde5874e252794135686a8f01c",
+    "app/imaginery/file_lock.py": "7ebbae845674998f1dea14f86927232abfe98280593b7e79e2b0891ba3c140f4",
+    "app/imaginery/geometry.py": "c55add847585e85ea436867081ed7f39a220b61e8d8950626419fcca2a5cf5f7",
+    "app/imaginery/geometry_v050.py": "8d4059a249b2661643dd4f82770698a19fdd3ae238d566c515bebd05da9c6a3e",
+    "app/imaginery/gpu_actor_adapter.py": "86f63ecf9cba17ddeb0495ebe60dc48dc69e2b359ff10e4a53da5b23dfa115c9",
+    "app/imaginery/gpu_deform.py": "f96bd753e9b516728ab3d9120e12c18e3c5ec5159bc6aa94bbc40869240a7d9c",
+    "app/imaginery/gpu_preview.py": "752558fecd72513accaf144f4ccbf4f1d888a570459fc03a40b3f5bca6492656",
+    "app/imaginery/gpu_queue.py": "ecdca948d485030f6c5368e066f5dc6837e99db3cad39e5df8a1f383e4ae2b11",
+    "app/imaginery/gpu_raster.py": "76c1b952630d9d5d92924448327bd7f2fc4f2b0ab1fca9abd69f9a6aa734b746",
+    "app/imaginery/gpu_transport.py": "a0c409c61834112ee3b02dcfa53bd183cf1644e8a8c6b9f9b1f1f122a6a1b756",
+    "app/imaginery/inverse_material.py": "f84a9c4b65f79e7187a3e755e634e7322c6b66651815cc5e4c0e1e3030e83080",
+    "app/imaginery/jobs.py": "c5d1d2643b859b0e31480d29daf7ac4fc247fa5f6e35d0b43dd997fc9b9e7239",
+    "app/imaginery/luxcore_backend.py": "0c4086819fd2819e57f7e6f5976824409fa5bb8c7b68eef0f7dc621fdf5ff080",
+    "app/imaginery/media_projection.py": "755db63098e29389f49710d6f95016838549fb662a2f22a39d2586bc4ca329fd",
+    "app/imaginery/media_tools.py": "9ddabd903e25a7cf14d37af31748577bbaa959047a4812b8f6b8c2f184454234",
+    "app/imaginery/meshes.py": "b859e4c2e1c4e889c1a27732482d2870066669574403312471cbe377febca06b",
+    "app/imaginery/motion_guides.py": "bf3305c321cd31d640b44c197dccff4a91ad32eb3afebbd49622f847a843d844",
+    "app/imaginery/narrative.py": "5bcff783e06d00a6fe38963b77643862623bbfefe09cbe3a93a623b4c3a8d840",
+    "app/imaginery/network_game.py": "507da9587173c2bdf16bececaa554d9a9f888087fdb6f1442fdc28a70fa89b15",
+    "app/imaginery/nonrigid.py": "c05f68c463da1a4ba39616a6f03a942720a126ffd17848580c75b1883108cb25",
+    "app/imaginery/opaque_directional.py": "a92e231620dbe6b9459f4cfa3fda7cef6b295a2244e5b2d0276d10097db0476c",
+    "app/imaginery/operation_proofs.py": "d502ec3e6d49d2fa36eaa0be6277f21c0b1d9b8d3f9f373d7517ba3951be5b7c",
+    "app/imaginery/operation_status.py": "203396032afd9fbc03ebcd69d81ff015468ddaf3d29bd2e8ffbdd1323bf98799",
+    "app/imaginery/physics.py": "f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626",
+    "app/imaginery/portability.py": "3f9222a7eac8f1195385589dc7032a46aacab4a91eb45930680f0cc2f19836c5",
+    "app/imaginery/portable_import.py": "cff36eec079dcdd380960f7f4257de82776efedf0f325bd31ed79c0bac035f8e",
+    "app/imaginery/portrait_body_contact.py": "65eebe8afd80a46be82125eaa6bb253c1185e4240e8ac078e27065e408e9c726",
+    "app/imaginery/portrait_detail.py": "0ceb1c65ee5fd21cc682b525cbbcf65a002b203295c92a90ed0e26727f73f2e9",
+    "app/imaginery/portrait_observations.py": "150f62474bfdbf5101aa1fb533022cc0ea8a1bb73413d78fae8fd5900b8bf072",
+    "app/imaginery/portrait_progress.py": "71399d5202d1b0a0a65adb987cfffe8d9b65a41702e3463aff82c0088ec645b5",
+    "app/imaginery/process_utils.py": "8fd9dfcf5f77625e742a8fc114d771a3db3be15d1e8072e7e5f773e5014129bf",
+    "app/imaginery/producer_wiring.py": "a83b31465ec3fab6352028077d153e33b1fad2e23c967b853fab9dcdc88b1788",
+    "app/imaginery/production_check.py": "791e8b3452ab89aa79132f8bc1aa86d1cfe919061457bb0024bdba3c0a979070",
+    "app/imaginery/production_plan.py": "c2a7270cc148e3cc39996ca2e4c0a803c5a7cc15ab01f6d0fb0cbfab49d8234a",
+    "app/imaginery/production_review.py": "8745f585ae4605e2da18542ca845d91d18270639511f103d5b60f5848a7cc8d9",
+    "app/imaginery/proof_closure.py": "57bde5757da45e13ed6536e00cd60d33e7b0c2dc1419dd9ece1cea7f8c6ac361",
+    "app/imaginery/provenance.py": "de5220d525e1123612fe5e7147ccaf52b5314f413965b90465749a0049a88275",
+    "app/imaginery/query_worker.py": "0f7effd7409ca61d13c500946d89cb86969f4e14035fe5422ff107329a5351a2",
+    "app/imaginery/r2_filter.py": "81ac5a07b31a6c986209bd75b39dbc548e26c379e34796a9e04708c475640408",
+    "app/imaginery/recipe_worker.py": "f33cd7635fcf0bafa2dc1428eb1e455ab25edc7b838d90f9b9ec26ab8ec04bb6",
+    "app/imaginery/recipes.py": "e4f0158173f7cdc252ab08aaffda94ae8000f75d2033456f822c7e8f5142d10b",
+    "app/imaginery/reconstruction.py": "21d3ddb3179665c115c4fe30c516a14b40fd748150bd70bd5284016b6920744b",
+    "app/imaginery/reconstruction_appearance.py": "eeb597a63184f8de1f003f037e64569a5c2871911388d9479ad96d8d71aa4bb7",
+    "app/imaginery/reconstruction_depth.py": "2bf7056f2e4a5c8218e8314c8a0dc7e7980397898a07eeb8fdb09e0205044370",
+    "app/imaginery/reconstruction_images.py": "4d3d9cd8daeee802bace685e40cc40df3a0a0a57cb1a5285c49cc60891eae70c",
+    "app/imaginery/reconstruction_portrait.py": "011f76f5b352b8484b0c170f1b39fe72a171081625d67fcd1a6d7106f12821d1",
+    "app/imaginery/reconstruction_surface.py": "388ffd3dc05bb1436d8a84abc2fca8c5705b4859066ee17d52cdffba379f6b57",
+    "app/imaginery/recording.py": "f4e7f1470bf4bec9c3c339a2ff0c35ec5bf027b284418c1fff300e2c2e25f062",
+    "app/imaginery/reference.py": "b7d4cbca5f3c794ee5279ff472519b406f4e3014c6f9e1362d047bb461a23b37",
+    "app/imaginery/render_worker.py": "64835c5ad3a2ed2df22fac8bc90368d2643ae835634eeb9fef16ad1cb9e338d6",
+    "app/imaginery/renderer.py": "63b6f75ef76459c1c4bca083061b75138ea726954317078eb58641fad6a49828",
+    "app/imaginery/resource_pool.py": "0d66ee6c4ab377091fb5dd5efb84cf35524012ffa20b76b7d44f0465343dfad0",
+    "app/imaginery/runtime_paths.py": "7729277e9c82c26bb30ccd70a9140a51599bab57c26d8cfa0efdfd74af9c459b",
+    "app/imaginery/scene_builder.py": "2a4f28b089d84b7306c2074788c8309433468f69082081844be437d713abfc81",
+    "app/imaginery/scope_wiring.py": "192e3f7515cce2368391d5fbe76b4ebc4c7fc9195c4b4d8940130498629299f6",
+    "app/imaginery/semantic_assets.py": "9eabfee0175ab9486b8096fb90dae8ff371bc8d3221d59bbc87338780a1ed2e7",
+    "app/imaginery/service.py": "3c6743ebf318742b61c267ab0ea0a94757f5f8ca945b774e554d4982ca0e0f38",
+    "app/imaginery/session_modes.py": "77a92131d0963e0549c7dc98787634fc7441093b769b1cd731ea2863e73b0492",
+    "app/imaginery/snapshot.py": "4640a986f407467c9c8a254a84fc735b6c9620b223b0c1afd50bc96f6ceef6dd",
+    "app/imaginery/space_tools.py": "413f509763ce750efbd81546867b534e765e7e5b950f88e7ee06082946198f43",
+    "app/imaginery/store.py": "2ce9176cf5c67ee6ab9961f9e7fd7a2e22c1024e10736e6b01d834459c178d9c",
+    "app/imaginery/synthesis.py": "f4c1c076ecbd9971ec8608d800e5ca6ca3d7d35a9d365d0cef1c793de856d905",
+    "app/imaginery/task_continuation.py": "fca8758c1582b2c96e71a1e4d502f84ceaa9cbdb16665bf51968540ee1db947b",
+    "app/imaginery/temporal.py": "0419e30ec5d0537ea2e9e0239352882a46ed45d4febf7579c54cb98eee1547ea",
+    "app/imaginery/tool_proposal.py": "4e0b2a2f9c3a3bed8e4f7c8092b45aecc7bde4fa92d1f6c4f12e8df4ecf025c6",
+    "app/imaginery/tool_proposal_worker.py": "3fd7769f4f3f2af6c639156476502dde84c0eb3fd268aa554d7f5e03e99fc2e7",
+    "app/imaginery/tool_schemas_v050.py": "11680163bed20d91da331512ea7e0617d299b76012a148e0b3af2a8dfbc94821",
+    "app/imaginery/ui.py": "6cee45e80255ca3445418511644d1079aa38215b64221c3b474d812d5f8e9c37",
+    "app/imaginery/upgrade_contract.py": "d13967090a4f238d9f58ab16b8da38ee46a2ce2fc2bc21ca1141e2d2a3959bc5",
+    "app/imaginery/verification_context.py": "7f57dee13f055c8357031cd7a0d3901ae9e69aeeb2bea1912ffc3aa3fed9e616",
+    "app/imaginery/verification_loop.py": "00e9ddc9e2441979c77e354c902b6578986adf1f6b47ab0f8ebdeba79b20ed46",
+    "app/imaginery/video.py": "2f11a6323121884744f54502326d90973e7ad368a4d235a4c4ac87512ade6fb1",
+    "app/imaginery/video_observations.py": "01a2bdb53c897c4b71ff0559290ba7318410be92bc8d5b3ac3f8f6083328ee9e",
+    "app/imaginery/workflow.py": "0a2ecefd4e012ed70130b70f1f50f0b867fd75e28493ccc63d7c4c09dab0c9f1",
+    "app/imaginery/world_motion.py": "6b9eb2977342ecf928a589db109dfb8bf069fb90fcbfc3f94185723e645b72c3",
+    "vendor/ink/worker.cjs": "c0fc30903c61fb0e11987245baf687850213987e15bbb1f8cfa659f54bf8b32f",
+    "app/imaginery/_r2_filter_linux.so": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba"
+  },
+  "test_sources": {
+    "tests/test_authoring_geometry_v051.py": "6d7ebaa0a315bcc6a7a679904f8d40171b08504faaf7b542a7cc16ae63d4bcb5",
+    "tests/test_authoring_brush_v051.py": "fb88cb6725a77ce3df155ffa40715893d9f40d8bd77083bcc7fcad85d2af9d51",
+    "tests/test_authoring_relations_v051.py": "f73ff3df7f0fab1f09f3c4c849a9c947d1ae98bb3a20ed3fc3f9d20f875dfc40",
+    "tests/test_authoring_session_v051.py": "9e22893d076284ad5f543585a0703257a13a8d1479b553dec75920c834a1653f",
+    "tests/test_authoring_spatial_session_v051.py": "71472a1f08d4f26582559b6683d86e76f7943aaf3a4d78f695cc347de067e609",
+    "tests/test_authoring_step_v051.py": "46a9334eb5008730f83d61603e108d8da0d6a8705a111d2989b023c56ebba818",
+    "tests/test_authoring_protocol_v051.py": "aa491c7e0f4ad1efe49dfcd600684982f4966e5bec4a1557ce699346ca67aef5",
+    "tests/test_authoring_task_v051.py": "208fd23a24bac857bd073b02620ac44bf9ce82795f722f5596f784601ca28ff2",
+    "tests/test_portrait_progress_v051.py": "05d665b165a89bbb17f32262cc94bc5fccfd20ba4cd0414557000f7aa6d96dc5",
+    "tests/test_physics_mesh_correspondence_v051.py": "8df5d0d4f2180ec9e234f1718e9a00f2286c66812ee93264aa996468321a20a2",
+    "tests/test_task_continuation_v050.py": "b2ba20d67f20cbeb1d852e40ea5c3ac7ec85bfce003fc83af1ae552d544ddcee",
+    "tests/test_task_continuation_routes_v050.py": "28a8a0007537960c6ce431d8b1464356d6267e001b66a8e917cb37f13958089c",
+    "tests/test_verification_loop_v051.py": "fa69ed47313d58328e9612de4eae4fcec1e39312a920f15c6620347d0f4a6855",
+    "tests/test_capability_transactions_v050.py": "1e1069992829fa28172cc7056db1175d4f99f9f826434d2d7cb6776bc5d6f95f",
+    "tests/test_physics.py": "77881f71fc5852fbe211ef411e6904937f32a6a9f2bdf89b120b8767ee02eac8",
+    "tests/test_geometry_upgrade.py": "f19697eddbbdd5259923ff58a1e23f6015eb03435ca2b6adcffe927da2af0fcc"
+  },
+  "tests_unchanged": true,
+  "distinct_cases": 242,
+  "counts": {
+    "passed": 242,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "test_cases": [
+    {
+      "id": "tests.test_authoring_geometry_v051::test_scoped_edit_keeps_uv_faces_unselected_regions_and_original_files",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_native_pick_face_and_paged_vertex_reads_preserve_indices",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change0-duplicates]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change1-range]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change2-integer]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change3-stale]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change4-finite]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change5-No selected]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_invalid_edit_is_rejected_without_candidate_artifacts[change6-protected]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_float32_orientation_and_collapsed_triangle_are_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_affected_triangle_is_checked_against_unselected_geometry",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_shared_vertex_does_not_hide_a_folded_fan",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_legitimate_uv_seam_boundaries_do_not_become_false_self_intersections",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_existing_unrelated_intersection_does_not_become_a_global_quality_claim",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_all_edits_validate_before_any_candidate_is_written",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_source_mesh_owner_is_updated_so_snapshot_cannot_restore_original_positions",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_geometry_v051::test_native_before_after_frames_consume_the_edited_part_without_touching_other_parts",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_native_brush_changes_weighted_positions_and_keeps_boundary_uv_faces_and_input_bytes[smoothstep--0.0675--0.0125]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_native_brush_changes_weighted_positions_and_keeps_boundary_uv_faces_and_input_bytes[linear--0.06--0.02]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_world_sphere_and_displacement_honor_nonuniform_scale_and_parent_rotation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_protected_indices_are_a_mask_and_remain_unchanged",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_brush_input_hash_is_bound_before_application",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_disjoint_brushes_share_original_basis_and_overlap_is_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change0-finite numeric XYZ]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change1-finite numeric XYZ]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change2-finite numeric XYZ]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change3-finite numeric XYZ]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change4-positive finite]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change5-positive finite]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change6-positive finite]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change7-space]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change8-falloff]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change9-must change]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change10-Float32 conversion]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change11-contains no vertices]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change12-list]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change13-duplicates]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change14-range]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change15-integer]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change16-stale]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_invalid_brush_does_not_create_candidate_assets[change17-Unknown mesh brush]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_wholly_protected_region_and_excessive_selection_are_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_existing_generator_ownership_cannot_be_bypassed_by_brush",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_brush_topology_is_still_validated_by_existing_edit_path",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_explicit_edits_do_not_coerce_booleans_or_ignore_invalid_protection[change0-integer indices]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_explicit_edits_do_not_coerce_booleans_or_ignore_invalid_protection[change1-integer indices]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_explicit_edits_do_not_coerce_booleans_or_ignore_invalid_protection[change2-integer indices]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_explicit_edits_do_not_coerce_booleans_or_ignore_invalid_protection[change3-list]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_explicit_edits_do_not_coerce_booleans_or_ignore_invalid_protection[change4-finite numeric metre]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_explicit_edits_do_not_coerce_booleans_or_ignore_invalid_protection[change5-finite numeric metre]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_brush_protection_does_not_coerce_a_mixed_boolean_index",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_brush_cannot_overwrite_authoritative_uv_from_stale_ply[changed]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_brush_v051::test_brush_cannot_overwrite_authoritative_uv_from_stale_ply[removed]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_separated_overlap_and_full_containment_have_distinct_native_evidence",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_parent_rotation_scale_and_visibility_are_measured_not_skipped",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_exact_entity_and_part_selectors_do_not_match_other_duplicate_part_names",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_surface_gap_measures_contact_without_asserting_nonpenetration",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_open_mesh_is_unknown_for_solid_clearance_but_usable_for_surface_gap",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_unrelated_camera_material_and_geometry_changes_reuse_only_unaffected_checks",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_file_bytes_and_declared_identity_are_checked_even_when_path_is_unchanged",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_authoritative_source_mesh_is_measured_instead_of_stale_compiled_asset",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_malformed_or_ambiguous_relation_is_rejected[change0]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_malformed_or_ambiguous_relation_is_rejected[change1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_malformed_or_ambiguous_relation_is_rejected[change2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_malformed_or_ambiguous_relation_is_rejected[change3]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_malformed_or_ambiguous_relation_is_rejected[change4]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_malformed_or_ambiguous_relation_is_rejected[change5]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_malformed_or_ambiguous_relation_is_rejected[change6]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_malformed_or_ambiguous_relation_is_rejected[change7]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_rule_ids_missing_endpoints_and_invalidated_coverage",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_dynamic_or_uncompiled_shape_is_unknown_and_empty_rules_do_not_scan_scene",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_bounds_near_float32_measurement_precision_are_not_false_passes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_closed_disconnected_component_containment_checks_every_component",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_curved_primitive_tessellation_has_a_declared_bound_instead_of_false_precision",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_opening_bound_pane_uses_resolved_shape_and_world_position_without_source_mutation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_opening_bound_ancestor_transforms_are_resolved_before_child_measurement",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_invalid_opening_binding_cannot_reuse_a_previous_pass",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_native_parent_transform_rounding_cannot_false_pass_clearance",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_relations_v051::test_unavailable_native_transform_never_reuses_a_previous_measurement",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_session_v051::test_public_session_edits_observes_and_reopens_the_same_mesh",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_session_v051::test_scopes_stale_edits_and_explicit_adoption_keep_original_goal",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_session_v051::test_one_review_one_stage_failure_is_recoverable_and_consumes_current_edit",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_session_v051::test_concurrent_source_change_wins_over_a_computed_stage",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_session_v051::test_hiding_existing_geometry_does_not_bypass_the_observation_review_gate",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_session_v051::test_durable_store_commit_reconciles_without_reapplying_action[before_head_publication]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_session_v051::test_durable_store_commit_reconciles_without_reapplying_action[after_head_publication]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_session_v051::test_asset_change_during_checkpoint_retention_cannot_publish_a_new_head",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_session_v051::test_live_creation_serializes_a_second_service_read_and_edit",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_session_v051::test_interrupted_creation_releases_the_session_for_actual_recovery",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_spatial_rejection_preserves_source_checkpoint_review_and_geometry",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_valid_edit_measures_relations_and_reopen_preserves_contract",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_invalid_initial_scene_can_be_repaired_atomically",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_spatial_contract_cannot_be_replaced_or_removed",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_unowned_child_world_state_is_protected[patch0]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_unowned_child_world_state_is_protected[patch1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_unowned_child_world_state_is_protected[patch2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_unowned_child_world_state_is_protected[patch3]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_owned_parent_and_child_can_move_together",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_public_brush_keeps_unselected_vertices_and_spatial_contract",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_camera_only_edit_reuses_relation_measurement",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_unknown_relation_geometry_cannot_publish_a_guarded_edit",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_combined_opening_patch_and_world_brush_use_the_resolved_descendant_transform",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_spatial_session_v051::test_combined_binding_patch_cannot_overwrite_a_generated_mesh_with_a_brush",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_native_step_returns_exact_image_and_replays_without_duplicate_work",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_mcp_step_delivers_the_exact_native_image_and_pending_review",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_mcp_authoring_replay_rejects_changed_native_image_bytes[authoring.step]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_mcp_authoring_replay_rejects_changed_native_image_bytes[authoring.observe]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_mcp_authoring_image_requires_retained_hash[authoring.step]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_mcp_authoring_image_requires_retained_hash[authoring.observe]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation0]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation3]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation4]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation5]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation6]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation7]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation8]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation9]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation10]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation11]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation12]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation13]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation14]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation15]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation16]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation17]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation18]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation19]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_bad_observation_options_do_not_commit_the_edit[observation20]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_native_frame_roi_clips_original_pixel_bounds_without_shifting",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_compound_step_cannot_replace_ownership_or_constraints[extra0]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_compound_step_cannot_replace_ownership_or_constraints[extra1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_compound_step_cannot_replace_ownership_or_constraints[extra2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_rejected_edit_retains_head_and_does_not_render",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_spatial_rejection_details_are_returned_without_publication",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_failed_observation_retries_the_same_committed_edit_once",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_concurrent_edit_does_not_substitute_a_different_observation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_crash_after_edit_before_step_record_resumes_without_displacing_again",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_crash_before_store_commit_cannot_replay_as_a_successful_step",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_process_interrupt_is_not_converted_to_a_normal_observation_failure[KeyboardInterrupt]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_step_v051::test_process_interrupt_is_not_converted_to_a_normal_observation_failure[SystemExit]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_protocol_v051::test_all_ten_authoring_routes_have_discoverable_contracts_and_read_permissions",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_protocol_v051::test_discoverable_relation_contract_requires_the_matching_bound",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_protocol_v051::test_native_and_authoring_roi_schemas_accept_signed_pixel_origins",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_protocol_v051::test_stdio_observe_emits_exact_native_png_while_retaining_needs_review",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_protocol_v051::test_cli_unreviewed_session_is_incomplete_but_read_is_a_successful_query",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_protocol_v051::test_cli_bridge_waiting_for_host_is_not_an_operation_completion",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_task_v051::test_owned_task_pauses_observes_edits_and_resumes_one_shared_scene",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_task_v051::test_backend_completion_does_not_replace_original_final_predicate",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_authoring_task_v051::test_configured_host_receives_pending_authoring_when_final_review_is_unavailable",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_portrait_progress_v051::test_real_contact_resume_uses_edited_mesh_in_new_process_and_relocated_project",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_portrait_progress_v051::test_checkpoint_refuses_changed_dependencies_without_advancing[missing_input]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_portrait_progress_v051::test_checkpoint_refuses_changed_dependencies_without_advancing[changed_input]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_portrait_progress_v051::test_checkpoint_refuses_changed_dependencies_without_advancing[implementation]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_portrait_progress_v051::test_checkpoint_refuses_changed_dependencies_without_advancing[checkpoint_array]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_portrait_progress_v051::test_edit_cannot_silently_change_bound_triangle_correspondence",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_portrait_progress_v051::test_real_contact_failure_retains_inspectable_editable_checkpoint",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_portrait_progress_v051::test_stage_preserves_host_camera_material_binding_and_entity_metadata",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_portrait_progress_v051::test_reference_edit_is_not_silently_replaced_by_retained_observations",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_portrait_progress_v051::test_array_codec_preserves_shapes_and_cannot_confuse_user_mapping_with_array_marker",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_preserves_retained_ply_vertex_indices[u_v]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_preserves_retained_ply_vertex_indices[s_t]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_preserves_retained_ply_vertex_indices[texture_u_texture_v]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_rejects_nonfinite_uv_on_retained_unused_vertex[u_v]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_rejects_nonfinite_uv_on_retained_unused_vertex[s_t]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_rejects_nonfinite_uv_on_retained_unused_vertex[texture_u_texture_v]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_physics_mesh_correspondence_v051::test_entity_meshes_rejects_zero_normal_on_retained_unused_vertex",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_v050::test_progressive_views_preserve_omissions_and_immutable_full_universe",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_v050::test_oversized_record_uses_exact_handle_and_bounded_byte_chunks",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_v050::test_duplicate_reordered_events_reconstruct_and_actual_gap_resyncs",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_v050::test_no_adapter_does_not_turn_written_work_into_background_execution",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_v050::test_actual_configured_process_continues_normal_factory_and_current_scope",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_v050::test_adapter_cannot_author_its_own_success_or_mutate_its_pinned_body",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_v050::test_original_budget_is_not_reset_by_resume_or_larger_request",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_v050::test_original_deadline_terminates_the_actual_adapter_turn",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_v050::test_owner_stop_drains_actual_adapter_and_survives_other_task",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_v050::test_changed_current_source_blocks_action_from_earlier_adapter_context",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_v050::test_real_host_interruption_keeps_uncertain_action_without_duplicate_effect",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_routes_v050::test_actual_cli_continuation_retains_public_service_views_and_receipts",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_routes_v050::test_unavailable_host_is_incomplete_on_actual_cli_and_keeps_required_work",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_task_continuation_routes_v050::test_real_mcp_session_discovers_and_reads_progressive_task_and_event_views",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_actual_work_two_independent_process_checks_and_sealed_final_acceptance",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_returning_an_artifact_path_without_a_final_file_predicate_cannot_authorize_publication",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_hidden_early_input_fails_external_final_rewinds_whole_causal_history_and_repairs",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_missing_local_review_input_repairs_only_review_without_rebuilding_current_ancestors",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[missing_gate-Missing required gate mapping]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[missing_final-Missing required final mapping]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[empty_checks-actual checks]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[empty_assertions-actual nonempty assertions]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_missing_obligations_and_caller_pass_never_admit_a_loop[caller_pass-Unsupported contract fields]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_contract_weakening_and_unchanged_tail_retry_escalate_without_execution",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_stale_produced_bytes_block_readonly_publication_and_reopen_gates",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_current_input_and_exact_producer_body_are_part_of_reusable_evidence[input]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_current_input_and_exact_producer_body_are_part_of_reusable_evidence[producer_body]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_finite_budget_and_cancel_resume_never_repeat_completed_producer",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_crash_after_real_mutation_retains_unknown_effect_and_requires_causal_repair",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_crash_after_durable_receipt_advances_without_repeating_the_effect",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_one_gate_can_perform_multiple_real_scene_edits_before_its_checks",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_repair_cannot_replace_a_previously_executed_checker_with_a_lying_body",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_receipt_tampering_reopens_and_event_chain_tampering_never_replays_as_success",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_check_phase_cannot_mutate_authored_scene_and_report_clean_values",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_replay_reconciles_missing_context_event_and_context_corruption_blocks_completion",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_large_real_result_retains_exact_replay_without_copying_payload_into_every_event",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_host_summary_reads_actual_failure_result_and_declares_omissions",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_exact_state_pages_pin_owned_event_and_preserve_full_contract_across_later_work",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_publication_acceptance_never_creates_history_for_a_missing_loop",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_local_repair_cannot_replace_declared_shell_or_extensionless_checker_body[review.sh-420]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_local_repair_cannot_replace_declared_shell_or_extensionless_checker_body[review_command-420]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_verification_loop_v051::test_local_repair_cannot_replace_declared_shell_or_extensionless_checker_body[review.data-493]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_capability_transactions_v050::test_actual_storage_readback_and_projection_is_not_registry_authority",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_capability_transactions_v050::test_legacy_migration_rechecks_actual_runs_and_recomputes_reuse",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_capability_transactions_v050::test_operation_identity_replay_is_exact_and_new_payload_is_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_capability_transactions_v050::test_body_changed_after_decision_retains_pending_activation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_capability_transactions_v050::test_real_process_crash_before_and_after_decision_and_ack[before_commit]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_capability_transactions_v050::test_real_process_crash_before_and_after_decision_and_ack[after_commit]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_capability_transactions_v050::test_real_process_crash_before_and_after_decision_and_ack[after_receive]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_capability_transactions_v050::test_lost_ack_is_uncertain_and_reconciles_real_receiver_without_duplicate",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_capability_transactions_v050::test_stale_empty_query_and_late_control_change_abort_before_decision",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_capability_transactions_v050::test_fake_receipt_or_changed_actual_output_cannot_promote",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_capability_transactions_v050::test_replacement_retains_old_version_and_inflight_actual_process_lease",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_physics::test_ink_door_edit_changes_actual_capsule_passage",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces0-None-None]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces1-None-None]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces2-None-None]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces3-None-None]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces4-normals4-None]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces5-normals5-None]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_mesh_rejects_invalid_arrays_before_replacing_an_artifact[faces6-None-uv6]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_mesh_rejects_nonfinite_vertices_and_retains_optional_attributes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_closed_sphere_seams_and_intentionally_open_sheet",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_vertex_touching_closed_shells_are_not_a_manifold",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_declared_topology_parts_budget_and_unknown_methods",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_actual_fcl_contact_threshold_changes_acceptance",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_terrain_sampling_diagnostic_is_consumed_by_declared_requirement",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_bound_wall_field_uses_one_mask_chart_and_does_not_double_normal",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_outer_field_cache_tracks_source_bytes_and_rebuilds_missing_or_corrupt_outputs",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_geometry_cache_repairs_changed_part_payload_and_sdf_is_measured_closed",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_original_surface_nets_two_sphere_nonmanifold_fixture_is_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_worker_override_and_dependency_content_change_cache_identity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_active_parts_collision_coverage_includes_planar_primitives",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_geometry_upgrade::test_native_opaque_format_is_retained_without_claiming_triangle_validation",
+      "status": "passed"
+    }
+  ],
+  "junit_sha256": "2e409c75e9f1887149321da167e4f27d73199845042ba8fe810ac5e3d394101b",
+  "scope": "Focused Linux CPU application and native regression checks; full release qualification remains separate.",
+  "full_release_qualification": false
+}

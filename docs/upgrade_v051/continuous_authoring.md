@@ -2,11 +2,14 @@
 
 This update connects intermediate production to the ordinary Studio service. A host can inspect a fitted cage, modify its actual vertices, render the change and continue construction from the edited geometry. The editable project source is the same state used by the native renderer and subsequent producer stages.
 
+The subsequent [spatial authoring continuation](spatial_authoring.md) adds reusable local brushes, optional cross-part relation contracts and authoring.step for one durable edit followed by its native observation. Its final 242-case validation and separate native chair example are recorded there. The initial portrait validation below remains its own historical evidence.
+
 ## Public operations
 
 - `authoring.create` establishes a session for manual editing or the staged portrait producer.
 - `authoring.read` returns the current checkpoint, owned objects, stage, retained observations and bounded geometry pages.
 - `authoring.edit` applies source patches or local mesh edits against the expected source revision and checkpoint.
+- `authoring.step` applies an owned edit, evaluates retained spatial relations and returns a native observation, with resumable observation failure and idempotent replay.
 - `authoring.observe` renders the current intermediate state and retains its exact native image. MCP returns the image content as well as the structured result.
 - `authoring.read_image` returns bounded pages of the exact retained image bytes.
 - `authoring.review` records the connected host's observation and decision for the current checkpoint.

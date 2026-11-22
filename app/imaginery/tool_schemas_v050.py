@@ -8,8 +8,16 @@ def schemas():
     def add(name,properties=None,required=()):result[name]=(properties or {},list(required))
     authoring_basis={'session_id':text,'base_revision':integer,'expected_checkpoint':text,'action_id':text}
     authoring_required=list(authoring_basis)
+    relation_selector={'type':'object','properties':{'entity_id':text,'part_id':text},
+                       'required':['entity_id'],'additionalProperties':False}
+    relation={'type':'object','properties':{'id':text,'kind':{'enum':['clearance','surface_gap']},
+        'a':relation_selector,'b':relation_selector,'min_m':positive,'max_m':{'type':'number','minimum':0}},
+        'required':['id','kind','a','b'],'additionalProperties':False,
+        'oneOf':[{'properties':{'kind':{'const':'clearance'}},'required':['min_m'],'not':{'required':['max_m']}},
+                 {'properties':{'kind':{'const':'surface_gap'}},'required':['max_m'],'not':{'required':['min_m']}}]}
     add('authoring.create',{'producer':{'enum':['manual','portrait']},'producer_args':obj,
         'owned_entity_ids':strings,'editable_material_ids':strings,'protected_fields':strings,
+        'spatial_relations':{'type':'array','items':relation,'maxItems':128},
         'action_id':text,'base_revision':integer},['producer','action_id','base_revision'])
     add('authoring.read',{'session_id':text,'geometry':{'type':'object','properties':{
         'entity_id':text,'part_id':text,'vertex_indices':{'type':'array','items':integer},
@@ -21,9 +29,19 @@ def schemas():
             'vertex_indices':{'type':'array','items':integer,'minItems':1},
             'displacement_m':vec,'positions_m':points,
             'protected_vertex_indices':{'type':'array','items':integer},'expected_mesh_sha256':text},
-        'required':['entity_id','vertex_indices']}},'adopt_current':boolean,'protect_fields':strings},authoring_required)
-    add('authoring.observe',{**authoring_basis,'settings':obj,'camera':obj,'timeout_seconds':positive,
-        'pick':boolean,'x':num,'y':num,'roi':{'type':'array','items':integer,'minItems':4,'maxItems':4}},authoring_required)
+        'required':['entity_id','vertex_indices']}},'geometry_brushes':{'type':'array','items':{
+            'type':'object','properties':{'entity_id':text,'part_id':text,'center_m':vec,
+                'radius_m':positive,'displacement_m':vec,'space':{'enum':['world','entity_local']},
+                'falloff':{'enum':['smoothstep','linear']},'expected_mesh_sha256':text,
+                'protected_vertex_indices':{'type':'array','items':integer}},
+            'required':['entity_id','center_m','radius_m','displacement_m'],'additionalProperties':False}},
+        'adopt_current':boolean,'protect_fields':strings},authoring_required)
+    authoring_observation={'settings':obj,'camera':obj,'timeout_seconds':{'type':'number','minimum':1,'maximum':7200},
+        'pick':boolean,'x':num,'y':num,'roi':{'type':'array','items':{'type':'integer'},'minItems':4,'maxItems':4}}
+    add('authoring.observe',{**authoring_basis,**authoring_observation},authoring_required)
+    add('authoring.step',{**authoring_basis,**{key:result['authoring.edit'][0][key] for key in
+        ('patches','geometry_edits','geometry_brushes')},'observation':{
+            'type':'object','properties':authoring_observation,'additionalProperties':False}},authoring_required)
     add('authoring.review',{**authoring_basis,'observation_ids':{'type':'array','items':text,'minItems':1},
         'decision':{'enum':['advance','revise']},'reviewer':text,'notes':text},
         authoring_required+['observation_ids','decision','reviewer','notes'])

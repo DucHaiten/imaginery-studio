@@ -23,6 +23,14 @@ SCHEMA = 'imaginery.authoring-session.v051'
 MAX_IMAGE_PAGE = 12000
 
 
+class AuthoringRelationViolation(ValueError):
+    """A measured candidate violates the session's retained spatial contract."""
+    def __init__(self, report):
+        self.report = copy.deepcopy(report)
+        checks = [str(row.get('id', '?')) for row in report.get('checks', []) if row.get('status') != 'pass']
+        super().__init__('Authoring spatial relations did not pass: ' + ', '.join(checks))
+
+
 def _identity(value, label='identity'):
     if not isinstance(value, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}', value):
         raise ValueError('Invalid authoring ' + label)
@@ -131,6 +139,9 @@ class AuthoringSession:
         state = json.loads((self._folder(identity) / 'session.json').read_text(encoding='utf-8'))
         if state.get('schema') != SCHEMA or state.get('project_id') != self.store.snapshot()['id']:
             raise ValueError('Authoring session does not belong to this project')
+        contract_hash = state.get('checkpoint', {}).get('relation_contract_hash')
+        if contract_hash is not None and contract_hash != digest(state.get('spatial_relations', [])):
+            raise ValueError('Authoring spatial relation contract changed after capture')
         self.store.refresh()
         if state.get('pending'):
             self._recover(state)
@@ -163,6 +174,15 @@ class AuthoringSession:
         for identity in set(old) | set(new):
             if identity not in owned and old.get(identity) != new.get(identity):
                 raise ValueError('Authoring changed an unrelated entity: ' + identity)
+        # An unchanged child dictionary can still move through its edited parent.
+        # Ownership protects the evaluated world transform and inherited visibility.
+        from .physics import scene_transforms
+        import numpy as np
+        old_world, old_visible = scene_transforms(before)
+        new_world, new_visible = scene_transforms(proposal)
+        for identity in (set(old) & set(new)) - owned:
+            if not np.array_equal(old_world[identity], new_world[identity]) or old_visible[identity] != new_visible[identity]:
+                raise ValueError('Authoring changed an unrelated entity in world space: ' + identity)
         # A provider's receipt may name a pre-existing material for consumption;
         # naming it does not silently grant permission to rewrite that material.
         editable = set(state['editable_material_ids']) | (set(material_ids) - set(state['initial_material_ids']))
@@ -211,7 +231,7 @@ class AuthoringSession:
         self._save(state)
         return result
 
-    def _checkpoint(self, state, source, producer, action_id):
+    def _checkpoint(self, state, source, producer, action_id, *, spatial_report=None):
         identity = uuid.uuid4().hex
         folder = self._folder(state['id']) / 'checkpoints' / identity
         retained = freeze_source(source, self.root, folder / 'retained')
@@ -222,6 +242,8 @@ class AuthoringSession:
                 'source_path': str(source_path), 'source_hash': digest(source),
                 'revision': source['revision'], 'basis': retained['basis'],
                 'retained_manifest': retained['manifest_path'], 'action_id': action_id,
+                'relation_contract_hash': digest(state.get('spatial_relations', [])),
+                'spatial_report': copy.deepcopy(spatial_report),
                 'producer': copy.deepcopy(producer), 'created_at': time.time()}
 
     def _publish(self, state, head, protected_fields=None):
@@ -246,6 +268,11 @@ class AuthoringSession:
         from .bindings import resolve_opening_bindings
         resolve_opening_bindings(proposal)
         self._guard(state, before, proposal, material_ids=producer.get('material_ids', []))
+        from .authoring_relations import evaluate_relations
+        spatial_report = evaluate_relations(proposal, self.root, state.get('spatial_relations', []),
+                                            previous=state['checkpoint'].get('spatial_report'))
+        if spatial_report['status'] != 'pass':
+            raise AuthoringRelationViolation(spatial_report)
         self.store.refresh()
         expected_basis = before_basis or state['checkpoint']['basis']
         if source_basis(self.store.snapshot(), self.root)['fingerprint'] != expected_basis['fingerprint']:
@@ -253,7 +280,7 @@ class AuthoringSession:
         changed = digest(proposal) != digest(before) and not adopt
         candidate = copy.deepcopy(proposal)
         candidate['revision'] = before['revision'] + int(changed)
-        head = self._checkpoint(state, candidate, producer, action_id)
+        head = self._checkpoint(state, candidate, producer, action_id, spatial_report=spatial_report)
         self.store.refresh()
         if source_basis(self.store.snapshot(), self.root)['fingerprint'] != expected_basis['fingerprint']:
             raise RevisionConflict('Source or assets changed while retaining the authoring checkpoint')
@@ -313,6 +340,7 @@ class AuthoringSession:
         head = state['checkpoint']
         checkpoint = {key: copy.deepcopy(head[key]) for key in
                       ('id', 'parent_id', 'source_path', 'source_hash', 'revision', 'basis', 'retained_manifest', 'action_id', 'created_at')}
+        checkpoint['relation_contract_hash'] = head.get('relation_contract_hash', digest(state.get('spatial_relations', [])))
         entities = []
         for entity in source['entities']:
             if entity['id'] not in state['owned_entity_ids']:
@@ -332,6 +360,9 @@ class AuthoringSession:
                             'project_path': str(self.root / 'project.json'), 'entities': entities,
                             'entity_count': len(source['entities']), 'camera': copy.deepcopy(source['camera'])},
                 'producer': _bounded(state['producer']), 'producer_complete': bool(state['producer'].get('complete')),
+                'spatial_relations': copy.deepcopy(state.get('spatial_relations', [])),
+                'spatial_report': copy.deepcopy(head.get('spatial_report')),
+                'spatial_report_current': matches and head.get('spatial_report') is not None,
                 'owned_entity_ids': state['owned_entity_ids'], 'editable_material_ids': state['editable_material_ids'],
                 'protected_fields': list(state['protected_fields']), 'observations': [_observation_handle(row) for row in state['observations'][-16:]],
                 'observation_count': len(state['observations']),
@@ -365,6 +396,9 @@ class AuthoringSession:
             owned = _strings(request.get('owned_entity_ids', [args.get('entity_id', 'reconstructed_portrait')] if provider == 'portrait' else []), 'owned_entity_ids')
             if not owned:
                 raise ValueError('Authoring needs explicit owned_entity_ids')
+            from .authoring_relations import validate_relations, evaluate_relations
+            relations = validate_relations(request.get('spatial_relations', []), source)
+            spatial_report = evaluate_relations(source, self.root, relations)
             editable = _strings(request.get('editable_material_ids', []), 'editable_material_ids')
             protected = {pointer: digest(_field(source, pointer)) for pointer in _strings(request.get('protected_fields', []), 'protected_fields')}
             identity = uuid.uuid4().hex
@@ -373,23 +407,29 @@ class AuthoringSession:
                      'producer_args': args, 'original_goal_hash': digest(_goal(source)),
                      'owned_entity_ids': owned, 'editable_material_ids': editable, 'protected_fields': protected,
                      'initial_material_ids': list(source['materials']),
+                     'spatial_relations': relations,
                      'actions': {}, 'observations': [], 'review': None, 'created_at': time.time(),
                      'status': 'ready_to_advance', 'producer': {'stage': 'manual', 'complete': False, 'material_ids': []}}
-            state['checkpoint'] = self._checkpoint(state, source, state['producer'], action_id + '-initial')
-            self._save(state)
-            atomic_json(index, {'session_id': identity, 'request_hash': request_hash})
-            if provider == 'portrait':
-                state['pending'] = {'phase': 'running', 'action_id': action_id, 'request_hash': request_hash}
+            # Readers and edits use this lock to distinguish abandoned work
+            # from a live producer. Hold it before publishing any session state
+            # so they cannot recover an in-flight creation as an interruption.
+            with exclusive_file_lock(self._folder(identity) / 'session.lock'):
+                state['checkpoint'] = self._checkpoint(state, source, state['producer'], action_id + '-initial',
+                                                       spatial_report=spatial_report)
                 self._save(state)
-                try:
-                    outcome = _provider().begin(args, source, self.root)
-                    producer = self._validate_producer(state, outcome)
-                    self._commit(state, source, outcome['source'], producer, action_id, request_hash, before_basis=initial_basis)
-                except Exception as exc:
-                    self._failure(state, exc)
-            else:
-                self._publish(state, state['checkpoint'])
-            return self._remember(state, action_id, request_hash, self._response(state))
+                atomic_json(index, {'session_id': identity, 'request_hash': request_hash})
+                if provider == 'portrait':
+                    state['pending'] = {'phase': 'running', 'action_id': action_id, 'request_hash': request_hash}
+                    self._save(state)
+                    try:
+                        outcome = _provider().begin(args, source, self.root)
+                        producer = self._validate_producer(state, outcome)
+                        self._commit(state, source, outcome['source'], producer, action_id, request_hash, before_basis=initial_basis)
+                    except Exception as exc:
+                        self._failure(state, exc)
+                else:
+                    self._publish(state, state['checkpoint'])
+                return self._remember(state, action_id, request_hash, self._response(state))
 
     def _validate_producer(self, state, outcome):
         if not isinstance(outcome, dict) or not isinstance(outcome.get('source'), dict) or not isinstance(outcome.get('result'), dict):
@@ -432,6 +472,8 @@ class AuthoringSession:
     def edit(self, request):
         with exclusive_file_lock(self._folder(request['session_id']) / 'session.lock'):
             state = self._load(request['session_id'])
+            if 'spatial_relations' in request:
+                raise ValueError('Spatial relations are retained at session creation and cannot be weakened by an edit')
             action_id, request_hash, previous = self._action(state, request, 'edit')
             if previous:
                 return previous
@@ -441,12 +483,16 @@ class AuthoringSession:
             source, before_basis = self._require(state, request, allow_changed=adopt)
             patches = request.get('patches', [])
             edits = request.get('geometry_edits', [])
-            if not isinstance(patches, list) or not isinstance(edits, list):
+            brushes = request.get('geometry_brushes', [])
+            if not isinstance(patches, list) or not isinstance(edits, list) or not isinstance(brushes, list):
                 raise ValueError('Authoring edits must be explicit lists')
-            if adopt and (patches or edits):
+            if edits and brushes:
+                raise ValueError('Choose explicit geometry edits or geometry brushes in one transaction')
+            if adopt and (patches or edits or brushes):
                 raise ValueError('Adopting current source cannot also submit a new mutation')
             proposal = copy.deepcopy(source)
             measurements = []
+            brush_measurements = []
             for item in patches:
                 if not isinstance(item, dict) or set(item) != {'target', 'patch'} or not isinstance(item['patch'], dict):
                     raise ValueError('Authoring patch needs one target and object patch')
@@ -469,8 +515,20 @@ class AuthoringSession:
                 else:
                     raise ValueError('Unsupported authoring patch target')
                 merge_dict(value, item['patch'])
+            # Patches can move generated mounts and their descendants. Expand
+            # world-space brush selections against that evaluated proposal,
+            # using the same binding state that will be measured and committed.
+            from .bindings import resolve_opening_bindings
+            resolve_opening_bindings(proposal)
+            if brushes:
+                if any(not isinstance(brush, dict) or brush.get('entity_id') not in state['owned_entity_ids'] for brush in brushes):
+                    raise ValueError('Geometry brush targets an unrelated entity')
+                from .authoring_geometry import expand_mesh_brushes
+                expanded = expand_mesh_brushes(proposal, self.root, brushes)
+                edits = expanded['edits']
+                brush_measurements = expanded['measurements']
             if edits:
-                if any(edit.get('entity_id') not in state['owned_entity_ids'] for edit in edits):
+                if any(not isinstance(edit, dict) or edit.get('entity_id') not in state['owned_entity_ids'] for edit in edits):
                     raise ValueError('Geometry edit targets an unrelated entity')
                 from .authoring_geometry import apply_mesh_edits
                 outcome = apply_mesh_edits(proposal, self.root, edits)
@@ -486,7 +544,8 @@ class AuthoringSession:
             # Adoption accepts the live source as-is after comparing it with the old checkpoint.
             self._commit(state, source, proposal, state['producer'], action_id, request_hash,
                          protected_fields=protected, adopt=adopt, before_basis=before_basis)
-            return self._remember(state, action_id, request_hash, self._response(state, measurements=measurements))
+            return self._remember(state, action_id, request_hash,
+                                  self._response(state, measurements=measurements, brush_measurements=brush_measurements))
 
     def observe(self, request):
         with exclusive_file_lock(self._folder(request['session_id']) / 'session.lock'):
@@ -621,6 +680,9 @@ class AuthoringSession:
 
 
 def dispatch_authoring(service, name, args):
+    if name == 'authoring.step':
+        from .authoring_step import step
+        return step(service, copy.deepcopy(args or {}))
     operations = {'authoring.create': 'create', 'authoring.read': 'read', 'authoring.edit': 'edit',
                   'authoring.observe': 'observe', 'authoring.review': 'review',
                   'authoring.advance': 'advance', 'authoring.read_image': 'read_image'}

@@ -1,0 +1,104 @@
+{
+  "goal": "Continue Imaginery as a shared editable environment: inspect, reason, change the real scene and observe the change while preserving related geometry and the original product goal.",
+  "base_commit": "992882c9beedc78189b42b65f5a98aa0f8d594b3",
+  "milestone": "Spatially aware authoring rounds through the ordinary Studio service",
+  "mandatory": [
+    "source remains authoritative",
+    "native observations",
+    "cross-part relation measurements",
+    "same scene resumes after changes",
+    "preserve unowned world state",
+    "no automatic visual approval",
+    "measured source and evidence committed"
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "goal": "Measure declared spatial relations from actual geometry",
+      "inputs": [
+        "physics.py",
+        "geometry_v050.py",
+        "authoring source"
+      ],
+      "deliverable": "authoring_relations.py",
+      "depends_on": [],
+      "check": "native separation, overlap and nested closed solids; footprint reuse and invalidation",
+      "status": "verified"
+    },
+    {
+      "id": "S2",
+      "goal": "Replace per-sample vertex scripts with a reusable local brush",
+      "inputs": [
+        "authoring_geometry.py"
+      ],
+      "deliverable": "geometry_brushes",
+      "depends_on": [],
+      "check": "world sphere under parent/nonuniform transforms, real PLY output, exact unselected vertices",
+      "status": "verified"
+    },
+    {
+      "id": "S3",
+      "goal": "Wire relation checks and brush edits into scene publication",
+      "inputs": [
+        "S1",
+        "S2",
+        "authoring_session.py"
+      ],
+      "deliverable": "transactional source edits",
+      "depends_on": [
+        "S1",
+        "S2"
+      ],
+      "check": "rejected candidate leaves source/checkpoint/review unchanged; accepted changes render; world ownership preserved",
+      "status": "verified"
+    },
+    {
+      "id": "S4",
+      "goal": "One edit-to-native-observation operation with resumable failure",
+      "inputs": [
+        "authoring_session.py",
+        "public routes"
+      ],
+      "deliverable": "authoring.step",
+      "depends_on": [
+        "S3"
+      ],
+      "check": "idempotent retry, failed render resumes without duplicate edit, MCP exact image",
+      "status": "verified"
+    },
+    {
+      "id": "S5",
+      "goal": "Use the implemented path on an editable native 3D scene",
+      "inputs": [
+        "S4"
+      ],
+      "deliverable": "before/after native views and source project",
+      "depends_on": [
+        "S4"
+      ],
+      "check": "host sees actual frames; forbidden intersection rejected; valid edit retained; export consumption if available",
+      "status": "verified"
+    },
+    {
+      "id": "S6",
+      "goal": "Publish verified implementation and retained evidence",
+      "inputs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "deliverable": "repository commit and concise progress report",
+      "depends_on": [
+        "S5"
+      ],
+      "check": "targeted regressions pass; remote tree and branch read back",
+      "status": "pending_remote_readback"
+    }
+  ],
+  "scope": "A concrete development milestone. Does not claim final portrait fidelity, every producer's inner-loop feedback, a fully qualified release, or superiority over other AI products.",
+  "implementation_status": "verified_locally_pending_git_publication",
+  "validation": "tests_after_resume/summary.json",
+  "native_probe": "native_chair_final"
+}

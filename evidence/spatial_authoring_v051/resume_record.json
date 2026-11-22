@@ -1,0 +1,22 @@
+{
+  "source_checkpoint": "992882c9beedc78189b42b65f5a98aa0f8d594b3",
+  "recovered_work": "Spatial authoring S1-S6 from interrupted prior turn",
+  "prior_run": {
+    "path": "tests/session-integration.xml",
+    "tests": 27,
+    "failures": 2
+  },
+  "recovery_actions": [
+    "Preserved unfinished implementation in place",
+    "Updated checkpoint-retention test hook to forward the new spatial_report keyword without changing its assertions",
+    "Investigated actual edit/replay, geometry source correspondence and native consumer discrepancies",
+    "Held creation session lock through producer begin and durable publication",
+    "Resolved opening bindings before world-space brush selection",
+    "Fixed partial and fully outside negative-origin ROI behavior",
+    "Verified final source with 242 passing checks and fresh native edit/reopen/GLB comparison",
+    "Corrected independent UV audit for the Trimesh V-coordinate convention and retained the earlier failed comparison"
+  ],
+  "final_validation_pending": false,
+  "final_validation": "tests_after_resume/summary.json",
+  "final_native_probe": "native_chair_final"
+}

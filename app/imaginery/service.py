@@ -233,7 +233,8 @@ class StudioService:
                 from PIL import Image
                 x,y,w,h=[int(v) for v in args['roi']]
                 if w<=0 or h<=0:raise ValueError('ROI size must be positive')
-                x=max(0,x);y=max(0,y);box=[x,y,min(meta['width'],x+w),min(meta['height'],y+h)]
+                box=[max(0,x),max(0,y),min(meta['width'],x+w),min(meta['height'],y+h)]
+                if box[0]>=box[2] or box[1]>=box[3]:raise ValueError('ROI must overlap the native image')
                 p=out/('roi-'+digest(box)[:12]+'.png');Image.open(out/'frame.png').crop(box).save(p)
                 result.update(image_path=str(p),roi=box,roi_scale='one source pixel per image pixel; no resize')
             return result
@@ -404,8 +405,18 @@ def serve_mcp(service,instream=None,outstream=None):
                 name=names[params['name']]
                 try:
                     answer=service.call(name,params.get('arguments',{}));content=[{'type':'text','text':json.dumps(answer,ensure_ascii=False,allow_nan=False)}]
-                    if name in {'frame.observe','authoring.observe'} and answer.get('image_path'):
-                        content.append({'type':'image','mimeType':'image/png','data':base64.b64encode(Path(answer['image_path']).read_bytes()).decode()})
+                    if name in {'frame.observe','authoring.observe','authoring.step'} and answer.get('image_path'):
+                        payload=Path(answer['image_path']).read_bytes()
+                        if name in {'authoring.observe','authoring.step'}:
+                            observation=answer.get('observation')
+                            expected=([observation[key] for key in ('image_sha256','sha256') if key in observation]
+                                      if isinstance(observation,dict) else [])
+                            if not expected or any(not isinstance(value,str) or len(value)!=64 for value in expected):
+                                raise ValueError('Authoring observation image hash is missing or invalid')
+                            actual=hashlib.sha256(payload).hexdigest()
+                            if any(value!=actual for value in expected):
+                                raise ValueError('Authoring observation image bytes changed')
+                        content.append({'type':'image','mimeType':'image/png','data':base64.b64encode(payload).decode()})
                     result={'content':content,'isError':False}
                 except Exception as exc:result={'content':[{'type':'text','text':json.dumps({'error':type(exc).__name__,'message':str(exc)})}],'isError':True}
             elif method and method.startswith('notifications/'):continue

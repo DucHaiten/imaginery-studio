@@ -20,6 +20,8 @@ v0.5.1 introduces a generic authoring session with revision-bound editing, nativ
 
 This implementation gives the host feedback between production stages and after its own local edits. It does not yet expose feedback inside every iteration of a stage's internal solver. Other producers still need real intermediate-state contracts before they can participate in the same way.
 
+The spatial authoring continuation adds a reusable radial brush and declared cross-part clearance or surface-gap measurements to these sessions. One authoring.step can edit the source, check those relationships and return its native image, with durable replay after an interrupted observation. Unrelated relation measurements can be reused from their unchanged dependency footprints. A separate chair example exercises this path outside portrait construction. The exact behavior, regression results and remaining scope are recorded in [spatial authoring](upgrade_v051/spatial_authoring.md).
+
 ## Evidence of progress
 
 A connection is implemented when the ordinary service can invoke it, read its actual result, preserve a change, and supply that change to its next consumer. A capability entry alone is insufficient. Tests must distinguish protocol and ownership checks from native geometry and image checks, and both from final product acceptance.

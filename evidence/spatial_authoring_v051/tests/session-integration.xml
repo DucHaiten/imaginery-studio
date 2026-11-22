@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="27" time="20.876" timestamp="2026-11-22T11:58:04.283060+07:00" hostname="93de5a9effc4"><testcase classname="tests.test_authoring_spatial_session_v051" name="test_spatial_rejection_preserves_source_checkpoint_review_and_geometry" time="3.365"><failure message="imaginery.store.RevisionConflict: Current source or asset bytes differ from the authoring checkpoint; adopt the current edit explicitly">authoring_service = &lt;imaginery.service.StudioService object at 0x7f667bb8bb60&gt;
+
+    def test_spatial_rejection_preserves_source_checkpoint_review_and_geometry(authoring_service):
+        service = authoring_service
+        state = manual(service, spatial_relations=[clearance()])
+&gt;       state = review(service, observe(service, state))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_authoring_spatial_session_v051.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_authoring_session_v051.py:59: in review
+    return service.call('authoring.review', request(state, identity,
+app/imaginery/service.py:69: in call
+    result=self._call(name,request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+app/imaginery/service.py:125: in _call
+    return dispatch(self,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+app/imaginery/extension_routes.py:179: in dispatch
+    return dispatch_authoring(service,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/imaginery/authoring_session.py:682: in dispatch_authoring
+    return getattr(AuthoringSession(service), operations[name])(copy.deepcopy(args or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/imaginery/authoring_session.py:591: in review
+    self._require(state, request)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;imaginery.authoring_session.AuthoringSession object at 0x7f665c4f12b0&gt;
+state = {'schema': 'imaginery.authoring-session.v051', 'id': '110a3460b2c44e25be799e0cc5705034', 'project_id': 'project_a7d28523949b', 'provider': 'manual', ...}
+request = {'session_id': '110a3460b2c44e25be799e0cc5705034', 'base_revision': 3, 'expected_checkpoint': 'd5f438c7a8784dbc87a1dcaf37e38d00', 'action_id': 'review', ...}
+allow_changed = False
+
+    def _require(self, state, request, *, allow_changed=False):
+        if request.get('expected_checkpoint') != state['checkpoint']['id']:
+            raise RevisionConflict('Authoring checkpoint is stale')
+        source, basis, matches = self._current(state)
+        if _revision(request.get('base_revision')) != source['revision']:
+            raise RevisionConflict('Authoring base_revision is stale')
+        if digest(_goal(source)) != state['original_goal_hash']:
+            raise RevisionConflict('Original authoring goal or checks changed')
+        if not matches and not allow_changed:
+&gt;           raise RevisionConflict('Current source or asset bytes differ from the authoring checkpoint; adopt the current edit explicitly')
+E           imaginery.store.RevisionConflict: Current source or asset bytes differ from the authoring checkpoint; adopt the current edit explicitly
+
+app/imaginery/authoring_session.py:211: RevisionConflict</failure></testcase><testcase classname="tests.test_authoring_spatial_session_v051" name="test_valid_edit_measures_relations_and_reopen_preserves_contract" time="0.117" /><testcase classname="tests.test_authoring_spatial_session_v051" name="test_invalid_initial_scene_can_be_repaired_atomically" time="0.156" /><testcase classname="tests.test_authoring_spatial_session_v051" name="test_spatial_contract_cannot_be_replaced_or_removed" time="0.062" /><testcase classname="tests.test_authoring_spatial_session_v051" name="test_unowned_child_world_state_is_protected[patch0]" time="0.062" /><testcase classname="tests.test_authoring_spatial_session_v051" name="test_unowned_child_world_state_is_protected[patch1]" time="0.054" /><testcase classname="tests.test_authoring_spatial_session_v051" name="test_unowned_child_world_state_is_protected[patch2]" time="0.057" /><testcase classname="tests.test_authoring_spatial_session_v051" name="test_unowned_child_world_state_is_protected[patch3]" time="0.055" /><testcase classname="tests.test_authoring_spatial_session_v051" name="test_owned_parent_and_child_can_move_together" time="0.108" /><testcase classname="tests.test_authoring_spatial_session_v051" name="test_public_brush_keeps_unselected_vertices_and_spatial_contract" time="0.173" /><testcase classname="tests.test_authoring_spatial_session_v051" name="test_camera_only_edit_reuses_relation_measurement" time="0.104" /><testcase classname="tests.test_authoring_spatial_session_v051" name="test_unknown_relation_geometry_cannot_publish_a_guarded_edit" time="0.068" /><testcase classname="tests.test_authoring_session_v051" name="test_public_session_edits_observes_and_reopens_the_same_mesh" time="3.283" /><testcase classname="tests.test_authoring_session_v051" name="test_scopes_stale_edits_and_explicit_adoption_keep_original_goal" time="0.169" /><testcase classname="tests.test_authoring_session_v051" name="test_one_review_one_stage_failure_is_recoverable_and_consumes_current_edit" time="2.857" /><testcase classname="tests.test_authoring_session_v051" name="test_concurrent_source_change_wins_over_a_computed_stage" time="0.088" /><testcase classname="tests.test_authoring_session_v051" name="test_hiding_existing_geometry_does_not_bypass_the_observation_review_gate" time="0.156" /><testcase classname="tests.test_authoring_session_v051" name="test_durable_store_commit_reconciles_without_reapplying_action[before_head_publication]" time="0.104" /><testcase classname="tests.test_authoring_session_v051" name="test_durable_store_commit_reconciles_without_reapplying_action[after_head_publication]" time="0.095" /><testcase classname="tests.test_authoring_session_v051" name="test_asset_change_during_checkpoint_retention_cannot_publish_a_new_head" time="0.056"><failure message="TypeError: test_asset_change_during_checkpoint_retention_cannot_publish_a_new_head.&lt;locals&gt;.capture_then_change_input() got an unexpected keyword argument 'spatial_report'">authoring_service = &lt;imaginery.service.StudioService object at 0x7f66594a33b0&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f66594a3680&gt;
+
+    def test_asset_change_during_checkpoint_retention_cannot_publish_a_new_head(authoring_service, monkeypatch):
+        service = authoring_service
+        state = manual(service)
+        entity = next(row for row in service.store.source['entities'] if row['id'] == 'subject')
+        path = service.store.resolve(entity['geometry']['path'])
+        original = AuthoringSession._checkpoint
+    
+        def capture_then_change_input(self, record, source, producer, action_id):
+            head = original(self, record, source, producer, action_id)
+            with path.open('ab') as stream:
+                stream.write(b'\n')
+            return head
+    
+        monkeypatch.setattr(AuthoringSession, '_checkpoint', capture_then_change_input)
+        with pytest.raises(RevisionConflict, match='while retaining'):
+&gt;           service.call('authoring.edit', request(state, 'asset-race',
+                patches=[{'target': 'entity:subject', 'patch': {'position': [0, 0, .1]}}]))
+
+tests/test_authoring_session_v051.py:281: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/imaginery/service.py:69: in call
+    result=self._call(name,request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+app/imaginery/service.py:125: in _call
+    return dispatch(self,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+app/imaginery/extension_routes.py:179: in dispatch
+    return dispatch_authoring(service,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/imaginery/authoring_session.py:682: in dispatch_authoring
+    return getattr(AuthoringSession(service), operations[name])(copy.deepcopy(args or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/imaginery/authoring_session.py:536: in edit
+    self._commit(state, source, proposal, state['producer'], action_id, request_hash,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;imaginery.authoring_session.AuthoringSession object at 0x7f66594a0a40&gt;
+state = {'schema': 'imaginery.authoring-session.v051', 'id': '3e1abd06c9b0453fabedb98f36555005', 'project_id': 'project_8b505a13aaa1', 'provider': 'manual', ...}
+before = {'schema_version': 1, 'id': 'project_8b505a13aaa1', 'name': 'Untitled scene', 'revision': 3, ...}
+proposal = {'schema_version': 1, 'id': 'project_8b505a13aaa1', 'name': 'Untitled scene', 'revision': 3, ...}
+producer = {'stage': 'manual', 'complete': False, 'material_ids': []}
+action_id = 'asset-race'
+request_hash = '580d912fd678b91befe19d19ed3ef0e33016de144d56baedf23eeed221fb248a'
+protected_fields = {}, adopt = False
+before_basis = {'source_hash': 'e69c05f86d6b1bda45716230dbdce5c0260b051fe942a9375a12d3532587d8cd', 'assets': [{'path': '/tmp/pytest-o...279507b67781448a11b79', 'content_fingerprint': 'c788b43416819168be607763e1223d0ebda20dd1f53707bba565cae6ec81615b', ...}
+
+    def _commit(self, state, before, proposal, producer, action_id, request_hash, *, protected_fields=None, adopt=False, before_basis=None):
+        proposal = copy.deepcopy(proposal)
+        from .bindings import resolve_opening_bindings
+        resolve_opening_bindings(proposal)
+        self._guard(state, before, proposal, material_ids=producer.get('material_ids', []))
+        from .authoring_relations import evaluate_relations
+        spatial_report = evaluate_relations(proposal, self.root, state.get('spatial_relations', []),
+                                            previous=state['checkpoint'].get('spatial_report'))
+        if spatial_report['status'] != 'pass':
+            raise AuthoringRelationViolation(spatial_report)
+        self.store.refresh()
+        expected_basis = before_basis or state['checkpoint']['basis']
+        if source_basis(self.store.snapshot(), self.root)['fingerprint'] != expected_basis['fingerprint']:
+            raise RevisionConflict('Source or assets changed during the authoring stage')
+        changed = digest(proposal) != digest(before) and not adopt
+        candidate = copy.deepcopy(proposal)
+        candidate['revision'] = before['revision'] + int(changed)
+&gt;       head = self._checkpoint(state, candidate, producer, action_id, spatial_report=spatial_report)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: test_asset_change_during_checkpoint_retention_cannot_publish_a_new_head.&lt;locals&gt;.capture_then_change_input() got an unexpected keyword argument 'spatial_report'
+
+app/imaginery/authoring_session.py:283: TypeError</failure></testcase><testcase classname="tests.test_authoring_protocol_v051" name="test_all_ten_authoring_routes_have_discoverable_contracts_and_read_permissions" time="0.006" /><testcase classname="tests.test_authoring_protocol_v051" name="test_stdio_observe_emits_exact_native_png_while_retaining_needs_review" time="0.886" /><testcase classname="tests.test_authoring_protocol_v051" name="test_cli_unreviewed_session_is_incomplete_but_read_is_a_successful_query" time="0.081" /><testcase classname="tests.test_authoring_protocol_v051" name="test_cli_bridge_waiting_for_host_is_not_an_operation_completion" time="0.125" /><testcase classname="tests.test_authoring_task_v051" name="test_owned_task_pauses_observes_edits_and_resumes_one_shared_scene" time="5.096" /><testcase classname="tests.test_authoring_task_v051" name="test_backend_completion_does_not_replace_original_final_predicate" time="2.431" /><testcase classname="tests.test_authoring_task_v051" name="test_configured_host_receives_pending_authoring_when_final_review_is_unavailable" time="0.645" /></testsuite></testsuites>

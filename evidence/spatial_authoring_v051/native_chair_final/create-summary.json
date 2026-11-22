@@ -1,0 +1,1190 @@
+{
+  "phase": "created-and-observed",
+  "frames": {
+    "before-hero": {
+      "path": "/workspace/scratch/637f13332ed1/recovery/evidence/spatial_authoring_v051/native_chair_final/before-hero.png",
+      "sha256": "7f1b2d702939acc52c4eec50cf04bfa525dc769b0e5ba129df04143b65eab5b8",
+      "checkpoint_id": "168babdb90324b2a9eb8b1456fa7ef67",
+      "revision": 2,
+      "job_id": "render_6f3f58d34b89",
+      "observation_id": "b6c3102fb5dc42528359f07bd360790c"
+    },
+    "before-detail": {
+      "path": "/workspace/scratch/637f13332ed1/recovery/evidence/spatial_authoring_v051/native_chair_final/before-detail.png",
+      "sha256": "1e4fbbb4e0ce7e96f6ed47e77f217b1f468aad14bd1da8eef60d36769dcd90a7",
+      "checkpoint_id": "168babdb90324b2a9eb8b1456fa7ef67",
+      "revision": 2,
+      "job_id": "render_a148cecc50fe",
+      "observation_id": "02cdc45711704046b6602b7fdacf77b6"
+    }
+  },
+  "spatial_report": {
+    "schema": "imaginery.authoring-relations.v051",
+    "status": "pass",
+    "checks": [
+      {
+        "id": "cushion-above-support",
+        "kind": "clearance",
+        "relation": {
+          "id": "cushion-above-support",
+          "kind": "clearance",
+          "a": {
+            "entity_id": "seat_cushion"
+          },
+          "b": {
+            "entity_id": "seat_support"
+          },
+          "min_m": 0.003
+        },
+        "reused": false,
+        "basis": {
+          "relation": {
+            "id": "cushion-above-support",
+            "kind": "clearance",
+            "a": {
+              "entity_id": "seat_cushion"
+            },
+            "b": {
+              "entity_id": "seat_support"
+            },
+            "min_m": 0.003
+          },
+          "a": {
+            "selector": {
+              "entity_id": "seat_cushion"
+            },
+            "kind": "mesh",
+            "ancestors": [
+              {
+                "id": "seat_cushion",
+                "parent": null,
+                "position": [
+                  0,
+                  -0.008,
+                  0.503
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              }
+            ],
+            "world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.008
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.503
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.00800000037997961
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.503000020980835
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "explicit_selection_policy": "includes hidden and no_collision-tagged geometry",
+            "tags": [],
+            "parts": [],
+            "authoritative_source_sha256": "dc1bb633533842eaa8dbb6f73765b182b7150e512e7c3592f8913211f5b69d5e",
+            "authoritative_kind": "source_mesh"
+          },
+          "b": {
+            "selector": {
+              "entity_id": "seat_support"
+            },
+            "kind": "box",
+            "ancestors": [
+              {
+                "id": "seat_support",
+                "parent": null,
+                "position": [
+                  0,
+                  0,
+                  0.435
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              }
+            ],
+            "world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.435
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.4350000023841858
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "explicit_selection_policy": "includes hidden and no_collision-tagged geometry",
+            "tags": [],
+            "parts": [
+              {
+                "id": null,
+                "primitive_params": {
+                  "size": [
+                    0.52,
+                    0.48,
+                    0.04
+                  ]
+                }
+              }
+            ]
+          },
+          "implementation": {
+            "files": {
+              "authoring_relations.py": "266ea9ebc94f963949f743d799a2f1cb731d7d8bfc5a0dc68cb50ab7df73acb3",
+              "physics.py": "f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626",
+              "meshes.py": "b859e4c2e1c4e889c1a27732482d2870066669574403312471cbe377febca06b",
+              "geometry_v050.py": "8d4059a249b2661643dd4f82770698a19fdd3ae238d566c515bebd05da9c6a3e",
+              "bindings.py": "a844880a413c3a2b25f3601caa0485da5058df40a61223540f6f7b6b5e4a6638",
+              "renderer.py": "63b6f75ef76459c1c4bca083061b75138ea726954317078eb58641fad6a49828"
+            },
+            "providers": {
+              "numpy": "2.5.5",
+              "scipy": "1.18.1",
+              "trimesh": "4.8.3",
+              "python-fcl": "0.7.0.8",
+              "mitsuba": "3.9.1",
+              "drjit": "1.5.0"
+            }
+          }
+        },
+        "measurement_identity": "2dbb8e3570df57cee73505aa10813a04b734ec9402e161ae647c37009d92ea08",
+        "status": "pass",
+        "reason": null,
+        "violation_margin_m": null,
+        "measurement": {
+          "minimum_gap_m": 0.003999978303909302,
+          "surfaces_intersect": false,
+          "solid_overlap": false,
+          "solid_closed": [
+            true,
+            true
+          ],
+          "a_component_inside_b": false,
+          "b_component_inside_a": false,
+          "nearest_points": [
+            [
+              -0.025599999353289604,
+              -0.023630768972388343,
+              0.45899999141693115
+            ],
+            [
+              -0.025599999353289576,
+              -0.02363076897238836,
+              0.45500001311302185
+            ]
+          ],
+          "contact_count": 0,
+          "method": "FCL triangle BVH surface distance and collision",
+          "scope": "surface separation and complete component containment for closed orientable triangle shells",
+          "gap_interval_m": [
+            0.0039998600395450366,
+            0.004000096568273567
+          ],
+          "world_rounding_bound_m": 4.2952060769354996e-08,
+          "analytic_surface_bound_m": 1.0951086302029449e-08,
+          "native_transform_bound_m": 6.43612029832311e-08,
+          "numerical_tolerance_m": 1.4210854715202004e-14,
+          "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+        },
+        "coverage": {
+          "a": [
+            {
+              "entity_id": "seat_cushion",
+              "part_id": null,
+              "triangles": 4800,
+              "scope": "authoritative_source_mesh"
+            }
+          ],
+          "b": [
+            {
+              "entity_id": "seat_support",
+              "part_id": null,
+              "triangles": 12,
+              "scope": "native_planar_surface"
+            }
+          ]
+        },
+        "scope": "closed orientable surfaces, surface separation and component containment",
+        "elapsed_seconds": 0.39590466400022706
+      },
+      {
+        "id": "cushion-near-support",
+        "kind": "surface_gap",
+        "relation": {
+          "id": "cushion-near-support",
+          "kind": "surface_gap",
+          "a": {
+            "entity_id": "seat_cushion"
+          },
+          "b": {
+            "entity_id": "seat_support"
+          },
+          "max_m": 0.006
+        },
+        "reused": false,
+        "basis": {
+          "relation": {
+            "id": "cushion-near-support",
+            "kind": "surface_gap",
+            "a": {
+              "entity_id": "seat_cushion"
+            },
+            "b": {
+              "entity_id": "seat_support"
+            },
+            "max_m": 0.006
+          },
+          "a": {
+            "selector": {
+              "entity_id": "seat_cushion"
+            },
+            "kind": "mesh",
+            "ancestors": [
+              {
+                "id": "seat_cushion",
+                "parent": null,
+                "position": [
+                  0,
+                  -0.008,
+                  0.503
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              }
+            ],
+            "world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.008
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.503
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.00800000037997961
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.503000020980835
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "explicit_selection_policy": "includes hidden and no_collision-tagged geometry",
+            "tags": [],
+            "parts": [],
+            "authoritative_source_sha256": "dc1bb633533842eaa8dbb6f73765b182b7150e512e7c3592f8913211f5b69d5e",
+            "authoritative_kind": "source_mesh"
+          },
+          "b": {
+            "selector": {
+              "entity_id": "seat_support"
+            },
+            "kind": "box",
+            "ancestors": [
+              {
+                "id": "seat_support",
+                "parent": null,
+                "position": [
+                  0,
+                  0,
+                  0.435
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              }
+            ],
+            "world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.435
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.4350000023841858
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "explicit_selection_policy": "includes hidden and no_collision-tagged geometry",
+            "tags": [],
+            "parts": [
+              {
+                "id": null,
+                "primitive_params": {
+                  "size": [
+                    0.52,
+                    0.48,
+                    0.04
+                  ]
+                }
+              }
+            ]
+          },
+          "implementation": {
+            "files": {
+              "authoring_relations.py": "266ea9ebc94f963949f743d799a2f1cb731d7d8bfc5a0dc68cb50ab7df73acb3",
+              "physics.py": "f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626",
+              "meshes.py": "b859e4c2e1c4e889c1a27732482d2870066669574403312471cbe377febca06b",
+              "geometry_v050.py": "8d4059a249b2661643dd4f82770698a19fdd3ae238d566c515bebd05da9c6a3e",
+              "bindings.py": "a844880a413c3a2b25f3601caa0485da5058df40a61223540f6f7b6b5e4a6638",
+              "renderer.py": "63b6f75ef76459c1c4bca083061b75138ea726954317078eb58641fad6a49828"
+            },
+            "providers": {
+              "numpy": "2.5.5",
+              "scipy": "1.18.1",
+              "trimesh": "4.8.3",
+              "python-fcl": "0.7.0.8",
+              "mitsuba": "3.9.1",
+              "drjit": "1.5.0"
+            }
+          }
+        },
+        "measurement_identity": "9513b2b0f8c354a0ea2c5f9696ad507c3690eacf820e3c3643b4582be7d48a8b",
+        "status": "pass",
+        "reason": null,
+        "violation_margin_m": null,
+        "measurement": {
+          "minimum_gap_m": 0.003999978303909302,
+          "surfaces_intersect": false,
+          "solid_overlap": false,
+          "solid_closed": [
+            true,
+            true
+          ],
+          "a_component_inside_b": false,
+          "b_component_inside_a": false,
+          "nearest_points": [
+            [
+              -0.025599999353289604,
+              -0.023630768972388343,
+              0.45899999141693115
+            ],
+            [
+              -0.025599999353289576,
+              -0.02363076897238836,
+              0.45500001311302185
+            ]
+          ],
+          "contact_count": 0,
+          "method": "FCL triangle BVH surface distance and collision",
+          "scope": "surface separation and complete component containment for closed orientable triangle shells",
+          "gap_interval_m": [
+            0.0039998600395450366,
+            0.004000096568273567
+          ],
+          "world_rounding_bound_m": 4.2952060769354996e-08,
+          "analytic_surface_bound_m": 1.0951086302029449e-08,
+          "native_transform_bound_m": 6.43612029832311e-08,
+          "numerical_tolerance_m": 1.4210854715202004e-14,
+          "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+        },
+        "coverage": {
+          "a": [
+            {
+              "entity_id": "seat_cushion",
+              "part_id": null,
+              "triangles": 4800,
+              "scope": "authoritative_source_mesh"
+            }
+          ],
+          "b": [
+            {
+              "entity_id": "seat_support",
+              "part_id": null,
+              "triangles": 12,
+              "scope": "native_planar_surface"
+            }
+          ]
+        },
+        "scope": "minimum surface distance; penetration is not constrained",
+        "elapsed_seconds": 0.11755975300002319
+      },
+      {
+        "id": "cushion-clear-back-post-0",
+        "kind": "clearance",
+        "relation": {
+          "id": "cushion-clear-back-post-0",
+          "kind": "clearance",
+          "a": {
+            "entity_id": "seat_cushion"
+          },
+          "b": {
+            "entity_id": "back_post_0"
+          },
+          "min_m": 0.005
+        },
+        "reused": false,
+        "basis": {
+          "relation": {
+            "id": "cushion-clear-back-post-0",
+            "kind": "clearance",
+            "a": {
+              "entity_id": "seat_cushion"
+            },
+            "b": {
+              "entity_id": "back_post_0"
+            },
+            "min_m": 0.005
+          },
+          "a": {
+            "selector": {
+              "entity_id": "seat_cushion"
+            },
+            "kind": "mesh",
+            "ancestors": [
+              {
+                "id": "seat_cushion",
+                "parent": null,
+                "position": [
+                  0,
+                  -0.008,
+                  0.503
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              }
+            ],
+            "world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.008
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.503
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.00800000037997961
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.503000020980835
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "explicit_selection_policy": "includes hidden and no_collision-tagged geometry",
+            "tags": [],
+            "parts": [],
+            "authoritative_source_sha256": "dc1bb633533842eaa8dbb6f73765b182b7150e512e7c3592f8913211f5b69d5e",
+            "authoritative_kind": "source_mesh"
+          },
+          "b": {
+            "selector": {
+              "entity_id": "back_post_0"
+            },
+            "kind": "box",
+            "ancestors": [
+              {
+                "id": "back_post_0",
+                "parent": null,
+                "position": [
+                  -0.232,
+                  0.244,
+                  0.727
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              }
+            ],
+            "world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -0.232
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.244
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.727
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -0.23199999332427979
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.24400000274181366
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.7269999980926514
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "explicit_selection_policy": "includes hidden and no_collision-tagged geometry",
+            "tags": [],
+            "parts": [
+              {
+                "id": null,
+                "primitive_params": {
+                  "size": [
+                    0.028,
+                    0.028,
+                    0.544
+                  ]
+                }
+              }
+            ]
+          },
+          "implementation": {
+            "files": {
+              "authoring_relations.py": "266ea9ebc94f963949f743d799a2f1cb731d7d8bfc5a0dc68cb50ab7df73acb3",
+              "physics.py": "f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626",
+              "meshes.py": "b859e4c2e1c4e889c1a27732482d2870066669574403312471cbe377febca06b",
+              "geometry_v050.py": "8d4059a249b2661643dd4f82770698a19fdd3ae238d566c515bebd05da9c6a3e",
+              "bindings.py": "a844880a413c3a2b25f3601caa0485da5058df40a61223540f6f7b6b5e4a6638",
+              "renderer.py": "63b6f75ef76459c1c4bca083061b75138ea726954317078eb58641fad6a49828"
+            },
+            "providers": {
+              "numpy": "2.5.5",
+              "scipy": "1.18.1",
+              "trimesh": "4.8.3",
+              "python-fcl": "0.7.0.8",
+              "mitsuba": "3.9.1",
+              "drjit": "1.5.0"
+            }
+          }
+        },
+        "measurement_identity": "67852f6634434ff4020df7445b6f5d69b5e22bbcbbdbe618a48ebbfffcd7cdb4",
+        "status": "pass",
+        "reason": null,
+        "violation_margin_m": null,
+        "measurement": {
+          "minimum_gap_m": 0.011152821899696533,
+          "surfaces_intersect": false,
+          "solid_overlap": false,
+          "solid_closed": [
+            true,
+            true
+          ],
+          "a_component_inside_b": false,
+          "b_component_inside_a": false,
+          "nearest_points": [
+            [
+              -0.21481433787640306,
+              0.21931183189735087,
+              0.503000020980835
+            ],
+            [
+              -0.21799999475479126,
+              0.23000000417232513,
+              0.503000020980835
+            ]
+          ],
+          "contact_count": 0,
+          "method": "FCL triangle BVH surface distance and collision",
+          "scope": "surface separation and complete component containment for closed orientable triangle shells",
+          "gap_interval_m": [
+            0.011152690760648341,
+            0.011152953038744725
+          ],
+          "world_rounding_bound_m": 4.490778404871915e-08,
+          "analytic_surface_bound_m": 1.4794579431273121e-08,
+          "native_transform_bound_m": 7.143667050066725e-08,
+          "numerical_tolerance_m": 1.4210854715202004e-14,
+          "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+        },
+        "coverage": {
+          "a": [
+            {
+              "entity_id": "seat_cushion",
+              "part_id": null,
+              "triangles": 4800,
+              "scope": "authoritative_source_mesh"
+            }
+          ],
+          "b": [
+            {
+              "entity_id": "back_post_0",
+              "part_id": null,
+              "triangles": 12,
+              "scope": "native_planar_surface"
+            }
+          ]
+        },
+        "scope": "closed orientable surfaces, surface separation and component containment",
+        "elapsed_seconds": 0.11178769699927216
+      },
+      {
+        "id": "cushion-clear-back-post-1",
+        "kind": "clearance",
+        "relation": {
+          "id": "cushion-clear-back-post-1",
+          "kind": "clearance",
+          "a": {
+            "entity_id": "seat_cushion"
+          },
+          "b": {
+            "entity_id": "back_post_1"
+          },
+          "min_m": 0.005
+        },
+        "reused": false,
+        "basis": {
+          "relation": {
+            "id": "cushion-clear-back-post-1",
+            "kind": "clearance",
+            "a": {
+              "entity_id": "seat_cushion"
+            },
+            "b": {
+              "entity_id": "back_post_1"
+            },
+            "min_m": 0.005
+          },
+          "a": {
+            "selector": {
+              "entity_id": "seat_cushion"
+            },
+            "kind": "mesh",
+            "ancestors": [
+              {
+                "id": "seat_cushion",
+                "parent": null,
+                "position": [
+                  0,
+                  -0.008,
+                  0.503
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              }
+            ],
+            "world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.008
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.503
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.00800000037997961
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.503000020980835
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "explicit_selection_policy": "includes hidden and no_collision-tagged geometry",
+            "tags": [],
+            "parts": [],
+            "authoritative_source_sha256": "dc1bb633533842eaa8dbb6f73765b182b7150e512e7c3592f8913211f5b69d5e",
+            "authoritative_kind": "source_mesh"
+          },
+          "b": {
+            "selector": {
+              "entity_id": "back_post_1"
+            },
+            "kind": "box",
+            "ancestors": [
+              {
+                "id": "back_post_1",
+                "parent": null,
+                "position": [
+                  0.232,
+                  0.244,
+                  0.727
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              }
+            ],
+            "world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.232
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.244
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.727
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.23199999332427979
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.24400000274181366
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.7269999980926514
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "explicit_selection_policy": "includes hidden and no_collision-tagged geometry",
+            "tags": [],
+            "parts": [
+              {
+                "id": null,
+                "primitive_params": {
+                  "size": [
+                    0.028,
+                    0.028,
+                    0.544
+                  ]
+                }
+              }
+            ]
+          },
+          "implementation": {
+            "files": {
+              "authoring_relations.py": "266ea9ebc94f963949f743d799a2f1cb731d7d8bfc5a0dc68cb50ab7df73acb3",
+              "physics.py": "f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626",
+              "meshes.py": "b859e4c2e1c4e889c1a27732482d2870066669574403312471cbe377febca06b",
+              "geometry_v050.py": "8d4059a249b2661643dd4f82770698a19fdd3ae238d566c515bebd05da9c6a3e",
+              "bindings.py": "a844880a413c3a2b25f3601caa0485da5058df40a61223540f6f7b6b5e4a6638",
+              "renderer.py": "63b6f75ef76459c1c4bca083061b75138ea726954317078eb58641fad6a49828"
+            },
+            "providers": {
+              "numpy": "2.5.5",
+              "scipy": "1.18.1",
+              "trimesh": "4.8.3",
+              "python-fcl": "0.7.0.8",
+              "mitsuba": "3.9.1",
+              "drjit": "1.5.0"
+            }
+          }
+        },
+        "measurement_identity": "436101bd9a26d0bba7c54d691b198b309ae1b4e593b051d519e291b1ac01d97e",
+        "status": "pass",
+        "reason": null,
+        "violation_margin_m": null,
+        "measurement": {
+          "minimum_gap_m": 0.011152821899696533,
+          "surfaces_intersect": false,
+          "solid_overlap": false,
+          "solid_closed": [
+            true,
+            true
+          ],
+          "a_component_inside_b": false,
+          "b_component_inside_a": false,
+          "nearest_points": [
+            [
+              0.21481433787640306,
+              0.21931183189735087,
+              0.49876198579719894
+            ],
+            [
+              0.21799999475479126,
+              0.23000000417232513,
+              0.49876198579719894
+            ]
+          ],
+          "contact_count": 0,
+          "method": "FCL triangle BVH surface distance and collision",
+          "scope": "surface separation and complete component containment for closed orientable triangle shells",
+          "gap_interval_m": [
+            0.011152690760648341,
+            0.011152953038744725
+          ],
+          "world_rounding_bound_m": 4.490778404871915e-08,
+          "analytic_surface_bound_m": 1.4794579431273121e-08,
+          "native_transform_bound_m": 7.143667050066725e-08,
+          "numerical_tolerance_m": 1.4210854715202004e-14,
+          "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+        },
+        "coverage": {
+          "a": [
+            {
+              "entity_id": "seat_cushion",
+              "part_id": null,
+              "triangles": 4800,
+              "scope": "authoritative_source_mesh"
+            }
+          ],
+          "b": [
+            {
+              "entity_id": "back_post_1",
+              "part_id": null,
+              "triangles": 12,
+              "scope": "native_planar_surface"
+            }
+          ]
+        },
+        "scope": "closed orientable surfaces, surface separation and component containment",
+        "elapsed_seconds": 0.11291296299987152
+      }
+    ],
+    "requested_count": 4,
+    "measured_count": 4,
+    "reused_count": 0,
+    "elapsed_seconds": 0.7430164269999295,
+    "scope": "only declared source relations; final visual and product acceptance remain separate"
+  },
+  "implementation_hash": "00f8e043b8d485f1c463297d66c815d666612ae3aff198f119eb7455d1175969",
+  "source_basis": {
+    "source_hash": "0a6d34d14af6413590d0f1c94469ee604674c5d1bd87e04e651065dcb40da18e",
+    "assets": [
+      {
+        "path": "/workspace/scratch/637f13332ed1/recovery/evidence/spatial_authoring_v051/native_chair_final/project/geometry/seat_cushion-ef6cf558a999.ply",
+        "sha256": "e8c9ef952012492329c4a814f467d1b0511a1bdc072c96869e350f03922a77c7",
+        "bytes": 129909
+      }
+    ],
+    "implementation_hash": "00f8e043b8d485f1c463297d66c815d666612ae3aff198f119eb7455d1175969",
+    "content_fingerprint": "5a55bec48af572c77fe85678b18b0f813bbab0c25a425b049b08c183ab45666b",
+    "fingerprint": "70be6e405bd442cb9c4b19074254c2884e5d5d6cf4cc3eb11d5fa2f32893763f"
+  },
+  "vertices": 2402,
+  "triangles": 4800,
+  "host_review_supplied": false,
+  "final_acceptance_supplied": false
+}

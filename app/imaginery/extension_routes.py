@@ -8,6 +8,7 @@ TOOLS={
  'authoring.create':'Create an owned editable production session with retained stage checkpoints',
  'authoring.read':'Read the current editable checkpoint, native observation handles and bounded geometry pages',
  'authoring.edit':'Apply a revision-bound local geometry or source edit while retaining protected scene fields',
+ 'authoring.step':'Edit the same scene, check retained spatial relations, and return its native image for host review',
  'authoring.observe':'Render and retain a native image of the current intermediate scene for host inspection',
  'authoring.read_image':'Read exact bounded image bytes from an owned intermediate observation',
  'authoring.review':'Record the host observation and authorize one subsequent production stage or request revision',

@@ -82,7 +82,7 @@ def builtin_specs():
     # These adapters carry counts, byte handles or mixed control data. Their
     # registry lookup contract must not inherit metre coordinates by prefix.
     route_dimensions={
-        **{('authoring.'+name):('mixed','Z_UP') for name in ('create','read','edit','observe','review','advance','produce','resume')},
+        **{('authoring.'+name):('mixed','Z_UP') for name in ('create','read','edit','step','observe','review','advance','produce','resume')},
         'authoring.read_image':('mixed','none'),
         'gpu.queue':('1','none'),
         'gpu.preview':('mixed','Z_UP'),

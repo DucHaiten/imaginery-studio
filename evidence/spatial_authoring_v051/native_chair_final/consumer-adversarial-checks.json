@@ -1,0 +1,42 @@
+{
+  "phase": "audited-consumer-failure-detection",
+  "probe_sha256": "d4db0239327732724d30d25b4df9c51b6087c9fcb89c18e7849979ea7f91b654",
+  "original_glb_sha256": "5a1e19502c3da7691eedc4cdd5a3e4b859e01fee78d3ec66f6fea0d06f61616a",
+  "original_glb_unchanged": true,
+  "baseline_checks_pass": true,
+  "cases": [
+    {
+      "attribute": "POSITION",
+      "expected_failed_check": "positions_match_edited_source_within_100nm",
+      "detected": true,
+      "mutated_glb_sha256": "23f24343acc27e97ace09895e361c358fa660f4c5dd85026e0b0ac81301351e1",
+      "observed_failed_checks": [
+        "positions_match_edited_source_within_100nm",
+        "differs_from_before_by_recorded_deformation",
+        "trimesh_world_positions_match_within_100nm"
+      ]
+    },
+    {
+      "attribute": "TEXCOORD_0",
+      "expected_failed_check": "raw_glb_uv_bitwise_equal",
+      "detected": true,
+      "mutated_glb_sha256": "851d6b013f8f3d6c225d6ddbe2109e298f2d14ef7888da4699a01cfb4c18a0e4",
+      "observed_failed_checks": [
+        "raw_glb_uv_bitwise_equal",
+        "trimesh_uv_after_v_conversion_matches"
+      ]
+    },
+    {
+      "attribute": "indices",
+      "expected_failed_check": "faces_bitwise_equal",
+      "detected": true,
+      "mutated_glb_sha256": "db1791918104da8ed8b81303543610eff346269b934ffe573ed4fc70a9733a49",
+      "observed_failed_checks": [
+        "faces_bitwise_equal",
+        "trimesh_faces_bitwise_equal"
+      ]
+    }
+  ],
+  "host_review_supplied": false,
+  "final_acceptance_supplied": false
+}

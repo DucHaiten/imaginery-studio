@@ -1,7 +1,8 @@
 """Immutable, index-preserving edits of retained native PLY source geometry.
 
-Coordinates are metres in the entity's local frame.  The validation receipt
-describes the edited triangle neighbourhood, not a whole-project quality gate.
+Explicit vertex coordinates are metres in the entity's local frame; radial
+brushes can use that frame or world space. The validation receipt describes
+the edited triangle neighbourhood, not a whole-project quality gate.
 Revision compare-and-swap and checkpoint ownership belong to the caller.
 """
 from __future__ import annotations
@@ -23,8 +24,12 @@ class AuthoringMeshError(ValueError):
 
 
 def _indices(values, count, name, *, empty=False):
-    raw = np.asarray(values)
-    if raw.ndim != 1 or raw.dtype.kind not in 'iu' or (not empty and not len(raw)):
+    try:
+        raw = np.asarray(values)
+    except (TypeError, ValueError) as exc:
+        raise AuthoringMeshError(name + ' must contain integer indices') from exc
+    if (raw.ndim != 1 or raw.dtype.kind not in 'iu' or (not empty and not len(raw)) or
+            any(isinstance(item, (bool, np.bool_)) for item in np.asarray(values, dtype=object))):
         raise AuthoringMeshError(name + ' must contain integer indices')
     if len(raw) and (raw.min() < 0 or raw.max() >= count):
         raise AuthoringMeshError(name + ' is outside the retained mesh range')
@@ -136,6 +141,135 @@ def _owner_check(source, entity):
             raise AuthoringMeshError('An active imported clip owns this geometry')
 
 
+def _brush_vector(value, name):
+    try:
+        raw = np.asarray(value)
+    except (TypeError, ValueError) as exc:
+        raise AuthoringMeshError(name + ' must be a finite numeric XYZ vector') from exc
+    if (raw.shape != (3,) or raw.dtype.kind not in 'fiu' or
+            any(isinstance(item, (bool, np.bool_)) for item in np.asarray(value, dtype=object)) or
+            not np.isfinite(raw).all()):
+        raise AuthoringMeshError(name + ' must be a finite numeric XYZ vector')
+    return raw.astype(np.float64)
+
+
+def expand_mesh_brushes(source, root, brushes):
+    """Expand bounded radial brushes into ordinary immutable mesh edits.
+
+    The sphere, radius and displacement are in ``space`` (world by default).
+    Parent transforms and nonuniform scale therefore do not turn a world-space
+    brush into a local-space sphere. Protected indices are an explicit mask.
+    Boundary vertices have zero weight and are not selected. Expansion neither
+    writes assets nor approves topology: apply_mesh_edits performs that work.
+    Every generated edit names the exact PLY input hash that was observed here.
+    """
+    if not isinstance(brushes, list) or not brushes:
+        raise AuthoringMeshError('brushes must be a nonempty list')
+    allowed = {'entity_id', 'part_id', 'center_m', 'radius_m', 'displacement_m',
+               'space', 'falloff', 'expected_mesh_sha256', 'protected_vertex_indices'}
+    from .physics import scene_transforms
+    transforms, _ = scene_transforms(source)
+    cached, selected_by_part = {}, {}
+    edits, measurements = [], []
+    total_selected = 0
+    for index, brush in enumerate(brushes):
+        if not isinstance(brush, dict) or set(brush) - allowed:
+            raise AuthoringMeshError('Unknown mesh brush fields')
+        center = _brush_vector(brush.get('center_m'), 'center_m')
+        displacement = _brush_vector(brush.get('displacement_m'), 'displacement_m')
+        radius = brush.get('radius_m')
+        if isinstance(radius, (bool, np.bool_)) or not isinstance(radius, (int, float, np.integer, np.floating)) or not np.isfinite(radius) or radius <= 0:
+            raise AuthoringMeshError('radius_m must be a positive finite metre value')
+        radius = float(radius)
+        if not np.isfinite(radius):
+            raise AuthoringMeshError('radius_m must fit a finite metre value')
+        space, falloff = brush.get('space', 'world'), brush.get('falloff', 'smoothstep')
+        if space not in ('world', 'entity_local'):
+            raise AuthoringMeshError('Brush space must be world or entity_local')
+        if falloff not in ('smoothstep', 'linear'):
+            raise AuthoringMeshError('Brush falloff must be smoothstep or linear')
+        if not np.any(displacement):
+            raise AuthoringMeshError('Brush displacement must change a position')
+        entity, part = _target(source, brush.get('entity_id'), brush.get('part_id'))
+        _owner_check(source, entity)
+        key = (entity['id'], part.get('id'))
+        if key not in cached:
+            cached[key] = _read(part, root)
+        original = cached[key]
+        if brush.get('expected_mesh_sha256', original['sha256']) != original['sha256']:
+            raise AuthoringMeshError('Mesh brush has a stale expected_mesh_sha256')
+        vertices = original['vertices'].astype(np.float64)
+        protected = brush.get('protected_vertex_indices', [])
+        if not isinstance(protected, list):
+            raise AuthoringMeshError('protected_vertex_indices must be a list of integer indices')
+        protected = (_indices(protected, len(vertices), 'protected_vertex_indices')
+                     if protected else np.empty(0, dtype=np.int64))
+        transform = transforms[entity['id']]
+        linear = transform[:3, :3]
+        with np.errstate(over='ignore', invalid='ignore'):
+            positions = vertices @ linear.T + transform[:3, 3] if space == 'world' else vertices
+            offsets = positions - center
+            distances = np.hypot.reduce(offsets, axis=1)
+        if not np.isfinite(positions).all() or not np.isfinite(distances).all():
+            raise AuthoringMeshError('Brush coordinates overflow the selected coordinate space')
+        inside = np.flatnonzero(distances < radius)
+        if not len(inside):
+            raise AuthoringMeshError('Brush sphere contains no vertices with positive weight')
+        chosen = np.setdiff1d(inside, protected, assume_unique=True)
+        if not len(chosen):
+            raise AuthoringMeshError('Brush sphere contains no unprotected vertices')
+        weights = 1. - distances[chosen] / radius
+        if falloff == 'smoothstep':
+            weights = weights * weights * (3. - 2. * weights)
+        try:
+            local_displacement = np.linalg.solve(linear, displacement) if space == 'world' else displacement
+        except np.linalg.LinAlgError as exc:
+            raise AuthoringMeshError('Brush world transform is not invertible') from exc
+        with np.errstate(over='ignore', invalid='ignore'):
+            candidate = (vertices[chosen] + weights[:, None] * local_displacement).astype(np.float32)
+        if not np.isfinite(local_displacement).all() or not np.isfinite(candidate).all():
+            raise AuthoringMeshError('Brush positions overflow Float32 geometry')
+        effective = np.any(candidate != original['vertices'][chosen], axis=1)
+        quantized_no_change = int(np.count_nonzero(~effective))
+        chosen, candidate, weights = chosen[effective], candidate[effective], weights[effective]
+        if not len(chosen):
+            raise AuthoringMeshError('No brush position changed after Float32 conversion')
+        previous = selected_by_part.setdefault(key, set())
+        if previous.intersection(map(int, chosen)):
+            raise AuthoringMeshError('Overlapping effective brush selections in one transaction are ambiguous')
+        previous.update(map(int, chosen))
+        total_selected += len(chosen)
+        if total_selected > 4096:
+            raise AuthoringMeshError('A brush transaction cannot exceed 4096 effective vertices')
+        local_delta = candidate.astype(np.float64) - vertices[chosen]
+        with np.errstate(over='ignore', invalid='ignore'):
+            world_delta = local_delta @ linear.T
+            world_lengths = np.hypot.reduce(world_delta, axis=1)
+        if not np.isfinite(world_delta).all() or not np.isfinite(world_lengths).all():
+            raise AuthoringMeshError('Brush displacement overflows the world coordinate space')
+        requested_delta = world_delta if space == 'world' else local_delta
+        edits.append({'entity_id': entity['id'], 'part_id': part.get('id'),
+                      'vertex_indices': chosen.tolist(), 'positions_m': candidate.astype(float).tolist(),
+                      'protected_vertex_indices': protected.tolist(),
+                      'expected_mesh_sha256': original['sha256']})
+        measurements.append({'brush_index': index, 'entity_id': entity['id'], 'part_id': part.get('id'),
+                             'input_mesh_sha256': original['sha256'], 'input_path': original['path'],
+                             'space': space, 'center_m': center.tolist(), 'radius_m': radius,
+                             'displacement_m': displacement.tolist(), 'falloff': falloff,
+                             'inside_radius_vertices': int(len(inside)), 'selected_vertices': int(len(chosen)),
+                             'protected_inside_vertices': int(np.intersect1d(inside, protected).size),
+                             'quantized_no_change_vertices': quantized_no_change,
+                             'selected_vertex_indices_sample': chosen[:16].tolist(),
+                             'selection_indices_in': 'edits[' + str(index) + '].vertex_indices',
+                             'weight_range': [float(weights.min()), float(weights.max())],
+                             'weighted_displacement_bounds_m': [requested_delta.min(axis=0).tolist(), requested_delta.max(axis=0).tolist()],
+                             'max_displacement_local_m': float(np.hypot.reduce(local_delta, axis=1).max()),
+                             'max_displacement_world_m': float(world_lengths.max()),
+                             'world_transform': transform.tolist(),
+                             'scope': 'Float32-effective radial vertex selection; topology and collisions require apply_mesh_edits'})
+    return {'edits': edits, 'measurements': measurements}
+
+
 def _affected_intersections(vertices, faces, affected):
     """Every affected triangle against the entire part, including adjacent fans.
 
@@ -217,7 +351,21 @@ def apply_mesh_edits(source, root, edits):
                 if len(active_geometry_parts(entity)) != 1:
                     raise AuthoringMeshError('source_mesh cannot own multiple active geometry parts')
                 authored = validate_mesh_arrays(mesh['vertices'], mesh['faces'], mesh.get('normals'), mesh.get('uv'))
-                if not np.array_equal(authored['vertices'], original['vertices']) or not np.array_equal(authored['faces'], original['faces']):
+                # A cached PLY can have current positions but stale UV values.
+                # Adopting those values here would overwrite authoritative
+                # source edits even though this operation only moves vertices.
+                corresponding = all(np.array_equal(authored[name], original[name])
+                                    for name in ('vertices', 'faces'))
+                # write_ply emits zero UV when the source has no UV. This is
+                # a storage default, not an authored chart to restore later.
+                authored_uv = authored['uv']
+                if authored_uv is None and original['uv'] is not None:
+                    authored_uv = np.zeros((len(authored['vertices']), 2), dtype=np.float32)
+                corresponding = corresponding and (
+                    (authored_uv is None and original['uv'] is None) or
+                    (authored_uv is not None and original['uv'] is not None and
+                     np.array_equal(authored_uv, original['uv'])))
+                if not corresponding:
                     raise AuthoringMeshError('Retained PLY differs from the authoritative source_mesh; compile the current source first')
             groups[key] = {'entity': entity, 'part': part, 'original': original,
                            'vertices': original['vertices'].astype(np.float64), 'selected': set(), 'protected': set()}
@@ -230,13 +378,20 @@ def apply_mesh_edits(source, root, edits):
             raise AuthoringMeshError('Repeated vertex selections in one edit transaction are ambiguous')
         group['selected'].update(map(int, chosen))
         protected = edit.get('protected_vertex_indices', [])
+        if not isinstance(protected, list):
+            raise AuthoringMeshError('protected_vertex_indices must be a list of integer indices')
         if protected:
             group['protected'].update(map(int, _indices(protected, len(group['vertices']), 'protected_vertex_indices')))
         if ('displacement_m' in edit) == ('positions_m' in edit):
             raise AuthoringMeshError('Specify displacement_m or positions_m exactly once')
-        value = np.asarray(edit.get('displacement_m', edit.get('positions_m')))
+        input_value = edit.get('displacement_m', edit.get('positions_m'))
+        try:
+            value = np.asarray(input_value)
+        except (TypeError, ValueError) as exc:
+            raise AuthoringMeshError('Edited coordinates must be finite numeric metre coordinates') from exc
         shape = (3,) if 'displacement_m' in edit else (len(chosen), 3)
-        if value.shape != shape or value.dtype.kind not in 'fiu' or not np.isfinite(value).all():
+        if (value.shape != shape or value.dtype.kind not in 'fiu' or not np.isfinite(value).all() or
+                any(isinstance(item, (bool, np.bool_)) for item in np.asarray(input_value, dtype=object).flat)):
             raise AuthoringMeshError('Edited coordinates must be finite numeric metre coordinates')
         group['vertices'][chosen] = (original['vertices'][chosen].astype(float) + value
                                       if 'displacement_m' in edit else value)
@@ -296,7 +451,8 @@ def apply_mesh_edits(source, root, edits):
         mesh = entity.get('params', {}).get('source_mesh')
         if mesh:
             mesh.update(vertices=arrays['vertices'].tolist(), faces=arrays['faces'].tolist(),
-                        normals=arrays['normals'].tolist(), uv=None if arrays['uv'] is None else arrays['uv'].tolist())
+                        normals=arrays['normals'].tolist(),
+                        uv=None if mesh.get('uv') is None else arrays['uv'].tolist())
         measurements.append(receipt)
         before.append({'entity_id': entity_id, 'part_id': part_id, 'path': original['path'], 'sha256': original['sha256']})
         after.append({'entity_id': entity_id, 'part_id': part_id, 'path': path, 'sha256': sha})

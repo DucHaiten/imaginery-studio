@@ -31,7 +31,7 @@ VERIFICATION_QUERIES={'verification.status','verification.history','verification
                       'production.review_context','production.review_image'}
 VERIFICATION_ACTIONS=VERIFICATION_QUERIES|{'verification.repair','verification.repair_from_diagnosis','production.record_review'}
 AUTHORING_QUERIES={'authoring.read','authoring.read_image'}
-AUTHORING_ACTIONS=AUTHORING_QUERIES|{'authoring.edit','authoring.observe','authoring.review','authoring.advance'}
+AUTHORING_ACTIONS=AUTHORING_QUERIES|{'authoring.edit','authoring.step','authoring.observe','authoring.review','authoring.advance'}
 
 
 def _integer(value,name,minimum=0,maximum=1000000):

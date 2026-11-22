@@ -1,0 +1,26 @@
+{
+  "consumer": "Trimesh GLB decode independent of native renderer",
+  "checks": {
+    "same_vertex_count": true,
+    "faces_bitwise_equal": true,
+    "positions_match_edited_source_within_100nm": true,
+    "differs_from_before_by_recorded_deformation": true,
+    "uv_match_within_float32_precision": false
+  },
+  "vertices": 2402,
+  "triangles": 4800,
+  "max_position_error_m": 2.9392004080733183e-08,
+  "max_uv_error": 1.0,
+  "axis_conversion": "source Z up to glTF Y up: [x,z,-y]",
+  "max_difference_from_unedited_source_m": 0.023634200423955958,
+  "native_sheen_exported": false,
+  "native_sheen_export_limit": [
+    {
+      "material": "fabric",
+      "feature": "sheen",
+      "value": 0.2,
+      "status": "not mapped to GLB surface",
+      "reason": "native lobe has no verified equivalent in this exporter"
+    }
+  ]
+}
