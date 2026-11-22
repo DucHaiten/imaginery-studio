@@ -268,10 +268,14 @@ def repair_from_diagnosis(service, request):
     binding = {'loop_id': loop_id, 'diagnosis_id': diagnosis_id, 'trial_id': trial_id}
     retained_source = json.loads((folder / 'source.json').read_text(encoding='utf-8'))
     try:
-        operation = patch_operation(retained_source, patch)
+        operation = patch_operation(retained_source, patch, root=folder / 'input')
     except ValueError as exc:
         return _inquiry('The trial is outside the admitted source intervention profile: ' + str(exc), **binding)
     operation_name = operation['operation']
+    if operation_name == 'authoring.edit':
+        return _inquiry('A measured mesh or UV intervention applies through its owning authoring checkpoint; '
+                        'the task continuation retains that applied repair as evidence for its existing production work.',
+                        required_operation='diagnosis.repair', requires_authoring_binding=True, **binding)
     target_id = operation['args']['id']
     field = patch['field']
     candidates = [i for i, spec in enumerate(work)

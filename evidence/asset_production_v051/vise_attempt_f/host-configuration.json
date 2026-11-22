@@ -1,0 +1,56 @@
+{
+  "status": "configured",
+  "adapter_id": "actual-host-action-bridge",
+  "actual_probe": {
+    "input_sha256": "daae298da41fb0db3ea8e2c622a2f13791761c8138ba7fd85ce275a86f66c510",
+    "output_sha256": "b5bc055968ae8c5c60ab5b1ee24f895ade4c4b1fade286d50e969636bccae753",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "input_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/continuation/runs/probe-467586c0da904f45898bd1e12dd67371/input.json",
+    "output_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/continuation/runs/probe-467586c0da904f45898bd1e12dd67371/stdout.json",
+    "stderr_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/continuation/runs/probe-467586c0da904f45898bd1e12dd67371/stderr.txt",
+    "body_basis": [
+      {
+        "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+      },
+      {
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/tools/qualify_asset_production_v051.py",
+        "sha256": "6cde4339a1e381dc3fe77c73b4d455479a3b884417af093c437bfe83b9bd793a"
+      }
+    ],
+    "worker": {
+      "pid": 15,
+      "identity": "linux:15:4344103",
+      "started_at": 1795364383.8675406
+    },
+    "process_exit_code": 0,
+    "elapsed_seconds": 0.11204634900059318,
+    "original_timeout_seconds": 15,
+    "peak_worker_rss_bytes": 10248192,
+    "resource_admission": {
+      "owner_pid": 5,
+      "owner_identity": "linux:5:4344055",
+      "resources": {
+        "cpu": 1,
+        "ram_bytes": 128000000,
+        "vram_bytes": 0
+      },
+      "label": "continuation:actual-host-action-bridge",
+      "state": "active",
+      "admitted_at": 1795364383.8654814,
+      "wait_seconds": 0.0005411160018411465,
+      "sequence": 1,
+      "lineage_id": null,
+      "lineage_age_sequence": 1,
+      "lineage_root": null,
+      "measured_pid": 15,
+      "worker_identity": null,
+      "owns_process_group": true,
+      "peak_rss_bytes": 10248192,
+      "memory_measurement": "sampled process RSS, not an OS hard allocation bound"
+    },
+    "status": "executed",
+    "error": null
+  },
+  "scope": "Explicit trusted local process and declared dependency bytes; no arbitrary-code isolation or model-quality proof."
+}

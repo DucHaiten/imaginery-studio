@@ -1,0 +1,1368 @@
+{
+  "schema_version": 1,
+  "id": "37cc9bc5178a4e75bc5f8a71dd6aacff",
+  "project_id": "project_38b67f4aea68",
+  "intent": "Create an editable Workshop bench vise from its declared structured parts; preserve intermediate edits, inspect the staged native geometry, retain the specified materials, and deliver independently verified GLB and portable project outputs after reviewing all required views.",
+  "steps": [
+    {
+      "id": "verify",
+      "operation": "verification.run",
+      "args": {
+        "loop_id": "3414397f12d243a7acdb94b177a854e4",
+        "max_steps": 128
+      },
+      "depends_on": [],
+      "reads": []
+    },
+    {
+      "id": "publish_model",
+      "operation": "workflow.publish",
+      "args": {
+        "receipt_path": {
+          "$result": "verify.outputs.model.receipt_path"
+        },
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/exports/vise.glb"
+      },
+      "depends_on": [
+        "verify"
+      ],
+      "reads": []
+    },
+    {
+      "id": "publish_portable",
+      "operation": "workflow.publish",
+      "args": {
+        "receipt_path": {
+          "$result": "verify.outputs.portable.receipt_path"
+        },
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/exports/vise.imaginery.zip"
+      },
+      "depends_on": [
+        "publish_model",
+        "verify"
+      ],
+      "reads": []
+    }
+  ],
+  "created_at": 1795364383.761074,
+  "status": "ready",
+  "results": {},
+  "items": {
+    "verify": {
+      "status": "pending",
+      "created_at": 1795364383.761074,
+      "attempts": []
+    },
+    "publish_model": {
+      "status": "pending",
+      "created_at": 1795364383.761074,
+      "attempts": []
+    },
+    "publish_portable": {
+      "status": "pending",
+      "created_at": 1795364383.761074,
+      "attempts": []
+    }
+  },
+  "original_requirements": [
+    "verification.run",
+    "authoring.produce",
+    "production.inspect_project",
+    "authoring.inspect",
+    "workflow.observe",
+    "production.inspect_views",
+    "production.review_request",
+    "production.inspect_review",
+    "production.export_candidate",
+    "production.inspect_export",
+    "production.inspect_portable",
+    "workflow.check"
+  ],
+  "source_basis": {
+    "source_hash": "2cca4920970b5db3d4428c351995d1e40bb82c55980ac487adfecd281ad27f6f",
+    "assets": [],
+    "implementation_hash": "419b2063a7bbe8f1946ba084ef658decff8b4b67aef781434ed099287a5994ef",
+    "content_fingerprint": "ce20d58377f9f81d89086291d20fa37443e69abd25f603d4a172875c817026b3",
+    "fingerprint": "2851ba653fc43e6b19fda2b15210a19e5b823d4263a19b6ccff011570f292c83"
+  },
+  "host_mode": "INTERACTIVE_PULL_ONLY",
+  "generation": 0,
+  "verification_loop": {
+    "loop_id": "3414397f12d243a7acdb94b177a854e4",
+    "contract_hash": "6cd1ca96003705037ef840b17ad9f8a5559c28355acad2e513f6e3e44ab32284"
+  },
+  "production_contract": {
+    "intent": "Create an editable Workshop bench vise from its declared structured parts; preserve intermediate edits, inspect the staged native geometry, retain the specified materials, and deliver independently verified GLB and portable project outputs after reviewing all required views.",
+    "source_goal_ref": "task:original-owner-text",
+    "requirements": [
+      {
+        "id": "editable_structure",
+        "text": "Create the requested registered recipe as editable source geometry with retained manual changes.",
+        "source_ref": "builtin:procedural-production-v051#editable_structure"
+      },
+      {
+        "id": "spatial_relations",
+        "text": "Complete every declared spatial relation on the current source, including any required continuous motion clearance.",
+        "source_ref": "builtin:procedural-production-v051#spatial_relations"
+      },
+      {
+        "id": "material_channels",
+        "text": "Retain source materials, coordinates and all referenced asset bytes.",
+        "source_ref": "builtin:procedural-production-v051#material_channels"
+      },
+      {
+        "id": "native_views",
+        "text": "Retain seven actual native views of the current source for inspection.",
+        "source_ref": "builtin:procedural-production-v051#native_views"
+      },
+      {
+        "id": "visual_appearance",
+        "text": "Two identified host reviews inspect the current required views, without unresolved required visible defects.",
+        "source_ref": "builtin:procedural-production-v051#visual_appearance"
+      },
+      {
+        "id": "consumer_glb",
+        "text": "Independently decode the GLB candidate and compare it with the compiled source geometry and material channels.",
+        "source_ref": "builtin:procedural-production-v051#consumer_glb"
+      },
+      {
+        "id": "portable_project",
+        "text": "Relocate and reopen the project archive with all its source assets.",
+        "source_ref": "builtin:procedural-production-v051#portable_project"
+      }
+    ],
+    "gates": [
+      {
+        "id": "build",
+        "requirement_ids": [
+          "editable_structure",
+          "spatial_relations",
+          "material_channels"
+        ],
+        "depends_on": [],
+        "reads": [],
+        "effects": [
+          "entities",
+          "materials",
+          "camera",
+          "lights",
+          "assets"
+        ],
+        "work": [
+          {
+            "operation": "authoring.produce",
+            "args": {
+              "producer": "procedural",
+              "producer_args": {
+                "recipe": "asset",
+                "prefix": "vise",
+                "name": "Workshop bench vise",
+                "stages": [
+                  "blockout",
+                  "structure",
+                  "detail"
+                ],
+                "materials": {
+                  "paint": {
+                    "name": "Teal cast paint",
+                    "base_color": [
+                      0.055,
+                      0.24,
+                      0.26
+                    ],
+                    "roughness": 0.34,
+                    "metallic": 0.32,
+                    "clearcoat": 0.18
+                  },
+                  "steel": {
+                    "name": "Machined steel",
+                    "base_color": [
+                      0.48,
+                      0.53,
+                      0.56
+                    ],
+                    "roughness": 0.25,
+                    "metallic": 0.88
+                  },
+                  "dark-steel": {
+                    "name": "Dark fasteners",
+                    "base_color": [
+                      0.075,
+                      0.085,
+                      0.095
+                    ],
+                    "roughness": 0.36,
+                    "metallic": 0.78
+                  }
+                },
+                "parts": [
+                  {
+                    "id": "base",
+                    "stage": "blockout",
+                    "shape": {
+                      "kind": "rounded_box",
+                      "size_m": [
+                        0.42,
+                        0.4,
+                        0.05
+                      ],
+                      "radius_m": 0.012,
+                      "segments": 3
+                    },
+                    "material": "paint",
+                    "position_m": [
+                      0,
+                      0,
+                      0.025
+                    ]
+                  },
+                  {
+                    "id": "body",
+                    "stage": "blockout",
+                    "shape": {
+                      "kind": "rounded_box",
+                      "size_m": [
+                        0.26,
+                        0.3,
+                        0.14
+                      ],
+                      "radius_m": 0.015,
+                      "segments": 3
+                    },
+                    "material": "paint",
+                    "position_m": [
+                      0,
+                      0,
+                      0.12
+                    ]
+                  },
+                  {
+                    "id": "fixed-jaw",
+                    "stage": "blockout",
+                    "shape": {
+                      "kind": "rounded_box",
+                      "size_m": [
+                        0.3,
+                        0.09,
+                        0.16
+                      ],
+                      "radius_m": 0.009,
+                      "segments": 3
+                    },
+                    "material": "paint",
+                    "position_m": [
+                      0,
+                      0.12,
+                      0.22
+                    ]
+                  },
+                  {
+                    "id": "moving-jaw",
+                    "stage": "blockout",
+                    "shape": {
+                      "kind": "rounded_box",
+                      "size_m": [
+                        0.3,
+                        0.085,
+                        0.14
+                      ],
+                      "radius_m": 0.008,
+                      "segments": 3
+                    },
+                    "material": "paint",
+                    "position_m": [
+                      0,
+                      -0.13,
+                      0.23
+                    ]
+                  },
+                  {
+                    "id": "fixed-jaw-plate",
+                    "stage": "structure",
+                    "shape": {
+                      "kind": "box",
+                      "size_m": [
+                        0.3,
+                        0.012,
+                        0.055
+                      ]
+                    },
+                    "material": "steel",
+                    "attach": {
+                      "part": "fixed-jaw",
+                      "anchor": [
+                        0,
+                        -1,
+                        0.65
+                      ],
+                      "self_anchor": [
+                        0,
+                        1,
+                        0
+                      ],
+                      "offset_m": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "moving-jaw-plate",
+                    "stage": "structure",
+                    "shape": {
+                      "kind": "box",
+                      "size_m": [
+                        0.3,
+                        0.012,
+                        0.055
+                      ]
+                    },
+                    "material": "steel",
+                    "attach": {
+                      "part": "moving-jaw",
+                      "anchor": [
+                        0,
+                        1,
+                        0.6
+                      ],
+                      "self_anchor": [
+                        0,
+                        -1,
+                        0
+                      ],
+                      "offset_m": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "guide-rail",
+                    "stage": "structure",
+                    "shape": {
+                      "kind": "rounded_box",
+                      "size_m": [
+                        0.12,
+                        0.44,
+                        0.05
+                      ],
+                      "radius_m": 0.004,
+                      "segments": 3
+                    },
+                    "material": "steel",
+                    "attach": {
+                      "part": "body",
+                      "anchor": [
+                        0,
+                        0,
+                        -0.2
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "offset_m": [
+                        0,
+                        -0.04,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "spindle",
+                    "stage": "structure",
+                    "shape": {
+                      "kind": "cylinder",
+                      "radius_m": 0.021,
+                      "length_m": 0.32,
+                      "segments": 64
+                    },
+                    "material": "steel",
+                    "rotation_deg": [
+                      90,
+                      0,
+                      0
+                    ],
+                    "attach": {
+                      "part": "body",
+                      "anchor": [
+                        0,
+                        -1,
+                        -0.25
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "offset_m": [
+                        0,
+                        -0.09,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "collar",
+                    "stage": "structure",
+                    "shape": {
+                      "kind": "lathe",
+                      "closed_profile": true,
+                      "profile_m": [
+                        [
+                          0.022,
+                          -0.025
+                        ],
+                        [
+                          0.039,
+                          -0.025
+                        ],
+                        [
+                          0.047,
+                          -0.017
+                        ],
+                        [
+                          0.047,
+                          0.017
+                        ],
+                        [
+                          0.039,
+                          0.025
+                        ],
+                        [
+                          0.022,
+                          0.025
+                        ]
+                      ],
+                      "segments": 64
+                    },
+                    "material": "steel",
+                    "rotation_deg": [
+                      90,
+                      0,
+                      0
+                    ],
+                    "attach": {
+                      "part": "body",
+                      "anchor": [
+                        0,
+                        -1,
+                        -0.25
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "offset_m": [
+                        0,
+                        -0.24,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "handle",
+                    "stage": "structure",
+                    "shape": {
+                      "kind": "cylinder",
+                      "radius_m": 0.008,
+                      "length_m": 0.32,
+                      "segments": 32
+                    },
+                    "material": "steel",
+                    "rotation_deg": [
+                      0,
+                      90,
+                      0
+                    ],
+                    "attach": {
+                      "part": "body",
+                      "anchor": [
+                        0,
+                        -1,
+                        -0.25
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "offset_m": [
+                        0,
+                        -0.24,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "handle-stop-left",
+                    "stage": "detail",
+                    "shape": {
+                      "kind": "sphere",
+                      "radius_m": 0.016,
+                      "segments": 32,
+                      "rings": 16
+                    },
+                    "material": "steel",
+                    "attach": {
+                      "part": "handle",
+                      "anchor": [
+                        0,
+                        0,
+                        -1
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "offset_m": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "handle-stop-right",
+                    "stage": "detail",
+                    "shape": {
+                      "kind": "sphere",
+                      "radius_m": 0.016,
+                      "segments": 32,
+                      "rings": 16
+                    },
+                    "material": "steel",
+                    "attach": {
+                      "part": "handle",
+                      "anchor": [
+                        0,
+                        0,
+                        1
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "offset_m": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "mount-bolt-left-front",
+                    "stage": "detail",
+                    "shape": {
+                      "kind": "cylinder",
+                      "radius_m": 0.018,
+                      "length_m": 0.012,
+                      "segments": 8
+                    },
+                    "material": "dark-steel",
+                    "attach": {
+                      "part": "base",
+                      "anchor": [
+                        -0.82,
+                        -0.72,
+                        1
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        -1
+                      ],
+                      "offset_m": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "mount-bolt-left-back",
+                    "stage": "detail",
+                    "shape": {
+                      "kind": "cylinder",
+                      "radius_m": 0.018,
+                      "length_m": 0.012,
+                      "segments": 8
+                    },
+                    "material": "dark-steel",
+                    "attach": {
+                      "part": "base",
+                      "anchor": [
+                        -0.82,
+                        0.72,
+                        1
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        -1
+                      ],
+                      "offset_m": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "mount-bolt-right-front",
+                    "stage": "detail",
+                    "shape": {
+                      "kind": "cylinder",
+                      "radius_m": 0.018,
+                      "length_m": 0.012,
+                      "segments": 8
+                    },
+                    "material": "dark-steel",
+                    "attach": {
+                      "part": "base",
+                      "anchor": [
+                        0.82,
+                        -0.72,
+                        1
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        -1
+                      ],
+                      "offset_m": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "mount-bolt-right-back",
+                    "stage": "detail",
+                    "shape": {
+                      "kind": "cylinder",
+                      "radius_m": 0.018,
+                      "length_m": 0.012,
+                      "segments": 8
+                    },
+                    "material": "dark-steel",
+                    "attach": {
+                      "part": "base",
+                      "anchor": [
+                        0.82,
+                        0.72,
+                        1
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        -1
+                      ],
+                      "offset_m": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "fixed-jaw-plate-fastener-left",
+                    "stage": "detail",
+                    "shape": {
+                      "kind": "cylinder",
+                      "radius_m": 0.006,
+                      "length_m": 0.004,
+                      "segments": 8
+                    },
+                    "material": "dark-steel",
+                    "rotation_deg": [
+                      90,
+                      0,
+                      0
+                    ],
+                    "attach": {
+                      "part": "fixed-jaw-plate",
+                      "anchor": [
+                        -0.72,
+                        -1,
+                        0
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        -1
+                      ],
+                      "offset_m": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "fixed-jaw-plate-fastener-right",
+                    "stage": "detail",
+                    "shape": {
+                      "kind": "cylinder",
+                      "radius_m": 0.006,
+                      "length_m": 0.004,
+                      "segments": 8
+                    },
+                    "material": "dark-steel",
+                    "rotation_deg": [
+                      90,
+                      0,
+                      0
+                    ],
+                    "attach": {
+                      "part": "fixed-jaw-plate",
+                      "anchor": [
+                        0.72,
+                        -1,
+                        0
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        -1
+                      ],
+                      "offset_m": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "moving-jaw-plate-fastener-left",
+                    "stage": "detail",
+                    "shape": {
+                      "kind": "cylinder",
+                      "radius_m": 0.006,
+                      "length_m": 0.004,
+                      "segments": 8
+                    },
+                    "material": "dark-steel",
+                    "rotation_deg": [
+                      -90,
+                      0,
+                      0
+                    ],
+                    "attach": {
+                      "part": "moving-jaw-plate",
+                      "anchor": [
+                        -0.72,
+                        1,
+                        0
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        -1
+                      ],
+                      "offset_m": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "id": "moving-jaw-plate-fastener-right",
+                    "stage": "detail",
+                    "shape": {
+                      "kind": "cylinder",
+                      "radius_m": 0.006,
+                      "length_m": 0.004,
+                      "segments": 8
+                    },
+                    "material": "dark-steel",
+                    "rotation_deg": [
+                      -90,
+                      0,
+                      0
+                    ],
+                    "attach": {
+                      "part": "moving-jaw-plate",
+                      "anchor": [
+                        0.72,
+                        1,
+                        0
+                      ],
+                      "self_anchor": [
+                        0,
+                        0,
+                        -1
+                      ],
+                      "offset_m": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  }
+                ],
+                "lights": [
+                  {
+                    "id": "key",
+                    "type": "area",
+                    "position_m": [
+                      0.8,
+                      -1.1,
+                      1.5
+                    ],
+                    "rotation_deg": [
+                      180,
+                      0,
+                      0
+                    ],
+                    "size_m": [
+                      1.0,
+                      1.0
+                    ],
+                    "color": [
+                      1,
+                      0.95,
+                      0.88
+                    ],
+                    "intensity": 12
+                  }
+                ],
+                "spatial_relations": [
+                  {
+                    "id": "vise-jaw-opening",
+                    "kind": "clearance",
+                    "a": {
+                      "entity_id": "vise-fixed-jaw-plate"
+                    },
+                    "b": {
+                      "entity_id": "vise-moving-jaw-plate"
+                    },
+                    "min_m": 0.12
+                  },
+                  {
+                    "id": "vise-fixed-plate-contact",
+                    "kind": "surface_gap",
+                    "a": {
+                      "entity_id": "vise-fixed-jaw-plate"
+                    },
+                    "b": {
+                      "entity_id": "vise-fixed-jaw"
+                    },
+                    "max_m": 0.001
+                  },
+                  {
+                    "id": "vise-moving-plate-contact",
+                    "kind": "surface_gap",
+                    "a": {
+                      "entity_id": "vise-moving-jaw-plate"
+                    },
+                    "b": {
+                      "entity_id": "vise-moving-jaw"
+                    },
+                    "max_m": 0.001
+                  }
+                ]
+              }
+            },
+            "dependencies": [
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/authoring_production.py",
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/authoring_session.py",
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/authoring_geometry.py",
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/authoring_relations.py",
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/authoring_sweep.py",
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/asset_authoring.py",
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/authoring_topology.py",
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/authoring_uv.py",
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/geometry_v050.py",
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/meshes.py",
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/physics.py",
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/procedural_progress.py",
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/reconstruction_surface.py",
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/app/imaginery/store.py"
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "id": "geometry.actual",
+            "operation": "production.inspect_project",
+            "args": {
+              "profile": "procedural"
+            },
+            "requirement_ids": [
+              "editable_structure",
+              "material_channels"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          },
+          {
+            "id": "session.actual",
+            "operation": "authoring.inspect",
+            "args": {
+              "session_id": {
+                "$result": "build.session_id"
+              }
+            },
+            "requirement_ids": [
+              "editable_structure",
+              "spatial_relations"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              },
+              {
+                "path": "producer_complete",
+                "equals": true
+              },
+              {
+                "path": "current.matches_checkpoint",
+                "equals": true
+              },
+              {
+                "path": "spatial_report.status",
+                "equals": "pass"
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          }
+        ],
+        "consumes": []
+      },
+      {
+        "id": "observe",
+        "requirement_ids": [
+          "native_views"
+        ],
+        "depends_on": [
+          "build"
+        ],
+        "consumes": [
+          "build"
+        ],
+        "reads": [
+          "$source"
+        ],
+        "effects": [],
+        "work": [
+          {
+            "operation": "workflow.observe",
+            "args": {}
+          }
+        ],
+        "checks": [
+          {
+            "id": "views.actual",
+            "operation": "production.inspect_views",
+            "args": {
+              "minimum_views": 7
+            },
+            "requirement_ids": [
+              "native_views"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          }
+        ]
+      },
+      {
+        "id": "visual_review",
+        "requirement_ids": [
+          "visual_appearance"
+        ],
+        "depends_on": [
+          "observe"
+        ],
+        "consumes": [
+          "observe"
+        ],
+        "reads": [
+          "$source"
+        ],
+        "effects": [],
+        "dependencies": [
+          "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/production_reviews/index.json"
+        ],
+        "work": [
+          {
+            "operation": "production.review_request",
+            "args": {},
+            "dependencies": [
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/production_reviews/index.json"
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "id": "visual.actual",
+            "operation": "production.inspect_review",
+            "args": {},
+            "requirement_ids": [
+              "visual_appearance"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": [
+              "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/production_reviews/index.json"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "model",
+        "requirement_ids": [
+          "consumer_glb"
+        ],
+        "depends_on": [
+          "visual_review"
+        ],
+        "consumes": [
+          "build"
+        ],
+        "reads": [
+          "$source"
+        ],
+        "effects": [],
+        "work": [
+          {
+            "operation": "production.export_candidate",
+            "args": {
+              "kind": "glb",
+              "require_material_fidelity": true
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "model.consumer",
+            "operation": "production.inspect_export",
+            "args": {
+              "path": {
+                "$result": "model.path"
+              },
+              "receipt_path": {
+                "$result": "model.receipt_path"
+              },
+              "require_material_fidelity": true
+            },
+            "requirement_ids": [
+              "consumer_glb"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              },
+              {
+                "path": "artifact.path",
+                "file": {
+                  "min_bytes": 64
+                }
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          }
+        ]
+      },
+      {
+        "id": "portable",
+        "requirement_ids": [
+          "portable_project"
+        ],
+        "depends_on": [
+          "model"
+        ],
+        "consumes": [
+          "build"
+        ],
+        "reads": [
+          "$source"
+        ],
+        "effects": [],
+        "work": [
+          {
+            "operation": "production.export_candidate",
+            "args": {
+              "kind": "project",
+              "require_material_fidelity": true
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "portable.consumer",
+            "operation": "production.inspect_portable",
+            "args": {
+              "path": {
+                "$result": "portable.path"
+              },
+              "receipt_path": {
+                "$result": "portable.receipt_path"
+              },
+              "require_material_fidelity": true
+            },
+            "requirement_ids": [
+              "portable_project"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              },
+              {
+                "path": "artifact.path",
+                "file": {
+                  "min_bytes": 64
+                }
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          }
+        ]
+      }
+    ],
+    "final_checks": [
+      {
+        "id": "final.geometry.actual",
+        "operation": "production.inspect_project",
+        "args": {
+          "profile": "procedural"
+        },
+        "requirement_ids": [
+          "editable_structure",
+          "material_channels"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.session.actual",
+        "operation": "authoring.inspect",
+        "args": {
+          "session_id": {
+            "$result": "build.session_id"
+          }
+        },
+        "requirement_ids": [
+          "editable_structure",
+          "spatial_relations"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          },
+          {
+            "path": "producer_complete",
+            "equals": true
+          },
+          {
+            "path": "current.matches_checkpoint",
+            "equals": true
+          },
+          {
+            "path": "spatial_report.status",
+            "equals": "pass"
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.views.actual",
+        "operation": "production.inspect_views",
+        "args": {
+          "minimum_views": 7
+        },
+        "requirement_ids": [
+          "native_views"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.visual.actual",
+        "operation": "production.inspect_review",
+        "args": {},
+        "requirement_ids": [
+          "visual_appearance"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": [
+          "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/production_reviews/index.json"
+        ]
+      },
+      {
+        "id": "final.model.consumer",
+        "operation": "production.inspect_export",
+        "args": {
+          "path": {
+            "$result": "model.path"
+          },
+          "receipt_path": {
+            "$result": "model.receipt_path"
+          },
+          "require_material_fidelity": true
+        },
+        "requirement_ids": [
+          "consumer_glb"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          },
+          {
+            "path": "artifact.path",
+            "file": {
+              "min_bytes": 64
+            }
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.portable.consumer",
+        "operation": "production.inspect_portable",
+        "args": {
+          "path": {
+            "$result": "portable.path"
+          },
+          "receipt_path": {
+            "$result": "portable.receipt_path"
+          },
+          "require_material_fidelity": true
+        },
+        "requirement_ids": [
+          "portable_project"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          },
+          {
+            "path": "artifact.path",
+            "file": {
+              "min_bytes": 64
+            }
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.owner_goal",
+        "operation": "workflow.check",
+        "args": {
+          "observe": false
+        },
+        "requirement_ids": [
+          "editable_structure",
+          "spatial_relations",
+          "material_channels",
+          "native_views",
+          "visual_appearance",
+          "consumer_glb",
+          "portable_project"
+        ],
+        "assertions": [
+          {
+            "path": "status",
+            "equals": "accepted"
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      }
+    ]
+  }
+}

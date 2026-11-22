@@ -1,0 +1,211 @@
+[
+  {
+    "id": "8b05be8385794b948ca4c726fd64df7a",
+    "kind": "check_failed",
+    "gate_id": "__final__",
+    "check_ids": [
+      "final.value"
+    ],
+    "findings": [
+      {
+        "kind": "assertion_failed",
+        "assertion": {
+          "path": "lights.key.intensity",
+          "predicate": "equals",
+          "expected": 40,
+          "observed": 20,
+          "passed": false,
+          "error": null
+        }
+      }
+    ],
+    "cause_gate_ids": [
+      "source"
+    ],
+    "affected_gate_ids": [
+      "source"
+    ],
+    "earliest_unresolved_gate": "source",
+    "cause_scope": "unresolved_final_prerequisites",
+    "requires_repair": false,
+    "status": "awaiting_recheck",
+    "trace": {
+      "history_sequence_range": [
+        1,
+        16
+      ],
+      "history_event_count": 16,
+      "history_head_hash": "817c8d625ecc373a6a09b16a1a2042d4ea9f7a45619da2e166159dcfbdeec6b9",
+      "event_hashes": [
+        "acd96468f4968e894c19b193ba15add50903766e4e82868e92f591fea2eb823d",
+        "027b8c99480ede7cae9f991748eedc5adf201681e8c05877a3c6dc983818a8e4",
+        "1c6a682f2c0e2d2887abf47bfa485bef3e702239ef3600ca2f7a8c3b9fbd0381",
+        "e70b7230de02d7898bc76b58caa8949a1a770597c8e1df2b1540ef1f7ae8c4f7",
+        "1b5a7958787b350914e77d13cf7678511aaaec3c688c826f6b8ac0f85d4f363a",
+        "caf47147b1b6fd3888b91b1807afd1ffd9eacf48ca494d462cd7aee3058b8428",
+        "00487ed7598feb20a8581f8311268981a39a9ff222d48a3e8f152b8bd8bd77be",
+        "a4f9a15d18df30c40068120e15762ecf7fb7e7463aae5adfdf46c95af1ba3190",
+        "fb8eb5585988b2a27282d44a54725c1bb90e27a46ce5fd8b99e8e5918ac69616",
+        "911720219940246bad81fc68e26e862744fe538483df4722222914315d4a1bed",
+        "5c20ed681276a182e7b61a90031d0a265457d4f4435fa36c7602b8e83ccfabfa",
+        "2a7b7e8f42cab95b1c4e0c1a06c984542ce822e33bd83aba1c6cd62df2084a6c",
+        "500a2eb01a7086c24cd7775f9efe6da8713fcfff175590f63d928aa0340935af",
+        "19592519193338fd48cffe115074cbf8a99ae554b4c440bbbf2cf25f1e8f0f2c",
+        "9805610b33fed39660272ec2792b50e82130295aad2190f63d2d6ad4e99209dc",
+        "817c8d625ecc373a6a09b16a1a2042d4ea9f7a45619da2e166159dcfbdeec6b9"
+      ],
+      "reviewed_invocations": [
+        {
+          "receipt_id": "6a8eb7ebc99b416b9c2ac924c2fe17ae",
+          "gate_id": "source",
+          "status": "passed",
+          "receipt_hash": "1f4fb91f22ac503c0192c476348db409c67b6b4f52e5f64699dc77881fe48b7b"
+        },
+        {
+          "receipt_id": "eaa4f6ee1d1345a183dc208b5219e463",
+          "gate_id": "source",
+          "status": "passed",
+          "receipt_hash": "efce0638ed979302254c9b938f963792ae2690e9e1e3c9d27eded70e03cf7e7e"
+        },
+        {
+          "receipt_id": "06affddce4bc4d1e919645192369f857",
+          "gate_id": "source",
+          "status": "passed",
+          "receipt_hash": "19c39c868db38288ade1c8f252c4e0b0e5a268f1ad3461256882cc6ff80f0888"
+        },
+        {
+          "receipt_id": "687ed9ffd438477295805b46d477aacf",
+          "gate_id": "__final__",
+          "status": "failed",
+          "receipt_hash": "845325624306598cff9580ef5716261f4ab3215583bd17a297b69681310c6cde"
+        }
+      ],
+      "corrupt_invocations": [],
+      "all_gate_ids_reviewed": [
+        "source"
+      ],
+      "work_order_dependencies": {
+        "source": []
+      },
+      "consumed_dependencies": {
+        "source": []
+      },
+      "candidate_cause_gate_ids": [
+        "source"
+      ],
+      "earliest_unresolved_gate": "source",
+      "causal_status": "Prerequisite candidates require repair and renewed measurement; causality is not inferred from a local pass."
+    },
+    "created_ns": 1795359580737090119
+  },
+  {
+    "id": "255d642c644e4e4999f60bdbf86bbf1d",
+    "kind": "stale_evidence",
+    "gate_id": "source",
+    "check_ids": [],
+    "findings": [
+      {
+        "kind": "implementation_changed"
+      }
+    ],
+    "cause_gate_ids": [
+      "source"
+    ],
+    "affected_gate_ids": [
+      "source"
+    ],
+    "earliest_unresolved_gate": "source",
+    "cause_scope": "observed_local_failure_boundary",
+    "requires_repair": true,
+    "status": "open",
+    "trace": {
+      "history_sequence_range": [
+        1,
+        25
+      ],
+      "history_event_count": 25,
+      "history_head_hash": "dcf66e9030e31f3c06e093dc69dd12eb38868c35a271f5254d182ef4e9173600",
+      "event_hashes": [
+        "acd96468f4968e894c19b193ba15add50903766e4e82868e92f591fea2eb823d",
+        "027b8c99480ede7cae9f991748eedc5adf201681e8c05877a3c6dc983818a8e4",
+        "1c6a682f2c0e2d2887abf47bfa485bef3e702239ef3600ca2f7a8c3b9fbd0381",
+        "e70b7230de02d7898bc76b58caa8949a1a770597c8e1df2b1540ef1f7ae8c4f7",
+        "1b5a7958787b350914e77d13cf7678511aaaec3c688c826f6b8ac0f85d4f363a",
+        "caf47147b1b6fd3888b91b1807afd1ffd9eacf48ca494d462cd7aee3058b8428",
+        "00487ed7598feb20a8581f8311268981a39a9ff222d48a3e8f152b8bd8bd77be",
+        "a4f9a15d18df30c40068120e15762ecf7fb7e7463aae5adfdf46c95af1ba3190",
+        "fb8eb5585988b2a27282d44a54725c1bb90e27a46ce5fd8b99e8e5918ac69616",
+        "911720219940246bad81fc68e26e862744fe538483df4722222914315d4a1bed",
+        "5c20ed681276a182e7b61a90031d0a265457d4f4435fa36c7602b8e83ccfabfa",
+        "2a7b7e8f42cab95b1c4e0c1a06c984542ce822e33bd83aba1c6cd62df2084a6c",
+        "500a2eb01a7086c24cd7775f9efe6da8713fcfff175590f63d928aa0340935af",
+        "19592519193338fd48cffe115074cbf8a99ae554b4c440bbbf2cf25f1e8f0f2c",
+        "9805610b33fed39660272ec2792b50e82130295aad2190f63d2d6ad4e99209dc",
+        "817c8d625ecc373a6a09b16a1a2042d4ea9f7a45619da2e166159dcfbdeec6b9",
+        "3d439b622a5c7e779b89627bb38e453c9280c238ba40f4144088996a4ae38621",
+        "b16612a75336776e7264631be999a380f400709c53ac244b3edf4071e665ae98",
+        "d94dfd3aaf7e78c412cabbbb8c15e210b844f00edca80a03711f81b743734c57",
+        "63a10e73dc0ff3c68b3043aba258a0a03f5d975b37ec0e7856edab36bf0a2e18",
+        "75fd02b184b9d7e16d5455a4ad4134673cfe410e25a287ac7e658501214b0d94",
+        "b8793c1fed94f0d6ad733390aa9ea4bf73de650587f2c1333bb3a4939176ddbc",
+        "292001d3b7f1f59d8504093fcd14058254d795ece4e014e9d94d7e4abccb8696",
+        "dfb909482ef2348f89b4bfde8176a62141b7b91ef9a77557cd2ee6b34f2a0f21",
+        "dcf66e9030e31f3c06e093dc69dd12eb38868c35a271f5254d182ef4e9173600"
+      ],
+      "reviewed_invocations": [
+        {
+          "receipt_id": "6a8eb7ebc99b416b9c2ac924c2fe17ae",
+          "gate_id": "source",
+          "status": "passed",
+          "receipt_hash": "1f4fb91f22ac503c0192c476348db409c67b6b4f52e5f64699dc77881fe48b7b"
+        },
+        {
+          "receipt_id": "eaa4f6ee1d1345a183dc208b5219e463",
+          "gate_id": "source",
+          "status": "passed",
+          "receipt_hash": "efce0638ed979302254c9b938f963792ae2690e9e1e3c9d27eded70e03cf7e7e"
+        },
+        {
+          "receipt_id": "06affddce4bc4d1e919645192369f857",
+          "gate_id": "source",
+          "status": "passed",
+          "receipt_hash": "19c39c868db38288ade1c8f252c4e0b0e5a268f1ad3461256882cc6ff80f0888"
+        },
+        {
+          "receipt_id": "687ed9ffd438477295805b46d477aacf",
+          "gate_id": "__final__",
+          "status": "failed",
+          "receipt_hash": "845325624306598cff9580ef5716261f4ab3215583bd17a297b69681310c6cde"
+        },
+        {
+          "receipt_id": "334f324995874de6aed85c0625e74b47",
+          "gate_id": "source",
+          "status": "passed",
+          "receipt_hash": "10e3a4443dc0291623a61b5289760514a5dfb66f19bb367e7d921c74a8477d8e"
+        },
+        {
+          "receipt_id": "976dd6bc52634dc2919c14c1460db660",
+          "gate_id": "source",
+          "status": "passed",
+          "receipt_hash": "5fd1119a0f162b8501dd008a19bb9356870b2b808c6eb7807760501bf0f1234f"
+        }
+      ],
+      "corrupt_invocations": [],
+      "all_gate_ids_reviewed": [
+        "source"
+      ],
+      "work_order_dependencies": {
+        "source": []
+      },
+      "consumed_dependencies": {
+        "source": []
+      },
+      "candidate_cause_gate_ids": [
+        "source"
+      ],
+      "earliest_unresolved_gate": "source",
+      "causal_status": "Prerequisite candidates require repair and renewed measurement; causality is not inferred from a local pass."
+    },
+    "created_ns": 1795359586152367146
+  }
+]

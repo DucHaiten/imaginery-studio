@@ -1,0 +1,186 @@
+{
+  "schema": "imaginery.mesh-refinement-native-qualification.v051",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "implementation_hash": "419b2063a7bbe8f1946ba084ef658decff8b4b67aef781434ed099287a5994ef",
+  "script_sha256": "af2fc0debb85a92813d843b9a28198d81eaf4f680b92035465ea0fab522c2dc5",
+  "camera": {
+    "position": [
+      1.1,
+      -1.4,
+      1.15
+    ],
+    "target": [
+      0,
+      0,
+      0.09
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 43
+  },
+  "settings": {
+    "width": 384,
+    "height": 288,
+    "spp": 64,
+    "batch_spp": 16,
+    "seed": 173,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "max_depth": 4,
+    "denoise": false,
+    "aov": false,
+    "threads": 2,
+    "memory_budget_bytes": 1500000000
+  },
+  "limits": {
+    "surface_error_entity_local_m": 1e-06,
+    "split_raw_mean_absolute_error": 1e-05,
+    "split_raw_maximum_absolute_error": 0.001,
+    "sculpt_minimum_changed_pixels": 100,
+    "sculpt_pixel_radiance_threshold": 0.01,
+    "export_position_m": 2e-06,
+    "export_uv": 1e-07
+  },
+  "source_spec": {
+    "recipe": "asset",
+    "prefix": "refinement",
+    "materials": {
+      "blue": {
+        "base_color": [
+          0.08,
+          0.26,
+          0.55
+        ],
+        "roughness": 0.45
+      },
+      "metal": {
+        "base_color": [
+          0.55,
+          0.6,
+          0.65
+        ],
+        "metallic": 0.6,
+        "roughness": 0.3
+      }
+    },
+    "parts": [
+      {
+        "id": "panel",
+        "stage": "blockout",
+        "shape": {
+          "kind": "box",
+          "size_m": [
+            0.9,
+            0.6,
+            0.06
+          ]
+        },
+        "position_m": [
+          0,
+          0,
+          0.03
+        ],
+        "material": "blue"
+      },
+      {
+        "id": "post",
+        "stage": "structure",
+        "shape": {
+          "kind": "box",
+          "size_m": [
+            0.2,
+            0.2,
+            0.12
+          ]
+        },
+        "material": "metal",
+        "attach": {
+          "part": "panel",
+          "anchor": [
+            0,
+            0,
+            -1
+          ],
+          "self_anchor": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "id": "cap",
+        "stage": "detail",
+        "shape": {
+          "kind": "cylinder",
+          "radius_m": 0.18,
+          "length_m": 0.03,
+          "segments": 24
+        },
+        "material": "metal",
+        "attach": {
+          "part": "post",
+          "anchor": [
+            0,
+            0,
+            -1
+          ],
+          "self_anchor": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "id": "stop",
+        "stage": "detail",
+        "shape": {
+          "kind": "box",
+          "size_m": [
+            0.12,
+            0.12,
+            0.06
+          ]
+        },
+        "position_m": [
+          0.72,
+          0.2,
+          0.03
+        ],
+        "material": "metal"
+      }
+    ],
+    "lights": [
+      {
+        "id": "key",
+        "type": "point",
+        "position_m": [
+          0.4,
+          -0.8,
+          1.6
+        ],
+        "intensity": 18
+      }
+    ],
+    "spatial_relations": [
+      {
+        "id": "panel-stop-clearance",
+        "kind": "clearance",
+        "a": {
+          "entity_id": "refinement-panel"
+        },
+        "b": {
+          "entity_id": "refinement-stop"
+        },
+        "min_m": 0.02
+      }
+    ]
+  },
+  "final_product_acceptance": false,
+  "review_policy": "A host who inspected actual retained images supplies each stage review separately.",
+  "scope": "Local topology, owned sculpt/UV edits, procedural replay, native observations and independent static consumers."
+}

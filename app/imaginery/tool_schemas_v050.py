@@ -29,10 +29,13 @@ def schemas():
     add('authoring.read',{'session_id':text,'geometry':{'type':'object','properties':{
         'entity_id':text,'part_id':text,'vertex_indices':{'type':'array','items':integer},
         'face_indices':{'type':'array','items':integer},'offset':integer,
-        'limit':{'type':'integer','minimum':1,'maximum':4096},'include_faces':boolean},
+        'limit':{'type':'integer','minimum':1,'maximum':4096},'include_faces':boolean,'include_uv':boolean},
         'required':['entity_id']}},['session_id'])
     add('authoring.inspect',{'session_id':text},['session_id'])
-    add('authoring.edit',{**authoring_basis,'patches':objects,'geometry_edits':{'type':'array','items':{
+    authoring_patch={'type':'object','properties':{
+        'target':{'type':'string','pattern':'^(camera|(?:entity|material|light):.+)$'},'patch':obj},
+        'required':['target','patch'],'additionalProperties':False}
+    add('authoring.edit',{**authoring_basis,'patches':{'type':'array','items':authoring_patch},'geometry_edits':{'type':'array','items':{
         'type':'object','properties':{'entity_id':text,'part_id':text,
             'vertex_indices':{'type':'array','items':integer,'minItems':1},
             'displacement_m':vec,'positions_m':points,
@@ -43,12 +46,28 @@ def schemas():
                 'falloff':{'enum':['smoothstep','linear']},'expected_mesh_sha256':text,
                 'protected_vertex_indices':{'type':'array','items':integer}},
             'required':['entity_id','center_m','radius_m','displacement_m'],'additionalProperties':False}},
+        'uv_edits':{'type':'array','items':{'type':'object','properties':{
+            'entity_id':text,'part_id':text,'expected_mesh_sha256':text,
+            'vertex_indices':{'type':'array','items':integer,'minItems':1},
+            'uv':{'type':'array','items':{'type':'array','items':num,'minItems':2,'maxItems':2},'minItems':1},
+            'protected_vertex_indices':{'type':'array','items':integer}},
+            'required':['entity_id','vertex_indices','uv','expected_mesh_sha256'],'additionalProperties':False}},
+        'uv_atlas':{'type':'array','items':{'type':'object','properties':{
+            'entity_id':text,'part_id':text,'expected_mesh_sha256':text,
+            'padding':{'type':'number','minimum':0,'exclusiveMaximum':0.15}},
+            'required':['entity_id','expected_mesh_sha256'],'additionalProperties':False}},
+        'topology_refinements':{'type':'array','items':{'type':'object','properties':{
+            'entity_id':text,'part_id':text,'expected_mesh_sha256':{'type':'string','pattern':'^[0-9a-f]{64}$'},
+            'face_indices':{'type':'array','items':integer,'minItems':1},
+            'max_surface_error_m':{'type':'number','minimum':0,
+                'description':'Maximum serialized geometric surface error in entity-local metres; instance scaling is not included in this bound.'}},
+            'required':['entity_id','expected_mesh_sha256','face_indices','max_surface_error_m'],'additionalProperties':False}},
         'adopt_current':boolean,'protect_fields':strings},authoring_required)
     authoring_observation={'settings':obj,'camera':obj,'timeout_seconds':{'type':'number','minimum':1,'maximum':7200},
         'pick':boolean,'x':num,'y':num,'roi':{'type':'array','items':{'type':'integer'},'minItems':4,'maxItems':4}}
     add('authoring.observe',{**authoring_basis,**authoring_observation},authoring_required)
     add('authoring.step',{**authoring_basis,**{key:result['authoring.edit'][0][key] for key in
-        ('patches','geometry_edits','geometry_brushes')},'observation':{
+        ('patches','geometry_edits','geometry_brushes','uv_edits','uv_atlas','topology_refinements')},'observation':{
             'type':'object','properties':authoring_observation,'additionalProperties':False}},authoring_required)
     add('authoring.review',{**authoring_basis,'observation_ids':{'type':'array','items':text,'minItems':1},
         'decision':{'enum':['advance','revise']},'reviewer':text,'notes':text},
@@ -153,6 +172,9 @@ def schemas():
             'max_elapsed_seconds':{'type':'integer','minimum':1,'maximum':3600,'default':300}},'additionalProperties':False}},['profile','argv'])
     add('task.continue',{'task_id':text,'run_id':text,'new_budget':boolean,'max_turns':integer,'max_elapsed_seconds':integer},['task_id'])
     add('task.continuation_status',{'run_id':text},['run_id'])
+    add('task.reconcile_continuation',{'task_id':text,'run_id':text,'request_id':text,
+        'arguments_sha256':{'type':'string','pattern':'^[0-9a-f]{64}$'}},
+        ['task_id','run_id','request_id','arguments_sha256'])
     add('proof.assess',{'task_id':text,'occurrence_id':text})
     add('proof.revoke',{'occurrence_id':text,'reason':text},['occurrence_id','reason'])
     diagnosis_authoring={'type':'object','properties':{key:authoring_basis[key] for key in

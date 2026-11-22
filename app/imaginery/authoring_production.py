@@ -46,10 +46,16 @@ def _identity(service,args):
         path=Path(name)
         if not path.is_absolute():path=root/path
         if path.is_file():inputs[name]=file_sha256(path)
-    modules=('authoring_production.py','authoring_session.py','authoring_geometry.py',
+    modules=('authoring_production.py','authoring_session.py','authoring_requests.py','authoring_step.py',
+             'authoring_geometry.py','authoring_uv.py','authoring_topology.py',
              'portrait_progress.py','reconstruction_portrait.py','reconstruction_images.py',
              'procedural_progress.py','room_authoring.py','authoring_relations.py','authoring_sweep.py')
     bodies={name:file_sha256(Path(__file__).with_name(name)) for name in modules}
+    if args.get('producer') == 'procedural':
+        from .procedural_progress import recipe_implementation_paths
+        for path in recipe_implementation_paths(args.get('producer_args', {}).get('recipe')):
+            path = Path(path).resolve()
+            bodies[path.name] = file_sha256(path)
     return {'project_id':service.store.source['id'],
             'goal':copy.deepcopy(service.store.source.get('workflow',{}).get('goal',{})),
             'arguments':copy.deepcopy(args), 'input_files':inputs,'implementation':bodies}

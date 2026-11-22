@@ -35,7 +35,28 @@ def _recipe(name):
     if name == 'room':
         from . import room_authoring
         return room_authoring
+    if name == 'asset':
+        from . import asset_authoring
+        return asset_authoring
     raise ValueError('Unsupported procedural recipe: ' + str(name))
+
+
+def recipe_implementation_paths(name):
+    """Return actual local code bodies used by a registered recipe.
+
+    Production contracts and authoring receipts share this registry. A caller
+    cannot supply an import path or make an unregistered implementation trusted.
+    """
+    recipe = _recipe(name)
+    paths = {Path(__file__).resolve(), Path(recipe.__file__).resolve()}
+    for module in getattr(recipe, 'IMPLEMENTATION_MODULES', ()):
+        if not isinstance(module, str) or re.fullmatch(r'[a-z][a-z0-9_]*', module) is None:
+            raise ValueError('Invalid registered recipe dependency')
+        path = Path(__file__).resolve().with_name(module + '.py')
+        if not path.is_file():
+            raise ValueError('Registered recipe dependency is missing: ' + module)
+        paths.add(path)
+    return [str(path) for path in sorted(paths)]
 
 
 def _identity(value, label):
@@ -135,7 +156,8 @@ def _implementation(recipe_name):
     recipe = _recipe(recipe_name)
     path = Path(recipe.__file__).resolve()
     return {'coordinator_sha256': file_sha256(__file__), 'recipe_sha256': file_sha256(path),
-            'recipe': recipe_name}
+            'recipe': recipe_name,
+            'body_files': {str(Path(p).name): file_sha256(p) for p in recipe_implementation_paths(recipe_name)}}
 
 
 def _folder(root, progress_id):

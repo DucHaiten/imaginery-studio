@@ -1,0 +1,87 @@
+{
+  "schema": "imaginery.asset-export-consumption.v051",
+  "passed": true,
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "started_unix": 1795365168.8462021,
+  "consumer_script": {
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/tools/consume_asset_exports_v051.py",
+    "bytes": 44208,
+    "sha256": "3ba74539e28f29567d85e7a8946c72f68599e66ed11210ed6ff9e227e4ba350b"
+  },
+  "process_id": 6,
+  "failures": [],
+  "versions": {
+    "numpy": "2.5.5",
+    "trimesh": "4.8.3",
+    "pygltflib": "1.16.5",
+    "Pillow": "13.0.0"
+  },
+  "scope": "Every static PLY part, two independent GLB decoders, exact portable closure and fresh-interpreter native render",
+  "active_authoring_session_relocation_tested": false,
+  "visual_acceptance_claimed": false,
+  "production_acceptance_created": false,
+  "source": {
+    "project": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project",
+    "id": "project_38b67f4aea68",
+    "revision": 8,
+    "sha256": "f340fefc7db06a32a326315bc17bc0406e5a041f48a4c2ad6a31c70cc36a86e8"
+  },
+  "glb": {
+    "passed": true,
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/independent_consumers/glb-comparison.json",
+    "artifact": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/production_candidates/candidates/candidate-31fcc2a8ee0e1d97-5810bf1ea207.glb",
+      "bytes": 243872,
+      "sha256": "8ee88f0af84558a96c518f46dcbd594c4522299b75fd0728511beb17c7a72065"
+    },
+    "counts": {
+      "source_parts": 20,
+      "glb_mesh_nodes": 20,
+      "raw_primitives": 20,
+      "trimesh_instances": 20,
+      "source_vertices": 4570,
+      "source_triangles": 6292,
+      "compared_trimesh_instances": 20
+    }
+  },
+  "portable_archive": {
+    "passed": true,
+    "artifact": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/production_candidates/candidates/candidate-49c15c1eb951e8ca.imaginery-6163d7472549.zip",
+      "bytes": 152440,
+      "sha256": "a9399ca5f086862c2609043df94ebcb1a08352070c2bc252d4c0fd8b6fc069eb"
+    },
+    "destination": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/independent_consumers/relocated-project",
+    "member_count": 18
+  },
+  "portable_source": {
+    "passed": true,
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/independent_consumers/portable-source-comparison.json"
+  },
+  "portable_process": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/4e40bba42bb2/imaginery-studio/tools/consume_asset_exports_v051.py",
+      "_portable-worker",
+      "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/independent_consumers/portable-worker-request.json"
+    ],
+    "cwd": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/independent_consumers/relocated-project",
+    "timeout_seconds": 420.0,
+    "returncode": 0
+  },
+  "portable_render": {
+    "passed": true,
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/independent_consumers/portable-worker-result.json",
+    "image": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/independent_consumers/portable-native.png",
+      "bytes": 51785,
+      "sha256": "1b3844bdadc5aca5c33731eedd68a698057d6027923193243f457e0fc6120a20"
+    },
+    "separate_interpreter_pid": 23
+  },
+  "ordinary_service_preserved_scene": true,
+  "original_source_unchanged": true,
+  "export_bytes_unchanged": true,
+  "consumer_script_unchanged": true,
+  "elapsed_seconds": 8.237014532089233
+}

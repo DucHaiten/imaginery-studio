@@ -486,10 +486,14 @@ class ProjectWorkflow:
         for view in views:
             if cancelled():raise InterruptedError('Required observation capture cancelled')
             if view['id'] not in missing:continue
-            view_source=copy.deepcopy(source);view_source['camera'].update(view['camera'])
-            if view.get('time') is not None:view_source['timeline'].update(time=view['time'],evaluate=True)
             settings=observation_settings(source.get('workflow',{}).get('goal',{}))
-            jid=manager.submit(view_source,self.store.project_dir,settings,camera_override=view['camera'])
+            # A required view observes this authored checkpoint. Keep its
+            # source basis intact; the render job retains and applies view
+            # camera/pose overrides separately from the authored source.
+            overrides={'camera_override':view['camera']}
+            if view.get('time') is not None:
+                overrides['timeline_override']={'time':view['time'],'evaluate':True}
+            jid=manager.submit(source,self.store.project_dir,settings,**overrides)
             if cancel_path is None:job=manager.wait(jid,timeout=7200)
             else:
                 while True:

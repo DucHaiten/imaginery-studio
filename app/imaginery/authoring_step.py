@@ -18,7 +18,7 @@ from .file_lock import exclusive_file_lock
 from .store import atomic_json, digest, merge_dict
 
 SCHEMA = 'imaginery.authoring-step.v051'
-EDIT_FIELDS = {'patches', 'geometry_edits', 'geometry_brushes'}
+EDIT_FIELDS = {'patches', 'geometry_edits', 'geometry_brushes', 'uv_edits', 'uv_atlas', 'topology_refinements'}
 OBSERVATION_FIELDS = {'settings', 'camera', 'timeout_seconds', 'pick', 'x', 'y', 'roi'}
 
 
@@ -38,6 +38,10 @@ def _request(request):
     observation = request.get('observation', {})
     if not isinstance(observation, dict) or set(observation) - OBSERVATION_FIELDS:
         raise ValueError('Observation options cannot override the child session, checkpoint or action')
+    if not isinstance(observation.get('settings', {}), dict):
+        raise ValueError('Observation settings must be an object')
+    if not isinstance(observation.get('camera', {}), dict):
+        raise ValueError('Observation camera must be an object')
     # A finite JSON request is also the exact durable idempotency identity.
     digest(request)
     return request

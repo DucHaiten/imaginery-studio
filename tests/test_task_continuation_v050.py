@@ -307,7 +307,12 @@ finally:service.manager.close()
         factory_runs=studio.store.project_dir/'recipes'/'factory'/'runs'
         def actual_body_result():
             for output in factory_runs.glob('*/output.json'):
-                value=json.loads(output.read_text())
+                try:
+                    value=json.loads(output.read_text())
+                except json.JSONDecodeError:
+                    # The worker can create its output before the write is
+                    # complete. Keep polling under the original deadline.
+                    continue
                 if value.get('action')=='one-owned-action':return value
         result=wait_for(actual_body_result)
         assert result['pid']!=process.pid and counter.read_text().splitlines()==['one-owned-action']

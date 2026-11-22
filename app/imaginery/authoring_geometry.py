@@ -93,13 +93,15 @@ def _read(part, root):
 
 
 def read_mesh_part(source, root, *, entity_id, part_id=None, vertex_indices=None,
-                   face_indices=None, offset=0, limit=256, include_faces=False):
+                   face_indices=None, offset=0, limit=256, include_faces=False, include_uv=False):
     """Read an exact vertex page, explicit indices, or a native pick's faces."""
     entity, part = _target(source, entity_id, part_id)
     arrays = _read(part, root)
     vertices, faces = arrays['vertices'], arrays['faces']
     if type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= 4096:
         raise AuthoringMeshError('Vertex pages require offset >= 0 and limit between 1 and 4096')
+    if type(include_uv) is not bool:
+        raise AuthoringMeshError('include_uv must be boolean')
     if vertex_indices is not None and face_indices is not None:
         raise AuthoringMeshError('Select vertex_indices or face_indices, not both')
     next_offset = None
@@ -125,6 +127,9 @@ def read_mesh_part(source, root, *, entity_id, part_id=None, vertex_indices=None
     if include_faces or face_indices is not None:
         selected_faces = picked if face_indices is not None else np.flatnonzero(np.isin(faces, selected).any(axis=1))
         result.update(face_indices=selected_faces.tolist(), faces=faces[selected_faces].tolist())
+    if include_uv:
+        result['uv'] = None if arrays['uv'] is None else arrays['uv'][selected].tolist()
+        result['uv_binding'] = 'one UV per retained vertex; seam vertices keep their separate indices'
     return result
 
 

@@ -1,0 +1,752 @@
+{
+  "task_id": "37cc9bc5178a4e75bc5f8a71dd6aacff",
+  "task_status": "waiting_host",
+  "loop_status": "incomplete",
+  "current_gate": "build",
+  "original_contract_hash": "6cd1ca96003705037ef840b17ad9f8a5559c28355acad2e513f6e3e44ab32284",
+  "current_blockers": [],
+  "source_revision": 3,
+  "meshes": {
+    "vise-base:0": {
+      "path": "geometry/authoring/mesh-8e41610e3a3a42c9aa802e13293c6ebeec20f8edae064f46dbc3d1362dff7137.ply",
+      "sha256": "8e41610e3a3a42c9aa802e13293c6ebeec20f8edae064f46dbc3d1362dff7137"
+    },
+    "vise-body:0": {
+      "path": "geometry/authoring/mesh-764f96c94196b8d5ca6b677a5c08fc9310c550dc6a49522def83c41ee382f67a.ply",
+      "sha256": "764f96c94196b8d5ca6b677a5c08fc9310c550dc6a49522def83c41ee382f67a"
+    },
+    "vise-fixed-jaw:0": {
+      "path": "geometry/authoring/mesh-3c448d433a04c46f4a0456db82fb88bed70401714c330a9329cf7e7abb7b4220.ply",
+      "sha256": "3c448d433a04c46f4a0456db82fb88bed70401714c330a9329cf7e7abb7b4220"
+    },
+    "vise-moving-jaw:0": {
+      "path": "geometry/authoring/mesh-14e926dc80145337924b354734c3d44bc9e147162a055c98bf38e34c41ba3df7.ply",
+      "sha256": "14e926dc80145337924b354734c3d44bc9e147162a055c98bf38e34c41ba3df7"
+    }
+  },
+  "source": {
+    "schema_version": 1,
+    "id": "project_38b67f4aea68",
+    "name": "Untitled scene",
+    "revision": 3,
+    "seed": 27183,
+    "units": "m",
+    "up_axis": "Z",
+    "entities": [
+      {
+        "id": "vise-base",
+        "name": "Base",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.0,
+          0.0,
+          0.025
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": null,
+        "material": "vise-material-paint",
+        "tags": [],
+        "geometry": {
+          "id": "base",
+          "path": "geometry/authoring/mesh-8e41610e3a3a42c9aa802e13293c6ebeec20f8edae064f46dbc3d1362dff7137.ply",
+          "format": "ply",
+          "artifact_sha256": "8e41610e3a3a42c9aa802e13293c6ebeec20f8edae064f46dbc3d1362dff7137",
+          "source_entity_id": "vise-base",
+          "vertices": 384,
+          "triangles": 588,
+          "bounds": [
+            [
+              -0.20999999344348907,
+              -0.20000000298023224,
+              -0.02500000037252903
+            ],
+            [
+              0.20999999344348907,
+              0.20000000298023224,
+              0.02500000037252903
+            ]
+          ]
+        },
+        "params": {
+          "asset_authoring": {
+            "schema": "imaginery.asset-authoring.v051",
+            "version": 1,
+            "part_id": "base",
+            "shape": {
+              "kind": "rounded_box",
+              "size_m": [
+                0.42,
+                0.4,
+                0.05
+              ],
+              "radius_m": 0.012,
+              "segments": 3
+            },
+            "baseline_geometry": {
+              "id": "base",
+              "path": "geometry/authoring/mesh-8e41610e3a3a42c9aa802e13293c6ebeec20f8edae064f46dbc3d1362dff7137.ply",
+              "format": "ply",
+              "artifact_sha256": "8e41610e3a3a42c9aa802e13293c6ebeec20f8edae064f46dbc3d1362dff7137",
+              "source_entity_id": "vise-base",
+              "vertices": 384,
+              "triangles": 588,
+              "bounds": [
+                [
+                  -0.20999999344348907,
+                  -0.20000000298023224,
+                  -0.02500000037252903
+                ],
+                [
+                  0.20999999344348907,
+                  0.20000000298023224,
+                  0.02500000037252903
+                ]
+              ]
+            },
+            "generated_transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.025
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": null
+            },
+            "spec_sha256": "4409e83d85fd4c205f91b7bc4e03060ece6746881789b40234e6938b621a2d4b"
+          }
+        }
+      },
+      {
+        "id": "vise-body",
+        "name": "Body",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.0,
+          0.0,
+          0.12
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": null,
+        "material": "vise-material-paint",
+        "tags": [],
+        "geometry": {
+          "id": "body",
+          "path": "geometry/authoring/mesh-764f96c94196b8d5ca6b677a5c08fc9310c550dc6a49522def83c41ee382f67a.ply",
+          "format": "ply",
+          "artifact_sha256": "764f96c94196b8d5ca6b677a5c08fc9310c550dc6a49522def83c41ee382f67a",
+          "source_entity_id": "vise-body",
+          "vertices": 384,
+          "triangles": 588,
+          "bounds": [
+            [
+              -0.12999999523162842,
+              -0.15000000596046448,
+              -0.07000000029802322
+            ],
+            [
+              0.12999999523162842,
+              0.15000000596046448,
+              0.07000000029802322
+            ]
+          ]
+        },
+        "params": {
+          "asset_authoring": {
+            "schema": "imaginery.asset-authoring.v051",
+            "version": 1,
+            "part_id": "body",
+            "shape": {
+              "kind": "rounded_box",
+              "size_m": [
+                0.26,
+                0.3,
+                0.14
+              ],
+              "radius_m": 0.015,
+              "segments": 3
+            },
+            "baseline_geometry": {
+              "id": "body",
+              "path": "geometry/authoring/mesh-764f96c94196b8d5ca6b677a5c08fc9310c550dc6a49522def83c41ee382f67a.ply",
+              "format": "ply",
+              "artifact_sha256": "764f96c94196b8d5ca6b677a5c08fc9310c550dc6a49522def83c41ee382f67a",
+              "source_entity_id": "vise-body",
+              "vertices": 384,
+              "triangles": 588,
+              "bounds": [
+                [
+                  -0.12999999523162842,
+                  -0.15000000596046448,
+                  -0.07000000029802322
+                ],
+                [
+                  0.12999999523162842,
+                  0.15000000596046448,
+                  0.07000000029802322
+                ]
+              ]
+            },
+            "generated_transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.12
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": null
+            },
+            "spec_sha256": "8bdd211a4bb6e7c570b054e066b96769fe38ca066f4db715fa3bc0d4ae098536"
+          }
+        }
+      },
+      {
+        "id": "vise-fixed-jaw",
+        "name": "Fixed Jaw",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.0,
+          0.12,
+          0.22
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": null,
+        "material": "vise-material-paint",
+        "tags": [],
+        "geometry": {
+          "id": "fixed-jaw",
+          "path": "geometry/authoring/mesh-3c448d433a04c46f4a0456db82fb88bed70401714c330a9329cf7e7abb7b4220.ply",
+          "format": "ply",
+          "artifact_sha256": "3c448d433a04c46f4a0456db82fb88bed70401714c330a9329cf7e7abb7b4220",
+          "source_entity_id": "vise-fixed-jaw",
+          "vertices": 384,
+          "triangles": 588,
+          "bounds": [
+            [
+              -0.15000000596046448,
+              -0.04500000178813934,
+              -0.07999999821186066
+            ],
+            [
+              0.15000000596046448,
+              0.04500000178813934,
+              0.07999999821186066
+            ]
+          ]
+        },
+        "params": {
+          "asset_authoring": {
+            "schema": "imaginery.asset-authoring.v051",
+            "version": 1,
+            "part_id": "fixed-jaw",
+            "shape": {
+              "kind": "rounded_box",
+              "size_m": [
+                0.3,
+                0.09,
+                0.16
+              ],
+              "radius_m": 0.009,
+              "segments": 3
+            },
+            "baseline_geometry": {
+              "id": "fixed-jaw",
+              "path": "geometry/authoring/mesh-3c448d433a04c46f4a0456db82fb88bed70401714c330a9329cf7e7abb7b4220.ply",
+              "format": "ply",
+              "artifact_sha256": "3c448d433a04c46f4a0456db82fb88bed70401714c330a9329cf7e7abb7b4220",
+              "source_entity_id": "vise-fixed-jaw",
+              "vertices": 384,
+              "triangles": 588,
+              "bounds": [
+                [
+                  -0.15000000596046448,
+                  -0.04500000178813934,
+                  -0.07999999821186066
+                ],
+                [
+                  0.15000000596046448,
+                  0.04500000178813934,
+                  0.07999999821186066
+                ]
+              ]
+            },
+            "generated_transform": {
+              "position": [
+                0.0,
+                0.12,
+                0.22
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": null
+            },
+            "spec_sha256": "a37fe1392c8e173b4d614c47c778c6789b4093cd810d10ae506f76b1d1ee4f4d"
+          }
+        }
+      },
+      {
+        "id": "vise-moving-jaw",
+        "name": "Moving Jaw",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.0,
+          -0.13,
+          0.23
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": null,
+        "material": "vise-material-paint",
+        "tags": [],
+        "geometry": {
+          "id": "moving-jaw",
+          "path": "geometry/authoring/mesh-14e926dc80145337924b354734c3d44bc9e147162a055c98bf38e34c41ba3df7.ply",
+          "format": "ply",
+          "artifact_sha256": "14e926dc80145337924b354734c3d44bc9e147162a055c98bf38e34c41ba3df7",
+          "source_entity_id": "vise-moving-jaw",
+          "vertices": 384,
+          "triangles": 588,
+          "bounds": [
+            [
+              -0.15000000596046448,
+              -0.042500000447034836,
+              -0.07000000029802322
+            ],
+            [
+              0.15000000596046448,
+              0.042500000447034836,
+              0.07000000029802322
+            ]
+          ]
+        },
+        "params": {
+          "asset_authoring": {
+            "schema": "imaginery.asset-authoring.v051",
+            "version": 1,
+            "part_id": "moving-jaw",
+            "shape": {
+              "kind": "rounded_box",
+              "size_m": [
+                0.3,
+                0.085,
+                0.14
+              ],
+              "radius_m": 0.008,
+              "segments": 3
+            },
+            "baseline_geometry": {
+              "id": "moving-jaw",
+              "path": "geometry/authoring/mesh-14e926dc80145337924b354734c3d44bc9e147162a055c98bf38e34c41ba3df7.ply",
+              "format": "ply",
+              "artifact_sha256": "14e926dc80145337924b354734c3d44bc9e147162a055c98bf38e34c41ba3df7",
+              "source_entity_id": "vise-moving-jaw",
+              "vertices": 384,
+              "triangles": 588,
+              "bounds": [
+                [
+                  -0.15000000596046448,
+                  -0.042500000447034836,
+                  -0.07000000029802322
+                ],
+                [
+                  0.15000000596046448,
+                  0.042500000447034836,
+                  0.07000000029802322
+                ]
+              ]
+            },
+            "generated_transform": {
+              "position": [
+                0.0,
+                -0.13,
+                0.23
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": null
+            },
+            "spec_sha256": "fb6bef859cf9d3fc4b50da9afae4b38f42bf4feea8e30d9a9b85a0b168056b06"
+          }
+        }
+      }
+    ],
+    "materials": {
+      "default": {
+        "id": "default",
+        "name": "Neutral plaster",
+        "type": "principled",
+        "base_color": [
+          0.65,
+          0.64,
+          0.59
+        ],
+        "roughness": 0.65,
+        "metallic": 0,
+        "ior": 1.5,
+        "clearcoat": 0,
+        "anisotropic": 0,
+        "sheen": 0,
+        "opacity": 1,
+        "transmission": 0,
+        "textures": {},
+        "fields": {}
+      },
+      "vise-material-paint": {
+        "type": "principled",
+        "base_color": [
+          0.055,
+          0.24,
+          0.26
+        ],
+        "roughness": 0.34,
+        "metallic": 0.32,
+        "ior": 1.5,
+        "clearcoat": 0.18,
+        "anisotropic": 0,
+        "sheen": 0,
+        "opacity": 1,
+        "transmission": 0,
+        "textures": {},
+        "fields": {},
+        "name": "Teal cast paint",
+        "id": "vise-material-paint"
+      },
+      "vise-material-steel": {
+        "type": "principled",
+        "base_color": [
+          0.48,
+          0.53,
+          0.56
+        ],
+        "roughness": 0.25,
+        "metallic": 0.88,
+        "ior": 1.5,
+        "clearcoat": 0,
+        "anisotropic": 0,
+        "sheen": 0,
+        "opacity": 1,
+        "transmission": 0,
+        "textures": {},
+        "fields": {},
+        "name": "Machined steel",
+        "id": "vise-material-steel"
+      },
+      "vise-material-dark-steel": {
+        "type": "principled",
+        "base_color": [
+          0.075,
+          0.085,
+          0.095
+        ],
+        "roughness": 0.36,
+        "metallic": 0.78,
+        "ior": 1.5,
+        "clearcoat": 0,
+        "anisotropic": 0,
+        "sheen": 0,
+        "opacity": 1,
+        "transmission": 0,
+        "textures": {},
+        "fields": {},
+        "name": "Dark fasteners",
+        "id": "vise-material-dark-steel"
+      }
+    },
+    "lights": [
+      {
+        "id": "vise-key",
+        "type": "area",
+        "enabled": true,
+        "position": [
+          0.8,
+          -1.1,
+          1.5
+        ],
+        "rotation": [
+          180.0,
+          0.0,
+          0.0
+        ],
+        "color": [
+          1.0,
+          0.95,
+          0.88
+        ],
+        "intensity": 12.0,
+        "size": [
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "environment": {
+      "type": "constant",
+      "color": [
+        0.5,
+        0.62,
+        0.8
+      ],
+      "strength": 0.5
+    },
+    "camera": {
+      "position": [
+        7,
+        -10,
+        5
+      ],
+      "target": [
+        0,
+        0,
+        1.5
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 52,
+      "near_clip": 0.02,
+      "far_clip": 1000,
+      "aperture_radius": 0,
+      "focus_distance": 10,
+      "exposure": 0,
+      "profile": "neutral",
+      "distortion": 0,
+      "chromatic_aberration": 0,
+      "grain": 0,
+      "shutter": 0
+    },
+    "render": {
+      "width": 960,
+      "height": 540,
+      "spp": 32,
+      "seed": 1,
+      "max_depth": 12,
+      "integrator": "path",
+      "denoise": false,
+      "batch_spp": 8,
+      "tile_size": 512
+    },
+    "timeline": {
+      "duration": 15,
+      "fps": 30,
+      "time": 0,
+      "tracks": []
+    },
+    "assets": [],
+    "references": [],
+    "selection": [],
+    "exports": {
+      "image_width": 3840,
+      "image_height": 2160,
+      "image_spp": 256,
+      "video_width": 3840,
+      "video_height": 2160,
+      "video_spp": 256,
+      "fps": 30,
+      "duration": 15,
+      "video_reconstruction": "r2",
+      "video_temporal_samples": 4,
+      "video_warmup_frames": 4
+    },
+    "annotations": [],
+    "workflow": {
+      "goal_id": "18db572f4ba710283f4c23a340304256",
+      "schema_version": 1,
+      "goal": {
+        "required_parts": [
+          "vise-base",
+          "vise-body",
+          "vise-fixed-jaw",
+          "vise-moving-jaw",
+          "vise-fixed-jaw-plate",
+          "vise-moving-jaw-plate",
+          "vise-guide-rail",
+          "vise-spindle",
+          "vise-collar",
+          "vise-handle",
+          "vise-handle-stop-left",
+          "vise-handle-stop-right",
+          "vise-mount-bolt-left-front",
+          "vise-mount-bolt-left-back",
+          "vise-mount-bolt-right-front",
+          "vise-mount-bolt-right-back",
+          "vise-fixed-jaw-plate-fastener-left",
+          "vise-fixed-jaw-plate-fastener-right",
+          "vise-moving-jaw-plate-fastener-left",
+          "vise-moving-jaw-plate-fastener-right"
+        ],
+        "observation_settings": {
+          "width": 384,
+          "height": 384,
+          "spp": 64,
+          "batch_spp": 16,
+          "denoise": true
+        },
+        "intent": "Create an editable Workshop bench vise from its declared structured parts; preserve intermediate edits, inspect the staged native geometry, retain the specified materials, and deliver independently verified GLB and portable project outputs after reviewing all required views.",
+        "required_operations": [
+          "verification.run",
+          "authoring.produce",
+          "production.inspect_project",
+          "authoring.inspect",
+          "workflow.observe",
+          "production.inspect_views",
+          "production.review_request",
+          "production.inspect_review",
+          "production.export_candidate",
+          "production.inspect_export",
+          "production.inspect_portable",
+          "workflow.check"
+        ],
+        "owner_required_operations": [],
+        "inferred_required_operations": [
+          "verification.run",
+          "authoring.produce",
+          "production.inspect_project",
+          "authoring.inspect",
+          "workflow.observe",
+          "production.inspect_views",
+          "production.review_request",
+          "production.inspect_review",
+          "production.export_candidate",
+          "production.inspect_export",
+          "production.inspect_portable",
+          "workflow.check"
+        ],
+        "verify_exported_artifacts": true,
+        "profile": "procedural_asset",
+        "verification_loop": {
+          "loop_id": "3414397f12d243a7acdb94b177a854e4",
+          "contract_hash": "6cd1ca96003705037ef840b17ad9f8a5559c28355acad2e513f6e3e44ab32284"
+        }
+      },
+      "criteria": [
+        {
+          "id": "source.structure",
+          "kind": "structure",
+          "required": true
+        },
+        {
+          "id": "source.dependencies",
+          "kind": "dependencies",
+          "required": true
+        },
+        {
+          "id": "source.geometry",
+          "kind": "geometry",
+          "required": true
+        },
+        {
+          "id": "goal.parts",
+          "kind": "parts",
+          "required": true,
+          "parts": [
+            "vise-base",
+            "vise-body",
+            "vise-fixed-jaw",
+            "vise-moving-jaw",
+            "vise-fixed-jaw-plate",
+            "vise-moving-jaw-plate",
+            "vise-guide-rail",
+            "vise-spindle",
+            "vise-collar",
+            "vise-handle",
+            "vise-handle-stop-left",
+            "vise-handle-stop-right",
+            "vise-mount-bolt-left-front",
+            "vise-mount-bolt-left-back",
+            "vise-mount-bolt-right-front",
+            "vise-mount-bolt-right-back",
+            "vise-fixed-jaw-plate-fastener-left",
+            "vise-fixed-jaw-plate-fastener-right",
+            "vise-moving-jaw-plate-fastener-left",
+            "vise-moving-jaw-plate-fastener-right"
+          ]
+        },
+        {
+          "id": "goal.views",
+          "kind": "views",
+          "required": true
+        }
+      ],
+      "cps": {
+        "activation": "inactive",
+        "host_mode": "INTERACTIVE_PULL_ONLY",
+        "semantic_judgment": "diagnostic_not_hard_oracle"
+      }
+    }
+  },
+  "implementation_hash": "419b2063a7bbe8f1946ba084ef658decff8b4b67aef781434ed099287a5994ef"
+}

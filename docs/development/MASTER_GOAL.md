@@ -4,7 +4,7 @@ Mã mục tiêu: IS-MASTER-2026-11-22-R1. Ngày xác nhận: 22/11/2026.
 
 ## Mục tiêu dài hạn
 
-Imaginery là một Studio để AI và người dùng nhận yêu cầu, tạo, quan sát, chỉnh sửa và hoàn thành tài sản 3D, đồ vật, căn phòng, thế giới, người và sinh vật, chuyển động, phim và sản phẩm tương tác trên cùng nguồn dự án. Chân dung từ ảnh là một bài kiểm trong phạm vi đó.
+Imaginery là một Studio dành cho AI trực tiếp vận hành để nhận yêu cầu, tạo, quan sát, chỉnh sửa và hoàn thành tài sản 3D, đồ vật, căn phòng, thế giới, người và sinh vật, chuyển động, phim và sản phẩm tương tác trên cùng nguồn dự án. Người dùng giao mục tiêu và phản hồi; AI có các công cụ để thực hiện toàn bộ quy trình. Mục tiêu sản phẩm là thay thế các công việc hiện cần Blender, Unity và Unreal, với chất lượng và năng lực được chứng minh qua đầu ra thực. Chân dung từ ảnh là một bài kiểm trong phạm vi đó.
 
 Một lượt làm phải giữ được cảnh và tiến trình: dựng đến checkpoint có nghĩa, xem đầu ra thật, nhận ra sai lệch, thử để xác định nguyên nhân, sửa phần liên quan, kiểm quan hệ không gian và tiếp tục từ phần đã sửa. Chỉnh sửa thủ công và phần không bị ảnh hưởng phải được giữ. Các thao tác lặp lại phải trở thành công cụ hoặc recipe dùng lại qua đường gọi thông thường của Studio.
 
@@ -25,5 +25,7 @@ Tài liệu và repo tham khảo hỗ trợ quyết định thiết kế. Chúng
 Đọc [chỉ mục triển khai](execution_index.json), [hợp đồng kế hoạch đã xác nhận](master_plan_contract.json) và bằng chứng của mốc đang xử lý. Kiểm HEAD thực tế trước khi sửa mã. Giữ các lượt thất bại và đánh dấu kết quả bị mất hiệu lực khi source, implementation hoặc consumer đổi.
 
 Mỗi mốc phải ghi mục tiêu đang xử lý, đầu vào, thay đổi, phép kiểm, file thật, phạm vi đạt và việc còn mở. Chỉ ghi hoàn thành khi nghĩa vụ tương ứng có bằng chứng. Không dùng số dòng mã, số test hoặc việc export được một file để thay cho chất lượng sản phẩm.
+
+Người dùng đã nhắc lại ngày 22/11/2026 rằng hoàn tất một đợt cập nhật không phải điểm dừng của mục tiêu tổng thể. Sau khi một phần đã qua kiểm, tiếp tục phần việc có đủ đầu vào và quyền thực hiện. Mốc báo cáo giữ tiến độ liên tục; nó không tự đổi yêu cầu hoàn thành thành một bài kiểm nhỏ hơn.
 
 Mốc hiện hành bắt đầu từ P1: cảnh phòng có cửa, bàn, ghế, đèn và rèm qua producer chung có checkpoint. Phạm vi triển khai và kết quả cụ thể nằm trong [tài liệu procedural authoring](../upgrade_v051/procedural_room_authoring.md).

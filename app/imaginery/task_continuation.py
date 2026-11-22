@@ -22,6 +22,9 @@ import uuid
 from .file_lock import exclusive_file_lock
 from .provenance import file_sha256
 from .store import atomic_json,digest
+from .authoring_requests import validate_edit_request, validate_step_request
+from .diagnosis_requests import validate_probe_request
+from .request_errors import RequestEnvelopeRejected
 
 PROTOCOL='imaginery.continuation/1'
 VIEW_SCHEMA='imaginery.task-view/1'
@@ -152,6 +155,8 @@ class TaskContinuation:
         planned={step['operation'] for step in steps if step.get('required',True)}
         verification=None
         authoring=None
+        authoring_ownership=None
+        production_owner_pending=False
         binding=task.get('verification_loop')
         if binding:
             from .verification_loop import summarize_for_host
@@ -162,12 +167,10 @@ class TaskContinuation:
                 raise ValueError('Continuation cannot transfer a verification task to another active goal')
             current_loop=self.service.call('verification.status',{'loop_id':binding['loop_id']})
             verification=summarize_for_host(current_loop)
-            pending=current_loop.get('pending') or {}
-            poll=pending.get('poll') or {}
-            if pending.get('spec',{}).get('operation')=='authoring.produce' and poll.get('operation')=='authoring.resume':
-                session_id=poll.get('args',{}).get('session_id')
-                if session_id:
-                    authoring=self.service.call('authoring.read',{'session_id':session_id})
+            from .production_ownership import authoring_owner
+            authoring,authoring_ownership=authoring_owner(self.service,current_loop)
+            production_owner_pending=any(current_loop.get('gates',{}).get(gate['id'],{}).get('status')!='accepted'
+                for gate in contract['gates'] if any(spec['operation']=='authoring.produce' for spec in gate['work']))
             planned.update(spec['operation'] for gate in contract['gates'] for spec in gate['work']+gate['checks'])
             planned.update(spec['operation'] for spec in contract['final_checks'])
             requirements.extend({'id':'verification:'+row['id'],'kind':'required_verification_predicate',
@@ -181,6 +184,8 @@ class TaskContinuation:
                  'required_remaining_steps':[step['id'] for step in steps if step.get('required',True) and task['items'][step['id']]['status']!='completed']}
         if verification is not None:capture['verification']=verification
         if authoring is not None:capture['authoring']=authoring
+        if authoring_ownership is not None:capture['authoring_ownership']=authoring_ownership
+        if binding:capture['production_owner_pending']=production_owner_pending
         diagnosis_ids=self._diagnosis_ids(task_id)
         if diagnosis_ids:capture['owned_diagnosis_ids']=diagnosis_ids
         identity=digest(capture);path=self.views/(identity+'.json')
@@ -378,6 +383,10 @@ class TaskContinuation:
             result.update(status='requires_reassessment',retained_status='completed')
         return result
 
+    def reconcile(self,request):
+        from .continuation_reconcile import reconcile_rejected_action
+        return reconcile_rejected_action(self,request)
+
     def _owned_action(self,action,task_id,capture):
         if not isinstance(action,dict) or set(action)-{'operation','arguments'}:
             raise ValueError('Continuation action must contain one operation and its arguments')
@@ -398,7 +407,13 @@ class TaskContinuation:
             if not session_id or arguments.get('session_id',session_id)!=session_id:
                 raise ValueError('Continuation cannot edit or review a foreign authoring session')
             arguments['session_id']=session_id
+            if operation=='authoring.edit':
+                validate_edit_request(arguments)
+            elif operation=='authoring.step':
+                validate_step_request(arguments)
         if operation in DIAGNOSIS_ACTIONS or operation=='verification.repair_from_diagnosis':
+            if operation=='diagnosis.probe':
+                validate_probe_request(arguments)
             if operation!='diagnosis.create' and arguments.get('diagnosis_id') not in self._diagnosis_ids(task_id):
                 raise ValueError('Continuation cannot act on a foreign diagnosis')
             owned=capture.get('authoring') or {}
@@ -441,6 +456,10 @@ class TaskContinuation:
             result=self.service.call(operation,arguments)
         if operation=='diagnosis.create':
             self._retain_diagnosis(task_id,result['id'])
+        if operation=='diagnosis.repair' and result.get('applied'):
+            from .production_ownership import resume_measured_repair
+            resumed=resume_measured_repair(self.service,capture['task'],capture.get('authoring_ownership'),arguments,result)
+            if resumed is not None:result={**result,'verification_resume':resumed}
         if operation in {'verification.repair','verification.repair_from_diagnosis'} and result.get('status')=='ready':
             # The loop owns causal repair. The outer task merely resumes the
             # same driver after that actual repair has been admitted.
@@ -530,10 +549,12 @@ class TaskContinuation:
                     context['owned_diagnosis_ids']=copy.deepcopy(capture.get('owned_diagnosis_ids',[]))
                     if capture.get('authoring'):
                         context['authoring']=copy.deepcopy(capture['authoring'])
+                        context['authoring_ownership']=copy.deepcopy(capture.get('authoring_ownership'))
                     context['previous_action_results']=copy.deepcopy(record['turns'][-1].get('execution_results',[])) if record['turns'] else []
                     contract=capture['task'].get('production_contract',{})
                     specs=[spec for gate in contract.get('gates',[]) for spec in gate.get('work',[])+gate.get('checks',[])]+contract.get('final_checks',[])
-                    if not capture.get('authoring') and any(spec.get('operation') in {'production.review_request','production.inspect_review'} for spec in specs):
+                    if ((not capture.get('authoring') and not capture.get('production_owner_pending')) or
+                            (capture.get('authoring') or {}).get('producer_complete')) and any(spec.get('operation') in {'production.review_request','production.inspect_review'} for spec in specs):
                         from .control_wiring import review_context
                         context['visual_review']=review_context(self.service,{'limit':8})
                 allowed=['task.run']+(sorted(VERIFICATION_ACTIONS|DIAGNOSIS_ACTIONS) if capture.get('verification') else [])
@@ -593,6 +614,25 @@ class TaskContinuation:
                         record['status']='requires_implementation';break
                 except InterruptedError as exc:
                     record.pop('active_worker',None);turn.update(status='owner_stopped',error=str(exc));record['status']='owner_stopped';break
+                except RequestEnvelopeRejected as exc:
+                    record.pop('active_worker',None)
+                    if record.get('active_action'):
+                        # Do not infer absence of effects from an exception
+                        # after dispatch. Keep its marker; a narrow recovery
+                        # route must independently establish the outcome.
+                        turn.update(status='failed',error=str(exc));record['status']='requires_reconciliation'
+                    else:
+                        rejected=exc.result()
+                        rejected_path=self.runs/run_id/identity/('rejection-'+str(len(results))+'.json')
+                        atomic_json(rejected_path,rejected)
+                        results.append({'operation':action['operation'],'result':rejected,'complete':True,
+                                        'rejection_receipt':{'path':str(rejected_path),'sha256':file_sha256(rejected_path)}})
+                        turn.update(status='rejected',error=str(exc),execution_results=results)
+                        record['status']='requires_inquiry'
+                        self._append_event(task_id,'rejected_continuation_request',{
+                            'run_id':run_id,'request_id':identity,'operation':action['operation'],
+                            'receipt_path':str(rejected_path),'receipt_sha256':file_sha256(rejected_path)})
+                    break
                 except Exception as exc:
                     record.pop('active_worker',None);turn.update(status='failed',error=str(exc))
                     record['status']='budget_exhausted' if remaining_seconds()<=0 else 'failed';break

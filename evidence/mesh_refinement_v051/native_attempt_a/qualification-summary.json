@@ -1,0 +1,208 @@
+{
+  "schema": "imaginery.local-refinement-qualification-summary.v051",
+  "passed": true,
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "implementation_hash": "89f1515b72c2f9c0fb06ac792cf2ebf5a06d992f0c69e2fcf2aa328a3a3c54a9",
+  "original_goal_accepted": false,
+  "final_product_acceptance": false,
+  "producer_complete": true,
+  "session_status": "needs_review",
+  "source_revision": 12,
+  "checkpoint_id": "c043143d09124893a53e6d801a6b3ce2",
+  "checks": {
+    "same_surface_native_comparison": true,
+    "owned_sculpt_visible_change_threshold": true,
+    "transferred_manual_deltas": true,
+    "fresh_process_source_reopened": true,
+    "independent_consumers": true,
+    "relocated_nested_witnesses": true,
+    "additional_profile_source_unchanged": true,
+    "implementation_unchanged": true,
+    "original_script_unchanged": true
+  },
+  "scope": "Owned local triangle refinement, sequential correspondence, manual vertex/UV delta transfer, native observations, fresh-process source reopening and every static export part.",
+  "source": {
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/final-source.json",
+    "bytes": 26689,
+    "sha256": "c6c991829d9507341df951dc63e50fb7b721b34455cf0dde80e60e5e7829cd85"
+  },
+  "split_raw_radiance": {
+    "mean_absolute_error": 1.0069734456425785e-09,
+    "maximum_absolute_error": 3.5762786865234375e-07,
+    "changed_pixels_over_threshold": 0,
+    "passed": true
+  },
+  "sculpt_raw_radiance": {
+    "mean_absolute_error": 0.0019538402797322453,
+    "maximum_absolute_error": 0.15441536903381348,
+    "changed_pixels_over_threshold": 7693,
+    "passed": true
+  },
+  "profile_geometry": {
+    "coordinate_space": "entity_local_m_and_world_m",
+    "entity_position_m": [
+      0.0,
+      0.0,
+      0.03
+    ],
+    "entity_rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "entity_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "unedited_top_edge_vertex_indices": [
+      2,
+      3,
+      6,
+      7,
+      10,
+      11,
+      14,
+      15,
+      20,
+      21,
+      22,
+      23
+    ],
+    "all_original_vertex_positions_equal_current_producer_baseline": true,
+    "unedited_top_edge_local_z_m": 0.03999999910593033,
+    "unedited_top_edge_world_z_m": 0.06999999910593033,
+    "peak_vertex_index": 24,
+    "peak_local_z_m": 0.09999999403953552,
+    "peak_world_z_m": 0.12999999403953552,
+    "peak_above_unedited_edge_m": 0.059999994933605194,
+    "inserted_vertices": [
+      {
+        "index": 24,
+        "local_position_m": [
+          0.17499999701976776,
+          -0.11000000685453415,
+          0.09999999403953552
+        ],
+        "world_position_m": [
+          0.17499999701976776,
+          -0.11000000685453415,
+          0.12999999403953552
+        ],
+        "height_above_unedited_top_edge_m": 0.059999994933605194
+      },
+      {
+        "index": 25,
+        "local_position_m": [
+          0.40833330154418945,
+          -0.03666666895151138,
+          0.08499999344348907
+        ],
+        "world_position_m": [
+          0.40833330154418945,
+          -0.03666666895151138,
+          0.11499999344348907
+        ],
+        "height_above_unedited_top_edge_m": 0.044999994337558746
+      }
+    ]
+  },
+  "regeneration": {
+    "passed": true,
+    "checks": {
+      "positions_equal_transferred_delta": true,
+      "uv_equal_transferred_delta": true,
+      "refined_topology_retained": true,
+      "unrelated_stop_unchanged": true,
+      "nested_correspondence_valid": true
+    }
+  },
+  "consumer_counts": {
+    "source_parts": 4,
+    "glb_mesh_nodes": 4,
+    "raw_primitives": 4,
+    "trimesh_instances": 4,
+    "source_vertices": 176,
+    "source_triangles": 136,
+    "compared_trimesh_instances": 4
+  },
+  "maximum_export_world_position_error_m": 2.8481982190071186e-08,
+  "maximum_raw_glb_uv_error": 0.0,
+  "maximum_independent_trimesh_uv_error": 2.9802322387695312e-08,
+  "export_artifact": {
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/candidates/refined-asset-4bcd07b9bcab.glb",
+    "bytes": 12800,
+    "sha256": "eaa0ec123aae0605dcfbdc34c6628e6b7551463c6f20fbe37a4ac597fff94128"
+  },
+  "portable_artifact": {
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/candidates/refined-asset.imaginery-6a66091b0358.zip",
+    "bytes": 59102,
+    "sha256": "f301cb2993b371cf7390b8cc1ab5afbfb94ee66ab5c673796c19e500bd91044f"
+  },
+  "portable_summary": {
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/independent-consumers-attempt-b/consumer-summary.json",
+    "bytes": 3909,
+    "sha256": "71c15bd702f53a2cab2b9bfac8a5f82eb907311f094cf510fef5b9ce94b36302"
+  },
+  "relocated_correspondence": {
+    "passed": true,
+    "project": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/independent-consumers-attempt-b/relocated-project",
+    "history_depth": 2,
+    "witnesses": [
+      {
+        "immutable": true,
+        "path": "geometry/authoring/topology/refinement-7a52a2ba79c6a1662177f56cc04694217928effe29b48d922ba0e8074887f3ef.json",
+        "sha256": "7a52a2ba79c6a1662177f56cc04694217928effe29b48d922ba0e8074887f3ef"
+      },
+      {
+        "path": "geometry/authoring/topology/refinement-7b72ce78325ce351bc315872e82767e946a80557da12def0ed1c47f86c747c56.json",
+        "sha256": "7b72ce78325ce351bc315872e82767e946a80557da12def0ed1c47f86c747c56",
+        "immutable": true
+      }
+    ],
+    "mesh_sha256": "8d7e5965e70fa427a5a3dcb6f4b1f4bdab2765719e2a6c56eea62f500f580def",
+    "implementation_hash": "89f1515b72c2f9c0fb06ac792cf2ebf5a06d992f0c69e2fcf2aa328a3a3c54a9"
+  },
+  "retained_consumer_invocation_failure": {
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/independent-consumers/consumer-summary.json",
+    "reason": "The first command used requested export names instead of actual candidate paths returned by export receipts. It failed before reading GLB. A separately named consumer attempt consumed the returned paths.",
+    "app_changed": false
+  },
+  "visual_reviews": {
+    "scope": "Actual retained native images were inspected by mesh_diagnosis_host; fixed high view has a subtle interior relief and unchanged outer silhouette. Additional low oblique view exposes the raised top ridge and support. This is mechanism review only.",
+    "files": [
+      "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/review-blockout.json",
+      "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/review-regenerate-blockout.json",
+      "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/review-regenerate-detail.json",
+      "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/review-regenerate-structure.json",
+      "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/review-structure.json",
+      "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/profile-review.json"
+    ]
+  },
+  "scripts": [
+    {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/scripts/consume_asset_exports_v051.py",
+      "bytes": 44208,
+      "sha256": "3ba74539e28f29567d85e7a8946c72f68599e66ed11210ed6ff9e227e4ba350b"
+    },
+    {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/scripts/observe_mesh_refinement_profile_v051.py",
+      "bytes": 5400,
+      "sha256": "a588fef36d91740e2bfff7453d47137b053e4519494ef52aa83cd7115a426da7"
+    },
+    {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/scripts/qualify_mesh_refinement_v051.py",
+      "bytes": 17052,
+      "sha256": "af2fc0debb85a92813d843b9a28198d81eaf4f680b92035465ea0fab522c2dc5"
+    }
+  ],
+  "evidence_paths": {
+    "contract": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/contract.json",
+    "before": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/before.png",
+    "split": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/split.png",
+    "sculpt": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/sculpt.png",
+    "lower_oblique": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/profile-relief.png",
+    "reopened": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/reopened-final.png",
+    "portable": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_a/independent-consumers-attempt-b/portable-native.png"
+  }
+}

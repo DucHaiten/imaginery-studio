@@ -112,11 +112,11 @@ def procedural_contract(store, intent, producer, *, record_process=False, visual
     visual-review/export mechanisms. Completion of the recipe is only one gate.
     """
     from .production_review import _folder
-    from .room_authoring import build_plan
+    from .procedural_progress import prepare_plan, recipe_implementation_paths
     from .workflow import visual_requirements as validate_visual_requirements
     if producer.get('producer') != 'procedural' or not isinstance(producer.get('producer_args'), dict):
         raise ValueError('Procedural task needs registered producer_args')
-    build_plan(copy.deepcopy(producer['producer_args']), store.snapshot())
+    prepare_plan(copy.deepcopy(producer['producer_args']), store.snapshot())
     review_index = str(_folder(store) / 'index.json')
     rows = [
         ('editable_structure', 'Create the requested registered recipe as editable source geometry with retained manual changes.'),
@@ -150,7 +150,8 @@ def procedural_contract(store, intent, producer, *, record_process=False, visual
     visual = check('visual.actual', 'production.inspect_review', ['visual_appearance']+visual_ids, dependencies=[review_index])
     bodies = [str(Path(__file__).with_name(name)) for name in (
         'authoring_production.py', 'authoring_session.py', 'authoring_geometry.py',
-        'authoring_relations.py', 'authoring_sweep.py', 'procedural_progress.py', 'room_authoring.py')]
+        'authoring_relations.py', 'authoring_sweep.py')]
+    bodies = list(dict.fromkeys(bodies + recipe_implementation_paths(producer['producer_args']['recipe'])))
     gates = [
         {'id': 'build', 'requirement_ids': ['editable_structure', 'spatial_relations', 'material_channels'],
          'depends_on': [], 'reads': [], 'effects': ['entities', 'materials', 'camera', 'lights', 'assets'],

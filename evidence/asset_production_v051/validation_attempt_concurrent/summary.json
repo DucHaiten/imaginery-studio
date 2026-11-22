@@ -1,0 +1,24 @@
+{
+  "schema": "imaginery.concurrent-validation-attempt.v051",
+  "status": "inconclusive_application_changed_during_run",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "tests/test_authoring_task_v051.py",
+    "tests/test_diagnosis_routes_v051.py",
+    "tests/test_task_production_repair_v051.py"
+  ],
+  "observed_counts": {
+    "passed": 13,
+    "failed": 1
+  },
+  "elapsed_seconds": 61.22,
+  "failed_case": "test_native_trial_maps_one_declared_source_field_then_rechecks_original_contract[light.update-key-intensity-20-40]",
+  "verified_failure_kind": "stale_evidence",
+  "verified_finding": "implementation_changed",
+  "retained_loop_id": "e9c3d2b812ea4a61811de684317b5155",
+  "remaining_obligation": "Run the same suites again after the coordinated application freeze; this attempt does not validate the changed final implementation."
+}

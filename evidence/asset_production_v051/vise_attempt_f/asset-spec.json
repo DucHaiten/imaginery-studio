@@ -1,0 +1,718 @@
+{
+  "recipe": "asset",
+  "prefix": "vise",
+  "name": "Workshop bench vise",
+  "stages": [
+    "blockout",
+    "structure",
+    "detail"
+  ],
+  "materials": {
+    "paint": {
+      "name": "Teal cast paint",
+      "base_color": [
+        0.055,
+        0.24,
+        0.26
+      ],
+      "roughness": 0.34,
+      "metallic": 0.32,
+      "clearcoat": 0.18
+    },
+    "steel": {
+      "name": "Machined steel",
+      "base_color": [
+        0.48,
+        0.53,
+        0.56
+      ],
+      "roughness": 0.25,
+      "metallic": 0.88
+    },
+    "dark-steel": {
+      "name": "Dark fasteners",
+      "base_color": [
+        0.075,
+        0.085,
+        0.095
+      ],
+      "roughness": 0.36,
+      "metallic": 0.78
+    }
+  },
+  "parts": [
+    {
+      "id": "base",
+      "stage": "blockout",
+      "shape": {
+        "kind": "rounded_box",
+        "size_m": [
+          0.42,
+          0.4,
+          0.05
+        ],
+        "radius_m": 0.012,
+        "segments": 3
+      },
+      "material": "paint",
+      "position_m": [
+        0,
+        0,
+        0.025
+      ]
+    },
+    {
+      "id": "body",
+      "stage": "blockout",
+      "shape": {
+        "kind": "rounded_box",
+        "size_m": [
+          0.26,
+          0.3,
+          0.14
+        ],
+        "radius_m": 0.015,
+        "segments": 3
+      },
+      "material": "paint",
+      "position_m": [
+        0,
+        0,
+        0.12
+      ]
+    },
+    {
+      "id": "fixed-jaw",
+      "stage": "blockout",
+      "shape": {
+        "kind": "rounded_box",
+        "size_m": [
+          0.3,
+          0.09,
+          0.16
+        ],
+        "radius_m": 0.009,
+        "segments": 3
+      },
+      "material": "paint",
+      "position_m": [
+        0,
+        0.12,
+        0.22
+      ]
+    },
+    {
+      "id": "moving-jaw",
+      "stage": "blockout",
+      "shape": {
+        "kind": "rounded_box",
+        "size_m": [
+          0.3,
+          0.085,
+          0.14
+        ],
+        "radius_m": 0.008,
+        "segments": 3
+      },
+      "material": "paint",
+      "position_m": [
+        0,
+        -0.13,
+        0.23
+      ]
+    },
+    {
+      "id": "fixed-jaw-plate",
+      "stage": "structure",
+      "shape": {
+        "kind": "box",
+        "size_m": [
+          0.3,
+          0.012,
+          0.055
+        ]
+      },
+      "material": "steel",
+      "attach": {
+        "part": "fixed-jaw",
+        "anchor": [
+          0,
+          -1,
+          0.65
+        ],
+        "self_anchor": [
+          0,
+          1,
+          0
+        ],
+        "offset_m": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "moving-jaw-plate",
+      "stage": "structure",
+      "shape": {
+        "kind": "box",
+        "size_m": [
+          0.3,
+          0.012,
+          0.055
+        ]
+      },
+      "material": "steel",
+      "attach": {
+        "part": "moving-jaw",
+        "anchor": [
+          0,
+          1,
+          0.6
+        ],
+        "self_anchor": [
+          0,
+          -1,
+          0
+        ],
+        "offset_m": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "guide-rail",
+      "stage": "structure",
+      "shape": {
+        "kind": "rounded_box",
+        "size_m": [
+          0.12,
+          0.44,
+          0.05
+        ],
+        "radius_m": 0.004,
+        "segments": 3
+      },
+      "material": "steel",
+      "attach": {
+        "part": "body",
+        "anchor": [
+          0,
+          0,
+          -0.2
+        ],
+        "self_anchor": [
+          0,
+          0,
+          0
+        ],
+        "offset_m": [
+          0,
+          -0.04,
+          0
+        ]
+      }
+    },
+    {
+      "id": "spindle",
+      "stage": "structure",
+      "shape": {
+        "kind": "cylinder",
+        "radius_m": 0.021,
+        "length_m": 0.32,
+        "segments": 64
+      },
+      "material": "steel",
+      "rotation_deg": [
+        90,
+        0,
+        0
+      ],
+      "attach": {
+        "part": "body",
+        "anchor": [
+          0,
+          -1,
+          -0.25
+        ],
+        "self_anchor": [
+          0,
+          0,
+          0
+        ],
+        "offset_m": [
+          0,
+          -0.09,
+          0
+        ]
+      }
+    },
+    {
+      "id": "collar",
+      "stage": "structure",
+      "shape": {
+        "kind": "lathe",
+        "closed_profile": true,
+        "profile_m": [
+          [
+            0.022,
+            -0.025
+          ],
+          [
+            0.039,
+            -0.025
+          ],
+          [
+            0.047,
+            -0.017
+          ],
+          [
+            0.047,
+            0.017
+          ],
+          [
+            0.039,
+            0.025
+          ],
+          [
+            0.022,
+            0.025
+          ]
+        ],
+        "segments": 64
+      },
+      "material": "steel",
+      "rotation_deg": [
+        90,
+        0,
+        0
+      ],
+      "attach": {
+        "part": "body",
+        "anchor": [
+          0,
+          -1,
+          -0.25
+        ],
+        "self_anchor": [
+          0,
+          0,
+          0
+        ],
+        "offset_m": [
+          0,
+          -0.24,
+          0
+        ]
+      }
+    },
+    {
+      "id": "handle",
+      "stage": "structure",
+      "shape": {
+        "kind": "cylinder",
+        "radius_m": 0.008,
+        "length_m": 0.32,
+        "segments": 32
+      },
+      "material": "steel",
+      "rotation_deg": [
+        0,
+        90,
+        0
+      ],
+      "attach": {
+        "part": "body",
+        "anchor": [
+          0,
+          -1,
+          -0.25
+        ],
+        "self_anchor": [
+          0,
+          0,
+          0
+        ],
+        "offset_m": [
+          0,
+          -0.24,
+          0
+        ]
+      }
+    },
+    {
+      "id": "handle-stop-left",
+      "stage": "detail",
+      "shape": {
+        "kind": "sphere",
+        "radius_m": 0.016,
+        "segments": 32,
+        "rings": 16
+      },
+      "material": "steel",
+      "attach": {
+        "part": "handle",
+        "anchor": [
+          0,
+          0,
+          -1
+        ],
+        "self_anchor": [
+          0,
+          0,
+          0
+        ],
+        "offset_m": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "handle-stop-right",
+      "stage": "detail",
+      "shape": {
+        "kind": "sphere",
+        "radius_m": 0.016,
+        "segments": 32,
+        "rings": 16
+      },
+      "material": "steel",
+      "attach": {
+        "part": "handle",
+        "anchor": [
+          0,
+          0,
+          1
+        ],
+        "self_anchor": [
+          0,
+          0,
+          0
+        ],
+        "offset_m": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "mount-bolt-left-front",
+      "stage": "detail",
+      "shape": {
+        "kind": "cylinder",
+        "radius_m": 0.018,
+        "length_m": 0.012,
+        "segments": 8
+      },
+      "material": "dark-steel",
+      "attach": {
+        "part": "base",
+        "anchor": [
+          -0.82,
+          -0.72,
+          1
+        ],
+        "self_anchor": [
+          0,
+          0,
+          -1
+        ],
+        "offset_m": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "mount-bolt-left-back",
+      "stage": "detail",
+      "shape": {
+        "kind": "cylinder",
+        "radius_m": 0.018,
+        "length_m": 0.012,
+        "segments": 8
+      },
+      "material": "dark-steel",
+      "attach": {
+        "part": "base",
+        "anchor": [
+          -0.82,
+          0.72,
+          1
+        ],
+        "self_anchor": [
+          0,
+          0,
+          -1
+        ],
+        "offset_m": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "mount-bolt-right-front",
+      "stage": "detail",
+      "shape": {
+        "kind": "cylinder",
+        "radius_m": 0.018,
+        "length_m": 0.012,
+        "segments": 8
+      },
+      "material": "dark-steel",
+      "attach": {
+        "part": "base",
+        "anchor": [
+          0.82,
+          -0.72,
+          1
+        ],
+        "self_anchor": [
+          0,
+          0,
+          -1
+        ],
+        "offset_m": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "mount-bolt-right-back",
+      "stage": "detail",
+      "shape": {
+        "kind": "cylinder",
+        "radius_m": 0.018,
+        "length_m": 0.012,
+        "segments": 8
+      },
+      "material": "dark-steel",
+      "attach": {
+        "part": "base",
+        "anchor": [
+          0.82,
+          0.72,
+          1
+        ],
+        "self_anchor": [
+          0,
+          0,
+          -1
+        ],
+        "offset_m": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "fixed-jaw-plate-fastener-left",
+      "stage": "detail",
+      "shape": {
+        "kind": "cylinder",
+        "radius_m": 0.006,
+        "length_m": 0.004,
+        "segments": 8
+      },
+      "material": "dark-steel",
+      "rotation_deg": [
+        90,
+        0,
+        0
+      ],
+      "attach": {
+        "part": "fixed-jaw-plate",
+        "anchor": [
+          -0.72,
+          -1,
+          0
+        ],
+        "self_anchor": [
+          0,
+          0,
+          -1
+        ],
+        "offset_m": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "fixed-jaw-plate-fastener-right",
+      "stage": "detail",
+      "shape": {
+        "kind": "cylinder",
+        "radius_m": 0.006,
+        "length_m": 0.004,
+        "segments": 8
+      },
+      "material": "dark-steel",
+      "rotation_deg": [
+        90,
+        0,
+        0
+      ],
+      "attach": {
+        "part": "fixed-jaw-plate",
+        "anchor": [
+          0.72,
+          -1,
+          0
+        ],
+        "self_anchor": [
+          0,
+          0,
+          -1
+        ],
+        "offset_m": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "moving-jaw-plate-fastener-left",
+      "stage": "detail",
+      "shape": {
+        "kind": "cylinder",
+        "radius_m": 0.006,
+        "length_m": 0.004,
+        "segments": 8
+      },
+      "material": "dark-steel",
+      "rotation_deg": [
+        -90,
+        0,
+        0
+      ],
+      "attach": {
+        "part": "moving-jaw-plate",
+        "anchor": [
+          -0.72,
+          1,
+          0
+        ],
+        "self_anchor": [
+          0,
+          0,
+          -1
+        ],
+        "offset_m": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "moving-jaw-plate-fastener-right",
+      "stage": "detail",
+      "shape": {
+        "kind": "cylinder",
+        "radius_m": 0.006,
+        "length_m": 0.004,
+        "segments": 8
+      },
+      "material": "dark-steel",
+      "rotation_deg": [
+        -90,
+        0,
+        0
+      ],
+      "attach": {
+        "part": "moving-jaw-plate",
+        "anchor": [
+          0.72,
+          1,
+          0
+        ],
+        "self_anchor": [
+          0,
+          0,
+          -1
+        ],
+        "offset_m": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "lights": [
+    {
+      "id": "key",
+      "type": "area",
+      "position_m": [
+        0.8,
+        -1.1,
+        1.5
+      ],
+      "rotation_deg": [
+        180,
+        0,
+        0
+      ],
+      "size_m": [
+        1.0,
+        1.0
+      ],
+      "color": [
+        1,
+        0.95,
+        0.88
+      ],
+      "intensity": 12
+    }
+  ],
+  "spatial_relations": [
+    {
+      "id": "vise-jaw-opening",
+      "kind": "clearance",
+      "a": {
+        "entity_id": "vise-fixed-jaw-plate"
+      },
+      "b": {
+        "entity_id": "vise-moving-jaw-plate"
+      },
+      "min_m": 0.12
+    },
+    {
+      "id": "vise-fixed-plate-contact",
+      "kind": "surface_gap",
+      "a": {
+        "entity_id": "vise-fixed-jaw-plate"
+      },
+      "b": {
+        "entity_id": "vise-fixed-jaw"
+      },
+      "max_m": 0.001
+    },
+    {
+      "id": "vise-moving-plate-contact",
+      "kind": "surface_gap",
+      "a": {
+        "entity_id": "vise-moving-jaw-plate"
+      },
+      "b": {
+        "entity_id": "vise-moving-jaw"
+      },
+      "max_m": 0.001
+    }
+  ]
+}

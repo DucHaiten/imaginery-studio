@@ -8,7 +8,7 @@ TOOLS={
  'authoring.create':'Create an owned editable production session with retained stage checkpoints',
  'authoring.read':'Read the current editable checkpoint, native observation handles and bounded geometry pages',
  'authoring.inspect':'Measure producer completion, current source identity and declared spatial relations without accepting final visual quality',
- 'authoring.edit':'Apply a revision-bound local geometry or source edit while retaining protected scene fields',
+ 'authoring.edit':'Apply a revision-bound mesh, UV or source edit while retaining protected scene fields',
  'authoring.step':'Edit the same scene, check retained spatial relations, and return its native image for host review',
  'authoring.observe':'Render and retain a native image of the current intermediate scene for host inspection',
  'authoring.read_image':'Read exact bounded image bytes from an owned intermediate observation',
@@ -77,6 +77,7 @@ TOOLS={
  'task.configure_host':'Bind and probe an explicitly configured local continuation process with declared dependencies and resource limits',
  'task.continue':'Continue the original task through an actual configured process within its persistent granted budget',
  'task.continuation_status':'Read retained continuation receipts and reassess their current task basis',
+ 'task.reconcile_continuation':'Acknowledge an exactly evidenced precommit authoring rejection without replaying the submitted action',
  'proof.assess':'Recheck exact immutable execution occurrences and their consumed support against current requirements',
  'proof.revoke':'Revoke an identified execution occurrence and report the exact transitive consumed-support closure',
  'diagnosis.create':'Bind exact retained source, ambiguous contributors and the complete original observation contract',
@@ -285,12 +286,13 @@ def dispatch(service,name,args):
         return gates()
     if name.startswith(('capability.','factory.','task.')):
         from .capabilities import CapabilityRegistry,ToolFactory,TaskDriver
-        if name in {'task.view','task.view_record','task.events','task.configure_host','task.continue','task.continuation_status'}:
+        if name in {'task.view','task.view_record','task.events','task.configure_host','task.continue','task.continuation_status','task.reconcile_continuation'}:
             from .task_continuation import TaskContinuation
             continuation=TaskContinuation(service)
             return {'task.view':continuation.view,'task.view_record':continuation.view_record,
                     'task.events':continuation.events,'task.configure_host':continuation.configure,
-                    'task.continue':continuation.run,'task.continuation_status':continuation.status}[name](args)
+                    'task.continue':continuation.run,'task.continuation_status':continuation.status,
+                    'task.reconcile_continuation':continuation.reconcile}[name](args)
         if name in {'capability.plan','capability.revalidate','task.discover','task.assess_goal'}:
             from .capability_planner import CapabilityPlanner,GoalPlanner
             if name=='capability.plan':return CapabilityPlanner(store).plan(args)

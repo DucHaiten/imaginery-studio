@@ -1,0 +1,195 @@
+{
+  "schema": "imaginery.owned-vise-repair-proof.v051",
+  "checks": {
+    "revision_advanced_once": true,
+    "entities_exact": true,
+    "materials_exact": true,
+    "camera_exact": true,
+    "timeline_exact": true,
+    "source_changes_only_light_position_and_revision": true,
+    "entire_original_observation_contract_passed": true,
+    "owned_session_retained": true,
+    "original_contract_retained": true
+  },
+  "all_checks_pass": true,
+  "changed_source_fields": [
+    "/lights/0/position/0",
+    "/lights/0/position/1",
+    "/revision"
+  ],
+  "before_revision": 7,
+  "after_revision": 8,
+  "positive_trial_id": "f0285a33bafd49ea80c09e3abc30a3e5",
+  "applied_repair_id": "f2617013da194103bb0edeba3d851ceb",
+  "actual_remeasurement_receipt": {
+    "input_hash": "18892ee3307331ab12eef75abc4b1f3b577f62f73d1af2f0054c072749b32b7d",
+    "output_hash": "29c4c2fbe4a2d3d26d0a505e853155e0f792445ceb8e6d86ff5fa4325c3a75f5",
+    "body_hash": "2a10d84367a2a310cb5aff1ab57aef4f4fef20748204c7128786ac7107cae759",
+    "elapsed_seconds": 3.3057229820042267,
+    "process_exit_code": 0,
+    "run_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/recipes/factory/runs/3304aadd7dcf4e1f8a575776136a868a",
+    "resource_admission": {
+      "owner_pid": 2,
+      "owner_identity": "linux:2:4394250",
+      "resources": {
+        "cpu": 2,
+        "ram_bytes": 1500000000,
+        "vram_bytes": 0
+      },
+      "label": "factory:diagnosis_render_worker",
+      "state": "active",
+      "admitted_at": 1795364888.457933,
+      "wait_seconds": 0.0004854750004597008,
+      "sequence": 44,
+      "lineage_id": "8bfd456ef55f4819904c61df83f92faa",
+      "lineage_age_sequence": 43,
+      "lineage_root": "8bfd456ef55f4819904c61df83f92faa"
+    },
+    "worker_admission": {
+      "lease_id": "f2f64a48e9be475a89e210871f02af66",
+      "owner_pid": 2,
+      "worker_pid": 23,
+      "worker_identity": "linux:23:4394562",
+      "owner_identity": "linux:2:4394250",
+      "loaded_body_sha256": "2a10d84367a2a310cb5aff1ab57aef4f4fef20748204c7128786ac7107cae759",
+      "bound_before_body_import": true
+    },
+    "peak_worker_rss_bytes": 196644864
+  },
+  "verification_resume": {
+    "schema": "imaginery.verification-host-summary/1",
+    "loop_id": "3414397f12d243a7acdb94b177a854e4",
+    "status": "ready",
+    "accepted": false,
+    "contract_hash": "6cd1ca96003705037ef840b17ad9f8a5559c28355acad2e513f6e3e44ab32284",
+    "source_goal_ref": "task:original-owner-text",
+    "current_gate": "build",
+    "gate_count": 5,
+    "accepted_gate_count": 0,
+    "remaining_gate_count": 5,
+    "remaining_gate_ids": [
+      "build",
+      "observe",
+      "visual_review",
+      "model",
+      "portable"
+    ],
+    "omitted_remaining_gate_count": 0,
+    "blocker_count": 2,
+    "blockers": [
+      {
+        "failure_id": "8f2762aaa2ff4df18e28a7b8526194f9",
+        "kind": "check_failed",
+        "gate_id": "visual_review",
+        "cause_scope": "observed_local_failure_boundary",
+        "repair_gate_ids": [
+          "visual_review"
+        ],
+        "repair_gate_count": 1,
+        "omitted_repair_gate_count": 0,
+        "earliest_unresolved_gate": "visual_review",
+        "requires_repair": false,
+        "findings": [
+          {
+            "kind": "checker_findings",
+            "field": "blockers",
+            "observed": {
+              "items": [
+                {
+                  "kind": "missing_visual_reviewers",
+                  "required": 2,
+                  "observed": 0
+                }
+              ],
+              "total_count": 1,
+              "omitted_count": 0
+            }
+          },
+          {
+            "kind": "assertion_failed",
+            "assertion": {
+              "path": "blocker_count",
+              "predicate": "equals",
+              "expected": 0,
+              "observed": 1,
+              "passed": false,
+              "error": null
+            }
+          }
+        ],
+        "finding_count": 2,
+        "omitted_finding_count": 0,
+        "trace": {
+          "history_event_count": 42,
+          "history_head_hash": "e157867b337fcb2257a24cd3f6053be8118da83d145c3da6b1dabc239e897cb8",
+          "candidate_cause_gate_count": 3
+        },
+        "actual_result_handle": {
+          "loop_id": "3414397f12d243a7acdb94b177a854e4",
+          "receipt_id": "d7e5503e726b416aa59c247a44e20a97",
+          "receipt_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/verification_loops/3414397f12d243a7acdb94b177a854e4/receipts/d7e5503e726b416aa59c247a44e20a97.json",
+          "receipt_hash": "0471d4fca600d32da9499bdafc02c9a61e8b289ff4489e86e07f416932dbc4f4",
+          "selector": "blockers"
+        },
+        "actual_checker_blockers": [
+          {
+            "kind": "missing_visual_reviewers",
+            "required": 2,
+            "observed": 0
+          }
+        ],
+        "actual_checker_blocker_count": 1,
+        "omitted_checker_blocker_count": 0
+      },
+      {
+        "failure_id": "aceaa644d30b4aba83e876622ad1a1bb",
+        "kind": "stale_evidence",
+        "gate_id": "build",
+        "cause_scope": "observed_local_failure_boundary",
+        "repair_gate_ids": [
+          "build"
+        ],
+        "repair_gate_count": 1,
+        "omitted_repair_gate_count": 0,
+        "earliest_unresolved_gate": "build",
+        "requires_repair": false,
+        "findings": [
+          {
+            "kind": "scene_read_changed",
+            "selector": "$source"
+          },
+          {
+            "kind": "scene_read_changed",
+            "selector": "$source"
+          },
+          {
+            "kind": "scene_read_changed",
+            "selector": "$source"
+          },
+          {
+            "kind": "scene_read_changed",
+            "selector": "$source"
+          }
+        ],
+        "finding_count": 4,
+        "omitted_finding_count": 0,
+        "trace": {
+          "history_event_count": 43,
+          "history_head_hash": "25abe5a3a654061d38bf564e44efa1f4e5d201455af37d83745f8d150d00d935",
+          "candidate_cause_gate_count": 1
+        }
+      }
+    ],
+    "omitted_failure_count": 0,
+    "context_error": null,
+    "history": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/verification_loops/3414397f12d243a7acdb94b177a854e4",
+      "head_sequence": 45,
+      "head_hash": "1728c3a8f6415c1ce06fcc9cd4ec8665411f5a10a5aa7507fb47f2aa0a0a79fb"
+    },
+    "full_history_retained": true,
+    "scope": "Bounded control projection; exact contract, results and attempts remain in owned history",
+    "summary_bytes": 3078
+  },
+  "manual_base_mesh_sha256": "9cad850f7e2202e0fadce105bcd446bf214a805285d0c0c800fa82bf7a3ff997"
+}

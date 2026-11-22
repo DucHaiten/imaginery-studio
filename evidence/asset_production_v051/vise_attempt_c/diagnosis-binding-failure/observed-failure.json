@@ -1,0 +1,163 @@
+{
+  "status": "failed_before_diagnostic_baseline",
+  "task_id": "56c76e32035c4792818543c1399e7904",
+  "run_id": "12c76aa0accd4f8b9994add9bba7dfe5",
+  "request_id": "69561e235c2d4660b8e6109c5aaa217a",
+  "source_revision": 7,
+  "error": "Diagnosis authoring source differs from the retained checkpoint",
+  "source_bytes_unchanged": true,
+  "active_action_retained": true,
+  "submitted_reviewers": [
+    "AI host /root independent image review"
+  ],
+  "second_review_retained_but_not_submitted": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/requests/agent-initial-final-review.json",
+  "source_difference_keys": [
+    "camera"
+  ],
+  "live_authored_camera": {
+    "position": [
+      0.85,
+      -1.1,
+      0.72
+    ],
+    "target": [
+      0,
+      -0.04,
+      0.15
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 36,
+    "near_clip": 0.002,
+    "far_clip": 1000,
+    "aperture_radius": 0,
+    "focus_distance": 1.4,
+    "exposure": 0,
+    "profile": "neutral",
+    "distortion": 0,
+    "chromatic_aberration": 0,
+    "grain": 0,
+    "shutter": 0
+  },
+  "requested_view_camera": {
+    "position": [
+      0.012500002980232239,
+      -0.16708881628940864,
+      -1.0417762922978133
+    ],
+    "target": [
+      0.012500002980232239,
+      -0.10750000167638063,
+      0.1499999999627471
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 45,
+    "near_clip": 0.002,
+    "far_clip": 1000,
+    "aperture_radius": 0,
+    "focus_distance": 1.4,
+    "exposure": 0,
+    "profile": "neutral",
+    "distortion": 0,
+    "chromatic_aberration": 0,
+    "grain": 0,
+    "shutter": 0
+  },
+  "recorded_view_override": {
+    "position": [
+      0.012500002980232239,
+      -0.16708881628940864,
+      -1.0417762922978133
+    ],
+    "target": [
+      0.012500002980232239,
+      -0.10750000167638063,
+      0.1499999999627471
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 45
+  },
+  "cause": "Workflow.ensure_observations changed the authored-source copy before JobManager retained its input basis, then also supplied camera_override. The job therefore could not bind the owning AuthoringSession checkpoint.",
+  "planned_repair": "Submit unchanged authoritative source and pass camera/time only through the already supported observation overrides; retain strict diagnosis source/checkpoint equality.",
+  "no_diagnosis_created": true,
+  "artifact_label_correction": "A copy of the unchanged previous last-result was initially named diagnosis-create-result.json by the inspection script after the failed command. It is retained as stale-last-result-after-failed-diagnosis.json and is not a diagnosis result.",
+  "evidence": [
+    {
+      "original_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/project/history/continuation/runs/12c76aa0accd4f8b9994add9bba7dfe5.json",
+      "retained_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/diagnosis-binding-failure/00-12c76aa0accd4f8b9994add9bba7dfe5.json",
+      "sha256": "ced07df0eb76f9728e46a0148bd69d4ee40145bce0499dc27e65a399e9518ca1",
+      "bytes": 9714
+    },
+    {
+      "original_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/project/project.json",
+      "retained_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/diagnosis-binding-failure/01-project.json",
+      "sha256": "b433e1e6a95851fdc20264327bf4c10e047574b2d08f245632b5fc297a2cf26f",
+      "bytes": 78665
+    },
+    {
+      "original_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/project/history/authoring/dd8aaeac0c214761a7ae37dd3b066beb/session.json",
+      "retained_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/diagnosis-binding-failure/02-session.json",
+      "sha256": "95bac4dbcf46f4ef1693b5f750b623394c122b95860eccb2678dfb67dc609dc8",
+      "bytes": 144013
+    },
+    {
+      "original_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/project/renders/render_7d2694ec8a88/job.json",
+      "retained_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/diagnosis-binding-failure/03-job.json",
+      "sha256": "37196308c855ad3d54e5bd675fadfe34d49631a28c80f8d9517ff31a088a81c8",
+      "bytes": 35034
+    },
+    {
+      "original_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/project/renders/render_7d2694ec8a88/requested_source.json",
+      "retained_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/diagnosis-binding-failure/04-requested_source.json",
+      "sha256": "7d1fe2ca82484bc4bbb434773be57e37cf2547e48081c0c9f67af8044b8a8fb0",
+      "bytes": 78760
+    },
+    {
+      "original_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/requests/create-diagnosis.json",
+      "retained_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/diagnosis-binding-failure/05-create-diagnosis.json",
+      "sha256": "8d953e3c3fae6e7209cb90c87024078c60766fad3c4e4e694a8b86f282437c28",
+      "bytes": 4017
+    },
+    {
+      "original_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/native-repair-pretrial-contract.json",
+      "retained_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/diagnosis-binding-failure/06-native-repair-pretrial-contract.json",
+      "sha256": "c359e770d45ab4a00e14ee61fb59ee34110b5f84fcb14e5ce2c4f5935083a290",
+      "bytes": 5701
+    },
+    {
+      "original_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/project/history/continuation/runs/12c76aa0accd4f8b9994add9bba7dfe5/69561e235c2d4660b8e6109c5aaa217a/input.json",
+      "retained_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/diagnosis-binding-failure/07-input.json",
+      "sha256": "67a381f8764bd35f8d90336723b98caed4a6b6466b665bf39bd0daa728336e04",
+      "bytes": 55880
+    },
+    {
+      "original_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/project/history/continuation/runs/12c76aa0accd4f8b9994add9bba7dfe5/69561e235c2d4660b8e6109c5aaa217a/stdout.json",
+      "retained_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/diagnosis-binding-failure/08-stdout.json",
+      "sha256": "deba8d2bea0f305d6ecb15a087b1301d9f47c47f1e98b591aaa6783c88dfc790",
+      "bytes": 2352
+    },
+    {
+      "original_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/project/history/continuation/runs/12c76aa0accd4f8b9994add9bba7dfe5/69561e235c2d4660b8e6109c5aaa217a/stderr.txt",
+      "retained_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/diagnosis-binding-failure/09-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/project/history/continuation/runs/12c76aa0accd4f8b9994add9bba7dfe5/69561e235c2d4660b8e6109c5aaa217a/receipt.json",
+      "retained_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_c/diagnosis-binding-failure/10-receipt.json",
+      "sha256": "87d28db0a4621fefbf6b6cdf910b3ef19fe6c957c6b32d6d997be5d3804d55e2",
+      "bytes": 2284
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "operation": "diagnosis.create",
+  "arguments": {
+    "context": {
+      "job_id": "render_ffa7cef96a82",
+      "image_sha256": "fb38a9f7bed77d686abcc4428de272cdf1e2011abfd01bfd564fe2aecf7afa79"
+    },
+    "observations": [
+      {
+        "id": "affected_background-0",
+        "kind": "image_roi",
+        "roi": [
+          280,
+          10,
+          90,
+          50
+        ],
+        "metric": "mean_linear_red",
+        "bounds": [
+          0.248,
+          0.252
+        ],
+        "role": "required"
+      },
+      {
+        "id": "affected_background-1",
+        "kind": "image_roi",
+        "roi": [
+          280,
+          10,
+          90,
+          50
+        ],
+        "metric": "mean_linear_green",
+        "bounds": [
+          0.308,
+          0.312
+        ],
+        "role": "required"
+      },
+      {
+        "id": "affected_background-2",
+        "kind": "image_roi",
+        "roi": [
+          280,
+          10,
+          90,
+          50
+        ],
+        "metric": "mean_linear_blue",
+        "bounds": [
+          0.398,
+          0.402
+        ],
+        "role": "required"
+      },
+      {
+        "id": "heldout_background-0",
+        "kind": "image_roi",
+        "roi": [
+          10,
+          10,
+          60,
+          50
+        ],
+        "metric": "mean_linear_red",
+        "bounds": [
+          0.248,
+          0.252
+        ],
+        "role": "heldout"
+      },
+      {
+        "id": "heldout_background-1",
+        "kind": "image_roi",
+        "roi": [
+          10,
+          10,
+          60,
+          50
+        ],
+        "metric": "mean_linear_green",
+        "bounds": [
+          0.308,
+          0.312
+        ],
+        "role": "heldout"
+      },
+      {
+        "id": "heldout_background-2",
+        "kind": "image_roi",
+        "roi": [
+          10,
+          10,
+          60,
+          50
+        ],
+        "metric": "mean_linear_blue",
+        "bounds": [
+          0.398,
+          0.402
+        ],
+        "role": "heldout"
+      },
+      {
+        "id": "protected_base-0",
+        "kind": "image_roi",
+        "roi": [
+          120,
+          200,
+          120,
+          100
+        ],
+        "metric": "mean_linear_red",
+        "bounds": [
+          0.016725044364575295,
+          0.026725044364575297
+        ],
+        "role": "protected"
+      },
+      {
+        "id": "protected_base-1",
+        "kind": "image_roi",
+        "roi": [
+          120,
+          200,
+          120,
+          100
+        ],
+        "metric": "mean_linear_green",
+        "bounds": [
+          0.07881118034074704,
+          0.08881118034074705
+        ],
+        "role": "protected"
+      },
+      {
+        "id": "protected_base-2",
+        "kind": "image_roi",
+        "roi": [
+          120,
+          200,
+          120,
+          100
+        ],
+        "metric": "mean_linear_blue",
+        "bounds": [
+          0.11107679672477146,
+          0.12107679672477147
+        ],
+        "role": "protected"
+      },
+      {
+        "id": "anchor-vise-base",
+        "kind": "world_point",
+        "entity_id": "vise-base",
+        "local_point": [
+          0,
+          0,
+          0
+        ],
+        "expected_world": [
+          0.0,
+          0.0,
+          0.025
+        ],
+        "tolerance_m": 1e-06,
+        "role": "protected"
+      },
+      {
+        "id": "anchor-vise-fixed-jaw",
+        "kind": "world_point",
+        "entity_id": "vise-fixed-jaw",
+        "local_point": [
+          0,
+          0,
+          0
+        ],
+        "expected_world": [
+          0.0,
+          0.12,
+          0.22
+        ],
+        "tolerance_m": 1e-06,
+        "role": "protected"
+      },
+      {
+        "id": "anchor-vise-moving-jaw",
+        "kind": "world_point",
+        "entity_id": "vise-moving-jaw",
+        "local_point": [
+          0,
+          0,
+          0
+        ],
+        "expected_world": [
+          0.0,
+          -0.13,
+          0.23
+        ],
+        "tolerance_m": 1e-06,
+        "role": "protected"
+      }
+    ]
+  }
+}

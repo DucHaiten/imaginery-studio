@@ -175,8 +175,9 @@ def run(request):
     points = _points(request['points'], source)
     candidate = copy.deepcopy(source)
     normalized_patch = None
-    if request['patch'] is not None:
-        from imaginery.diagnosis_interventions import apply_intervention
+    from imaginery.diagnosis_interventions import MESH_FIELDS, apply_intervention, canonical_intervention_source_hash
+    mesh_patch = isinstance(request['patch'], dict) and request['patch'].get('field') in MESH_FIELDS
+    if request['patch'] is not None and not mesh_patch:
         normalized_patch = apply_intervention(candidate, request['patch'])
     validate_source(candidate)
     intervened_hash = digest(candidate)
@@ -185,10 +186,28 @@ def run(request):
     if source_path.is_relative_to(output) or project_dir == output:
         raise ValueError('Native diagnosis output may not contain or replace its retained input')
     output.mkdir(parents=True, exist_ok=False)
-    atomic_json(output / 'source.json', candidate)
     private_root = output / 'input'
     retained = freeze_source(candidate, project_dir, private_root)
-    render_source = retained['source']
+    intervention_measurements = []
+    if mesh_patch:
+        # Editable geometry writes immutable PLY assets. Freeze the exact
+        # original scene first so not even candidate files reach the retained
+        # diagnosis root or its live source.
+        candidate = retained['source']
+        normalized_patch = apply_intervention(candidate, request['patch'], root=private_root)
+        intervened_hash = digest(candidate)
+        from imaginery.authoring_geometry import _target
+        identity = normalized_patch['target'].split(':', 1)[1]
+        _, part = _target(candidate, identity, normalized_patch['value']['part_id'])
+        key = 'local_edit' if normalized_patch['field'] == 'geometry.vertices' else 'surface_edit'
+        intervention_measurements.append(copy.deepcopy(part['authoring'][key]))
+        canonical_hash = canonical_intervention_source_hash(candidate, private_root)
+        render_source = copy.deepcopy(candidate)
+    else:
+        canonical_hash = canonical_intervention_source_hash(candidate, project_dir)
+        render_source = retained['source']
+    validate_source(candidate)
+    atomic_json(output / 'source.json', candidate)
     render_source['camera'] = copy.deepcopy(render['camera'])
     # A complete admitted settings object prevents live source settings from
     # silently overriding the frozen diagnostic sampling contract.
@@ -241,6 +260,8 @@ def run(request):
         result = {'schema': 'imaginery.diagnosis-native-measurement.v051',
                   'points': measured_points, 'values': values,
                   'source_sha256': source_hash, 'intervened_source_sha256': intervened_hash,
+                  'intervened_canonical_sha256': canonical_hash,
+                  'intervention_measurements': intervention_measurements,
                   'frozen_render_source_sha256': digest(render_source),
                   'snapshot_sha256': digest(snapshot), 'normalized_patch': normalized_patch,
                   'process_id': os.getpid(), 'native_provider': frame['renderer'],

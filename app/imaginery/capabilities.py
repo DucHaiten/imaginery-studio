@@ -57,7 +57,7 @@ def builtin_specs():
     }
     entries=[(prefix,*group) for prefix,group in groups.items()]
     entries.append(('task','task_continuation','task-continuation',
-                    ['view','view_record','events','configure_host','continue','continuation_status']))
+                    ['view','view_record','events','configure_host','continue','continuation_status','reconcile_continuation']))
     entries.append(('gpu','gpu_raster','gpu-raster',['raster']))
     entries.append(('factory','tool_proposal','tool-proposal',['configure_proposer','propose','proposal_status']))
     entries.extend([

@@ -1,0 +1,573 @@
+{
+  "id": "f0285a33bafd49ea80c09e3abc30a3e5",
+  "plan_id": null,
+  "intervention_sha256": "e25cff63121b189d0d9421a702c5aba22b615a9243ed5deabad7602a266c48e5",
+  "exploratory_signature": "62695d7d530f44f696c30ed649786671a39ddc157e3fff10cc4f67b89f1ac482",
+  "experiment_sha256": "62695d7d530f44f696c30ed649786671a39ddc157e3fff10cc4f67b89f1ac482",
+  "patch": {
+    "target": "light:vise-key",
+    "field": "position",
+    "value": [
+      2,
+      -2,
+      1.5
+    ]
+  },
+  "compatible_hypotheses": [
+    "transform:vise-base",
+    "geometry:vise-base",
+    "transform:vise-body",
+    "geometry:vise-body",
+    "transform:vise-fixed-jaw",
+    "geometry:vise-fixed-jaw",
+    "transform:vise-moving-jaw",
+    "geometry:vise-moving-jaw",
+    "transform:vise-fixed-jaw-plate",
+    "geometry:vise-fixed-jaw-plate",
+    "transform:vise-moving-jaw-plate",
+    "geometry:vise-moving-jaw-plate",
+    "transform:vise-guide-rail",
+    "geometry:vise-guide-rail",
+    "transform:vise-spindle",
+    "geometry:vise-spindle",
+    "transform:vise-collar",
+    "geometry:vise-collar",
+    "transform:vise-handle",
+    "geometry:vise-handle",
+    "transform:vise-handle-stop-left",
+    "geometry:vise-handle-stop-left",
+    "transform:vise-handle-stop-right",
+    "geometry:vise-handle-stop-right",
+    "transform:vise-mount-bolt-left-front",
+    "geometry:vise-mount-bolt-left-front",
+    "transform:vise-mount-bolt-left-back",
+    "geometry:vise-mount-bolt-left-back",
+    "transform:vise-mount-bolt-right-front",
+    "geometry:vise-mount-bolt-right-front",
+    "transform:vise-mount-bolt-right-back",
+    "geometry:vise-mount-bolt-right-back",
+    "transform:vise-fixed-jaw-plate-fastener-left",
+    "geometry:vise-fixed-jaw-plate-fastener-left",
+    "transform:vise-fixed-jaw-plate-fastener-right",
+    "geometry:vise-fixed-jaw-plate-fastener-right",
+    "transform:vise-moving-jaw-plate-fastener-left",
+    "geometry:vise-moving-jaw-plate-fastener-left",
+    "transform:vise-moving-jaw-plate-fastener-right",
+    "geometry:vise-moving-jaw-plate-fastener-right",
+    "material:default",
+    "material:vise-material-paint",
+    "material:vise-material-steel",
+    "material:vise-material-dark-steel",
+    "light:vise-key",
+    "unknown-H"
+  ],
+  "unexplained": true,
+  "measurement": {
+    "schema": "imaginery.diagnosis-native-measurement.v051",
+    "points": {
+      "anchor-vise-base": [
+        0.0,
+        0.0,
+        0.025
+      ],
+      "anchor-vise-fixed-jaw": [
+        0.0,
+        0.12,
+        0.22
+      ],
+      "anchor-vise-moving-jaw": [
+        0.0,
+        -0.13,
+        0.23
+      ]
+    },
+    "values": {
+      "affected_background-0": 0.25,
+      "affected_background-1": 0.30999997258848616,
+      "affected_background-2": 0.4000000059604645,
+      "heldout_background-0": 0.25,
+      "heldout_background-1": 0.3099999725818634,
+      "heldout_background-2": 0.4000000059604645,
+      "protected_base-0": 0.021725044364575296,
+      "protected_base-1": 0.08381118034074704,
+      "protected_base-2": 0.11607679672477146
+    },
+    "source_sha256": "59eb22b8dfb0647a996fa2454317f6ee7dbbcb690778a67eaf378b2a577b9aa5",
+    "intervened_source_sha256": "4b8923f19708eec4d59c7da73ae4f56d21f92cb567767a51321834c670f34eaf",
+    "intervened_canonical_sha256": "83aa54182c88ae0d3ed8e2a8bb7714fb9989cb34ee5e03ad34a637e603617006",
+    "intervention_measurements": [],
+    "frozen_render_source_sha256": "56a2b35aa9f5cf312002389e7a9b9097990c77563364e848813c9ae8684a900f",
+    "snapshot_sha256": "be876bb7187a6a857b21b362b2751c796c435da66a2271f9f1d69a4ffbfccce1",
+    "normalized_patch": {
+      "target": "light:vise-key",
+      "field": "position",
+      "value": [
+        2.0,
+        -2.0,
+        1.5
+      ]
+    },
+    "process_id": 23,
+    "native_provider": {
+      "name": "Mitsuba",
+      "version": "3.9.1",
+      "drjit_version": "1.5.0",
+      "implementation_sha256": "c9e6fb56d18bc0e5b6740dfd2d84bf4bd8fbb88b13ac04e50ca01845ca2463dc",
+      "native_core_identity": null,
+      "variant": "llvm_ad_rgb",
+      "device": "CPU · Mitsuba LLVM/Embree",
+      "backend": "mitsuba",
+      "device_type": "cpu",
+      "device_selection": {
+        "id": "mitsuba:cpu",
+        "backend": "mitsuba",
+        "device": "cpu",
+        "device_type": "cpu",
+        "device_index": null,
+        "variant": "llvm_ad_rgb",
+        "label": "CPU · Mitsuba LLVM/Embree",
+        "name": "x86_64",
+        "vendor": "CPU",
+        "available": true,
+        "hardware_render_verified": true,
+        "requested_backend": "mitsuba",
+        "requested_device": "cpu",
+        "automatic_cpu_selection": false,
+        "required_features": [],
+        "feature_rejections": []
+      },
+      "native_curve_backend": null,
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "thread_count": 2
+    },
+    "render_conditions": {
+      "render": {
+        "camera": {
+          "position": [
+            0.012500002980232239,
+            -0.16708881628940864,
+            -1.0417762922978133
+          ],
+          "target": [
+            0.012500002980232239,
+            -0.10750000167638063,
+            0.1499999999627471
+          ],
+          "up": [
+            0,
+            0,
+            1
+          ],
+          "fov": 45,
+          "near_clip": 0.002,
+          "far_clip": 1000,
+          "aperture_radius": 0,
+          "focus_distance": 1.4,
+          "exposure": 0,
+          "profile": "neutral",
+          "distortion": 0,
+          "chromatic_aberration": 0,
+          "grain": 0,
+          "shutter": 0
+        },
+        "settings": {
+          "width": 384,
+          "height": 384,
+          "spp": 64,
+          "seed": 1,
+          "max_depth": 12,
+          "tile_size": 512,
+          "backend": "mitsuba",
+          "device": "cpu",
+          "integrator": "path",
+          "denoise": false,
+          "aov": false,
+          "transparent_background": false,
+          "release_native_before_postprocess": true,
+          "batch_spp": 16
+        },
+        "time": 0.0,
+        "evaluate": false
+      },
+      "timeline": {
+        "duration": 15,
+        "fps": 30,
+        "time": 0.0,
+        "tracks": [],
+        "evaluate": false
+      }
+    },
+    "render_conditions_sha256": "bb33cf54c0cb0982c2a9fdb3d21be70237c9dcea1aee53da307e69a5da640313",
+    "frame_camera": {
+      "position": [
+        0.012500002980232239,
+        -0.16708881628940864,
+        -1.0417762922978133
+      ],
+      "target": [
+        0.012500002980232239,
+        -0.10750000167638063,
+        0.1499999999627471
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 45,
+      "near_clip": 0.002,
+      "far_clip": 1000,
+      "aperture_radius": 0,
+      "focus_distance": 1.4,
+      "exposure": 0,
+      "profile": "neutral",
+      "distortion": 0,
+      "chromatic_aberration": 0,
+      "grain": 0,
+      "shutter": 0
+    },
+    "frame_settings": {
+      "width": 384,
+      "height": 384,
+      "spp": 64,
+      "seed": 1,
+      "max_depth": 12,
+      "integrator": "path",
+      "denoise": false,
+      "batch_spp": 16,
+      "tile_size": 512,
+      "aov": false,
+      "transparent_background": false,
+      "release_native_before_postprocess": true,
+      "backend": "mitsuba",
+      "device": "cpu"
+    },
+    "evaluated_time_s": 0.0,
+    "timeline_evaluated": false,
+    "point_basis": "evaluated native snapshot",
+    "measurement_basis": "float64 aggregates of independently decoded raw linear RGB EXR",
+    "received_fields": [
+      "measurements",
+      "output_dir",
+      "patch",
+      "points",
+      "project_dir",
+      "render",
+      "source"
+    ],
+    "prediction_or_target_received": false,
+    "scope": "Finite native pixel and point measurements; no unique-cause or product acceptance assertion",
+    "artifacts": [
+      {
+        "kind": "candidate_source",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/source.json",
+        "sha256": "b8bf7ee29ea7ef4e476e363cd99a129e243d1e224745f1cb2aa10b708d231ba9",
+        "bytes": 85385
+      },
+      {
+        "kind": "render_source",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/source.json",
+        "sha256": "decbf51da2c41517dbef1832332f4ef3e485b7845ef4b0780c75013db8bee9d5",
+        "bytes": 87255
+      },
+      {
+        "kind": "dependencies",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/closure.json",
+        "sha256": "37d7030889445f9e265abadf3c06361724e2313a4f7fc533296a846865ccba58",
+        "bytes": 15156
+      },
+      {
+        "kind": "measurement",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/measurement.json",
+        "sha256": "5046cbf5b156492b9da28d8d4e0aae05078460bafcb917f09f964cdf812b1fad",
+        "bytes": 5105
+      },
+      {
+        "kind": "snapshot",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/native/snapshot.json",
+        "sha256": "39e4deecf0d9ea5bea6592c80d8dddc6d4419ceb6a299c5030e868f2703a6b7c",
+        "bytes": 87947
+      },
+      {
+        "kind": "frame",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/native/frame.json",
+        "sha256": "b645391b6a1e0ebdfcc49e4e2e13ce02da38ae61694edd05c1738c8c46bfb469",
+        "bytes": 20911
+      },
+      {
+        "kind": "linear_exr",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/native/linear.exr",
+        "sha256": "a6627ee0c7c40e922d470d195909a53f98bdfd2d1d56b9ba9bb4968cbddda220",
+        "bytes": 574745
+      },
+      {
+        "kind": "png",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/native/frame.png",
+        "sha256": "8a8de414bd6f695f6b408c92d8f45b5d0f70ba20b34a7191ff6f33de1cc82618",
+        "bytes": 56381
+      },
+      {
+        "kind": "retained_dependency",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/files/0532c36dee4ce5f99e5f/mesh-13408f83e535a943c90279c2bcb9c1d6a8aeb28dde84f6ea987993df76692d12.ply",
+        "sha256": "13408f83e535a943c90279c2bcb9c1d6a8aeb28dde84f6ea987993df76692d12",
+        "bytes": 12014
+      },
+      {
+        "kind": "retained_dependency",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/files/0532c36dee4ce5f99e5f/mesh-14e926dc80145337924b354734c3d44bc9e147162a055c98bf38e34c41ba3df7.ply",
+        "sha256": "14e926dc80145337924b354734c3d44bc9e147162a055c98bf38e34c41ba3df7",
+        "bytes": 20234
+      },
+      {
+        "kind": "retained_dependency",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/files/0532c36dee4ce5f99e5f/mesh-2b809e6cd0a984ea582f2189c1764c4f262a6cfe270c7a847b7a5fc5332f38bd.ply",
+        "sha256": "2b809e6cd0a984ea582f2189c1764c4f262a6cfe270c7a847b7a5fc5332f38bd",
+        "bytes": 1932
+      },
+      {
+        "kind": "retained_dependency",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/files/0532c36dee4ce5f99e5f/mesh-3c448d433a04c46f4a0456db82fb88bed70401714c330a9329cf7e7abb7b4220.ply",
+        "sha256": "3c448d433a04c46f4a0456db82fb88bed70401714c330a9329cf7e7abb7b4220",
+        "bytes": 20234
+      },
+      {
+        "kind": "retained_dependency",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/files/0532c36dee4ce5f99e5f/mesh-4ca9ccc3ff0f11799f7de2d9df85d2042c7b0ff156502d882f84d61072482bca.ply",
+        "sha256": "4ca9ccc3ff0f11799f7de2d9df85d2042c7b0ff156502d882f84d61072482bca",
+        "bytes": 30734
+      },
+      {
+        "kind": "retained_dependency",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/files/0532c36dee4ce5f99e5f/mesh-64c7f7da5d469f43d5e71da225e1615a4797ea7507aed2d3ebd7ff7855dca8a8.ply",
+        "sha256": "64c7f7da5d469f43d5e71da225e1615a4797ea7507aed2d3ebd7ff7855dca8a8",
+        "bytes": 6254
+      },
+      {
+        "kind": "retained_dependency",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/files/0532c36dee4ce5f99e5f/mesh-7436fa8261da939767580ee25255448de314295e1389010e2e3648ccc14372ba.ply",
+        "sha256": "7436fa8261da939767580ee25255448de314295e1389010e2e3648ccc14372ba",
+        "bytes": 1224
+      },
+      {
+        "kind": "retained_dependency",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/files/0532c36dee4ce5f99e5f/mesh-764f96c94196b8d5ca6b677a5c08fc9310c550dc6a49522def83c41ee382f67a.ply",
+        "sha256": "764f96c94196b8d5ca6b677a5c08fc9310c550dc6a49522def83c41ee382f67a",
+        "bytes": 20234
+      },
+      {
+        "kind": "retained_dependency",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/files/0532c36dee4ce5f99e5f/mesh-79844c5d8d93223a96a8804b71743ad75426dee450a00ea7f7aff4d81019fe1d.ply",
+        "sha256": "79844c5d8d93223a96a8804b71743ad75426dee450a00ea7f7aff4d81019fe1d",
+        "bytes": 35246
+      },
+      {
+        "kind": "retained_dependency",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/files/0532c36dee4ce5f99e5f/mesh-8e41610e3a3a42c9aa802e13293c6ebeec20f8edae064f46dbc3d1362dff7137.ply",
+        "sha256": "8e41610e3a3a42c9aa802e13293c6ebeec20f8edae064f46dbc3d1362dff7137",
+        "bytes": 20234
+      },
+      {
+        "kind": "retained_dependency",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/files/0532c36dee4ce5f99e5f/mesh-9cad850f7e2202e0fadce105bcd446bf214a805285d0c0c800fa82bf7a3ff997.ply",
+        "sha256": "9cad850f7e2202e0fadce105bcd446bf214a805285d0c0c800fa82bf7a3ff997",
+        "bytes": 20234
+      },
+      {
+        "kind": "retained_dependency",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/files/0532c36dee4ce5f99e5f/mesh-b881378361f55363dec7f1517977bcc6eeb68cf20ae06f6b86acb8f702c48d98.ply",
+        "sha256": "b881378361f55363dec7f1517977bcc6eeb68cf20ae06f6b86acb8f702c48d98",
+        "bytes": 20234
+      },
+      {
+        "kind": "retained_dependency",
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/input/files/0532c36dee4ce5f99e5f/mesh-f07715c3039875af12357287203345dc07d9fb0bea364d736280a8d95491f3b9.ply",
+        "sha256": "f07715c3039875af12357287203345dc07d9fb0bea364d736280a8d95491f3b9",
+        "bytes": 1932
+      }
+    ],
+    "image_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/native/frame.png",
+    "linear_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/probes/beaba572854642f9b60dac6bf1543e86/native/linear.exr"
+  },
+  "actual_receipt": {
+    "input_hash": "52e17166cd8864fd71a10f807a7a9e8d8076b5ebde00cbef6a2ec61c23925e37",
+    "output_hash": "7530ba4e43780f802dbbb4d43af8ce01c46d29c8871dd42a289cfb9696881ad4",
+    "body_hash": "2a10d84367a2a310cb5aff1ab57aef4f4fef20748204c7128786ac7107cae759",
+    "elapsed_seconds": 2.541528825997375,
+    "process_exit_code": 0,
+    "run_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/recipes/factory/runs/f1356d4a1c4d4ad5bf2c67a0560d7855",
+    "resource_admission": {
+      "owner_pid": 2,
+      "owner_identity": "linux:2:4390454",
+      "resources": {
+        "cpu": 2,
+        "ram_bytes": 1500000000,
+        "vram_bytes": 0
+      },
+      "label": "factory:diagnosis_render_worker",
+      "state": "active",
+      "admitted_at": 1795364850.2473223,
+      "wait_seconds": 0.00046650099830003455,
+      "sequence": 41,
+      "lineage_id": "8e09a2d999454fa890a6beec28389ebf",
+      "lineage_age_sequence": 40,
+      "lineage_root": "8e09a2d999454fa890a6beec28389ebf"
+    },
+    "worker_admission": {
+      "lease_id": "235255aa07dc4da18601d1eff6605007",
+      "owner_pid": 2,
+      "worker_pid": 23,
+      "worker_identity": "linux:23:4390741",
+      "owner_identity": "linux:2:4390454",
+      "loaded_body_sha256": "2a10d84367a2a310cb5aff1ab57aef4f4fef20748204c7128786ac7107cae759",
+      "bound_before_body_import": true
+    },
+    "peak_worker_rss_bytes": 194523136
+  },
+  "checks": [
+    {
+      "id": "affected_background-0",
+      "role": "required",
+      "value": 0.25,
+      "bounds": [
+        0.248,
+        0.252
+      ],
+      "metric": "mean_linear_red",
+      "passed": true
+    },
+    {
+      "id": "affected_background-1",
+      "role": "required",
+      "value": 0.30999997258848616,
+      "bounds": [
+        0.308,
+        0.312
+      ],
+      "metric": "mean_linear_green",
+      "passed": true
+    },
+    {
+      "id": "affected_background-2",
+      "role": "required",
+      "value": 0.4000000059604645,
+      "bounds": [
+        0.398,
+        0.402
+      ],
+      "metric": "mean_linear_blue",
+      "passed": true
+    },
+    {
+      "id": "heldout_background-0",
+      "role": "heldout",
+      "value": 0.25,
+      "bounds": [
+        0.248,
+        0.252
+      ],
+      "metric": "mean_linear_red",
+      "passed": true
+    },
+    {
+      "id": "heldout_background-1",
+      "role": "heldout",
+      "value": 0.3099999725818634,
+      "bounds": [
+        0.308,
+        0.312
+      ],
+      "metric": "mean_linear_green",
+      "passed": true
+    },
+    {
+      "id": "heldout_background-2",
+      "role": "heldout",
+      "value": 0.4000000059604645,
+      "bounds": [
+        0.398,
+        0.402
+      ],
+      "metric": "mean_linear_blue",
+      "passed": true
+    },
+    {
+      "id": "protected_base-0",
+      "role": "protected",
+      "value": 0.021725044364575296,
+      "bounds": [
+        0.016725044364575295,
+        0.026725044364575297
+      ],
+      "metric": "mean_linear_red",
+      "passed": true
+    },
+    {
+      "id": "protected_base-1",
+      "role": "protected",
+      "value": 0.08381118034074704,
+      "bounds": [
+        0.07881118034074704,
+        0.08881118034074705
+      ],
+      "metric": "mean_linear_green",
+      "passed": true
+    },
+    {
+      "id": "protected_base-2",
+      "role": "protected",
+      "value": 0.11607679672477146,
+      "bounds": [
+        0.11107679672477146,
+        0.12107679672477147
+      ],
+      "metric": "mean_linear_blue",
+      "passed": true
+    },
+    {
+      "id": "anchor-vise-base",
+      "role": "protected",
+      "error_m": 0.0,
+      "tolerance_m": 1e-06,
+      "passed": true
+    },
+    {
+      "id": "anchor-vise-fixed-jaw",
+      "role": "protected",
+      "error_m": 0.0,
+      "tolerance_m": 1e-06,
+      "passed": true
+    },
+    {
+      "id": "anchor-vise-moving-jaw",
+      "role": "protected",
+      "error_m": 0.0,
+      "tolerance_m": 1e-06,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "scope": "Measured intervention effect; no prediction model was supplied, so no hypothesis is eliminated",
+  "baseline_values": {
+    "affected_background-0": 12.0,
+    "affected_background-1": 11.399999618530273,
+    "affected_background-2": 10.560000419192844,
+    "heldout_background-0": 0.25,
+    "heldout_background-1": 0.3099999725818634,
+    "heldout_background-2": 0.4000000059604645,
+    "protected_base-0": 0.021725044364575296,
+    "protected_base-1": 0.08381118034074704,
+    "protected_base-2": 0.11607679672477146
+  },
+  "delta_values": {
+    "affected_background-0": -11.75,
+    "affected_background-1": -11.089999645941788,
+    "affected_background-2": -10.16000041323238,
+    "heldout_background-0": 0.0,
+    "heldout_background-1": 0.0,
+    "heldout_background-2": 0.0,
+    "protected_base-0": 0.0,
+    "protected_base-1": 0.0,
+    "protected_base-2": 0.0
+  },
+  "status": "measured"
+}

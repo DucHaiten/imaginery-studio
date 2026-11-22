@@ -1,0 +1,35 @@
+{
+  "recipe": "asset",
+  "prefix": "lamp",
+  "name": "Turned desk lamp",
+  "stages": ["blockout", "structure", "detail"],
+  "materials": {
+    "black-metal": {"name": "Charcoal base", "base_color": [0.045, 0.055, 0.065], "roughness": 0.28, "metallic": 0.8},
+    "brass": {"name": "Brass stem and harp", "base_color": [0.48, 0.28, 0.075], "roughness": 0.27, "metallic": 0.9},
+    "shade": {"name": "Ochre enamel shade", "base_color": [0.68, 0.47, 0.19], "roughness": 0.32, "metallic": 0.12, "clearcoat": 0.22},
+    "bulb": {"name": "Warm frosted bulb", "base_color": [0.9, 0.86, 0.73], "roughness": 0.4, "emission_color": [1, 0.64, 0.28], "emission_strength": 1.4}
+  },
+  "parts": [
+    {"id": "base", "stage": "blockout", "shape": {"kind": "lathe", "profile_m": [[0.14, 0], [0.15, 0.01], [0.15, 0.025], [0.13, 0.05], [0.025, 0.06]], "segments": 64}, "material": "black-metal"},
+    {"id": "stem", "stage": "structure", "shape": {"kind": "cylinder", "radius_m": 0.012, "length_m": 0.3, "segments": 64}, "material": "brass", "attach": {"part": "base", "anchor": [0, 0, 1], "self_anchor": [0, 0, -1]}},
+    {"id": "harp-left", "stage": "structure", "shape": {"kind": "cylinder", "radius_m": 0.004, "length_m": 0.18, "segments": 32}, "material": "brass", "attach": {"part": "base", "anchor": [0, 0, 1], "offset_m": [-0.062, 0, 0.39]}},
+    {"id": "harp-right", "stage": "structure", "shape": {"kind": "cylinder", "radius_m": 0.004, "length_m": 0.18, "segments": 32}, "material": "brass", "attach": {"part": "base", "anchor": [0, 0, 1], "offset_m": [0.062, 0, 0.39]}},
+    {"id": "harp-yoke", "stage": "structure", "shape": {"kind": "box", "size_m": [0.132, 0.008, 0.008]}, "material": "brass", "attach": {"part": "base", "anchor": [0, 0, 1], "offset_m": [0, 0, 0.3]}},
+    {"id": "spider-x", "stage": "structure", "shape": {"kind": "box", "size_m": [0.164, 0.008, 0.008]}, "material": "brass", "attach": {"part": "base", "anchor": [0, 0, 1], "offset_m": [0, 0, 0.48]}},
+    {"id": "socket", "stage": "detail", "shape": {"kind": "cylinder", "radius_m": 0.022, "length_m": 0.044, "segments": 64}, "material": "black-metal", "attach": {"part": "stem", "anchor": [0, 0, 1], "self_anchor": [0, 0, -1]}},
+    {"id": "bulb", "stage": "detail", "shape": {"kind": "sphere", "radius_m": 0.036, "segments": 64, "rings": 32}, "material": "bulb", "attach": {"part": "stem", "anchor": [0, 0, 1], "offset_m": [0, 0, 0.072]}},
+    {"id": "shade", "stage": "detail", "shape": {"kind": "lathe", "closed_profile": true, "profile_m": [[0.085, 0.184], [0.18, 0.004], [0.18, -0.004], [0.172, -0.004], [0.078, 0.178], [0.078, 0.184]], "segments": 96}, "material": "shade", "attach": {"part": "stem", "anchor": [0, 0, 1], "self_anchor": [0, 0, -0.9574468085106382]}},
+    {"id": "finial", "stage": "detail", "shape": {"kind": "sphere", "radius_m": 0.014, "segments": 48, "rings": 24}, "material": "brass", "attach": {"part": "stem", "anchor": [0, 0, 1], "offset_m": [0, 0, 0.194]}}
+  ],
+  "lights": [
+    {"id": "key", "type": "area", "position_m": [0.7, -0.7, 1.4], "rotation_deg": [180, 0, 0], "size_m": [0.8, 0.8], "color": [1, 0.93, 0.82], "intensity": 12}
+  ],
+  "spatial_relations": [
+    {"id": "lamp-base-stem-contact", "kind": "surface_gap", "a": {"entity_id": "lamp-base"}, "b": {"entity_id": "lamp-stem"}, "max_m": 0.001},
+    {"id": "lamp-harp-spider-contact", "kind": "surface_gap", "a": {"entity_id": "lamp-harp-left"}, "b": {"entity_id": "lamp-spider-x"}, "max_m": 0.001},
+    {"id": "lamp-shade-spider-contact", "kind": "surface_gap", "a": {"entity_id": "lamp-shade"}, "b": {"entity_id": "lamp-spider-x"}, "max_m": 0.001},
+    {"id": "lamp-bulb-shade-clearance", "kind": "clearance", "a": {"entity_id": "lamp-bulb"}, "b": {"entity_id": "lamp-shade"}, "min_m": 0.025},
+    {"id": "lamp-socket-stem-contact", "kind": "surface_gap", "a": {"entity_id": "lamp-socket"}, "b": {"entity_id": "lamp-stem"}, "max_m": 0.001},
+    {"id": "lamp-bulb-socket-contact", "kind": "surface_gap", "a": {"entity_id": "lamp-bulb"}, "b": {"entity_id": "lamp-socket"}, "max_m": 0.001}
+  ]
+}

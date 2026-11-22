@@ -1,0 +1,415 @@
+{
+  "schema": "imaginery.independent-asset-qualification-summary.v051",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "product": "Turned desk lamp",
+  "status": "completed_on_retained_implementation_basis",
+  "implementation_hash": "c0ac064896909b08443e67dbf650264a5de800d6c315800a456f4fca08f8d506",
+  "task_id": "442222435360463c8047768c93c403a9",
+  "loop_id": "51a990055a99426e94cb4b9c370bed8c",
+  "authoring_session_id": "61091382cd7a4e7db1a5425a5124078d",
+  "source_revision": 12,
+  "task_status": "completed",
+  "loop_status": "completed",
+  "accepted": true,
+  "final_status": "accepted",
+  "gate_statuses": {
+    "build": "accepted",
+    "observe": "accepted",
+    "visual_review": "accepted",
+    "model": "accepted",
+    "portable": "accepted"
+  },
+  "current_blockers": [],
+  "original_contract_hash": "d87138925ddf1f0863f73a68f6b85d26f9e38290c3fcd33f34497dd1f8a6dfdd",
+  "original_contract_exactly_retained": true,
+  "required_part_count": 10,
+  "stages": [
+    "blockout",
+    "structure",
+    "detail"
+  ],
+  "public_host_action_count": 37,
+  "public_host_action_counts": {
+    "production.record_review": 4,
+    "authoring.review": 4,
+    "production.review_context": 2,
+    "verification.repair": 3,
+    "task.run": 9,
+    "authoring.edit": 6,
+    "authoring.read": 4,
+    "authoring.observe": 5
+  },
+  "manual_edit_preservation": {
+    "schema": "imaginery.independent-lamp-edit-preservation.v051",
+    "task_id": "442222435360463c8047768c93c403a9",
+    "source_revision": 8,
+    "checkpoint_id": "f6e848c02ef64ef9be46b41e9e5a59ca",
+    "checks": {
+      "faces_retained_exactly": true,
+      "regenerated_baseline_identity": true,
+      "manual_position_delta_retained": true,
+      "direct_radius_and_lift_expectation": true,
+      "manual_uv_delta_retained": true,
+      "manual_selection_applied": true,
+      "uv_offset_applied": true
+    },
+    "max_vertex_delta_error_m": 0.0,
+    "max_direct_vertex_error_m": 1.2516975400611585e-08,
+    "max_uv_delta_error": 5.960464477539063e-08,
+    "bounds": [
+      [
+        -0.16200000047683716,
+        -0.16200000047683716,
+        0.0
+      ],
+      [
+        0.16200000047683716,
+        0.16200000047683716,
+        0.06399999558925629
+      ]
+    ],
+    "original_mesh_sha256": "1fa313d1ba7a2018c97f4483a1a59ac60a5ecb47b5b9ae1f9031e25b613554d8",
+    "manual_mesh_sha256": "8f747538165eae9db65016b1c63ba731b40db01f944e392a82a7fe041f3ca2ff",
+    "regenerated_mesh_sha256": "a62034bf73f1ddd09296858a73625e2d79130ebf3ec57465962555334b3062f8",
+    "regenerated_baseline_sha256": "3d7dc3771749f93034d3a5b15c06aeb72dd41186ddaeeea0f7dd793287489bc3",
+    "all_checks_pass": true,
+    "scope": "Exact declared vertex/UV preservation and compatible radius regeneration. Native appearance requires separate actual image review."
+  },
+  "pretrial_geometry_checks": {
+    "schema": "imaginery.independent-lamp-completed-geometry.v051",
+    "source_revision": 12,
+    "checkpoint_id": "8c16497fb9104cf3a4596305f48f54b3",
+    "checks": {
+      "required_ten_parts": true,
+      "manual_base_bytes_retained": true,
+      "base_bounds": true,
+      "attachment_consumed_raised_base_top": true,
+      "overall_bounds": true,
+      "shade_outer_lower_diameter": true,
+      "shade_inner_lower_diameter": true,
+      "shade_outer_upper_diameter": true,
+      "shade_inner_upper_diameter": true,
+      "shade_height": true,
+      "all_six_declared_relations_pass": true
+    },
+    "dimensions": {
+      "base_bounds_m": [
+        [
+          -0.16200000047683716,
+          -0.16200000047683716,
+          0.0
+        ],
+        [
+          0.16200000047683716,
+          0.16200000047683716,
+          0.06399999558925629
+        ]
+      ],
+      "stem_bottom_z_m": 0.06399999558925629,
+      "overall_bounds_m": [
+        [
+          -0.18000000715255737,
+          -0.18000000715255737,
+          0.0
+        ],
+        [
+          0.18000000715255737,
+          0.18000000715255737,
+          0.5720000079423189
+        ]
+      ],
+      "shade_outer_lower_diameter_m": 0.36000001430511475,
+      "shade_inner_lower_diameter_m": 0.343999981880188,
+      "shade_outer_upper_diameter_m": 0.17000000178813934,
+      "shade_inner_upper_diameter_m": 0.15600000321865082,
+      "shade_height_m": 0.18799999356269836
+    },
+    "relations": [
+      {
+        "id": "lamp-base-stem-contact",
+        "status": "pass",
+        "gap_m": 0.0,
+        "gap_interval_m": [
+          0.0,
+          2.980233659855003e-08
+        ]
+      },
+      {
+        "id": "lamp-harp-spider-contact",
+        "status": "pass",
+        "gap_m": 0.0,
+        "gap_interval_m": [
+          0.0,
+          1.2021798560688118e-07
+        ]
+      },
+      {
+        "id": "lamp-shade-spider-contact",
+        "status": "pass",
+        "gap_m": 0.0,
+        "gap_interval_m": [
+          0.0,
+          1.33753788267299e-07
+        ]
+      },
+      {
+        "id": "lamp-bulb-shade-clearance",
+        "status": "pass",
+        "gap_m": 0.08189874432354505,
+        "gap_interval_m": [
+          0.08189862267695025,
+          0.08189886597013984
+        ]
+      },
+      {
+        "id": "lamp-socket-stem-contact",
+        "status": "pass",
+        "gap_m": 0.0,
+        "gap_interval_m": [
+          0.0,
+          5.960465898624534e-08
+        ]
+      },
+      {
+        "id": "lamp-bulb-socket-contact",
+        "status": "pass",
+        "gap_m": 0.0,
+        "gap_interval_m": [
+          0.0,
+          7.729978790393943e-08
+        ]
+      }
+    ],
+    "mesh_sha256": {
+      "lamp-base": "a62034bf73f1ddd09296858a73625e2d79130ebf3ec57465962555334b3062f8",
+      "lamp-stem": "cf32e05344e1945d0be1894f3d14d6cbb27f2316d0ca26e42deed5205454076c",
+      "lamp-harp-left": "cee752429a2a79d7832fa9f973293b1116eeebc175c1460789728d89942d686b",
+      "lamp-harp-right": "cee752429a2a79d7832fa9f973293b1116eeebc175c1460789728d89942d686b",
+      "lamp-harp-yoke": "bacd39becd7d64796f12e61cd80449b7e595cbe53e154b80a28a66af85637a9b",
+      "lamp-spider-x": "3e6072557c500b623c0b7d46fa2e5c621a564e6802cc76a87dd4fc1aa6688cd5",
+      "lamp-socket": "7731cd22e6e41d15671bf9b24ceedc5e79b59cb356cd694af12924b2bbce0e03",
+      "lamp-bulb": "8191520359beab7ce179358b7bd03f191c09db486a956e7b510802b1d0a0d155",
+      "lamp-shade": "5bcbfecc3f933eca42793a44ee2b80784034804c3cd2e710f8d1d2fcbc9cc47e",
+      "lamp-finial": "c30143a0eabbc3b04d46a5ebab0a47bb00a7e4d5410a33d17b6ea0d9805b9643"
+    },
+    "all_checks_pass": true,
+    "scope": "Predeclared source dimensions and retained actual spatial measurements; independent exported consumers are separate evidence."
+  },
+  "real_visual_review": {
+    "initial_request_id": "f2113f3009e2cb069c46ac6459f6b9f836dabaafb0ba6e588451c3ba39a62e86",
+    "current_request_id": "14aab310f0300ed4580bc07ab64854bf883695f824e636a40d3c3851594d51b8",
+    "reviewer_count": 2,
+    "reviewers": [
+      "actual-agent:/root/asset_producer",
+      "AI host /root independent image review"
+    ],
+    "current_required_view_count": 7,
+    "current_observations_per_reviewer": 28,
+    "original_agent_defect": "The area emitter intruded into the upper-right background of the original bottom image.",
+    "repair": "An ordinary owned light position/intensity edit, followed by causal recheck of the unchanged original build, native-observation, review and delivery work.",
+    "old_and_new_review_records_retained": true
+  },
+  "historical_failures": [
+    {
+      "id": "dea7f006d57a40c59c690782fe4f60a5",
+      "kind": "check_failed",
+      "gate_id": "visual_review",
+      "status": "resolved_by_recheck",
+      "requires_repair": false
+    },
+    {
+      "id": "0f145a1f1b904411bca8df58cc55ccca",
+      "kind": "check_failed",
+      "gate_id": "visual_review",
+      "status": "resolved_by_recheck",
+      "requires_repair": false
+    },
+    {
+      "id": "cd8675c043a5483c958dd58b8be6ecb3",
+      "kind": "stale_evidence",
+      "gate_id": "build",
+      "status": "resolved_by_recheck",
+      "requires_repair": false
+    },
+    {
+      "id": "7005fe48670449b9b3fdc6a465372354",
+      "kind": "check_failed",
+      "gate_id": "visual_review",
+      "status": "resolved_by_recheck",
+      "requires_repair": false
+    }
+  ],
+  "harness_guard_issue": {
+    "evidence": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/review-recheck-harness-error.json",
+      "sha256": "d0aadc29442d3a6582ad8304e27380a7982912f30a9f47578b146658ff76a578",
+      "bytes": 1211
+    },
+    "recovery": "An ordinary verification.repair targeted the sole actionable visual-review failure and changed review-index bytes; historical records remained for final recheck.",
+    "post_run_tool_fix": "review_recheck_failures selects requires_repair failures before applying its visual-only guard.",
+    "focused_regressions": {
+      "path": "tests/test_asset_qualification_harness_v051.py",
+      "passed": 3
+    }
+  },
+  "independent_consumer": {
+    "schema": "imaginery.asset-export-consumption.v051",
+    "passed": true,
+    "goal_id": "IS-MASTER-2026-11-22-R1",
+    "started_unix": 1795361297.8103905,
+    "consumer_script": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/tools/consume_asset_exports_v051.py",
+      "bytes": 44208,
+      "sha256": "3ba74539e28f29567d85e7a8946c72f68599e66ed11210ed6ff9e227e4ba350b"
+    },
+    "process_id": 2,
+    "failures": [],
+    "versions": {
+      "numpy": "2.5.5",
+      "trimesh": "4.8.3",
+      "pygltflib": "1.16.5",
+      "Pillow": "13.0.0"
+    },
+    "scope": "Every static PLY part, two independent GLB decoders, exact portable closure and fresh-interpreter native render",
+    "active_authoring_session_relocation_tested": false,
+    "visual_acceptance_claimed": false,
+    "production_acceptance_created": false,
+    "source": {
+      "project": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/project",
+      "id": "project_56d6a5579eb0",
+      "revision": 12,
+      "sha256": "b0042d7658fc66996850ebc5be290c45f50fa4d4053366315c7ad9e9f3ea9b41"
+    },
+    "glb": {
+      "passed": true,
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/consumer/glb-comparison.json",
+      "artifact": {
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/project/history/production_candidates/candidates/candidate-31fcc2a8ee0e1d97-df922fd7e2c9.glb",
+        "bytes": 310384,
+        "sha256": "b12492c9dba5636df9de79eb70bf5f4d0094d760b5e59258c1f34ee459ea1b4d"
+      },
+      "counts": {
+        "source_parts": 10,
+        "glb_mesh_nodes": 10,
+        "raw_primitives": 10,
+        "trimesh_instances": 10,
+        "source_vertices": 6026,
+        "source_triangles": 8760,
+        "compared_trimesh_instances": 10
+      }
+    },
+    "portable_archive": {
+      "passed": true,
+      "artifact": {
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/project/history/production_candidates/candidates/candidate-49c15c1eb951e8ca.imaginery-2f0a768aca56.zip",
+        "bytes": 215057,
+        "sha256": "c9e817db643dca204973c3742f3174d24cd3fd19d1714709b65ed813826e63da"
+      },
+      "destination": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/consumer/relocated-project",
+      "member_count": 18
+    },
+    "portable_source": {
+      "passed": true,
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/consumer/portable-source-comparison.json"
+    },
+    "portable_process": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/4e40bba42bb2/imaginery-studio/tools/consume_asset_exports_v051.py",
+        "_portable-worker",
+        "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/consumer/portable-worker-request.json"
+      ],
+      "cwd": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/consumer/relocated-project",
+      "timeout_seconds": 420,
+      "returncode": 0
+    },
+    "portable_render": {
+      "passed": true,
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/consumer/portable-worker-result.json",
+      "image": {
+        "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/consumer/portable-native.png",
+        "bytes": 22212,
+        "sha256": "5748834f84b9fa6b8e63b04e1019a6981c78515f7d04166b80db44256dedda81"
+      },
+      "separate_interpreter_pid": 21
+    },
+    "ordinary_service_preserved_scene": true,
+    "original_source_unchanged": true,
+    "export_bytes_unchanged": true,
+    "consumer_script_unchanged": true,
+    "elapsed_seconds": 6.484701156616211
+  },
+  "portable_native_observation": {
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/portable-native-observation.json",
+    "sha256": "6d08c6082d3eaae1acf04969dc4ee636d877c0e5f12c125911b3228ebf0c9d30",
+    "bytes": 940
+  },
+  "key_evidence": {
+    "pretrial-requirements.json": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/pretrial-requirements.json",
+      "sha256": "10fb795dc4337ca724d00b0deace570c0156c1587ca64621f80fe30ddca3942c",
+      "bytes": 2969
+    },
+    "pretrial-file-identities.json": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/pretrial-file-identities.json",
+      "sha256": "9f9fb3b89db0f0315443d4904f62059004ace64dc03eb230c20d3a07c1673010",
+      "bytes": 404
+    },
+    "qualification-contract.json": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/qualification-contract.json",
+      "sha256": "eb365565d571a29717f541fce47c3565169ba20111e6c16eecbc291dfe04c819",
+      "bytes": 29335
+    },
+    "final-task-state.json": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/final-task-state.json",
+      "sha256": "4a114db2888cba33c33ca723e76a258ffca04f6981a7ff14be299b6e6abd80ea",
+      "bytes": 2275277
+    },
+    "final-source.json": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/final-source.json",
+      "sha256": "b8d09ccc8965843e53d62b74e849adf95c46dac1a04ac5717aafc4e10802f3e4",
+      "bytes": 39386
+    },
+    "completed-task-run.json": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/completed-task-run.json",
+      "sha256": "ba183efc95873f4dd13e793ceeb42d4e965d9f9881fedfa81de552419a659a2f",
+      "bytes": 1559268
+    },
+    "edit-preservation.json": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/edit-preservation.json",
+      "sha256": "f515c5d58f4159ec820505d58f214eadeaa6f71ad12ec8ed9ba2ecf35a920fdf",
+      "bytes": 1375
+    },
+    "completed-geometry.json": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/completed-geometry.json",
+      "sha256": "718638b389c6aba7ba60137e80481dcecc5a612e6841418aa01935917101ecca",
+      "bytes": 3511
+    },
+    "light-only-repair-preservation.json": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/light-only-repair-preservation.json",
+      "sha256": "43c424343bbd5a743501179775d5b941c643ce757b9307c1ce8a84a421586cd4",
+      "bytes": 1102
+    },
+    "repaired-review-context.json": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/repaired-review-context.json",
+      "sha256": "d66e80055eb406bb1ceb9e102b4215b311a58fa487e6b3a9438ecb64f4742c91",
+      "bytes": 7375
+    },
+    "final-view-index.json": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/final-view-index.json",
+      "sha256": "9f3c78b3eb0664b266d3f6a9ee7c2b3d9becfc8e796bb401921877177423cb1e",
+      "bytes": 3174
+    },
+    "consumer/consumer-summary.json": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/independent_lamp_attempt_a/consumer/consumer-summary.json",
+      "sha256": "481410167868e18c7a1e62284ca87f5d84034227bc903e9cbeb17799736b8b55",
+      "bytes": 3969
+    }
+  },
+  "limits": [
+    "This is a completed independent static-asset production and same-task correction case on the retained c0ac implementation basis; it does not close all P1/P2 or master-goal obligations.",
+    "Final native appearance is supported by two identified actual agent reviews, not user review or an automatic renderer score.",
+    "Independent GLB checks cover all retained source parts, vertices, faces, UVs, world/hierarchy correspondence and material assignments; full cross-renderer material fidelity is not claimed.",
+    "Portable consumption reopens the delivered source and native render in a separate interpreter; relocation of an active authoring session history is not tested."
+  ]
+}

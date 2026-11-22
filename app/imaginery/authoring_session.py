@@ -289,13 +289,22 @@ class AuthoringSession:
         resolve_opening_bindings(proposal)
         self._guard(state, before, proposal, material_ids=producer.get('material_ids', []))
         from .authoring_relations import evaluate_relations
-        planned_unchanged = (state['provider'] == 'procedural' and producer.get('stage') == 'planned'
-                             and not _has_geometry(proposal, state['owned_entity_ids'])
-                             and digest(proposal) == digest(before))
+        # Later declared chunks may own a relation endpoint that has not been
+        # built yet. Defer only those first-time writes, never deleted earlier
+        # geometry or a missing output from an executed chunk. Completed
+        # producers must measure the entire original relation contract.
+        future_entities = set()
+        if state['provider'] == 'procedural' and not producer.get('complete'):
+            present_before = {entity['id'] for entity in before.get('entities', [])}
+            future_entities = {
+                identity for chunk in producer.get('chunks', [])
+                if chunk.get('status') == 'dirty' and 'not_built' in chunk.get('dirty_reasons', [])
+                for identity in chunk.get('writes', [])
+            } & set(state['owned_entity_ids']) - present_before
         spatial_report = evaluate_relations(proposal, self.root, state.get('spatial_relations', []),
                                             previous=state['checkpoint'].get('spatial_report'),
-                                            defer_missing_owned=state['owned_entity_ids'] if planned_unchanged else ())
-        if spatial_report['status'] != 'pass' and not (planned_unchanged and spatial_report['status'] == 'deferred'):
+                                            defer_missing_owned=future_entities)
+        if spatial_report['status'] != 'pass' and not (future_entities and spatial_report['status'] == 'deferred'):
             raise AuthoringRelationViolation(spatial_report)
         self.store.refresh()
         expected_basis = before_basis or state['checkpoint']['basis']
@@ -572,6 +581,8 @@ class AuthoringSession:
                     'scope': 'Current producer and spatial-contract closure; original final product checks remain required.'}
 
     def edit(self, request):
+        from .authoring_requests import validate_edit_request
+        validate_edit_request(request)
         with exclusive_file_lock(self._folder(request['session_id']) / 'session.lock'):
             state = self._load(request['session_id'])
             if 'spatial_relations' in request:
@@ -586,15 +597,20 @@ class AuthoringSession:
             patches = request.get('patches', [])
             edits = request.get('geometry_edits', [])
             brushes = request.get('geometry_brushes', [])
-            if not isinstance(patches, list) or not isinstance(edits, list) or not isinstance(brushes, list):
+            uv_edits = request.get('uv_edits', [])
+            uv_atlas = request.get('uv_atlas', [])
+            topology_refinements = request.get('topology_refinements', [])
+            if any(not isinstance(value, list) for value in (patches, edits, brushes, uv_edits, uv_atlas, topology_refinements)):
                 raise ValueError('Authoring edits must be explicit lists')
-            if edits and brushes:
-                raise ValueError('Choose explicit geometry edits or geometry brushes in one transaction')
-            if adopt and (patches or edits or brushes):
+            if sum(bool(value) for value in (edits, brushes, uv_edits, uv_atlas, topology_refinements)) > 1:
+                raise ValueError('Choose one geometry edit, brush, UV edit, UV atlas or topology refinement per transaction')
+            if adopt and (patches or edits or brushes or uv_edits or uv_atlas or topology_refinements):
                 raise ValueError('Adopting current source cannot also submit a new mutation')
             proposal = copy.deepcopy(source)
             measurements = []
             brush_measurements = []
+            uv_measurements = []
+            topology_measurements = []
             for item in patches:
                 if not isinstance(item, dict) or set(item) != {'target', 'patch'} or not isinstance(item['patch'], dict):
                     raise ValueError('Authoring patch needs one target and object patch')
@@ -644,12 +660,29 @@ class AuthoringSession:
                 outcome = apply_mesh_edits(proposal, self.root, edits)
                 proposal = outcome['source']
                 measurements = outcome['measurements']
+            if uv_edits or uv_atlas:
+                if any(not isinstance(edit, dict) or edit.get('entity_id') not in state['owned_entity_ids']
+                       for edit in (uv_edits or uv_atlas)):
+                    raise ValueError('UV operation targets an unrelated entity')
+                from .authoring_uv import apply_uv_edits, apply_uv_atlas
+                outcome = (apply_uv_edits(proposal, self.root, uv_edits) if uv_edits
+                           else apply_uv_atlas(proposal, self.root, uv_atlas))
+                proposal = outcome['source']
+                uv_measurements = outcome['measurements']
+            if topology_refinements:
+                if any(not isinstance(edit, dict) or edit.get('entity_id') not in state['owned_entity_ids']
+                       for edit in topology_refinements):
+                    raise ValueError('Topology refinement targets an unrelated entity')
+                from .authoring_topology import apply_topology_refinements
+                outcome = apply_topology_refinements(proposal, self.root, topology_refinements)
+                proposal = outcome['source']
+                topology_measurements = outcome['measurements']
             before = self._head_source(state) if adopt else source
             self._guard(state, before, proposal)
             protected = copy.deepcopy(state['protected_fields'])
             for pointer in _strings(request.get('protect_fields', []), 'protect_fields'):
                 protected[pointer] = digest(_field(proposal, pointer))
-            if not adopt and not patches and not edits and protected == state['protected_fields']:
+            if not adopt and not patches and not edits and not uv_edits and not uv_atlas and not topology_refinements and protected == state['protected_fields']:
                 raise ValueError('Authoring edit needs a change or explicit protected field')
             # Adoption accepts the live source as-is after comparing it with the old checkpoint.
             producer = state['producer']
@@ -660,7 +693,9 @@ class AuthoringSession:
             self._commit(state, source, proposal, producer, action_id, request_hash,
                          protected_fields=protected, adopt=adopt, before_basis=before_basis)
             return self._remember(state, action_id, request_hash,
-                                  self._response(state, measurements=measurements, brush_measurements=brush_measurements))
+                                  self._response(state, measurements=measurements, brush_measurements=brush_measurements,
+                                                 **({'uv_measurements': uv_measurements} if uv_edits or uv_atlas else {}),
+                                                 **({'topology_measurements': topology_measurements} if topology_refinements else {})))
 
     def observe(self, request):
         with exclusive_file_lock(self._folder(request['session_id']) / 'session.lock'):

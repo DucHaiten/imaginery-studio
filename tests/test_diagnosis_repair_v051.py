@@ -252,3 +252,108 @@ def test_presented_frame_with_animation_disabled_keeps_authored_pose(studio):
     assert diagnosis['contract']['render']['evaluate'] is False
     assert diagnosis['baseline']['measurement']['points']['authored'] == [-.8, 0, 0]
     assert all(c['passed'] for c in diagnosis['baseline']['checks'])
+
+
+def required_view(studio, *, time=None):
+    view = {'id': 'required_front', 'camera': copy.deepcopy(RENDER['camera'])}
+    if time is not None:
+        view['time'] = time
+    studio.call('render.set', {'patch': RENDER['settings']})
+    studio.call('workflow.configure', {'new_goal': True, 'goal': {
+        'intent': 'Repair the required subject observation while preserving the neighboring plate',
+        'profile': 'generic', 'required_parts': ['subject', 'neighbor'], 'views': [view],
+        'observation_settings': {key: RENDER['settings'][key] for key in
+                                 ('width', 'height', 'spp', 'denoise')}},
+        'criteria': [{'id': 'required.native-view', 'kind': 'views', 'required': True}]})
+    state = studio.call('authoring.create', {'producer': 'manual', 'owned_entity_ids': ['subject'],
+        'editable_material_ids': ['subject'], 'base_revision': studio.store.source['revision'],
+        'action_id': 'own-required-view-source'})
+    binding = {'session_id': state['session_id'], 'base_revision': state['base_revision'],
+               'expected_checkpoint': state['checkpoint_id']}
+    return state, binding
+
+
+def test_workflow_native_view_binds_owned_diagnosis_and_repairs_original_source(studio):
+    state, binding = required_view(studio)
+    before = studio.store.snapshot()
+    observed = studio.call('workflow.observe')
+    assert observed['status'] == 'completed' and len(observed['job_ids']) == 1
+    job = studio.job(observed['job_ids'][0])
+    output = Path(job['output_dir'])
+    requested = json.loads((output / 'requested_source.json').read_text())
+    frame = json.loads((output / 'frame.json').read_text())
+    assert requested == before and studio.store.snapshot() == before
+    assert job['input_basis'] == state['checkpoint']['basis']
+    assert 'timeline_override' not in job
+    assert requested['camera'] == before['camera'] != frame['camera']
+    assert frame['camera']['position'] == RENDER['camera']['position']
+    assert studio.call('workflow.observe')['job_ids'] == []
+
+    diagnosis = studio.call('diagnosis.create', {'context': {'job_id': job['id'],
+        'image_sha256': file_sha256(output / 'frame.png')}, 'observations': observations(),
+        'authoring': binding})
+    assert diagnosis['contract']['original_current_basis'] == state['checkpoint']['basis']
+    assert diagnosis['contract']['render']['camera'] == frame['camera']
+    assert not diagnosis['baseline']['checks'][0]['passed']
+    assert all(row['passed'] for row in diagnosis['baseline']['checks'][1:])
+    trial = studio.call('diagnosis.probe', {'diagnosis_id': diagnosis['id'], 'patch': patch()})
+    assert trial['passed'] and studio.store.snapshot() == before
+    assert trial['measurement']['prediction_or_target_received'] is False
+
+    # Reopen the ordinary service before application, consuming only the
+    # retained job, diagnosis and authoring ledger from the first service.
+    studio.manager.close()
+    reopened = StudioService(ProjectStore.open(studio.store.project_dir))
+    try:
+        result = reopened.call('diagnosis.repair', {'diagnosis_id': diagnosis['id'],
+            'trial_id': trial['id'], 'apply': True,
+            'authoring': {**binding, 'action_id': 'repair-required-view'}})
+        assert result['applied'] and all(row['passed'] for row in result['checks'])
+        after = reopened.store.snapshot()
+        assert after['camera'] == before['camera']
+        assert after['timeline'] == before['timeline']
+        assert after['workflow'] == before['workflow']
+        assert after['entities'] == before['entities']
+        assert after['materials']['neighbor'] == before['materials']['neighbor']
+        assert after['materials']['subject']['base_color'] == [.6, .2, .2]
+        assert result['application']['checkpoint_id'] != state['checkpoint_id']
+        assert result['application']['goal_status'] == 'not_assessed'
+        refreshed = reopened.call('workflow.observe')
+        assert len(refreshed['job_ids']) == 1 and refreshed['job_ids'] != observed['job_ids']
+        assert reopened.store.snapshot() == after
+    finally:
+        reopened.manager.close()
+
+
+@pytest.mark.parametrize('view_time, expected_position', [(0, [-.6, 0, 0]), (1, [-.3, 0, 0])])
+def test_workflow_explicit_view_time_preserves_authored_checkpoint_and_pose(studio, view_time, expected_position):
+    studio.call('timeline.key', {'target': 'subject', 'property': 'position', 'time': 0, 'value': [-.6, 0, 0]})
+    studio.call('timeline.key', {'target': 'subject', 'property': 'position', 'time': 1, 'value': [-.3, 0, 0]})
+    studio.call('entity.update', {'id': 'subject', 'patch': {'position': [-.8, 0, 0]}})
+    studio.call('timeline.set', {'time': .25, 'evaluate': False})
+    state, binding = required_view(studio, time=view_time)
+    before = studio.store.snapshot()
+    observed = studio.call('workflow.observe')
+    assert len(observed['job_ids']) == 1
+    job = studio.job(observed['job_ids'][0]);output = Path(job['output_dir'])
+    requested = json.loads((output / 'requested_source.json').read_text())
+    snapshot = json.loads((output / 'snapshot.json').read_text())
+    assert requested == before and studio.store.snapshot() == before
+    assert job['input_basis'] == state['checkpoint']['basis']
+    assert job['timeline_override'] == {'time': view_time, 'evaluate': True}
+    assert requested['timeline']['time'] == .25 and requested['timeline']['evaluate'] is False
+    assert snapshot['timeline']['time'] == view_time and snapshot['timeline']['evaluate'] is True
+    assert next(entity for entity in snapshot['entities'] if entity['id'] == 'subject')['position'] == expected_position
+    expected = [{'id': 'native', 'kind': 'image_roi', 'roi': [0, 0, 40, 24],
+                 'metric': 'mean_linear_red', 'bounds': [0, 10]},
+                {'id': 'evaluated_subject', 'entity_id': 'subject', 'local_point': [0, 0, 0],
+                 'expected_world': expected_position, 'tolerance_m': .000001}]
+    diagnosis = studio.call('diagnosis.create', {'context': {'job_id': job['id'],
+        'image_sha256': file_sha256(output / 'frame.png')}, 'observations': expected, 'authoring': binding})
+    assert diagnosis['contract']['original_current_basis'] == state['checkpoint']['basis']
+    assert diagnosis['contract']['render']['time'] == view_time
+    assert diagnosis['contract']['render']['evaluate'] is True
+    assert diagnosis['baseline']['measurement']['points']['evaluated_subject'] == expected_position
+    assert all(row['passed'] for row in diagnosis['baseline']['checks'])
+    assert studio.call('workflow.observe')['job_ids'] == []
+    assert studio.store.snapshot() == before

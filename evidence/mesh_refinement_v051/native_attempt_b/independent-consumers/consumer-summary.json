@@ -1,0 +1,87 @@
+{
+  "schema": "imaginery.asset-export-consumption.v051",
+  "passed": true,
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "started_unix": 1795364573.0680854,
+  "consumer_script": {
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/tools/consume_asset_exports_v051.py",
+    "bytes": 44208,
+    "sha256": "3ba74539e28f29567d85e7a8946c72f68599e66ed11210ed6ff9e227e4ba350b"
+  },
+  "process_id": 6,
+  "failures": [],
+  "versions": {
+    "numpy": "2.5.5",
+    "trimesh": "4.8.3",
+    "pygltflib": "1.16.5",
+    "Pillow": "13.0.0"
+  },
+  "scope": "Every static PLY part, two independent GLB decoders, exact portable closure and fresh-interpreter native render",
+  "active_authoring_session_relocation_tested": false,
+  "visual_acceptance_claimed": false,
+  "production_acceptance_created": false,
+  "source": {
+    "project": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_b/project",
+    "id": "project_aa5cc47078ed",
+    "revision": 12,
+    "sha256": "54207a047600e7e8f8ca3cdb6cb3d57b05b5cdb3a377211bb0c743434ee8dda8"
+  },
+  "glb": {
+    "passed": true,
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_b/independent-consumers/glb-comparison.json",
+    "artifact": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_b/candidates/refined-asset-084d9c16464e.glb",
+      "bytes": 12800,
+      "sha256": "eaa0ec123aae0605dcfbdc34c6628e6b7551463c6f20fbe37a4ac597fff94128"
+    },
+    "counts": {
+      "source_parts": 4,
+      "glb_mesh_nodes": 4,
+      "raw_primitives": 4,
+      "trimesh_instances": 4,
+      "source_vertices": 176,
+      "source_triangles": 136,
+      "compared_trimesh_instances": 4
+    }
+  },
+  "portable_archive": {
+    "passed": true,
+    "artifact": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_b/candidates/refined-asset.imaginery-13043d49ff2c.zip",
+      "bytes": 59107,
+      "sha256": "255387b72ea234ed7a0660c07a1c252ad90a0af789dc991481869327aeb9fe80"
+    },
+    "destination": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_b/independent-consumers/relocated-project",
+    "member_count": 17
+  },
+  "portable_source": {
+    "passed": true,
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_b/independent-consumers/portable-source-comparison.json"
+  },
+  "portable_process": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/4e40bba42bb2/imaginery-studio/tools/consume_asset_exports_v051.py",
+      "_portable-worker",
+      "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_b/independent-consumers/portable-worker-request.json"
+    ],
+    "cwd": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_b/independent-consumers/relocated-project",
+    "timeout_seconds": 420.0,
+    "returncode": 0
+  },
+  "portable_render": {
+    "passed": true,
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_b/independent-consumers/portable-worker-result.json",
+    "image": {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/mesh_refinement_v051/native_attempt_b/independent-consumers/portable-native.png",
+      "bytes": 33811,
+      "sha256": "99ac1220ebb561ed10e8669349c01cb0b94ed08e741488c49f49223d288fd922"
+    },
+    "separate_interpreter_pid": 23
+  },
+  "ordinary_service_preserved_scene": true,
+  "original_source_unchanged": true,
+  "export_bytes_unchanged": true,
+  "consumer_script_unchanged": true,
+  "elapsed_seconds": 3.736815929412842
+}

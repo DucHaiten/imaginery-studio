@@ -1,0 +1,69 @@
+{
+  "source_environment": {
+    "type": "constant",
+    "color": [
+      0.5,
+      0.62,
+      0.8
+    ],
+    "strength": 0.5
+  },
+  "expected_unobstructed_background_linear_rgb": [
+    0.25,
+    0.31,
+    0.4
+  ],
+  "pretrial_raw_means": {
+    "affected_background": [
+      12.0,
+      11.399999618530273,
+      10.560000419192844
+    ],
+    "heldout_background": [
+      0.25,
+      0.3099999725818634,
+      0.4000000059604645
+    ],
+    "protected_base": [
+      0.021725044364575296,
+      0.08381118034074704,
+      0.11607679672477146
+    ]
+  },
+  "rois": {
+    "affected_background": [
+      280,
+      10,
+      90,
+      50
+    ],
+    "heldout_background": [
+      10,
+      10,
+      60,
+      50
+    ],
+    "protected_base": [
+      120,
+      200,
+      120,
+      100
+    ]
+  },
+  "raw_exr": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/renders/render_ffa7cef96a82/linear.exr",
+  "hypothesis": "The key area emitter itself occupies the bottom camera background; moving only that emitter should restore the declared constant background without changing source geometry. A steel roughness intervention is a negative control.",
+  "selected_positive_probe": {
+    "target": "light:vise-key",
+    "field": "position",
+    "value": [
+      2,
+      -2,
+      1.5
+    ]
+  },
+  "selected_negative_probe": {
+    "target": "material:vise-material-steel",
+    "field": "roughness",
+    "value": 0.65
+  }
+}

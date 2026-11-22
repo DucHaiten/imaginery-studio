@@ -1,0 +1,39 @@
+{
+  "schema": "imaginery.independent-asset-pretrial-requirements.v051",
+  "asset_spec": "examples/structured_assets/turned_desk_lamp.json",
+  "name": "Turned desk lamp",
+  "declared_before_trial": true,
+  "source_units": "m",
+  "required_part_count": 10,
+  "source_shape_requirements": [
+    "A capped turned base, two open ends and a closed wall on the tapered lathe shade, a cylindrical stem, a two-post harp and crosspiece, a socket, an emissive bulb, and a finial.",
+    "Every declared part remains independently editable in the ordinary retained PLY source; all GLB geometry instances and portable source parts must correspond to it.",
+    "The shade has a 0.36 m outer lower diameter, a 0.17 m outer upper diameter, and a 0.188 m height. The lower opening has a 0.344 m diameter and the upper opening has a 0.156 m diameter.",
+    "The six explicit spatial relations in the asset specification must be enforced at the first checkpoint where their endpoints exist and all pass on completed source."
+  ],
+  "planned_checkpoint_edit": {
+    "entity_id": "lamp-base",
+    "selection": "Every retained vertex at the original local maximum z of 0.06 m, including distinct seam and cap vertices.",
+    "displacement_m": [0, 0, 0.004],
+    "uv_selection": "Every retained base vertex, retaining each seam vertex index.",
+    "uv_delta": [0.125, -0.0625],
+    "compatible_source_change": "Multiply every base profile radius by 1.08 through the owned authoring source patch; retain heights, segment count and topology.",
+    "preservation_tolerance_m": 0.000002,
+    "preservation_tolerance_uv": 0.000002,
+    "expected_base_bounds_m": [[-0.162, -0.162, 0], [0.162, 0.162, 0.064]],
+    "expected_stem_bottom_z_m": 0.064,
+    "expected_final_top_z_m": 0.572,
+    "expected_retention": "Regenerated geometry equals the fresh 1.08-radius baseline plus the measured original manual vertex and UV deltas. Subsequent attachment stages retain those edited mesh bytes and consume the raised top."
+  },
+  "visual_intent": [
+    "An upright compact desk lamp with a dark turned base, slim brass stem and harp, ochre tapered hollow shade, warm frosted bulb and small brass finial.",
+    "The central bulb must be inside the shade without crossing its wall; the shade upper opening must expose the support crosspiece and central finial when viewed from above.",
+    "All seven required native views must be inspected by two identified actual agent reviewers. A successful numeric geometry check does not establish appearance acceptance."
+  ],
+  "planned_camera": {"position": [0.65, -0.85, 0.58], "target": [0, 0, 0.28], "fov": 38},
+  "limits": [
+    "This is an independent reusable-producer production case, not qualification of all P1 or P2 obligations.",
+    "No source reference images are supplied; the structured specification is the source design.",
+    "No electrical simulation, switch interaction, texture painting quality, or manufacturing tolerance claim is made."
+  ]
+}

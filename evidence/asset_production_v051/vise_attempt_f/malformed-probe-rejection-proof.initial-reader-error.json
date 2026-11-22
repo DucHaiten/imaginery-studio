@@ -1,0 +1,45 @@
+{
+  "schema": "imaginery.native-diagnosis-malformed-preflight.v051",
+  "before": {
+    "diagnosis_id": "b8a82a6f7a29430a850d7a4df20f80c9",
+    "task_id": "37cc9bc5178a4e75bc5f8a71dd6aacff",
+    "authoring": {
+      "session_id": "fbe8d81de1b54e61aff1a287085b4eac",
+      "base_revision": 7,
+      "expected_checkpoint": "6fe8848cf8a140ea9c4ba873f93505a7"
+    },
+    "implementation_hash": "419b2063a7bbe8f1946ba084ef658decff8b4b67aef781434ed099287a5994ef",
+    "files_before": {
+      "project/project.json": "5971d752950c8beb07a032f66d1630b56b42ccc1c7314f325c5bd36fa561d8d0",
+      "project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/record.json": "30bbc4d64b1ef5158f3042874927adc0745d587be89dbf6139f7bb4d79c1ee59",
+      "project/history/diagnoses/b8a82a6f7a29430a850d7a4df20f80c9/contract.json": "091aab1bba3c41caf6db67bf5fec46e68759850cf40c35c1c585196799a68323"
+    },
+    "trials_before": []
+  },
+  "action_id": "2035b13b76494fd8af1e8009757a0cc3",
+  "continuation_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/actions/2035b13b76494fd8af1e8009757a0cc3.continuation.json",
+  "continuation_sha256": "217131ff4fd86f0f1aff9ad92ef2637c6f20ce5eb5333e0797d6f2677ab41015",
+  "result": {
+    "status": "rejected",
+    "error_type": "DiagnosisRequestRejected",
+    "code": "patch_object",
+    "reason": "An intervention must be an object",
+    "arguments_sha256": "b08cabfbce8d4cea96425760e615840d1c679570bed55beb869e7a5d6e6a79f2",
+    "dispatched": false,
+    "source_changed": false,
+    "scope": "Pure request-envelope validation before action dispatch; no operation result or acceptance"
+  },
+  "rejection_receipt": {
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/asset_production_v051/vise_attempt_f/project/history/continuation/runs/5a6b4b264ffe49f980628e601a16311c/3aab91457bba490995edd3b1f46c9075/rejection-0.json",
+    "sha256": "f04715919e79d73761c21279d000d84db7d3266d02c41f9b823e6084c34416e5"
+  },
+  "session_checkpoint_after": null,
+  "checks": {
+    "typed_pre_dispatch_rejection": true,
+    "explicit_inquiry_without_active_action": true,
+    "retained_rejection_receipt_exact": true,
+    "source_diagnosis_contract_record_bytes_unchanged": true,
+    "no_trial_created": true,
+    "checkpoint_unchanged": false
+  }
+}

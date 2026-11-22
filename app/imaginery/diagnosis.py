@@ -16,6 +16,7 @@ from .store import ProjectStore,atomic_json,digest,validate_source
 from .provenance import file_sha256,freeze_source,verify_retained,source_basis,implementation_hash
 from .file_lock import exclusive_file_lock
 from .diagnosis_interventions import apply_intervention, normalize_patch, patch_operation, nested_patch
+from .diagnosis_requests import validate_probe_request
 
 
 def _number(value,name,minimum=None):
@@ -322,18 +323,18 @@ class Diagnosis:
         return trial
 
     @staticmethod
-    def _attempted(source,record):
-        return {digest(normalize_patch(source,trial['patch'])) for trial in record['trials']}
+    def _attempted(source,record,root=None):
+        return {digest(normalize_patch(source,trial['patch'],root=root)) for trial in record['trials']}
 
     def probe(self,request):
         """Measure an explicit exploratory intervention without predictor claims."""
-        if set(request)-{'diagnosis_id','patch'}:raise ValueError('Exploratory probe accepts no predictions or target answers')
+        validate_probe_request(request)
         folder,_,_=self._read(request['diagnosis_id'])
         with exclusive_file_lock(folder/'operation.lock'):
             folder,record,contract=self._read(request['diagnosis_id'])
-            source=json.loads((folder/'source.json').read_text());normalized=normalize_patch(source,request['patch'])
+            source=json.loads((folder/'source.json').read_text());normalized=normalize_patch(source,request['patch'],root=folder/'input')
             signature=digest(normalized)
-            if signature in self._attempted(source,record):
+            if signature in self._attempted(source,record,folder/'input'):
                 raise ValueError('A completed exploratory probe cannot be repeated as new evidence')
             if not contract.get('native') and 'entity_id' not in request['patch']:
                 raise ValueError('Non-transform interventions require a native observation contract')
@@ -361,12 +362,15 @@ class Diagnosis:
             if len(ids)!=len(set(ids)):raise ValueError('Intervention identities must be distinct')
             source=json.loads((folder/'source.json').read_text());evaluated=[]
             attempted={trial['intervention_sha256'] for trial in record['trials']}
-            experiments=self._attempted(source,record)
+            experiments=self._attempted(source,record,folder/'input')
             for supplied in tests:
                 test=copy.deepcopy(supplied)
                 if set(test)-{'id','patch','measurement_id','axis','predictions','model_evidence','cost'}:
                     raise ValueError('Intervention contains undeclared data; true-cause labels are never admitted')
-                candidate=copy.deepcopy(source);_patch(candidate,test['patch'])
+                if contract.get('native'):
+                    normalize_patch(source,test['patch'],root=folder/'input')
+                else:
+                    candidate=copy.deepcopy(source);_patch(candidate,test['patch'])
                 if not contract.get('native') and set(test['patch'])!={'entity_id','field','value'}:
                     raise ValueError('Non-transform interventions require a native observation contract')
                 if test['measurement_id'] not in {o['id'] for o in contract['observations']} or type(test['axis']) is not int or not 0<=test['axis']<3:
@@ -376,7 +380,7 @@ class Diagnosis:
                     raise ValueError('Scalar image observations have only axis zero')
                 cost=_number(test.get('cost',1),'probe cost',0)
                 signature=digest({k:test[k] for k in ('patch','measurement_id','axis')})
-                experiment=digest(normalize_patch(source,test['patch']))
+                experiment=digest(normalize_patch(source,test['patch'],root=folder/'input'))
                 models=test.get('predictions',{});basis=test.get('model_evidence')
                 if set(models)-set(record['remaining_hypotheses']):raise ValueError('Prediction names an absent hypothesis')
                 if basis:
@@ -419,10 +423,34 @@ class Diagnosis:
                 resources={'cpu':2,'ram_bytes':1500000000})
             if output.get('source_sha256')!=file_sha256(folder/'source.json'):
                 raise ValueError('Independent probe observed different source bytes')
+            measured_source=json.loads((output_dir/'source.json').read_text())
+            if digest(measured_source)!=output.get('intervened_source_sha256'):
+                raise ValueError('Retained native candidate differs from its worker source receipt')
             expected=json.loads((folder/'source.json').read_text())
-            if patch is not None:apply_intervention(expected,patch)
-            if output.get('intervened_source_sha256')!=digest(expected):
-                raise ValueError('Independent probe changed an undeclared source field')
+            normalized=normalize_patch(expected,patch,root=folder/'input') if patch is not None else None
+            mesh_intervention=normalized is not None and normalized['field'] in {
+                'geometry.vertices','geometry.uv','geometry.uv_atlas'}
+            if mesh_intervention:
+                from .diagnosis_interventions import canonical_intervention_source_hash
+                verification_root=folder/'verification'/uuid.uuid4().hex
+                independent=freeze_source(expected,folder/'input',verification_root)
+                expected=independent['source']
+                apply_intervention(expected,patch,root=verification_root)
+                expected_hash=canonical_intervention_source_hash(expected,verification_root)
+                actual_hash=canonical_intervention_source_hash(measured_source,output_dir/'input')
+                if output.get('intervened_canonical_sha256')!=expected_hash or actual_hash!=expected_hash:
+                    raise ValueError('Independent mesh probe changed an undeclared source field or dependency')
+                atomic_json(verification_root/'candidate-source.json',expected)
+                atomic_json(verification_root/'controller-verification.json',{
+                    'expected_canonical_sha256':expected_hash,
+                    'worker_output_hash':receipt['output_hash'],
+                    'worker_run_path':receipt['run_path'],
+                    'input_manifest':independent['manifest_path'],
+                    'scope':'Independent application of the same admitted mesh operation on private retained inputs'})
+            else:
+                if patch is not None:apply_intervention(expected,patch)
+                if output.get('intervened_source_sha256')!=digest(expected):
+                    raise ValueError('Independent probe changed an undeclared source field')
             verify_retained(contract['source_manifest'])
             if source_basis(source,folder/'input')!=contract['retained_basis']:
                 raise ValueError('Retained diagnostic input changed during the native probe')
@@ -452,7 +480,7 @@ class Diagnosis:
             if selected is None:return {'status':'requires_inquiry','remaining_hypotheses':record['remaining_hypotheses']}
             retained_source=json.loads((folder/'source.json').read_text())
             if (selected['intervention_sha256'] in {r['intervention_sha256'] for r in record['trials']} or
-                    digest(normalize_patch(retained_source,selected['test']['patch'])) in self._attempted(retained_source,record)):
+                    digest(normalize_patch(retained_source,selected['test']['patch'],root=folder/'input')) in self._attempted(retained_source,record,folder/'input')):
                 raise ValueError('A completed nondiscriminating probe cannot be repeated as new evidence')
             test=selected['test'];basis=test.get('model_evidence')
             if basis and file_sha256(basis['path'])!=basis['sha256']:raise ValueError('Prediction model changed before execution')
@@ -463,7 +491,7 @@ class Diagnosis:
             compatible=[h for h,bounds in selected['prediction']['enclosures'].items() if bounds is None or bounds[0]<=value<=bounds[1]]
             unexplained=not any(h!='unknown-H' for h in compatible)
             trial={'id':uuid.uuid4().hex,'plan_id':identity,'intervention_sha256':selected['intervention_sha256'],
-                   'experiment_sha256':digest(normalize_patch(retained_source,test['patch'])),
+                   'experiment_sha256':digest(normalize_patch(retained_source,test['patch'],root=folder/'input')),
                    'patch':test['patch'],'observation':value,'compatible_hypotheses':compatible,
                    'unexplained':unexplained,'measurement':output,'actual_receipt':receipt}
             atomic_json(folder/(trial['id']+'.trial.json'),trial)
@@ -489,6 +517,19 @@ class Diagnosis:
                 application=self.service.call(operation,args)
                 if application['checkpoint']['basis']!=source_basis(self.store.snapshot(),self.store.project_dir):
                     raise ValueError('Recovered authoring repair is no longer the current source')
+                measured_meshes=result['measurement'].get('intervention_measurements', [])
+                if measured_meshes:
+                    actual_meshes=application.get('measurements', [])+application.get('uv_measurements', [])
+                    def mesh_identities(rows):
+                        return {(row['entity_id'],row.get('part_id')):
+                                (row['before_sha256'],row['after_sha256']) for row in rows}
+                    if (len(actual_meshes)!=len(measured_meshes) or
+                            mesh_identities(actual_meshes)!=mesh_identities(measured_meshes)):
+                        raise ValueError('Applied mesh bytes differ from the independently measured repair')
+                    result['applied_intervention_meshes']=[{
+                        'entity_id':row['entity_id'],'part_id':row.get('part_id'),
+                        'before_sha256':row['before_sha256'],'after_sha256':row['after_sha256']}
+                        for row in actual_meshes]
             elif source_basis(self.store.snapshot(),self.store.project_dir)==prepared['before_basis']:
                 application=self.service.call(operation,args)
             elif source_basis(self.store.snapshot(),self.store.project_dir)==prepared['expected_after_basis']:
@@ -552,7 +593,8 @@ class Diagnosis:
                 binding=request.get('authoring')
                 if contract.get('authoring') and binding is None:
                     raise ValueError('This diagnosis belongs to an authoring checkpoint; apply through that session')
-                source=self.store.snapshot();normalized=normalize_patch(source,trial['patch'])
+                source=self.store.snapshot();normalized=normalize_patch(source,trial['patch'],root=self.store.project_dir)
+                writer=patch_operation(source,trial['patch'],root=self.store.project_dir)
                 if binding is not None:
                     if not isinstance(binding,dict) or set(binding)!={'session_id','base_revision','expected_checkpoint','action_id'}:
                         raise ValueError('Repair authoring request needs exact checkpoint and action identity')
@@ -560,17 +602,26 @@ class Diagnosis:
                     if contract.get('authoring') and original!=contract['authoring']:
                         raise ValueError('Repair names a different authoring checkpoint')
                     self._authoring_binding(original,contract['original_current_basis'])
-                    operation={'operation':'authoring.edit','args':{**binding,
-                        'patches':[{'target':normalized['target'],'patch':nested_patch(normalized['field'],normalized['value'])}]}}
+                    fields=(writer['args'] if writer['operation']=='authoring.edit' else
+                            {'patches':[{'target':normalized['target'],'patch':nested_patch(normalized['field'],normalized['value'])}]})
+                    operation={'operation':'authoring.edit','args':{**binding,**fields}}
                 else:
-                    operation=patch_operation(source,trial['patch'])
+                    if writer['operation']=='authoring.edit':
+                        raise ValueError('A mesh or UV repair requires its owning authoring checkpoint')
+                    operation=writer
                     operation['args'].update(expected_revision=source['revision'],expected_basis=contract['original_current_basis']['fingerprint'])
                 result['authoring_request']=copy.deepcopy(binding)
-                expected=copy.deepcopy(source);apply_intervention(expected,trial['patch']);expected['revision']+=1
+                # The owned authoring action prepares and commits its immutable
+                # mesh once. Its action ledger owns crash recovery, so a mesh
+                # repair never precomputes files in the live project here.
+                expected_basis=None
+                if writer['operation']!='authoring.edit':
+                    expected=copy.deepcopy(source);apply_intervention(expected,trial['patch']);expected['revision']+=1
+                    expected_basis=source_basis(expected,self.store.project_dir)
                 prepared={'request':copy.deepcopy(request),'result':result,**operation,
                     'store_args':{k:v for k,v in operation['args'].items() if k not in {'expected_revision','expected_basis'}},
                     'before_basis':contract['original_current_basis'],
-                    'expected_after_basis':source_basis(expected,self.store.project_dir)}
+                    'expected_after_basis':expected_basis}
                 path=result['id']+'.prepared.json';atomic_json(folder/path,prepared)
                 record['pending_repair']={'path':path,'sha256':digest(prepared)};atomic_json(folder/'record.json',record)
                 return self._apply_prepared(folder,record,prepared)
