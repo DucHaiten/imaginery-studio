@@ -1,0 +1,1093 @@
+[
+  {
+    "id": "WP00",
+    "title": "Đối chiếu nền hiện có và toàn bộ yêu cầu cũ",
+    "why": "Kế hoạch đề xuất phát triển toàn bộ Studio phải giữ yêu cầu cũ và biết rõ phần đã chạy, còn lỗi hoặc chưa kiểm chứng.",
+    "reuse": [
+      "Giữ nguyên 841 bước v1.5, 57 ca C01-C16, 1269 mục v0.5.0, 85 bổ sung v0.5.1 và Q01-Q15 cùng quy tắc đã đóng băng.",
+      "Giữ PA-SIX gồm room-at-dawn, escapement, site-prompt, ascii-diorama, cutaway, sprite-gen; phân biệt sáu repo này với sáu brief nghiệm thu Q04."
+    ],
+    "change": [
+      "Lập ánh xạ từng yêu cầu tới nguồn, thao tác thực thi, dữ liệu xuất và phép kiểm thực tế; bổ sung những đoạn nối còn thiếu.",
+      "Ghi rõ lỗi chân dung hiện tại, phạm vi renderer, biểu cảm, vật lý và nền tảng; không lấy tên module làm bằng chứng hoàn thành."
+    ],
+    "method": [
+      "Ghim phiên bản nguồn, phụ thuộc và đầu vào; đọc hợp đồng cũ cùng các producer đang được gọi.",
+      "Chạy lại đường sử dụng gốc khi cần xác nhận trạng thái, lưu kết quả đạt và thất bại riêng; lập ca biến đổi để kiểm khả năng dùng chung."
+    ],
+    "interfaces": [
+      "17 WP chỉ nhóm công việc; requirement_id vẫn nối nguyên bước, dependency, gate và tiêu chí cũ; dependencies của WP không thay graph nguồn."
+    ],
+    "depends": [],
+    "outputs": [
+      "Danh mục yêu cầu và trạng thái có dẫn chứng.",
+      "Bộ đầu vào hồi quy, lỗi đã biết và bản đồ phụ thuộc."
+    ],
+    "pass": [
+      "Mọi yêu cầu bắt buộc có nơi thực hiện và phép kiểm hoặc ghi rõ còn thiếu; không tự nới ngưỡng, bỏ bước hoặc đổi thứ tự nghiệm thu cũ.",
+      "Mỗi trạng thái đạt truy ngược được tới dữ liệu thực thi đúng phiên bản."
+    ],
+    "failure": [
+      "Thiếu bằng chứng thì quay lại producer hoặc consumer tương ứng; giữ nguyên yêu cầu gốc khi ghi nhận thất bại."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP00/baseline.json",
+      "evidence/studio_master/WP00/requirements_trace.json"
+    ],
+    "preserve": [
+      "Mục tiêu phim, game, tài nguyên chỉnh sửa được và các công việc ngoài chân dung.",
+      "Lịch sử sửa, bằng chứng cũ và những phần đã đạt."
+    ],
+    "source_paths": [
+      "app/imaginery/specs/cases_v15.json",
+      "app/imaginery/specs/steps_v15.json",
+      "app/imaginery/specs/upgrade_v051_contract.json",
+      "app/imaginery/upgrade_contract.py",
+      "docs/DEVELOPMENT_DIRECTION.md",
+      "governance/targets/requirements.json"
+    ],
+    "qualification_depends": [],
+    "integration_requires": [
+      "Bản đồ WP phải truy ngược tới graph nguồn; số bước hoặc gate cũ không bị thay bằng số WP."
+    ]
+  },
+  {
+    "id": "WP01",
+    "title": "Một nguồn cảnh, quyền sở hữu và thời gian chung",
+    "why": "Mọi công cụ mới phải sửa đúng cảnh và đúng phiên bản mà người dùng đang thấy; các hệ thống cần cùng hiểu bộ phận, hệ trục và thời điểm.",
+    "reuse": [
+      "ProjectStore, snapshot bất biến, binding, lịch sử giao dịch và đường thao tác chung của StudioService.",
+      "Cách viewport chọn đối tượng từ đúng frame đã trình bày và camera tạo frame đó."
+    ],
+    "change": [
+      "Chuẩn hóa liên kết entity, part, material, rig, clip, reference và mã sinh thành định danh ổn định.",
+      "Bổ sung ánh xạ từ vùng ảnh tới bộ phận, tham số và nguồn tạo; khai báo rõ quyền ghi của từng producer."
+    ],
+    "method": [
+      "Mọi đề xuất mang base_revision, phạm vi sửa và định danh thao tác; chỉ ProjectStore công bố thay đổi.",
+      "Giữ mét và hệ Z-up của cảnh; chuyển đổi hệ trục, đơn vị và đồng hồ ở ranh giới nhập dữ liệu.",
+      "Học cách chọn vùng gắn với nguồn của site-prompt, đưa vào picking và binding hiện có; đồng bộ thời gian cảnh với frame, mẫu âm thanh và bước vật lý.",
+      "Canon và trạng thái chủ quan NCL giữ lineage; kết quả thế giới chỉ nhận từ sự kiện đã chấp nhận, không do mô tả suy ra.",
+      "Snapshot xác định coherent cut của các owner đang dùng: revision, tick và sequence tương ứng phải nhất quán; hidden state solver/DSP/VM/population được lưu hoặc tham chiếu bằng replay đã kiểm định, không chỉ chụp biến nhìn thấy."
+    ],
+    "interfaces": [
+      "Giao dịch nguồn, snapshot, selection handle và time mapping dùng chung giữa giao diện, CLI, agent và consumer."
+    ],
+    "depends": [
+      "WP00"
+    ],
+    "outputs": [
+      "Hợp đồng định danh, sở hữu và chuyển đổi thời gian.",
+      "Bản đồ nguồn của vùng được chọn."
+    ],
+    "pass": [
+      "Cùng thao tác từ giao diện và agent cho cùng trạng thái nguồn; gửi lại action_id không sửa lần thứ hai.",
+      "Frame cũ không áp sửa nhầm sang phiên bản mới; undo rồi mở lại khôi phục cùng dữ liệu."
+    ],
+    "failure": [
+      "Sai vị trí hoặc thời điểm thì kiểm phép chuyển đổi và binding trước khi sửa hình học."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP01/transaction_replay.json",
+      "evidence/studio_master/WP01/source_pick.json"
+    ],
+    "preserve": [
+      "Một nguồn cảnh có thẩm quyền; EngineHost giữ trạng thái vật lý đã chấp nhận.",
+      "Không tạo document Ink hoặc bộ điều phối thứ hai làm chủ cảnh."
+    ],
+    "source_paths": [
+      "app/imaginery/store.py",
+      "app/imaginery/snapshot.py",
+      "app/imaginery/bindings.py",
+      "app/imaginery/ui.py",
+      "app/imaginery/service.py",
+      "https://github.com/johntony1/site-prompt/blob/43714a3c0aef06e28b3edbf52ebf491e5e945a49/plugin/server/place.mjs",
+      "app/imaginery/narrative.py"
+    ],
+    "qualification_depends": [
+      "WP00"
+    ],
+    "integration_requires": [
+      "Giao dịch, NCL và world event cùng định danh và đồng hồ; nguồn tác giả và trạng thái vật lý giữ quyền sở hữu riêng đã định."
+    ]
+  },
+  {
+    "id": "WP02",
+    "title": "Dựng liên tục, sửa theo vùng và tái dựng phần liên quan",
+    "why": "Cần nhìn và chỉnh ngay trong một công đoạn dài, giữ phần đã đạt và cho công việc tiếp tục từ thay đổi đã chấp nhận.",
+    "reuse": [
+      "authoring_session, authoring_step, task_continuation và kiểm quan hệ không gian.",
+      "Ink p23 giữ overrides, p24 theo dõi ID/vùng, p26 tái dùng chunk; các file này đã nằm trong vendor."
+    ],
+    "change": [
+      "Mở hợp đồng checkpoint cho các producer hình học, vật liệu, bố trí và chuyển động.",
+      "Nối phụ thuộc theo bộ phận, tham số, vùng ảnh và khoảng thời gian vào cache hiện có."
+    ],
+    "method": [
+      "Producer xuất trạng thái chỉnh sửa được tại mốc có ý nghĩa; quan sát native gắn đúng checkpoint trước khi tiếp tục.",
+      "Dùng ID và quy tắc sinh ổn định để áp lại sửa tay; truy vấn vùng lân cận và đo lại các quan hệ chịu ảnh hưởng.",
+      "Chia công việc thành phần preview/final; hủy lượt đã lỗi thời, giữ dấu mất hiệu lực chưa xử lý, chỉ công bố patch của lượt còn hiệu lực."
+    ],
+    "interfaces": [
+      "Checkpoint/resume của producer dùng sổ hành động hiện có; chunk nhận key, revision, bounds và dependencies từ nguồn Studio."
+    ],
+    "depends": [
+      "WP01"
+    ],
+    "outputs": [
+      "Vòng dựng, nhìn, sửa, tiếp tục dùng chung.",
+      "Báo cáo phần chạy lại và phần được tái dùng."
+    ],
+    "pass": [
+      "Sửa giữa lượt dựng rồi tiếp tục cho kết quả từ phiên bản mới; kết quả cũ không ghi đè.",
+      "Đỉnh ngoài phạm vi sửa giữ nguyên; phần không phụ thuộc có cùng hash; quan hệ cổ áo, lối đi hoặc tiếp xúc được đo lại."
+    ],
+    "failure": [
+      "Mất sửa tay quay về ID/override; sửa lan rộng quay về phụ thuộc; không cập nhật phần liên quan quay về spatial query."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP02/interrupted_edit.json",
+      "evidence/studio_master/WP02/rebuild_map.json"
+    ],
+    "preserve": [
+      "Giao dịch, undo, quyền nguồn và tiêu chí hoàn thành ban đầu."
+    ],
+    "source_paths": [
+      "app/imaginery/authoring_session.py",
+      "app/imaginery/authoring_step.py",
+      "app/imaginery/authoring_relations.py",
+      "app/imaginery/task_continuation.py",
+      "vendor/ink/src/kit/p23-authoring-document.js",
+      "vendor/ink/src/kit/p24-authoring-context.js",
+      "vendor/ink/src/kit/p26-procedural-chunks.js"
+    ],
+    "qualification_depends": [
+      "WP04",
+      "WP05",
+      "WP09"
+    ],
+    "integration_requires": [
+      "Nhận part/bounds từ WP04, field/material từ WP05 và frame/ROI thật từ WP09 để kiểm sửa giữa lượt dựng và dựng lại cục bộ."
+    ]
+  },
+  {
+    "id": "WP03",
+    "title": "Tham chiếu và tái dựng từ ảnh, video, văn bản, mesh",
+    "why": "Studio phải chuyển nhiều loại đầu vào thành dữ liệu cảnh có thể sửa, đồng thời giữ rõ phần quan sát được và phần được suy đoán.",
+    "reuse": [
+      "reference.py, camera hiệu chuẩn, khớp đa góc, visual hull, nhập depth và model.",
+      "Hợp đồng tham chiếu và vòng production đang dùng cho bài chân dung."
+    ],
+    "change": [
+      "Tổng quát hóa quan sát theo bộ phận, đường bao, bề mặt và chuyển động; tách bộ đo mặt người thành một provider.",
+      "Khai báo vai trò tham chiếu: nhận dạng, tỷ lệ, vật liệu, ánh sáng, bố cục, phong cách hoặc chuyển động.",
+      "BR-WEB bổ sung tham chiếu web/DOM, computed style, viewport và các hành vi vào hợp đồng reference chung; giữ mức xác nhận của source mapping."
+    ],
+    "method": [
+      "Phân loại silhouette, biên che khuất, nếp hình học, biên màu và bóng; giữ độ tin cậy và chỉnh sửa của người dùng.",
+      "Ước lượng camera, tỷ lệ và hình dạng theo nhiều giả thuyết; màu ảnh không tự trở thành độ sâu mét.",
+      "Video cung cấp frame và track có thời gian; văn bản thành ràng buộc thiết kế; mesh giữ topology, vật liệu và đơn vị gốc.",
+      "Áp dụng reference-to-game vào quyền ưu tiên tham chiếu và review gắn revision, qua hợp đồng hiện có."
+    ],
+    "interfaces": [
+      "ObservationSet dùng chung lưu nguồn, camera, mask, contour, depth, confidence, time và vùng chưa quan sát."
+    ],
+    "depends": [
+      "WP01"
+    ],
+    "outputs": [
+      "Quan sát chuẩn hóa và mesh khởi đầu có thể sửa.",
+      "Báo cáo giả định, sai số đa góc và vùng còn thiếu dữ liệu.",
+      "Nhánh web có reference record và hợp đồng hình ảnh, responsive, chức năng để WP13 dùng trong AC05/AC06."
+    ],
+    "pass": [
+      "Ảnh giữ riêng để đánh giá không tham gia fitting; sai số được so với ngưỡng khai báo của bài.",
+      "Sửa contour làm thay đổi đúng bộ phận; phần khuất vẫn mang nhãn suy đoán; nhập mesh không tự đổi tỷ lệ."
+    ],
+    "failure": [
+      "Sai nhiều góc quay về camera hoặc tương ứng; sai một lớp quay về mask và phân loại biên."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP03/observation_contract.json",
+      "evidence/studio_master/WP03/heldout_views.json"
+    ],
+    "preserve": [
+      "Các provider chân dung, ảnh thô, depth và nhập tài nguyên đã có."
+    ],
+    "source_paths": [
+      "app/imaginery/reference.py",
+      "app/imaginery/reconstruction.py",
+      "app/imaginery/reconstruction_images.py",
+      "app/imaginery/reconstruction_depth.py",
+      "app/imaginery/assets.py",
+      "https://github.com/gokayfem/reference-to-game/blob/766491a44f9ed62ff26d427ae570e61a3dd2e83f/skills/reference-to-game/scripts/r2g/core.py"
+    ],
+    "qualification_depends": [
+      "WP01",
+      "WP04"
+    ],
+    "integration_requires": [
+      "Quan sát camera/contour/depth phải tạo hoặc fit được GeometryPart của WP04; hình học phổ quát vẫn chạy khi không có ảnh tham chiếu."
+    ]
+  },
+  {
+    "id": "WP04",
+    "title": "Hình học theo bộ phận và mật độ chi tiết thích ứng",
+    "why": "Mở từ một bộ phận ra vật thể hoặc cơ thể lớn phải giữ chi tiết nguồn và quan hệ ở đường nối.",
+    "reuse": [
+      "geometry.py, geometry_v050, mesh repair, UV metrics, surface graft và Ink source-mesh worker.",
+      "Nguồn hình học theo mét, part ID, mặt cắt và ràng buộc tiếp xúc hiện có."
+    ],
+    "change": [
+      "Bổ sung cấu trúc lõi và lớp phủ cho mesh, đường cong, trường khoảng cách và thể tích.",
+      "Quản lý chi tiết theo vùng và kích thước đặc trưng; giữ bản nguồn cùng các mức hiển thị dẫn xuất."
+    ],
+    "method": [
+      "Đặt hệ trục và mặt cắt đo kích thước trước; chỉnh khối thô theo tham chiếu rồi bổ sung lớp.",
+      "Đánh giá adaptive sampling mới của Ink theo độ cong và silhouette; nối vào mật độ địa phương, không giảm bản nguồn để vừa một ngân sách cố định.",
+      "Học thao tác vùng, sửa lưới và đo UV của Vibe3D; triển khai qua selection và geometry của Studio.",
+      "Dùng biên chung, chuyển tiếp độ cong và tags để nối các vùng; giảm lưới chỉ trong sai số đã khai báo."
+    ],
+    "interfaces": [
+      "GeometryPart giữ owner, frame, source field/mesh, boundary, detail scale và các bản dẫn xuất."
+    ],
+    "depends": [
+      "WP01"
+    ],
+    "outputs": [
+      "Mesh và cấu trúc bộ phận chỉnh sửa được.",
+      "Bản đồ mật độ, đường nối, sai số và chi phí dựng."
+    ],
+    "pass": [
+      "Thêm thân hoặc cảnh không làm mất dữ liệu cận cảnh đã giữ; so lại cùng camera và mức phóng đại.",
+      "Đường nối kín theo hợp đồng; tự giao cắt, đỉnh suy biến và sai UV được đo trên mesh xuất thật."
+    ],
+    "failure": [
+      "Sai dáng quay về lõi và tỷ lệ; rách đường nối quay về biên chung; mất chi tiết quay về sampling hoặc giảm lưới."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP04/detail_retention.json",
+      "evidence/studio_master/WP04/part_boundaries.json"
+    ],
+    "preserve": [
+      "Định danh bộ phận, chỉnh sửa cũ, vật liệu và dữ liệu nguồn độ phân giải cao."
+    ],
+    "source_paths": [
+      "app/imaginery/geometry.py",
+      "app/imaginery/geometry_v050.py",
+      "app/imaginery/reconstruction_surface.py",
+      "app/imaginery/authoring_geometry.py",
+      "vendor/ink/worker.cjs",
+      "https://github.com/kevinpbuckley/Vibe3D",
+      "https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/11051ea333e9b360ca821257207bd6e415871f67/src/sculpt-sampling.js"
+    ],
+    "qualification_depends": [
+      "WP01"
+    ],
+    "integration_requires": [
+      "Bộ phận và biên hình học xuất cùng ownership/source mapping WP01, làm hợp đồng ổn định cho vật liệu, rig và collider."
+    ]
+  },
+  {
+    "id": "WP05",
+    "title": "Lớp phủ, vật liệu và phân biệt lỗi ánh sáng",
+    "why": "Da, tóc, vải, sơn và vật liệu phải bám đúng hình học; một vệt tối cần được phân biệt với xuyên bề mặt, pháp tuyến hoặc bóng đổ.",
+    "reuse": [
+      "fields.py, inverse_material.py, appearance reconstruction và phép đo lớp phủ hiện có.",
+      "Mask chung cho các kênh vật liệu, tọa độ bề mặt theo mét và renderer native."
+    ],
+    "change": [
+      "Mở hợp đồng độ dày, phạm vi phủ, tiếp giáp và độ nổi cho vật liệu nhiều lớp.",
+      "Tách màu nền, nhám, normal, displacement và ánh sáng ảnh tham chiếu; quản lý texture theo vùng."
+    ],
+    "method": [
+      "Giữ camera, lần lượt render vật liệu phẳng, pháp tuyến, lớp riêng và ánh sáng cô lập để tạo bằng chứng nguyên nhân.",
+      "Học room-at-dawn về quan hệ vải với mặt đỡ, nếp gấp nhiều cấp và vùng cần chi tiết; gắn nếp vào cấu trúc và biến dạng.",
+      "Bổ sung ô texture và mật độ theo bề mặt; các kênh dùng cùng mask, đúng không gian màu và hệ tiếp tuyến.",
+      "Fit vật liệu/đèn bằng frame native, giữ quan sát riêng để đánh giá và lưu phương án còn mơ hồ."
+    ],
+    "interfaces": [
+      "LayerContract nối phần lõi, lớp phủ, độ dày, khoảng hở, vùng phải phủ và các kênh vật liệu."
+    ],
+    "depends": [
+      "WP01"
+    ],
+    "outputs": [
+      "Vật liệu và lớp phủ có nguồn chỉnh sửa.",
+      "Bộ quan sát phân biệt hình học, vật liệu, pháp tuyến và ánh sáng."
+    ],
+    "pass": [
+      "Không giao cắt chưa đủ: các vùng cần phủ cũng được kiểm bằng mặt nạ và góc nhìn.",
+      "Đổi đèn tái dùng hình học không đổi; chi tiết vật liệu cũ giữ nguyên; ca lỗi được cấy có báo cáo chỉ đúng yếu tố gây lỗi.",
+      "Giữ Q03: bê tông, gỗ, kim loại, coat/sơn xe, cao su, kính dày, nước, lá, vải, da và tóc đều được xem cận, đổi đèn; kiểm hình học, tán xạ da và shading tóc riêng."
+    ],
+    "failure": [
+      "Che thiếu quay về hình học lớp; sai màu qua nhiều góc quay về phản xạ/ánh sáng; vân giãn quay về UV hoặc metric field."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP05/layer_coverage.json",
+      "evidence/studio_master/WP05/isolated_passes.json"
+    ],
+    "preserve": [
+      "Mask, seed, chi tiết thủ công và các phép fit đã có."
+    ],
+    "source_paths": [
+      "app/imaginery/fields.py",
+      "app/imaginery/inverse_material.py",
+      "app/imaginery/reconstruction_appearance.py",
+      "app/imaginery/portrait_body_contact.py",
+      "https://github.com/Leonxlnx/room-at-dawn/blob/main/src/scene/parts/bed.js",
+      "governance/targets/requirements.json"
+    ],
+    "qualification_depends": [
+      "WP04"
+    ],
+    "integration_requires": [
+      "Bám SurfaceDomain, UV, tiếp giáp và độ dày từ WP04; texture, displacement và layer coverage được kiểm trên hình học thật."
+    ]
+  },
+  {
+    "id": "WP06",
+    "title": "Khung điều khiển, biểu cảm và biến dạng sinh vật",
+    "why": "Cấu trúc chuyển động và biểu cảm phải có từ lúc dựng khối, để chi tiết bổ sung sau vẫn chuyển động đúng trên cùng cơ thể.",
+    "reuse": [
+      "actors.py đã có rig, skin, FK, IK và retarget; face_performance đã tạo morph từ video hoặc speech.",
+      "face_body_composition giữ một nguồn rest vertices và áp facial morph trước skinning."
+    ],
+    "change": [
+      "Mở profile cấu trúc cho nhiều chi, cánh, đuôi, chuỗi uốn và bộ phận tùy ý.",
+      "Bổ sung vùng mắt, mí, hàm, môi, má hoặc cơ quan biểu đạt riêng cùng corrective morph theo tổ hợp chuyển động."
+    ],
+    "method": [
+      "Khai báo vai trò bộ phận, khớp, hệ trục, vùng ảnh hưởng và vùng giữ hình; suy đoán khung vẫn lưu căn cứ.",
+      "Kiểm chớp mắt, khép môi, mở hàm và chuyển tiếp biểu cảm ở lưới thô trước khi thêm vi chi tiết.",
+      "Học Vibe3D về sửa skin weight theo vùng, cutaway về cấu trúc nhiều chân, Ink về retarget theo vai trò và rest frame.",
+      "Đưa phồng, trượt, co giãn và nếp phụ thuộc tư thế vào cùng thứ tự biến dạng; thực thể mềm dùng trường/thể tích phù hợp."
+    ],
+    "interfaces": [
+      "RigProfile, DeformationStack và expression channels gắn mesh identity, rest owner, giới hạn và ý nghĩa quan sát/sinh thành."
+    ],
+    "depends": [
+      "WP01"
+    ],
+    "outputs": [
+      "Rig, trọng số, morph, điều khiển và clip có thể chỉnh sửa.",
+      "Báo cáo tiếp xúc mí/môi, thể tích và phần chưa ánh xạ."
+    ],
+    "pass": [
+      "Morph rồi skin chỉ tác động một lần; kết hợp mặt với thân giữ cùng điểm gắn và thời gian.",
+      "Ngoài vùng điều khiển không đổi; biểu cảm liên tục qua các tổ hợp và giữ đặc trưng đối tượng trong review đa góc."
+    ],
+    "failure": [
+      "Méo khi chuyển động quay về rest frame, trọng số hoặc thứ tự biến dạng; sai nét ở trạng thái nghỉ quay về cấu trúc lõi."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP06/deformation_matrix.json",
+      "evidence/studio_master/WP06/expression_review.json"
+    ],
+    "preserve": [
+      "Các rig, morph, clip nhập sẵn và đường facial performance hiện có."
+    ],
+    "source_paths": [
+      "app/imaginery/actors.py",
+      "app/imaginery/face_performance.py",
+      "app/imaginery/face_body_composition.py",
+      "https://github.com/kevinpbuckley/Vibe3D",
+      "https://github.com/Nyxera0x/cutaway/blob/5d8f1c6efe0ed65a8fc7647a7a2a3ee9fbb4d20a/sims/tarantula-shared/spider.js",
+      "https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/11051ea333e9b360ca821257207bd6e415871f67/src/kit/phh-motion-retarget.js"
+    ],
+    "qualification_depends": [
+      "WP04"
+    ],
+    "integration_requires": [
+      "Rig/morph dùng GeometryPart và rest identity WP04; kết hợp mặt/thân với physics và timeline được nghiệm thu tại WP07 và WP12."
+    ]
+  },
+  {
+    "id": "WP07",
+    "title": "Chuyển động, tiếp xúc và vật lý có cùng chủ trạng thái",
+    "why": "Chuyển động sinh ra phải khớp với vật thể và trạng thái thực tế trong cảnh, gồm chân đặt đất, tay cầm vật, vải và chất lỏng.",
+    "reuse": [
+      "EngineHost, world_motion, actor observations và kiểm collision hiện có.",
+      "nonrigid.py đã ghép vật thể biến dạng và SPH vào world owner, dùng cùng bước được chấp nhận."
+    ],
+    "change": [
+      "Bổ sung provider chuyển động và mục tiêu tương tác gắn vào đồ vật.",
+      "Mở kiểm tiếp xúc theo thời gian, trượt chân, độ căng, xuyên lớp, vải/tóc và trao đổi lực."
+    ],
+    "method": [
+      "Đưa MotionBricks vào vai trò tạo pose/clip cho cấu trúc hỗ trợ, chuyển đúng khớp, trục và đồng hồ vào actor hiện có.",
+      "Mô tả ngồi, vượt chướng ngại hoặc cầm vật bằng chuỗi mục tiêu theo hệ trục đồ vật; đồ vật di chuyển thì mục tiêu cập nhật.",
+      "Dùng trạng thái EngineHost đã chấp nhận làm căn cứ tiếp tục; clip dự đoán không tự thay kết quả vật lý.",
+      "Checkpoint lưu cả trạng thái solver và đầu vào; phân biệt hiệu ứng trường được tác giả đặt với mô phỏng lực thật.",
+      "Khôi phục từ coherent cut và hidden state của solver cùng các owner liên quan; seek không tự chạy lại sự kiện đã chấp nhận hoặc tạo một thế giới mô phỏng thứ hai."
+    ],
+    "interfaces": [
+      "MotionProvider trả pose/clip và phạm vi hỗ trợ; ContactSchedule nối actor, surface, thời gian và sai số cho phép."
+    ],
+    "depends": [
+      "WP01"
+    ],
+    "outputs": [
+      "Clip tương tác và mô phỏng tiếp tục được.",
+      "Chuỗi tiếp xúc, sai số và trạng thái vật lý có nguồn xác nhận."
+    ],
+    "pass": [
+      "Replay cho cùng trạng thái trong dung sai solver đã khai báo; bàn chân/tay giữ tiếp xúc theo mục tiêu.",
+      "Dời vật đỡ làm đổi đích tương tác và bằng chứng tiếp xúc; không phát sinh hai thế giới vật lý cùng tiến thời gian."
+    ],
+    "failure": [
+      "Sai lực quay về solver; sai đích quay về hệ trục tương tác; trượt quay về contact phase, IK hoặc clip."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP07/contact_tracks.json",
+      "evidence/studio_master/WP07/world_replay.json"
+    ],
+    "preserve": [
+      "Quyền trạng thái vật lý của EngineHost và các đường gait, rig, fluid hiện có."
+    ],
+    "source_paths": [
+      "app/imaginery/enginehost.py",
+      "app/imaginery/world_motion.py",
+      "app/imaginery/nonrigid.py",
+      "app/imaginery/actor_observations.py",
+      "https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/motionbricks/runtime/smart_primitive.py",
+      "https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md"
+    ],
+    "qualification_depends": [
+      "WP04",
+      "WP06"
+    ],
+    "integration_requires": [
+      "Pose/skin WP06 và bề mặt/collider WP04 đi vào cùng world step; contact, fluid và biến dạng phải trả về trạng thái cho renderer/timeline."
+    ]
+  },
+  {
+    "id": "WP08",
+    "title": "Thế giới, bố trí, đường đi và môi trường",
+    "why": "Studio cần dựng được không gian có thể dùng cho phim và tương tác, đồng thời hiểu tác động của mỗi thay đổi tới các vùng xung quanh.",
+    "reuse": [
+      "space_tools giải phòng, portal, kết nối và mặt bằng; scene_builders, recipes, semantic_assets.",
+      "Hình học nguồn theo bộ phận và các phép kiểm lối đi/collision hiện có."
+    ],
+    "change": [
+      "Mở mô tả công năng, quan hệ phòng, bề mặt đỡ, vùng mở cửa, địa hình và các phần môi trường.",
+      "Bổ sung phân vùng dựng, truy vấn và cập nhật đường đi theo vùng bị thay đổi."
+    ],
+    "method": [
+      "Giải ràng buộc kích thước và kết nối trước, rồi đặt cấu kiện, đồ vật và chi tiết theo hệ trục chung.",
+      "Học room-at-dawn về bố trí có quan hệ mặt đỡ và phân lớp chi tiết; giữ danh tính từng cấu kiện để sửa lại.",
+      "Khi dời bàn hoặc thay cửa, tính lại vùng chiếm chỗ, khoảng mở và kết nối liên quan; kiểm bằng hình học mà runtime dùng.",
+      "Môi trường, ánh sáng theo giờ và thời tiết nhận thời gian chung; thay đổi cục bộ làm mất hiệu lực đúng dữ liệu dẫn xuất."
+    ],
+    "interfaces": [
+      "SpatialProgramme, Portal và SupportSurface cùng tham chiếu entity/part; navigation nhận kích thước tác nhân khai báo."
+    ],
+    "depends": [
+      "WP01"
+    ],
+    "outputs": [
+      "Cảnh có cấu kiện, công năng và đường đi chỉnh sửa được.",
+      "Bản đồ khoảng hở, kết nối và vùng phải dựng lại."
+    ],
+    "pass": [
+      "Thay đổi cửa hoặc đồ vật được phản ánh trong đường đi và khoảng trống đo thật.",
+      "Bố trí sinh lại giữ chỉnh sửa đã chấp nhận; các scene cũ vẫn mở, sửa và xuất được."
+    ],
+    "failure": [
+      "Không đi qua được quay về portal, collider hoặc kích thước tác nhân; sai bố cục quay về ràng buộc trước khi thêm trang trí."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP08/layout_connectivity.json",
+      "evidence/studio_master/WP08/edit_propagation.json"
+    ],
+    "preserve": [
+      "Sáu preset, đối tượng thư viện, seed và hệ collision hiện có."
+    ],
+    "source_paths": [
+      "app/imaginery/space_tools.py",
+      "app/imaginery/scene_builder.py",
+      "app/imaginery/scene_builders/dayroom.py",
+      "app/imaginery/semantic_assets.py",
+      "app/imaginery/physics.py",
+      "https://github.com/Leonxlnx/room-at-dawn/blob/main/docs/ARCHITECTURE.md"
+    ],
+    "qualification_depends": [
+      "WP04",
+      "WP07"
+    ],
+    "integration_requires": [
+      "Portal, nav và vùng tương tác dùng geometry WP04 cùng kích thước/collision actor WP07; cửa và vật đỡ không có bản hình học kiểm riêng bị lệch."
+    ]
+  },
+  {
+    "id": "WP09",
+    "title": "Renderer, R2, nhiễu, nhấp nháy và chi tiết đầu ra",
+    "why": "Chất lượng tài nguyên chỉ có ý nghĩa khi renderer trình bày đúng chi tiết, vật liệu và chuyển động trong ảnh lẫn video.",
+    "reuse": [
+      "Renderer native, convergence, motion guides, video export, jobs và resource pool.",
+      "temporal.py hiện triển khai R2DENOISE/R2TAA trên CPU; R2UPSCALE còn là mục tiêu phải triển khai riêng."
+    ],
+    "change": [
+      "Mở tương ứng theo thời gian cho bề mặt biến dạng và các trường hợp vật liệu được hỗ trợ.",
+      "Xây R2UPSCALE có đầu vào, lịch sử, kiểm lỗi và đường tắt rõ; quản lý chất lượng theo ảnh, vùng và phần cảnh."
+    ],
+    "method": [
+      "Giữ mẫu radiance tuyến tính cùng depth, normal, identity, coverage và motion đúng nguồn.",
+      "Hủy lịch sử theo camera cut, thay hình học/vật liệu và vùng mất tương ứng; không tái dùng lịch sử đã mờ hóa nhiều lần.",
+      "Đo nhiễu bằng các luồng Monte Carlo độc lập; đo ổn định thời gian trên cảnh tĩnh, chuyển động, che khuất và biến dạng.",
+      "Tối ưu compile/cache/GPU và vùng footprint ở cùng chất lượng đã đạt; giữ mật độ nguồn, preset và chi tiết mảnh khi dùng R2."
+    ],
+    "interfaces": [
+      "RenderSnapshot và QualityContract khai báo backend, sampling, reconstruction, vùng quan tâm và chi phí thực đo."
+    ],
+    "depends": [
+      "WP01"
+    ],
+    "outputs": [
+      "Ảnh/video native và các pass truy nguyên được.",
+      "Báo cáo chất lượng, thời gian, bộ nhớ và lịch sử R2."
+    ],
+    "pass": [
+      "Theo Q07, mọi view nghiệm thu có 3840 × 2160 raw linear EXR và ảnh chuyển màu; giữ seed, số mẫu, camera, thời gian và kiểm hội tụ bằng raw với seed độc lập.",
+      "R2DENOISE, R2TAA và R2UPSCALE có bằng chứng đường chạy riêng; Q08 kiểm ghosting/nhấp nháy trên clip đủ thời lượng, không lấy lọc mờ hoặc hạ chất lượng để đạt.",
+      "Giữ Q09 và R-PERFORMANCE khi đo GPU; preset, asset và độ phân giải nội bộ được cố định trước, báo compile/cache, GPU time, VRAM và frame stall."
+    ],
+    "failure": [
+      "Ghosting quay về correspondence/history; mất chi tiết quay về sampling/filter; sai sáng quay về integrator và vật liệu."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP09/temporal_quality.json",
+      "evidence/studio_master/WP09/quality_cost.json"
+    ],
+    "preserve": [
+      "Backend native, ảnh tuyến tính gốc, lịch sử quan sát và các chế độ R2 đã kiểm."
+    ],
+    "source_paths": [
+      "app/imaginery/renderer.py",
+      "app/imaginery/temporal.py",
+      "app/imaginery/motion_guides.py",
+      "app/imaginery/convergence.py",
+      "app/imaginery/video.py",
+      "app/imaginery/r2_filter.py",
+      "app/imaginery/resource_pool.py",
+      "governance/targets/requirements.json"
+    ],
+    "qualification_depends": [
+      "WP04",
+      "WP05",
+      "WP06",
+      "WP07"
+    ],
+    "integration_requires": [
+      "Mesh WP04, channels WP05, skin/morph WP06 và chuyển động/cloth/fluid WP07 phải cấp guide và identity đúng cho render/R2."
+    ]
+  },
+  {
+    "id": "WP10",
+    "title": "Chẩn đoán nguyên nhân và vòng sửa có bằng chứng",
+    "why": "Khi kết quả sai, Studio phải tìm công đoạn gây sai và sửa từ đó, thay vì đẩy lỗi sang bước sau hoặc đổi tiêu chí để đạt.",
+    "reuse": [
+      "diagnosis, diagnosis_worker, verification_loop, convergence, production_review và workflow hiện có.",
+      "Tách phép đo khách quan khỏi nhận xét hình ảnh của host và người dùng.",
+      "CPS giữ hợp đồng mục tiêu bất biến và nguồn của từng nhận định; các gate vẫn thuộc quy trình nguồn."
+    ],
+    "change": [
+      "Mở phép thử từ transform/điểm đo sang hình học, lớp phủ, vật liệu, ánh sáng, skin và thời gian.",
+      "Liên kết mỗi phát hiện với nguồn sinh, phụ thuộc và thao tác sửa có thể kiểm chứng."
+    ],
+    "method": [
+      "Giữ camera và điều kiện so sánh; chọn can thiệp phân biệt các giả thuyết còn lại, ghi trước dự đoán và sai số.",
+      "Worker đo không nhận đáp án mong đợi; đo kết quả thật và cập nhật mức tin cậy của giả thuyết.",
+      "Nếu bước cuối thất bại, truy ngược về quan sát, khung, lớp hoặc ánh sáng gây lỗi; giữ các phần đã đạt.",
+      "Dùng review gắn phiên bản theo reference-to-game trong vòng hiện tại; giữ nguyên các phát hiện âm tính sau mỗi lượt."
+    ],
+    "interfaces": [
+      "Finding nối observation, affected source, hypothesis, intervention, measurement và repair lineage."
+    ],
+    "depends": [
+      "WP01"
+    ],
+    "outputs": [
+      "Hồ sơ nguyên nhân, lượt thử và sửa.",
+      "Quyết định tiếp tục/quay lại theo tiêu chí gốc."
+    ],
+    "pass": [
+      "Ca lỗi được cấy riêng về xuyên lớp, normal, vật liệu và bóng có phép thử phân biệt bằng dữ liệu thực.",
+      "Kết quả thất bại không biến thành đạt do thay tên check; review cũ mất hiệu lực khi ảnh hoặc nguồn liên quan đổi."
+    ],
+    "failure": [
+      "Phép thử không phân biệt được thì bổ sung quan sát; sửa không cải thiện thì mở lại giả thuyết nguồn, không lặp cùng can thiệp."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP10/causal_probes.json",
+      "evidence/studio_master/WP10/repair_lineage.json"
+    ],
+    "preserve": [
+      "Một vòng kiểm chứng hiện có, tiêu chí gốc và phân biệt sự thật với nhận định."
+    ],
+    "source_paths": [
+      "app/imaginery/diagnosis.py",
+      "app/imaginery/diagnosis_worker.py",
+      "app/imaginery/verification_loop.py",
+      "app/imaginery/production_review.py",
+      "app/imaginery/workflow.py",
+      "https://github.com/gokayfem/reference-to-game/blob/766491a44f9ed62ff26d427ae570e61a3dd2e83f/skills/reference-to-game/references/style-direction.md",
+      "app/imaginery/cps.py"
+    ],
+    "qualification_depends": [
+      "WP02",
+      "WP03",
+      "WP05",
+      "WP07",
+      "WP09"
+    ],
+    "integration_requires": [
+      "Nhận quan sát native/ROI WP09, reference WP03 và lịch sử sửa WP02; các can thiệp material/physics trả dữ liệu thật trước khi chọn nguyên nhân."
+    ]
+  },
+  {
+    "id": "WP11",
+    "title": "Driver mục tiêu, chọn công cụ, tạo năng lực và thư viện dùng lại",
+    "why": "Kinh nghiệm sửa phải trở thành năng lực dùng được ở bài khác, giảm việc viết kịch bản riêng và giữ liên hệ giữa quan sát với thao tác.",
+    "reuse": [
+      "CapabilityPlanner, provider có kiểu, capability_transactions, SynthesisFactory và SemanticLibrary.",
+      "CPS, nguồn gốc candidate và tập kiểm riêng đã có."
+    ],
+    "change": [
+      "Cho planner nhận phát hiện như phủ thiếu, xuyên lớp, sai silhouette, cửa bị chắn hoặc trượt tiếp xúc.",
+      "Gắn thư viện tài nguyên và recipe sửa với điều kiện áp dụng, phần bị ảnh hưởng, chi phí và bằng chứng chất lượng.",
+      "Giữ đủ C14: discovery sinh nghĩa vụ trước inventory; scheduler, fairness, remaining và resume dùng TaskDriver hiện có. Đồ thị yêu cầu, implementation và bằng chứng độc lập; thiếu provider không xóa nghĩa vụ.",
+      "BR-WEB đăng ký adapter đọc/chọn/sửa nguồn web, build/run, tương tác và so sánh; planner chọn theo kiểu nguồn web và quan sát web qua registry hiện có."
+    ],
+    "method": [
+      "Mỗi provider khai báo đầu vào/đầu ra, đơn vị, cấu trúc hỗ trợ và phép kiểm kết quả; kế hoạch được chọn vẫn phải thực thi.",
+      "Tái dùng recipe có tham số và ví dụ biến đổi, giữ các quyết định sửa tay trong nguồn.",
+      "Factory phải tạo implementation thật theo ngữ pháp hỗ trợ; phần ngoài ngữ pháp đi qua extension thực. Candidate qua kiểm riêng trước đăng ký, rồi được gọi và dùng ở dự án khác.",
+      "Thư viện chỉ lưu thành phần cùng dependency closure và điều kiện dùng; biến thể mới được đo lại khi tỷ lệ, rig hoặc vật liệu đổi.",
+      "Discovery dùng luật có kiểu, fixpoint và truy vấn coverage; UNKNOWN tạo việc điều tra. Scheduler chia một ngân sách thật, ưu tiên công việc bắt buộc lâu nhất còn khả thi; tuổi được giữ qua WAIT, tách và đổi tên.",
+      "Resume dựng lại mục tiêu, best/current, thất bại, hiệu ứng pending và remaining từ sổ bền vững cùng owner hiện tại. Phân biệt host chạy liên tục với adapter chờ host gọi; pause chặn admission mới và kết quả muộn không được công bố.",
+      "CPS W09 giữ activation Lite/Full, adapter versioned, M0/M1 diagnostic, virtual AppliedPatch và protected-element/drift. Chỉ CONFIRMED thành ràng buộc người dùng; sửa xác định không bị ép phân kỳ hoặc thêm novelty."
+    ],
+    "interfaces": [
+      "Finding facts đi vào chữ ký capability hiện có; recipe trả source proposal và bằng chứng, không tự công bố hoàn thành."
+    ],
+    "depends": [
+      "WP01"
+    ],
+    "outputs": [
+      "Danh mục năng lực gắn quan sát và chi phí thực đo.",
+      "Recipe, công cụ và tài nguyên có thể thích ứng."
+    ],
+    "pass": [
+      "Công cụ mới có mã thực thi, được gọi thành công rồi dùng lại ở dự án thứ hai với đầu vào độc lập; số đăng ký không chứng minh năng lực.",
+      "CPS giữ hợp đồng bất biến; dữ liệu đáp án qualification không lọt vào tạo công cụ. Thiếu điều kiện áp dụng, đổi dependency hoặc provider thất bại đều giữ trạng thái đúng.",
+      "C14: thêm vai trò bắt buộc chưa có mã phải tạo obligation và remaining; xóa provider không xóa nghĩa vụ. Job bắt buộc cũ tiến được dưới tải job mới; pause/reconnect không nhân đôi hiệu ứng, reset deadline hoặc làm mất thất bại.",
+      "W09 đóng bằng đủ 25 gate conformance theo registry gốc, cả Lite và Full đúng kích hoạt; thử patch bảo vệ, drift, nguồn CONFIRMED và reopen. Có skill hoặc adapter chưa tính là engine đã cưỡng chế hợp đồng.",
+      "Các thao tác web của BR-WEB được gọi qua tuyến sản phẩm và dùng lại để ghép một component vào dự án đang có trong AC06."
+    ],
+    "failure": [
+      "Chọn sai công cụ quay về ngữ nghĩa/chữ ký; candidate chỉ khớp ví dụ quay về ngữ pháp hoặc bài toán tạo công cụ."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP11/transfer_cases.json",
+      "evidence/studio_master/WP11/capability_registry.json",
+      "evidence/studio_master/WP11/driver_discovery_fairness_resume.json",
+      "evidence/studio_master/WP11/cps_w09_conformance.json"
+    ],
+    "preserve": [
+      "Bộ điều phối, transaction và Factory hiện có; không thêm bộ lập kế hoạch song song."
+    ],
+    "source_paths": [
+      "app/imaginery/capability_planner.py",
+      "app/imaginery/capability_transactions.py",
+      "app/imaginery/synthesis.py",
+      "app/imaginery/tool_proposal.py",
+      "app/imaginery/semantic_assets.py",
+      "app/imaginery/cps.py",
+      "app/imaginery/capabilities.py",
+      "app/imaginery/task_continuation.py",
+      "app/imaginery/resource_pool.py",
+      "app/imaginery/specs/upgrade_plan.json",
+      "app/imaginery/specs/CPS_GATE_SPEC_REGISTRY_V1.0.vi.json"
+    ],
+    "qualification_depends": [
+      "WP02",
+      "WP10"
+    ],
+    "integration_requires": [
+      "Recipe sửa dùng finding đã đo ở WP10 và giao dịch WP02; candidate mới phải thực thi rồi chuyển sang dự án thứ hai qua cùng hợp đồng nguồn.",
+      "Driver C14 vẫn giữ frontier yêu cầu độc lập với việc đã triển khai, theo dõi resource lease và trạng thái host; acceptance là AND mọi predicate bắt buộc hiện hành, gồm FAIL/UNKNOWN của phần không đổi."
+    ]
+  },
+  {
+    "id": "WP12",
+    "title": "Phim, timeline, camera, âm thanh và khẩu hình",
+    "why": "Cảnh, diễn xuất, lời thoại và âm thanh phải tiếp diễn trên cùng timeline để Studio thực sự làm được phim hoàn chỉnh.",
+    "reuse": [
+      "Timeline của ProjectStore, video export, audio_analysis, media_tools và facial performance.",
+      "Narrative giữ dữ kiện đã chấp nhận, recording và các job có thể tiếp tục."
+    ],
+    "change": [
+      "Bổ sung shot, đoạn dựng, camera mục tiêu và khoảng phụ thuộc của hình/âm thanh.",
+      "Nối lời thoại đã căn thời gian tới viseme, chuyển động mặt và diễn xuất toàn thân trên cùng actor."
+    ],
+    "method": [
+      "Học escapement về shot list, render range, resume và kiểm exposure; dùng renderer/job hiện có, giữ trạng thái liên tục giữa shot.",
+      "Giữ PCM gốc, feature/onset và đồng hồ mẫu; ASR nhận lời từ âm thanh, forced alignment căn transcript đã cho. Text/voice TTS lưu provider, giọng, nguồn và thời gian.",
+      "Căn lời tạo viseme, nối mặt với thân; mix nhạc/thoại/hiệu ứng theo lane. Camera, lens, shutter và R2 theo shot; render lại đoạn đổi cùng tiền sử temporal cần thiết.",
+      "Alignment và facial performance dùng speech stem cuối sau pitch/time/trim cùng ánh xạ sample time; MASTER_MIX chỉ làm đầu ra phối âm, không đưa ngược nhạc/hiệu ứng vào suy khẩu hình."
+    ],
+    "interfaces": [
+      "Shot và media lane tham chiếu entity, clip, camera, audio source và ánh xạ scene time."
+    ],
+    "depends": [
+      "WP01"
+    ],
+    "outputs": [
+      "Timeline phim chỉnh sửa được, hình, âm thanh và khẩu hình đồng bộ.",
+      "Danh sách đoạn chạy lại và trạng thái render."
+    ],
+    "pass": [
+      "Giữ Q08: mỗi clip 15 giây đủ 450 frame tại 30 fps, đúng timeline/revision; giải mã kiểm thiếu/lặp frame, đồng bộ và chi tiết chuyển động.",
+      "Đổi lời cập nhật đúng audio/khẩu hình; đổi camera giữ geometry không đổi; camera trung tính/bodycam/điện ảnh và mix được kiểm trong phiên dùng Q14."
+    ],
+    "failure": [
+      "Lệch môi quay về alignment/time mapping; sai nối cảnh quay về shot state; nháy ở biên quay về cut và lịch sử render."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP12/timeline_sync.json",
+      "evidence/studio_master/WP12/shot_dependencies.json"
+    ],
+    "preserve": [
+      "Canon do tác giả chấp nhận, nguồn âm thanh và clip; physics không do narrative quyết định."
+    ],
+    "source_paths": [
+      "app/imaginery/store.py",
+      "app/imaginery/video.py",
+      "app/imaginery/audio_analysis.py",
+      "app/imaginery/media_tools.py",
+      "app/imaginery/face_performance.py",
+      "app/imaginery/narrative.py",
+      "https://github.com/Leonxlnx/escapement/blob/main/tools/render_queue.py",
+      "https://github.com/Leonxlnx/escapement/blob/main/tools/exposure_check.py",
+      "governance/targets/requirements.json"
+    ],
+    "qualification_depends": [
+      "WP05",
+      "WP06",
+      "WP07",
+      "WP09"
+    ],
+    "integration_requires": [
+      "Cùng scene time nối mặt/thân WP06, contact/physics WP07, vật liệu WP05 và frame WP09 với audio/shot; đây là gate tích hợp biểu cảm toàn thân theo thời gian."
+    ]
+  },
+  {
+    "id": "WP13",
+    "title": "Tương tác, game, quan sát và trạng thái phiên",
+    "why": "Studio phải cho người dùng và agent quan sát, sửa hoặc chơi thử cùng một thế giới mà không lẫn quyền điều khiển và trạng thái.",
+    "reuse": [
+      "session_modes, control_wiring, EngineHost, network_game, narrative, UI và recording.",
+      "Play state tách khỏi nguồn tác giả; sự kiện được chấp nhận có thứ tự và có thể replay."
+    ],
+    "change": [
+      "Nối lựa chọn đối tượng, tương tác, điều khiển tác nhân và trạng thái game với cùng định danh cảnh.",
+      "Mở công cụ quan sát lý do tương tác thất bại, vùng kích hoạt, đường đi và thay đổi trạng thái.",
+      "NCL W10 chỉ kích hoạt khi canon hoặc continuity của actor áp dụng; lưu accepted deltas, reducer/rule version và quan hệ ancestry của các nhánh.",
+      "BR-WEB giữ nhánh authoring web của PA-SIX: source HTML/CSS/JavaScript hoặc component, DOM observation và browser consumer thực, dùng cùng project/revision/evidence."
+    ],
+    "method": [
+      "Mỗi chế độ khai báo ai giữ input, camera và quyền ghi; đổi chế độ giữ đúng trạng thái có thẩm quyền.",
+      "Học site-prompt về chọn vùng gắn nguồn và so sánh vùng trước/sau, áp vào frame native của Studio.",
+      "Tương tác cửa, vật cầm và trigger đi qua world action; narrative chỉ nhận sự kiện đã chấp nhận.",
+      "Ghi thao tác thật cùng event log. Khi game yêu cầu mạng, kiểm peer và quyền trạng thái theo hợp đồng riêng; loopback hiện có chưa chứng minh multiplayer qua mạng thật.",
+      "Tách phản ứng chủ quan của actor khỏi kết quả vật lý do world xác nhận. Nếu các store tách nhau, dùng outbox/inbox với event ID chống lặp; replay accepted deltas bằng reducer đã ghim, không gọi lại model để viết lại quá khứ.",
+      "Nhánh canon dùng copy-on-write và ancestry; stale write hoặc hai nhánh bất đồng trả xung đột, không tự hòa trộn. Save giữ hidden state hoặc replay đã được kiểm định theo hợp đồng C16.",
+      "Thực hiện WEB01 đến WEB05 trong BR-WEB: đọc và đo, sửa nguồn, build/run, tương tác/đối chiếu, ghép vào dự án cũ rồi mở lại độc lập. DOM và mesh có biểu diễn riêng; quan sát canvas không tự cấp thông tin hình học."
+    ],
+    "interfaces": [
+      "InputOwner, InteractionBinding và accepted event cùng tham chiếu entity, revision và scene time."
+    ],
+    "depends": [
+      "WP01"
+    ],
+    "outputs": [
+      "Phiên chơi thử và chỉnh sửa có thể tiếp tục.",
+      "Quan sát nguyên nhân tương tác và bản ghi thao tác.",
+      "Trang/component web có nguồn chỉnh được, hành vi thật, source/build revision và bản ghi DOM/capture/interaction tương ứng."
+    ],
+    "pass": [
+      "Đi qua cửa, cầm vật và chạm trigger được xác nhận từ runtime; sửa collider cập nhật đúng kết quả.",
+      "Chuyển Observe/Play/Author không gửi nhầm input; replay không nhân đôi hành động; recording chứa hình thật của phiên.",
+      "W10 đóng khi qua reopen, stale-write, project-isolation, branch-conflict và replay: cùng accepted deltas khôi phục cùng canon/nhận thức; retry không nhân đôi event hoặc bước vật lý, nhánh bất đồng vẫn giữ lịch sử riêng.",
+      "Nhánh web qua AC05 và AC06: trang chạy đúng chức năng và responsive đã yêu cầu; component được tích hợp vào project cũ, các luồng cũ liên quan vẫn chạy; sửa/lưu/mở lại giữ đúng kết quả. WP13 chỉ đóng phạm vi sản phẩm khi cả tuyến native và nghĩa vụ web PA-SIX được nghiệm thu."
+    ],
+    "failure": [
+      "Input sai quay về owner; sai tương tác quay về binding hoặc hình học; trạng thái lệch quay về thứ tự sự kiện và replay."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP13/play_session.json",
+      "evidence/studio_master/WP13/input_state_recording.json",
+      "evidence/studio_master/WP13/ncl_w10_branch_replay.json",
+      "evidence/studio_master/WP13/web_ac05_ac06.json"
+    ],
+    "preserve": [
+      "Một world owner, nguồn tác giả và đồng bộ hiện có; canon NCL cùng nhận thức từng actor giữ lineage và chỉ nhận kết quả thế giới đã chấp nhận."
+    ],
+    "source_paths": [
+      "app/imaginery/session_modes.py",
+      "app/imaginery/control_wiring.py",
+      "app/imaginery/enginehost.py",
+      "app/imaginery/network_game.py",
+      "app/imaginery/recording.py",
+      "app/imaginery/ui.py",
+      "https://github.com/johntony1/site-prompt/blob/43714a3c0aef06e28b3edbf52ebf491e5e945a49/plugin/server/compare.mjs",
+      "app/imaginery/narrative.py",
+      "app/imaginery/specs/upgrade_plan.json",
+      "app/imaginery/specs/cases_v15.json"
+    ],
+    "qualification_depends": [
+      "WP02",
+      "WP07",
+      "WP08",
+      "WP09"
+    ],
+    "integration_requires": [
+      "Input và tương tác dùng phiên sửa WP02, world WP07, nav/portal WP08 và frame WP09; network chỉ được nghiệm thu khi có yêu cầu game tương ứng.",
+      "WP03 cung cấp reference web, WP11 cung cấp adapter/tool route, WP01/WP02 giữ nguồn và vùng sửa, WP14 giữ gói source/bundle mở lại được; BR-WEB nêu các bước và ba cửa kiểm."
+    ]
+  },
+  {
+    "id": "WP14",
+    "title": "Xuất tài nguyên, đóng gói Runtime độc lập và nhiều cách trình bày",
+    "why": "Sản phẩm phải dùng được bên ngoài Studio, đồng thời giữ khả năng sửa cảnh, vật liệu, chuyển động và các đầu ra phong cách đã cam kết.",
+    "reuse": [
+      "assets.py, media_tools, portability, portable_import và production_check.",
+      "GLB, clip, atlas, vector và typed dependency closure hiện có."
+    ],
+    "change": [
+      "Mở round-trip cho part, skin, morph, vật liệu theo vùng và timeline liên quan.",
+      "Nối sprite, pixel/splat và ASCII thành cách trình bày của cùng nguồn cảnh.",
+      "Giữ vector có layer và thời gian, hạt/hiệu ứng, compositing và metadata để sửa tiếp, ngoài sprite/ASCII.",
+      "C16 tạo RunnablePackage và bootstrap riêng. Gói dự án chỉnh sửa được, file export và gói Runtime là ba đầu ra có consumer và điều kiện đóng riêng."
+    ],
+    "method": [
+      "Giải mã file xuất bằng consumer độc lập để so mesh, UV, texture, rig và clip; ghi rõ những đặc tính bị mất khi định dạng không mang được.",
+      "Học sprite-gen về frame/atlas metadata, giữ sửa tay và đánh dấu đầu ra lỗi thời; ảnh sprite có thể do Studio render.",
+      "Học ascii-diorama về ký tự theo semantic surface; pixel/splat, vector/layer và particle/VFX dùng cùng camera, depth, tags và timeline, không làm mất nguồn cảnh.",
+      "Bundle gom dependency thực; mở lại tạo đánh giá mới, không sao chép chứng nhận đạt của gói gốc.",
+      "Runtime closure bắt đầu từ mọi entry/handler reachable, lần qua native import, script/VM, shader, asset, material/state profile, decoder, model/runtime và dịch vụ game thực dùng. Miền dynamic call/import chưa biết giữ incomplete; mỗi dependency có bytes và version.",
+      "Chỉ loại Studio/compiler/Coordinator/Node/Python/model khi chứng minh không reachable; dependency thật sự cần cho game được khai báo và đóng gói. Gói Runtime có staging và bootstrap target, không dựa vào workspace tác giả."
+    ],
+    "interfaces": [
+      "ExportContract nêu định dạng, đặc tính giữ/mất, nguồn và consumer; StyleView dùng scene snapshot chung."
+    ],
+    "depends": [
+      "WP01"
+    ],
+    "outputs": [
+      "Tài nguyên 3D, sprite/atlas, ASCII, phim và gói dự án có thể mở lại.",
+      "Báo cáo round-trip và đặc tính chưa được định dạng hỗ trợ.",
+      "Gói source hoặc bundle HTML/CSS/JavaScript cùng asset và dependency của BR-WEB, có thể tiếp tục sửa."
+    ],
+    "pass": [
+      "Consumer đọc lại đúng hình học, vật liệu và chuyển động trong dung sai hợp đồng.",
+      "Gói mở không cần đường dẫn ngoài; sửa một phần làm lỗi thời đúng frame/atlas; đổi phong cách không đổi nguồn hình học.",
+      "C16 closure bao phủ mọi entry/handler cần thiết và manifest khớp bytes; missing binary/weights hoặc dynamic miền chưa giải được giữ chưa đạt. Runtime phải chạy qua bootstrap độc lập ở WP15, không được đóng bằng export GLB hay bundle thành công.",
+      "Đầu ra web AC05/AC06 mở ở browser hoặc tiến trình mới, còn các hành vi bắt buộc và không phụ thuộc đường dẫn máy cũ."
+    ],
+    "failure": [
+      "Sai đầu ra quay về chuyển đổi hệ trục/kênh/clip; mất chỉnh sửa quay về provenance và frame identity."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP14/consumer_readback.json",
+      "evidence/studio_master/WP14/portable_reopen.json",
+      "evidence/studio_master/WP14/c16_runtime_reachability_closure.json"
+    ],
+    "preserve": [
+      "Nguồn chỉnh sửa, licenses của tài nguyên, metadata và mọi họ đầu ra cũ."
+    ],
+    "source_paths": [
+      "app/imaginery/assets.py",
+      "app/imaginery/media_tools.py",
+      "app/imaginery/portability.py",
+      "app/imaginery/portable_import.py",
+      "app/imaginery/production_check.py",
+      "https://github.com/aldegad/sprite-gen/blob/bb3be7b127d46de237e0b4e03f026be4fd207da6/serve/curator/src/persistence.js",
+      "https://github.com/JDhruv14/ascii-diorama/blob/3d3278a0f925aebddc574dfb7042eb1eb815f427/templates/scene/main.js",
+      "https://github.com/aldegad/sprite-gen/blob/bb3be7b127d46de237e0b4e03f026be4fd207da6/qa/motion.py",
+      "app/imaginery/enginehost.py",
+      "app/imaginery/runtime_paths.py",
+      "app/imaginery/specs/cases_v15.json",
+      "app/imaginery/specs/upgrade_plan.json"
+    ],
+    "qualification_depends": [
+      "WP04",
+      "WP05",
+      "WP06",
+      "WP12",
+      "WP13"
+    ],
+    "integration_requires": [
+      "Export/round-trip đọc mesh WP04, material WP05, rig/morph WP06 và clip/audio/shot WP12; kiểm consumer và dữ liệu sửa lại từ cùng nguồn.",
+      "Runtime closure giữ world/state/media/model của các handler game thật sự dùng từ WP13; assembly ở WP14 và chạy độc lập ở WP15 có bằng chứng riêng."
+    ]
+  },
+  {
+    "id": "WP15",
+    "title": "Build, CPU/GPU và Windows/Linux có bằng chứng thực chạy",
+    "why": "Giữ đích Windows-first trên Windows 10 x64, C++20/D3D12 của thiết kế gốc; CPU/Linux là baseline đã chạy. Mọi tuyên bố nền tảng phải có bằng chứng phần cứng và backend thật.",
+    "reuse": [
+      "devices.py, các backend render, GPU actor/deform/transport, runtime_paths và resource_pool.",
+      "Cách chạy worker cách ly tiến trình, job hủy/tiếp tục và phát hiện thiết bị hiện có."
+    ],
+    "change": [
+      "Giữ lộ trình native Windows C++20/D3D12; lập ma trận tính năng Windows/Linux, CPU/GPU, bổ sung build/package thiếu mà không đổi đích gốc thành Linux.",
+      "Chuẩn hóa khai báo khả năng, đường fallback và chứng cứ thiết bị đã dùng."
+    ],
+    "method": [
+      "Build từ môi trường sạch, khóa phiên bản phụ thuộc; chạy cùng cảnh và thao tác trên từng hàng ma trận có phần cứng.",
+      "Probe thiết bị trong tiến trình riêng; chọn backend từ yêu cầu cảnh và khả năng thật, ghi rõ khi chuyển đường thực thi.",
+      "Đo bộ nhớ và thời gian trên job thực; admission, hủy và khôi phục không để worker giữ tài nguyên mồ côi.",
+      "Giữ responsive UI khi render; kiểm đồng nhất đơn vị, màu và thời gian giữa backend trong dung sai đã khai báo.",
+      "C16 chạy bootstrap của RunnablePackage trong target sạch bằng native/runtime thật và chỉ các dependency đã khai báo. Live inference nếu game cần phải forward input mới; output đã bake cho input cũ không thay phép thử đó.",
+      "Save/reopen Runtime giữ hidden state hoặc replay đã kiểm định. Khi networking áp dụng, kiểm authoritative peers, chứng thư/session thật, cửa sổ Seq32 theo hợp đồng và duplicate/old/gap/resync gắn base tick/digest; loopback không thay phép chạy mạng yêu cầu.",
+      "C08 kiểm lowering thật tới bulk kernels/shader, phản chiếu binding/layout, cache theo source/compiler/device, bounded buffers và giải phóng sau fence. Log build hoặc phát hiện GPU không thay bằng chứng kernel chạy và dữ liệu đầu ra."
+    ],
+    "interfaces": [
+      "DeviceCapability, BuildManifest và ExecutionReceipt ghi hệ điều hành, driver, backend, feature và artifact."
+    ],
+    "depends": [
+      "WP00"
+    ],
+    "outputs": [
+      "Bản build/package tái tạo được và ma trận hỗ trợ có dẫn chứng.",
+      "Báo cáo chi phí cùng các trường hợp chưa có phần cứng để xác nhận."
+    ],
+    "pass": [
+      "Giữ Q09: RTX 4090 24 GB, đầu ra 2560 × 1440, ít nhất 30 frame thực/giây, p95 không quá 33,3 ms sau warm-up, frame generation tắt. Cùng camera path chạy ba lượt, từng lượt đều đạt.",
+      "Mỗi hàng nền tảng có log thiết bị và output thật; chưa có phần cứng thì chưa xác nhận. Q14 yêu cầu gói sạch chạy phiên đầy đủ, thao tác/asset local dùng được khi mất mạng.",
+      "Hủy/resume giải phóng tài nguyên; CPU cũ vẫn chạy. Không ghép ảnh bản cũ với số tốc độ bản mới hoặc hạ preset để đạt.",
+      "C16 chỉ đóng sau khi gói chạy độc lập, native/model/media được gọi thật trên input mới và trạng thái khôi phục đúng; không cần workspace hoặc công cụ tác giả không khai báo. Cửa sổ native chỉ hiển thị WebGL, manifest hay marker giả không tính là native Runtime."
+    ],
+    "failure": [
+      "Lỗi build quay về ABI/phụ thuộc; sai hình quay về shader/backend; treo tài nguyên quay về lease và vòng đời tiến trình."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP15/platform_matrix.json",
+      "evidence/studio_master/WP15/clean_build.json",
+      "evidence/studio_master/WP15/c16_fresh_target_runtime.json"
+    ],
+    "preserve": [
+      "Đích Windows-first C++20/D3D12 và hợp đồng Q09/Q14; đường CPU/Linux đã chạy vẫn được duy trì.",
+      "Nguồn cảnh độc lập backend; tình trạng thực chạy và kiến trúc đích được ghi riêng."
+    ],
+    "source_paths": [
+      "app/imaginery/devices.py",
+      "app/imaginery/runtime_paths.py",
+      "app/imaginery/resource_pool.py",
+      "app/imaginery/gpu_deform.py",
+      "app/imaginery/gpu_raster.py",
+      "app/imaginery/gpu_transport.py",
+      "app/imaginery/jobs.py",
+      "governance/targets/requirements.json",
+      "governance/profiles/target-machine.json",
+      "app/imaginery/specs/cases_v15.json",
+      "app/imaginery/specs/upgrade_plan.json",
+      "app/imaginery/network_game.py"
+    ],
+    "qualification_depends": [
+      "WP09",
+      "WP13",
+      "WP14"
+    ],
+    "integration_requires": [
+      "Các đường render WP09, phiên tương tác WP13 và xuất/mở lại WP14 phải chạy trên gói nền tảng thật trước khi ghi hỗ trợ.",
+      "Nhận Runtime closure và bootstrap WP14, trạng thái/world handler WP13 rồi thực thi K05-C16-01/02/03 theo nhánh áp dụng gốc; receipts tách compile, package, activate và chạy thực."
+    ]
+  },
+  {
+    "id": "WP16",
+    "title": "Kiểm định tích hợp và bàn giao sản phẩm hoàn chỉnh",
+    "why": "Các module phải cùng hoàn thành một yêu cầu thực, giữ phần đã đạt, sửa có căn cứ và xuất sản phẩm sử dụng được.",
+    "reuse": [
+      "Hợp đồng yêu cầu cũ, workflow, verification, production review/check và bằng chứng baseline.",
+      "Các ca kiểm đã có và tài nguyên nguồn đã được chấp nhận."
+    ],
+    "change": [
+      "Tạo bộ kiểm toàn tuyến cho cảnh, vật thể, người, sinh vật, phim, game và các cách xuất cũ.",
+      "Đo việc nối giữa miền chức năng và so chất lượng/chi phí với baseline trên điều kiện được ghi rõ."
+    ],
+    "method": [
+      "Dùng cùng cảnh để dựng, sửa vùng, cập nhật quan hệ, diễn xuất, tương tác, quay phim, xuất và mở lại trong tiến trình mới; kiểm Q10 và phiên đóng gói Q14.",
+      "Giữ Q04: hành lang cũ, phòng ban ngày, motel/phố đêm sau mưa, rừng/mặt cắt đất, bờ nước nhiệt đới, asset cận kèm nhân vật/bust và vải.",
+      "Giữ Q06: mỗi cảnh sáu góc đăng ký, ít nhất hai crop, clip camera 15 giây; sửa cấu trúc, vật liệu và ánh sáng rồi kiểm nhiều góc, bóng/phản xạ và collider.",
+      "Giữ Q12: A/B/C cùng model/prompt/seed/renderer/asset/ngân sách; sáu brief, hai seed, đủ 36 lượt. Q13: C hoàn tất ít nhất 10/12, thắng ít nhất 8/12 cặp với A và ít nhất 8/12 với B, đồng thời đạt V01-V08 áp dụng.",
+      "Giữ PA-SIX và ca biến đổi riêng; kiểm người/toàn thân/sinh vật, mặt cùng thân; người chấm đánh giá artifact theo rubric, giữ toàn bộ thất bại và điều kiện so sánh.",
+      "Đóng riêng C14 qua discovery, observe-repair, parallel-work/fairness, resume và global-acceptance; thêm obligation chưa có implementation phải mở lại remaining tương ứng. Đóng C16 bằng target Runtime mới và input mới, tách khỏi mở gói tác giả.",
+      "Đối chiếu W09 CPS conformance và W10 NCL khi áp dụng: activation đúng nhánh, protected/drift, stale/replay/isolation/branch-conflict và hiệu ứng không nhân đôi đều có ca thực thi."
+    ],
+    "interfaces": [
+      "Requirement-to-proof closure dùng workflow hiện có và các artifact từ mọi WP; không thêm tiêu chí hoàn thành song song."
+    ],
+    "depends": [
+      "WP02",
+      "WP03",
+      "WP04",
+      "WP05",
+      "WP06",
+      "WP07",
+      "WP08",
+      "WP09",
+      "WP10",
+      "WP11",
+      "WP12",
+      "WP13",
+      "WP14",
+      "WP15"
+    ],
+    "outputs": [
+      "Sản phẩm hoàn chỉnh, gói chỉnh sửa được và hồ sơ kiểm định.",
+      "So sánh chất lượng, thời gian và phần phải can thiệp thủ công."
+    ],
+    "pass": [
+      "Q01-Q15, mọi bước và 12 gate nguồn đều đạt trên bản đóng gói; bằng chứng đúng build/revision và còn hiệu lực. Hợp đồng hiện vẫn ghi FROZEN_CONTRACT_NOT_ACCEPTED_PRODUCT, các số trên là mục tiêu đã đóng băng, không phải kết quả hiện có.",
+      "Review thị giác không dùng điểm trung bình bù nhóm thiếu; consumer độc lập mở lại đúng. Sửa sau nghiệm thu làm mất hiệu lực các chứng cứ phụ thuộc và phải kiểm lại.",
+      "C14 giữ AND của mọi nghĩa vụ hiện hành và remaining chính xác sau đổi nguồn; C16 có execution receipts độc lập; W09/W10 giữ đủ predicate gốc theo nhánh áp dụng. Không dùng tất cả module hiện có đang xanh để bỏ một nghĩa vụ chưa có module."
+    ],
+    "failure": [
+      "Không đạt thì mở lại WP và nguồn gây lỗi, giữ các kết quả còn hiệu lực; chưa gọi bản cập nhật hoàn thành."
+    ],
+    "evidence": [
+      "evidence/studio_master/WP16/end_to_end.json",
+      "evidence/studio_master/WP16/regression.json",
+      "evidence/studio_master/WP16/delivery_review.json",
+      "evidence/studio_master/WP16/c14_c16_w09_w10_closure.json"
+    ],
+    "preserve": [
+      "Toàn bộ phạm vi Studio và tiêu chí gốc; chất lượng thị giác không bị thay bằng số lượng tính năng."
+    ],
+    "source_paths": [
+      "app/imaginery/workflow.py",
+      "app/imaginery/verification_loop.py",
+      "app/imaginery/production_check.py",
+      "app/imaginery/production_review.py",
+      "app/imaginery/proof_closure.py",
+      "app/imaginery/specs/cases_v15.json",
+      "tests/test_verification_loop_v051.py",
+      "governance/targets/requirements.json"
+    ],
+    "qualification_depends": [
+      "WP10",
+      "WP11",
+      "WP12",
+      "WP13",
+      "WP14",
+      "WP15"
+    ],
+    "integration_requires": [
+      "Ghép toàn bộ ca đã đạt thành phiên sử dụng và đối chứng cũ; phụ thuộc qualification của từng WP phải đạt trước khi đóng toàn tuyến."
+    ]
+  }
+]

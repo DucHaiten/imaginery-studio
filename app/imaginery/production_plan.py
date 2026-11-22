@@ -1,4 +1,4 @@
-"""Ordinary image-to-asset tasks expand to the same strict production loop."""
+"""Reference and procedural tasks expand to the same production loop."""
 from __future__ import annotations
 import copy
 from pathlib import Path
@@ -103,3 +103,88 @@ def reference_contract(store, intent, producer, *, record_process=False, visual_
 def required_operations(contract):
     specs = [spec for gate in contract['gates'] for spec in gate['work'] + gate['checks']]
     return list(dict.fromkeys(spec['operation'] for spec in specs + contract['final_checks']))
+
+
+def procedural_contract(store, intent, producer, *, record_process=False, visual_requirements=None):
+    """Bind an ordinary registered recipe to geometry, relation and consumer checks.
+
+    This retains the real intermediate authoring session and the existing final
+    visual-review/export mechanisms. Completion of the recipe is only one gate.
+    """
+    from .production_review import _folder
+    from .room_authoring import build_plan
+    from .workflow import visual_requirements as validate_visual_requirements
+    if producer.get('producer') != 'procedural' or not isinstance(producer.get('producer_args'), dict):
+        raise ValueError('Procedural task needs registered producer_args')
+    build_plan(copy.deepcopy(producer['producer_args']), store.snapshot())
+    review_index = str(_folder(store) / 'index.json')
+    rows = [
+        ('editable_structure', 'Create the requested registered recipe as editable source geometry with retained manual changes.'),
+        ('spatial_relations', 'Complete every declared spatial relation on the current source, including any required continuous motion clearance.'),
+        ('material_channels', 'Retain source materials, coordinates and all referenced asset bytes.'),
+        ('native_views', 'Retain seven actual native views of the current source for inspection.'),
+        ('visual_appearance', 'Two identified host reviews inspect the current required views, without unresolved required visible defects.'),
+        ('consumer_glb', 'Independently decode the GLB candidate and compare it with the compiled source geometry and material channels.'),
+        ('portable_project', 'Relocate and reopen the project archive with all its source assets.'),
+    ]
+    if record_process:
+        rows.append(('recorded_process', 'Close and independently decode the actual recorded production session.'))
+    requirements = [{'id': key, 'text': text, 'source_ref': 'builtin:procedural-production-v051#'+key} for key, text in rows]
+    visual_rows = validate_visual_requirements({'visual_requirements': visual_requirements or []})
+    visual_ids = ['visual.'+row['id'] for row in visual_rows]
+    requirements += [{'id': identity, 'text': row['text'], 'source_ref': row['source_ref']} for identity, row in zip(visual_ids, visual_rows)]
+
+    def check(identity, operation, reqs, args=None, assertions=None, dependencies=None):
+        return {'id': identity, 'operation': operation, 'args': copy.deepcopy(args or {}),
+                'requirement_ids': reqs, 'assertions': assertions or [{'path': 'blocker_count', 'equals': 0}],
+                'reads': ['$source'], 'consumes': [], 'dependencies': dependencies or []}
+
+    structure = check('geometry.actual', 'production.inspect_project', ['editable_structure', 'material_channels'], {'profile': 'procedural'})
+    session = check('session.actual', 'authoring.inspect', ['editable_structure', 'spatial_relations'],
+                    {'session_id': {'$result': 'build.session_id'}},
+                    [{'path': 'blocker_count', 'equals': 0},
+                     {'path': 'producer_complete', 'equals': True},
+                     {'path': 'current.matches_checkpoint', 'equals': True},
+                     {'path': 'spatial_report.status', 'equals': 'pass'}])
+    views = check('views.actual', 'production.inspect_views', ['native_views'], {'minimum_views': 7})
+    visual = check('visual.actual', 'production.inspect_review', ['visual_appearance']+visual_ids, dependencies=[review_index])
+    bodies = [str(Path(__file__).with_name(name)) for name in (
+        'authoring_production.py', 'authoring_session.py', 'authoring_geometry.py',
+        'authoring_relations.py', 'authoring_sweep.py', 'procedural_progress.py', 'room_authoring.py')]
+    gates = [
+        {'id': 'build', 'requirement_ids': ['editable_structure', 'spatial_relations', 'material_channels'],
+         'depends_on': [], 'reads': [], 'effects': ['entities', 'materials', 'camera', 'lights', 'assets'],
+         'work': [{'operation': 'authoring.produce', 'args': copy.deepcopy(producer), 'dependencies': bodies}],
+         'checks': [structure, session]},
+        {'id': 'observe', 'requirement_ids': ['native_views'], 'depends_on': ['build'], 'consumes': ['build'],
+         'reads': ['$source'], 'effects': [], 'work': [{'operation': 'workflow.observe', 'args': {}}], 'checks': [views]},
+        {'id': 'visual_review', 'requirement_ids': ['visual_appearance']+visual_ids, 'depends_on': ['observe'],
+         'consumes': ['observe'], 'reads': ['$source'], 'effects': [], 'dependencies': [review_index],
+         'work': [{'operation': 'production.review_request', 'args': {}, 'dependencies': [review_index]}], 'checks': [visual]},
+    ]
+    final_checks = [copy.deepcopy(row) for row in (structure, session, views, visual)]
+    previous = 'visual_review'
+    if record_process:
+        recorded = check('recording.actual', 'recording.verify', ['recorded_process'],
+                         {'session_id': {'$result': 'recording.id'}}, [{'path': 'status', 'equals': 'PASS'}])
+        gates.append({'id': 'recording', 'requirement_ids': ['recorded_process'], 'depends_on': [previous],
+                      'reads': ['$source'], 'effects': [], 'work': [{'operation': 'recording.stop', 'args': {}}], 'checks': [recorded]})
+        final_checks.append(copy.deepcopy(recorded)); previous = 'recording'
+    for identity, kind, requirement, operation in (
+            ('model', 'glb', 'consumer_glb', 'production.inspect_export'),
+            ('portable', 'project', 'portable_project', 'production.inspect_portable')):
+        consumer = check(identity+'.consumer', operation, [requirement],
+                         {'path': {'$result': identity+'.path'}, 'receipt_path': {'$result': identity+'.receipt_path'},
+                          'require_material_fidelity': True},
+                         [{'path': 'blocker_count', 'equals': 0}, {'path': 'artifact.path', 'file': {'min_bytes': 64}}])
+        gates.append({'id': identity, 'requirement_ids': [requirement], 'depends_on': [previous],
+                      'consumes': ['build'], 'reads': ['$source'], 'effects': [],
+                      'work': [{'operation': 'production.export_candidate', 'args': {'kind': kind, 'require_material_fidelity': True}}],
+                      'checks': [consumer]})
+        final_checks.append(copy.deepcopy(consumer)); previous = identity
+    for row in final_checks:
+        row['id'] = 'final.'+row['id']
+    final_checks.append(check('final.owner_goal', 'workflow.check', [r['id'] for r in requirements],
+                              {'observe': False}, [{'path': 'status', 'equals': 'accepted'}]))
+    return {'intent': intent, 'source_goal_ref': 'task:original-owner-text', 'requirements': requirements,
+            'gates': gates, 'final_checks': final_checks}

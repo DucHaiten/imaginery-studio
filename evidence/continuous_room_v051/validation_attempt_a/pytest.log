@@ -1,0 +1,34 @@
+........................................................................ [ 24%]
+........................................................................ [ 48%]
+........................................................................ [ 72%]
+.....................................................F.................. [ 96%]
+.........                                                                [100%]
+=================================== FAILURES ===================================
+___ test_room_door_motion_obstruction_cannot_publish_or_weaken_the_contract ____
+
+room_service = <imaginery.service.StudioService object at 0x7f72543c7b00>
+
+    def test_room_door_motion_obstruction_cannot_publish_or_weaken_the_contract(room_service):
+        service = room_service
+>       state = blockout(service)
+                ^^^^^^^^^^^^^^^^^
+
+tests/test_continuous_room_routes_v051.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+service = <imaginery.service.StudioService object at 0x7f72543c7b00>
+
+    def blockout(service):
+        planned = planned_room(service)
+        assert planned['stage'] == 'planned' and not planned['has_geometry']
+        state = service.call('authoring.advance', action(planned, 'room-blockout'))
+>       assert state['stage'].endswith('blockout'), state.get('last_error', state)
+E       AssertionError: {'type': 'RevisionConflict', 'message': 'Source or assets changed during the authoring stage'}
+E       assert False
+E        +  where False = <built-in method endswith of str object at 0x7f725406e760>('blockout')
+E        +    where <built-in method endswith of str object at 0x7f725406e760> = 'planned'.endswith
+
+tests/test_continuous_room_routes_v051.py:68: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_continuous_room_routes_v051.py::test_room_door_motion_obstruction_cannot_publish_or_weaken_the_contract
+1 failed, 296 passed in 298.71s (0:04:58)

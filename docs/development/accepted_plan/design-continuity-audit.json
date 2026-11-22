@@ -1,0 +1,1117 @@
+{
+  "schema": "imaginery.design_continuity_audit.v1",
+  "date": "2026-11-22",
+  "status": "READ_ONLY_DESIGN_AUDIT_NOT_ENGINE_QUALIFICATION",
+  "baseline_commit": "4535cd9520ec06cc2edb669423f3aa37633c26b0",
+  "sources": [
+    {
+      "path": "/workspace/scratch/4e40bba42bb2/studio-master-plan/sources/THIET_KE_TONG_THE.html",
+      "sha256": "f8f98ed41bfb406bbb75ae4bfd02775ee136dbd15764f1cd890e96ce5207fe33",
+      "read_scope": "Toàn bộ văn bản chính theo sections s2 đến s20; các linked contracts chưa được tải riêng."
+    },
+    {
+      "path": "/workspace/scratch/4e40bba42bb2/studio-master-plan/sources/workflow_v15_original.json",
+      "sha256": "3eb7a63ffb754c00f749dc9dc16fad7fbbaf4c2da0ec7d81b23362776ac13b7e",
+      "read_scope": "Kiểm cấu trúc 841 atom và tra các ID/profile liên quan, không thực thi."
+    },
+    {
+      "path": "/workspace/scratch/637f13332ed1/recovery/app/imaginery/specs/upgrade_plan.json",
+      "repository_path": "app/imaginery/specs/upgrade_plan.json",
+      "read_scope": "Toàn bộ 29 gói, actions/outputs/closure và case mappings."
+    },
+    {
+      "path": "/workspace/scratch/4e40bba42bb2/studio-master-plan/workpackages.json",
+      "sha256_at_audit": "0f7cc826c61e86eabffe7f4cfca685a0ac2b9bf8f97f27d20072b9b2629dcc15",
+      "read_scope": "Draft 17 gói tại lúc audit; agent khác đang cập nhật, trạng thái under_specified là nhận xét bản đọc này."
+    },
+    {
+      "path": "/workspace/scratch/4e40bba42bb2/studio-master-plan/baseline.json",
+      "read_scope": "18 họ khả năng; đã sửa nhãn native target ở B01, không thay trạng thái khả năng."
+    }
+  ],
+  "count_note": "29 gói cũ được nhóm vào 17 gói mới bằng owner chính và đồng sở hữu. Mapping này không thay dependency graph của 841 atom, không cấp completion và không biến nhánh conditional thành unconditional.",
+  "coverage": {
+    "old_workpackages": 29,
+    "mapped_old_workpackages": 29,
+    "new_workpackages": 17,
+    "unmapped_old_ids": [],
+    "duplicate_old_ids": [],
+    "preserved_case_ids": 57
+  },
+  "baseline_correction": {
+    "id": "B01",
+    "field": "limitations",
+    "reason": "Sửa nhầm gán C++/Vulkan là đích gốc; original target là Windows-first C++20, Win32/DirectWrite, DXGI/D3D12.",
+    "completed": true
+  },
+  "obligations_at_risk": [
+    {
+      "id": "DC01",
+      "title": "Giữ nguyên các atom, hai graph và nghĩa vụ có điều kiện",
+      "draft_status": "partly_explicit",
+      "new_workpackages": [
+        "WP00",
+        "WP16"
+      ],
+      "source_anchors": [
+        "THIET_KE_TONG_THE.html#s19",
+        "upgrade_plan.json#/work_packages"
+      ],
+      "obligation": "17 gói là cách tổ chức triển khai, không thay thế 29 gói cũ hay 841 atom của v1.5. Giữ nguyên semantic prerequisites và thứ tự thực thi gốc, 57 case, 83 unit, ID, lịch sử và conditional applicability. Không gom mọi nhánh có điều kiện thành yêu cầu vô điều kiện cho mọi job.",
+      "acceptance_to_preserve": "Trace đủ 29 gói tới owner mới và giữ reference tới mọi atom/case gốc. Nếu thực sự thiếu producer thì thêm bước có tên trước consumer và cập nhật tổng, không giấu trong ghi chú. Qualified lịch sử không tự thành proof build hiện tại.",
+      "old_workpackages": [
+        "W00",
+        "W99"
+      ],
+      "example_original_step_ids": []
+    },
+    {
+      "id": "DC02",
+      "title": "Đích native và một quyền quyết định bền",
+      "draft_status": "partly_explicit",
+      "new_workpackages": [
+        "WP01",
+        "WP15"
+      ],
+      "source_anchors": [
+        "THIET_KE_TONG_THE.html#s2",
+        "THIET_KE_TONG_THE.html#s3",
+        "THIET_KE_TONG_THE.html#s8"
+      ],
+      "obligation": "Đích gốc là Windows-first C++20, Win32/DirectWrite, DXGI/D3D12, HLSL/DXIL; SceneIR/MaterialIR/protocol độc lập backend. Coordinator giữ một quyết định và registry bền, EngineHost giữ world/tài nguyên. Python/JSON hiện có là nền chạy đã kiểm; giữ nguồn có thẩm quyền không có nghĩa cố định mã lưu trữ đó làm native target. Thiết kế chỉ rõ SQLite 3.51.3 admission/build/VFS/options, WAL/FULL đọc lại, chunk 8 MiB; đây là cấu hình thiết kế, chưa là số đo tốc độ.",
+      "acceptance_to_preserve": "Chứng minh nguồn/bytes durable, decision và outbox nguyên tử theo hợp đồng; mất ACK phải query đúng operation/payload/namespace/epoch trước retry. Undo selective dependency không ghi đè thay đổi độc lập. Stage native có migration/adapter và proof chứ không đổi target thành Linux hoặc Vulkan.",
+      "old_workpackages": [
+        "W01",
+        "W02",
+        "W06",
+        "W-C08",
+        "W-C16"
+      ],
+      "example_original_step_ids": [
+        "B03-S02"
+      ]
+    },
+    {
+      "id": "DC03",
+      "title": "Profile giá trị số, ý nghĩa, frame và tính bất biến",
+      "draft_status": "under_specified",
+      "new_workpackages": [
+        "WP01",
+        "WP04",
+        "WP07",
+        "WP11",
+        "WP15"
+      ],
+      "source_anchors": [
+        "THIET_KE_TONG_THE.html#s4",
+        "THIET_KE_TONG_THE.html#s5",
+        "THIET_KE_TONG_THE.html#s9"
+      ],
+      "obligation": "Giữ 30 record và 197 trường cấp gốc theo phạm vi K15; mở profile payload/helper có version. Quantity giữ denotation, SI unit, frame, clock và domain; force/torque/point/vector khác nhau. U64/I64 wire decimal không mất bit, SVH1 type/âm không/absent/null/UTF-8 order. Moving-frame jet cần đầy đủ source/carrier derivatives đúng bậc và clock mapping; không coi chỉ xoay vector là chuyển vận tốc/gia tốc đầy đủ. Input mutable phải own/copy/seal trước await; immutable wrapper không làm native/GPU byte bất biến.",
+      "acceptance_to_preserve": "Normal entry tự chọn/kiểm đúng profile, không đòi người gọi nhớ cờ. Test đổi đơn vị/frame/handedness, reflection winding/tangent/axial, derivative thiếu, wire integer lớn, mutable race và plan hash direction. CPU/GPU dùng cùng numeric profile và allowed-set cho tie/near-edge đã khai trước.",
+      "old_workpackages": [
+        "W01",
+        "W02",
+        "W03",
+        "W-C08"
+      ],
+      "example_original_step_ids": [
+        "N-COMMON-01"
+      ]
+    },
+    {
+      "id": "DC04",
+      "title": "Field, SurfaceDomain và kết quả hình học có loại riêng",
+      "draft_status": "under_specified",
+      "new_workpackages": [
+        "WP03",
+        "WP04",
+        "WP05",
+        "WP08",
+        "WP09",
+        "WP11"
+      ],
+      "source_anchors": [
+        "THIET_KE_TONG_THE.html#s6",
+        "THIET_KE_TONG_THE.html#s9",
+        "THIET_KE_TONG_THE.html#s10"
+      ],
+      "obligation": "Field/SurfaceDomain là giao thức giữa producer hiện có, không là solver mới. Field giữ quantity/domain/unit/frame/bounds/sample/gradient/filter/bound/error/dependency thật; đạo hàm thiếu không trả zero. Surface giữ chart/parameter, material units, part và miền nguồn trước tessellation; mesh derived có generation/error. Operation success, EMPTY_SET và consumer cần NONEMPTY là các kết luận khác nhau. Vertex index không tự là correspondence qua đổi topology.",
+      "acceptance_to_preserve": "Consumer physics/solid tự đòi các kiểm đang áp dụng. Mesh/UV/cap/LOD/export giữ correspondence có thuật toán và witness, đo sai số bề mặt hai chiều cùng sai số Float32 cuối. Renderer geometry, collider, nav và material đọc cùng miền field đã khai.",
+      "old_workpackages": [
+        "W-C01",
+        "W-C02",
+        "W-C03",
+        "W-C07",
+        "W-C08"
+      ],
+      "example_original_step_ids": []
+    },
+    {
+      "id": "DC05",
+      "title": "Clock chung phải gồm speech stem cuối và coherent state cut",
+      "draft_status": "partly_explicit",
+      "new_workpackages": [
+        "WP01",
+        "WP06",
+        "WP07",
+        "WP12",
+        "WP13",
+        "WP14"
+      ],
+      "source_anchors": [
+        "THIET_KE_TONG_THE.html#s11",
+        "THIET_KE_TONG_THE.html#s12",
+        "THIET_KE_TONG_THE.html#s18"
+      ],
+      "obligation": "Timeline có scene/frame/audio/physics time chưa đủ nếu snapshot ghép latest của các subsystem. Population giữ age/debt/trails/RNG, DSP giữ phase/filter/delay, VM giữ state hoặc replay đã qualify, solver giữ contacts/warm starts/constraints. World snapshot gom section tại coherent cut đúng source/epoch/tick/clock/coverage. Audio pitch/time/trim/voice tạo speech stem mới; alignment/FaceFormer phải dùng đúng stem cuối với sample count thật, rồi một SP fit trên global grid. MASTER_MIX không quay ngược vào face.",
+      "acceptance_to_preserve": "Pause/seek/resume/reopen thử với hidden state và nondeterministic outputs, không chỉ transform. Local particle replay có thể chạy độc lập; seek toàn world cần đủ state/replay. Cùng clip kiểm môi, thân, contact, shutter và PCM đúng thời điểm sau sửa và ở biên render range.",
+      "old_workpackages": [
+        "W-C05",
+        "W-C06",
+        "W-C09",
+        "W-C10",
+        "W-C11",
+        "W-C16"
+      ],
+      "example_original_step_ids": []
+    },
+    {
+      "id": "DC06",
+      "title": "IK và cache biểu cảm giữ nhiều kết luận độc lập",
+      "draft_status": "under_specified",
+      "new_workpackages": [
+        "WP06",
+        "WP07",
+        "WP14"
+      ],
+      "source_anchors": [
+        "THIET_KE_TONG_THE.html#s13"
+      ],
+      "obligation": "IK trả requested target, achieved FK, residual kèm đơn vị/norm, reachability, convergence, joint limits và contact riêng. Margin SI giữ kích thước vật lý khi đổi đơn vị; margin relative thay theo body scale. Với evaluator có joint center phụ thuộc expression, skeleton neutral cố định không mặc nhiên tương đương. Cache/export phải chứa shape/expression/joint regressor/state input thực.",
+      "acceptance_to_preserve": "Có ca reachable nhưng unconverged, converged nhưng vi phạm giới hạn, mất foot support và stale expression cache. Giữ evaluator/skin matrices hoặc bake/chứng minh conversion trong sai số, không đơn giản đồng nhất trạng thái success.",
+      "old_workpackages": [
+        "W-C04",
+        "W-C05"
+      ],
+      "example_original_step_ids": [
+        "N-SP-K-SP17-Q",
+        "N-ROUTE-UC-C05-01-WIRE"
+      ]
+    },
+    {
+      "id": "DC07",
+      "title": "Compiler GPU, chi phí và retirement là một miền triển khai",
+      "draft_status": "under_specified",
+      "new_workpackages": [
+        "WP01",
+        "WP02",
+        "WP09",
+        "WP15"
+      ],
+      "source_anchors": [
+        "THIET_KE_TONG_THE.html#s8",
+        "THIET_KE_TONG_THE.html#s11",
+        "THIET_KE_TONG_THE.html#s14"
+      ],
+      "obligation": "WP15 cần giữ C08 như đường thuật toán cụ thể: bulk arrays/ABI/layout/stride/ownership, actual lowering, shader/reflection/cache, bounded queues, allocation và readback. Tách key schema/plan/source/structure/pose/shader/residence/radiance/history. Stable path/sample ID và energy weights sống qua compaction; DXR thay traversal trong cùng Hit/material/medium semantics. Retire GPU chỉ khi fence thật hoặc teardown đã xác nhận và consumer nhả; device epoch/cancel ACK không là fence. Alias không tính double bytes.",
+      "acceptance_to_preserve": "Đo compile, submit/driver, actual GPU timestamp, present/readback, encode, peak physical bytes và wait riêng. Test stale generation, buffer bounds, path survival, interrupted compile, removal negative và device-removal fence. Không lấy Q09 FPS thay proof compiler/kernel semantics.",
+      "old_workpackages": [
+        "W06",
+        "W-C07",
+        "W-C08"
+      ],
+      "example_original_step_ids": []
+    },
+    {
+      "id": "DC08",
+      "title": "Resource fairness và streaming không làm mất thế giới logic",
+      "draft_status": "under_specified",
+      "new_workpackages": [
+        "WP02",
+        "WP07",
+        "WP08",
+        "WP09",
+        "WP11",
+        "WP15"
+      ],
+      "source_anchors": [
+        "THIET_KE_TONG_THE.html#s14"
+      ],
+      "obligation": "Arbiter tính vector peak CPU/upload/scratch/GPU/readback/model/codec/retirement. Oldest feasible mandatory job được protected-head/drain, tuổi giữ qua WAIT/split/rename; inner queue không che head. Logical universe độc lập residence: unloaded PRESENT không thành EMPTY, offscreen culling không xóa contact/NPC. Final film cần job input closure và per-frame/sample readiness; không bắt mọi pose tương lai cùng resident. Protocol 32 inflight chia 28 ordinary/4 reserved trong tổng 16 MiB; reserve theo method thật.",
+      "acceptance_to_preserve": "Thử capacity 10, old 8, young 5 theo ví dụ thiết kế, chứng minh young không làm đói old đủ điều kiện. Streaming kiểm source/request/worker/device/allocation generations trước attach và giữ phí tới retire. Frame cuối không placeholder hoặc âm thầm giảm detail/sample/resolution khi thiếu bộ nhớ.",
+      "old_workpackages": [
+        "W06",
+        "W-C02",
+        "W-C08",
+        "W-C14"
+      ],
+      "example_original_step_ids": []
+    },
+    {
+      "id": "DC09",
+      "title": "Driver là điều hành toàn mục tiêu, không chỉ diagnosis",
+      "draft_status": "under_specified",
+      "new_workpackages": [
+        "WP00",
+        "WP02",
+        "WP10",
+        "WP11",
+        "WP15",
+        "WP16"
+      ],
+      "source_anchors": [
+        "THIET_KE_TONG_THE.html#s3",
+        "THIET_KE_TONG_THE.html#s16",
+        "THIET_KE_TONG_THE.html#s17"
+      ],
+      "obligation": "Driver giữ ba graph độc lập: required, implemented, evidenced. Programme/rules sinh expected slots trước inventory; finite Horn/fixpoint/exact joins/stratified negatives có coverage. Nó gọi domain planner thật, mở unknown inquiry và milestone dùng được, chọn frontier bắt buộc, chẩn đoán với competing hypotheses/predictions/unknown-H rồi sửa theo actual dependency. AgentBridge chỉ chạy khi owned host hoặc real interactive pull, WAIT_HOST_PULL không phải xin lại quyền đã giao.",
+      "acceptance_to_preserve": "Ca ba phòng nhưng hai phòng đã đạt vẫn thiếu một; producer thiếu không biến thành NA. Chẩn đoán giữ ambiguity khi probes không phân biệt, predictor không có nhãn oracle ẩn. Recompute affected nhưng nghiệm thu AND mọi required hiện hành gồm FAIL/UNKNOWN phần không đổi. Reopen đổi remaining, không xóa mẫu số; thêm producer tăng tổng. Budget hết không đồng nghĩa goal done.",
+      "old_workpackages": [
+        "W01",
+        "W03",
+        "W-C14",
+        "W99"
+      ],
+      "example_original_step_ids": []
+    },
+    {
+      "id": "DC10",
+      "title": "CPS phải giữ canonical activation và đầy đủ closure",
+      "draft_status": "under_specified",
+      "new_workpackages": [
+        "WP01",
+        "WP02",
+        "WP10",
+        "WP11",
+        "WP16"
+      ],
+      "source_anchors": [
+        "upgrade_plan.json#/work_packages/W09",
+        "CPS_NORMATIVE_ELEMENT_REGISTRY_V1.0.vi.json",
+        "CPS_GATE_SPEC_REGISTRY_V1.0.vi.json"
+      ],
+      "obligation": "CPS giữ activation riêng Lite/Full, canonical versioned adapter vào authority hiện có, không sửa owner schema. Deterministic edit qua guards không bắt phân kỳ. Chỉ signal CONFIRMED trở thành user hard constraint, M0/M1 semantic judgments còn diagnostic. Fidelity reconstruction không tự thêm novelty. Virtual AppliedPatch, protected elements và drift thuộc fallback repair.",
+      "acceptance_to_preserve": "Giữ mapping 25 gate, Lite đủ semantic state, quyền đã giao được duy trì. Phân biệt skill-only với engine-enforced bằng nơi cưỡng chế thật. Test sửa đúng vùng, giữ output contract, nguồn signal và đủ fallback state.",
+      "old_workpackages": [
+        "W09"
+      ],
+      "example_original_step_ids": []
+    },
+    {
+      "id": "DC11",
+      "title": "NCL giữ canon, nhận thức actor, giao sự kiện và replay",
+      "draft_status": "under_specified",
+      "new_workpackages": [
+        "WP01",
+        "WP12",
+        "WP13",
+        "WP16"
+      ],
+      "source_anchors": [
+        "upgrade_plan.json#/work_packages/W10"
+      ],
+      "obligation": "Chỉ áp dụng NCL khi có nghĩa vụ canon/narrative/actor continuity. Subjective accepted reaction không quyết định physical outcome; world xác lập outcome và đưa accepted event. Nếu hai store tách transaction, dùng outbox/inbox, event ID idempotent và delivery state. Replay accepted delta qua reducer/rule version, không gọi model lần nữa. COW branch ancestry và actor subjective state giữ riêng.",
+      "acceptance_to_preserve": "Closure gồm save/reopen, stale write, project isolation, branch conflict, event retry và replay. Đối thoại không tự đổi world nếu chưa action/outcome; retry không double event hoặc chạy physics lần hai; divergent canon không tự merge.",
+      "old_workpackages": [
+        "W10"
+      ],
+      "example_original_step_ids": []
+    },
+    {
+      "id": "DC12",
+      "title": "Runtime độc lập không đồng nhất với export bundle",
+      "draft_status": "under_specified",
+      "new_workpackages": [
+        "WP11",
+        "WP13",
+        "WP14",
+        "WP15",
+        "WP16"
+      ],
+      "source_anchors": [
+        "THIET_KE_TONG_THE.html#s18",
+        "upgrade_plan.json#/work_packages/W-C16"
+      ],
+      "obligation": "Player closure bắt đầu từ toàn bộ reachable entries/handlers, đóng code/native imports, script/VM, shaders, assets, state/material profiles, provider/runtime/model và dịch vụ game dùng. Dynamic calls chưa finite hoặc imports chưa biết giữ incomplete. Loại authoring Studio/compiler/Coordinator/Node/Python/model chỉ khi unreachable được chứng minh. Runtime cần live inference phải mang execution capability/weights/runtime và chạy input mới, cached output trên A không thay forward B.",
+      "acceptance_to_preserve": "Staging và bootstrap riêng trên môi trường sạch thực sự chạy input tới logic/simulation/render/audio/save và runtime/model/native/media bắt buộc. Check hidden state hoặc qualified replay khi save/restore. Khi network áp dụng, peer policy/authoritative state/Schannel cert/session thật; Seq32 window nhỏ hơn nửa vòng, duplicate/old/ambiguous/gap và resync đúng base tick/digest. Bundle manifest hoặc loopback trace không đủ.",
+      "old_workpackages": [
+        "W07",
+        "W-C09",
+        "W-C16"
+      ],
+      "example_original_step_ids": [
+        "N-ROUTE-K05-C16-01-WIRE",
+        "N-ROUTE-K05-C16-01-Q",
+        "N-ROUTE-K05-C16-02-Q",
+        "N-ROUTE-K05-C16-03-Q"
+      ]
+    },
+    {
+      "id": "DC13",
+      "title": "Presenter, Observer và Play giữ ngữ cảnh thật",
+      "draft_status": "partly_explicit",
+      "new_workpackages": [
+        "WP01",
+        "WP02",
+        "WP10",
+        "WP13",
+        "WP15"
+      ],
+      "source_anchors": [
+        "THIET_KE_TONG_THE.html#s15",
+        "THIET_KE_TONG_THE.html#s6"
+      ],
+      "obligation": "Frame binding giữ camera/raster/output transform/DPI/pan/zoom/letterbox/resize serial/source/effective/world/session/time/shutter/history/color/AOV; pin occurrence trước overlay. ROI inverse đúng một lần, ID buffer tra persistent identity, glass/reflection/shadow/DOF/blur có nhiều contributor hoặc unresolved. Observer inspect camera/time bằng private world/replay, không seek world sản xuất rồi restore. Minimize hủy future view demand và drain submitted, AI/film khác giữ chất lượng.",
+      "acceptance_to_preserve": "ManualPlay pin base/delta, state/clock/RNG/input/save namespace riêng; candidate AI không đẩy Play sang head. Focus/chat/minimize/disconnect/crash nhả keys/capture bằng native RAM trước SQL/model/readback, restore paused epoch mới. Ask/steer/later khác effect; Stop Play không rollback source hoặc hủy job độc lập. Các ca stale frame/DPI/crop/reflection/focus loss/namespace giữ proof gốc.",
+      "old_workpackages": [
+        "W-C15"
+      ],
+      "example_original_step_ids": [
+        "B04-S14"
+      ]
+    },
+    {
+      "id": "DC14",
+      "title": "Factory, resolver và tái sử dụng không giảm thành lưu recipe",
+      "draft_status": "partly_explicit",
+      "new_workpackages": [
+        "WP02",
+        "WP10",
+        "WP11",
+        "WP15",
+        "WP16"
+      ],
+      "source_anchors": [
+        "THIET_KE_TONG_THE.html#s7",
+        "THIET_KE_TONG_THE.html#s9",
+        "THIET_KE_TONG_THE.html#s16"
+      ],
+      "obligation": "TypedNeed giữ denotation/unit/frame/clock/state/effect/domain/error/cost và quyền; registry predicates TRUE/FALSE/UNKNOWN, membership và EMPTY witness. Search composition chạy trên actual bodies/conversions, cost không âm, uniform-cost h0 baseline. Grammar kiểm từng node, definedness/domain/effects, không chỉ khớp output training. Graph template cache vẫn bind input/artifact/instance/rights hiện hành; provider mới có thể stale chứng cứ lựa chọn tối ưu mà output cũ vẫn đúng.",
+      "acceptance_to_preserve": "Worker build/interpret body thực, public/heldout/domain/counterfactual và oracle độc lập; BODY_QUALIFIED tới SCOPED_ROUTABLE_PENDING_REUSE tới QUALIFIED_NORMAL_REUSE bằng ordinary request khác. Remove body phải mở missing frontier. Thêm repo/model cần code/weights/dependency license riêng, pin và adapter, không thay body đang đạt chỉ vì tên mới.",
+      "old_workpackages": [
+        "W03",
+        "W11",
+        "W-C12",
+        "W-C13"
+      ],
+      "example_original_step_ids": []
+    },
+    {
+      "id": "DC15",
+      "title": "Chuỗi receipt và chất lượng còn mở phải được giữ xuyên gói",
+      "draft_status": "partly_explicit",
+      "new_workpackages": [
+        "WP00",
+        "WP10",
+        "WP14",
+        "WP16"
+      ],
+      "source_anchors": [
+        "THIET_KE_TONG_THE.html#s17",
+        "THIET_KE_TONG_THE.html#s20"
+      ],
+      "obligation": "Receipt giữ immutable support đã thực dùng, claim/occurrence/criterion/evaluator/profile/coherent basis; không tự bỏ prerequisite/query. Receipt mới cùng basis không mặc nhiên thu hồi support cũ hợp lệ; thay hoặc revoke basis/support/criterion stale đúng consumer. Tick feedback giữ chứng cứ state tick trước hoặc checkpoint. Global acceptance là AND mọi nghĩa vụ hiện hành.",
+      "acceptance_to_preserve": "Giữ riêng source saved, candidate prepared, decision committed, target accepted, frame presented, consumer consumed, file close và independent decode. Số test hay output tồn tại không thay quality review. Portrait hiện failed_quality và các miền chưa chứng minh vẫn còn mở khi xuất tốt. Quy mô 841/57/83 và Q09 performance là mục tiêu hoặc phạm vi, không được diễn đạt như thành tích hiện có.",
+      "old_workpackages": [
+        "W00",
+        "W02",
+        "W04",
+        "W07",
+        "W99"
+      ],
+      "example_original_step_ids": []
+    }
+  ],
+  "old29_to_new17": [
+    {
+      "old_id": "W00",
+      "old_title": "Giữ baseline, nguồn và phạm vi",
+      "new_primary": "WP00",
+      "new_related": [
+        "WP16"
+      ],
+      "preserved_contract": "Giữ 841 atom và hai graph gốc, 57 case, 83 unit; lịch sử đạt giữ phạm vi cũ.",
+      "old_dependencies": [],
+      "baseline_case_ids": [],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W01",
+      "old_title": "Authority, mục tiêu và hợp đồng đầu ra",
+      "new_primary": "WP01",
+      "new_related": [
+        "WP00",
+        "WP11",
+        "WP16"
+      ],
+      "preserved_contract": "Authority, goal và RequiredGraph hình thành trước inventory; phân biệt required, conditional, optional, unresolved.",
+      "old_dependencies": [
+        "W00"
+      ],
+      "baseline_case_ids": [],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W02",
+      "old_title": "Dependency, cache và hiệu lực bằng chứng",
+      "new_primary": "WP02",
+      "new_related": [
+        "WP01",
+        "WP09",
+        "WP10",
+        "WP16"
+      ],
+      "preserved_contract": "Dependency theo actual reads/subresource, temporal support, immutable candidate, rebind receipt theo support thật.",
+      "old_dependencies": [
+        "W01"
+      ],
+      "baseline_case_ids": [],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W03",
+      "old_title": "Normal route, Resolver và Factory",
+      "new_primary": "WP11",
+      "new_related": [
+        "WP01",
+        "WP02",
+        "WP16"
+      ],
+      "preserved_contract": "Normal UI/CLI/MCP route tự resolve/compose/create; ba mốc qualification, routable canary và independent normal reuse.",
+      "old_dependencies": [
+        "W01",
+        "W02"
+      ],
+      "baseline_case_ids": [],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W04",
+      "old_title": "Quan sát toàn đối tượng, thời gian và nghiệm thu",
+      "new_primary": "WP10",
+      "new_related": [
+        "WP03",
+        "WP06",
+        "WP07",
+        "WP12",
+        "WP16"
+      ],
+      "preserved_contract": "Coverage đủ vùng/góc/state/time và heldout; PASS/FAIL/UNKNOWN/NA riêng; review là quan sát thật.",
+      "old_dependencies": [
+        "W01",
+        "W02"
+      ],
+      "baseline_case_ids": [],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W05",
+      "old_title": "Sửa có phạm vi và transaction",
+      "new_primary": "WP02",
+      "new_related": [
+        "WP01",
+        "WP10"
+      ],
+      "preserved_contract": "Repair có base/scope/structural diff, virtual AppliedPatch, protected-element và drift checks; WIP khác final.",
+      "old_dependencies": [
+        "W02",
+        "W04"
+      ],
+      "baseline_case_ids": [],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W06",
+      "old_title": "Job bền, device và render",
+      "new_primary": "WP15",
+      "new_related": [
+        "WP02",
+        "WP09",
+        "WP11",
+        "WP12"
+      ],
+      "preserved_contract": "Durable owner/job/cancel/resume, candidate frozen, device admission, terminal khác acceptance; host pull không giả chạy nền.",
+      "old_dependencies": [
+        "W02",
+        "W03"
+      ],
+      "baseline_case_ids": [],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W07",
+      "old_title": "Xuất, consumer và package",
+      "new_primary": "WP14",
+      "new_related": [
+        "WP15",
+        "WP16"
+      ],
+      "preserved_contract": "Export có typed retention/loss, consumer độc lập, relocation và proof đúng candidate.",
+      "old_dependencies": [
+        "W02",
+        "W04",
+        "W06"
+      ],
+      "baseline_case_ids": [],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W08",
+      "old_title": "Media và quay toàn phiên",
+      "new_primary": "WP12",
+      "new_related": [
+        "WP13",
+        "WP14"
+      ],
+      "preserved_contract": "Capture lifecycle thật, coverage/gap, video quá trình khác turntable; close/decode/PTS/audio sync.",
+      "old_dependencies": [
+        "W06",
+        "W07"
+      ],
+      "baseline_case_ids": [],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W09",
+      "old_title": "Adapter CPS theo canonical contract",
+      "new_primary": "WP11",
+      "new_related": [
+        "WP01",
+        "WP02",
+        "WP10",
+        "WP16"
+      ],
+      "preserved_contract": "CPS canonical adapter riêng với activation Lite/Full; CONFIRMED hard constraint, 25 gate và repair/drift.",
+      "old_dependencies": [
+        "W01",
+        "W03",
+        "W05"
+      ],
+      "baseline_case_ids": [],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W10",
+      "old_title": "Adapter Narrative Canon Layer",
+      "new_primary": "WP13",
+      "new_related": [
+        "WP01",
+        "WP12",
+        "WP16"
+      ],
+      "preserved_contract": "NCL canonical continuity có accepted events, subjective/physical separation, idempotent outbox, versioned replay và branch isolation.",
+      "old_dependencies": [
+        "W01",
+        "W05",
+        "W06"
+      ],
+      "baseline_case_ids": [],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W11",
+      "old_title": "Qualify thành phần ngoài và mã tái sử dụng",
+      "new_primary": "WP11",
+      "new_related": [
+        "WP00",
+        "WP03",
+        "WP04",
+        "WP06",
+        "WP07",
+        "WP09",
+        "WP12",
+        "WP14",
+        "WP15"
+      ],
+      "preserved_contract": "Qualify provider ngoài theo miền dùng thật, pin source/license/code/weights, full-pipeline cost và second-project reuse.",
+      "old_dependencies": [
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C01",
+      "old_title": "Quan sát ảnh và dựng nội dung chỉnh sửa được",
+      "new_primary": "WP03",
+      "new_related": [
+        "WP01",
+        "WP04",
+        "WP10",
+        "WP16"
+      ],
+      "preserved_contract": "Ảnh/video đầu vào chưa chuẩn bị phải tạo parts/geometry/camera sửa được; giữ raw/prior và ambiguity; heldout.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "UC-C01-01",
+        "UC-C01-02",
+        "UC-C01-03",
+        "UC-C01-04"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C02",
+      "old_title": "Thế giới có công năng và liên thông toàn cục",
+      "new_primary": "WP08",
+      "new_related": [
+        "WP02",
+        "WP07",
+        "WP13",
+        "WP16"
+      ],
+      "preserved_contract": "Programme tạo đủ expected spaces; portal/route/collider thật và hành trình actor sau sửa.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "UC-C02-01",
+        "UC-C02-02",
+        "UC-C02-03"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C03",
+      "old_title": "Solid, chia phần, UV, LOD và xuất asset",
+      "new_primary": "WP04",
+      "new_related": [
+        "WP05",
+        "WP14",
+        "WP16"
+      ],
+      "preserved_contract": "Solid/cut/cap/thickness, UV/tangent, hai chiều sai số bề mặt, Float32 consumer và NONEMPTY theo role.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "UC-C03-01",
+        "UC-C03-02",
+        "UC-C03-03",
+        "UC-C03-04"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C04",
+      "old_title": "Tự dựng actor, rig, rest frame và skin",
+      "new_primary": "WP06",
+      "new_related": [
+        "WP04",
+        "WP14",
+        "WP16"
+      ],
+      "preserved_contract": "Raw rig phải sinh rest/role/roll/weights/limits thật; prepared rig có nghĩa vụ riêng, pose heldout và consumer export.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "UC-C04-01",
+        "UC-C04-02",
+        "UC-C04-03"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C05",
+      "old_title": "Motion, IK, gait và thích nghi khuôn mặt",
+      "new_primary": "WP06",
+      "new_related": [
+        "WP07",
+        "WP12",
+        "WP14",
+        "WP16"
+      ],
+      "preserved_contract": "Retarget/IK/gait/face trên clock chung; FK achieved, reachability, convergence, joint limits, contacts và expression cache riêng.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "UC-C05-01",
+        "UC-C05-02",
+        "UC-C05-03",
+        "UC-C05-04"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C06",
+      "old_title": "Vật lý sống, CCD và thế giới ghép",
+      "new_primary": "WP07",
+      "new_related": [
+        "WP08",
+        "WP13",
+        "WP15",
+        "WP16"
+      ],
+      "preserved_contract": "Một physical writer cho world tương tác; actual CCD/rigid/deform/fluid, complete solver checkpoint và accepted events.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "K05-C06-01",
+        "K05-C06-02",
+        "K05-C06-03"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C07",
+      "old_title": "Trường vật liệu, footprint và light transport",
+      "new_primary": "WP09",
+      "new_related": [
+        "WP05",
+        "WP10",
+        "WP16"
+      ],
+      "preserved_contract": "Fields/material/footprint, BSDF/transport/sampling/history thật; forward trước inverse, PDF/medium/color và offscreen dependencies.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "K05-C07-01",
+        "K05-C07-02",
+        "K05-C07-03"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C08",
+      "old_title": "Compiler, GPU bulk kernels và tài nguyên",
+      "new_primary": "WP15",
+      "new_related": [
+        "WP01",
+        "WP02",
+        "WP09",
+        "WP16"
+      ],
+      "preserved_contract": "Compiler/GPU lowering và bulk kernels, structure/pose/material/device keys, bounded buffers, real fence/readback và retirement.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "K05-C08-01",
+        "K05-C08-02",
+        "K05-C08-03"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C09",
+      "old_title": "Navigation, game state, save và network",
+      "new_primary": "WP13",
+      "new_related": [
+        "WP07",
+        "WP08",
+        "WP15",
+        "WP16"
+      ],
+      "preserved_contract": "Input tới logic/simulation/render/audio/persist, coherent save và actual peer convergence khi yêu cầu mạng.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "K05-C09-01",
+        "K05-C09-02",
+        "K05-C09-03",
+        "K05-C09-04"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C10",
+      "old_title": "Vector, sprite, đường cong và particle",
+      "new_primary": "WP14",
+      "new_related": [
+        "WP04",
+        "WP12",
+        "WP16"
+      ],
+      "preserved_contract": "Editable vector/curve/sprite/particle và temporal composition; alpha/anchor/frame durations, hidden state, source identity.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "K05-C10-01",
+        "K05-C10-02",
+        "K05-C10-03",
+        "K05-C10-04"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C11",
+      "old_title": "Âm thanh, giọng nói và face performance",
+      "new_primary": "WP12",
+      "new_related": [
+        "WP06",
+        "WP09",
+        "WP14",
+        "WP16"
+      ],
+      "preserved_contract": "PCM/features/alignment/speakers/voice/FaceFit/DSP/mix/codec đúng final speech stem và sample clock; actual inference khi cần.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "K05-C11-01",
+        "K05-C11-02",
+        "K05-C11-03",
+        "K05-C11-04"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C12",
+      "old_title": "Thư viện semantic và thích nghi nội dung",
+      "new_primary": "WP11",
+      "new_related": [
+        "WP01",
+        "WP02",
+        "WP14",
+        "WP16"
+      ],
+      "preserved_contract": "Semantic selection và adaptation theo need/domain/rights/state thật, COW/provenance, EMPTY lookup dependency, dự án thứ hai.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "K05-C12-01",
+        "K05-C12-02",
+        "K05-C12-03"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C13",
+      "old_title": "Factory tạo implementation và dùng lại lần hai",
+      "new_primary": "WP11",
+      "new_related": [
+        "WP02",
+        "WP10",
+        "WP15",
+        "WP16"
+      ],
+      "preserved_contract": "Sinh body thực từ TypedNeed, build/run/heldout/domain/counterfactual, scoped canary và normal second use; removal negative.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "CASE-C13-CREATE",
+        "CASE-C13-REPAIR",
+        "CASE-C13-RESOLVE-REUSE"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C14",
+      "old_title": "Driver theo mục tiêu, fairness và sửa theo nhân quả",
+      "new_primary": "WP11",
+      "new_related": [
+        "WP00",
+        "WP02",
+        "WP10",
+        "WP15",
+        "WP16"
+      ],
+      "preserved_contract": "Driver giữ ba graph riêng, discovery, fairness, independent diagnosis, causal repair, resume và all-current-required AND.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "CASE-C14-GOAL-DISCOVERY",
+        "CASE-C14-OBSERVE-REPAIR",
+        "CASE-C14-PARALLEL-WORK",
+        "CASE-C14-RESUME-CONTINUE",
+        "CASE-C14-GLOBAL-ACCEPTANCE"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C15",
+      "old_title": "Studio, ROI đúng frame và Play cách ly",
+      "new_primary": "WP13",
+      "new_related": [
+        "WP01",
+        "WP02",
+        "WP10",
+        "WP15",
+        "WP16"
+      ],
+      "preserved_contract": "Native presented frame/ROI/input thật, direct edit nhanh, private observer, minimize, separate Play, release keys trên focus loss.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "K05-C15-01",
+        "K05-C15-02",
+        "K05-C15-03",
+        "K05-C15-04"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W-C16",
+      "old_title": "Runtime native, inference và package độc lập",
+      "new_primary": "WP15",
+      "new_related": [
+        "WP11",
+        "WP13",
+        "WP14",
+        "WP16"
+      ],
+      "preserved_contract": "Standalone player closure từ mọi reachable handler; native/VM/model/runtime effects và hidden-state continuation thật.",
+      "old_dependencies": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "baseline_case_ids": [
+        "K05-C16-01",
+        "K05-C16-02",
+        "K05-C16-03"
+      ],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    },
+    {
+      "old_id": "W99",
+      "old_title": "Nghiệm thu tích hợp và benchmark toàn Studio",
+      "new_primary": "WP16",
+      "new_related": [
+        "WP00",
+        "WP01",
+        "WP02",
+        "WP03",
+        "WP04",
+        "WP05",
+        "WP06",
+        "WP07",
+        "WP08",
+        "WP09",
+        "WP10",
+        "WP11",
+        "WP12",
+        "WP13",
+        "WP14",
+        "WP15"
+      ],
+      "preserved_contract": "Đủ 57 case v1.5, 48 audit regression, 10 portrait regression cùng mọi requirement đang áp dụng; đúng build/input/profile/domain.",
+      "old_dependencies": [
+        "W00",
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W-C01",
+        "W-C02",
+        "W-C03",
+        "W-C04",
+        "W-C05",
+        "W-C06",
+        "W-C07",
+        "W-C08",
+        "W-C09",
+        "W-C10",
+        "W-C11",
+        "W-C12",
+        "W-C13",
+        "W-C14",
+        "W-C15",
+        "W-C16"
+      ],
+      "baseline_case_ids": [],
+      "mapping_status": "PROPOSED_GROUPING_NOT_COMPLETION",
+      "source_path": "app/imaginery/specs/upgrade_plan.json"
+    }
+  ],
+  "verification_limits": [
+    "Không chạy test engine, không xác nhận phần cứng hoặc chất lượng sản phẩm mới.",
+    "Không sửa workpackages.json. Các mapping là phân bổ trách nhiệm triển khai, không rút gọn chuẩn nghiệm thu.",
+    "Các profile kỹ thuật được giữ theo nguồn. Không tự chọn số tolerance, throughput hoặc chất lượng mới ngoài hợp đồng đã đóng băng."
+  ]
+}

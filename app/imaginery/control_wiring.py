@@ -2,7 +2,7 @@
 
 The coordinator remains a synchronous, budgeted caller. Image transport returns
 exact bytes to a configured host and makes no visual judgement. Diagnosis can
-only replace one already declared transform operation; original checks remain
+only replace one already declared source field; original checks remain
 owned by VerificationLoop.
 """
 from __future__ import annotations
@@ -194,12 +194,46 @@ def review_image(service, request):
 
 def _inquiry(reason, **binding):
     return {'status': 'requires_inquiry', 'reason': reason, **binding,
-            'scope': 'Only one already declared entity transform can be mapped from a retained diagnosis trial.'}
+            'scope': 'Only one already declared source field can be mapped from a retained diagnosis trial.'}
+
+
+def _field_parent(value, field):
+    """Locate an existing nested field without creating or replacing siblings."""
+    keys = field.split('.')
+    if not all(keys):
+        return None
+    for key in keys[:-1]:
+        if not isinstance(value, dict) or key not in value:
+            return None
+        value = value[key]
+    return (value, keys[-1]) if isinstance(value, dict) and keys[-1] in value else None
+
+
+def _native_diagnosis_dependencies(folder, contract, trial, measured):
+    """Keep actual consumer bytes in the verification dependency footprint."""
+    baseline_path = folder / 'baseline.json'
+    baseline = json.loads(baseline_path.read_text(encoding='utf-8'))
+    paths = [folder / 'source.json', Path(contract['source_manifest']), baseline_path]
+    paths.extend(Path(path) for path in contract['context_files'])
+    for result in (baseline, trial, measured):
+        paths.extend(Path(row['path']) for row in result['measurement'].get('artifacts', []))
+        run = Path(result['actual_receipt']['run_path'])
+        paths.extend(run / name for name in ('input.json', 'output.json', 'receipt.json'))
+    # Frozen sources and native renders declare their assets in these manifests.
+    # Reading a JSON metadata reference alone would not track its payload bytes.
+    for path in list(paths):
+        if path.suffix == '.json':
+            value = json.loads(path.read_text(encoding='utf-8'))
+            if isinstance(value, dict) and value.get('kind') == 'retained_dependency_manifest':
+                paths.extend(path.parent / row['path'] if value.get('paths_relative_to') == 'manifest'
+                             else Path(row['path']) for row in value['files'])
+    return list(dict.fromkeys(paths))
 
 
 def repair_from_diagnosis(service, request):
-    """Map a demonstrated transform trial into unchanged loop work/check scope."""
+    """Map one demonstrated source field into unchanged loop work/check scope."""
     from .diagnosis import Diagnosis
+    from .diagnosis_interventions import patch_operation
     from .verification_loop import VerificationLoop
     allowed = {'loop_id', 'failure_ids', 'cause_gate_id', 'diagnosis_id', 'trial_id', 'work_index', 'rationale'}
     if set(request) - allowed:
@@ -232,19 +266,26 @@ def repair_from_diagnosis(service, request):
         raise ValueError('Retained diagnosis trial bytes differ from its recorded intervention')
     patch = trial['patch']
     binding = {'loop_id': loop_id, 'diagnosis_id': diagnosis_id, 'trial_id': trial_id}
-    if set(patch) != {'entity_id', 'field', 'value'} or patch['field'] not in {'position', 'rotation', 'scale'}:
-        return _inquiry('The trial is outside the admitted transform profile.', **binding)
+    retained_source = json.loads((folder / 'source.json').read_text(encoding='utf-8'))
+    try:
+        operation = patch_operation(retained_source, patch)
+    except ValueError as exc:
+        return _inquiry('The trial is outside the admitted source intervention profile: ' + str(exc), **binding)
+    operation_name = operation['operation']
+    target_id = operation['args']['id']
+    field = patch['field']
     candidates = [i for i, spec in enumerate(work)
-                  if spec.get('operation') == 'entity.update'
-                  and spec.get('args', {}).get('id') == patch['entity_id']
-                  and patch['field'] in spec.get('args', {}).get('patch', {})]
+                  if spec.get('operation') == operation_name
+                  and spec.get('args', {}).get('id') == target_id
+                  and _field_parent(spec.get('args', {}).get('patch', {}), field) is not None]
     if 'work_index' in request:
         selected = _integer(request['work_index'], 'work index', 0, max(0, len(work) - 1))
         candidates = [selected] if selected in candidates else []
     if len(candidates) != 1:
-        return _inquiry('No unique existing entity.update work item owns the demonstrated transform field.', **binding)
+        return _inquiry('No unique existing ' + operation_name + ' work item owns the demonstrated source field.', **binding)
     index = candidates[0]
-    if work[index]['args']['patch'][patch['field']] == patch['value']:
+    container, key = _field_parent(work[index]['args']['patch'], field)
+    if container[key] == patch['value']:
         return _inquiry('The demonstrated value does not change the retained causal work.', **binding)
     service.store.refresh()
     if source_basis(service.store.snapshot(), service.store.project_dir) != contract['original_current_basis']:
@@ -263,18 +304,23 @@ def repair_from_diagnosis(service, request):
         if current['event_hash'] != event_hash or current['effective_work'][cause] != work:
             return {'status': 'requires_reassessment', **binding,
                     'reason': 'The verification loop changed during the independent diagnosis probe.'}
-    before = copy.deepcopy(work[index]['args']['patch'][patch['field']])
-    work[index]['args']['patch'][patch['field']] = copy.deepcopy(patch['value'])
+    before = copy.deepcopy(container[key])
+    container[key] = copy.deepcopy(patch['value'])
     evidence = [folder / 'contract.json', trial_path,
                 folder / (measured['id'] + '.repair.json')]
+    if contract.get('native'):
+        evidence.extend(_native_diagnosis_dependencies(folder, contract, trial, measured))
+        evidence = list(dict.fromkeys(evidence))
     work[index]['dependencies'] = list(dict.fromkeys(work[index].get('dependencies', []) + [str(p) for p in evidence]))
     result = service.call('verification.repair', {'loop_id': loop_id, 'failure_ids': failures,
         'cause_gate_ids': [cause], 'work_updates': {cause: work},
         'expected_event_hash': event_hash,
-        'rationale': request.get('rationale') or 'Use the independently remeasured retained transform trial; retain all original loop checks.'})
+        'rationale': request.get('rationale') or 'Use the independently remeasured retained source intervention; retain all original loop checks.'})
     return {**result, 'diagnosis_mapping': {**binding, 'cause_gate_id': cause,
-        'work_index': index, 'entity_id': patch['entity_id'], 'field': patch['field'],
+        'work_index': index, 'operation': operation_name,
+        'target': patch.get('target', 'entity:' + target_id), 'field': field,
+        **({'entity_id': target_id} if operation_name == 'entity.update' else {'target_id': target_id}),
         'old_value': before, 'new_value': copy.deepcopy(patch['value']),
         'diagnosis_checks': measured['checks'],
         'evidence': [{'path': str(path), 'sha256': file_sha256(path)} for path in evidence],
-        'scope': 'Original diagnosis points passed; original loop requirements and checks must still be re-executed.'}}
+        'scope': 'Original diagnosis observations passed; original loop requirements and checks must still be re-executed.'}}

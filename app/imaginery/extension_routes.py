@@ -7,17 +7,20 @@ from pathlib import Path
 TOOLS={
  'authoring.create':'Create an owned editable production session with retained stage checkpoints',
  'authoring.read':'Read the current editable checkpoint, native observation handles and bounded geometry pages',
+ 'authoring.inspect':'Measure producer completion, current source identity and declared spatial relations without accepting final visual quality',
  'authoring.edit':'Apply a revision-bound local geometry or source edit while retaining protected scene fields',
  'authoring.step':'Edit the same scene, check retained spatial relations, and return its native image for host review',
  'authoring.observe':'Render and retain a native image of the current intermediate scene for host inspection',
  'authoring.read_image':'Read exact bounded image bytes from an owned intermediate observation',
  'authoring.review':'Record the host observation and authorize one subsequent production stage or request revision',
  'authoring.advance':'Run the next actual producer stage from the current observed and reviewed geometry',
- 'authoring.produce':'Start or resume an ordinary image task through an editable intermediate production session',
+ 'authoring.pause':'Pause an owned producer at a committed checkpoint without discarding source edits',
+ 'authoring.continue':'Continue a paused authoring session without fabricating review or advancing a chunk',
+ 'authoring.produce':'Start or resume image reconstruction or a registered procedural recipe through the same editable production session',
  'authoring.resume':'Resume the owned production checkpoint after its host observation and decision',
  'production.review_context':'Read the current immutable visual-review manifest and exact verified image handles for the configured host',
  'production.review_image':'Read a bounded base64 page of exact original image bytes from the current visual-review manifest',
- 'verification.repair_from_diagnosis':'Remeasure a retained diagnosis transform trial and map it into one existing causal work item while preserving every original check',
+ 'verification.repair_from_diagnosis':'Remeasure a retained diagnosis intervention and map one source field into an existing causal work item while preserving every original check',
  'verification.bind_scope':'Bind explicit producers and checks to every retained original upgrade obligation, save the complete plan and create its execution loop only when all bindings are admitted',
  'verification.create':'Retain the original requirements and sequential production gates with immutable checks and a final consumer contract',
  'verification.run':'Execute one owned gate at a time, verify actual outputs twice and trace final failures to earlier causes',
@@ -79,6 +82,7 @@ TOOLS={
  'diagnosis.create':'Bind exact retained source, ambiguous contributors and the complete original observation contract',
  'diagnosis.plan':'Choose a finite affordable intervention by uncertainty-enclosed minimax discrimination',
  'diagnosis.execute':'Run the chosen private source intervention in an independent native process and retain remaining hypotheses',
+ 'diagnosis.probe':'Measure one private source intervention through its native consumer while retaining unresolved hypotheses',
  'diagnosis.repair':'Re-execute a demonstrated intervention and check every original observation before applying a current-source repair',
  'reference.configure':'Bind calibrated reference views, target geometry, masks, depth and held-out observations',
  'reference.calibrate':'Fit camera parameters to measured 3D/2D correspondences',
@@ -254,7 +258,8 @@ def dispatch(service,name,args):
         from .diagnosis import Diagnosis
         driver=Diagnosis(service)
         return {'diagnosis.create':driver.create,'diagnosis.plan':driver.plan,
-                'diagnosis.execute':driver.execute,'diagnosis.repair':driver.repair}[name](args)
+                'diagnosis.execute':driver.execute,'diagnosis.probe':driver.probe,
+                'diagnosis.repair':driver.repair}[name](args)
     if name.startswith('gpu.'):
         from .gpu_deform import execute,probe
         root=Path(os.environ.get('IMAGINERY_ROOT',Path(__file__).resolve().parents[2]))

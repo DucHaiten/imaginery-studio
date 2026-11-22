@@ -1,0 +1,219 @@
+{
+  "phase": "measured_alternatives",
+  "checks": {
+    "source_unchanged_by_private_trials": true,
+    "mesh_bytes_unchanged": true,
+    "original_image_failure_present": true,
+    "wrong_material_does_not_pass": true,
+    "wrong_geometry_does_not_pass": true,
+    "lighting_trial_passes": true
+  },
+  "baseline": {
+    "wood": 0.4971839796411304,
+    "wall": 1.1033024439656314,
+    "cloth": 0.7597444495149108
+  },
+  "trials": [
+    {
+      "id": "material",
+      "trial_id": "3b35ad08016e40158d0732049e3bacf2",
+      "passed": false,
+      "values": {
+        "wood": 0.2425071143677669,
+        "wall": 1.0966745126972983,
+        "cloth": 0.755108370125502
+      },
+      "checks": [
+        {
+          "id": "wood",
+          "role": "required wood illumination",
+          "value": 0.2425071143677669,
+          "bounds": [
+            0.12,
+            0.42
+          ],
+          "metric": "mean_linear_luminance",
+          "passed": true
+        },
+        {
+          "id": "wall",
+          "role": "required wall illumination",
+          "value": 1.0966745126972983,
+          "bounds": [
+            0.3,
+            0.95
+          ],
+          "metric": "mean_linear_luminance",
+          "passed": false
+        },
+        {
+          "id": "cloth",
+          "role": "required cloth illumination",
+          "value": 0.755108370125502,
+          "bounds": [
+            0.12,
+            0.6
+          ],
+          "metric": "mean_linear_luminance",
+          "passed": false
+        },
+        {
+          "id": "anchor-room-table-top",
+          "role": "protected geometry anchor",
+          "error_m": 0.0,
+          "tolerance_m": 1e-06,
+          "passed": true
+        },
+        {
+          "id": "anchor-room-door-leaf",
+          "role": "protected geometry anchor",
+          "error_m": 0.0,
+          "tolerance_m": 1e-06,
+          "passed": true
+        },
+        {
+          "id": "anchor-room-curtain",
+          "role": "protected geometry anchor",
+          "error_m": 0.0,
+          "tolerance_m": 1e-06,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "trial_id": "cad2b8d64bd4461daebf69e15e23f61a",
+      "passed": false,
+      "values": {
+        "wood": 0.49655615334085684,
+        "wall": 1.1026255300905556,
+        "cloth": 0.7591696521336398
+      },
+      "checks": [
+        {
+          "id": "wood",
+          "role": "required wood illumination",
+          "value": 0.49655615334085684,
+          "bounds": [
+            0.12,
+            0.42
+          ],
+          "metric": "mean_linear_luminance",
+          "passed": false
+        },
+        {
+          "id": "wall",
+          "role": "required wall illumination",
+          "value": 1.1026255300905556,
+          "bounds": [
+            0.3,
+            0.95
+          ],
+          "metric": "mean_linear_luminance",
+          "passed": false
+        },
+        {
+          "id": "cloth",
+          "role": "required cloth illumination",
+          "value": 0.7591696521336398,
+          "bounds": [
+            0.12,
+            0.6
+          ],
+          "metric": "mean_linear_luminance",
+          "passed": false
+        },
+        {
+          "id": "anchor-room-table-top",
+          "role": "protected geometry anchor",
+          "error_m": 0.0,
+          "tolerance_m": 1e-06,
+          "passed": true
+        },
+        {
+          "id": "anchor-room-door-leaf",
+          "role": "protected geometry anchor",
+          "error_m": 0.0,
+          "tolerance_m": 1e-06,
+          "passed": true
+        },
+        {
+          "id": "anchor-room-curtain",
+          "role": "protected geometry anchor",
+          "error_m": 0.0,
+          "tolerance_m": 1e-06,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "lighting",
+      "trial_id": "d3bd9f5fb834499285b26a7236909b0b",
+      "passed": true,
+      "values": {
+        "wood": 0.23454985350526913,
+        "wall": 0.5280263832782465,
+        "cloth": 0.35818926236154275
+      },
+      "checks": [
+        {
+          "id": "wood",
+          "role": "required wood illumination",
+          "value": 0.23454985350526913,
+          "bounds": [
+            0.12,
+            0.42
+          ],
+          "metric": "mean_linear_luminance",
+          "passed": true
+        },
+        {
+          "id": "wall",
+          "role": "required wall illumination",
+          "value": 0.5280263832782465,
+          "bounds": [
+            0.3,
+            0.95
+          ],
+          "metric": "mean_linear_luminance",
+          "passed": true
+        },
+        {
+          "id": "cloth",
+          "role": "required cloth illumination",
+          "value": 0.35818926236154275,
+          "bounds": [
+            0.12,
+            0.6
+          ],
+          "metric": "mean_linear_luminance",
+          "passed": true
+        },
+        {
+          "id": "anchor-room-table-top",
+          "role": "protected geometry anchor",
+          "error_m": 0.0,
+          "tolerance_m": 1e-06,
+          "passed": true
+        },
+        {
+          "id": "anchor-room-door-leaf",
+          "role": "protected geometry anchor",
+          "error_m": 0.0,
+          "tolerance_m": 1e-06,
+          "passed": true
+        },
+        {
+          "id": "anchor-room-curtain",
+          "role": "protected geometry anchor",
+          "error_m": 0.0,
+          "tolerance_m": 1e-06,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "hypotheses_eliminated": [],
+  "unique_cause_claimed": false,
+  "product_accepted": false
+}

@@ -47,4 +47,4 @@ def is_query(operation):
                          'verification.history','verification.result','verification.read','verification.context','production.inspect_project',
                          'production.inspect_export','production.inspect_portable','production.inspect_views',
                          'production.review_request','production.inspect_review','production.review_context',
-                         'production.review_image','authoring.read','authoring.read_image'} or operation.endswith(('.status','.state','.list','.devices','_status'))
+                         'production.review_image','authoring.read','authoring.read_image','authoring.inspect'} or operation.endswith(('.status','.state','.list','.devices','_status'))

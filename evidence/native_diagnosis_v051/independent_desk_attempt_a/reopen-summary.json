@@ -1,0 +1,76 @@
+{
+  "phase": "independent_process_reopen_and_glb_consumer",
+  "process_id": 2,
+  "checks": {
+    "same_committed_checkpoint": true,
+    "same_source_revision": true,
+    "same_geometry_and_uv": true,
+    "reopened_native_matches_reference_bounds": true,
+    "export_did_not_change_source": true,
+    "independent_glb_consumer_passed": true,
+    "geometry_remains_unchanged": true
+  },
+  "native_renderer": {
+    "name": "Mitsuba",
+    "version": "3.9.1",
+    "drjit_version": "1.5.0",
+    "implementation_sha256": "c9e6fb56d18bc0e5b6740dfd2d84bf4bd8fbb88b13ac04e50ca01845ca2463dc",
+    "native_core_identity": null,
+    "variant": "llvm_ad_rgb",
+    "device": "CPU · Mitsuba LLVM/Embree",
+    "backend": "mitsuba",
+    "device_type": "cpu",
+    "device_selection": {
+      "id": "mitsuba:cpu",
+      "backend": "mitsuba",
+      "device": "cpu",
+      "device_type": "cpu",
+      "device_index": null,
+      "variant": "llvm_ad_rgb",
+      "label": "CPU · Mitsuba LLVM/Embree",
+      "name": "x86_64",
+      "vendor": "CPU",
+      "available": true,
+      "hardware_render_verified": true,
+      "requested_backend": "mitsuba",
+      "requested_device": "cpu",
+      "automatic_cpu_selection": false,
+      "required_features": [],
+      "feature_rejections": []
+    },
+    "native_curve_backend": null,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "thread_count": 2
+  },
+  "current_roi_values": {
+    "block-green": 0.787989634299965,
+    "block-blue": 0.8012467997917708,
+    "sphere-green": 0.2994564308772765,
+    "sphere-blue": 0.5526032180676111,
+    "panel-green": 0.4022673991850842,
+    "panel-blue": 0.44000018156208326
+  },
+  "export_path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/native_diagnosis_v051/independent_desk_attempt_a/candidates/independent-desk-04073a065744.glb",
+  "consumer": {
+    "consumer": "pygltflib independent accessors and Trimesh scene decoder",
+    "checks": {
+      "finite_vertices": true,
+      "world_positions_within_2_um": true,
+      "faces_bitwise_equal": true,
+      "uv_bitwise_equal": true,
+      "three_scene_meshes": true,
+      "all_meshes_finite": true
+    },
+    "max_world_error_m": 0.0,
+    "vertices": 24,
+    "triangles": 12,
+    "node": 0,
+    "sha256": "dd497410f9024747d2dd936a3c2ed1ea9b22a51990b446beecd06b665d6527cb",
+    "scope": "Static geometry and UV; material fidelity not certified"
+  },
+  "implementation_hash": "1abfaa27e103770bdd5944cdb55557b1d76b9bfa0b37e5b7705d94bfe3314146",
+  "application_sources_unchanged": true,
+  "product_accepted": false,
+  "full_P1_complete": false,
+  "final_acceptance_supplied": false
+}

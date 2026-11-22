@@ -1,0 +1,44 @@
+{
+  "schema": "imaginery.native-observed-defects.v1",
+  "attempt": "A",
+  "state": "failed_and_retained",
+  "final_acceptance": false,
+  "native_images": [
+    {
+      "path": "room-detail.png",
+      "sha256": "9a825db2edcfef3181629f32c7ba6be8bec2d4edceb4877436377d2f267322ad"
+    },
+    {
+      "path": "final-detail.png",
+      "sha256": "ba62edd71f22c985b4c2dfc470a38c26cdc3eebae1e631f0d9022bd69251a71d"
+    }
+  ],
+  "visual_review": {
+    "reviewer": "ChatGPT inspecting retained native frames",
+    "observed": "The windowsill appears through the folded cloth as several brown fragments across its lower region. Native images also retain visible sampling noise at32spp.",
+    "decision": "The image is not accepted as a finished room."
+  },
+  "measured_defect": {
+    "pair": [
+      "room-curtain",
+      "room-window-sill"
+    ],
+    "report": "curtain-sill-diagnosis.json",
+    "status": "fail",
+    "surfaces_intersect": true,
+    "solid_overlap": true
+  },
+  "consumer_failure": {
+    "consumer": "portable project reopened in a fresh Python process",
+    "cause": "Compiled cache directory retains render PLY payload but lacks its regenerable manifest. Compiler attempted to rename a rebuilt directory onto the existing nonempty directory.",
+    "log": "portable-reopen-process.log",
+    "status": "failed"
+  },
+  "repair_scope": [
+    "Move default curtain mount with adequate measured sill clearance and extend brackets to the wall",
+    "Retain curtain-sill clearance as a default relation from actual blockout geometry",
+    "Treat partial compiled cache without its manifest as invalid and regenerate through the normal compiler"
+  ],
+  "replacement_attempt": "../native_probe_attempt_b/",
+  "historical_evidence_retained": true
+}

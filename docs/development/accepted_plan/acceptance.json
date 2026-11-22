@@ -1,0 +1,2643 @@
+{
+  "cases": [
+    {
+      "id": "AC01",
+      "title": "PA-SIX: room-at-dawn, phòng gốc có vật liệu và nhiều lớp",
+      "inputs": [
+        "Ảnh và mô tả của phòng tham chiếu; các thành phần giường, chăn, gối, vải, đồ gỗ và cửa sổ; camera và ánh sáng đối chứng được cố định trước lượt chạy."
+      ],
+      "actions": [
+        "Dựng phòng bằng cảnh và vật liệu chỉnh sửa được của Studio.",
+        "Chỉnh độ võng một vùng chăn, đổi vật liệu gối, rồi render lại cùng góc và một góc kiểm bổ sung.",
+        "Giữ dữ liệu nguồn của vải, bề mặt đỡ và các lớp phủ trong cùng dự án."
+      ],
+      "measurements": [
+        "Đo độ dày, khoảng hở và giao cắt của vải với bề mặt đỡ.",
+        "Đối chiếu ảnh toàn phòng và cận các vùng gấp, mép vải, góc tiếp xúc.",
+        "Ghi phiên bản vật liệu, hình học, camera và ánh sáng của từng ảnh."
+      ],
+      "pass": [
+        "Tất cả các bộ phận và vật liệu chính có định danh, chỉnh được và mở lại được.",
+        "Các nếp vải, độ dày và tiếp xúc đạt tiêu chí đã công bố trước lượt chạy; có ảnh kiểm sau thay đổi.",
+        "Chất lượng toàn cảnh và cận cảnh được đánh giá riêng; không dùng ánh sáng tối để che lỗi."
+      ],
+      "fail": [
+        "Một ảnh đẹp nhưng các lớp không có cấu trúc chỉnh sửa được.",
+        "Vải xuyên giường, nổi khỏi bề mặt đỡ hoặc mất chi tiết khi đổi góc.",
+        "Đổi vật liệu làm thay đổi hình học không liên quan."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP04",
+        "WP05",
+        "WP08",
+        "WP09",
+        "WP16"
+      ],
+      "evidence": [
+        "Dự án nguồn; ảnh gốc/bản dựng/cận cảnh; báo cáo tiếp xúc và độ dày; bản chênh lệch trước/sau chỉnh."
+      ],
+      "source_basis": [
+        "PA-SIX của thiết kế cũ; room-at-dawn: docs/ARCHITECTURE.md, src/scene/parts/bed.js.",
+        "Nguồn gốc PA-SIX: Imaginery_Thiet_Ke_v1.2_R2.html, mục PA-SIX, dòng 178; file_00000000382c82068fb856724a6c1ae4. Lượt rà soát nguồn đã ghi tại repo-review/work-index.md."
+      ]
+    },
+    {
+      "id": "AC02",
+      "title": "PA-SIX biến đổi: từ phòng ngủ sang phòng làm việc có bố trí khác",
+      "inputs": [
+        "Một căn phòng chưa dùng để phát triển công cụ, có bàn, ghế, cửa và lớp vật liệu khác phòng nguồn."
+      ],
+      "actions": [
+        "Dùng cùng công cụ đã làm AC01 để dựng phòng biến đổi.",
+        "Dời bàn, mở cửa và cho một tác nhân đi qua lối đi.",
+        "Kiểm lại tiếp xúc, khoảng mở cửa và kết quả ánh sáng sau bố trí mới."
+      ],
+      "measurements": [
+        "Đo kích thước và khoảng hở theo đơn vị cảnh.",
+        "Ghi quan hệ đồ đạc với mặt đỡ, đường đi và vùng quét của cửa.",
+        "So sánh phần thực sự phải dựng lại với phần được tái sử dụng."
+      ],
+      "pass": [
+        "Hoàn thành bằng quy trình thông thường và công cụ dùng chung.",
+        "Cửa chuyển động, đường đi và vùng sử dụng của bàn ghế vẫn hợp lệ sau chỉnh.",
+        "Không dùng đáp án hình học hoặc script riêng chứa sẵn bố trí cần đạt."
+      ],
+      "fail": [
+        "Chỉ chạy lại đúng căn phòng mẫu.",
+        "Đồ vật đặt đẹp trong ảnh nhưng chắn đường hoặc xuyên cửa.",
+        "Mọi thay đổi đều buộc dựng lại toàn bộ phòng."
+      ],
+      "workpackages": [
+        "WP02",
+        "WP04",
+        "WP05",
+        "WP07",
+        "WP08",
+        "WP10",
+        "WP16"
+      ],
+      "evidence": [
+        "Hai phiên bản bố trí; đoạn quay mở cửa và đi qua phòng; báo cáo phụ thuộc và vùng dựng lại."
+      ],
+      "source_basis": [
+        "PA-SIX yêu cầu giữ năng lực nguồn và có tình huống biến đổi; cơ chế bề mặt đỡ và vải của room-at-dawn.",
+        "Nguồn gốc PA-SIX: Imaginery_Thiet_Ke_v1.2_R2.html, mục PA-SIX, dòng 178; file_00000000382c82068fb856724a6c1ae4. Lượt rà soát nguồn đã ghi tại repo-review/work-index.md."
+      ]
+    },
+    {
+      "id": "AC03",
+      "title": "PA-SIX: escapement, phim cơ cấu có nhiều cảnh quay",
+      "inputs": [
+        "Một cơ cấu có các bộ phận, trục, vật liệu và chu kỳ hoạt động; kịch bản cảnh quay và âm thanh tham chiếu."
+      ],
+      "actions": [
+        "Dựng cơ cấu bằng tài nguyên Studio; khai báo camera và đoạn thời gian riêng cho từng cảnh.",
+        "Render ảnh kiểm rồi dựng phim liên tục, có nhạc hoặc âm thanh đồng bộ.",
+        "Sửa một bộ phận trong một cảnh, chạy lại các đoạn phụ thuộc và ghép phim lại."
+      ],
+      "measurements": [
+        "Đo sai lệch chuyển động tại khớp, tiếp xúc và thời điểm camera chuyển cảnh.",
+        "Ghi khoảng frame bị mất hiệu lực sau thay đổi.",
+        "Kiểm phơi sáng, khoảng sáng tối, vật liệu và đường bao ở ảnh cận."
+      ],
+      "pass": [
+        "Phim xuất thực sự chứa chuyển động của cơ cấu và các camera đã khai báo.",
+        "Timeline cảnh, âm thanh và mã nguồn có thể chỉnh lại.",
+        "Sau sửa, chỉ các đoạn chịu ảnh hưởng bị tính lại; đầu ra ghép lại đúng trình tự và thời gian."
+      ],
+      "fail": [
+        "Video chỉ quay camera quanh mô hình tĩnh trong khi yêu cầu cơ cấu hoạt động.",
+        "Âm thanh hoặc camera tách khỏi timeline cảnh.",
+        "Ghép lại dùng nhầm frame của phiên bản cũ."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP04",
+        "WP07",
+        "WP09",
+        "WP12",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Dự án; shot list; video; ảnh kiểm phơi sáng; nhật ký dựng lại theo khoảng frame và dấu vân tay nguồn."
+      ],
+      "source_basis": [
+        "PA-SIX; escapement: README, tools/render_queue.py, tools/exposure_check.py.",
+        "Nguồn gốc PA-SIX: Imaginery_Thiet_Ke_v1.2_R2.html, mục PA-SIX, dòng 178; file_00000000382c82068fb856724a6c1ae4. Lượt rà soát nguồn đã ghi tại repo-review/work-index.md."
+      ]
+    },
+    {
+      "id": "AC04",
+      "title": "PA-SIX biến đổi: phim sản phẩm mới và sửa một cảnh giữa phim",
+      "inputs": [
+        "Một đối tượng và kịch bản khác AC03, có ít nhất một hành động tác động lên vật thể và một điểm nhấn âm thanh. Số cảnh và thời lượng là cấu hình đề xuất của bài kiểm."
+      ],
+      "actions": [
+        "Lập cảnh quay mới bằng cùng hệ camera, timeline và tác vụ.",
+        "Sau bản đầu, thay động tác ở một cảnh giữa phim và đổi độ dài cảnh đó.",
+        "Cập nhật các mốc âm thanh và đoạn kế tiếp theo quan hệ thời gian đã khai báo."
+      ],
+      "measurements": [
+        "Đối chiếu trạng thái cuối cảnh trước với đầu cảnh sau.",
+        "Ghi thời gian bắt đầu/kết thúc cảnh và sự kiện âm thanh.",
+        "Đo số frame phải tính lại và số frame thực sự được dùng lại."
+      ],
+      "pass": [
+        "Cảnh mới giữ liên tục vị trí, hướng, trạng thái và thời gian của đối tượng.",
+        "Các mốc phụ thuộc được dịch đúng; các mốc cố định giữ nguyên theo khai báo.",
+        "Đầu ra mở lại và render lại từ dự án mà không cần kịch bản sửa tay bên ngoài."
+      ],
+      "fail": [
+        "Thay cảnh làm mất trạng thái giữa các cảnh.",
+        "Video và dữ liệu timeline mô tả hai kết quả khác nhau.",
+        "Phải chỉnh thủ công file phim đã xuất để đạt kết quả."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP07",
+        "WP12",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Video trước/sau; timeline và đồ thị phụ thuộc; danh sách frame tái sử dụng; báo cáo liên tục cảnh."
+      ],
+      "source_basis": [
+        "PA-SIX biến đổi; escapement cung cấp cơ chế quản lý cảnh quay, phụ thuộc đầu ra và tiếp tục tác vụ.",
+        "Nguồn gốc PA-SIX: Imaginery_Thiet_Ke_v1.2_R2.html, mục PA-SIX, dòng 178; file_00000000382c82068fb856724a6c1ae4. Lượt rà soát nguồn đã ghi tại repo-review/work-index.md."
+      ]
+    },
+    {
+      "id": "AC05",
+      "title": "PA-SIX: site-prompt, tái dựng trang web có hành vi",
+      "inputs": [
+        "Một trang web tham chiếu được phép đọc, có DOM/CSS, bố cục đáp ứng, nút, menu, trạng thái hover/focus và chuyển động."
+      ],
+      "actions": [
+        "Đọc trang bằng tuyến công cụ web/UI; ghi kích thước, cấu trúc, token, trạng thái và thời gian chuyển động.",
+        "Tạo trang HTML/CSS/JavaScript hoạt động; đối chiếu hình ảnh ở các kích thước màn hình đã chốt.",
+        "Thực hiện các thao tác mở menu, chuyển mục, nhập liệu hoặc hành vi tương ứng với trang được chọn."
+      ],
+      "measurements": [
+        "Đo vị trí, kích thước, chữ, màu, breakpoint và trạng thái của từng thành phần.",
+        "So sánh ảnh theo vùng và kiểm hành vi bằng thao tác thật.",
+        "Kiểm focus bàn phím, vùng nhấn, cuộn và trạng thái sau tương tác."
+      ],
+      "pass": [
+        "Có sản phẩm web chạy được và mã nguồn chỉnh sửa được.",
+        "Các thành phần được yêu cầu có hành vi đúng; đạt tiêu chí hình ảnh riêng ở desktop và điện thoại.",
+        "Ảnh so sánh và kết quả hành vi đều gắn với đúng phiên bản source; không lấy ảnh chụp thay trang hoạt động."
+      ],
+      "fail": [
+        "Chỉ tạo ảnh giống trang hoặc chỉ chấm SSIM.",
+        "Không có hành vi, không đổi bố cục ở điện thoại, hoặc selector trỏ sai thành phần.",
+        "Tuyên bố suy ra cấu trúc 3D của nội dung WebGL chỉ từ ảnh chụp."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP03",
+        "WP10",
+        "WP11",
+        "WP13",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Source web; bản đặc tả đọc từ trang; ảnh desktop/điện thoại; nhật ký thao tác; bản so sánh theo vùng."
+      ],
+      "source_basis": [
+        "PA-SIX giữ đầy đủ năng lực web/UI của site-prompt; plugin/server/inpage.mjs, place.mjs, compare.mjs, motion.mjs.",
+        "Nguồn gốc PA-SIX: Imaginery_Thiet_Ke_v1.2_R2.html, mục PA-SIX, dòng 178; file_00000000382c82068fb856724a6c1ae4. Lượt rà soát nguồn đã ghi tại repo-review/work-index.md."
+      ]
+    },
+    {
+      "id": "AC06",
+      "title": "PA-SIX biến đổi: lấy một thành phần web và ghép vào sản phẩm đang có",
+      "inputs": [
+        "Một trang nguồn khác AC05; một dự án web đích có giao diện và trạng thái sẵn; một thành phần được chọn cùng vị trí cần chèn."
+      ],
+      "actions": [
+        "Chọn thành phần trên trang đang xem, lấy số đo, trạng thái và nguồn liên quan.",
+        "Ghép thành phần vào dự án đích theo token của dự án và giữ các hành vi hiện có.",
+        "Sửa bằng cách chọn trực tiếp phần hiển thị, rồi kiểm lại cả vùng mới lẫn luồng cũ bị liên quan."
+      ],
+      "measurements": [
+        "Kiểm ánh xạ vùng chọn sang DOM, thành phần và file nguồn.",
+        "Đo sai lệch bố cục ở kích thước màn hình ban đầu và sau thay đổi.",
+        "Kiểm các luồng trước đó vẫn hoàn thành, giữ trạng thái hoặc dữ liệu theo hợp đồng dự án."
+      ],
+      "pass": [
+        "Thành phần mới hoạt động trong sản phẩm cũ, dùng cùng cấu trúc dữ liệu và phong cách đã yêu cầu.",
+        "Sửa đúng vùng chọn, không ghi đè ngẫu nhiên phần khác.",
+        "Mã nguồn và hành vi trên trang thống nhất sau reload."
+      ],
+      "fail": [
+        "Tạo một demo riêng không gắn vào dự án đích.",
+        "Làm đúng vùng mới nhưng hỏng menu, form, điều hướng hoặc responsive cũ.",
+        "Mất liên kết giữa thay đổi trực quan và file nguồn."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP10",
+        "WP11",
+        "WP13",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Dự án trước/sau; bản ánh xạ vùng chọn; video thao tác; kiểm hồi quy các luồng có liên quan."
+      ],
+      "source_basis": [
+        "PA-SIX biến đổi; site-prompt: plugin/server/place.mjs và pick.mjs.",
+        "Nguồn gốc PA-SIX: Imaginery_Thiet_Ke_v1.2_R2.html, mục PA-SIX, dòng 178; file_00000000382c82068fb856724a6c1ae4. Lượt rà soát nguồn đã ghi tại repo-review/work-index.md."
+      ]
+    },
+    {
+      "id": "AC07",
+      "title": "PA-SIX: ascii-diorama, cảnh 3D sống được render bằng ký tự",
+      "inputs": [
+        "Cảnh mẫu có địa hình, nước, cây, đá, nhân vật và camera chuyển động; các loại bề mặt được gắn nhãn."
+      ],
+      "actions": [
+        "Dựng hoặc nhập cảnh 3D chỉnh sửa được.",
+        "Render bằng chế độ thông thường và chế độ ký tự dựa trên nhãn bề mặt.",
+        "Chạy chuyển động môi trường và camera trong cùng thời gian cảnh."
+      ],
+      "measurements": [
+        "Đối chiếu hình dạng, che khuất và màu giữa hai chế độ.",
+        "Kiểm ký tự thay đổi theo loại bề mặt và hướng cạnh.",
+        "Đo nhảy hình ở camera, vật thể và ranh giới bề mặt theo profile đã chốt."
+      ],
+      "pass": [
+        "Hai chế độ dùng cùng cảnh, cùng vật liệu nguồn và cùng timeline.",
+        "Ký tự là lớp trình bày của hình học thật; chọn và sửa vật thể vẫn tác động đúng nguồn.",
+        "Chuyển động phát lại và xuất video khớp trạng thái xem trực tiếp."
+      ],
+      "fail": [
+        "Chỉ tạo ảnh ASCII tĩnh hoặc video được dựng riêng.",
+        "Cần dựng lại cảnh khác để đổi phong cách.",
+        "Lớp ký tự làm mất định danh vật thể hoặc khả năng chỉnh sửa."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP05",
+        "WP08",
+        "WP09",
+        "WP13",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Dự án; hai chế độ render; video; dữ liệu nhãn bề mặt và kiểm phát lại."
+      ],
+      "source_basis": [
+        "PA-SIX; ascii-diorama: templates/scene/main.js.",
+        "Nguồn gốc PA-SIX: Imaginery_Thiet_Ke_v1.2_R2.html, mục PA-SIX, dòng 178; file_00000000382c82068fb856724a6c1ae4. Lượt rà soát nguồn đã ghi tại repo-review/work-index.md."
+      ]
+    },
+    {
+      "id": "AC08",
+      "title": "PA-SIX biến đổi: cảnh ASCII khác bố cục và loại hoạt động",
+      "inputs": [
+        "Một cảnh bến cảng, khu phố hoặc sân nhà khác cảnh mẫu; vật thể động mới và bố cục camera mới."
+      ],
+      "actions": [
+        "Dùng cùng hệ nhãn và lớp render của AC07.",
+        "Thay đổi bố cục và thời điểm trong cảnh rồi chuyển qua lại giữa chế độ thường và ký tự.",
+        "Cho người dùng chọn một vật thể trong chế độ ký tự để sửa vật liệu hoặc vị trí."
+      ],
+      "measurements": [
+        "Đo độ ổn định nhãn tại vùng che khuất và các cạnh chuyển động.",
+        "Kiểm vị trí chọn trên ảnh quy về đúng đối tượng.",
+        "So sánh source hash của cảnh giữa các phong cách."
+      ],
+      "pass": [
+        "Năng lực áp dụng được cho cảnh mới mà không chứa điều kiện cố định theo tên vật thể mẫu.",
+        "Thao tác sửa được giữ qua đổi phong cách, lưu và mở lại.",
+        "Dữ liệu hình học không bị thay thế bằng các ký tự."
+      ],
+      "fail": [
+        "Chỉ hoạt động trên cảnh cổng/biển mẫu.",
+        "Chọn được hình nhưng không sửa được đối tượng nguồn.",
+        "Đổi phong cách làm mất vật liệu hoặc chuyển động."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP08",
+        "WP09",
+        "WP13",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Cảnh biến đổi; video chọn/sửa; hai chế độ xuất; đối chiếu dữ liệu nguồn."
+      ],
+      "source_basis": [
+        "PA-SIX biến đổi; cơ chế nhãn bề mặt và render ký tự của ascii-diorama.",
+        "Nguồn gốc PA-SIX: Imaginery_Thiet_Ke_v1.2_R2.html, mục PA-SIX, dòng 178; file_00000000382c82068fb856724a6c1ae4. Lượt rà soát nguồn đã ghi tại repo-review/work-index.md."
+      ]
+    },
+    {
+      "id": "AC09",
+      "title": "PA-SIX: cutaway, sinh vật cơ khí tháo lắp theo bộ phận",
+      "inputs": [
+        "Ảnh một sinh vật cơ khí kiểu ví dụ nguồn; danh sách lớp vỏ, cơ cấu, mắt, hàm và chân; khớp và trạng thái lắp ban đầu."
+      ],
+      "actions": [
+        "Dựng hình học bộ phận và mốc gắn, lưu tư thế gốc.",
+        "Tháo riêng một cụm, tháo toàn bộ, rồi lắp lại theo timeline.",
+        "Chạy động tác chân và kiểm vùng tiếp xúc trong chế độ lắp hoàn chỉnh."
+      ],
+      "measurements": [
+        "Đo sai lệch khi lắp lại so với tư thế gốc.",
+        "Kiểm đường bao tham chiếu, độ dày lớp vỏ, khoảng hở và phần cơ cấu cần lộ.",
+        "Theo dõi mỗi bộ phận, mốc gắn và camera qua các trạng thái."
+      ],
+      "pass": [
+        "Mỗi cụm có hình học, trục và quan hệ nối chỉnh sửa được.",
+        "Lắp lại trả đúng trạng thái đã lưu; các chi tiết vẫn hiện hữu khi xoay góc nhìn.",
+        "Động tác và camera được tái tạo từ thời gian cảnh, không phụ thuộc lịch sử phát."
+      ],
+      "fail": [
+        "Tháo lắp chỉ là thay ảnh hoặc ẩn toàn bộ cụm.",
+        "Bộ phận trở về sai vị trí, xuyên lớp vỏ hoặc mất định danh.",
+        "Chạy lại cùng thời điểm cho kết quả khác do trạng thái tích lũy không được lưu."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP04",
+        "WP06",
+        "WP07",
+        "WP10",
+        "WP12",
+        "WP16"
+      ],
+      "evidence": [
+        "Dự án; ảnh lắp/tách; video; bảng mốc gắn và báo cáo sai lệch trở về tư thế gốc."
+      ],
+      "source_basis": [
+        "PA-SIX; cutaway: spider.js, parts.js, tour.js, gait.js.",
+        "Nguồn gốc PA-SIX: Imaginery_Thiet_Ke_v1.2_R2.html, mục PA-SIX, dòng 178; file_00000000382c82068fb856724a6c1ae4. Lượt rà soát nguồn đã ghi tại repo-review/work-index.md."
+      ]
+    },
+    {
+      "id": "AC10",
+      "title": "PA-SIX biến đổi: cấu trúc cơ khí khác số chi và cách nối",
+      "inputs": [
+        "Một sinh vật hoặc máy khác ví dụ nguồn, có số chi, kiểu khớp hoặc vòng nối khác."
+      ],
+      "actions": [
+        "Dựng bằng thư viện bộ phận và cơ chế gắn của Studio.",
+        "Thay chiều dài một chi, vị trí một khớp và hình dạng lớp vỏ liên quan.",
+        "Tạo động tác, tách lớp kiểm tra rồi lắp lại."
+      ],
+      "measurements": [
+        "Kiểm phụ thuộc hình học từ khớp tới vỏ và cơ cấu nối.",
+        "Đo giao cắt và khoảng hở ở toàn bộ đoạn chuyển động đã khai báo.",
+        "So sánh phần công cụ dùng chung với dữ liệu riêng của mẫu mới."
+      ],
+      "pass": [
+        "Cấu trúc mới được mô tả bằng dữ liệu và phép dựng dùng chung.",
+        "Chỉnh khớp kéo theo đúng các phần phụ thuộc; phần khác giữ nguyên.",
+        "Tháo lắp và chuyển động đều hoạt động trên cùng mô hình."
+      ],
+      "fail": [
+        "Sao chép nguyên kịch bản tám chân rồi đổi tên.",
+        "Có hình mới nhưng khớp, tiếp xúc hoặc lớp phủ vẫn dựa vào cấu trúc mẫu cũ.",
+        "Phải dựng một mô hình riêng cho video tháo lắp."
+      ],
+      "workpackages": [
+        "WP02",
+        "WP04",
+        "WP06",
+        "WP07",
+        "WP10",
+        "WP11",
+        "WP16"
+      ],
+      "evidence": [
+        "Dữ liệu cấu trúc mới; khác biệt trước/sau; video chuyển động; báo cáo tiếp xúc và tái sử dụng công cụ."
+      ],
+      "source_basis": [
+        "PA-SIX biến đổi; cutaway cung cấp nguyên tắc bộ phận và động tác, không phải bộ suy luận cấu trúc bất kỳ đã hoàn thành.",
+        "Nguồn gốc PA-SIX: Imaginery_Thiet_Ke_v1.2_R2.html, mục PA-SIX, dòng 178; file_00000000382c82068fb856724a6c1ae4. Lượt rà soát nguồn đã ghi tại repo-review/work-index.md."
+      ]
+    },
+    {
+      "id": "AC11",
+      "title": "PA-SIX: sprite-gen, tài nguyên sprite dùng được trong runtime",
+      "inputs": [
+        "Một ảnh gốc hoặc bộ ảnh render từ Studio; các trạng thái chuyển động được yêu cầu; quy cách alpha, timing, anchor và atlas."
+      ],
+      "actions": [
+        "Tạo hoặc nhận frame nguồn, tách nền và chuẩn hóa theo hợp đồng dữ liệu.",
+        "Chọn, sắp thứ tự và chỉnh một số frame; lưu thao tác rồi ghép atlas.",
+        "Nạp atlas cùng manifest vào một bộ đọc runtime độc lập và phát các trạng thái."
+      ],
+      "measurements": [
+        "Kiểm alpha ở nền sáng/tối, frame rectangle, anchor, thời gian từng frame và cờ loop.",
+        "Đối chiếu ảnh trong bộ đọc độc lập với ảnh đã duyệt.",
+        "Đo frame trùng, chạm biên và đoạn nối vòng; chỉ kết luận tiếp xúc chân khi có dữ liệu tiếp xúc đủ căn cứ."
+      ],
+      "pass": [
+        "Atlas và manifest đủ để runtime phát đúng mà không đoán lưới.",
+        "Chỉnh sửa thủ công được giữ qua lần ghép và xuất tiếp theo.",
+        "Kết quả kiểm có định danh chuỗi, phiên bản và dấu vân tay nguồn."
+      ],
+      "fail": [
+        "Ảnh đẹp nhưng alpha, crop, thứ tự hoặc timing sai.",
+        "Thay frame nguồn mà báo cáo vẫn được coi hợp lệ.",
+        "Video chuyển động được coi là mô hình 3D có xương."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP07",
+        "WP10",
+        "WP13",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Frame nguồn; dữ liệu chỉnh; atlas; manifest; video runtime độc lập; báo cáo alpha và chuyển động."
+      ],
+      "source_basis": [
+        "PA-SIX; sprite-gen: compose_atlas.py, qa/motion.py, curator/src/persistence.js.",
+        "Nguồn gốc PA-SIX: Imaginery_Thiet_Ke_v1.2_R2.html, mục PA-SIX, dòng 178; file_00000000382c82068fb856724a6c1ae4. Lượt rà soát nguồn đã ghi tại repo-review/work-index.md."
+      ]
+    },
+    {
+      "id": "AC12",
+      "title": "PA-SIX biến đổi: bộ sprite đa hướng từ một cảnh 3D của Studio",
+      "inputs": [
+        "Một nhân vật hoặc sinh vật mới có cấu trúc khác mẫu; camera các hướng; trạng thái đi, dừng hoặc động tác một lần."
+      ],
+      "actions": [
+        "Dùng cùng mô hình và chuyển động trong Studio để render các hướng.",
+        "Xuất frame, ghép atlas, chỉnh một hướng rồi ghép lại.",
+        "Nạp vào game thử và chuyển hướng/trạng thái bằng input thật."
+      ],
+      "measurements": [
+        "Kiểm nhất quán hình dạng, bên trái/phải, vật đeo bất đối xứng và anchor giữa các hướng.",
+        "Đo độ dài chu kỳ, thời gian một lần và sự liên tục khi chuyển trạng thái.",
+        "Ghi vùng hoặc hướng phải tính lại sau chỉnh."
+      ],
+      "pass": [
+        "Các hướng giữ cùng nhân vật và nguồn; không lật gương sai chi tiết bất đối xứng.",
+        "Runtime đọc đúng metadata và chuyển trạng thái đúng.",
+        "Chỉ hướng hoặc đoạn chuyển động liên quan bị mất hiệu lực sau sửa."
+      ],
+      "fail": [
+        "Mỗi hướng là một nhân vật khác.",
+        "Nhân vật trượt hoặc nhảy anchor khi đổi hướng.",
+        "Lần ghép mới làm mất chỉnh sửa của hướng đã duyệt."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP06",
+        "WP07",
+        "WP13",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Dự án 3D; frame đa hướng; atlas và manifest; video game; báo cáo nhất quán và tái sử dụng."
+      ],
+      "source_basis": [
+        "PA-SIX biến đổi; sprite-gen là nền tham khảo cho dữ liệu frame và xuất, không bắt buộc dùng nhà cung cấp sinh ảnh/video của repo.",
+        "Nguồn gốc PA-SIX: Imaginery_Thiet_Ke_v1.2_R2.html, mục PA-SIX, dòng 178; file_00000000382c82068fb856724a6c1ae4. Lượt rà soát nguồn đã ghi tại repo-review/work-index.md."
+      ]
+    },
+    {
+      "id": "AC13",
+      "title": "Chân dung đối chứng với v0.3 và kết quả v0.5.1",
+      "inputs": [
+        "Cùng bộ ảnh nguồn, cùng camera đánh giá và cùng quy cách đầu ra của bài chân dung cũ; giữ cả kết quả chưa đạt làm mốc."
+      ],
+      "actions": [
+        "Chạy từ ảnh bằng tuyến thông thường, ghi toàn bộ thời gian và các lần sửa.",
+        "Kiểm đường bao, mắt, mí, miệng, cổ, tóc và trang phục ở nhiều góc.",
+        "Xuất mô hình, video và dự án; mở lại độc lập rồi so sánh."
+      ],
+      "measurements": [
+        "Giữ ngưỡng đã có: RMS mốc tối đa 5 px ở từng view được ràng buộc và silhouette IoU tối thiểu 0,85; không thay bằng điểm trung bình để che view thất bại.",
+        "Kiểm riêng các lỗi đã quan sát: lộ da đầu, tóc góc cạnh, cổ áo và vai hở, giãn texture, mắt lộ sai ở góc nghiêng.",
+        "Đánh giá thị giác và hình học bổ sung vẫn bắt buộc; đạt hai số đo không đủ kết luận thành phẩm."
+      ],
+      "pass": [
+        "Các ngưỡng gốc còn hiệu lực đều đạt; lỗi blocker của baseline được giải quyết có ảnh chứng minh.",
+        "Người đánh giá nhìn ảnh/video ở cùng điều kiện và xác nhận chất lượng hoàn chỉnh.",
+        "Thời gian so sánh được đo theo cùng phạm vi, không lấy tổng thời gian khác nhau để tuyên bố tăng tốc."
+      ],
+      "fail": [
+        "Hạ ngưỡng, đổi camera để né lỗi hoặc bỏ vùng khó.",
+        "Chỉ xem được ảnh render, không mở được mô hình và dự án.",
+        "Gọi camera quay vòng là chuyển động khuôn mặt."
+      ],
+      "workpackages": [
+        "WP00",
+        "WP01",
+        "WP03",
+        "WP04",
+        "WP05",
+        "WP09",
+        "WP10",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Nguồn và cấu hình cố định; log thời gian; ảnh so sánh; báo cáo từng view; GLB và dự án mở lại; đánh giá mắt người."
+      ],
+      "source_basis": [
+        "Bài chân dung đã chạy: implementation e6ba607f0574c9b3178a42b9ab6bcb58fce50640; evidence 4535cd9520ec06cc2edb669423f3aa37633c26b0."
+      ]
+    },
+    {
+      "id": "AC14",
+      "title": "Đồ vật cứng có cấu trúc, lỗ rỗng và bộ phận hoạt động",
+      "inputs": [
+        "Ảnh đa góc hoặc mô tả có kích thước của một đồ vật có vỏ, khoang rỗng, tay cầm, bản lề hoặc nắp."
+      ],
+      "actions": [
+        "Dựng hình học chỉnh sửa được với chiều dày, lỗ và mặt trong.",
+        "Thay một kích thước và mở nắp hoặc vận hành bộ phận.",
+        "Đổi vật liệu rồi xuất và mở lại."
+      ],
+      "measurements": [
+        "Đo kích thước theo chuẩn tham chiếu, độ dày, đường bao và khoảng hở.",
+        "Kiểm mặt trong, pháp tuyến, topology và tiếp xúc ở đoạn hoạt động.",
+        "Đối chiếu dữ liệu hình học trước/sau xuất."
+      ],
+      "pass": [
+        "Mặt trong và lỗ là hình học thật, có thể kiểm từ góc không dùng để dựng.",
+        "Thay kích thước cập nhật đúng các bộ phận liên quan.",
+        "Bộ phận hoạt động đúng trục và giới hạn đã khai báo."
+      ],
+      "fail": [
+        "Dùng hình phẳng hoặc texture để giả toàn bộ khoang rỗng.",
+        "Đúng một góc nhưng sai bề dày và góc khác.",
+        "Làm đẹp bề mặt trước khi lỗi cấu trúc được giải quyết."
+      ],
+      "workpackages": [
+        "WP03",
+        "WP04",
+        "WP05",
+        "WP07",
+        "WP10",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Dự án; view giữ lại để đánh giá; ảnh mặt cắt; báo cáo kích thước, topology, tiếp xúc và mở lại."
+      ],
+      "source_basis": [
+        "Mục tiêu Studio tổng quát; reference-to-game về quyền ưu tiên tham chiếu; cutaway và Vibe3D về thao tác bộ phận."
+      ]
+    },
+    {
+      "id": "AC15",
+      "title": "Người toàn thân, biểu cảm mặt và lời thoại trên cùng nhân vật",
+      "inputs": [
+        "Nhân vật toàn thân có đầu đã đạt kiểm cận; dữ liệu cấu trúc và chuyển động; đoạn thoại cùng yêu cầu biểu cảm."
+      ],
+      "actions": [
+        "Mở rộng và kiểm machinery face_performance cùng face_body_composition đang có.",
+        "Cho nhân vật đi, quay đầu, nhìn mục tiêu, chớp mắt, thay biểu cảm và nói trong cùng một đoạn.",
+        "Chỉnh riêng khóe miệng hoặc mí rồi phát lại đoạn phối hợp mặt và thân."
+      ],
+      "measurements": [
+        "Kiểm mí với nhãn cầu, môi với răng và khoang miệng, hàm với cổ, tóc với vai/cổ áo.",
+        "Đo thời gian phát âm và hình miệng trên cùng clock cảnh.",
+        "Đề xuất mới: bộ kiểm tối thiểu gồm trạng thái trung tính, chớp mắt, nhíu mày, cười, mở hàm, mím môi và các tổ hợp; danh sách không thay thế yêu cầu cụ thể của nhân vật."
+      ],
+      "pass": [
+        "Cơ mặt và cơ thể dùng cùng định danh, cấu trúc và timeline; có thể chỉnh từng vùng.",
+        "Biểu cảm liên tục giữa các tư thế, giữ nhận dạng và thể tích theo tiêu chí đã chốt.",
+        "Lời thoại, hình miệng, ánh mắt và chuyển động thân đồng bộ; ảnh cận vẫn đạt chất lượng."
+      ],
+      "fail": [
+        "Chỉ có preset mặt tĩnh hoặc video mặt thay cho dữ liệu điều khiển.",
+        "Cười kéo thủng môi, chớp mắt xuyên nhãn cầu hoặc quay đầu xuyên cổ áo.",
+        "Phần mặt và phần thân phát hai timeline rời nhau."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP04",
+        "WP05",
+        "WP06",
+        "WP07",
+        "WP10",
+        "WP12",
+        "WP16"
+      ],
+      "evidence": [
+        "Dự án có rig/điều khiển; video toàn thân và cận mặt cùng timecode; báo cáo tiếp xúc; dữ liệu thoại và sửa cục bộ."
+      ],
+      "source_basis": [
+        "Mục tiêu người dùng đã xác nhận; machinery mặt và phối hợp thân đã có trong source, cần mở rộng và kiểm chứng thay vì dựng hệ khác."
+      ]
+    },
+    {
+      "id": "AC16",
+      "title": "Sinh vật có nhiều kiểu cấu trúc điều khiển",
+      "inputs": [
+        "Đề xuất mới cho tập kiểm: một sinh vật nhiều chi, một sinh vật có cánh và đuôi, một sinh vật dùng xúc tu. Mỗi mẫu có cấu trúc riêng và một mẫu giữ lại để kiểm khả năng áp dụng."
+      ],
+      "actions": [
+        "Khai báo bộ phận, trục, khớp hoặc đường tâm theo từng mẫu.",
+        "Dựng bề mặt và lớp phủ; tạo di chuyển, quay người và một biểu đạt đặc trưng.",
+        "Thay tỷ lệ một bộ phận và kiểm lại các vùng liên quan."
+      ],
+      "measurements": [
+        "Kiểm mốc gắn, tính liên tục, giới hạn khớp, thể tích và tiếp xúc.",
+        "Đo biến dạng bề mặt ở vị trí cong, xoắn và kéo dài.",
+        "Ghi dữ liệu dùng chung và cấu hình riêng của từng kiểu cấu trúc."
+      ],
+      "pass": [
+        "Không phụ thuộc mặc định vào số mắt, miệng, đầu hoặc chi của người.",
+        "Mỗi mẫu có chuyển động phù hợp với cấu trúc đã khai báo; biểu đạt điều khiển được.",
+        "Mẫu giữ lại hoàn thành qua cùng giao diện và thư viện thao tác."
+      ],
+      "fail": [
+        "Chỉ đổi mesh bên ngoài một rig người không phù hợp.",
+        "Xúc tu gãy khúc hoặc cánh chỉ xoay như khối cứng khi cần biến dạng màng.",
+        "Đạt một mẫu rồi tuyên bố đã hỗ trợ sinh vật bất kỳ."
+      ],
+      "workpackages": [
+        "WP03",
+        "WP04",
+        "WP05",
+        "WP06",
+        "WP07",
+        "WP10",
+        "WP11",
+        "WP16"
+      ],
+      "evidence": [
+        "Ba cấu trúc và mẫu giữ lại; rig/curve controls; video; báo cáo biến dạng và tiếp xúc; log dùng lại công cụ."
+      ],
+      "source_basis": [
+        "Đề xuất kiểm chứng từ yêu cầu sinh vật khác người; cutaway và Ink; MotionBricks chỉ áp dụng phạm vi cơ thể mà runtime của nguồn hỗ trợ."
+      ]
+    },
+    {
+      "id": "AC17",
+      "title": "Thực thể mềm, thể tích và cơ thể kết hợp nhiều biểu diễn",
+      "inputs": [
+        "Một vật thể mềm có vùng giữ hình; một thực thể thể tích; một cấu trúc kết hợp phần khớp và phần mềm hoặc thể tích."
+      ],
+      "actions": [
+        "Tạo vùng điều khiển, dữ liệu mật độ hoặc bề mặt thích hợp.",
+        "Chạy biến dạng, biến đổi lớp phủ và chuyển động theo cùng thời gian cảnh.",
+        "Chọn một vùng trong viewport, sửa thông số nguồn rồi dựng lại phần phụ thuộc."
+      ],
+      "measurements": [
+        "Theo dõi định danh vùng qua biến dạng; khi topology đổi phải ghi quan hệ nguồn mới rõ ràng.",
+        "Kiểm biên giữa các biểu diễn, không gian tọa độ và chi phí vùng hoạt động.",
+        "Đo các đại lượng đã cam kết như thể tích, mật độ tích phân hoặc vùng ảnh hưởng theo loại đối tượng."
+      ],
+      "pass": [
+        "Dữ liệu thực thể và các phép biến dạng có thể chỉnh, lưu, tiếp tục và xuất trong định dạng hỗ trợ.",
+        "Các phần kết hợp giữ đúng quan hệ không gian và thời gian.",
+        "Những tính chất được khai báo là vật lý có phép đo; những chuyển động mang tính tạo hình được ghi đúng bản chất."
+      ],
+      "fail": [
+        "Mọi thực thể bị ép vào cùng một khung khớp dù biểu diễn không phù hợp.",
+        "Hiệu ứng chỉ tồn tại trong video đã xuất.",
+        "Đổi biểu diễn làm mất lịch sử hoặc liên kết vùng sửa."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP04",
+        "WP05",
+        "WP06",
+        "WP07",
+        "WP09",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Dữ liệu trường/thể tích/bề mặt; bản điều khiển; video; log vùng hoạt động; báo cáo đại lượng và mở lại."
+      ],
+      "source_basis": [
+        "Yêu cầu thực thể; kế hoạch mở rộng biểu diễn chung. Đây là tiêu chí đề xuất, chưa được chứng minh bởi bốn repo hoặc bản Studio hiện tại."
+      ]
+    },
+    {
+      "id": "AC18",
+      "title": "Giữ mật độ chi tiết khi mở từ một bộ phận ra toàn cơ thể",
+      "inputs": [
+        "Một đầu hoặc bộ phận đã đạt chất lượng; profile cận cảnh cố định gồm camera, ánh sáng, kích thước ảnh, mức lấy mẫu và kích thước chi tiết cần thấy."
+      ],
+      "actions": [
+        "Lưu bản nguồn chi tiết, bổ sung cơ thể và phụ kiện.",
+        "Mở các vùng khác nhau để chỉnh rồi quay lại đúng cận cảnh ban đầu.",
+        "Xuất toàn thân, mở lại và render cùng cận cảnh từ dữ liệu xuất."
+      ],
+      "measurements": [
+        "So sánh hình học, độ phân giải theo diện tích bề mặt, lớp vi chi tiết và mật độ sợi của vùng gốc.",
+        "Kiểm fingerprint hoặc sai số biến đổi do biểu diễn xuất đã khai báo.",
+        "Đo chất lượng vùng tiếp giáp và bộ nhớ thực tế khi nạp theo vùng."
+      ],
+      "pass": [
+        "Chi tiết gốc được giữ trong dữ liệu; quay lại cùng điều kiện cận cho kết quả đạt profile ban đầu.",
+        "Thêm cơ thể không tự chia lại ngân sách khiến mặt hoặc tay mất chi tiết.",
+        "Vùng tiếp giáp liên tục về hình học, vật liệu và chuyển động."
+      ],
+      "fail": [
+        "Tăng số pixel ảnh nhưng dữ liệu bề mặt đã mất.",
+        "Chỉ giữ chi tiết trong bản làm việc, còn tài nguyên xuất bị giảm không khai báo.",
+        "Lấy ảnh toàn thân có ít pixel ở mặt để kết luận mô hình không còn chi tiết hoặc dùng nó che mất chi tiết."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP04",
+        "WP05",
+        "WP06",
+        "WP09",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Bản nguồn trước/sau; profile cận cố định; ảnh cận đối chứng; báo cáo mật độ, bộ nhớ, tiếp giáp và xuất/mở lại."
+      ],
+      "source_basis": [
+        "Yêu cầu giữ chi tiết theo vùng; cơ chế chunk và adaptive sampling của Ink là hướng tích hợp, chưa phải kết quả hiệu năng đã xác nhận."
+      ]
+    },
+    {
+      "id": "AC19",
+      "title": "Vật liệu, ánh sáng động và ổn định theo thời gian",
+      "inputs": [
+        "Cảnh có da, vải, kim loại, kính hoặc bề mặt truyền sáng; camera và vật thể chuyển động; đèn đổi vị trí/cường độ."
+      ],
+      "actions": [
+        "Render một chuỗi cố định, thay một đèn và một vật liệu rồi render lại.",
+        "So sánh đầu ra trước/sau, frame gốc và đầu ra R2/R2UPSCALE nếu bật.",
+        "Chạy các trường hợp lộ vùng mới, chuyển động nhanh, biên tóc và highlight."
+      ],
+      "measurements": [
+        "Đo nhiễu, sai lệch màu/năng lượng và sai lệch theo thời gian so với reference chất lượng cao của cùng cảnh.",
+        "Kiểm bóng, phản xạ, truyền sáng, vệt lưu ảnh và chi tiết bị xóa.",
+        "Tách báo cáo chi phí tích lũy, lọc và upscale; ghi rõ thành phần thực sự hoạt động."
+      ],
+      "pass": [
+        "Profile chất lượng đã chốt đạt trên cả ảnh tĩnh và chuỗi chuyển động.",
+        "Đổi đèn không đòi dựng lại hình học không liên quan; những quan sát chịu ảnh hưởng được cập nhật.",
+        "Không nhầm ảnh bake cũ với phản ứng ánh sáng động."
+      ],
+      "fail": [
+        "Chỉ kiểm một frame hoặc đo nhiễu mà bỏ vệt lưu ảnh.",
+        "Tắt kỹ thuật rồi vẫn ghi là đã dùng R2UPSCALE.",
+        "Giảm nhiễu bằng cách mất chi tiết hoặc tăng thời gian ngoài profile so sánh."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP05",
+        "WP09",
+        "WP10",
+        "WP15",
+        "WP16"
+      ],
+      "evidence": [
+        "Chuỗi frame gốc/reference/đầu ra; cấu hình renderer; báo cáo nhiễu, chi tiết, temporal và thời gian."
+      ],
+      "source_basis": [
+        "Mục tiêu renderer riêng; room-at-dawn có bake tĩnh nên chỉ là nguồn phương pháp ánh sáng/vật liệu, không thay cửa kiểm ánh sáng động."
+      ]
+    },
+    {
+      "id": "AC20",
+      "title": "Thế giới có điều hướng và game có trạng thái thực",
+      "inputs": [
+        "Một thế giới có phòng/khu vực, cửa, vật thể nhặt được, tác nhân và luật tương tác; một luồng chơi có điều kiện thành công/thất bại."
+      ],
+      "actions": [
+        "Điều khiển nhân vật bằng input thật; mở cửa, nhặt vật, thay trạng thái nhiệm vụ hoặc tương tác.",
+        "Cho tác nhân đi theo đường có vật cản và bố trí thay đổi.",
+        "Lưu, đóng, mở lại rồi tiếp tục cùng trạng thái."
+      ],
+      "measurements": [
+        "Kiểm va chạm, đường đi, input, trạng thái game và đồng bộ hình/âm.",
+        "Theo dõi sự kiện và trạng thái trước/sau từng thao tác.",
+        "Ghi các vùng cảnh được nạp hoặc dỡ và ảnh hưởng đến trạng thái ngoài màn hình."
+      ],
+      "pass": [
+        "Người chơi quyết định được diễn biến bằng input; luật và điều kiện trạng thái hoạt động.",
+        "Tác nhân phản ứng với thay đổi bố trí; trạng thái tồn tại qua lưu/mở lại.",
+        "Các công cụ dựng, sửa và chẩn đoán dùng trên cùng dữ liệu chạy game."
+      ],
+      "fail": [
+        "Một video giống game hoặc camera bay tự động được gọi là game tương tác.",
+        "Mở cửa chỉ đổi hình nhưng collision/nav không đổi.",
+        "Dỡ vùng làm mất trạng thái hoặc tạo lại vật đã nhặt."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP07",
+        "WP08",
+        "WP10",
+        "WP13",
+        "WP14",
+        "WP15",
+        "WP16"
+      ],
+      "evidence": [
+        "Bản chạy; dự án; video chơi; log input/event/state; savegame; báo cáo nav/collision và phục hồi."
+      ],
+      "source_basis": [
+        "Phạm vi Studio làm game và môi trường; reference-to-game về vòng tạo, chơi, đo và sửa theo nguồn tham chiếu."
+      ]
+    },
+    {
+      "id": "AC21",
+      "title": "Xuất, nhập lại và dự án di động giữ đúng dữ liệu",
+      "inputs": [
+        "Các sản phẩm đã đạt: vật thể tĩnh, nhân vật có rig và animation, cảnh có nhiều vật liệu, thể tích hoặc trường nếu định dạng cho phép."
+      ],
+      "actions": [
+        "Xuất bằng định dạng được yêu cầu, kiểm bằng bộ đọc độc lập.",
+        "Đóng gói dự án cùng phụ thuộc; mở ở thư mục mới hoặc máy kiểm khác.",
+        "Chỉnh một bộ phận sau nhập và render lại."
+      ],
+      "measurements": [
+        "Đối chiếu tọa độ, đơn vị, topology, UV, vật liệu, rig, trọng số, animation và metadata hỗ trợ.",
+        "Kiểm dependency manifest, dấu vân tay và tài nguyên ngoài gói.",
+        "Ghi riêng các khả năng định dạng không biểu diễn được cùng phương án lưu nguồn hoặc bake đã chọn trước."
+      ],
+      "pass": [
+        "Dữ liệu được cam kết trong hợp đồng xuất tồn tại và hoạt động sau nhập.",
+        "Gói dự án mở được không cần đường dẫn máy cũ; chỉnh sửa tiếp được.",
+        "Nguồn đầy đủ được giữ khi định dạng giao nhận chỉ chứa một phần biểu diễn."
+      ],
+      "fail": [
+        "Chỉ kiểm file có tồn tại hoặc có dung lượng.",
+        "File mở được nhưng mất animation, sai vật liệu, sai đơn vị hoặc thiếu ảnh.",
+        "Dùng renderer nguồn để chứng minh bộ đọc độc lập đúng."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP04",
+        "WP05",
+        "WP06",
+        "WP07",
+        "WP12",
+        "WP14",
+        "WP15",
+        "WP16"
+      ],
+      "evidence": [
+        "Gói nguồn; tài nguyên xuất; manifest; báo cáo bộ đọc độc lập; video mở, chỉnh và render lại."
+      ],
+      "source_basis": [
+        "Mục tiêu tài nguyên thực sự sử dụng được; các kiểm xuất và portable đã có phải được kế thừa."
+      ]
+    },
+    {
+      "id": "AC22",
+      "title": "Tác vụ dài có ngắt, tiếp tục và đổi yêu cầu trong lúc chạy",
+      "inputs": [
+        "Một tác vụ nhiều công đoạn gồm dựng hình, vật liệu và render; lịch sửa giữa chừng; điểm ngắt do người dùng và do tiến trình dừng."
+      ],
+      "actions": [
+        "Chạy qua một số checkpoint có trạng thái chỉnh được.",
+        "Ngắt, sửa vùng đã dựng, khởi động lại và tiếp tục từ nguồn mới.",
+        "Cho một tác vụ cũ hoàn thành muộn để kiểm nó không ghi đè kết quả mới."
+      ],
+      "measurements": [
+        "Đo phiên bản đọc/ghi, ranh giới checkpoint, trạng thái job và phần công việc được dùng lại.",
+        "Đề xuất mới: sau yêu cầu dừng, hiển thị xác nhận trong tối đa 1 giây; điểm ngắt an toàn và thời gian hoàn tất phải được báo riêng.",
+        "Đối chiếu kết quả tiếp tục với chạy sạch từ cùng nguồn và seed sau sửa, theo sai số đã công bố."
+      ],
+      "pass": [
+        "Khôi phục đúng nguồn, chỉnh sửa, trạng thái và phụ thuộc đã lưu.",
+        "Kết quả từ revision cũ không ghi đè revision mới.",
+        "Công việc đã hợp lệ được dùng lại; phần mất hiệu lực được tính lại có giải thích."
+      ],
+      "fail": [
+        "Tiếp tục từ ảnh preview mà thiếu dữ liệu thật.",
+        "Checkpoint ghi được nhưng không thể chạy tiếp.",
+        "Tác vụ hoàn thành muộn phục hồi một thay đổi người dùng đã bỏ."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP09",
+        "WP10",
+        "WP11",
+        "WP15",
+        "WP16"
+      ],
+      "evidence": [
+        "Checkpoint; log job; lịch sử thay đổi; kiểm crash/restart; so sánh chạy tiếp với chạy sạch; báo cáo cache."
+      ],
+      "source_basis": [
+        "Mục tiêu vòng làm liên tục; Ink p23/p24/p26 và các cơ chế session, dependency hiện có."
+      ]
+    },
+    {
+      "id": "AC23",
+      "title": "Sửa cục bộ giữ phần đã đạt và vẫn xét quan hệ xung quanh",
+      "inputs": [
+        "Một cảnh có vùng đã duyệt; yêu cầu sửa khóe miệng, cổ áo, tóc hoặc dời bàn; bản nguồn trước sửa."
+      ],
+      "actions": [
+        "Chọn vùng cùng camera/thời gian, sửa trong cùng cảnh.",
+        "Tính lại vùng ảnh hưởng và các quan hệ tiếp xúc, che khuất, biến dạng liên quan.",
+        "Kiểm riêng vùng sửa, vùng tiếp giáp và vùng ngoài ảnh hưởng."
+      ],
+      "measurements": [
+        "So sánh định danh và fingerprint của dữ liệu ngoài phạm vi phụ thuộc.",
+        "Đo giao cắt, khoảng hở, silhouette và sai lệch vật liệu ở các phần liên quan.",
+        "Theo dõi danh sách phần bị vô hiệu hóa và lý do."
+      ],
+      "pass": [
+        "Phần không chịu ảnh hưởng giữ nguyên theo hợp đồng dữ liệu.",
+        "Các bộ phận liên quan được kiểm lại dù nằm ngoài vùng người dùng quét.",
+        "Thay đổi không tự xóa kết quả đã duyệt hoặc làm toàn cảnh trở thành dữ liệu mới không truy vết."
+      ],
+      "fail": [
+        "Giữ đỉnh ngoài vùng nhưng để cổ áo xuyên cổ hoặc bàn chắn cửa.",
+        "Tính lại toàn bộ rồi thay cả những phần không liên quan.",
+        "Chỉ so sánh ảnh mà không biết dữ liệu nào đã đổi."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP04",
+        "WP05",
+        "WP06",
+        "WP07",
+        "WP08",
+        "WP10",
+        "WP16"
+      ],
+      "evidence": [
+        "Selection record; source diff; fingerprint vùng giữ nguyên; dependency trace; báo cáo không gian trước/sau."
+      ],
+      "source_basis": [
+        "Yêu cầu liên kết cái mới với cái đã có; Vibe3D về thao tác vùng; Ink về bảo toàn chỉnh và phụ thuộc."
+      ]
+    },
+    {
+      "id": "AC24",
+      "title": "Chẩn đoán nguyên nhân bằng các phép thử giữ điều kiện quan sát",
+      "inputs": [
+        "Các lỗi có nguyên nhân kiểm soát được: hình học xuyên, pháp tuyến sai, vật liệu, bóng đổ, sai camera hoặc trọng số biến dạng."
+      ],
+      "actions": [
+        "Giữ camera và thời gian, cô lập lần lượt các yếu tố.",
+        "Lưu giả thuyết, phép thử, quan sát và kết luận; sửa nguyên nhân đã có bằng chứng.",
+        "Chạy lại toàn bộ quan sát chịu ảnh hưởng và vùng đã đạt."
+      ],
+      "measurements": [
+        "Đối chiếu kết luận với nguyên nhân được cài vào bộ kiểm; nguyên nhân chỉ người đánh giá giữ.",
+        "Đo tác dụng sửa tại vùng lỗi và tác dụng phụ ở phần khác.",
+        "Ghi trường hợp không đủ bằng chứng hoặc nhiều nguyên nhân đồng thời."
+      ],
+      "pass": [
+        "Phép thử phân biệt được những nguyên nhân có thể phân biệt trong dữ liệu.",
+        "Kết luận dẫn tới thao tác sửa tương ứng và được kiểm lại.",
+        "Khi chưa phân biệt được, trạng thái giữ là chưa xác định thay vì chấm đạt."
+      ],
+      "fail": [
+        "Chỉnh ngẫu nhiên nhiều tham số rồi gọi đó là chẩn đoán.",
+        "Sửa ảnh đầu ra trong khi nguyên nhân nguồn còn nguyên.",
+        "Đổi camera/ánh sáng giữa các phép thử mà không ghi lại, làm kết quả không đối chiếu được."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP03",
+        "WP04",
+        "WP05",
+        "WP06",
+        "WP09",
+        "WP10",
+        "WP11",
+        "WP16"
+      ],
+      "evidence": [
+        "Bộ lỗi có đáp án kín; nhật ký giả thuyết/phép thử; ảnh cô lập; source patch; kết quả kiểm lại."
+      ],
+      "source_basis": [
+        "Mục tiêu chẩn đoán đã xác nhận; site-prompt hỗ trợ nguyên tắc quan sát theo vùng nhưng không tự giải nguyên nhân hình học."
+      ]
+    },
+    {
+      "id": "AC25",
+      "title": "Đầu vào thô, nhiều góc và mức chắc chắn của tái dựng",
+      "inputs": [
+        "Ảnh đơn, bộ ảnh nhiều góc, video hoặc hình học nhập thô; không cung cấp mask, depth, camera hoặc mesh đáp án cho tuyến được kiểm."
+      ],
+      "actions": [
+        "Chạy các bộ tạo dữ liệu quan sát thực sự theo tuyến đầu vào.",
+        "Giữ một số góc hoặc đoạn video chỉ cho đánh giá; dựng giả thuyết chỉnh sửa được.",
+        "Bổ sung một nguồn quan sát mới rồi cập nhật các phần liên quan."
+      ],
+      "measurements": [
+        "Đánh giá view giữ lại, quan hệ che khuất, mốc, silhouette, vật liệu và hình học.",
+        "Tách dữ liệu đo được, ước lượng và phần hoàn thiện theo giả định.",
+        "Ghi nguồn gốc và độ tin cậy khi dữ liệu mâu thuẫn hoặc thiếu chuẩn tỷ lệ."
+      ],
+      "pass": [
+        "Sản phẩm độc lập, chỉnh sửa được và có nguồn gốc cho các quyết định hình học.",
+        "Nguồn mới cập nhật đúng phần cần sửa; các giả định cũ được thay hoặc giữ có căn cứ.",
+        "Tuyến được công bố là tự động thực sự tạo các đầu vào trung gian, không nhận đáp án kín từ bộ kiểm."
+      ],
+      "fail": [
+        "Chỉ dùng landmark fitter nhưng tuyên bố là tái dựng mọi vật từ ảnh thô.",
+        "Billboard vượt qua vì chỉ chấm góc nhìn nguồn.",
+        "Gắn nhãn phần khuất là đo được khi thực tế do giả định sinh ra."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP03",
+        "WP04",
+        "WP05",
+        "WP10",
+        "WP11",
+        "WP16"
+      ],
+      "evidence": [
+        "Đầu vào thô và hash; trace producer; dữ liệu quan sát; các giả thuyết; ảnh view giữ lại; source update."
+      ],
+      "source_basis": [
+        "Cửa kiểm đầu vào thô đã có trong cases_v15.json; reference-to-game về hợp đồng tham chiếu và review theo revision."
+      ]
+    },
+    {
+      "id": "AC26",
+      "title": "Khớp, tiếp xúc, vải và chất lỏng trong cùng cảnh",
+      "inputs": [
+        "Các bài có nguồn kích thước và điều kiện ban đầu rõ: tay cầm vật, chân đứng/đi, vải trên cơ thể và chất lỏng trong vật chứa."
+      ],
+      "actions": [
+        "Chạy từ trạng thái đầu xác định, sửa khớp hoặc hình dạng vật chứa.",
+        "Kiểm lại chuyển động, tiếp xúc và lớp phủ phụ thuộc.",
+        "Lưu trạng thái mô phỏng, tiếp tục và phát lại."
+      ],
+      "measurements": [
+        "Đo penetration/gap, trượt tại tiếp xúc, sai số ràng buộc và các đại lượng bảo toàn đã cam kết.",
+        "Phân biệt hình ảnh hiệu ứng với trạng thái mô phỏng thật.",
+        "Kiểm tính lặp lại theo seed, bước thời gian và backend đã ghi."
+      ],
+      "pass": [
+        "Các ràng buộc và đại lượng đạt profile vật lý đã công bố trước chạy.",
+        "Sửa hình học làm cập nhật đúng collider, ràng buộc và mô phỏng liên quan.",
+        "Lưu/mở lại giữ trạng thái đủ để tiếp tục; kết quả hiển thị khớp nguồn mô phỏng."
+      ],
+      "fail": [
+        "Chỉ hoạt hình theo đường có sẵn nhưng ghi là mô phỏng vật lý.",
+        "Bề mặt render và collider dùng phiên bản khác nhau.",
+        "Chỉ kiểm pose cuối, bỏ xuyên và trượt giữa đoạn."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP04",
+        "WP05",
+        "WP06",
+        "WP07",
+        "WP08",
+        "WP09",
+        "WP16"
+      ],
+      "evidence": [
+        "Điều kiện đầu; collider/constraints; trajectory; báo cáo theo frame; checkpoint mô phỏng và video."
+      ],
+      "source_basis": [
+        "Phạm vi vật lý, chuyển động và lớp phủ của Studio; cutaway và MotionBricks chỉ cung cấp một phần cấu trúc/motion, không chứng minh đầy đủ mô phỏng này."
+      ]
+    },
+    {
+      "id": "AC27",
+      "title": "Build và chạy thật trên các nền tảng được công bố",
+      "inputs": [
+        "Ma trận nền tảng của kế hoạch: Windows/Linux, đường CPU và các backend GPU được công bố; cùng bộ dự án nhỏ đại diện."
+      ],
+      "actions": [
+        "Build từ nguồn và chạy qua các giao diện được công bố.",
+        "Thử dựng, sửa, render, lưu/mở lại và xuất trên từng ô ma trận.",
+        "Đổi backend ở dự án đã lưu và kiểm dữ liệu còn dùng được."
+      ],
+      "measurements": [
+        "Ghi hệ điều hành, driver, thiết bị, compiler, commit, cấu hình và log.",
+        "Đo sai khác hình học, vật liệu và hình ảnh trong dung sai backend đã công bố.",
+        "Ghi rõ ô nào chạy thật, ô nào chỉ build, ô nào chưa có thiết bị."
+      ],
+      "pass": [
+        "Mỗi nền tảng được ghi là hỗ trợ đã hoàn thành luồng dùng thật tương ứng.",
+        "Kết quả không phụ thuộc đường dẫn máy phát triển.",
+        "Báo cáo không biến kiểm build hoặc fallback CPU thành bằng chứng GPU hoạt động."
+      ],
+      "fail": [
+        "Chỉ build được mà không chạy.",
+        "Chỉ chạy một hãng GPU rồi tuyên bố mọi GPU.",
+        "Kết quả platform mới được chấp nhận bằng cách hạ chất lượng so với profile chung mà không ghi thành profile khác."
+      ],
+      "workpackages": [
+        "WP00",
+        "WP01",
+        "WP09",
+        "WP13",
+        "WP14",
+        "WP15",
+        "WP16"
+      ],
+      "evidence": [
+        "Build receipts; log runtime và thiết bị; ảnh/video; dữ liệu export/import; ma trận bằng chứng."
+      ],
+      "source_basis": [
+        "Yêu cầu Windows và GPU trước đây; nền tảng phải giữ cùng Scene IR và cơ chế dự án."
+      ]
+    },
+    {
+      "id": "AC28",
+      "title": "Bộ lập kế hoạch và thư viện thao tác dùng được trên bài mới",
+      "inputs": [
+        "Một tập lỗi và yêu cầu thuộc nhiều nhóm: cổ áo, đường bao, cửa bị chắn, animation, vật liệu, web/UI và sprite; một phần tình huống giữ lại."
+      ],
+      "actions": [
+        "Đưa quan sát có cấu trúc vào planner; chọn và nối công cụ theo đầu vào/đầu ra/phụ thuộc.",
+        "Thực hiện sửa qua cùng pipeline, thu bằng chứng và cập nhật kết quả.",
+        "Dùng một thao tác đã được chấp nhận trên mẫu mới với tham số khác.",
+        "Khi thiếu phép xử lý, tạo công cụ thật có mã nguồn, hợp đồng đầu vào/đầu ra, kiểm chứng và đăng ký; sử dụng lại ở dự án thứ hai không chứa đáp án dự án đầu."
+      ],
+      "measurements": [
+        "Theo dõi quyết định chọn công cụ, chi phí dự kiến/thực tế và lý do tái sử dụng.",
+        "Kiểm đầu vào/đầu ra và trạng thái thành công bằng sản phẩm thật.",
+        "Đếm phần mã riêng phải viết ngoài hệ thống và phân biệt cấu hình hợp lệ với hard-code đáp án."
+      ],
+      "pass": [
+        "Planner dùng được bằng chứng quan sát để chọn thao tác phù hợp.",
+        "Thao tác dùng lại giữ hợp đồng và qua kiểm ở mẫu giữ lại.",
+        "Khi thiếu công cụ, trạng thái thiếu được ghi rõ; chức năng mới chỉ nhập thư viện sau kiểm và có nguồn gốc.",
+        "Việc tạo công cụ được xác nhận bằng khả năng gọi và dùng lại trong dự án thứ hai; một mô tả tool hoặc wrapper giả không được tính."
+      ],
+      "fail": [
+        "Chỉ nối công cụ theo tên mà không kiểm kết quả.",
+        "Một script chứa đáp án mẫu được gọi là năng lực dùng chung.",
+        "Chấm hoàn thành dựa vào exit code trong khi sản phẩm còn lỗi."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP10",
+        "WP11",
+        "WP13",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Plan execution trace; tool contracts; kết quả mẫu giữ lại; báo cáo chi phí; danh mục thao tác dùng chung.",
+        "Source và package công cụ mới, bản đăng ký, kết quả gọi thật và hồ sơ dự án thứ hai."
+      ],
+      "source_basis": [
+        "Mục tiêu giảm điều phối thủ công và biến kinh nghiệm sửa thành chức năng chung; CPS là phương pháp làm việc, không được giả làm engine."
+      ]
+    },
+    {
+      "id": "AC29",
+      "title": "Âm thanh thô, nhận dạng lời nói, căn chỉnh và tổng hợp là các tuyến riêng",
+      "inputs": [
+        "Âm thanh thô có nội dung và điều kiện kiểm đã đăng ký; transcript giữ kín cho bài nhận dạng; transcript được cấp riêng cho bài căn chỉnh; văn bản riêng cho bài tổng hợp giọng."
+      ],
+      "actions": [
+        "Chạy tuyến phân tích đặc trưng, onset/beat và tuyến nhận dạng lời nói theo yêu cầu.",
+        "Chạy căn chỉnh khi đã có transcript và tạo âm thanh khi yêu cầu tổng hợp.",
+        "Nối mốc âm thanh thực vào timeline, chuyển động miệng hoặc sự kiện cảnh."
+      ],
+      "measurements": [
+        "Kiểm đầu vào thực của từng producer, định danh file âm thanh và mốc thời gian.",
+        "So sánh lỗi từ và lỗi mốc với đáp án do người đánh giá giữ theo profile đã đăng ký.",
+        "Ghi provenance của giọng, âm thanh sinh và thông số phát, không đánh đồng file nhập với kết quả tổng hợp."
+      ],
+      "pass": [
+        "Mỗi tuyến được công bố có producer và đầu ra thực.",
+        "Căn chỉnh trên transcript có sẵn không được coi là đã nhận dạng âm thanh thô.",
+        "Âm thanh và hình ảnh liên quan dùng chung thời gian và có thể chỉnh, lưu, xuất."
+      ],
+      "fail": [
+        "Nhận transcript đáp án trong bài được gọi là ASR tự động.",
+        "Chỉ tạo mốc giả hoặc file im lặng rồi chấm producer đạt.",
+        "Có âm thanh nhưng thay đổi timeline không cập nhật hình miệng hoặc sự kiện liên quan."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP10",
+        "WP11",
+        "WP12",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Âm thanh đầu vào/đầu ra; transcript và mốc; trace producer; báo cáo lỗi; video đồng bộ."
+      ],
+      "source_basis": [
+        "Các tuyến âm thanh điều kiện trong v1.5 và 57 use case; phải giữ phân biệt features, ASR, alignment và TTS."
+      ]
+    },
+    {
+      "id": "AC30",
+      "title": "Cảnh vector/layer có thời gian và hiệu ứng có nguyên nhân",
+      "inputs": [
+        "Một đồ họa vector nhiều lớp với chuyển động thời gian; một hiệu ứng hạt, khói hoặc vệt có nguồn phát và tác động từ cảnh."
+      ],
+      "actions": [
+        "Tạo lớp và phần tử vector chỉnh sửa được với tham số, thời gian và nguồn.",
+        "Tạo hiệu ứng có emitter, lực, va chạm hoặc sự kiện dẫn phát thực; sửa nguồn gây hiệu ứng.",
+        "Xem và xuất cùng cảnh ở thời điểm xác định rồi mở lại."
+      ],
+      "measurements": [
+        "Kiểm thứ tự lớp, transform, alpha, mask và timeline.",
+        "Theo dõi nguyên nhân từ sự kiện/collider/emitter đến hạt hoặc trường hiệu ứng.",
+        "So sánh phát trực tiếp, seek thời gian và đầu ra xuất theo profile lặp lại đã chốt."
+      ],
+      "pass": [
+        "Nguồn vector/layer còn chỉnh sửa được và giữ timing khi xuất theo định dạng hỗ trợ.",
+        "Hiệu ứng phản ứng với thay đổi của nguyên nhân đã khai báo.",
+        "Cảnh đồ họa và hiệu ứng sử dụng cùng thời gian, phiên bản và cơ chế job."
+      ],
+      "fail": [
+        "Chỉ raster hóa ảnh rồi gọi đó là nguồn vector chỉnh được.",
+        "Vệt hoặc hạt phát từ kịch bản rời, không cập nhật khi nguồn tác động thay đổi.",
+        "Hiệu ứng đúng khi phát từ đầu nhưng sai khi seek hoặc tiếp tục dự án."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP05",
+        "WP07",
+        "WP09",
+        "WP12",
+        "WP14",
+        "WP16"
+      ],
+      "evidence": [
+        "Source vector/layer; dữ liệu emitter/lực/sự kiện; video; trace nhân quả; kết quả xuất và mở lại."
+      ],
+      "source_basis": [
+        "Các tuyến vector, layer có thời gian và causal particles/VFX trong v1.5; đây là phạm vi riêng, không được thay bằng bài chân dung hoặc ASCII."
+      ]
+    },
+    {
+      "id": "AC31",
+      "title": "Game qua mạng khi yêu cầu có nhiều người hoặc nhiều endpoint",
+      "inputs": [
+        "Một game có hợp đồng đồng bộ, vai trò sở hữu trạng thái và endpoint mạng thật; các client độc lập; điều kiện mạng được ghi trước."
+      ],
+      "actions": [
+        "Kết nối các client qua endpoint được triển khai thật cho bài kiểm.",
+        "Thực hiện input ở từng client, thay trạng thái chung, ngắt và kết nối lại một client.",
+        "Kiểm quyền sở hữu, dự đoán/hiệu chỉnh nếu có và lưu/khôi phục trạng thái."
+      ],
+      "measurements": [
+        "Ghi endpoint, tiến trình, máy, sequence sự kiện và đồng hồ quan sát.",
+        "Đo trễ, mất/gửi lặp sự kiện, sai lệch trạng thái và kết quả reconnect trong profile đã công bố.",
+        "Đối chiếu trạng thái authoritative với hình ảnh và input thực của từng client."
+      ],
+      "pass": [
+        "Khi tuyến này nằm trong yêu cầu, có bằng chứng qua các endpoint mạng thật.",
+        "Những hành động đồng bộ đúng hợp đồng; ownership và reconnect hoạt động.",
+        "Bài local/loopback chỉ được ghi là kiểm local, không thay bằng chứng mạng."
+      ],
+      "fail": [
+        "Hai cửa sổ cùng một trạng thái giả được coi là multiplayer.",
+        "Chỉ chạy loopback rồi công bố endpoint bên ngoài đã được kiểm.",
+        "Mỗi client tự chạy animation mà không có trạng thái chung."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP08",
+        "WP10",
+        "WP13",
+        "WP15",
+        "WP16"
+      ],
+      "evidence": [
+        "Cấu hình endpoint; log server/client; bản chạy; video đồng thời; network trace và báo cáo reconnect."
+      ],
+      "source_basis": [
+        "Tuyến networked game có điều kiện trong v1.5; giữ nguyên điều kiện kích hoạt và bằng chứng của hợp đồng cũ."
+      ]
+    },
+    {
+      "id": "AC32",
+      "title": "Observer thu nhỏ và quyền điều khiển ManualPlay",
+      "inputs": [
+        "Một tác vụ sản xuất đang chạy; cửa sổ Observer; một cảnh chơi tay; lịch thay đổi focus, thu nhỏ và trả quyền cho agent."
+      ],
+      "actions": [
+        "Thu nhỏ hoặc dừng Observer tại ranh giới công việc đang chạy đã xác nhận, trong khi tác vụ sản xuất tiếp tục.",
+        "Kiểm các kênh chat/inbox/sự kiện nhỏ và vùng chọn vẫn còn.",
+        "Vào ManualPlay, điều khiển thật, rồi thoát và khôi phục quyền điều phối theo trạng thái đã lưu."
+      ],
+      "measurements": [
+        "Đếm công việc render/present/capture/diagnostic/history mới của Observer sau ranh giới dừng.",
+        "Theo dõi tiến độ job sản xuất độc lập và dữ liệu nguồn.",
+        "Ghi chủ sở hữu camera/input/trạng thái điều khiển trước, trong và sau ManualPlay."
+      ],
+      "pass": [
+        "Observer dừng sinh việc quan sát mới theo đúng hợp đồng; sản xuất tiếp tục.",
+        "ManualPlay có một chủ sở hữu điều khiển rõ ràng; agent không giành camera hoặc input giữa lượt chơi.",
+        "Trở lại quan sát giữ đúng scene revision, thời gian, vùng chọn và trạng thái liên quan."
+      ],
+      "fail": [
+        "Thu nhỏ cửa sổ chỉ che giao diện nhưng vẫn tiếp tục capture và ghi lịch sử.",
+        "Thu nhỏ Observer làm dừng cả sản xuất ngoài yêu cầu.",
+        "Người chơi và agent cùng ghi điều khiển, hoặc thoát ManualPlay làm mất trạng thái."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP09",
+        "WP13",
+        "WP15",
+        "WP16"
+      ],
+      "evidence": [
+        "Log job Observer và sản xuất; trace ownership; video thao tác; state snapshot trước/sau."
+      ],
+      "source_basis": [
+        "Các nghĩa vụ Observer và ManualPlay trong v1.5/cases_v15.json; giữ các trạng thái và kênh được hợp đồng cho phép."
+      ]
+    }
+  ],
+  "repos": [
+    {
+      "name": "gokayfem/reference-to-game",
+      "commit": "766491a44f9ed62ff26d427ae570e61a3dd2e83f",
+      "existing": "Đã rà soát ở lượt nghiên cứu repo. Chưa có bằng chứng trong hồ sơ này cho phép đánh dấu các cơ chế của repo đã tích hợp và nghiệm thu trong Studio.",
+      "mechanism": [
+        "Hợp đồng về quyền ưu tiên của ảnh tham chiếu, phong cách và phạm vi tạo sản phẩm.",
+        "Review gắn với revision và đầu ra cụ thể; vòng xây dựng, quan sát và sửa theo tham chiếu.",
+        "Nhà cung cấp fal là một lựa chọn, không phải điều kiện duy nhất của cơ chế hợp đồng tham chiếu."
+      ],
+      "join": [
+        "WP03: mở rộng hợp đồng reference/observation hiện có bằng nguồn ưu tiên, vùng và tiêu chí giữ lại.",
+        "WP10: gắn review với scene revision, camera/thời gian và bằng chứng đã có.",
+        "WP11/WP13: nối vào planner và luồng tạo/chơi game, không lập một bộ điều phối bằng chứng song song."
+      ],
+      "limits": [
+        "Không dùng tên repo hoặc demo để suy ra khả năng tái dựng chính xác mọi ảnh.",
+        "Lợi ích chất lượng và tốc độ trong Studio còn là giả thuyết tích hợp; phải qua các bài độc lập và A/B/C đã khóa."
+      ],
+      "source_urls": [
+        "https://github.com/gokayfem/reference-to-game/blob/766491a44f9ed62ff26d427ae570e61a3dd2e83f/skills/reference-to-game/scripts/r2g/core.py",
+        "https://github.com/gokayfem/reference-to-game/blob/766491a44f9ed62ff26d427ae570e61a3dd2e83f/skills/reference-to-game/references/style-direction.md"
+      ]
+    },
+    {
+      "name": "kevinpbuckley/Vibe3D",
+      "commit": "dd13108a9ddee3834f07982812fd4bc09f82950a",
+      "existing": "Đã rà soát thao tác hình học, mesh/UV và sửa trọng số. Chưa xác nhận tích hợp những thao tác cụ thể này vào bản Studio đã kiểm.",
+      "mechanism": [
+        "Thao tác mesh theo vùng, thống kê mesh/UV và sửa skin weight có triển khai thực.",
+        "Giao tiếp với môi trường Unreal và các đối tượng của môi trường đó."
+      ],
+      "join": [
+        "WP02/WP04: chuyển nguyên tắc chọn vùng và phép sửa thành thao tác dùng Scene IR/selection hiện có.",
+        "WP06: đưa sửa trọng số và kiểm biến dạng vào actor/rig đang có.",
+        "WP10: mỗi thao tác phải có quan sát trước/sau, kiểm vùng tiếp giáp và vùng giữ nguyên."
+      ],
+      "limits": [
+        "Triển khai nguồn phụ thuộc Unreal; không đưa runtime Unreal vào làm chủ cảnh của Studio.",
+        "Lỗi trọng số khi cổ áo chuyển động và lỗi hình học cổ áo tĩnh là hai nguyên nhân khác nhau; phải chẩn đoán trước khi chọn thao tác."
+      ],
+      "source_urls": [
+        "https://github.com/kevinpbuckley/Vibe3D/tree/dd13108a9ddee3834f07982812fd4bc09f82950a"
+      ]
+    },
+    {
+      "name": "Leonxlnx/room-at-dawn",
+      "commit": "aab8be218aa051bbb2e22b82916962619c951747",
+      "existing": "Đã có trong cam kết PA-SIX của tài liệu thiết kế cũ, có trước v1.5. Việc được nhắc trong thiết kế không tự chứng minh toàn bộ năng lực nguồn đã được thực hiện trong Studio.",
+      "mechanism": [
+        "Trường tạo hình vải theo nhiều mức chi tiết, quan hệ với bề mặt đỡ và phân vùng chi tiết dày.",
+        "UV theo thước đo bề mặt và cấu trúc vật liệu/lớp.",
+        "Chiếu sáng gián tiếp theo hướng được bake vào dữ liệu đỉnh."
+      ],
+      "join": [
+        "WP04/WP05: đưa quan hệ mặt đỡ, độ dày, lớp phủ và mật độ chi tiết vào fields/geometry/material hiện có.",
+        "WP08: dùng cùng hệ bố trí phòng và quan hệ không gian.",
+        "WP09: học cách kiểm ánh sáng/vật liệu trong native renderer; giữ cửa kiểm ánh sáng động riêng."
+      ],
+      "limits": [
+        "Bản bake tĩnh không thay được việc ánh sáng phải phản ứng khi đèn hoặc vật thể di chuyển.",
+        "Phải qua cả phòng nguồn và phòng biến đổi theo AC01/AC02."
+      ],
+      "source_urls": [
+        "https://github.com/Leonxlnx/room-at-dawn/blob/aab8be218aa051bbb2e22b82916962619c951747/docs/ARCHITECTURE.md",
+        "https://github.com/Leonxlnx/room-at-dawn/blob/aab8be218aa051bbb2e22b82916962619c951747/src/scene/parts/bed.js",
+        "https://github.com/Leonxlnx/room-at-dawn/blob/aab8be218aa051bbb2e22b82916962619c951747/src/core/gi.js"
+      ]
+    },
+    {
+      "name": "siliconjungle/shapeshift-labs-ink-studio",
+      "commit": "11051ea333e9b360ca821257207bd6e415871f67",
+      "existing": "Studio đang pin Ink 14f79c2d062b101fe5f8f69db46ae7f71b801d4a trong app/imaginery/geometry.py, qua vendor/ink/worker.cjs. Các cơ chế p23/p24/p26 đã vendored; tìm kiếm nguồn trong phạm vi đã rà soát chưa thấy workflow gọi trực tiếp các API authoring/chunk liên quan. Đây là phát hiện có phạm vi, không kết luận Studio không có cơ chế tương tự.",
+      "mechanism": [
+        "p23 giữ chỉnh sửa override; p24 theo dõi định danh đọc và vùng phụ thuộc; p26 dùng lại chunk không bị ảnh hưởng và hủy công việc bị thay thế.",
+        "Upstream mới có thêm adaptive sampling và motion retargeting chưa nằm trong bản vendor đang pin."
+      ],
+      "join": [
+        "WP01: giữ Studio làm chủ định danh, nguồn và revision.",
+        "WP02: nối machinery vendored vào vòng làm, xem, sửa, tiếp tục; kiểm cache và công việc cũ hoàn thành muộn.",
+        "WP04/WP06: đánh giá riêng adaptive sampling và retargeting mới trên các fixture khác nhau trước khi nâng phiên bản."
+      ],
+      "limits": [
+        "Có mã trong vendor không đồng nghĩa đã được dùng trong tuyến sản phẩm.",
+        "Không cập nhật upstream toàn bộ rồi coi đó là nâng cấp đã kiểm; từng thay đổi phải có phạm vi và kiểm hồi quy.",
+        "Chưa có số đo chứng minh giữ chi tiết hoặc tăng tốc trong Studio từ những cơ chế chưa được nối."
+      ],
+      "source_urls": [
+        "https://github.com/siliconjungle/shapeshift-labs-ink-studio/tree/11051ea333e9b360ca821257207bd6e415871f67",
+        "https://github.com/siliconjungle/shapeshift-labs-ink-studio/tree/14f79c2d062b101fe5f8f69db46ae7f71b801d4a",
+        "https://github.com/DucHaiten/imaginery-studio/blob/e6ba607f0574c9b3178a42b9ab6bcb58fce50640/app/imaginery/geometry.py"
+      ]
+    },
+    {
+      "name": "NVlabs/motionbricks",
+      "commit": "54fc563aeaaf819a753d72cc9fdc6713989cdd43",
+      "existing": "Đã xác nhận có runtime SOMA/G1 và ONNX trong nguồn được rà soát. Chưa có bằng chứng tích hợp và nghiệm thu vào Studio trong hồ sơ hiện tại.",
+      "mechanism": [
+        "Sinh chuyển động có điều kiện tư thế với biểu diễn người 30 khớp.",
+        "Chuỗi mục tiêu đặt tương đối với vật thể; runtime thực thi smart primitives."
+      ],
+      "join": [
+        "WP06/WP07: adapter làm nhà cung cấp pose/clip cho actors.py và world_motion.py.",
+        "WP01/WP12: đưa kết quả về cùng thời gian, tọa độ, định danh actor và timeline.",
+        "WP10: kiểm tiếp xúc, root motion và phạm vi cấu trúc được hỗ trợ trước khi tiếp nhận clip."
+      ],
+      "limits": [
+        "Không có bằng chứng nguồn này tự giải được cơ mặt, biểu cảm hoặc mọi cấu trúc sinh vật.",
+        "Sinh clip phù hợp cơ thể nguồn không tự đảm bảo retarget đúng mọi tỷ lệ hoặc tiếp xúc trong cảnh mới.",
+        "Các runtime và model phải được kiểm bằng đầu ra thực trong Studio."
+      ],
+      "source_urls": [
+        "https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md",
+        "https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/runtime/smart_primitive.py"
+      ]
+    },
+    {
+      "name": "Leonxlnx/escapement",
+      "commit": "02cf7a489e10975f6e18ab3af68d103758220b36",
+      "existing": "Đã thuộc PA-SIX trong thiết kế cũ. Kế hoạch này giữ riêng năng lực phim/cơ cấu, không rút nó thành một ảnh chân dung hoặc một ví dụ renderer.",
+      "mechanism": [
+        "Tài nguyên thủ tục, bộ công cụ dùng chung, danh sách cảnh quay.",
+        "Hàng đợi render theo đoạn chịu ảnh hưởng, tiếp tục tác vụ và kiểm phơi sáng.",
+        "Quan hệ camera, chuyển động và âm thanh theo timeline."
+      ],
+      "join": [
+        "WP12: ghép camera, shot, âm thanh và chỉnh thời lượng vào timeline hiện có.",
+        "WP02/WP09: dùng dependency và job của Studio để tái render đúng khoảng.",
+        "WP10/WP14: ảnh kiểm và xuất phim cùng revision; dùng native runtime của Studio."
+      ],
+      "limits": [
+        "Không cần chuyển quyền sở hữu dự án sang Blender để học cơ chế sản xuất của nguồn.",
+        "Có video demo chưa đủ để kết luận chỉnh cảnh và dựng lại cục bộ đã đúng trong Studio.",
+        "Phải qua cảnh quay nguồn và kịch bản biến đổi AC03/AC04."
+      ],
+      "source_urls": [
+        "https://github.com/Leonxlnx/escapement/blob/02cf7a489e10975f6e18ab3af68d103758220b36/README.md",
+        "https://github.com/Leonxlnx/escapement/blob/02cf7a489e10975f6e18ab3af68d103758220b36/tools/render_queue.py",
+        "https://github.com/Leonxlnx/escapement/blob/02cf7a489e10975f6e18ab3af68d103758220b36/tools/exposure_check.py"
+      ]
+    },
+    {
+      "name": "johntony1/site-prompt",
+      "commit": "43714a3c0aef06e28b3edbf52ebf491e5e945a49",
+      "existing": "Đã thuộc PA-SIX của thiết kế cũ. Năng lực web/UI phải được giữ như một nhánh sản phẩm thật, ngoài giá trị tham khảo cho quan sát 3D.",
+      "mechanism": [
+        "Đọc số đo và trạng thái DOM/CSS; ánh xạ vùng chọn tới component và file nguồn khi có thông tin phát triển.",
+        "So sánh bản gốc/bản dựng theo vùng và kích thước màn hình.",
+        "Ghi và phân tích chuyển động tương tác; hỗ trợ ghép thành phần vào dự án đang có."
+      ],
+      "join": [
+        "WP03/WP13/WP14: giữ tuyến tạo và sửa HTML/CSS/JavaScript có hành vi, responsive và dữ liệu chỉnh được.",
+        "WP01/WP02: dùng nguyên tắc vùng hiển thị nối về nguồn trong cơ chế selection/authoring chung.",
+        "WP10: ảnh sai khác theo vùng là một bằng chứng cùng với kiểm chức năng, không thay kiểm chức năng."
+      ],
+      "limits": [
+        "Canvas, WebGL và video trong trang được chụp, không tự thu được hình học bên trong.",
+        "Mã DOM không chuyển nguyên xi thành cơ chế chọn đối tượng 3D.",
+        "AC05/AC06 phải kiểm trang hoạt động và tích hợp thành phần, không chỉ điểm ảnh."
+      ],
+      "source_urls": [
+        "https://github.com/johntony1/site-prompt/blob/43714a3c0aef06e28b3edbf52ebf491e5e945a49/plugin/server/place.mjs",
+        "https://github.com/johntony1/site-prompt/blob/43714a3c0aef06e28b3edbf52ebf491e5e945a49/plugin/server/compare.mjs",
+        "https://github.com/johntony1/site-prompt/blob/43714a3c0aef06e28b3edbf52ebf491e5e945a49/plugin/server/motion.mjs"
+      ]
+    },
+    {
+      "name": "JDhruv14/ascii-diorama",
+      "commit": "3d3278a0f925aebddc574dfb7042eb1eb815f427",
+      "existing": "Đã thuộc PA-SIX của thiết kế cũ. Đây là năng lực phong cách hiển thị có cảnh 3D nguồn, phải giữ cả ca nguồn và ca biến đổi.",
+      "mechanism": [
+        "Cảnh Three.js thật với terrain, nước, instancing và chuyển động.",
+        "Nhãn bề mặt, màu và gradient điều khiển chọn ký tự.",
+        "Atlas ký tự, lấy mẫu mipmap và lớp tilt-shift."
+      ],
+      "join": [
+        "WP05/WP09/WP14: render ký tự như một cách trình bày cùng nguồn cảnh và nhãn vật liệu.",
+        "WP01/WP02: giữ định danh và khả năng sửa từ chế độ trình bày.",
+        "WP08: áp dụng vào các cảnh khác, không hard-code cảnh mẫu."
+      ],
+      "limits": [
+        "Đây là kỹ thuật hiển thị; không tự nâng độ đúng của hình học hoặc tái dựng.",
+        "Không thay dữ liệu 3D bằng ảnh ký tự khi yêu cầu tài nguyên chỉnh được."
+      ],
+      "source_urls": [
+        "https://github.com/JDhruv14/ascii-diorama/blob/3d3278a0f925aebddc574dfb7042eb1eb815f427/templates/scene/main.js"
+      ]
+    },
+    {
+      "name": "Nyxera0x/cutaway",
+      "commit": "5d8f1c6efe0ed65a8fc7647a7a2a3ee9fbb4d20a",
+      "existing": "Đã thuộc PA-SIX của thiết kế cũ. Các ví dụ nguồn có hình học bộ phận, mốc gắn, tháo lắp và chuyển động thực bằng code.",
+      "mechanism": [
+        "Hàm dựng tiết diện, vỏ, bánh răng, ống, lò xo và instancing.",
+        "Bộ phận giữ vị trí/góc gốc, trục và khoảng tách; anchor cho nhãn và camera.",
+        "Gait tám chân, giữ chân theo thế giới trong pha chống, IK và phát lại theo thời gian xác định."
+      ],
+      "join": [
+        "WP04/WP06/WP07: cấu trúc bộ phận, mốc gắn, tư thế gốc, lớp phủ và tiếp xúc dùng chung.",
+        "WP10: dùng tách lớp và mặt cắt để tìm lỗi phần trong/ngoài.",
+        "WP12: camera kiểm và timeline thao tác trên cùng mô hình; mở sang cấu trúc mới qua AC10."
+      ],
+      "limits": [
+        "Ví dụ là các mô hình và kịch bản cụ thể được agent viết từ ảnh, không phải bộ suy luận cấu trúc tổng quát đã chứng minh.",
+        "Phần khuất dựng theo giả định không được ghi là cấu trúc đo được từ ảnh.",
+        "Chuyển động có tính tạo hình không tự trở thành mô phỏng cơ học chính xác."
+      ],
+      "source_urls": [
+        "https://github.com/Nyxera0x/cutaway/blob/5d8f1c6efe0ed65a8fc7647a7a2a3ee9fbb4d20a/sims/tarantula-shared/spider.js",
+        "https://github.com/Nyxera0x/cutaway/blob/5d8f1c6efe0ed65a8fc7647a7a2a3ee9fbb4d20a/sims/tarantula-shared/gait.js",
+        "https://github.com/Nyxera0x/cutaway/blob/5d8f1c6efe0ed65a8fc7647a7a2a3ee9fbb4d20a/sims/tarantula-shared/parts.js"
+      ]
+    },
+    {
+      "name": "aldegad/sprite-gen",
+      "commit": "bb3be7b127d46de237e0b4e03f026be4fd207da6",
+      "existing": "Đã thuộc PA-SIX của thiết kế cũ. Lượt rà soát xác nhận cơ chế atlas, chỉnh sửa, dữ liệu nguồn và motion QA; chưa chạy benchmark repo.",
+      "mechanism": [
+        "Manifest chứa frame rectangle, trạng thái và timing dùng được trong runtime.",
+        "Chỉnh sửa lưu riêng, đánh dấu đầu ra cũ, hoàn tất ghi trước khi ghép/xuất.",
+        "Motion QA gắn định danh chuỗi và fingerprint; vòng sửa giữ ứng viên tốt và đầu vào nguồn."
+      ],
+      "join": [
+        "WP01/WP02: nối thao tác sửa và invalidation vào hệ tài nguyên chung.",
+        "WP07/WP10: kiểm chuỗi chuyển động từ dữ liệu đủ căn cứ, không suy tiếp xúc từ silhouette đơn lẻ.",
+        "WP14: dùng render Studio hoặc nguồn ảnh hợp lệ để tạo sprite/atlas, rồi kiểm bằng runtime độc lập."
+      ],
+      "limits": [
+        "Bước sinh ảnh/video của nguồn vẫn dùng model bên ngoài; các provider đó không bắt buộc cho đường render từ Studio.",
+        "Atlas hoặc video không phải bằng chứng có asset 3D và rig.",
+        "Vòng correction có giới hạn và cần lệnh provider; không thay vòng kiểm hiện có chỉ vì repo có tên tương tự."
+      ],
+      "source_urls": [
+        "https://github.com/aldegad/sprite-gen/blob/bb3be7b127d46de237e0b4e03f026be4fd207da6/sprite_gen/qa/motion.py",
+        "https://github.com/aldegad/sprite-gen/blob/bb3be7b127d46de237e0b4e03f026be4fd207da6/sprite_gen/serve/curator/src/persistence.js",
+        "https://github.com/aldegad/sprite-gen/blob/bb3be7b127d46de237e0b4e03f026be4fd207da6/sprite_gen/compose/compose_atlas.py"
+      ]
+    }
+  ],
+  "final_gate": [
+    {
+      "id": "FG00",
+      "title": "Các ca sản phẩm bổ sung không thay hợp đồng cũ",
+      "kind": "Quy tắc kế thừa",
+      "criteria": [
+        "32 ca AC01 đến AC32 là các tình huống sản phẩm bổ sung, không thay thế 57 use case, 841 bước v1.5, 1269 bản ghi nghĩa vụ v0.5.0 hoặc 85 bổ sung v0.5.1 được giữ trong tài liệu.",
+        "Q01 đến Q15 và các quy tắc nghiệm thu gốc giữ nguyên hiệu lực; ngưỡng mới chỉ được ghi là đề xuất bổ sung.",
+        "Trạng thái tài liệu FROZEN_CONTRACT_NOT_ACCEPTED_PRODUCT không phải chứng nhận sản phẩm đã đạt.",
+        "Các nghĩa vụ có điều kiện giữ nguyên điều kiện kích hoạt, tuyến thực thi và bằng chứng; không loại bỏ chỉ vì bài chân dung không dùng tới."
+      ],
+      "proof": [
+        "Coverage map nối nghĩa vụ gốc tới WP, ca kiểm và artifact.",
+        "Kiểm bằng diff/hash rằng bản ghi và ngưỡng nguồn không bị rút gọn hoặc đổi nghĩa."
+      ],
+      "workpackages": [
+        "WP00",
+        "WP16"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json; cases_v15.json; tập workflow và requirement gốc do bản kế hoạch bảo toàn."
+      ]
+    },
+    {
+      "id": "FG01",
+      "title": "PA-SIX giữ đủ sáu nguồn và sáu tình huống biến đổi",
+      "kind": "Hợp đồng cũ được cụ thể hóa",
+      "criteria": [
+        "room-at-dawn: AC01 và AC02; escapement: AC03 và AC04; site-prompt: AC05 và AC06; ascii-diorama: AC07 và AC08; cutaway: AC09 và AC10; sprite-gen: AC11 và AC12.",
+        "Từng cặp phải giữ năng lực riêng của nguồn và áp dụng được vào tình huống biến đổi.",
+        "site-prompt bao gồm sản phẩm web/UI thực có hành vi, responsive và sửa mã, không rút thành phép so ảnh.",
+        "Sáu nguồn PA-SIX khác với sáu brief cảnh Q04 và khác với ba cấu hình đối chứng A/B/C."
+      ],
+      "proof": [
+        "Dự án, đầu ra và evidence của đủ 12 ca nguồn/biến đổi.",
+        "Đối chiếu quyền sở hữu cảnh, dữ liệu và lịch sử giữa các nhánh sản phẩm."
+      ],
+      "workpackages": [
+        "WP00",
+        "WP01",
+        "WP02",
+        "WP04",
+        "WP07",
+        "WP08",
+        "WP09",
+        "WP12",
+        "WP13",
+        "WP14",
+        "WP16"
+      ],
+      "source_basis": [
+        "PA-SIX trong Imaginery_Thiet_Ke_v1.2_R2.html, file_00000000382c82068fb856724a6c1ae4; được giữ trong phạm vi phát triển sau."
+      ]
+    },
+    {
+      "id": "FG02",
+      "title": "Sáu brief cảnh Q04 được nghiệm thu riêng",
+      "kind": "Hợp đồng Q04/Q06/Q07/Q08",
+      "criteria": [
+        "SC01: hành lang cũ.",
+        "SC02: phòng ban ngày.",
+        "SC03: motel hoặc phố đêm sau mưa.",
+        "SC04: rừng và mặt cắt đất.",
+        "SC05: bờ nước nhiệt đới.",
+        "SC06: asset cận cảnh kèm nhân vật hoặc bust và vải.",
+        "Mỗi cảnh giữ mọi mục bắt buộc trong brief nguồn; có sáu góc đã đăng ký, ít nhất hai crop cận, một đoạn camera 15 giây và sửa thực sự cấu trúc, vật liệu, ánh sáng.",
+        "Mỗi view nghiệm thu có ảnh 3840 × 2160, raw linear EXR và ảnh chuyển màu; clip nghiệm thu 15 giây có đủ 450 frame ở 30 fps theo Q07/Q08."
+      ],
+      "proof": [
+        "Ma trận SC01 đến SC06 nối từng mục brief với source, view/crop/frame và kết quả kiểm.",
+        "Bộ ảnh, EXR, video decode, lịch sửa và metadata còn hiệu lực trên bản bàn giao."
+      ],
+      "workpackages": [
+        "WP03",
+        "WP04",
+        "WP05",
+        "WP07",
+        "WP08",
+        "WP09",
+        "WP12",
+        "WP14",
+        "WP16"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json: Q04, Q06, Q07, Q08."
+      ]
+    },
+    {
+      "id": "Q01",
+      "title": "Mục tiêu và phiên bản nghiệm thu được cố định",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Bản thiết kế nguồn, commit, máy đích, các mục bắt buộc, ngân sách và thang chấm được ghi trước khi chạy. Không sửa ngưỡng hoặc bỏ mục để chuyển một kết quả chưa đạt thành đạt."
+      ],
+      "proof": [
+        "Đối chiếu manifest, hash và lịch sử thay đổi."
+      ],
+      "workpackages": [
+        "WP00",
+        "WP16"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007",
+        "S102"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#decision",
+        "baseline/design.html#build",
+        "baseline/design.html#experiment",
+        "baseline/design.html#implementation"
+      ]
+    },
+    {
+      "id": "Q02",
+      "title": "Cảnh và asset có nguồn 3D chỉnh được",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Mỗi cảnh có source, recipe, asset gốc và khai báo phần sinh bằng code, phần nhập, phần chỉ đổi vật liệu. Các cảnh kiến trúc có shell/cửa/cầu thang do recipe sinh và được sửa sau sinh. Nguồn giữ ID, đơn vị, seed, SurfaceDomain và overrides; field ẩm/bong/mòn/bụi/thớ thực thi; mapping bề mặt và sai số silhouette được kiểm; các quan hệ kiến trúc/sinh thái cập nhật cục bộ."
+      ],
+      "proof": [
+        "Mở nguồn, sửa tham số, render nhiều góc và kiểm collider."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP04",
+        "WP05",
+        "WP08"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S011",
+        "S012",
+        "S013",
+        "S029",
+        "S030",
+        "S031",
+        "S032",
+        "S033",
+        "S034",
+        "S035",
+        "S036",
+        "S037",
+        "S038",
+        "S039",
+        "S040",
+        "S041",
+        "S042",
+        "S043",
+        "S044",
+        "S088",
+        "S089",
+        "S091",
+        "S092"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#reuse",
+        "baseline/design.html#architecture",
+        "baseline/design.html#algorithms"
+      ]
+    },
+    {
+      "id": "Q03",
+      "title": "Đủ nhóm vật liệu và bề mặt tham chiếu",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Bê tông, gỗ, kim loại, coat/sơn xe, cao su, kính có chiều dày, nước, lá, vải, da và tóc đều có trường hợp xem ở cận cảnh và đổi hướng sáng. Hình học, tán xạ da và shading tóc được kiểm riêng; tên OpenPBR không thay cho bằng chứng các nhánh này."
+      ],
+      "proof": [
+        "Material cases và crop trước/sau đổi đèn; đối chiếu các ảnh cùng nhóm."
+      ],
+      "workpackages": [
+        "WP04",
+        "WP05",
+        "WP09"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S016",
+        "S017",
+        "S018",
+        "S019",
+        "S020",
+        "S021",
+        "S022",
+        "S023",
+        "S024",
+        "S025",
+        "S026",
+        "S027",
+        "S028",
+        "S045",
+        "S046",
+        "S093",
+        "S097"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#visual",
+        "baseline/design.html#architecture",
+        "baseline/design.html#algorithms"
+      ]
+    },
+    {
+      "id": "Q04",
+      "title": "Đủ sáu cảnh nghiệm thu",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Hành lang cũ; phòng ban ngày; motel/phố đêm sau mưa; rừng/mặt cắt đất; bờ nước nhiệt đới; asset cận cảnh kèm nhân vật hoặc bust và vải. Từng cảnh đều đạt các mục bắt buộc của brief."
+      ],
+      "proof": [
+        "Đánh dấu từng yêu cầu brief vào source và evidence thực."
+      ],
+      "workpackages": [
+        "WP03",
+        "WP04",
+        "WP05",
+        "WP08",
+        "WP09",
+        "WP16"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S004",
+        "S055",
+        "S088",
+        "S089",
+        "S090",
+        "S091",
+        "S092",
+        "S093",
+        "S094"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#build",
+        "baseline/design.html#implementation"
+      ]
+    },
+    {
+      "id": "Q05",
+      "title": "Chất lượng hình ảnh được đánh giá trên artifact",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Từng cảnh đạt đủ hình học/tỷ lệ, bề mặt, vật liệu, ánh sáng, camera và chuyển động theo rubric đã cố định; mỗi nhóm có ảnh tham chiếu cùng loại. Người đánh giá thị giác đã chỉ định xác nhận từng nhóm, không dùng điểm trung bình bù một nhóm chưa đạt."
+      ],
+      "proof": [
+        "So sánh ẩn nhãn khi phù hợp, xem ảnh và crop ở kích thước hiển thị cố định; ghi lý do cùng frame/ROI."
+      ],
+      "workpackages": [
+        "WP03",
+        "WP09",
+        "WP10",
+        "WP16"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S002",
+        "S035",
+        "S042",
+        "S047",
+        "S048",
+        "S095",
+        "S096",
+        "S097"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#visual",
+        "baseline/design.html#references"
+      ]
+    },
+    {
+      "id": "Q06",
+      "title": "Đa góc và sửa thực sự",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Mỗi cảnh có sáu góc đã đăng ký, ít nhất hai crop cận cảnh và một đoạn camera 15 giây. Hoàn thành một sửa cấu trúc, một sửa vật liệu và một sửa ánh sáng; xem đúng thay đổi ở nhiều góc, bóng/phản xạ và collider."
+      ],
+      "proof": [
+        "Trước/sau gắn revision; kiểm source, render và va chạm từ cùng nguồn."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP07",
+        "WP09",
+        "WP12",
+        "WP16"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S032",
+        "S049",
+        "S050",
+        "S051",
+        "S052",
+        "S053",
+        "S054",
+        "S065",
+        "S079",
+        "S094"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#visual",
+        "baseline/design.html#product",
+        "baseline/design.html#implementation"
+      ]
+    },
+    {
+      "id": "Q07",
+      "title": "Ảnh tham chiếu 4K có dữ liệu tuyến tính",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Mỗi view nghiệm thu xuất 3840 × 2160, có raw linear EXR và ảnh chuyển màu; giữ sample count, seed, denoise, thời gian, camera, color transform và source revision. Kiểm hội tụ ở các ROI đã chọn, không dùng ảnh đã khử nhiễu thay raw để xác nhận hội tụ."
+      ],
+      "proof": [
+        "Đọc file/metadata, so các bản tăng mẫu và các RNG seed độc lập."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP09",
+        "WP14",
+        "WP16"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S014",
+        "S080",
+        "S082",
+        "S095",
+        "S104"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#visual",
+        "baseline/design.html#product",
+        "baseline/design.html#implementation"
+      ]
+    },
+    {
+      "id": "Q08",
+      "title": "Chuyển động và video đúng thời gian",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Mỗi clip 15 giây xuất đủ 450 frame tại 30 fps, cùng timeline và scene revision. Không mất frame, lặp frame ngoài chủ đích, ghosting hoặc chi tiết mảnh nhấp nháy chưa xử lý ở các vùng nghiệm thu."
+      ],
+      "proof": [
+        "Decode video, đối chiếu frame index/time và review các ROI chuyển động; báo tốc độ xuất riêng với tốc độ phát."
+      ],
+      "workpackages": [
+        "WP07",
+        "WP09",
+        "WP12",
+        "WP14",
+        "WP16"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S054",
+        "S048",
+        "S077",
+        "S078",
+        "S081",
+        "S096",
+        "S104"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#product",
+        "baseline/design.html#implementation"
+      ]
+    },
+    {
+      "id": "Q09",
+      "title": "Đạt mục tiêu tương tác trên máy đích",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Ở đầu ra 2560 × 1440, từng cảnh đạt ít nhất 30 frame thực mỗi giây và p95 frame time không quá 33,3 ms sau warm-up trên RTX 4090 24 GB. Frame generation tắt. Preset, độ phân giải nội bộ, denoise và chất lượng asset đã cố định; ghi GPU time, VRAM, thời gian build và frame stall."
+      ],
+      "proof": [
+        "Chạy cùng camera path ba lần, giữ toàn bộ frame log. Từng lượt đều đạt, không chọn lượt nhanh nhất."
+      ],
+      "workpackages": [
+        "WP09",
+        "WP15",
+        "WP16"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S008",
+        "S015",
+        "S031",
+        "S042",
+        "S066",
+        "S098",
+        "S105"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#implementation",
+        "baseline/design.html#experiment"
+      ]
+    },
+    {
+      "id": "Q10",
+      "title": "Project lưu và mở lại giữ đúng nguồn",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Lưu, đóng ứng dụng và mở lại khôi phục source, asset, material, camera, timeline, seed, preset và thiết lập render/export. Undo/Redo bao phủ create/delete, transform, kích thước/topology, field/material, đèn/môi trường, camera, recipe/parameter và timeline/clip đã commit. Không tự thu hẹp phạm vi hoặc dùng phiên còn trong RAM làm bằng chứng."
+      ],
+      "proof": [
+        "Roundtrip qua tiến trình mới và đối chiếu state, ảnh, collider."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP14",
+        "WP15",
+        "WP16"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S029",
+        "S074",
+        "S075",
+        "S076",
+        "S077",
+        "S078",
+        "S084",
+        "S103",
+        "S104"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#architecture",
+        "baseline/design.html#product"
+      ]
+    },
+    {
+      "id": "Q11",
+      "title": "AI nhận dữ liệu và thực hiện hành động thật",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Agent kết nối thực qua giao diện đã chọn, đọc scene/ROI, thay đổi source, nhận ảnh của revision mới và tự dùng kết quả để sửa tiếp. Các thao tác và chi phí có log; dữ liệu giả hoặc lời nói mô tả không tính là thực hiện. ROI, resize/DPI và profile lens ánh xạ đúng vào frame đã trình; bề mặt được chọn và contributor tạo bóng/phản xạ được phân biệt."
+      ],
+      "proof": [
+        "Trace lệnh, source diff, frame evidence và việc sửa sau quan sát."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP10",
+        "WP11",
+        "WP13",
+        "WP16"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S056",
+        "S057",
+        "S058",
+        "S059",
+        "S060",
+        "S061",
+        "S062",
+        "S063",
+        "S064",
+        "S065",
+        "S066",
+        "S087",
+        "S099",
+        "S100"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#ai",
+        "baseline/design.html#architecture"
+      ]
+    },
+    {
+      "id": "Q12",
+      "title": "Đối chứng A/B/C đủ và công bằng",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Ba cấu hình dùng cùng model, prompt, seed, renderer, vật liệu, kho asset và ngân sách. Cả ba được render, xem ảnh, sửa code và lặp. Sáu brief với hai seed cho mỗi cấu hình tạo đúng 36 lượt; ghi cả thất bại, thời gian và can thiệp thủ công."
+      ],
+      "proof": [
+        "Đối chiếu manifest, transcript và kết quả toàn bộ 36 lượt."
+      ],
+      "workpackages": [
+        "WP00",
+        "WP11",
+        "WP16"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S005",
+        "S099",
+        "S102"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#experiment"
+      ]
+    },
+    {
+      "id": "Q13",
+      "title": "Lợi ích AI phải xuất hiện trên bộ thử đã khóa",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Quy ước nghiệm thu mới: C hoàn tất đúng ít nhất 10/12 lượt brief-seed; được ưu tiên rõ ở ít nhất 8/12 cặp so với A và 8/12 cặp so với B theo chấm ẩn nhãn đã đăng ký. Hòa không tính thắng; lượt thiếu output hoặc vượt ngân sách tính chưa hoàn tất. Đây là ngưỡng của quy trình, không phải kết quả hiện có hoặc chuẩn chứng nhận AAA. Mỗi lượt C được tính hoàn tất còn phải đạt mức hình ảnh tuyệt đối theo các tiêu chí V01 đến V08 áp dụng, với snapshot chốt trong ngân sách; đẹp hơn baseline chưa đủ."
+      ],
+      "proof": [
+        "Báo paired outcomes và điểm từng tiêu chí, không chỉ tổng kết thắng/thua."
+      ],
+      "workpackages": [
+        "WP03",
+        "WP04",
+        "WP09",
+        "WP10",
+        "WP11",
+        "WP16"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S005",
+        "S100",
+        "S101",
+        "S102"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#experiment"
+      ]
+    },
+    {
+      "id": "Q14",
+      "title": "Gói studio hoàn thành phiên dùng từ đầu đến cuối",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Từ bản phát hành đóng gói trong thư mục mới, mở app, tạo project, nhập asset, dùng AI, sửa vùng ảnh, đi lại, lưu/mở lại và xuất ảnh/video/project. Assets và thao tác local dùng được khi mất mạng; riêng provider AI online dùng mạng theo adapter thực tế. Viewport, hierarchy, gizmo, inspector, assets, materials, references, recipe/code, timeline và job panel đều có thao tác thật. Camera trung tính/bodycam/điện ảnh, collision, render queue và các định dạng xuất đều được nghiệm thu."
+      ],
+      "proof": [
+        "Video phiên dùng trên gói mới, kiểm dependency/asset path và mở output độc lập."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP08",
+        "WP09",
+        "WP11",
+        "WP12",
+        "WP13",
+        "WP14",
+        "WP15",
+        "WP16"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S009",
+        "S010",
+        "S067",
+        "S068",
+        "S069",
+        "S070",
+        "S071",
+        "S072",
+        "S073",
+        "S077",
+        "S078",
+        "S079",
+        "S080",
+        "S081",
+        "S082",
+        "S083",
+        "S084",
+        "S085",
+        "S086",
+        "S087",
+        "S103",
+        "S104"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#product",
+        "baseline/design.html#implementation"
+      ]
+    },
+    {
+      "id": "Q15",
+      "title": "Bằng chứng cuối khớp bản phát hành",
+      "kind": "Tiêu chí nguồn giữ nguyên",
+      "criteria": [
+        "Tất cả Q01 đến Q14 đạt trên phiên bản được đóng gói, không còn mục bắt buộc chưa thử hoặc chưa đạt. Bằng chứng gắn build/commit/source revision; thay đổi sau nghiệm thu làm các kết quả phụ thuộc quay về cần kiểm lại."
+      ],
+      "proof": [
+        "Coverage audit và đối chiếu hash của gói phát hành với các run."
+      ],
+      "workpackages": [
+        "WP00",
+        "WP16"
+      ],
+      "mandatory": true,
+      "original_status": "CHUA_THUC_HIEN",
+      "status": "Chưa được nghiệm thu lại bởi tài liệu kế hoạch này; phải dùng evidence hiện hành.",
+      "legacy_steps": [
+        "S105",
+        "S106",
+        "S107"
+      ],
+      "source_basis": [
+        "governance/targets/requirements.json",
+        "baseline/design.html#implementation",
+        "baseline/design.html#experiment",
+        "baseline/design.html#sources"
+      ]
+    },
+    {
+      "id": "FG03",
+      "title": "Các tuyến chuyên biệt giữ đúng bản chất",
+      "kind": "Cửa kiểm bổ sung cho phạm vi v1.5",
+      "criteria": [
+        "Âm thanh thô, đặc trưng/onset/beat, nhận dạng lời nói, căn chỉnh transcript và tổng hợp âm thanh được kiểm như các producer riêng theo AC29.",
+        "Cảnh vector/layer có thời gian và hạt/VFX có nguyên nhân giữ nguồn chỉnh sửa được theo AC30.",
+        "Khi yêu cầu game qua mạng, phải có endpoint thật và các client độc lập; loopback không thay bằng chứng triển khai theo AC31.",
+        "Tạo công cụ phải có mã và dùng lại ở dự án thứ hai theo AC28.",
+        "Observer thu nhỏ và ManualPlay phải giữ quyền điều khiển, ranh giới dừng quan sát và tác vụ sản xuất theo AC32."
+      ],
+      "proof": [
+        "Trace từng tuyến, hợp đồng đầu vào/đầu ra, artifact và producer chạy thật.",
+        "Các ca điều kiện trong 57 use case được nối đúng tới bằng chứng này."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP07",
+        "WP11",
+        "WP12",
+        "WP13",
+        "WP14",
+        "WP15",
+        "WP16"
+      ],
+      "source_basis": [
+        "Workflow v1.5 và các exact route trong cases_v15.json."
+      ]
+    },
+    {
+      "id": "FG04",
+      "title": "Một nguồn cảnh và bằng chứng còn hiệu lực",
+      "kind": "Điều kiện tích hợp",
+      "criteria": [
+        "Định danh, đơn vị, tọa độ, thời gian, seed và revision được dùng xuyên từ quan sát tới dựng, chỉnh, mô phỏng, render và xuất.",
+        "Các chỉnh sửa thủ công, overrides, nguồn tham chiếu và quan hệ phụ thuộc tồn tại qua job, save/load và đổi chế độ hiển thị.",
+        "Mọi kết quả còn dùng được phải chứng minh phù hợp với revision hiện tại; thay đổi gây vô hiệu hóa đúng phần phụ thuộc.",
+        "Các bộ phận không bị ảnh hưởng giữ dữ liệu theo hợp đồng; các vùng có quan hệ không gian hoặc thời gian được kiểm lại."
+      ],
+      "proof": [
+        "Source mapping; dependency graph; revision receipts; kiểm source diff và job hoàn thành muộn.",
+        "AC21, AC22, AC23 cùng kiểm hồi quy của các tuyến liên quan."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP04",
+        "WP05",
+        "WP06",
+        "WP07",
+        "WP09",
+        "WP10",
+        "WP14",
+        "WP16"
+      ],
+      "source_basis": [
+        "Mục tiêu tích hợp được người dùng nhắc lại; các quy tắc R-REVISION, R-RESUME và Q02/Q10/Q11."
+      ]
+    },
+    {
+      "id": "FG05",
+      "title": "Chất lượng cuối và điều kiện bàn giao",
+      "kind": "Phán quyết sản phẩm",
+      "criteria": [
+        "Không dùng một bài chân dung đạt để thay nghiệm thu Studio toàn bộ.",
+        "Tất cả mục bắt buộc và các tuyến có điều kiện đã kích hoạt phải có kết quả đạt còn hiệu lực trên đúng bản đóng gói.",
+        "Các phần chưa có thiết bị, provider, dữ liệu hoặc người chấm giữ trạng thái chưa được kiểm chứng; không đổi thành đạt bằng mô phỏng.",
+        "Người chấm thị giác đánh giá các sản phẩm cuối theo rubric gốc; không yêu cầu xác nhận ở từng bước kỹ thuật.",
+        "Bàn giao kèm dự án, nguồn, đầu ra dùng được, dependency lock, bằng chứng, giới hạn đã khai báo và hồ sơ tiếp tục công việc."
+      ],
+      "proof": [
+        "Báo cáo coverage cuối; kiểm hash bản phát hành; video phiên dùng sạch; xác nhận thị giác; dữ liệu tái mở độc lập."
+      ],
+      "workpackages": [
+        "WP00",
+        "WP10",
+        "WP14",
+        "WP15",
+        "WP16"
+      ],
+      "source_basis": [
+        "Q15 và các quy tắc R-HUMAN, R-BLOCKED, R-FINAL trong hợp đồng nguồn."
+      ]
+    }
+  ],
+  "performance": [
+    {
+      "id": "PF01",
+      "title": "Hiệu năng tương tác trên máy đích",
+      "status": "Ngưỡng đã có trong Q09, giữ nguyên; chưa phải kết quả đo hiện tại.",
+      "protocol": [
+        "RTX 4090 24 GB, đầu ra 2560 × 1440; tắt frame generation.",
+        "Cố định preset, độ phân giải nội bộ, denoise và asset đã qua gate hình ảnh.",
+        "Warm-up theo protocol đã đăng ký rồi chạy cùng camera path ba lần; giữ mọi frame log."
+      ],
+      "metrics": [
+        "FPS thực; p95 frame time; GPU time; VRAM; build time; frame stall; preset và source revision."
+      ],
+      "pass": [
+        "Từng cảnh và từng lượt đạt ít nhất 30 frame thực mỗi giây và p95 frame time không quá 33,3 ms.",
+        "Không chọn lượt nhanh nhất; không bù một cảnh chưa đạt bằng trung bình các cảnh khác."
+      ],
+      "report": [
+        "Đính kèm đủ ba lượt, cấu hình driver/thiết bị/build và ảnh chứng minh profile hình ảnh không đổi."
+      ],
+      "workpackages": [
+        "WP09",
+        "WP15",
+        "WP16"
+      ],
+      "source_basis": [
+        "Q09; R-PERFORMANCE."
+      ]
+    },
+    {
+      "id": "PF02",
+      "title": "Ảnh reference và hội tụ",
+      "status": "Ngưỡng đầu ra đã có trong Q07; tiêu chí sai số ROI phải lấy từ rubric/profile được khóa trước đo.",
+      "protocol": [
+        "Mỗi view nghiệm thu xuất 3840 × 2160 với raw linear EXR và ảnh chuyển màu.",
+        "Tăng số mẫu theo lịch đã đăng ký; dùng RNG seed độc lập để kiểm hội tụ.",
+        "Giữ camera, vật liệu, ánh sáng và color transform; tách thời gian tracing, denoise và encode."
+      ],
+      "metrics": [
+        "Raw variance/sai số ROI; sample count; seed; thời gian; bộ nhớ; mức lọc; chi tiết giữ lại."
+      ],
+      "pass": [
+        "Raw samples đạt tiêu chí hội tụ ở từng ROI bắt buộc.",
+        "Không dùng ảnh đã khử nhiễu làm bằng chứng thay raw; ảnh chuyển màu và metadata đầy đủ."
+      ],
+      "report": [
+        "Lưu raw, ảnh chuyển màu, cấu hình, đường hội tụ và mọi lần chạy được dùng để kết luận."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP09",
+        "WP14",
+        "WP16"
+      ],
+      "source_basis": [
+        "Q07; R-QUALITY; R-REVISION."
+      ]
+    },
+    {
+      "id": "PF03",
+      "title": "Đầu ra video và tính ổn định",
+      "status": "Ngưỡng đã có trong Q08, giữ nguyên.",
+      "protocol": [
+        "Clip nghiệm thu dài 15 giây, 30 fps, đủ 450 frame cùng timeline và scene revision.",
+        "Decode file xuất để đối chiếu index/time và các ROI có chuyển động.",
+        "Đo tốc độ dựng riêng với tốc độ phát; ghi frame nội suy riêng nếu tồn tại ở sản phẩm phụ."
+      ],
+      "metrics": [
+        "Số frame thực; timestamp; frame trùng ngoài chủ đích; ghosting; flicker của chi tiết mảnh; thời gian xuất."
+      ],
+      "pass": [
+        "Không mất frame hoặc lặp ngoài chủ đích.",
+        "Các vùng nghiệm thu không còn ghosting hoặc nhấp nháy chưa xử lý; đạt tiêu chí hình ảnh cố định."
+      ],
+      "report": [
+        "Frame log, bản decode, video, ảnh ROI theo thời gian và cấu hình renderer."
+      ],
+      "workpackages": [
+        "WP07",
+        "WP09",
+        "WP12",
+        "WP14",
+        "WP16"
+      ],
+      "source_basis": [
+        "Q08; R-PERFORMANCE."
+      ]
+    },
+    {
+      "id": "PF04",
+      "title": "Thời gian từ yêu cầu đến sản phẩm ở cùng chất lượng",
+      "status": "Protocol bổ sung đề xuất; không công bố hệ số tăng tốc trước khi chạy đối chứng.",
+      "protocol": [
+        "Cố định đầu vào, model, prompt, seed, renderer, vật liệu, kho asset và ngân sách theo Q12.",
+        "Mốc đầu là lúc bắt đầu xử lý yêu cầu/nguồn trong phạm vi đã đăng ký; mốc cuối là khi sản phẩm đạt gate và mở lại độc lập được.",
+        "Báo riêng chuẩn bị môi trường, đọc nguồn, dựng, quan sát, sửa, render, đóng gói và can thiệp thủ công.",
+        "Bản v0.3 và v0.5.1 trước đây có phạm vi đo khác nhau; chỉ dùng để mô tả lịch sử, không tự suy ra tăng tốc."
+      ],
+      "metrics": [
+        "Tổng thời gian; thời gian từng pha; số lần quan sát/sửa; chi phí model; số job; lượng mã riêng; kết quả chất lượng."
+      ],
+      "pass": [
+        "Mọi kết luận tăng tốc dùng các lượt có phạm vi và chất lượng tương đương.",
+        "Lượt thất bại/vượt ngân sách vẫn nằm trong báo cáo; mục tiêu Q13 không được thay bằng tốc độ."
+      ],
+      "report": [
+        "Manifest đối chứng, log bắt đầu/kết thúc, toàn bộ output và bảng phân rã thời gian hiển thị riêng chất lượng."
+      ],
+      "workpackages": [
+        "WP00",
+        "WP02",
+        "WP09",
+        "WP10",
+        "WP11",
+        "WP16"
+      ],
+      "source_basis": [
+        "Q12/Q13; R-COMPARISON; R-AI."
+      ]
+    },
+    {
+      "id": "PF05",
+      "title": "Độ trễ vòng chọn, sửa và thấy kết quả",
+      "status": "Đề xuất mới cho profile chỉnh cục bộ; phải khóa loại cảnh, vùng sửa, mức preview và phần cứng trước qualification.",
+      "protocol": [
+        "Đo từ input đến phản hồi chọn, từ commit sửa đến preview mới hợp lệ và đến kết quả chất lượng cuối.",
+        "Phân biệt phản hồi giao diện, preview trung gian và kết quả đã kiểm; không tính ảnh cũ là phản hồi mới.",
+        "Đề xuất mới: phản hồi chọn p95 không quá 100 ms; preview của ca sửa cục bộ trong profile p95 không quá 2 giây; công đoạn dài cung cấp trạng thái tiến triển có ý nghĩa trong khoảng tối đa 10 giây."
+      ],
+      "metrics": [
+        "Input timestamp; source revision; presented-frame revision; p50/p95; kích thước vùng; cache hit; chi phí build/render."
+      ],
+      "pass": [
+        "Đạt các ngưỡng đề xuất đã khóa trên mọi nhóm ca chỉnh được đưa vào profile.",
+        "Profile tốc độ chỉ được tính khi vẫn đáp ứng chất lượng và giữ các vùng đã đạt."
+      ],
+      "report": [
+        "Log input/source/frame; video có timecode; histogram độ trễ; ảnh kiểm chất lượng."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP09",
+        "WP13",
+        "WP15",
+        "WP16"
+      ],
+      "source_basis": [
+        "Mục tiêu rút ngắn vòng làm, nhìn và chỉnh; ngưỡng mới đề xuất, chưa được đo."
+      ]
+    },
+    {
+      "id": "PF06",
+      "title": "Mật độ chi tiết, nạp theo vùng và bộ nhớ",
+      "status": "Protocol bổ sung đề xuất; không thay mục tiêu Q09 hoặc tự giảm chất lượng asset.",
+      "protocol": [
+        "Cố định kích thước chi tiết cần thể hiện và profile cận cảnh của từng vùng.",
+        "Tăng số bộ phận/diện tích nhưng giữ dữ liệu vùng cũ; đo cold-cache và warm-cache riêng.",
+        "Ghi bản nguồn đầy đủ, dữ liệu preview, dữ liệu đang nạp và đầu ra xuất như các đối tượng riêng."
+      ],
+      "metrics": [
+        "Mật độ hình học/texture/sợi; peak VRAM/RAM; lượng đọc/ghi; dung lượng nguồn; thời gian chuyển vùng; sai khác cận cảnh."
+      ],
+      "pass": [
+        "Giữ chất lượng cận cảnh của vùng đã duyệt sau mở rộng và sau xuất/mở lại.",
+        "Lượng dữ liệu tăng được báo thật; không xóa chi tiết nguồn để che áp lực bộ nhớ.",
+        "Tốc độ tương tác của profile Q09 vẫn được đánh giá trên asset và preset đã khóa."
+      ],
+      "report": [
+        "Ảnh cận trước/sau, histogram dữ liệu theo vùng, log bộ nhớ/I/O và source/export diff."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP04",
+        "WP05",
+        "WP09",
+        "WP14",
+        "WP15",
+        "WP16"
+      ],
+      "source_basis": [
+        "AC18; Q02/Q09/Q10; hướng chunk/adaptive detail từ Ink."
+      ]
+    },
+    {
+      "id": "PF07",
+      "title": "Tính lại đúng phần phụ thuộc",
+      "status": "Protocol bổ sung đề xuất; ngưỡng đúng/sai lấy từ hợp đồng dữ liệu và các profile chất lượng đã khóa.",
+      "protocol": [
+        "Cùng một thay đổi được chạy bằng tính lại cục bộ và bằng tính lại đầy đủ từ cùng nguồn/seed.",
+        "Đo phần hình học, vật liệu, camera, đèn và đoạn thời gian bị vô hiệu hóa.",
+        "Kiểm artifact không phụ thuộc giữ fingerprint, hoặc sai số đã khai báo nếu định dạng không bảo toàn byte."
+      ],
+      "metrics": [
+        "Tập phụ thuộc dự kiến/thực; số chunk/frame/job; cache hit; thời gian; sai khác kết quả; vùng không đổi."
+      ],
+      "pass": [
+        "Kết quả cục bộ tương đương kết quả tính lại đầy đủ trong tiêu chí đã khóa.",
+        "Không giữ cache sai revision; không dựng lại hoặc đổi dữ liệu ngoài phụ thuộc mà không có lý do.",
+        "Báo hiệu quả tái sử dụng theo từng loại thay đổi, không dùng một trường hợp dễ để đại diện mọi tác vụ."
+      ],
+      "report": [
+        "Dependency trace; cache receipts; source diff; ảnh và dữ liệu hai tuyến tính lại."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP04",
+        "WP05",
+        "WP07",
+        "WP09",
+        "WP10",
+        "WP16"
+      ],
+      "source_basis": [
+        "AC22/AC23; Ink p23/p24/p26; R-REVISION."
+      ]
+    },
+    {
+      "id": "PF08",
+      "title": "Ngắt và tiếp tục công việc dài",
+      "status": "Đề xuất mới về phản hồi; việc đúng nguồn và checkpoint là điều kiện bắt buộc của sản phẩm.",
+      "protocol": [
+        "Đo yêu cầu dừng, xác nhận nhận lệnh, ranh giới ngắt an toàn, lưu checkpoint và thời điểm tiếp tục.",
+        "Đề xuất mới: xác nhận nhận yêu cầu dừng trong tối đa 1 giây; thời gian tới ranh giới ngắt an toàn báo riêng theo tác vụ.",
+        "Thử tiến trình dừng và job cũ hoàn thành muộn, rồi đối chiếu chạy tiếp với chạy sạch."
+      ],
+      "metrics": [
+        "Độ trễ phản hồi; thời gian ngắt an toàn; lượng công việc mất; thời gian khôi phục; revision đúng/sai; chi phí tính lại."
+      ],
+      "pass": [
+        "Checkpoint phục hồi được nguồn và chỉnh sửa đúng phiên bản.",
+        "Không nhận kết quả cũ vào trạng thái mới; không phải chạy lại phần có bằng chứng còn hợp lệ.",
+        "Không dùng số thời gian giả hoặc trạng thái giao diện để thay log job thật."
+      ],
+      "report": [
+        "Checkpoint, trace job, log crash/restart, source diff và kết quả chạy sạch đối chứng."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP09",
+        "WP10",
+        "WP11",
+        "WP15",
+        "WP16"
+      ],
+      "source_basis": [
+        "AC22; R-RESUME."
+      ]
+    },
+    {
+      "id": "PF09",
+      "title": "Chi phí quan sát và quyền điều khiển",
+      "status": "Protocol giữ nghĩa vụ Observer/ManualPlay; không đặt ngưỡng thấp hơn hợp đồng v1.5.",
+      "protocol": [
+        "Đo riêng công việc Observer và công việc sản xuất khi cửa sổ hoạt động, thu nhỏ và được mở lại.",
+        "Sau ranh giới dừng hợp lệ, kiểm không sinh công việc quan sát mới thuộc các kênh phải dừng.",
+        "Trong ManualPlay, đo quyền sở hữu input/camera và việc sản xuất độc lập có tiếp tục theo yêu cầu hay không."
+      ],
+      "metrics": [
+        "Số job render/present/capture/diagnostic/history; CPU/GPU/bộ nhớ; tiến độ sản xuất; input owner; source/time revision."
+      ],
+      "pass": [
+        "Observer không tiêu tốn công việc bị hợp đồng yêu cầu dừng sau ranh giới hợp lệ.",
+        "Không tranh quyền với người chơi; các kênh được phép còn dùng được.",
+        "Mở lại giữ đúng cảnh và vùng chọn, không replay nhầm revision."
+      ],
+      "report": [
+        "Log phân tách theo job owner; trace quyền điều khiển; video và state snapshots."
+      ],
+      "workpackages": [
+        "WP01",
+        "WP02",
+        "WP09",
+        "WP13",
+        "WP15",
+        "WP16"
+      ],
+      "source_basis": [
+        "AC32; exact route Observer và ManualPlay trong v1.5."
+      ]
+    }
+  ]
+}

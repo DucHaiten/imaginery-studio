@@ -381,7 +381,7 @@ def tool_definitions():
         if name in {'recipe.run','export.glb','project.bundle','export.video','render.start'}:
             props['expected_revision']={'type':'integer','minimum':0}
             props['expected_basis']={'type':'string','description':'Source/assets/implementation fingerprint captured when the command was queued'}
-        definitions.append({'name':name.replace('.','_'),'description':description,'inputSchema':{'type':'object','properties':props,'required':required,'additionalProperties':True},'annotations':{'readOnlyHint':name in ['scene.read','scene.validate','studio.capabilities','render.devices','render.status','render.list','frame.observe','frame.pick','workflow.status','ncl.replay','authoring.read','authoring.read_image'],'destructiveHint':name in ['entity.remove','source.replace'],'idempotentHint':False,'openWorldHint':name=='recipe.run'}})
+        definitions.append({'name':name.replace('.','_'),'description':description,'inputSchema':{'type':'object','properties':props,'required':required,'additionalProperties':True},'annotations':{'readOnlyHint':name in ['scene.read','scene.validate','studio.capabilities','render.devices','render.status','render.list','frame.observe','frame.pick','workflow.status','ncl.replay','authoring.read','authoring.read_image','authoring.inspect'],'destructiveHint':name in ['entity.remove','source.replace'],'idempotentHint':False,'openWorldHint':name=='recipe.run'}})
     return definitions
 
 def serve_mcp(service,instream=None,outstream=None):

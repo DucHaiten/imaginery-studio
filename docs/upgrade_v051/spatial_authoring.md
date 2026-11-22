@@ -2,6 +2,8 @@
 
 This change closes the in-progress spatial authoring milestone on top of commit 992882c9beedc78189b42b65f5a98aa0f8d594b3. The ordinary Studio service can now apply a bounded local brush, evaluate the retained relationships with other parts, publish the accepted source and return a native image in one resumable authoring.step operation. CLI, MCP and the task host use that same operation.
 
+The subsequent [procedural room continuation](procedural_room_authoring.md) adds continuous rigid-rotation clearance and a real staged room recipe under IS-MASTER-2026-11-22-R1. That later mechanism has its own 302-case regression and native consumer qualification. The chair measurements and 242-case result below remain the historical evidence for this spatial authoring milestone.
+
 ## Implemented behavior
 
 authoring.create accepts an immutable spatial_relations list. A clearance relation requires closed, orientable surfaces and a positive minimum separation; containment is measured as well as triangle intersection. A surface_gap relation bounds the distance between the selected surfaces and does not by itself establish that two solids are disjoint. Each endpoint identifies a source entity and optionally one active mesh part.
@@ -19,6 +21,14 @@ The source ownership guard includes the evaluated world transforms and inherited
 Opening bindings resolve after source patches and before a brush selects vertices. A single request that moves a door mount and edits its child therefore uses the new world transform. A request that attaches a geometry generator and simultaneously brushes the generated mesh is rejected before writing candidate geometry.
 
 Native observation regions use the original pixel rectangle before clipping to image bounds. A partially overlapping negative origin is clipped, not shifted. A rectangle entirely outside the image is rejected before authoring.step commits an edit.
+
+## Later extension: rigid rotation clearance
+
+The later `swept_clearance` relation rotates the selected current geometry around an explicit world-space axis and a pivot expressed in its entity-local frame. Angles are offsets from the authored pose; the other endpoint stays fixed. Each passing angular interval has a native triangle-distance measurement at its midpoint and a conservative movement bound covering every pose in that interval. An unresolved threshold or exhausted query budget returns `unknown`. An initial partition that cannot fit within the query budget is rejected as unresolved before allocating that partition.
+
+This relation measures the selected geometry and its actual inherited transform. It does not automatically include child objects or simulate an articulated mechanism, cloth or actor deformation. The room recipe retains a declared door-to-table sweep and a curtain-to-windowsill clearance relation by default, both with actual endpoints present in blockout. The second relation was added after the first native attempt exposed and measured cloth intersection with the sill; that failed evidence is retained separately from attempt B. Missing future owned endpoints can be deferred only at the appropriate unchanged planned boundary; a missing part on an already present endpoint remains a selection failure. The retained relation cannot be weakened by an edit.
+
+The added recipe also uses declared chunk reads and dependency receipts for incremental production. That is separate from the unchanged-endpoint measurement cache described above. The precise public path, source preservation and qualification state are recorded in the procedural room continuation; this extension does not change the original product gates or turn stage completion into visual acceptance.
 
 ## Measured native example
 

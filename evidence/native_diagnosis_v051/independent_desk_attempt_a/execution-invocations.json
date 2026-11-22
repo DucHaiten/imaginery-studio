@@ -1,0 +1,23 @@
+{
+  "description": "Three separate exec_command invocations started separate primary Python interpreters; no in-process reload performed. Tool session identifiers are execution transcript references, not process IDs.",
+  "invocations": [
+    {
+      "phase": "prepare",
+      "tool_session_id": 81512,
+      "exit_code": 0,
+      "command": "PYTHONPATH=app:runtime/python QT_QPA_PLATFORM=offscreen IMAGINERY_RENDER_THREADS=2 primary-python tools/qualify_diagnosis_reuse_v051.py prepare --output evidence/native_diagnosis_v051/independent_desk_attempt_a"
+    },
+    {
+      "phase": "diagnose",
+      "tool_session_id": 7872,
+      "exit_code": 0,
+      "command": "PYTHONPATH=app:runtime/python QT_QPA_PLATFORM=offscreen IMAGINERY_RENDER_THREADS=2 primary-python tools/qualify_diagnosis_reuse_v051.py diagnose --output evidence/native_diagnosis_v051/independent_desk_attempt_a"
+    },
+    {
+      "phase": "reopen",
+      "tool_session_id": 36518,
+      "exit_code": 0,
+      "command": "PYTHONPATH=app:runtime/python QT_QPA_PLATFORM=offscreen IMAGINERY_RENDER_THREADS=2 primary-python tools/qualify_diagnosis_reuse_v051.py reopen --output evidence/native_diagnosis_v051/independent_desk_attempt_a"
+    }
+  ]
+}

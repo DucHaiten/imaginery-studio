@@ -1,0 +1,46 @@
+{
+  "workflow_status": "accepted",
+  "workflow_scope": "registered measured checks only",
+  "workflow_profile": "generic",
+  "registered_criteria": [
+    {
+      "id": "source.structure",
+      "kind": "structure",
+      "required": true
+    },
+    {
+      "id": "source.dependencies",
+      "kind": "dependencies",
+      "required": true
+    },
+    {
+      "id": "source.geometry",
+      "kind": "geometry",
+      "required": true
+    },
+    {
+      "id": "goal.parts",
+      "kind": "parts",
+      "required": true,
+      "parts": [
+        "room-table-top",
+        "room-door-leaf",
+        "room-chair-seat",
+        "room-curtain"
+      ]
+    }
+  ],
+  "authoring_status": "needs_review",
+  "authoring_goal_status": "not_assessed",
+  "current_checkpoint_has_host_review": false,
+  "final_visual_acceptance_supplied": false,
+  "full_p1_acceptance": false,
+  "portable_live_authoring_session_relocated": false,
+  "interpretation": "The accepted workflow status covers only the four registered structural/dependency/geometry/required-part criteria. The native authoring session still requires review; no final visual or original product-goal acceptance is supplied by this mechanism probe.",
+  "evidence": [
+    "project/project.json",
+    "state.json",
+    "audit-summary.json"
+  ],
+  "implementation_source": "app/imaginery/workflow.py"
+}

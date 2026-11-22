@@ -1,0 +1,206 @@
+{
+  "schema": "imaginery.independent-reference-contract.v051",
+  "reference_source_sha256": "43074db618f9f25eec0fa1d61a1ffbbc46f12802e52c996c373ea968f60b8f4a",
+  "reference_exr_sha256": "69d376b2c98fe96bde25adb3e455dff1dbcbcbd1799d05bcc5c0fd7e0810b09e",
+  "reference_png_sha256": "7e7815caa5245076f3dc85ced0a02fe396e60b3e24d1418628c443c692acba48",
+  "reference_values": {
+    "block-green": 0.787989634299965,
+    "block-blue": 0.8012467997917708,
+    "sphere-green": 0.2994564308772765,
+    "sphere-blue": 0.5526032180676111,
+    "panel-green": 0.4022673991850842,
+    "panel-blue": 0.44000018156208326
+  },
+  "observations": [
+    {
+      "id": "block-green",
+      "kind": "image_roi",
+      "roi": [
+        148,
+        117,
+        27,
+        27
+      ],
+      "metric": "mean_linear_green",
+      "bounds": [
+        0.7564700489279664,
+        0.8195092196719637
+      ],
+      "role": "reference target"
+    },
+    {
+      "id": "block-blue",
+      "kind": "image_roi",
+      "roi": [
+        148,
+        117,
+        27,
+        27
+      ],
+      "metric": "mean_linear_blue",
+      "bounds": [
+        0.7691969278001,
+        0.8332966717834417
+      ],
+      "role": "reference target"
+    },
+    {
+      "id": "sphere-green",
+      "kind": "image_roi",
+      "roi": [
+        210,
+        134,
+        27,
+        27
+      ],
+      "metric": "mean_linear_green",
+      "bounds": [
+        0.2874781736421855,
+        0.3114346881123676
+      ],
+      "role": "protected reference region"
+    },
+    {
+      "id": "sphere-blue",
+      "kind": "image_roi",
+      "roi": [
+        210,
+        134,
+        27,
+        27
+      ],
+      "metric": "mean_linear_blue",
+      "bounds": [
+        0.5304990893449067,
+        0.5747073467903155
+      ],
+      "role": "protected reference region"
+    },
+    {
+      "id": "panel-green",
+      "kind": "image_roi",
+      "roi": [
+        158,
+        166,
+        36,
+        18
+      ],
+      "metric": "mean_linear_green",
+      "bounds": [
+        0.38617670321768083,
+        0.41835809515248756
+      ],
+      "role": "protected reference region"
+    },
+    {
+      "id": "panel-blue",
+      "kind": "image_roi",
+      "roi": [
+        158,
+        166,
+        36,
+        18
+      ],
+      "metric": "mean_linear_blue",
+      "bounds": [
+        0.4224001742995999,
+        0.4576001888245666
+      ],
+      "role": "protected reference region"
+    },
+    {
+      "id": "desk-panel-origin",
+      "entity_id": "desk-panel",
+      "local_point": [
+        0,
+        0,
+        0
+      ],
+      "expected_world": [
+        0,
+        0,
+        0
+      ],
+      "tolerance_m": 1e-06,
+      "role": "protected world point"
+    },
+    {
+      "id": "white-block-origin",
+      "entity_id": "white-block",
+      "local_point": [
+        0,
+        0,
+        0
+      ],
+      "expected_world": [
+        -0.55,
+        0,
+        0.315
+      ],
+      "tolerance_m": 1e-06,
+      "role": "protected world point"
+    },
+    {
+      "id": "blue-sphere-origin",
+      "entity_id": "blue-sphere",
+      "local_point": [
+        0,
+        0,
+        0
+      ],
+      "expected_world": [
+        0.5,
+        0.08,
+        0.32
+      ],
+      "tolerance_m": 1e-06,
+      "role": "protected world point"
+    }
+  ],
+  "render": {
+    "camera": {
+      "position": [
+        2.9,
+        -4,
+        2.7
+      ],
+      "target": [
+        0,
+        0,
+        0.25
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 42,
+      "near_clip": 0.02,
+      "far_clip": 1000,
+      "aperture_radius": 0,
+      "focus_distance": 10,
+      "exposure": 0,
+      "profile": "neutral",
+      "distortion": 0,
+      "chromatic_aberration": 0,
+      "grain": 0,
+      "shutter": 0
+    },
+    "settings": {
+      "width": 384,
+      "height": 288,
+      "spp": 64,
+      "batch_spp": 8,
+      "seed": 23,
+      "max_depth": 4,
+      "backend": "mitsuba",
+      "device": "cpu",
+      "denoise": false,
+      "aov": false
+    },
+    "time": 0,
+    "evaluate": false
+  },
+  "bounds_sealed_before_fault_injection": true,
+  "product_acceptance": false
+}

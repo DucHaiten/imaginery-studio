@@ -17,16 +17,16 @@ from test_authoring_session_v051 import authoring_service, manual, request
 from test_authoring_task_v051 import staged_task
 
 
-def test_all_ten_authoring_routes_have_discoverable_contracts_and_read_permissions():
+def test_all_authoring_routes_have_discoverable_contracts_and_read_permissions():
     definitions = {row['name']: row for row in tool_definitions() if row['name'].startswith('authoring_')}
-    names = {'create', 'read', 'edit', 'step', 'observe', 'read_image', 'review', 'advance', 'produce', 'resume'}
+    names = {'create', 'read', 'inspect', 'edit', 'step', 'observe', 'read_image', 'review', 'advance', 'pause', 'continue', 'produce', 'resume'}
     assert set(definitions) == {'authoring_' + name for name in names}
     for name, definition in definitions.items():
         schema = definition['inputSchema']
         assert schema['type'] == 'object' and schema['properties']
         assert set(schema['required']) <= set(schema['properties'])
-        assert definition['annotations']['readOnlyHint'] == (name in {'authoring_read', 'authoring_read_image'})
-    for name in ('edit', 'step', 'observe', 'review', 'advance'):
+        assert definition['annotations']['readOnlyHint'] == (name in {'authoring_read', 'authoring_read_image', 'authoring_inspect'})
+    for name in ('edit', 'step', 'observe', 'review', 'advance', 'pause', 'continue'):
         assert {'session_id', 'base_revision', 'expected_checkpoint', 'action_id'} <= set(definitions['authoring_' + name]['inputSchema']['required'])
     read = definitions['authoring_read']['inputSchema']['properties']['geometry']['properties']
     assert {'entity_id', 'part_id', 'vertex_indices', 'face_indices', 'offset', 'limit', 'include_faces'} <= set(read)
@@ -43,10 +43,12 @@ def test_discoverable_relation_contract_requires_the_matching_bound():
     assert set(relation['required']) == {'id', 'kind', 'a', 'b'}
     assert relation['additionalProperties'] is False
     branches = {branch['properties']['kind']['const']: branch for branch in relation['oneOf']}
-    assert set(branches) == {'clearance', 'surface_gap'}
+    assert set(branches) == {'clearance', 'surface_gap', 'swept_clearance'}
     for kind, required, forbidden in [('clearance', 'min_m', 'max_m'), ('surface_gap', 'max_m', 'min_m')]:
         assert branches[kind]['required'] == [required]
-        assert branches[kind]['not'] == {'required': [forbidden]}
+        assert branches[kind]['not'] == {'anyOf': [{'required': [forbidden]}, {'required': ['motion']}]}
+    assert branches['swept_clearance']['required'] == ['min_m', 'motion']
+    assert branches['swept_clearance']['not'] == {'required': ['max_m']}
     assert relation['properties']['min_m'] == {'type': 'number', 'exclusiveMinimum': 0}
     assert relation['properties']['max_m'] == {'type': 'number', 'minimum': 0}
     endpoints = {'id': 'spacing', 'a': {'entity_id': 'subject'}, 'b': {'entity_id': 'neighbour'}}

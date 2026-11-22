@@ -1,0 +1,521 @@
+........................................................................ [ 29%]
+......................................................................FF [ 59%]
+....FF.FFFFFFFFF........................................................ [ 89%]
+..........................                                               [100%]
+=================================== FAILURES ===================================
+_ test_all_ten_authoring_routes_have_discoverable_contracts_and_read_permissions _
+
+    def test_all_ten_authoring_routes_have_discoverable_contracts_and_read_permissions():
+        definitions = {row['name']: row for row in tool_definitions() if row['name'].startswith('authoring_')}
+        names = {'create', 'read', 'edit', 'step', 'observe', 'read_image', 'review', 'advance', 'produce', 'resume'}
+>       assert set(definitions) == {'authoring_' + name for name in names}
+E       AssertionError: assert {'authoring_a...g_pause', ...} == {'authoring_a...ng_read', ...}
+E         
+E         Extra items in the left set:
+E         'authoring_continue'
+E         'authoring_pause'
+E         Use -v to get more diff
+
+tests/test_authoring_protocol_v051.py:23: AssertionError
+_______ test_discoverable_relation_contract_requires_the_matching_bound ________
+
+    def test_discoverable_relation_contract_requires_the_matching_bound():
+        from imaginery.authoring_relations import _normalize
+    
+        definitions = {row['name']: row['inputSchema'] for row in tool_definitions()}
+        schema = definitions['authoring_create']['properties']['spatial_relations']
+        assert schema['type'] == 'array' and schema['maxItems'] == 128
+        relation = schema['items']
+        assert set(relation['required']) == {'id', 'kind', 'a', 'b'}
+        assert relation['additionalProperties'] is False
+        branches = {branch['properties']['kind']['const']: branch for branch in relation['oneOf']}
+>       assert set(branches) == {'clearance', 'surface_gap'}
+E       AssertionError: assert {'clearance',...pt_clearance'} == {'clearance', 'surface_gap'}
+E         
+E         Extra items in the left set:
+E         'swept_clearance'
+E         Use -v to get more diff
+
+tests/test_authoring_protocol_v051.py:46: AssertionError
+______ test_owned_task_pauses_observes_edits_and_resumes_one_shared_scene ______
+
+staged_task = (<imaginery.service.StudioService object at 0x7f3f58e5b950>, <test_authoring_session_v051.TinyStagedFixture object at 0x7f3f58e5b3e0>, PosixPath('/tmp/pytest-of-agent/pytest-36/test_owned_task_pauses_observe0/declared-fixture-input.png'))
+
+    def test_owned_task_pauses_observes_edits_and_resumes_one_shared_scene(staged_task):
+        service, provider, image_path = staged_task
+        task = create_task(service, image_path)
+        goal = copy.deepcopy(service.store.source['workflow']['goal'])
+        criteria = copy.deepcopy(service.store.source['workflow']['criteria'])
+        original = copy.deepcopy(task['production_contract'])
+        started = service.call('task.run', {'task_id': task['id'], 'workers': 1})
+        assert started['status'] == 'waiting_host'
+        current, loop = current_session(service, task)
+        assert current['stage'] == 'fit' and current['has_geometry'] and not current['can_advance']
+        assert len(provider.calls) == 1
+        session_id, checkpoint = current['session_id'], current['checkpoint_id']
+        revision = service.store.source['revision']
+        waiting = service.call('task.run', {'task_id': task['id'], 'workers': 1})
+        assert waiting['status'] == 'waiting_host'
+        polled, _ = current_session(service, task)
+        assert polled['session_id'] == session_id and polled['checkpoint_id'] == checkpoint
+        assert len(provider.calls) == 1 and service.store.source['revision'] == revision
+    
+        controller = TaskContinuation(service)
+        identity_before, capture, _ = controller._capture(task['id'])
+        assert capture['authoring']['session_id'] == session_id
+        assert capture['authoring']['current']['entities'][0]['id'] == 'subject'
+        assert 'source' not in capture['authoring']['current']
+        with pytest.raises(ValueError, match='foreign authoring session'):
+            controller._owned_action({'operation': 'authoring.edit', 'arguments': {
+                'session_id': 'f' * 32, 'base_revision': revision, 'expected_checkpoint': checkpoint,
+                'action_id': 'foreign', 'patches': []}}, task['id'], capture)
+        observed = observe(service, current)
+        identity_observed, observed_capture, _ = controller._capture(task['id'])
+        assert identity_observed != identity_before
+        assert service.store.source['revision'] == revision
+        handle = observed_capture['authoring']['observations'][0]['read_operation']
+        operation, arguments = controller._owned_action(handle, task['id'], observed_capture)
+        pixels = controller._dispatch_owned_action(operation, arguments, task['id'], observed_capture)
+        assert pixels['sha256'] == observed['observation']['image_sha256']
+    
+        approved = review(service, observed)
+        service.call('workflow.check', {'observe': False})
+        assert len(provider.calls) == 1
+        assert service.call('authoring.read', {'session_id': session_id})['checkpoint_id'] == checkpoint
+        provider.fail = True
+        failed_task = service.call('task.run', {'task_id': task['id'], 'workers': 1})
+        assert failed_task['status'] == 'waiting_host'
+        failed, _ = current_session(service, task)
+        assert failed['last_error'] and failed['checkpoint_id'] == checkpoint
+        assert len(provider.calls) == 2
+        # A fresh decision on the same source authorizes a new attempt; ordinary
+        # polling of a failed grant must not replay the producer.
+        service.call('task.run', {'task_id': task['id'], 'workers': 1})
+        assert len(provider.calls) == 2
+        review(service, failed, 'fresh-decision-same-checkpoint')
+        service.call('task.run', {'task_id': task['id'], 'workers': 1})
+        failed, _ = current_session(service, task)
+        assert failed['checkpoint_id'] == checkpoint and len(provider.calls) == 3
+        edited = service.call('authoring.edit', request(failed, 'owned-position-edit',
+            patches=[{'target': 'entity:subject', 'patch': {'position': [0, 0, .125]}}]))
+        approved_edit = review(service, observe(service, edited, 'edited-observation'), 'edited-review')
+        provider.fail = False
+        completed = service.call('task.run', {'task_id': task['id'], 'workers': 1})
+>       assert completed['status'] == 'completed', completed.get('verification_summary', completed)
+E       AssertionError: {'schema': 'imaginery.verification-host-summary/1', 'loop_id': 'fa37650d70944eb0bdbe5895b3b49b16', 'status': 'needs_repair', 'accepted': False, ...}
+E       assert 'needs_repair' == 'completed'
+E         
+E         - completed
+E         + needs_repair
+
+tests/test_authoring_task_v051.py:125: AssertionError
+______ test_backend_completion_does_not_replace_original_final_predicate _______
+
+staged_task = (<imaginery.service.StudioService object at 0x7f3f58e0ac60>, <test_authoring_session_v051.TinyStagedFixture object at 0x7f3f58da7110>, PosixPath('/tmp/pytest-of-agent/pytest-36/test_backend_completion_does_n0/declared-fixture-input.png'))
+
+    def test_backend_completion_does_not_replace_original_final_predicate(staged_task):
+        service, provider, image_path = staged_task
+        task = create_task(service, image_path, expected_position=(0, 0, .5))
+        original = copy.deepcopy(task['production_contract'])
+        service.call('task.run', {'task_id': task['id'], 'workers': 1})
+>       current, _ = current_session(service, task)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_authoring_task_v051.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+service = <imaginery.service.StudioService object at 0x7f3f58e0ac60>
+task = {'schema_version': 1, 'id': '91159636f3694d8d8944bb644e346a04', 'project_id': 'project_2eba3e5de911', 'intent': 'Retain and edit one intermediate cube, then verify the original final position and untouched neighbour', ...}
+
+    def current_session(service, task):
+        loop = service.call('verification.status', {'loop_id': task['verification_loop']['loop_id']})
+        pending = loop['pending']
+>       assert pending['spec']['operation'] == 'authoring.produce'
+               ^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_authoring_task_v051.py:60: TypeError
+_ test_real_contact_resume_uses_edited_mesh_in_new_process_and_relocated_project _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36/test_real_contact_resume_uses_0')
+
+    def test_real_contact_resume_uses_edited_mesh_in_new_process_and_relocated_project(tmp_path):
+        first_root = tmp_path / 'original'
+>       checkpoint = fixture_checkpoint(first_root)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_portrait_progress_v051.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_portrait_progress_v051.py:42: in fixture_checkpoint
+    _, manifest = portrait_package()
+                  ^^^^^^^^^^^^^^^^^^
+app/imaginery/reconstruction_portrait.py:39: in portrait_package
+    if _sha(package/name)!=record['sha256']:raise ValueError('Portrait model package checksum mismatch: '+name)
+       ^^^^^^^^^^^^^^^^^^
+app/imaginery/reference.py:50: in _sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_ test_checkpoint_refuses_changed_dependencies_without_advancing[missing_input] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36/test_checkpoint_refuses_change0')
+change = 'missing_input'
+
+    @pytest.mark.parametrize('change', ['missing_input', 'changed_input', 'implementation', 'checkpoint_array'])
+    def test_checkpoint_refuses_changed_dependencies_without_advancing(tmp_path, change):
+>       root = tmp_path / 'project'; checkpoint = fixture_checkpoint(root)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_portrait_progress_v051.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_portrait_progress_v051.py:42: in fixture_checkpoint
+    _, manifest = portrait_package()
+                  ^^^^^^^^^^^^^^^^^^
+app/imaginery/reconstruction_portrait.py:39: in portrait_package
+    if _sha(package/name)!=record['sha256']:raise ValueError('Portrait model package checksum mismatch: '+name)
+       ^^^^^^^^^^^^^^^^^^
+app/imaginery/reference.py:50: in _sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_ test_checkpoint_refuses_changed_dependencies_without_advancing[changed_input] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36/test_checkpoint_refuses_change1')
+change = 'changed_input'
+
+    @pytest.mark.parametrize('change', ['missing_input', 'changed_input', 'implementation', 'checkpoint_array'])
+    def test_checkpoint_refuses_changed_dependencies_without_advancing(tmp_path, change):
+>       root = tmp_path / 'project'; checkpoint = fixture_checkpoint(root)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_portrait_progress_v051.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_portrait_progress_v051.py:42: in fixture_checkpoint
+    _, manifest = portrait_package()
+                  ^^^^^^^^^^^^^^^^^^
+app/imaginery/reconstruction_portrait.py:39: in portrait_package
+    if _sha(package/name)!=record['sha256']:raise ValueError('Portrait model package checksum mismatch: '+name)
+       ^^^^^^^^^^^^^^^^^^
+app/imaginery/reference.py:50: in _sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_ test_checkpoint_refuses_changed_dependencies_without_advancing[implementation] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36/test_checkpoint_refuses_change2')
+change = 'implementation'
+
+    @pytest.mark.parametrize('change', ['missing_input', 'changed_input', 'implementation', 'checkpoint_array'])
+    def test_checkpoint_refuses_changed_dependencies_without_advancing(tmp_path, change):
+>       root = tmp_path / 'project'; checkpoint = fixture_checkpoint(root)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_portrait_progress_v051.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_portrait_progress_v051.py:42: in fixture_checkpoint
+    _, manifest = portrait_package()
+                  ^^^^^^^^^^^^^^^^^^
+app/imaginery/reconstruction_portrait.py:39: in portrait_package
+    if _sha(package/name)!=record['sha256']:raise ValueError('Portrait model package checksum mismatch: '+name)
+       ^^^^^^^^^^^^^^^^^^
+app/imaginery/reference.py:50: in _sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_ test_checkpoint_refuses_changed_dependencies_without_advancing[checkpoint_array] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36/test_checkpoint_refuses_change3')
+change = 'checkpoint_array'
+
+    @pytest.mark.parametrize('change', ['missing_input', 'changed_input', 'implementation', 'checkpoint_array'])
+    def test_checkpoint_refuses_changed_dependencies_without_advancing(tmp_path, change):
+>       root = tmp_path / 'project'; checkpoint = fixture_checkpoint(root)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_portrait_progress_v051.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_portrait_progress_v051.py:42: in fixture_checkpoint
+    _, manifest = portrait_package()
+                  ^^^^^^^^^^^^^^^^^^
+app/imaginery/reconstruction_portrait.py:39: in portrait_package
+    if _sha(package/name)!=record['sha256']:raise ValueError('Portrait model package checksum mismatch: '+name)
+       ^^^^^^^^^^^^^^^^^^
+app/imaginery/reference.py:50: in _sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1013: FileNotFoundError
+________ test_edit_cannot_silently_change_bound_triangle_correspondence ________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36/test_edit_cannot_silently_chan0')
+
+    def test_edit_cannot_silently_change_bound_triangle_correspondence(tmp_path):
+>       root = tmp_path / 'project'; checkpoint = fixture_checkpoint(root)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_portrait_progress_v051.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_portrait_progress_v051.py:42: in fixture_checkpoint
+    _, manifest = portrait_package()
+                  ^^^^^^^^^^^^^^^^^^
+app/imaginery/reconstruction_portrait.py:39: in portrait_package
+    if _sha(package/name)!=record['sha256']:raise ValueError('Portrait model package checksum mismatch: '+name)
+       ^^^^^^^^^^^^^^^^^^
+app/imaginery/reference.py:50: in _sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1013: FileNotFoundError
+______ test_real_contact_failure_retains_inspectable_editable_checkpoint _______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36/test_real_contact_failure_reta0')
+
+    def test_real_contact_failure_retains_inspectable_editable_checkpoint(tmp_path):
+>       root = tmp_path / 'project'; checkpoint = fixture_checkpoint(root, inside=True)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_portrait_progress_v051.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_portrait_progress_v051.py:42: in fixture_checkpoint
+    _, manifest = portrait_package()
+                  ^^^^^^^^^^^^^^^^^^
+app/imaginery/reconstruction_portrait.py:39: in portrait_package
+    if _sha(package/name)!=record['sha256']:raise ValueError('Portrait model package checksum mismatch: '+name)
+       ^^^^^^^^^^^^^^^^^^
+app/imaginery/reference.py:50: in _sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1013: FileNotFoundError
+____ test_stage_preserves_host_camera_material_binding_and_entity_metadata _____
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36/test_stage_preserves_host_came0')
+
+    def test_stage_preserves_host_camera_material_binding_and_entity_metadata(tmp_path):
+>       root = tmp_path / 'project'; checkpoint = fixture_checkpoint(root)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_portrait_progress_v051.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_portrait_progress_v051.py:42: in fixture_checkpoint
+    _, manifest = portrait_package()
+                  ^^^^^^^^^^^^^^^^^^
+app/imaginery/reconstruction_portrait.py:39: in portrait_package
+    if _sha(package/name)!=record['sha256']:raise ValueError('Portrait model package checksum mismatch: '+name)
+       ^^^^^^^^^^^^^^^^^^
+app/imaginery/reference.py:50: in _sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1013: FileNotFoundError
+____ test_reference_edit_is_not_silently_replaced_by_retained_observations _____
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36/test_reference_edit_is_not_sil0')
+
+    def test_reference_edit_is_not_silently_replaced_by_retained_observations(tmp_path):
+>       root = tmp_path / 'project'; checkpoint = fixture_checkpoint(root)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_portrait_progress_v051.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_portrait_progress_v051.py:42: in fixture_checkpoint
+    _, manifest = portrait_package()
+                  ^^^^^^^^^^^^^^^^^^
+app/imaginery/reconstruction_portrait.py:39: in portrait_package
+    if _sha(package/name)!=record['sha256']:raise ValueError('Portrait model package checksum mismatch: '+name)
+       ^^^^^^^^^^^^^^^^^^
+app/imaginery/reference.py:50: in _sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/portrait/humanforge_faceMap.ts'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_authoring_protocol_v051.py::test_all_ten_authoring_routes_have_discoverable_contracts_and_read_permissions
+FAILED tests/test_authoring_protocol_v051.py::test_discoverable_relation_contract_requires_the_matching_bound
+FAILED tests/test_authoring_task_v051.py::test_owned_task_pauses_observes_edits_and_resumes_one_shared_scene
+FAILED tests/test_authoring_task_v051.py::test_backend_completion_does_not_replace_original_final_predicate
+FAILED tests/test_portrait_progress_v051.py::test_real_contact_resume_uses_edited_mesh_in_new_process_and_relocated_project
+FAILED tests/test_portrait_progress_v051.py::test_checkpoint_refuses_changed_dependencies_without_advancing[missing_input]
+FAILED tests/test_portrait_progress_v051.py::test_checkpoint_refuses_changed_dependencies_without_advancing[changed_input]
+FAILED tests/test_portrait_progress_v051.py::test_checkpoint_refuses_changed_dependencies_without_advancing[implementation]
+FAILED tests/test_portrait_progress_v051.py::test_checkpoint_refuses_changed_dependencies_without_advancing[checkpoint_array]
+FAILED tests/test_portrait_progress_v051.py::test_edit_cannot_silently_change_bound_triangle_correspondence
+FAILED tests/test_portrait_progress_v051.py::test_real_contact_failure_retains_inspectable_editable_checkpoint
+FAILED tests/test_portrait_progress_v051.py::test_stage_preserves_host_camera_material_binding_and_entity_metadata
+FAILED tests/test_portrait_progress_v051.py::test_reference_edit_is_not_silently_replaced_by_retained_observations
+13 failed, 229 passed, 1 warning in 108.59s (0:01:48)

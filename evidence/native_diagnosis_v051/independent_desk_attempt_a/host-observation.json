@@ -1,0 +1,37 @@
+{
+  "reviewer": "ChatGPT inspecting all four actual native images",
+  "images": [
+    {
+      "label": "reference",
+      "path": "reference.png",
+      "sha256": "7e7815caa5245076f3dc85ced0a02fe396e60b3e24d1418628c443c692acba48"
+    },
+    {
+      "label": "fault",
+      "path": "fault.png",
+      "sha256": "dcbab312e6cb5c472b3bc2c5f4c64ec6482b4f1cf2fb2e89d0f7b38075f6e582"
+    },
+    {
+      "label": "wrong-material",
+      "path": "wrong-material.png",
+      "sha256": "32d28d5ce653ab88a3d39683f81c2859267acaa2f8ea0b2a27f2c564e0fec6f0"
+    },
+    {
+      "label": "repaired",
+      "path": "repaired.png",
+      "sha256": "7e7815caa5245076f3dc85ced0a02fe396e60b3e24d1418628c443c692acba48"
+    }
+  ],
+  "observations": [
+    "The reference shows a white block and blue sphere on a light grey panel under neutral lighting, with shadows extending right.",
+    "The injected light color makes the block and panel red; the sphere becomes dark purple.",
+    "The material-only intervention lightens the block, but the panel stays red and the sphere stays dark purple. The other reference regions remain wrong.",
+    "The applied light-color repair restores the neutral panel, white block and blue sphere. The visible layout, silhouettes and shadow directions match the reference.",
+    "Sampling noise remains visible at this retained 384 by 288, 64-spp setting."
+  ],
+  "measured_scope": "Observed effect and source repair in a controlled independent reuse fixture. The separately measured current raw image equals the reference at the recorded sampling conditions.",
+  "decision": "The visible repair matches this reference fixture. No full P1 or product visual acceptance is supplied.",
+  "autonomous_hidden_cause_discovery": false,
+  "product_accepted": false,
+  "full_P1_complete": false
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "imaginery.work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "phase": "P1",
+  "slice": "native-diagnosis-and-repair",
+  "upstream_checked": "4535cd9520ec06cc2edb669423f3aa37633c26b0",
+  "starting_evidence": "evidence/continuous_room_v051/native_probe_attempt_b/audit-summary.json",
+  "obligations": [
+    "WP10",
+    "WP11",
+    "AC24",
+    "P1 geometry/material/light diagnosis"
+  ],
+  "preserve": [
+    "all original checks",
+    "retained 40 mm tabletop mesh edit",
+    "door-table and curtain-sill relations",
+    "failed and passed historical attempts",
+    "unassessed product quality"
+  ],
+  "steps": [
+    {
+      "id": "D01",
+      "goal": "Admit single source interventions and immutable observation contracts",
+      "depends_on": [],
+      "deliverable": "diagnosis_interventions.py and extended diagnosis contract",
+      "check": "finite domains, source preservation, legacy regression",
+      "status": "verified",
+      "evidence": [
+        "app/imaginery/diagnosis_interventions.py",
+        "tests/test_diagnosis_repair_v051.py"
+      ]
+    },
+    {
+      "id": "D02",
+      "goal": "Measure private geometry/material/light interventions in the existing native renderer",
+      "depends_on": [
+        "D01"
+      ],
+      "deliverable": "isolated native worker and retained raw/display frames",
+      "check": "actual raw ROI change with fixed camera/time/settings and no targets or predictions sent to worker",
+      "status": "verified",
+      "evidence": [
+        "app/imaginery/diagnosis_render_worker.py",
+        "tests/test_diagnosis_native_v051.py"
+      ]
+    },
+    {
+      "id": "D03",
+      "goal": "Apply a demonstrated repair through the existing authoring and verification paths",
+      "depends_on": [
+        "D01",
+        "D02"
+      ],
+      "deliverable": "public diagnosis and continuation routes",
+      "check": "all original regions checked; stale or partial repair rejected; ownership and spatial guards retained",
+      "status": "verified",
+      "evidence": [
+        "app/imaginery/control_wiring.py",
+        "app/imaginery/task_continuation.py",
+        "tests/test_diagnosis_routes_v051.py"
+      ]
+    },
+    {
+      "id": "D04",
+      "goal": "Exercise the ordinary tools on retained room source and independent source",
+      "depends_on": [
+        "D03"
+      ],
+      "deliverable": "new measured native evidence with host visual observations",
+      "check": "visible before/after, preserved mesh bytes, current render consumer, honest ambiguity and reuse scope",
+      "status": "verified",
+      "evidence": [
+        "evidence/native_diagnosis_v051/room_attempt_b/room-summary.json",
+        "evidence/native_diagnosis_v051/independent_desk_attempt_a/independent-summary.json"
+      ]
+    },
+    {
+      "id": "D05",
+      "goal": "Retain and publish connected source and evidence",
+      "depends_on": [
+        "D04"
+      ],
+      "deliverable": "updated execution index and upstream source overlay",
+      "check": "current upstream lease, exact file hashes, retained failures, original remaining obligations visible",
+      "status": "retention_verified_publication_receipt_is_containing_git_commit",
+      "evidence": [
+        "tools/retain_native_diagnosis_evidence.py",
+        "evidence/native_diagnosis_v051/retained-data-manifest.json",
+        "docs/development/execution_index.json",
+        "evidence/native_diagnosis_retention_roundtrip_v051.json"
+      ]
+    }
+  ],
+  "status": "bounded_native_diagnosis_slice_qualified",
+  "full_P1_complete": false,
+  "product_accepted": false,
+  "final_validation": "evidence/native_diagnosis_v051/final_validation/summary.json",
+  "tests_passed": 376,
+  "implementation_hash": "1abfaa27e103770bdd5944cdb55557b1d76b9bfa0b37e5b7705d94bfe3314146",
+  "publication_contract": {
+    "base_commit": "4535cd9520ec06cc2edb669423f3aa37633c26b0",
+    "base_tree": "9ae84da9daaefe44ebbb0385858e89b90fb7aa1a",
+    "method": "Overlay explicit content-verified paths on the actual upstream tree; parent the commit to current main and update with expected_sha and no force",
+    "success_evidence": "The containing Git commit and its verified remote tree are the publication receipt; local preparation alone does not claim remote publication."
+  }
+}

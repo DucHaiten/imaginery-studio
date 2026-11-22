@@ -10,13 +10,20 @@ def schemas():
     authoring_required=list(authoring_basis)
     relation_selector={'type':'object','properties':{'entity_id':text,'part_id':text},
                        'required':['entity_id'],'additionalProperties':False}
-    relation={'type':'object','properties':{'id':text,'kind':{'enum':['clearance','surface_gap']},
-        'a':relation_selector,'b':relation_selector,'min_m':positive,'max_m':{'type':'number','minimum':0}},
+    sweep_motion={'type':'object','properties':{'axis_world':vec,'pivot_local':vec,
+        'from_degrees':{'type':'number','minimum':-360,'maximum':360},
+        'to_degrees':{'type':'number','minimum':-360,'maximum':360},
+        'max_step_degrees':{'type':'number','exclusiveMinimum':0,'maximum':30},
+        'max_samples':{'type':'integer','minimum':1,'maximum':4096}},
+        'required':['axis_world','pivot_local','from_degrees','to_degrees'],'additionalProperties':False}
+    relation={'type':'object','properties':{'id':text,'kind':{'enum':['clearance','surface_gap','swept_clearance']},
+        'a':relation_selector,'b':relation_selector,'min_m':positive,'max_m':{'type':'number','minimum':0},'motion':sweep_motion},
         'required':['id','kind','a','b'],'additionalProperties':False,
-        'oneOf':[{'properties':{'kind':{'const':'clearance'}},'required':['min_m'],'not':{'required':['max_m']}},
-                 {'properties':{'kind':{'const':'surface_gap'}},'required':['max_m'],'not':{'required':['min_m']}}]}
-    add('authoring.create',{'producer':{'enum':['manual','portrait']},'producer_args':obj,
-        'owned_entity_ids':strings,'editable_material_ids':strings,'protected_fields':strings,
+        'oneOf':[{'properties':{'kind':{'const':'clearance'}},'required':['min_m'],'not':{'anyOf':[{'required':['max_m']},{'required':['motion']}]}},
+                 {'properties':{'kind':{'const':'surface_gap'}},'required':['max_m'],'not':{'anyOf':[{'required':['min_m']},{'required':['motion']}]}},
+                 {'properties':{'kind':{'const':'swept_clearance'}},'required':['min_m','motion'],'not':{'required':['max_m']}}]}
+    add('authoring.create',{'producer':{'enum':['manual','portrait','procedural']},'producer_args':obj,
+        'owned_entity_ids':strings,'owned_light_ids':strings,'editable_material_ids':strings,'protected_fields':strings,
         'spatial_relations':{'type':'array','items':relation,'maxItems':128},
         'action_id':text,'base_revision':integer},['producer','action_id','base_revision'])
     add('authoring.read',{'session_id':text,'geometry':{'type':'object','properties':{
@@ -24,6 +31,7 @@ def schemas():
         'face_indices':{'type':'array','items':integer},'offset':integer,
         'limit':{'type':'integer','minimum':1,'maximum':4096},'include_faces':boolean},
         'required':['entity_id']}},['session_id'])
+    add('authoring.inspect',{'session_id':text},['session_id'])
     add('authoring.edit',{**authoring_basis,'patches':objects,'geometry_edits':{'type':'array','items':{
         'type':'object','properties':{'entity_id':text,'part_id':text,
             'vertex_indices':{'type':'array','items':integer,'minItems':1},
@@ -46,6 +54,8 @@ def schemas():
         'decision':{'enum':['advance','revise']},'reviewer':text,'notes':text},
         authoring_required+['observation_ids','decision','reviewer','notes'])
     add('authoring.advance',authoring_basis,authoring_required)
+    add('authoring.pause',{**authoring_basis,'reason':text},authoring_required)
+    add('authoring.continue',authoring_basis,authoring_required)
     add('authoring.read_image',{'session_id':text,'expected_checkpoint':text,'observation_id':text,
         'offset':integer,'max_bytes':{'type':'integer','minimum':1,'maximum':12000}},
         ['session_id','expected_checkpoint','observation_id'])
@@ -117,7 +127,7 @@ def schemas():
         'expected_event_hash':{'type':'string','pattern':'^[a-f0-9]{64}$'}},['loop_id','failure_ids','cause_gate_ids'])
     add('production.export_candidate',{'kind':{'enum':['glb','project']},'require_material_fidelity':boolean,
         'export_mode':{'enum':['source','animated','static_snapshot']},'time':num})
-    add('production.inspect_project',{'entity_id':text,'profile':{'enum':['portrait','reference']}})
+    add('production.inspect_project',{'entity_id':text,'profile':{'enum':['portrait','reference','procedural']}})
     for name in ('production.inspect_export','production.inspect_portable'):
         add(name,{'path':text,'receipt_path':text,'require_material_fidelity':boolean},['path'])
     add('production.inspect_views',{'minimum_views':{'type':'integer','minimum':1}})
@@ -145,10 +155,16 @@ def schemas():
     add('task.continuation_status',{'run_id':text},['run_id'])
     add('proof.assess',{'task_id':text,'occurrence_id':text})
     add('proof.revoke',{'occurrence_id':text,'reason':text},['occurrence_id','reason'])
-    add('diagnosis.create',{'context':obj,'observations':objects},['observations'])
+    diagnosis_authoring={'type':'object','properties':{key:authoring_basis[key] for key in
+        ('session_id','base_revision','expected_checkpoint')},
+        'required':['session_id','base_revision','expected_checkpoint'],'additionalProperties':False}
+    diagnosis_repair_authoring={'type':'object','properties':authoring_basis,
+        'required':authoring_required,'additionalProperties':False}
+    add('diagnosis.create',{'context':obj,'observations':objects,'render':obj,'authoring':diagnosis_authoring},['observations'])
     add('diagnosis.plan',{'diagnosis_id':text,'interventions':objects,'max_cost':num},['diagnosis_id','interventions'])
     add('diagnosis.execute',{'diagnosis_id':text,'plan_id':text},['diagnosis_id','plan_id'])
-    add('diagnosis.repair',{'diagnosis_id':text,'trial_id':text,'apply':boolean},['diagnosis_id','trial_id'])
+    add('diagnosis.probe',{'diagnosis_id':text,'patch':obj},['diagnosis_id','patch'])
+    add('diagnosis.repair',{'diagnosis_id':text,'trial_id':text,'apply':boolean,'authoring':diagnosis_repair_authoring},['diagnosis_id','trial_id'])
     add('factory.build',{'spec':obj,'code':text,'qualification_cases':objects,'expected_hash':text,'timeout':positive},['spec','code','qualification_cases'])
     add('factory.invoke',{'provider_id':text,'input':{}},['provider_id','input'])
     add('factory.synthesize',{'spec':obj,'training_cases':objects,'validation_commitment':{'type':'string','pattern':'^[0-9a-f]{64}$'}},['spec','training_cases','validation_commitment'])
@@ -176,8 +192,8 @@ def schemas():
     add('reconstruction.visual_hull',{'views':objects,'bounds':array,'resolution':{},'entity_id':text},['views','bounds'])
     for name in ('reconstruction.from_images','reconstruction.portrait'):
         add(name,{'images':array,'entity_id':text,'provider':{'enum':['auto','object','portrait']},'criteria':obj,'scale':positive,'assumed_face_height_m':positive,'working_image_size':integer,'envelope_fit_iterations':integer,'envelope_rigidity':positive,'detail_options':obj,'replace':boolean},['images'])
-    add('authoring.produce',{**result['reconstruction.from_images'][0],'authoring':obj},
-        result['reconstruction.from_images'][1])
+    add('authoring.produce',{**result['reconstruction.from_images'][0],
+        'producer':{'enum':['portrait','procedural']},'producer_args':obj,'authoring':obj})
     add('reconstruction.from_video',{'video':text,'entity_id':text,'frame_indices':array,'frame_count':integer,'provider':text,'criteria':obj},['video'])
     geometry={'entity_id':text,'vertices':points,'faces':array,'normals':points,'uv':array,'expected_revision':integer}
     for operation,fields in {'simplify':{'target_triangles':integer,'max_error_m':num,'preserve_boundary':boolean,'preserve_seams':boolean,'preserve_normals':boolean,'max_pairs':integer,'face_groups':array},'repair':{'weld_tolerance_m':num,'fill_holes':boolean,'remove_duplicates':boolean,'remove_degenerate':boolean,'orient':boolean,'cap_tolerance_m':positive},'uv':{'padding':num},'intersections':{'max_pairs':integer,'tolerance_m':positive},'field':{'fields':obj,'scale':num,'seed':integer,'chart':{'enum':['xy','xz','yz','uv']},'size_m':array,'origin':array},'refine':{'samples_per_wavelength':positive,'max_resolution':integer}}.items():add('geometry.'+operation,{**geometry,**fields})

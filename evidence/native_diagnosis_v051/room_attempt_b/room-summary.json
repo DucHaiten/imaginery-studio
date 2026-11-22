@@ -1,0 +1,100 @@
+{
+  "schema": "imaginery.retained-room-diagnosis-qualification.v051",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "status": "measured_repair_and_consumers_verified",
+  "implementation_hash": "1abfaa27e103770bdd5944cdb55557b1d76b9bfa0b37e5b7705d94bfe3314146",
+  "script_sha256": "fb9d460d85a1625351dbcf655e0834dd7787d8ac389157da8d8b7c491d5e459a",
+  "starting_revision": 9,
+  "current_revision": 10,
+  "checkpoint_id": "1cae813077ae41d6b2fd8496ecdeadd9",
+  "checks": {
+    "source_unchanged_by_private_trials": true,
+    "mesh_bytes_unchanged": true,
+    "original_image_failure_present": true,
+    "wrong_material_does_not_pass": true,
+    "wrong_geometry_does_not_pass": true,
+    "lighting_trial_passes": true,
+    "vertices_bitwise_equal": true,
+    "faces_bitwise_equal": true,
+    "uv_bitwise_equal": true,
+    "original_relations_pass": true,
+    "both_relation_measurements_reused": true,
+    "no_geometry_relation_recomputed": true,
+    "complete_diagnostic_contract_passed": true,
+    "wood_current_consumer_pass": true,
+    "wall_current_consumer_pass": true,
+    "cloth_current_consumer_pass": true,
+    "render_did_not_change_source": true,
+    "mesh_bytes_unchanged_after_reopen": true,
+    "independent_glb_preserves_table": true,
+    "export_finite_positions": true,
+    "export_positions_match_within_2_um": true,
+    "export_faces_bitwise_equal": true,
+    "export_raw_uv_bitwise_equal": true,
+    "export_independent_scene_not_empty": true,
+    "export_independent_scene_finite": true
+  },
+  "baseline_values": {
+    "wood": 0.4971839796411304,
+    "wall": 1.1033024439656314,
+    "cloth": 0.7597444495149108
+  },
+  "selected_trial": "lighting",
+  "applied_patch": {
+    "target": "light:qualification-key",
+    "field": "intensity",
+    "value": 24
+  },
+  "current_consumer_values": {
+    "wood": 0.23163735841972044,
+    "wall": 0.5297327755629015,
+    "cloth": 0.36008493324091717
+  },
+  "glb_max_world_error_m": 3.99840113470517e-08,
+  "original_40_mm_tabletop_mesh_preserved": true,
+  "spatial_measurements_reused": 2,
+  "spatial_measurements_recomputed": 0,
+  "separate_interpreter_reopen": true,
+  "active_old_session_relocated": false,
+  "unique_cause_claimed": false,
+  "full_P1_complete": false,
+  "product_accepted": false,
+  "evidence": {
+    "qualification-contract.json": {
+      "path": "qualification-contract.json",
+      "sha256": "a97d0432eb6e7ebf372ef2858d2fff1bdc680101f719aa390d4b58ad63e99131"
+    },
+    "diagnosis-request.json": {
+      "path": "diagnosis-request.json",
+      "sha256": "9ea126e7bbfa45dc31a9162638373304f93d867cb098b60896add85f07aa3d23"
+    },
+    "diagnosis.json": {
+      "path": "diagnosis.json",
+      "sha256": "b469e426436b208b243e416119b4b5c48fabe42f675a3aa1803835e4a92747ff"
+    },
+    "probe-summary.json": {
+      "path": "probe-summary.json",
+      "sha256": "8c9c8f15b13dace11d5c733b46ccf547a8d51188faf445273e5e79a311bc312b"
+    },
+    "host-probe-review.json": {
+      "path": "host-probe-review.json",
+      "sha256": "5f4663e3c0dfa9c25e9c117ac4c97f6ede801ffe5d66fb8bdcd7c2e603576266"
+    },
+    "repair-summary.json": {
+      "path": "repair-summary.json",
+      "sha256": "d3736ad88e65ba97296fd2cb043d66c51c2af374c7ee781b6c9eb1854b3873d7"
+    },
+    "consumer-summary.json": {
+      "path": "consumer-summary.json",
+      "sha256": "051de1443031337b976651b5044f4428066f7d46418de0338cf2fed4df6a02aa"
+    },
+    "host-consumer-review.json": {
+      "path": "host-consumer-review.json",
+      "sha256": "96eea13fa0ba6143dd3b08dbb768790f045ddb3c50e5b94c159fcfa1a71855d2"
+    },
+    "independent-export-consumer.json": {
+      "path": "independent-export-consumer.json",
+      "sha256": "27b60dc1cc7304af84ab6366b80dba2621a8a2d9ec74119859a12c172df97eb0"
+    }
+  }
+}

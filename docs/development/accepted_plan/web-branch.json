@@ -1,0 +1,220 @@
+{
+  "id": "BR-WEB",
+  "title": "Nhánh web/UI thực cho PA-SIX",
+  "status": "Bổ sung thiết kế cần triển khai và kiểm chứng; không phải mô tả khả năng đã hoàn thành.",
+  "purpose": "Giữ năng lực đọc, dựng, sửa và vận hành HTML/CSS/JavaScript của site-prompt trong cùng Studio, đồng thời dùng chung dự án, revision, vùng chọn, job và bằng chứng.",
+  "workpackages": [
+    "WP01",
+    "WP02",
+    "WP03",
+    "WP11",
+    "WP13",
+    "WP14",
+    "WP16"
+  ],
+  "acceptance_cases": [
+    "AC05",
+    "AC06"
+  ],
+  "source_basis": [
+    "PA-SIX trong Imaginery_Thiet_Ke_v1.2_R2.html, mục PA-SIX, dòng 178; file_00000000382c82068fb856724a6c1ae4.",
+    "site-prompt commit 43714a3c0aef06e28b3edbf52ebf491e5e945a49: inpage.mjs đọc DOM/CSS; place.mjs gắn vùng chọn với nguồn khi có dữ liệu phát triển; compare.mjs so sánh theo vùng; motion.mjs ghi chuyển động."
+  ],
+  "ownership": {
+    "source": "Một loại tài nguyên nguồn web trong project chung, chứa entry page/route, HTML/CSS/JavaScript hoặc component, asset, dependency lock và cấu hình build/run. Tên kiểu dữ liệu cụ thể được chốt sau khi đối chiếu schema hiện có.",
+    "revision": "Mỗi patch thuộc cùng cơ chế transaction, source revision, undo/redo và dependency của WP01/WP02. DOM đang hiển thị là kết quả của bản build; sửa DOM tạm thời không được coi là đã lưu thay đổi nguồn.",
+    "representation": "DOM và cây component giữ danh tính của giao diện web. Scene IR và mesh giữ danh tính của nội dung 3D. Hai nhánh có thể nằm trong cùng project và liên kết khi có adapter thực, nhưng không gán node DOM thành mesh.",
+    "observation": "Mỗi vùng quan sát lưu project/source/build revision, URL/route, viewport, DPR, zoom, scroll, trạng thái tương tác, thời điểm capture và node/component reference. Node handle sống trong một phiên browser phải được giải lại sau navigation hoặc rebuild.",
+    "source_mapping": "Ưu tiên source map và thông tin component do môi trường phát triển cung cấp. Khi chỉ có trang đã build, lưu rõ đây là DOM/CSS đo được và ánh xạ suy đoán; không tuyên bố đã thu được source gốc."
+  },
+  "flow": [
+    {
+      "id": "WEB01",
+      "title": "Nhận tham chiếu và dự án đích",
+      "owner": "WP03",
+      "inputs": [
+        "URL/trang tham chiếu hoặc source được cung cấp.",
+        "Dự án web đang có hoặc yêu cầu tạo mới; thành phần và hành vi cần giữ."
+      ],
+      "action": [
+        "Đọc DOM, computed style, kích thước, layout, fonts, asset, breakpoint và trạng thái được yêu cầu trong browser thật.",
+        "Ghi các trạng thái tương tác và chuyển động cùng phạm vi quan sát.",
+        "Lập hợp đồng tham chiếu về nội dung, hình ảnh, responsive và chức năng."
+      ],
+      "outputs": [
+        "Reference record cùng ảnh và số đo.",
+        "Danh sách hành vi phải có.",
+        "Source mapping với mức xác nhận cho từng liên kết."
+      ],
+      "next": [
+        "WEB02"
+      ]
+    },
+    {
+      "id": "WEB02",
+      "title": "Chọn vùng và sửa nguồn có revision",
+      "owner": "WP11",
+      "inputs": [
+        "Reference record.",
+        "Project source và revision hiện hành.",
+        "Node/component hoặc vùng được người dùng chọn."
+      ],
+      "action": [
+        "Đăng ký các thao tác đọc, chọn, lập patch, áp dụng patch, chạy, tương tác và so sánh vào bộ công cụ hiện có; tên API chỉ là đề xuất đến khi chốt schema.",
+        "Planner chọn thao tác web theo kiểu đầu vào/đầu ra; patch tác động file/component nguồn trong transaction chung.",
+        "Xác định các route, component, asset và trạng thái chịu ảnh hưởng; giữ phần không liên quan."
+      ],
+      "outputs": [
+        "Source patch và revision mới.",
+        "Dependency/invalidation record.",
+        "Kế hoạch run và phép kiểm tương ứng."
+      ],
+      "next": [
+        "WEB03"
+      ]
+    },
+    {
+      "id": "WEB03",
+      "title": "Build và dùng browser làm consumer thật",
+      "owner": "WP13",
+      "inputs": [
+        "Source revision mới.",
+        "Cấu hình runtime/build đã khóa.",
+        "Kịch bản thao tác và viewport kiểm."
+      ],
+      "action": [
+        "Build hoặc chạy đúng source revision trong môi trường web được hỗ trợ, rồi mở bằng browser consumer thật.",
+        "Thực hiện click, keyboard, nhập liệu, cuộn, điều hướng hoặc hành vi đã có trong hợp đồng.",
+        "Chụp kết quả và thu trạng thái DOM sau thao tác; ghi build revision để không dùng nhầm tab cũ.",
+        "Nếu có chuyển động, ghi clock của run, thời điểm sự kiện và frame; chỉ công bố seek/phát lại chính xác trong phạm vi đã thực sự kiểm."
+      ],
+      "outputs": [
+        "Artifact web hoạt động.",
+        "Run receipt, interaction trace và DOM observations.",
+        "Ảnh và số đo trước/sau theo đúng vùng."
+      ],
+      "next": [
+        "WEB04"
+      ]
+    },
+    {
+      "id": "WEB04",
+      "title": "Đối chiếu, sửa và ghép vào dự án cũ",
+      "owner": "WP13",
+      "inputs": [
+        "Kết quả WEB03.",
+        "Reference contract.",
+        "Luồng cũ chịu ảnh hưởng trong dự án đích."
+      ],
+      "action": [
+        "Đối chiếu hình ảnh theo vùng cùng viewport và trạng thái; kiểm chức năng độc lập với điểm giống ảnh.",
+        "Khi lấy component từ nguồn khác, ghép vào vị trí và framework của dự án đích, nối event/state thật và dùng token đã chọn.",
+        "Kiểm lại luồng cũ liên quan, responsive và khả năng dùng bàn phím.",
+        "Dùng quan sát để chọn patch tiếp theo qua WEB02; giữ lịch sử thay vì tạo một demo tách rời."
+      ],
+      "outputs": [
+        "Component/trang đã tích hợp.",
+        "Kết quả AC05/AC06 cùng kiểm hồi quy.",
+        "Bằng chứng source và output thống nhất."
+      ],
+      "next": [
+        "WEB05"
+      ]
+    },
+    {
+      "id": "WEB05",
+      "title": "Lưu, xuất và mở độc lập",
+      "owner": "WP14",
+      "inputs": [
+        "Project web đã qua phép kiểm.",
+        "Hợp đồng xuất: HTML độc lập hoặc source/bundle cùng asset và dependency cần thiết."
+      ],
+      "action": [
+        "Đóng gói đúng loại đầu ra đã yêu cầu, giữ nguồn chỉnh sửa được.",
+        "Mở bằng phiên browser hoặc tiến trình mới, chạy lại các hành vi bắt buộc.",
+        "Đối chiếu manifest và ảnh/trạng thái với bản đã duyệt; kiểm đường dẫn asset sau di chuyển gói.",
+        "Lưu kết quả vào cùng evidence ledger của Studio."
+      ],
+      "outputs": [
+        "Gói web hoặc source có thể tiếp tục chỉnh.",
+        "Bằng chứng mở lại và dùng thật.",
+        "Dependency manifest và trạng thái nghiệm thu."
+      ],
+      "next": []
+    }
+  ],
+  "integration": [
+    {
+      "wp": "WP03",
+      "join": "Thêm loại reference web/DOM vào hợp đồng tham chiếu chung; số đo, hành vi và breakpoint là dữ liệu quan sát, có nguồn gốc và mức chắc chắn."
+    },
+    {
+      "wp": "WP11",
+      "join": "Bộ chọn công cụ nhận kiểu web-source/web-observation/web-run. Tái sử dụng registry, kiểm đầu vào/đầu ra và chi phí; không tạo planner thứ hai."
+    },
+    {
+      "wp": "WP13",
+      "join": "Nhánh authoring và runtime web có browser consumer thật, DOM/component selection, interaction/state và kiểm luồng cũ. Các quan sát dùng chung project/revision/evidence với nhánh native."
+    },
+    {
+      "wp": "WP14",
+      "join": "Xuất source hoặc bundle HTML/CSS/JavaScript và asset; mở lại độc lập, kiểm hành vi và giữ khả năng chỉnh nguồn. Một PNG của trang không đáp ứng hợp đồng này."
+    },
+    {
+      "wp": "WP01/WP02",
+      "join": "Dùng cùng source ownership, undo/redo, dependency invalidation, bản ghi vùng chọn và lưu/mở lại. Rebuild một component làm mất hiệu lực đúng các view/route phụ thuộc."
+    }
+  ],
+  "canvas_and_webgl": [
+    "Canvas/WebGL/video trong trang có thể được ghi như một vùng ảnh hoặc media cùng kích thước và thời gian. Quan sát này không tự chứa mesh, rig hoặc cấu trúc nội bộ.",
+    "Nếu vùng WebGL do chính Studio tạo và có adapter quan sát đối tượng, lưu liên kết riêng từ node canvas tới scene revision, camera/time và object ID của adapter.",
+    "Khi không có adapter đó, chỉ báo các dữ liệu thực sự đọc được từ DOM và ảnh; không giả liên kết vùng ảnh với hình học."
+  ],
+  "gates": [
+    {
+      "id": "WEB-G1",
+      "case": "AC05",
+      "criteria": [
+        "Trang HTML/CSS/JavaScript thực sự chạy, có source chỉnh được và các hành vi đã yêu cầu.",
+        "Đối chiếu ở desktop và điện thoại theo viewport/breakpoint đã đăng ký; kiểm ảnh và thao tác là hai nhóm kết quả riêng.",
+        "Ảnh, DOM state và interaction trace thuộc đúng source/build revision.",
+        "Mở ở phiên mới vẫn chạy được và asset không phụ thuộc đường dẫn máy cũ."
+      ],
+      "evidence": [
+        "Source/bundle, dependency manifest, ảnh so sánh theo vùng, DOM snapshot, interaction trace và video mở lại."
+      ]
+    },
+    {
+      "id": "WEB-G2",
+      "case": "AC06",
+      "criteria": [
+        "Component được chèn vào project đích đang có, dùng đúng vị trí, phong cách, event và state đã yêu cầu.",
+        "Chọn trên giao diện dẫn về component/file nguồn đúng hoặc ghi rõ phần chưa xác nhận; không sửa một bản demo riêng.",
+        "Các luồng cũ chịu ảnh hưởng vẫn chạy; phần không liên quan giữ dữ liệu nguồn.",
+        "Sửa, reload, lưu/mở lại và xuất giữ cùng kết quả tích hợp."
+      ],
+      "evidence": [
+        "Project trước/sau, source diff, mapping vùng chọn, trace luồng mới/cũ, ảnh responsive và kết quả mở lại."
+      ]
+    },
+    {
+      "id": "WEB-G3",
+      "case": "AC05/AC06",
+      "criteria": [
+        "Có provider/adapter và consumer thực chạy qua giao diện Studio được công bố; gọi helper riêng ngoài tuyến sản phẩm không đủ nghiệm thu.",
+        "Trường hợp chỉ có ảnh chụp, thiếu source mapping hoặc thiếu khả năng thao tác được ghi đúng phạm vi; không chuyển thành đạt chức năng.",
+        "Đạt nhánh web không tự chứng minh nhánh 3D, và đạt native viewport không thay bằng chứng web/UI."
+      ],
+      "evidence": [
+        "Tool contract, trace gọi qua tuyến sản phẩm, trạng thái capability và bản ghi các phần chưa được xác nhận."
+      ]
+    }
+  ],
+  "source_urls": [
+    "https://github.com/johntony1/site-prompt/blob/43714a3c0aef06e28b3edbf52ebf491e5e945a49/plugin/server/inpage.mjs",
+    "https://github.com/johntony1/site-prompt/blob/43714a3c0aef06e28b3edbf52ebf491e5e945a49/plugin/server/place.mjs",
+    "https://github.com/johntony1/site-prompt/blob/43714a3c0aef06e28b3edbf52ebf491e5e945a49/plugin/server/compare.mjs",
+    "https://github.com/johntony1/site-prompt/blob/43714a3c0aef06e28b3edbf52ebf491e5e945a49/plugin/server/motion.mjs"
+  ]
+}
+

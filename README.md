@@ -4,6 +4,8 @@ Studio 3D chỉnh sửa được với bộ chạy Windows x64 và Linux x86_64,
 
 [Tải bản đóng gói](https://github.com/DucHaiten/imaginery-studio/releases) · [Windows](docs/WINDOWS.md) · [Cập nhật Linux](docs/LINUX_GPU_UPDATE.md) · [Thiết bị render](docs/NATIVE_RENDER_BACKENDS.md) · [Ảnh và video thử nghiệm](docs/GALLERY.md) · [Hướng dẫn sử dụng](docs/RUNNING.md)
 
+[Mục tiêu dài hạn](docs/development/MASTER_GOAL.md) và [chỉ mục triển khai hiện tại](docs/development/execution_index.json) giữ kế hoạch, bằng chứng và phần việc còn mở.
+
 ## Nhánh đang phát triển: v0.5.1
 
 Studio đang phát triển theo hướng để AI nhìn, suy nghĩ, sửa và dựng tiếp trên cùng một cảnh đang hình thành. Trạng thái trung gian phải chỉnh được và các bước sau phải nhận chính dữ liệu đã sửa. [Định hướng phát triển](docs/DEVELOPMENT_DIRECTION.md).
@@ -11,6 +13,10 @@ Studio đang phát triển theo hướng để AI nhìn, suy nghĩ, sửa và d�
 Vòng authoring mới mở các chặng dựng chân dung thành checkpoint: khớp hình, dựng bề mặt, xử lý tiếp xúc, chi tiết và ngoại hình. Host đọc hình học, nhận ảnh native, sửa cục bộ và quyết định tiếp tục ngay giữa quá trình dựng. Tác vụ mặc định nối vào cùng phiên này, giữ chỉnh sửa qua các chặng và khi mở lại bằng tiến trình mới. [Cơ chế và phạm vi đã triển khai](docs/upgrade_v051/continuous_authoring.md).
 
 Phần chỉnh hình đã nối thêm authoring.step: sửa cục bộ bằng brush, đo khoảng cách và giao cắt giữa các bộ phận đã khai báo, rồi trả ảnh native của chính lần sửa đó. Phiên giữ nguyên thao tác khi thử lại sau gián đoạn; dời đối tượng cha không được âm thầm làm dịch chuyển đối tượng con ngoài phạm vi sửa. Bản kiểm mới có 242 ca đạt trên Linux CPU, cùng cảnh ghế được chỉnh, render, mở lại và đối chiếu GLB độc lập. [Mã, bằng chứng và giới hạn đã kiểm](docs/upgrade_v051/spatial_authoring.md).
+
+Đợt P1 của mục tiêu IS-MASTER-2026-11-22-R1 nối producer procedural vào cùng phiên, với recipe room và biến thể desk qua ba chunk blockout, structure và detail. Chunk sau đọc geometry đã sửa; các reads và dependency đã khai báo quyết định phần cần chạy lại. Service có pause, continue, inspect, kiểm khoảng mở cửa bằng swept clearance và khoảng hở giữa rèm với bệ cửa sổ; task profile procedural giữ các gate sản phẩm cuối. Bộ kiểm cuối có 302 ca đạt; native lần B đã giữ sửa tay qua các chặng, mở lại tiến trình, xuất GLB và render gói portable ở vị trí mới. Cửa và tường cũng được kiểm bằng capsule từ bản sao portable. Đây là mốc cơ chế đã đo; toàn bộ P1 và chất lượng thành phẩm chưa được nghiệm thu. [Cơ chế room và trạng thái bằng chứng](docs/upgrade_v051/procedural_room_authoring.md).
+
+Phần chẩn đoán P1 đã nối phép thử riêng cho hình học, vật liệu và ánh sáng với renderer thật. diagnosis.probe trả ảnh gốc và số đo của cảnh thử; diagnosis.repair kiểm lại toàn bộ vùng đã khai trước khi sửa qua phiên authoring. Host của task gọi được cùng các thao tác này; vòng verification giữ nguyên các check gốc và mở lại khi bằng chứng bị thay đổi. Camera, thời gian, trạng thái bật/tắt animation và điều kiện lấy mẫu được ghim theo ảnh quan sát. [Cách hoạt động, bằng chứng và phạm vi hiện tại](docs/upgrade_v051/native_diagnosis.md).
 
 v0.5.1 đưa vòng làm, kiểm, sửa vào command service và TaskDriver. Hợp đồng giữ yêu cầu gốc, tiêu chí từng cửa và kiểm cuối; mỗi cửa cần hai lượt kiểm riêng còn hiệu lực. Kiểm cuối thất bại sẽ đọc lại lịch sử, mở lại nguyên nhân sớm và các bước thực sự dùng đầu ra của nó. CPS giữ bản ghi kiểm/sửa; NCL giữ các sự kiện vận hành đã nhận. Lịch sử, kết quả lớn và hợp đồng đều đọc lại được theo trang có định danh, để host tiếp tục sửa cùng công việc.
 

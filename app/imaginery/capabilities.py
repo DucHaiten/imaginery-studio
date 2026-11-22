@@ -31,7 +31,7 @@ class VerificationIncomplete(RuntimeError):
 
 def builtin_specs():
     groups={
-      'authoring':('authoring_session','interactive-authoring',['create','read','edit','observe','read_image','review','advance']),
+      'authoring':('authoring_session','interactive-authoring',['create','read','inspect','edit','step','observe','read_image','review','advance','pause','continue']),
       'verification':('verification_loop','verified-production',['create','run','status','repair','history','result','read','cancel','context']),
       'production':('production_check','production',['export_candidate','inspect_project','inspect_export','inspect_portable','inspect_views','review_request','record_review','inspect_review']),
       'reference':('reference','reference', ['configure','calibrate','fit','evaluate','segment','match']),
@@ -50,7 +50,7 @@ def builtin_specs():
       'gpu':('gpu_deform','gpu-deformation',['deform','devices']),
       'capability':('capability_planner','typed-planning',['plan','revalidate']),
       'task':('capability_planner','goal-discovery',['discover','assess_goal']),
-      'diagnosis':('diagnosis','causal-diagnosis',['create','plan','execute','repair']),
+      'diagnosis':('diagnosis','causal-diagnosis',['create','plan','execute','probe','repair']),
       'proof':('proof_closure','proof-closure',['assess','revoke']),
       'space':('space_tools','space',['generate','from_floorplan','edit','validate']),
       'session':('session_modes','view-play',['mode','input','state','snapshot']),
@@ -78,11 +78,12 @@ def builtin_specs():
         **{name:'production_review' for name in ('production.review_request','production.record_review','production.inspect_review')},
         **{name:'audio_analysis' for name in ('media.features','media.transcribe','media.forced_align')},
         'production.export_candidate':'extension_routes',
+        'authoring.step':'authoring_step',
     }
     # These adapters carry counts, byte handles or mixed control data. Their
     # registry lookup contract must not inherit metre coordinates by prefix.
     route_dimensions={
-        **{('authoring.'+name):('mixed','Z_UP') for name in ('create','read','edit','step','observe','review','advance','produce','resume')},
+        **{('authoring.'+name):('mixed','Z_UP') for name in ('create','read','inspect','edit','step','observe','review','advance','pause','continue','produce','resume')},
         'authoring.read_image':('mixed','none'),
         'gpu.queue':('1','none'),
         'gpu.preview':('mixed','Z_UP'),
@@ -369,6 +370,14 @@ class TaskDriver:
                 production_contract=reference_contract(self.store,intent,producer,record_process=capture,visual_requirements=visual)
                 publish_production=True
                 steps=[{'id':'verify','operation':'verification.run','args':{},'depends_on':[],'reads':[]}]
+            elif profile=='procedural':
+                producer={'producer':'procedural','producer_args':copy.deepcopy(request.get('args',{}))}
+                from .production_plan import procedural_contract
+                capture=request.get('goal',{}).get('record_process',self.store.source.get('workflow',{}).get('goal',{}).get('record_process',False))
+                visual=request.get('goal',{}).get('visual_requirements',self.store.source.get('workflow',{}).get('goal',{}).get('visual_requirements',[]))
+                production_contract=procedural_contract(self.store,intent,producer,record_process=capture,visual_requirements=visual)
+                publish_production=True
+                steps=[{'id':'verify','operation':'verification.run','args':{},'depends_on':[],'reads':[]}]
             elif request.get('operation'):steps=[{'id':'produce','operation':request['operation'],'args':request.get('args',{}),'depends_on':[]}]
             else:raise ValueError('Host must provide executable steps for this goal; required work is not inferred from available inventory')
         validate_plan(steps)
@@ -412,6 +421,7 @@ class TaskDriver:
             goal['verify_exported_artifacts']=True
             goal.setdefault('observation_settings',{'width':960,'height':960,'spp':16,'batch_spp':8,'denoise':True})
         if request.get('profile')=='reference' or request.get('images'):goal['profile']='reference_asset'
+        elif request.get('profile')=='procedural':goal['profile']='procedural_asset'
         contract={'goal':goal}
         if request.get('criteria') is not None:contract['criteria']=copy.deepcopy(request['criteria'])
         from .workflow import _owned_operation_lineage
@@ -421,7 +431,7 @@ class TaskDriver:
             owned=self.service.call('verification.create',production_contract)
             steps[0]['args']={'loop_id':owned['loop_id'],'max_steps':128}
             if publish_production:
-                asset_name=re.sub(r'[^a-zA-Z0-9_.-]','_',producer['entity_id']).strip('.') or 'reference_asset'
+                asset_name=re.sub(r'[^a-zA-Z0-9_.-]','_',producer.get('entity_id',producer.get('producer_args',{}).get('prefix','procedural_asset'))).strip('.') or 'asset'
                 for identity,kind,suffix,previous in [('model','glb','.glb','verify'),
                                                       ('portable','project','.imaginery.zip','publish_model')]:
                     steps.append({'id':'publish_'+identity,'operation':'workflow.publish',

@@ -30,8 +30,9 @@ VERIFICATION_QUERIES={'verification.status','verification.history','verification
                       'production.review_request','production.inspect_review',
                       'production.review_context','production.review_image'}
 VERIFICATION_ACTIONS=VERIFICATION_QUERIES|{'verification.repair','verification.repair_from_diagnosis','production.record_review'}
-AUTHORING_QUERIES={'authoring.read','authoring.read_image'}
-AUTHORING_ACTIONS=AUTHORING_QUERIES|{'authoring.edit','authoring.step','authoring.observe','authoring.review','authoring.advance'}
+AUTHORING_QUERIES={'authoring.read','authoring.read_image','authoring.inspect'}
+AUTHORING_ACTIONS=AUTHORING_QUERIES|{'authoring.edit','authoring.step','authoring.observe','authoring.review','authoring.advance','authoring.pause','authoring.continue'}
+DIAGNOSIS_ACTIONS={'diagnosis.create','diagnosis.plan','diagnosis.execute','diagnosis.probe','diagnosis.repair'}
 
 
 def _integer(value,name,minimum=0,maximum=1000000):
@@ -93,6 +94,28 @@ class TaskContinuation:
         finally:db.close()
 
     def _task_path(self,task_id):return self.store.project_dir/'history'/'tasks'/(_identity(task_id)+'.json')
+
+    def _diagnosis_ids(self,task_id):
+        """Retained evidence ownership, not a second task or verification state."""
+        path=self.folder/('diagnoses-'+_identity(task_id)+'.json')
+        if not path.is_file():return []
+        record=json.loads(path.read_text())
+        if record.get('task_id')!=task_id or record.get('project_id')!=self.store.source['id']:
+            raise ValueError('Diagnosis evidence belongs to another continuation task or project')
+        identities=record.get('diagnosis_ids')
+        if (not isinstance(identities,list) or not all(isinstance(value,str) for value in identities)
+                or len(identities)!=len(set(identities))):
+            raise ValueError('Invalid task diagnosis evidence index')
+        return [_identity(value) for value in identities]
+
+    def _retain_diagnosis(self,task_id,identity):
+        identity=_identity(identity)
+        path=self.folder/('diagnoses-'+_identity(task_id)+'.json')
+        with exclusive_file_lock(path.with_suffix('.lock')):
+            identities=self._diagnosis_ids(task_id)
+            if identity not in identities:identities.append(identity)
+            atomic_json(path,{'schema':'imaginery.task-diagnoses.v051','task_id':task_id,
+                'project_id':self.store.source['id'],'diagnosis_ids':identities})
 
     def _append_event(self,task_id,kind,payload,*,state_hash=None):
         with self._db() as db:
@@ -158,6 +181,8 @@ class TaskContinuation:
                  'required_remaining_steps':[step['id'] for step in steps if step.get('required',True) and task['items'][step['id']]['status']!='completed']}
         if verification is not None:capture['verification']=verification
         if authoring is not None:capture['authoring']=authoring
+        diagnosis_ids=self._diagnosis_ids(task_id)
+        if diagnosis_ids:capture['owned_diagnosis_ids']=diagnosis_ids
         identity=digest(capture);path=self.views/(identity+'.json')
         if path.is_file():
             if json.loads(path.read_text())!=capture:raise ValueError('Owned immutable continuation capture bytes changed')
@@ -364,7 +389,7 @@ class TaskContinuation:
             return operation,{'task_id':task_id,
                 'max_steps':_integer(arguments.get('max_steps',1),'task step budget',1,32),
                 'workers':_integer(arguments.get('workers',1),'task worker count',1,8)}
-        if not capture.get('verification') or operation not in VERIFICATION_ACTIONS|AUTHORING_ACTIONS:
+        if not capture.get('verification') or operation not in VERIFICATION_ACTIONS|AUTHORING_ACTIONS|DIAGNOSIS_ACTIONS:
             raise ValueError('Configured continuation adapter cannot invoke an ungranted operation')
         binding=capture['task']['verification_loop']
         if operation in AUTHORING_ACTIONS:
@@ -373,6 +398,31 @@ class TaskContinuation:
             if not session_id or arguments.get('session_id',session_id)!=session_id:
                 raise ValueError('Continuation cannot edit or review a foreign authoring session')
             arguments['session_id']=session_id
+        if operation in DIAGNOSIS_ACTIONS or operation=='verification.repair_from_diagnosis':
+            if operation!='diagnosis.create' and arguments.get('diagnosis_id') not in self._diagnosis_ids(task_id):
+                raise ValueError('Continuation cannot act on a foreign diagnosis')
+            owned=capture.get('authoring') or {}
+            supplied=arguments.get('authoring')
+            applies=operation=='diagnosis.repair' and arguments.get('apply',False)
+            if supplied is not None and operation not in {'diagnosis.create','diagnosis.repair'}:
+                raise ValueError('Only diagnosis creation or repair accepts an authoring binding')
+            if supplied is not None and not isinstance(supplied,dict):
+                raise ValueError('Diagnosis authoring binding must be an object')
+            if applies and not owned.get('session_id'):
+                raise ValueError('Continuation diagnosis application requires its owned authoring session; use verification.repair_from_diagnosis for causal work')
+            if supplied is not None and not owned.get('session_id'):
+                raise ValueError('Continuation cannot bind a foreign authoring session')
+            if (operation=='diagnosis.create' and owned.get('session_id')) or applies or supplied is not None:
+                expected={'session_id':owned['session_id'],'base_revision':owned['base_revision'],
+                          'expected_checkpoint':owned['checkpoint_id']}
+                supplied=copy.deepcopy(supplied or {})
+                if any(key in supplied and supplied[key]!=value for key,value in expected.items()):
+                    raise ValueError('Diagnosis authoring binding differs from the current owned checkpoint')
+                supplied.update(expected)
+                if applies:
+                    supplied.setdefault('action_id','diagnosis-'+digest({'diagnosis_id':arguments['diagnosis_id'],
+                        'trial_id':arguments.get('trial_id'),'checkpoint':owned['checkpoint_id']}))
+                arguments['authoring']=supplied
         if operation.startswith('verification.'):
             if arguments.get('loop_id',binding['loop_id'])!=binding['loop_id']:
                 raise ValueError('Continuation cannot act on a foreign verification loop')
@@ -389,6 +439,8 @@ class TaskContinuation:
         from .control_wiring import owned_continuation_dispatch
         with owned_continuation_dispatch():
             result=self.service.call(operation,arguments)
+        if operation=='diagnosis.create':
+            self._retain_diagnosis(task_id,result['id'])
         if operation in {'verification.repair','verification.repair_from_diagnosis'} and result.get('status')=='ready':
             # The loop owns causal repair. The outer task merely resumes the
             # same driver after that actual repair has been admitted.
@@ -475,6 +527,7 @@ class TaskContinuation:
                          'withheld_values_in_context':False,'budget':copy.deepcopy(record['budget'])}
                 if capture.get('verification'):
                     context['verification']=copy.deepcopy(capture['verification'])
+                    context['owned_diagnosis_ids']=copy.deepcopy(capture.get('owned_diagnosis_ids',[]))
                     if capture.get('authoring'):
                         context['authoring']=copy.deepcopy(capture['authoring'])
                     context['previous_action_results']=copy.deepcopy(record['turns'][-1].get('execution_results',[])) if record['turns'] else []
@@ -483,7 +536,7 @@ class TaskContinuation:
                     if not capture.get('authoring') and any(spec.get('operation') in {'production.review_request','production.inspect_review'} for spec in specs):
                         from .control_wiring import review_context
                         context['visual_review']=review_context(self.service,{'limit':8})
-                allowed=['task.run']+(sorted(VERIFICATION_ACTIONS) if capture.get('verification') else [])
+                allowed=['task.run']+(sorted(VERIFICATION_ACTIONS|DIAGNOSIS_ACTIONS) if capture.get('verification') else [])
                 if capture.get('authoring'):allowed+=sorted(AUTHORING_ACTIONS)
                 message={'protocol':PROTOCOL,'request_id':identity,'kind':'propose','context':context,'allowed_actions':allowed}
                 turn={'request_id':identity,'number':number,'status':'adapter_running','context_sha256':digest(context),'basis_event':event['event_hash']}
@@ -520,7 +573,7 @@ class TaskContinuation:
                         result=self._dispatch_owned_action(operation,arguments,task_id,current)
                         answer=self._action_result(operation,result,self.runs/run_id/identity,len(results))
                         results.append(answer)
-                        if operation in VERIFICATION_QUERIES|AUTHORING_ACTIONS or operation=='production.record_review':
+                        if operation in VERIFICATION_QUERIES|AUTHORING_ACTIONS|DIAGNOSIS_ACTIONS or operation=='production.record_review':
                             fingerprint=digest({'operation':operation,'arguments':arguments,'result':answer})
                             seen=record.setdefault('inquiry_results',[])
                             if fingerprint not in seen:inquiry_progress=True;seen.append(fingerprint)

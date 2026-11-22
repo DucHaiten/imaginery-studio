@@ -1,0 +1,1226 @@
+{
+  "phase": "advanced-one-room-chunk",
+  "stage": "room:structure",
+  "checks": {
+    "vertices_unchanged": true,
+    "faces_unchanged": true,
+    "uv_unchanged": true,
+    "edited_geometry_bytes_unchanged": true,
+    "unrelated_existing_meshes_reused": true,
+    "retained_chunk_reuse_reported": true,
+    "spatial_guard_passes": true
+  },
+  "stable_existing_entity_ids": [
+    "room-floor",
+    "room-wall-front",
+    "room-wall-back",
+    "room-wall-left",
+    "room-wall-right",
+    "room-window-sill",
+    "room-door-leaf",
+    "room-table-top",
+    "room-chair-seat",
+    "room-curtain-rod"
+  ],
+  "producer": {
+    "progress_id": "5724d43f9e9544809f773bfef9ea4159",
+    "checkpoint_id": "e29557fffff913339b50a9a11f7dcfe46ad9f56a3b288021766cce3bdcc3a474",
+    "parent_checkpoint_id": "d68adb0734ecdb0127414e655a7d9864a91740092a89f062e66650d1007bb422",
+    "recipe": "room",
+    "plan_id": "room:room-recipe",
+    "plan_version": 2,
+    "plan_fingerprint": "e3b42c45c607aa29a67ec372f0ee7f815abb35f99e2642556342c2c241359751",
+    "stage": "room:structure",
+    "next_stage": "room:detail",
+    "complete": false,
+    "status": "paused",
+    "owned_entity_ids": {
+      "count": 37,
+      "sample": [
+        "room-floor",
+        "room-wall-front",
+        "room-wall-back",
+        "room-wall-left",
+        "room-wall-right",
+        "room-window-sill",
+        "room-door-leaf",
+        "room-table-top"
+      ],
+      "summary_truncated": true
+    },
+    "owned_light_ids": [
+      "room-lamp-light"
+    ],
+    "material_ids": [
+      "room-material-plaster",
+      "room-material-floor",
+      "room-material-wood",
+      "room-material-metal",
+      "room-material-cloth",
+      "room-material-shade",
+      "room-material-bulb"
+    ],
+    "chunks": [
+      {
+        "id": "room:blockout",
+        "depends_on": [],
+        "reads": [],
+        "writes": [
+          "room-floor",
+          "room-wall-front",
+          "room-wall-back",
+          "room-wall-left",
+          "room-wall-right",
+          "room-window-sill",
+          "room-door-leaf",
+          "room-table-top",
+          "room-chair-seat",
+          "room-lamp-base",
+          "room-curtain",
+          "room-curtain-rod"
+        ],
+        "light_writes": [
+          "room-lamp-light"
+        ],
+        "status": "ready",
+        "dirty_reasons": [],
+        "input_fingerprint": "fb961b047931775568dcfe31a5624ebf75d9724993c61f0b0c22a21feb289c7e",
+        "dependency_fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "output_fingerprint": "b458b60b3167989c37b701f9ea19a2b4de472310b92cb79612335c9a6fd84341",
+        "generation_fingerprint": "56451356b656de5b5a08b5d98e9a6f6949f56f1fd8bdb1d4391f4f23b5b0b9be",
+        "execution_count": 1
+      },
+      {
+        "id": "room:structure",
+        "depends_on": [
+          "room:blockout"
+        ],
+        "reads": [
+          "/entities/room-floor",
+          "/entities/room-wall-front",
+          "/entities/room-wall-back",
+          "/entities/room-door-leaf",
+          "/entities/room-table-top",
+          "/entities/room-chair-seat",
+          "/entities/room-lamp-base",
+          "/entities/room-curtain-rod",
+          "/entities/room-curtain/position",
+          "/entities/room-curtain/rotation",
+          "/entities/room-curtain/scale"
+        ],
+        "writes": [
+          "room-door-frame",
+          "room-hinge-low",
+          "room-hinge-high",
+          "room-window-frame",
+          "room-table-leg-0",
+          "room-table-leg-1",
+          "room-table-leg-2",
+          "room-table-leg-3",
+          "room-table-apron-front",
+          "room-table-apron-back",
+          "room-table-apron-left",
+          "room-table-apron-right",
+          "room-chair-leg-0",
+          "room-chair-leg-1",
+          "room-chair-leg-2",
+          "room-chair-leg-3",
+          "room-chair-back",
+          "room-lamp-stem",
+          "room-lamp-shade",
+          "room-curtain-bracket-left",
+          "room-curtain-bracket-right",
+          "room-lamp-base",
+          "room-window-sill"
+        ],
+        "light_writes": [
+          "room-lamp-light"
+        ],
+        "status": "ready",
+        "dirty_reasons": [],
+        "input_fingerprint": "123f7e78a4e17eefdb4c3439c397288b2e3fc6f6c1ce04292f1e913941bcb1ca",
+        "dependency_fingerprint": "2806d83c69ce3fd3c7fe75d341906580460206dcd3a53ca212940c179eceee2c",
+        "output_fingerprint": "391332748192edd37cc51e6bcff4567864b8ef7b9780f18b0af3b76ada5e9292",
+        "generation_fingerprint": "8b6b9e3752a73fa3fa6fa8cfff881c90338ea6af31eb5cba11b7dd0a1d13c8ee",
+        "execution_count": 1
+      },
+      {
+        "id": "room:detail",
+        "depends_on": [
+          "room:structure"
+        ],
+        "reads": [
+          "/entities/room-floor",
+          "/entities/room-table-top",
+          "/entities/room-door-leaf",
+          "/entities/room-lamp-base",
+          "/entities/room-lamp-stem",
+          "/entities/room-curtain"
+        ],
+        "writes": [
+          "room-door-handle",
+          "room-table-drawer",
+          "room-table-pull",
+          "room-lamp-bulb",
+          "room-curtain"
+        ],
+        "light_writes": [
+          "room-lamp-light"
+        ],
+        "status": "dirty",
+        "dirty_reasons": [
+          "not_built"
+        ]
+      }
+    ],
+    "dirty_chunk_ids": [
+      "room:detail"
+    ],
+    "reused_chunk_ids": [
+      "room:blockout"
+    ],
+    "executed_chunk_id": "room:structure",
+    "measurements": {
+      "schema": "imaginery.room-authoring.v051",
+      "stage": "structure",
+      "changed_entity_ids": [
+        "room-door-frame",
+        "room-window-frame",
+        "room-hinge-low",
+        "room-hinge-high",
+        "room-table-leg-0",
+        "room-table-leg-1",
+        "room-table-leg-2",
+        "room-table-leg-3",
+        "room-table-apron-front",
+        "room-table-apron-back",
+        "room-table-apron-left",
+        "room-table-apron-right",
+        "room-chair-leg-0",
+        "room-chair-leg-1",
+        "room-chair-leg-2",
+        "room-chair-leg-3",
+        "room-chair-back",
+        "room-lamp-base",
+        "room-lamp-stem",
+        "room-lamp-shade",
+        "room-curtain-bracket-left",
+        "room-curtain-bracket-right"
+      ],
+      "preserved_entity_ids": [
+        "room-floor",
+        "room-wall-front",
+        "room-wall-back",
+        "room-wall-left",
+        "room-wall-right",
+        "room-window-sill",
+        "room-door-leaf",
+        "room-table-top",
+        "room-chair-seat",
+        "room-curtain",
+        "room-curtain-rod"
+      ],
+      "preserved_edit_ids": [
+        "room-table-top"
+      ],
+      "curtain_refinement": null,
+      "compiled_geometry": [
+        {
+          "entity_id": "room-lamp-base",
+          "kind": "mesh",
+          "geometry": {
+            "id": "lamp_base",
+            "path": "geometry/authoring/mesh-1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501.ply",
+            "format": "ply",
+            "artifact_sha256": "1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501",
+            "source_entity_id": "room-lamp-base",
+            "vertices": 134,
+            "triangles": 128,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-door-frame",
+          "kind": "frame",
+          "geometry": {
+            "schema_version": 1,
+            "adapter_version": 1,
+            "engine": "ink-source-mesh",
+            "upstream_commit": "14f79c2d062b101fe5f8f69db46ae7f71b801d4a",
+            "source_entity_id": "room-door-frame",
+            "source_kind": "frame",
+            "source": {
+              "id": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "kind": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "params": {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              "material": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "seed": {
+                "retained_type": "int",
+                "summary_truncated": true
+              }
+            },
+            "units": "m",
+            "up_axis": "Z",
+            "uv_units": "m",
+            "format": "ply",
+            "path": "geometry/room-door-frame-1f1ed9eeaf1d723db3c3/mesh.ply",
+            "binary_path": "geometry/room-door-frame-1f1ed9eeaf1d723db3c3/mesh.bin",
+            "glb_path": "geometry/room-door-frame-1f1ed9eeaf1d723db3c3/mesh.glb",
+            "glb_up_axis": "Y",
+            "glb_materials": "material names retained; project material maps are supplied separately",
+            "manifest_path": "geometry/room-door-frame-1f1ed9eeaf1d723db3c3/manifest.json",
+            "render_parts": true,
+            "parts": [
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              }
+            ],
+            "vertex_count": 84,
+            "triangle_count": 28,
+            "bounds": {
+              "min": {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              "max": {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            },
+            "layout": {
+              "positions": {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              "normals": {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              "uv": {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              "indices": {
+                "retained_type": "dict",
+                "summary_truncated": true
+              }
+            },
+            "byte_length": 3024,
+            "sha256": "b57944339cc8f71aaeaa9cfdd967ffc2488e1ff695717410a9c037780709a6dc",
+            "groups": [
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              }
+            ],
+            "features": {
+              "profile": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "border_m": {
+                "retained_type": "float",
+                "summary_truncated": true
+              },
+              "open_bottom": {
+                "retained_type": "bool",
+                "summary_truncated": true
+              }
+            },
+            "pixel_bake": false,
+            "generation_seconds": 0.012486998999999997,
+            "render_mesh_validation": [
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              }
+            ],
+            "artifact_hashes": {
+              "mesh.ply": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "mesh.bin": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "mesh.glb": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "part-body-fda723ca.ply": {
+                "retained_type": "str",
+                "summary_truncated": true
+              }
+            },
+            "compiler_identity": "f7f144185e558ca76637153e602e3add0e4af6fac1fb5c0eadc6354c8eb0a986",
+            "mesh_validation": {
+              "status": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "vertices": {
+                "retained_type": "int",
+                "summary_truncated": true
+              },
+              "triangles": {
+                "retained_type": "int",
+                "summary_truncated": true
+              },
+              "degeneracy_policy": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "degenerate_triangles": {
+                "retained_type": "int",
+                "summary_truncated": true
+              },
+              "bounds": {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              "authored_normals": {
+                "retained_type": "bool",
+                "summary_truncated": true
+              },
+              "authored_uv": {
+                "retained_type": "bool",
+                "summary_truncated": true
+              }
+            },
+            "manifest_payload_sha256": "591e7cabf4233e063060bb06873cf09576986dbb94e973eecd8b518cf7dad997",
+            "cache_key": "1f1ed9eeaf1d723db3c3245f8336e20369512842facc5a056dde01e49ea3550d"
+          }
+        },
+        {
+          "entity_id": "room-window-frame",
+          "kind": "frame",
+          "geometry": {
+            "schema_version": 1,
+            "adapter_version": 1,
+            "engine": "ink-source-mesh",
+            "upstream_commit": "14f79c2d062b101fe5f8f69db46ae7f71b801d4a",
+            "source_entity_id": "room-window-frame",
+            "source_kind": "frame",
+            "source": {
+              "id": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "kind": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "params": {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              "material": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "seed": {
+                "retained_type": "int",
+                "summary_truncated": true
+              }
+            },
+            "units": "m",
+            "up_axis": "Z",
+            "uv_units": "m",
+            "format": "ply",
+            "path": "geometry/room-window-frame-75ee469cbae52e66e609/mesh.ply",
+            "binary_path": "geometry/room-window-frame-75ee469cbae52e66e609/mesh.bin",
+            "glb_path": "geometry/room-window-frame-75ee469cbae52e66e609/mesh.glb",
+            "glb_up_axis": "Y",
+            "glb_materials": "material names retained; project material maps are supplied separately",
+            "manifest_path": "geometry/room-window-frame-75ee469cbae52e66e609/manifest.json",
+            "render_parts": true,
+            "parts": [
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              }
+            ],
+            "vertex_count": 96,
+            "triangle_count": 32,
+            "bounds": {
+              "min": {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              "max": {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            },
+            "layout": {
+              "positions": {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              "normals": {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              "uv": {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              "indices": {
+                "retained_type": "dict",
+                "summary_truncated": true
+              }
+            },
+            "byte_length": 3456,
+            "sha256": "f9a8a5a6293cba430f10970dfc6132669977c3d7a0661ebf3fdd47926cdfa925",
+            "groups": [
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              }
+            ],
+            "features": {
+              "profile": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "border_m": {
+                "retained_type": "float",
+                "summary_truncated": true
+              },
+              "open_bottom": {
+                "retained_type": "bool",
+                "summary_truncated": true
+              }
+            },
+            "pixel_bake": false,
+            "generation_seconds": 0.022054797000000008,
+            "render_mesh_validation": [
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "dict",
+                "summary_truncated": true
+              }
+            ],
+            "artifact_hashes": {
+              "mesh.ply": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "mesh.bin": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "mesh.glb": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "part-body-fda723ca.ply": {
+                "retained_type": "str",
+                "summary_truncated": true
+              }
+            },
+            "compiler_identity": "f7f144185e558ca76637153e602e3add0e4af6fac1fb5c0eadc6354c8eb0a986",
+            "mesh_validation": {
+              "status": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "vertices": {
+                "retained_type": "int",
+                "summary_truncated": true
+              },
+              "triangles": {
+                "retained_type": "int",
+                "summary_truncated": true
+              },
+              "degeneracy_policy": {
+                "retained_type": "str",
+                "summary_truncated": true
+              },
+              "degenerate_triangles": {
+                "retained_type": "int",
+                "summary_truncated": true
+              },
+              "bounds": {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              "authored_normals": {
+                "retained_type": "bool",
+                "summary_truncated": true
+              },
+              "authored_uv": {
+                "retained_type": "bool",
+                "summary_truncated": true
+              }
+            },
+            "manifest_payload_sha256": "9b39607cd98bf048107da74942b5b74cfd5fc7af21eaef7491b8b429af9881bd",
+            "cache_key": "75ee469cbae52e66e6094fa7bc6953161f7217b0dc94e5c8b07b1199706eb9bc"
+          }
+        },
+        {
+          "entity_id": "room-hinge-low",
+          "kind": "mesh",
+          "geometry": {
+            "id": "hinge_low",
+            "path": "geometry/authoring/mesh-a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282.ply",
+            "format": "ply",
+            "artifact_sha256": "a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282",
+            "source_entity_id": "room-hinge-low",
+            "vertices": 134,
+            "triangles": 128,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-hinge-high",
+          "kind": "mesh",
+          "geometry": {
+            "id": "hinge_high",
+            "path": "geometry/authoring/mesh-a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282.ply",
+            "format": "ply",
+            "artifact_sha256": "a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282",
+            "source_entity_id": "room-hinge-high",
+            "vertices": 134,
+            "triangles": 128,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-table-leg-0",
+          "kind": "mesh",
+          "geometry": {
+            "id": "table_leg_0",
+            "path": "geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply",
+            "format": "ply",
+            "artifact_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+            "source_entity_id": "room-table-leg-0",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-table-leg-1",
+          "kind": "mesh",
+          "geometry": {
+            "id": "table_leg_1",
+            "path": "geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply",
+            "format": "ply",
+            "artifact_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+            "source_entity_id": "room-table-leg-1",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-table-leg-2",
+          "kind": "mesh",
+          "geometry": {
+            "id": "table_leg_2",
+            "path": "geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply",
+            "format": "ply",
+            "artifact_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+            "source_entity_id": "room-table-leg-2",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-table-leg-3",
+          "kind": "mesh",
+          "geometry": {
+            "id": "table_leg_3",
+            "path": "geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply",
+            "format": "ply",
+            "artifact_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+            "source_entity_id": "room-table-leg-3",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-table-apron-front",
+          "kind": "mesh",
+          "geometry": {
+            "id": "table_apron_front",
+            "path": "geometry/authoring/mesh-3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225.ply",
+            "format": "ply",
+            "artifact_sha256": "3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225",
+            "source_entity_id": "room-table-apron-front",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-table-apron-back",
+          "kind": "mesh",
+          "geometry": {
+            "id": "table_apron_back",
+            "path": "geometry/authoring/mesh-3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225.ply",
+            "format": "ply",
+            "artifact_sha256": "3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225",
+            "source_entity_id": "room-table-apron-back",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-table-apron-left",
+          "kind": "mesh",
+          "geometry": {
+            "id": "table_apron_left",
+            "path": "geometry/authoring/mesh-8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100.ply",
+            "format": "ply",
+            "artifact_sha256": "8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100",
+            "source_entity_id": "room-table-apron-left",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-table-apron-right",
+          "kind": "mesh",
+          "geometry": {
+            "id": "table_apron_right",
+            "path": "geometry/authoring/mesh-8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100.ply",
+            "format": "ply",
+            "artifact_sha256": "8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100",
+            "source_entity_id": "room-table-apron-right",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-chair-leg-0",
+          "kind": "mesh",
+          "geometry": {
+            "id": "chair_leg_0",
+            "path": "geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply",
+            "format": "ply",
+            "artifact_sha256": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+            "source_entity_id": "room-chair-leg-0",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-chair-leg-1",
+          "kind": "mesh",
+          "geometry": {
+            "id": "chair_leg_1",
+            "path": "geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply",
+            "format": "ply",
+            "artifact_sha256": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+            "source_entity_id": "room-chair-leg-1",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-chair-leg-2",
+          "kind": "mesh",
+          "geometry": {
+            "id": "chair_leg_2",
+            "path": "geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply",
+            "format": "ply",
+            "artifact_sha256": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+            "source_entity_id": "room-chair-leg-2",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-chair-leg-3",
+          "kind": "mesh",
+          "geometry": {
+            "id": "chair_leg_3",
+            "path": "geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply",
+            "format": "ply",
+            "artifact_sha256": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+            "source_entity_id": "room-chair-leg-3",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-chair-back",
+          "kind": "mesh",
+          "geometry": {
+            "id": "chair_back",
+            "path": "geometry/authoring/mesh-f3668887f7ab33d4bfea8deb49be485041cbc1093484a0d2f16beed5fce3efe7.ply",
+            "format": "ply",
+            "artifact_sha256": "f3668887f7ab33d4bfea8deb49be485041cbc1093484a0d2f16beed5fce3efe7",
+            "source_entity_id": "room-chair-back",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-lamp-stem",
+          "kind": "mesh",
+          "geometry": {
+            "id": "lamp_stem",
+            "path": "geometry/authoring/mesh-d6c5e06de61e2993ae08783ee927b482fa14500ed460377cad42e4f8a99c11da.ply",
+            "format": "ply",
+            "artifact_sha256": "d6c5e06de61e2993ae08783ee927b482fa14500ed460377cad42e4f8a99c11da",
+            "source_entity_id": "room-lamp-stem",
+            "vertices": 134,
+            "triangles": 128,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-lamp-shade",
+          "kind": "mesh",
+          "geometry": {
+            "id": "lamp_shade",
+            "path": "geometry/authoring/mesh-5d1800dd1d81a9b3f39d41cefea31a560686845648a31c35ba1720263fd3a6e9.ply",
+            "format": "ply",
+            "artifact_sha256": "5d1800dd1d81a9b3f39d41cefea31a560686845648a31c35ba1720263fd3a6e9",
+            "source_entity_id": "room-lamp-shade",
+            "vertices": 192,
+            "triangles": 384,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-curtain-bracket-left",
+          "kind": "mesh",
+          "geometry": {
+            "id": "curtain_bracket_left",
+            "path": "geometry/authoring/mesh-d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7.ply",
+            "format": "ply",
+            "artifact_sha256": "d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7",
+            "source_entity_id": "room-curtain-bracket-left",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        },
+        {
+          "entity_id": "room-curtain-bracket-right",
+          "kind": "mesh",
+          "geometry": {
+            "id": "curtain_bracket_right",
+            "path": "geometry/authoring/mesh-d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7.ply",
+            "format": "ply",
+            "artifact_sha256": "d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7",
+            "source_entity_id": "room-curtain-bracket-right",
+            "vertices": 24,
+            "triangles": 12,
+            "bounds": [
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              },
+              {
+                "retained_type": "list",
+                "summary_truncated": true
+              }
+            ]
+          }
+        }
+      ],
+      "suggested_camera": {
+        "position": [
+          1.68,
+          -1.472,
+          1.65
+        ],
+        "target": [
+          0.0,
+          0.55,
+          1.1
+        ],
+        "fov": 66
+      },
+      "scope": "Editable retained geometry and staged source preservation; final visual quality is not assessed"
+    },
+    "consumed_source_hash": "84a572230a9385ec951301395ac029cd9562c8941551ee2406d910f3d7c5663c",
+    "consumed_revision": 7,
+    "checkpoint_path": "history/procedural/5724d43f9e9544809f773bfef9ea4159/checkpoints/e29557fffff913339b50a9a11f7dcfe46ad9f56a3b288021766cce3bdcc3a474.json",
+    "visual_acceptance": "pending_host_review",
+    "resume_status": "ready"
+  },
+  "producer_complete": false,
+  "checkpoint_id": "0405a388d83843269f2a9f23602dfcb2",
+  "image": "room-structure.png",
+  "host_review_supplied": false,
+  "next": "Review this actual frame before another chunk, or audit the retained final consumers.",
+  "probe_sha256": "8a11309be43944c20d6ece74307e8049ce83ede9a8300b55b9ad765cbaddb4bf",
+  "implementation_hash": "13ee595fe815dbd4322c20da2cf17d2a2d61ffe0fcb25c1e58d375d3b78dd902",
+  "final_acceptance_supplied": false
+}

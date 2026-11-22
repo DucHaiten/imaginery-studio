@@ -4,9 +4,11 @@ This update connects intermediate production to the ordinary Studio service. A h
 
 The subsequent [spatial authoring continuation](spatial_authoring.md) adds reusable local brushes, optional cross-part relation contracts and authoring.step for one durable edit followed by its native observation. Its final 242-case validation and separate native chair example are recorded there. The initial portrait validation below remains its own historical evidence.
 
+The later [procedural room continuation](procedural_room_authoring.md) adds a real room/desk recipe with declared chunk dependencies, retained manual edits, checkpoint pause/continue and producer inspection. It is one mechanism within P1 of IS-MASTER-2026-11-22-R1. Its separate 302-case regression and native consumer qualification are recorded in that continuation; the 165-case and 242-case records retain their historical scope and are not results of this later change.
+
 ## Public operations
 
-- `authoring.create` establishes a session for manual editing or the staged portrait producer.
+- `authoring.create` establishes a session for manual editing, the staged portrait producer or a registered procedural recipe.
 - `authoring.read` returns the current checkpoint, owned objects, stage, retained observations and bounded geometry pages.
 - `authoring.edit` applies source patches or local mesh edits against the expected source revision and checkpoint.
 - `authoring.step` applies an owned edit, evaluates retained spatial relations and returns a native observation, with resumable observation failure and idempotent replay.
@@ -16,12 +18,17 @@ The subsequent [spatial authoring continuation](spatial_authoring.md) adds reusa
 - `authoring.advance` executes one actual producer stage after the required observation and host decision.
 - `authoring.produce` starts or resumes the production session owned by an ordinary image task.
 - `authoring.resume` continues that same session when its next stage is authorized.
+- `authoring.pause` pauses advancement at a retained checkpoint without discarding the editable source.
+- `authoring.continue` clears that pause; it neither supplies a review nor advances a chunk by itself.
+- `authoring.inspect` checks producer completion, current checkpoint identity and the retained spatial contract. Its result does not assess the final product goal.
 
 Mutating session operations use `session_id`, `base_revision`, `expected_checkpoint` and `action_id`. The session's action ledger supports replay and reconciliation across interrupted checkpoint publication. A scene revision or relevant asset change invalidates the prior basis rather than silently adopting a different scene.
 
 ## Actual data flow
 
 The portrait stages are observations, fit, surfaces, contacts, detail and appearance. Stage checkpoints retain arrays in JSON and NPZ, with frozen input and model identities. Subsequent stages load the actual current source mesh and its vertex correspondence. Current geometry is therefore an input to further construction, including when a new process opens the project.
+
+The procedural coordinator applies the same ownership and publication path to bounded recipe chunks. The room adapter creates blockout, structure and detail over the current source. Declared source reads, referenced file bytes and dependency receipts determine which chunks need work after an edit. The recipe writes retained PLY and NPZ assets; it does not publish a second scene. Recipe coverage and correspondence limits are recorded in the procedural room continuation.
 
 Local mesh editing preserves the unselected positions, face indices and UV correspondence. It validates the edited Float32 geometry and triangle orientation, and checks affected triangles against the remaining triangles of the edited mesh part. This does not assert collision freedom between every separate part of the scene. Camera state, material edits and owned entity metadata are carried forward by the staged producer.
 
@@ -30,6 +37,8 @@ The project source remains authoritative. A session owns its production checkpoi
 ## Task continuation
 
 The default reference-production contract selects `authoring.produce`. Its pending verification work retains that original operation while polling `authoring.resume`. `TaskDriver` reports `waiting_host` while observation or revision is required. It does not mark the producer completed or run dependent work during that wait.
+
+The procedural production path also selects `authoring.produce`, with `producer=procedural` and registered `producer_args`. A task created with `profile=procedural` supplies those recipe arguments in `args` and retains the final geometry, session, spatial, native-view, visual-review and consumer checks. The existing image-reference path and its product obligations remain in force.
 
 The configured host receives the owned session, bounded scene information, exact image handles and the authoring actions that belong to that task. Foreign session identities are rejected. Intermediate observations are available before a final visual-review manifest exists. Reading proof or workflow status can inspect completion through `authoring.read`; it cannot advance the producer as a side effect.
 

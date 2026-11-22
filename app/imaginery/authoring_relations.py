@@ -55,10 +55,11 @@ def _normalize(relations):
         if not isinstance(relation, dict):
             raise ValueError('Each spatial relation must be an object')
         kind = relation.get('kind')
-        if kind not in {'clearance', 'surface_gap'}:
-            raise ValueError('Spatial relation kind must be clearance or surface_gap')
-        bound = 'min_m' if kind == 'clearance' else 'max_m'
-        if set(relation) != {'id', 'kind', 'a', 'b', bound}:
+        if kind not in {'clearance', 'surface_gap', 'swept_clearance'}:
+            raise ValueError('Spatial relation kind must be clearance, surface_gap or swept_clearance')
+        bound = 'max_m' if kind == 'surface_gap' else 'min_m'
+        expected = {'id', 'kind', 'a', 'b', bound} | ({'motion'} if kind == 'swept_clearance' else set())
+        if set(relation) != expected:
             raise ValueError('Spatial relation has missing or unsupported fields')
         identity = _text(relation['id'], 'Relation id')
         if identity in ids:
@@ -71,9 +72,13 @@ def _normalize(relations):
         value = relation[bound]
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise ValueError('Relation distance must be a finite number of metres')
-        if value < 0 or (kind == 'clearance' and value == 0):
+        if value < 0 or (kind != 'surface_gap' and value == 0):
             raise ValueError('clearance min_m must be positive; surface_gap max_m must be nonnegative')
-        output.append({'id': identity, 'kind': kind, 'a': a, 'b': b, bound: float(value)})
+        result = {'id': identity, 'kind': kind, 'a': a, 'b': b, bound: float(value)}
+        if kind == 'swept_clearance':
+            from .authoring_sweep import normalize_motion
+            result['motion'] = normalize_motion(relation['motion'])
+        output.append(result)
     return output
 
 
@@ -89,18 +94,22 @@ def _selected(source, selector):
     return entity, parts
 
 
-def validate_relations(relations, source):
+def validate_relations(relations, source, *, future_entity_ids=()):
     """Validate immutable rule syntax and exact source selectors without I/O."""
     normalized = _normalize(relations)
+    present = {e['id'] for e in source.get('entities', [])}
+    future = set(future_entity_ids)
     for relation in normalized:
         for side in ('a', 'b'):
+            if relation[side]['entity_id'] not in present and relation[side]['entity_id'] in future:
+                continue
             _selected(source, relation[side])
     return normalized
 
 
 def _implementation():
     folder = Path(__file__).parent
-    files = ('authoring_relations.py', 'physics.py', 'meshes.py', 'geometry_v050.py', 'bindings.py', 'renderer.py')
+    files = ('authoring_relations.py', 'authoring_sweep.py', 'physics.py', 'meshes.py', 'geometry_v050.py', 'bindings.py', 'renderer.py')
     versions = {}
     for package in ('numpy', 'scipy', 'trimesh', 'python-fcl', 'mitsuba', 'drjit'):
         try:
@@ -316,7 +325,34 @@ def _measure(a, b, root, relation):
                       if relation['kind'] == 'clearance' else 'minimum surface distance; penetration is not constrained')}
 
 
-def evaluate_relations(source, root, relations, previous=None):
+def _resolved_selection(source, rule):
+    """Resolve only the selected entities and their actual binding ancestry."""
+    entities = {entity['id']: entity for entity in source.get('entities', [])}
+    selected = set()
+    pending = [rule[side]['entity_id'] for side in ('a', 'b')]
+    while pending:
+        identity = pending.pop()
+        if identity in selected or identity not in entities:
+            continue
+        selected.add(identity)
+        entity = entities[identity]
+        if entity.get('parent'):
+            pending.append(entity['parent'])
+        binding = entity.get('params', {}).get('opening_binding')
+        if binding:
+            pending.append(binding['wall_id'])
+    subset = {**source, 'entities': [copy.deepcopy(entity) for entity in source.get('entities', [])
+                                   if entity['id'] in selected]}
+    if any(entity.get('params', {}).get('opening_binding') for entity in subset['entities']):
+        from .bindings import resolve_opening_bindings
+        try:
+            resolve_opening_bindings(subset)
+        except (ValueError, KeyError, TypeError, OverflowError) as exc:
+            raise _Unavailable('Opening binding could not be evaluated: ' + str(exc)) from exc
+    return subset
+
+
+def evaluate_relations(source, root, relations, previous=None, *, defer_missing_owned=()):
     """Return measurements; only unchanged trusted pass/fail checks are reused.
 
     Unknown checks are retried because an unavailable provider may become ready.
@@ -324,39 +360,42 @@ def evaluate_relations(source, root, relations, previous=None):
     """
     started = time.perf_counter(); root = Path(root).resolve(); rules = _normalize(relations)
     implementation = _implementation()
-    # Native snapshots resolve architectural opening bindings before compiling
-    # geometry or applying parent transforms. Measuring the unresolved authored
-    # position could approve a pane which is actually rendered inside a nearby
-    # object. Resolve on a copy, including bound ancestors, using the same pure
-    # producer. Empty relation lists still do not inspect scene geometry.
-    resolution_error = None
-    if rules:
-        try:
-            if any(entity.get('params', {}).get('opening_binding') for entity in source.get('entities', [])):
-                from .bindings import resolve_opening_bindings
-                source = copy.deepcopy(source)
-                resolve_opening_bindings(source)
-        except (ValueError, KeyError, TypeError, OverflowError) as exc:
-            resolution_error = exc
     prior = {row['id']: row for row in previous.get('checks', []) if isinstance(row, dict) and 'id' in row} if (
         isinstance(previous, dict) and previous.get('schema') == SCHEMA) else {}
     checks = []; reuse_count = 0; measured_count = 0
+    present = {e['id'] for e in source.get('entities', [])}
+    deferred = set(defer_missing_owned)
     for rule in rules:
         then = time.perf_counter()
         row = {'id': rule['id'], 'kind': rule['kind'], 'relation': copy.deepcopy(rule), 'reused': False}
         try:
-            if resolution_error is not None:
-                raise _Unavailable('Opening binding could not be evaluated: ' + str(resolution_error))
-            a, b = [_endpoint(source, root, rule[side]) for side in ('a', 'b')]
+            missing = {rule[side]['entity_id'] for side in ('a', 'b')} - present
+            for side in ('a', 'b'):
+                if rule[side]['entity_id'] in present:
+                    _selected(source, rule[side])
+            if missing and missing.issubset(deferred):
+                row.update(status='deferred', reason='awaiting_owned_geometry', missing_entity_ids=sorted(missing))
+                row['elapsed_seconds'] = time.perf_counter() - then
+                checks.append(row)
+                continue
+            # Match native opening resolution, including its bound ancestors,
+            # without letting unrelated broken bindings affect this rule.
+            resolved = _resolved_selection(source, rule)
+            a, b = [_endpoint(resolved, root, rule[side]) for side in ('a', 'b')]
             basis = {'relation': rule, 'a': a['footprint'], 'b': b['footprint'], 'implementation': implementation}
             identity = digest(basis); old = prior.get(rule['id'])
             row.update(basis=basis, measurement_identity=identity)
             if old and old.get('measurement_identity') == identity and old.get('status') in {'pass', 'fail'}:
                 row = copy.deepcopy(old); row['reused'] = True; reuse_count += 1
             else:
-                row.update(_measure(a, b, root, rule)); measured_count += 1
+                if rule['kind'] == 'swept_clearance':
+                    from .authoring_sweep import measure_sweep
+                    row.update(measure_sweep(a, b, root, rule))
+                else:
+                    row.update(_measure(a, b, root, rule))
+                measured_count += 1
                 # Detect an asset changing while the native query was running.
-                if any(_endpoint(source, root, rule[side])['footprint'] != basis[side] for side in ('a', 'b')):
+                if any(_endpoint(resolved, root, rule[side])['footprint'] != basis[side] for side in ('a', 'b')):
                     row.update(status='unknown', reason='geometry_changed_during_measurement')
         except _Missing as exc:
             row.update(status='fail', reason='selected_geometry_missing', message=str(exc))
@@ -365,7 +404,8 @@ def evaluate_relations(source, root, relations, previous=None):
         row['elapsed_seconds'] = time.perf_counter() - then
         checks.append(row)
     status = 'fail' if any(row['status'] == 'fail' for row in checks) else (
-        'unknown' if any(row['status'] == 'unknown' for row in checks) else 'pass')
+        'unknown' if any(row['status'] == 'unknown' for row in checks) else (
+        'deferred' if any(row['status'] == 'deferred' for row in checks) else 'pass'))
     return {'schema': SCHEMA, 'status': status, 'checks': checks, 'requested_count': len(rules),
             'measured_count': measured_count, 'reused_count': reuse_count,
             'elapsed_seconds': time.perf_counter() - started,

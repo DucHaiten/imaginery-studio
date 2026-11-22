@@ -176,7 +176,10 @@ def compile_entity(entity: dict, project_dir: str | Path, seed: int = 0, *, comp
     except (TypeError,ValueError) as exc:raise GeometryError(f'Geometry source must contain finite JSON values: {exc}') from exc
     label=re.sub(r'[^A-Za-z0-9._-]','_',entity['id'])[:64] or 'entity'
     geometry_root=project/'geometry';geometry_root.mkdir(exist_ok=True);output=geometry_root/f'{label}-{digest[:20]}';cached=output/'manifest.json'
-    if cached.is_file():
+    # Portable projects retain render payloads without compiler intermediates.
+    # A payload-only directory is an incomplete cache, just like a corrupt
+    # manifest, and must be rebuilt before publishing at this same cache key.
+    if output.exists():
         try:
             manifest=_validate_output(json.loads(cached.read_text()),output,entity,identity)
             result=_relative_manifest(manifest,output,project);result['cache_key']=digest;return result

@@ -1,0 +1,300 @@
+[
+  {
+    "id": "B01",
+    "title": "Nguồn cảnh, định danh, revision và đường gọi chung",
+    "state": "verified_mechanism",
+    "evidence": "ProjectStore thực sự lưu project.json, nhật ký có hash và undo/redo; kiểm ID trùng, quan hệ cha con, đơn vị mét, trục Z và revision trước khi commit. StudioService gọi cùng store từ CLI/MCP; UI.command đã đi qua Service, nên chỉnh sửa tạo transaction, operation proof và recording tương ứng. Hồ sơ wiring có kiểm một lần sửa tạo một revision; các lần mở lại trong authoring dùng chính nguồn đã commit.",
+    "limitations": "Mức xác nhận ở đây là cơ chế sở hữu và cập nhật nguồn trong các luồng đã kiểm. Nó chưa chứng minh mọi producer đều giữ đầy đủ quan hệ hình học, semantic và dữ liệu phụ trợ khi thay topology. Định dạng scene hiện là Python/JSON và các adapter native, không thể coi đích native Windows-first C++20, Win32/DirectWrite và DXGI/D3D12 của thiết kế gốc đã hoàn thành.",
+    "reuse": "Giữ ProjectStore và StudioService làm nguồn có thẩm quyền. Các cấu trúc sinh vật, vật liệu, chuyển động và thế giới mới cần thêm schema, producer và consumer vào cùng transaction, thay vì tạo bản cảnh song song.",
+    "source_paths": [
+      "app/imaginery/store.py",
+      "app/imaginery/service.py",
+      "app/imaginery/ui.py",
+      "docs/upgrade_v051/wiring.md",
+      "tests/test_wiring_control_v051.py"
+    ]
+  },
+  {
+    "id": "B02",
+    "title": "Làm, nhìn, sửa liên tục và quan hệ không gian khi chỉnh",
+    "state": "partial",
+    "evidence": "AuthoringSession có create/read/edit/observe/review/advance và authoring.step. Chỉnh mesh giữ vùng được bảo vệ, ghi checkpoint, trả byte ảnh native có hash và cho công đoạn sau dùng dữ liệu đã sửa. authoring_relations đo clearance, surface gap, giao cắt và containment của những cặp bộ phận được khai báo; thay camera có thể dùng lại phép đo không bị ảnh hưởng. Cảnh ghế đã có render, mở lại và đối chiếu GLB độc lập ngoài bài chân dung.",
+    "limitations": "Producer có chặng liên tục hiện chủ yếu là portrait; kiểu manual dùng được cho nguồn khác nhưng chưa tương đương mọi producer có checkpoint bên trong solver. Quan hệ được kiểm là quan hệ đã khai báo, chưa phải tự hiểu và phát hiện đầy đủ mọi ảnh hưởng trong cảnh. Hồ sơ ghế ghi rõ chưa có host review và final acceptance của sản phẩm.",
+    "reuse": "Mở rộng hợp đồng checkpoint của từng producer vào chính AuthoringSession. Giữ edit, observation, spatial relation, review và continuation cùng revision; bổ sung quan hệ theo chức năng đối tượng và các thời điểm chuyển động cần kiểm.",
+    "source_paths": [
+      "app/imaginery/authoring_session.py",
+      "app/imaginery/authoring_step.py",
+      "app/imaginery/authoring_geometry.py",
+      "app/imaginery/authoring_relations.py",
+      "docs/upgrade_v051/continuous_authoring.md",
+      "docs/upgrade_v051/spatial_authoring.md",
+      "evidence/spatial_authoring_v051/native_chair_final/audit-summary.json"
+    ]
+  },
+  {
+    "id": "B03",
+    "title": "Tham chiếu ảnh/video, camera, depth và tái tạo hình học",
+    "state": "partial",
+    "evidence": "Có phép chiếu và unproject dùng camera đã khai báo, calibration từ cặp điểm 3D/2D, fit đa góc, đo silhouette/landmark/depth trên geometry hiện tại và tách fit view khỏi heldout. Object route chạy GrabCut/SIFT, ước lượng camera, triangulate và visual hull thành triangle mesh chỉnh được. Depth Anything V2 Small chạy ONNX cho inverse depth tương đối; stereo dùng camera có baseline. depth.reconstruct đã nối output có scale vào surface qua một source transaction.",
+    "limitations": "Silhouette không cho phần lõm không quan sát được; camera hoặc kích thước suy từ prior vẫn là ước lượng. Depth đơn ảnh cần anchor hoặc scale giả định. Nhánh portrait vẫn dùng MakeHuman và MediaPipe. Đã có các ca số đo đạt và các ca heldout/visual thất bại; chưa chứng minh tái tạo chính xác mọi đối tượng, sinh vật hay bề mặt khuất từ một ảnh.",
+    "reuse": "Giữ hệ camera, provenance, original pixels, phép đo đa góc, cache theo dependency và các nhánh object/depth đang có. Thêm biểu diễn quan sát theo loại đối tượng và ranh giới vật liệu/bóng/che khuất; mọi phần suy đoán tiếp tục có trạng thái riêng trong cùng reference contract.",
+    "source_paths": [
+      "app/imaginery/calibrated_camera.py",
+      "app/imaginery/reconstruction.py",
+      "app/imaginery/reference.py",
+      "app/imaginery/reconstruction_images.py",
+      "app/imaginery/reconstruction_depth.py",
+      "app/imaginery/producer_wiring.py",
+      "docs/REFERENCE_v0.5.0.md",
+      "tests/test_reference_v050.py"
+    ]
+  },
+  {
+    "id": "B04",
+    "title": "Hình học procedural, sửa lưới và dữ liệu chi tiết",
+    "state": "partial",
+    "evidence": "geometry.py thực sự gọi worker Ink đã pin, kiểm đầu vào, implementation và output; geometry_v050 dùng QEM của Ink, tạo UV chart, đo distortion, sửa lỗi mesh, intersection, displacement và refinement. Phép simplify giữ biên/seam theo lựa chọn và có trạng thái constrained nếu không đạt. Các phép brush/mesh edit kiểm vị trí Float32, orientation và tam giác giao cắt ở vùng liên quan.",
+    "limitations": "Sai số QEM được ghi là sai số mặt phẳng, không phải bảo đảm khoảng cách toàn bề mặt. Chưa có bằng chứng quản lý toàn cơ thể với mật độ chi tiết cục bộ không suy giảm, chỉnh nhiều độ phân giải, nạp từng vùng và bảo toàn mọi liên kết khi remesh. Ink đang được khai thác như producer hình học; pixel-splat và nhiều khả năng tạo hình khác của upstream chưa thể suy ra là đã được tích hợp chỉ vì vendor có mã.",
+    "reuse": "Giữ worker, source mesh, UV, material groups, topology report và binding hiện hữu. Xây lớp phần/vùng/biên chung, refinement có sai số đo được và dữ liệu chi tiết riêng từng vùng; nối kết quả vào snapshot, authoring, actor, collision và export.",
+    "source_paths": [
+      "app/imaginery/geometry.py",
+      "app/imaginery/geometry_v050.py",
+      "app/imaginery/meshes.py",
+      "app/imaginery/authoring_geometry.py",
+      "vendor/ink/README.md",
+      "tests/test_geometry_upgrade.py",
+      "tests/test_authoring_geometry_v051.py"
+    ]
+  },
+  {
+    "id": "B05",
+    "title": "Vật liệu, texture, ánh sáng và khớp ngoại hình",
+    "state": "partial",
+    "evidence": "Renderer có mapping vật liệu principled, kim loại, kính/nước, da, tóc, lá và phát sáng; đọc các kênh texture cùng factor/UV transform và AOV. inverse_material thực sự render các bộ tham số vật liệu/đèn, đo pixel và Jacobian, giữ checkpoint, xác minh heldout trước apply. Photo atlas có kiểm visibility của toàn target, giữ source pixels và ghi phần ánh sáng đã nằm trong ảnh.",
+    "limitations": "Material fitting hiện giữ geometry/camera cố định và tối ưu tập tham số được chỉ định, chưa phải giải chung hình học, vật liệu, ánh sáng cho mọi cảnh. Da là mô hình epidermal/volume đơn giản; hai backend không có đáp ứng BSDF giống từng pixel. Texture từ ảnh còn chứa ánh sáng chụp; chi tiết normal/roughness suy từ appearance phải giữ nhãn suy đoán.",
+    "reuse": "Giữ material schema, shared fields, texture dependencies, raw radiance và inverse-render checkpoints. Mở thêm phép thử tách bề mặt, pháp tuyến, vật liệu và bóng đổ trong cùng camera; phép sửa material phải dùng lại hình học và chỉ làm mất hiệu lực những quan sát phụ thuộc.",
+    "source_paths": [
+      "app/imaginery/renderer.py",
+      "app/imaginery/luxcore_backend.py",
+      "app/imaginery/fields.py",
+      "app/imaginery/inverse_material.py",
+      "app/imaginery/reconstruction_appearance.py",
+      "docs/NATIVE_RENDER_BACKENDS.md"
+    ]
+  },
+  {
+    "id": "B06",
+    "title": "Khung toàn thân, skinning, chuyển động và retarget",
+    "state": "partial",
+    "evidence": "actors.py tạo rig từ principal-axis chain hoặc humanoid đứng thẳng, tính skin weight bằng khoảng cách và diffusion trên cạnh mesh, thực hiện FK/IK, retarget và gait. IK đo sai số vị trí đạt được và vi phạm joint limit. Deform dùng inverse bind, kiểm mesh/rig identity, áp morph trước skin và có chính sách normal rõ. actor.gait_from_world lấy root motion từ outcome native đã xác thực.",
+    "limitations": "Autorig hiện chỉ nhận chain hoặc humanoid, với prior tỷ lệ và hai tay/hai chân cho nhánh humanoid. Skin authoring CPU giữ tối đa bốn ảnh hưởng mỗi vertex. Chưa có bằng chứng rig tự động cho sinh vật nhiều chi/đầu, xúc tu phân nhánh, khung vòng hoặc biến đổi topology. Chuyển động hợp lệ số học chưa chứng minh diễn xuất tự nhiên, thể tích cơ hay chất lượng da trong mọi tư thế.",
+    "reuse": "Giữ rig/rest/skin identity, hệ khớp, target IK, retarget mapping và đồng hồ motion. Tổng quát hóa body-plan thành cấu trúc có phần và quan hệ do quan sát/thiết kế xác định; thêm biến dạng theo tư thế và phép kiểm bề mặt trong cùng actor pipeline.",
+    "source_paths": [
+      "app/imaginery/actors.py",
+      "app/imaginery/actor_observations.py",
+      "app/imaginery/world_motion.py",
+      "app/imaginery/gpu_actor_adapter.py",
+      "tests/test_actor_v050.py",
+      "tests/test_actor_observations.py"
+    ]
+  },
+  {
+    "id": "B07",
+    "title": "Biểu cảm mặt, lời nói và ghép mặt với thân",
+    "state": "partial",
+    "evidence": "face.build_rig chọn active/protected vertices của target; face.from_video đọc frame và timestamp thật, dùng mốc mặt MediaPipe, loại similarity head pose rồi tạo morph delta. face.from_audio đọc phoneme/viseme có sample clock và hash của PCM. media.speech_to_face nối speech, alignment và face trong một source proposal. face.compose_body dùng cùng rest mesh, áp face morph trước actor skin; snapshot và GLB đi qua chung composition.",
+    "limitations": "Mặt video vẫn dựa cấu trúc và mốc mặt người. Viseme là chuyển động sinh từ lớp phoneme, không chứng minh biểu cảm cảm xúc hoặc cơ mặt sinh lý. Chưa có hệ điều khiển biểu cảm riêng cho nhiều mắt, nhiều hàm, màng, giáp hay thực thể dạng thể tích; chưa có nghiệm thu tổng hợp biểu cảm, da, tóc, cổ và quần áo trên nhân vật hoàn chỉnh.",
+    "reuse": "Giữ cơ chế active/protected, sample clock, rest owner và morph-before-skin. Bổ sung control region và corrective theo cấu trúc sinh vật, kiểm tổ hợp và chuyển tiếp biểu cảm, rồi đưa vào authoring/checkpoint chung thay vì dựng một pipeline mặt tách biệt.",
+    "source_paths": [
+      "app/imaginery/face_performance.py",
+      "app/imaginery/face_body_composition.py",
+      "app/imaginery/producer_wiring.py",
+      "docs/upgrade_v051/wiring.md",
+      "docs/upgrade_v051/wiring_implementation.json",
+      "tests/test_face_performance_v050.py"
+    ]
+  },
+  {
+    "id": "B08",
+    "title": "Không gian, kiến trúc, layout và quan hệ sử dụng",
+    "state": "partial",
+    "evidence": "space_tools giải bố trí phòng chữ nhật, adjacency, vách và lỗ cửa; đọc floorplan từ pixel với scale khai báo; cập nhật layout rồi đo connectivity bằng hình học collision/support và capsule sweep. space.create_world nhận layout đã commit, giữ source_basis, tạo collider trong world cùng ID; source đổi trong lúc tạo thì owner bị đóng.",
+    "limitations": "Domain hiện có cấu trúc phòng, biên và portal hữu hạn; không suy ra rằng đã có bộ hiểu mọi kiểu kiến trúc, địa hình hay công năng. Connectivity đo được không bao trùm toàn bộ khoảng mở cửa, thao tác người, khả năng tiếp cận và mọi quan hệ đồ vật. Chưa có chứng cứ cảnh lớn vẫn chỉnh cục bộ nhanh và giữ đầy đủ chi tiết.",
+    "reuse": "Giữ scene geometry, opening binding, layout graph, collider và world ownership. Mở quan hệ công năng thành contract có phép đo cụ thể, dùng cùng authoring_relations và invalidation để dời bàn, cửa hoặc tường cập nhật đúng những đường đi bị ảnh hưởng.",
+    "source_paths": [
+      "app/imaginery/space_tools.py",
+      "app/imaginery/bindings.py",
+      "app/imaginery/physics.py",
+      "app/imaginery/producer_wiring.py",
+      "docs/upgrade_v051/wiring.md"
+    ]
+  },
+  {
+    "id": "B09",
+    "title": "Vật lý, va chạm, vải, vật mềm và chất lỏng",
+    "state": "partial",
+    "evidence": "EngineHost thực sự tạo process Bullet riêng sở hữu rigid bodies và accepted-step clock. engine_worker nhận scene đã compile, áp gravity, impulse, collider và substep; nonrigid dùng Bullet soft body với neo-Hookean/mass-spring, anchor và self-collision. Fluid tính lực SPH đối xứng rồi đưa vào cùng bước Bullet; có state readback, checkpoint/replay và dựng surface từ mật độ. FCL cung cấp phép đo khoảng cách/giao cắt hình học riêng.",
+    "limitations": "Capsule sweep của physics.py là sweep rời rạc có giới hạn; không phải toàn bộ rigid-body solver. Fluid có ngân sách particle và surface grid hữu hạn, chưa có kiểm chứng quy mô sản xuất hoặc mọi chế độ vật lý. Vật mềm/vải đã có solver nhưng chưa chứng minh mô cơ, da, tóc và trang phục nhân vật phối hợp tự nhiên trong toàn dải chuyển động.",
+    "reuse": "Giữ một world owner và accepted clock cho tương tác, không cho mỗi subsystem chạy một thế giới độc lập. Kết nối state readback với snapshot/render, authoring relation, actor và các bài kiểm bảo toàn/tiếp xúc theo miền sử dụng.",
+    "source_paths": [
+      "app/imaginery/enginehost.py",
+      "app/imaginery/engine_worker.py",
+      "app/imaginery/nonrigid.py",
+      "app/imaginery/physics.py",
+      "app/imaginery/geometry_v050.py",
+      "tests/test_physics.py"
+    ]
+  },
+  {
+    "id": "B10",
+    "title": "Chế độ Play, tương tác game, mạng và trạng thái truyện",
+    "state": "partial",
+    "evidence": "SessionController tách editing, observer camera và ManualPlay khỏi authored source. NativeWorld có action, navigation theo collider, pickup/drop/toggle/use, inventory và flags; accepted event có identity và replay. NetworkAuthority mở TCP thật, xác thực gói và sequence, gắn peer với một actor. NCL lưu delta đã chấp nhận, branch và replay; outbox chuyển outcome world đã xác thực vào đúng branch.",
+    "limitations": "Network server hiện bind 127.0.0.1; đây chưa là bằng chứng multiplayer Internet, replication quy mô lớn hay chất lượng mạng thực. Navigation là lưới 2D tại cao độ hiện tại với kiểm collision, không phải mọi kiểu di chuyển. NCL lưu sự kiện do nguồn khác quyết định, không tự suy luận truyện hoặc vật lý. Chưa có nghiệm thu một game hoàn chỉnh chỉ từ các cơ chế này.",
+    "reuse": "Giữ tách authored source và Play state, event identity, inventory và outbox. Phần gameplay, nhân vật và nhiệm vụ mới cần đi qua những contract chung này; mở domain navigation và replication theo các bài chơi thật thay vì chỉ thêm endpoint.",
+    "source_paths": [
+      "app/imaginery/session_modes.py",
+      "app/imaginery/engine_worker.py",
+      "app/imaginery/network_game.py",
+      "app/imaginery/narrative.py",
+      "app/imaginery/enginehost.py"
+    ]
+  },
+  {
+    "id": "B11",
+    "title": "Render native, R2, preview và chất lượng ảnh",
+    "state": "partial",
+    "evidence": "Ảnh cuối chạy qua adapter Mitsuba hoặc LuxCore native, có PNG, EXR radiance tuyến tính, AOV và metadata thiết bị. video.py đánh giá geometry theo timeline và nhiều thời điểm phơi sáng. R2 dùng geometry/camera, depth/normal/object/material để chọn lịch sử; OIDN là bước lọc riêng. Các clip bồ nông, bờ biển và chân dung lưu frame native/MP4. gpu.preview đã có adapter snapshot sang raster profile hữu hạn và semantic token.",
+    "limitations": "R2UPSCALE chưa có: temporal.py ghi rõ không upscale và video metadata ghi native_resolution=true, upscale=false. R2 hiện không có lịch sử secondary ray đầy đủ. Preview D3D12 chưa được đồng nhất với final path tracer; profile chỉ hỗ trợ tập geometry/material/lighting được khai báo. Chất lượng ngang các engine/game tham chiếu, khung hình ổn định trong mọi cảnh và tốc độ realtime chưa được xác lập.",
+    "reuse": "Giữ raw radiance, retained frame, AOV, motion guides, checkpoint và cùng snapshot cho các backend. Phát triển R2UPSCALE và preview như consumer có phạm vi/so sánh rõ; cải thiện chất lượng cuối phải đo trên ảnh/chuyển động thực, không lấy thành công encode làm chất lượng render.",
+    "source_paths": [
+      "app/imaginery/renderer.py",
+      "app/imaginery/luxcore_backend.py",
+      "app/imaginery/temporal.py",
+      "app/imaginery/video.py",
+      "app/imaginery/gpu_preview.py",
+      "docs/R2_VIDEO.md",
+      "docs/NATIVE_RENDER_BACKENDS.md",
+      "docs/upgrade_v051/wiring.md"
+    ]
+  },
+  {
+    "id": "B12",
+    "title": "Timeline, phim, âm thanh và tài nguyên 2D có chuyển động",
+    "state": "partial",
+    "evidence": "Timeline source có track, keyframe và clip binding; evaluate_timeline áp thuộc tính theo thời điểm. Export video tạo frame native, giữ checkpoint và giải mã MP4 để so số frame/clock/pixel. Media producer có vector, atlas, particle, PCM mixing/DSP, Piper speech, Whisper transcription/forced alignment; các route projection 3D, normalize frame và vector clip đã nối Service với manifest, alpha, anchor, rational clock và asset closure. Recording giữ hoạt động thật của phiên.",
+    "limitations": "Track cơ bản hỗ trợ linear/step; không nên gọi đây là toàn bộ hệ biên tập phim, animation curve hoặc dựng âm thanh chuyên nghiệp. Bộ nhận diện/giọng nói cần model đã cài và domain kiểm thực. Đồng bộ clock và file đúng chưa chứng minh thoại, nhịp, biểu cảm, chuyển động và bố cục phim đạt mục tiêu nghệ thuật. Chưa có bằng chứng timeline lớn và phim dài vận hành trọn vẹn.",
+    "reuse": "Giữ một mốc thời gian có nguồn, sample clock âm thanh, frame PTS và asset identity. Nối animation, face, world, camera, âm thanh và output vào timeline chung; mở editing/shot/transition trên cấu trúc này và kiểm bằng clip có âm thanh, chuyển cảnh, seek/resume thật.",
+    "source_paths": [
+      "app/imaginery/store.py",
+      "app/imaginery/video.py",
+      "app/imaginery/media_tools.py",
+      "app/imaginery/audio_analysis.py",
+      "app/imaginery/media_projection.py",
+      "app/imaginery/recording.py",
+      "docs/upgrade_v051/wiring.md"
+    ]
+  },
+  {
+    "id": "B13",
+    "title": "Nhập tài nguyên, thư viện semantic và tái sử dụng",
+    "state": "partial",
+    "evidence": "assets.py nhập GLB/glTF/OBJ, giữ nguồn, texture, attribution và chuyển hệ Y-up sang mét/Z-up; có đánh giá skin/morph/imported clip. SemanticLibrary giữ bản asset bất biến, semantic roles, constraints, dependencies và các instance chỉnh độc lập. Resolve xét tương thích trước khi chọn; adaptation hiện có phép đo kích thước tam giác tĩnh và retime; migrate kiểm revision cùng private edits.",
+    "limitations": "Có import hoặc lưu thư viện không đồng nghĩa mọi extension/rig/material đều tương đương giữa consumer. Adaptation được giới hạn ở static triangle affine và timeline time, chưa tự hiểu hoặc chuyển toàn bộ rig, công năng không gian và appearance. Chưa có bằng chứng biến mọi kinh nghiệm sửa thành asset/tool dùng lại ở nhiều miền.",
+    "reuse": "Giữ dependency closure, attribution, semantic query, instance lineage và migration. Các preset sinh vật, cấu trúc, vật liệu, chuyển động và thao tác sửa mới cần đi vào thư viện hiện hữu, có domain/check riêng và bằng chứng dùng lại trên đầu vào khác.",
+    "source_paths": [
+      "app/imaginery/assets.py",
+      "app/imaginery/semantic_assets.py",
+      "app/imaginery/provenance.py",
+      "app/imaginery/capability_transactions.py",
+      "app/imaginery/extension_routes.py"
+    ]
+  },
+  {
+    "id": "B14",
+    "title": "Planner, TaskDriver, host và công cụ mở rộng",
+    "state": "partial",
+    "evidence": "CapabilityPlanner ghép provider từ fact/goal có type, shape, đơn vị và frame; TaskDriver giữ dependency, receipt, cancel/retry/resume và frontier. Host continuation là process được cấu hình thực, có request/response identity và ngân sách tiếp tục đã lưu. Factory có build/invoke, finite-AST proposal và synthesis với candidate được niêm phong trước validation riêng. Các route đã được gọi qua Service, không chỉ nằm trong bảng tên.",
+    "limitations": "Planner không diễn giải tự do mọi ý nghĩa; chữ ký semantic phải được khai báo riêng cho operation. Synthesis hiện là ngữ pháp hữu hạn, không phải tự phát minh mọi thuật toán 3D. Host/proposer không được tự cung cấp bởi kernel; phải có process thật được cấu hình. Luồng tự hoàn thành mọi sản phẩm vẫn chưa đạt chỉ nhờ transport và scheduling đã chạy.",
+    "reuse": "Giữ provider registry, domain admission, dependency receipt và process ownership. Đưa quan sát lỗi và cách sửa đã đo vào typed need/provider hiện hữu; công cụ mới phải có đầu vào, đầu ra, domain, chi phí và consumer kiểm thực trước khi planner dùng lại.",
+    "source_paths": [
+      "app/imaginery/capabilities.py",
+      "app/imaginery/capability_planner.py",
+      "app/imaginery/task_continuation.py",
+      "app/imaginery/tool_proposal.py",
+      "app/imaginery/synthesis.py",
+      "docs/upgrade_v051/wiring.md",
+      "tests/test_task_continuation_routes_v050.py"
+    ]
+  },
+  {
+    "id": "B15",
+    "title": "Kiểm chứng, chẩn đoán nguyên nhân và giữ mục tiêu gốc",
+    "state": "partial",
+    "evidence": "VerificationLoop giữ hợp đồng gốc, công việc theo dependency, check riêng, lịch sử causal repair và receipt còn hiệu lực; footprints tường minh cho phép dùng lại kết quả độc lập. Production review giữ ảnh gốc/hash và observation của host. Diagnosis chạy probe private và đo trong worker riêng; bridge đo lại trial rồi đưa transform repair vào work item hiện hữu, giữ check gốc. CPS/NCL context và proof closure được lưu để tiếp tục.",
+    "limitations": "Diagnosis hiện chỉ nhận position/rotation/scale và các phép đo đã khai báo, chưa chẩn đoán đầy đủ nguyên nhân từ normal, topology, vật liệu hoặc ánh sáng. Footprint không biết phải buộc toàn cảnh; phụ thuộc ngoài không khai báo không được tự suy ra. Full-scope còn yêu cầu chưa binding/chưa thực thi; số test cơ chế không chứng minh chất lượng sản phẩm hay không còn lỗi.",
+    "reuse": "Giữ immutable goal, current evidence, causal history và consumer cuối. Mở loại probe và quan sát bằng những route đo được; thêm dependency theo bộ phận, vật liệu, camera, thời gian vào cùng cơ chế freshness để sửa đúng nguyên nhân và giữ phần đã đạt.",
+    "source_paths": [
+      "app/imaginery/verification_loop.py",
+      "app/imaginery/verification_context.py",
+      "app/imaginery/diagnosis.py",
+      "app/imaginery/diagnosis_worker.py",
+      "app/imaginery/production_review.py",
+      "app/imaginery/control_wiring.py",
+      "app/imaginery/proof_closure.py",
+      "app/imaginery/scope_wiring.py",
+      "docs/upgrade_v051/wiring_implementation.json"
+    ]
+  },
+  {
+    "id": "B16",
+    "title": "Xuất GLB, dự án di chuyển được và bàn giao có consumer",
+    "state": "verified_mechanism",
+    "evidence": "Service đóng băng authored/compiled source trước export; GLB được đọc lại và receipt gắn đúng byte candidate. production.inspect_export dùng consumer độc lập để so geometry/material. Project bundle giữ closure của asset, kiểm CRC, di chuyển và mở lại nguồn. Bài chân dung cuối có đối chiếu 15 primitive, 45 texture channel và geometry error bằng 0; ZIP mở lại 118 dependency, không có dependency ngoài, fingerprint dữ liệu khớp. Cảnh ghế cũng có kiểm GLB độc lập.",
+    "limitations": "Những số đo trên chứng minh truyền đúng dữ liệu của các mẫu đã kiểm. Chúng không làm mô hình nguồn trở thành đạt chất lượng. ZIP chân dung vẫn FAIL ở inspection do lỗi nguồn còn tồn tại; toàn bộ animation/rig/volume/material đặc thù giữa mọi consumer chưa được chứng minh. Native material mapping có loss report riêng.",
+    "reuse": "Giữ candidate, sealed receipt, independent decoder, relocation check và phân biệt data fidelity với product acceptance. Mỗi biểu diễn mới phải mở rộng export/readback contract tương ứng, đồng thời bàn giao cả nguồn chỉnh được và tài nguyên cần thiết.",
+    "source_paths": [
+      "app/imaginery/service.py",
+      "app/imaginery/assets.py",
+      "app/imaginery/production_check.py",
+      "app/imaginery/portability.py",
+      "app/imaginery/portable_import.py",
+      "evidence/portrait_benchmark_v051_20261122/delivery_checks.json",
+      "evidence/spatial_authoring_v051/native_chair_final/audit-summary.json"
+    ]
+  },
+  {
+    "id": "B17",
+    "title": "Windows/Linux, GPU vật lý và phát hành toàn bộ Studio",
+    "state": "unverified",
+    "evidence": "Có launcher/runtime riêng cho Windows và Linux, device probing, backend selection, worker process và metadata thiết bị thật. Các hồ sơ v0.2/v0.3 có CPU execution trên hai nền tảng theo đúng revision lịch sử. v0.5.1 có stage/qualification/package và Windows builder cho deformation, raster, integer queue; quy trình giữ exact source/runtime và worker bytes đã đo. Đã đối chiếu 116 file mã local với GitHub main được chỉ định, tất cả khớp Git blob.",
+    "limitations": "Nghiệm thu toàn bộ v0.5.1 còn mở: wiring_implementation ghi Windows native adapter/build và qualification đang chờ; không có đủ full-scope capsule cùng positive physical-GPU evidence để nhận phát hành hoàn chỉnh. VM Linux không có GPU; WARP, probe, build và CPU pass không xác nhận GPU vật lý. Runtimes cũ có bằng chứng không tự xác nhận candidate mới. Không có cơ sở tuyên bố chạy được trên mọi GPU.",
+    "reuse": "Giữ build/stage/restore và source identity; hoàn tất đúng candidate trên Linux, Windows và phần cứng mục tiêu, đo feature profile và hiệu năng riêng. Lấy các hồ sơ lịch sử làm baseline hồi quy, không đổi nhãn chúng thành kết quả hiện tại.",
+    "source_paths": [
+      "app/imaginery/devices.py",
+      "app/imaginery/gpu_deform.py",
+      "app/imaginery/gpu_raster.py",
+      "app/imaginery/gpu_transport.py",
+      "docs/NATIVE_RENDER_BACKENDS.md",
+      "docs/upgrade_v051/qualification.md",
+      "docs/upgrade_v051/wiring_implementation.json",
+      "tools/package_v051.py",
+      "tools/run_v051_checks.py"
+    ]
+  },
+  {
+    "id": "B18",
+    "title": "Bài chân dung hiện tại: dữ liệu xuất được, chất lượng chưa đạt",
+    "state": "failed_quality",
+    "evidence": "Bài benchmark 22/11/2026 đã chạy tuyến dựng, render các góc, GLB và ZIP có đối chiếu độc lập, cùng video camera quay một vòng 144 frame native. final_report.json ghi DELIVERED_FOR_HUMAN_REVIEW_QUALITY_NOT_ACCEPTED; delivery_checks.json ghi visual_acceptance=NOT_ACCEPTED. Inspection còn tam giác suy biến ở áo, orientation thay đổi trên anatomy và hai khoảng hở mí mắt; nhận xét ảnh giữ các lỗi tóc, vùng đầu, cổ áo, vai và appearance.",
+    "limitations": "Đây là một phép thử quan trọng của Studio, không đại diện toàn bộ mục tiêu engine. Mẫu còn là hình học tĩnh; clip quay camera không chứng minh biểu cảm, skinning hoặc toàn thân. GLB/MP4 đúng file không bù được likeness và visual quality chưa đạt. Thời gian các đợt có phạm vi đo khác nhau, chưa có đối chứng tốc độ chuẩn hóa để kết luận vượt v0.3.",
+    "reuse": "Giữ toàn bộ input, checkpoint, các lần thất bại và independent review làm bài hồi quy. Dùng nguyên nhân được đo để sửa producer/hợp đồng chung, rồi kiểm lại bài này cùng đồ vật, không gian, sinh vật, chuyển động, vật liệu, phim và game; không tối ưu toàn Studio chỉ cho một khuôn mặt.",
+    "source_paths": [
+      "app/imaginery/reconstruction_portrait.py",
+      "app/imaginery/portrait_body_contact.py",
+      "app/imaginery/portrait_detail.py",
+      "evidence/portrait_benchmark_v051_20261122/final_report.json",
+      "evidence/portrait_benchmark_v051_20261122/delivery_checks.json"
+    ]
+  }
+]

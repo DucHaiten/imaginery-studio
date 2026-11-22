@@ -202,7 +202,7 @@ def configure(source, request):
         bound=next((c for c in criteria if c['id']=='goal.parts'),None)
         if bound:bound.update(kind='parts',required=True,parts=goal['required_parts'])
         else:criteria.append({'id':'goal.parts','kind':'parts','required':True,'parts':goal['required_parts']})
-    if (goal.get('views') or goal['profile'] in {'asset','reference_asset'}) and not any(c.get('kind')=='views' and c.get('required',True) for c in criteria):
+    if (goal.get('views') or goal['profile'] in {'asset','reference_asset','procedural_asset'}) and not any(c.get('kind')=='views' and c.get('required',True) for c in criteria):
         criteria.append({'id':'goal.views','kind':'views','required':True})
     if goal['profile']=='reference_asset' and not any(c.get('kind')=='likeness' and c.get('required',True) for c in criteria):
         criteria.append({'id':'goal.reference_fidelity','kind':'likeness','required':True})
@@ -417,7 +417,7 @@ class ProjectWorkflow:
         source=self.store.snapshot() if source is None else source
         goal=source.get('workflow',{}).get('goal',{})
         if goal.get('views'):return copy.deepcopy(goal['views'])
-        if goal.get('profile') in {'asset','reference_asset'}:
+        if goal.get('profile') in {'asset','reference_asset','procedural_asset'}:
             if compiled is None:
                 from .snapshot import prepare_snapshot
                 compiled=prepare_snapshot(source,self.store.project_dir)
