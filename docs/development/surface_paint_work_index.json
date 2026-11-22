@@ -1,0 +1,236 @@
+{
+  "schema": "imaginery.work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "date": "2026-11-23",
+  "timezone": "Asia/Saigon",
+  "qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
+  "technical_direction": "docs/development/ink_surface_authoring_direction.md",
+  "source_owner": "ProjectStore through StudioService and existing AuthoringSession",
+  "goal": "Make local base-color and roughness strokes editable source operations, preserve them during mesh and producer continuation, and consume the same source in native rendering, GLB and a fresh portable project.",
+  "predecessor": {
+    "work_index": "docs/development/surface_domain_work_index.json",
+    "implementation_hash": "2d4030730dbfecfb9f7d18e6d4017580bbd3513afc450a637c143ee3bc82eae2",
+    "repository_version": "v0.5.1-progress.2"
+  },
+  "steps": [
+    {
+      "id": "SP01",
+      "objective": "Recover and integrate the unfinished persistent stroke source model",
+      "inputs": [
+        "SD01 through SD04",
+        "Retained stroke implementation from previous continuation"
+      ],
+      "action": "Validate ordered add, replace and remove operations, owner and current domain identity through ordinary authoring.edit and authoring.step",
+      "deliverable": "Persistent entity/part stroke stack and discoverable public operations",
+      "depends_on": [],
+      "check": "Stale or unrelated edits do not publish; replay is idempotent; removing a stroke restores the preceding stack",
+      "state": "completed_for_declared_rigid_scope",
+      "evidence": [
+        "tests/test_surface_paint_v051.py",
+        "tests/test_surface_paint_integration_v051.py",
+        "evidence/surface_paint_v051/native_attempt_e/stroke-source-checks.json"
+      ]
+    },
+    {
+      "id": "SP02",
+      "objective": "Compile private part materials without altering source maps or unrelated parts",
+      "inputs": [
+        "SP01",
+        "Existing texture and field materials"
+      ],
+      "action": "Compose linear base-color and roughness in retained metric coordinates, preserve source sampling and unpainted texels, validate reusable cache inputs and outputs",
+      "deliverable": "Shared renderer/export material compilation",
+      "depends_on": [
+        "SP01"
+      ],
+      "check": "Numerical channel equations, source byte retention, multipart isolation, existing alpha/normal/metallic channels and cache reconstruction",
+      "state": "completed_for_declared_rigid_scope",
+      "evidence": [
+        "evidence/surface_paint_v051/native_attempt_e/compiled-isolation.json",
+        "evidence/surface_paint_v051/native_attempt_e/painted-compiled-material.json",
+        "evidence/surface_paint_v051/affected_regression_attempt_b/summary.json",
+        "evidence/surface_paint_v051/harness_recheck_attempt_c/summary.json"
+      ]
+    },
+    {
+      "id": "SP03",
+      "objective": "Observe real native paint and isolated roughness response on the retained compass",
+      "inputs": [
+        "SP02",
+        "Exact SD04 portable compass",
+        "Frozen application and harness bytes"
+      ],
+      "action": "Render baseline and painted source; add, replace and remove a temporary stroke; compare roughness-only intervention under the same light and sampling",
+      "deliverable": "Raw films, displayed frames, source requests and actual observer notes",
+      "depends_on": [
+        "SP02"
+      ],
+      "check": "Visible local mark, isolated roughness response, restored frame and unchanged unrelated geometry/material source",
+      "state": "completed_for_declared_rigid_scope",
+      "evidence": [
+        "evidence/surface_paint_v051/native_attempt_e/native-material-review.json",
+        "evidence/surface_paint_v051/native_attempt_e/paint-native-comparison.json",
+        "evidence/surface_paint_v051/native_attempt_e/roughness-native-comparison.json",
+        "evidence/surface_paint_v051/native_attempt_e/restored-native-comparison.json"
+      ]
+    },
+    {
+      "id": "SP04",
+      "objective": "Retain strokes through topology changes and compatible procedural continuation",
+      "inputs": [
+        "SP03",
+        "Mixed atlas/refinement history",
+        "Existing staged asset producer"
+      ],
+      "action": "Re-atlas and refine the painted region, explicitly adopt retained structured source into a fresh procedural session after portable reopening, modify a compatible baseline and advance only after actual native checkpoint observations.",
+      "deliverable": "Editable continued compass with identical authored stroke stack and retained maps",
+      "depends_on": [
+        "SP03"
+      ],
+      "check": "Ordinary duplicate creation stays rejected. Explicit adoption validates retained owners and preserves material/light/manual edits. Stroke locations, compiled map bytes and protected dial positions survive while requested producer geometry changes.",
+      "state": "completed_for_declared_rigid_scope",
+      "evidence": [
+        "evidence/surface_paint_v051/native_attempt_e/topology-retention.json",
+        "evidence/surface_paint_v051/native_attempt_e/regeneration-retention.json",
+        "evidence/surface_paint_v051/native_attempt_e/native-continuation-review.json",
+        "tests/test_asset_adoption_v051.py"
+      ]
+    },
+    {
+      "id": "SP05",
+      "objective": "Consume real exported material channels and reopen a portable project",
+      "inputs": [
+        "SP04",
+        "Current native snapshot"
+      ],
+      "action": "Export GLB and portable source, independently decode geometry and channel images/transforms/samplers, then render in a separate interpreter",
+      "deliverable": "GLB, project bundle, material/geometry comparisons and fresh-process native frame",
+      "depends_on": [
+        "SP04"
+      ],
+      "check": "Exported base-color/roughness values agree within declared encoding bounds; relocated source and maps agree; fresh render matches the final source frame",
+      "state": "completed_for_declared_static_consumer_scope",
+      "evidence": [
+        "evidence/surface_paint_v051/consumer_attempt_f/consumer-summary.json",
+        "evidence/surface_paint_v051/consumer_attempt_f/glb-geometry.json",
+        "evidence/surface_paint_v051/consumer_attempt_f/glb-material.json",
+        "evidence/surface_paint_v051/consumer_attempt_f/glb-material-owner-projection.json",
+        "evidence/surface_paint_v051/consumer_attempt_f/portable-native-comparison.json",
+        "evidence/surface_paint_v051/consumer_attempt_f/actual-portable-review.json"
+      ]
+    },
+    {
+      "id": "SP06",
+      "objective": "Publish the verified source and usable result as the next progress version",
+      "inputs": [
+        "SP05",
+        "Affected regression on unchanged source",
+        "Current upstream HEAD"
+      ],
+      "action": "Retain exact source, evidence and failed attempts; update current indexes and increasing version; publish selected bytes without replacing unrelated files",
+      "deliverable": "v0.5.1-progress.3 source, visible result and evidence",
+      "depends_on": [
+        "SP05"
+      ],
+      "check": "Remote tree matches the measured overlay and prior remote leaves remain intact",
+      "state": "publication_prepared_awaiting_remote_tree_verification",
+      "evidence": [
+        "REPOSITORY_VERSION.json",
+        "evidence/surface_paint_v051/README.md",
+        "evidence/surface_paint_publication_manifest_v051.json"
+      ]
+    }
+  ],
+  "full_P1_complete": false,
+  "full_P2_complete": false,
+  "product_accepted": false,
+  "original_obligation_ids": [
+    "DC04",
+    "W-C03",
+    "GO-C03",
+    "UC-C03-03/NR-SP-10",
+    "AC18",
+    "PF06",
+    "Q02",
+    "Q09",
+    "Q10"
+  ],
+  "scope": "Rigid retained metric chart paint. Original qualification prerequisites and final character/game/film outcomes remain open.",
+  "subsequent_frontier": "Explicit native actor rest/posed correspondence and material ownership, then facial composition with shared native and animated-export normal evaluation.",
+  "upstream_checked": "d1a2d56adcd6bd74a7b6487590c612773dcb8a57",
+  "implementation_hash": "808bbf4452bffcde61e23ec260d429c610647cdfaba2552945b67a1851da0744",
+  "status": "bounded_material_stroke_and_retained_adoption_mechanism_qualified_publication_prepared",
+  "retained_failed_attempts": [
+    {
+      "path": "evidence/surface_paint_v051/native_attempt_a/attempt-status.json",
+      "cause": "Overbroad one-tile admission rejected representable interior paint on a clamped exterior domain."
+    },
+    {
+      "path": "evidence/surface_paint_v051/native_attempt_b/attempt-status.json",
+      "cause": "Raw native job paths differed while actual unchanged dependency bytes matched; checker repaired without changing application."
+    },
+    {
+      "path": "evidence/surface_paint_v051/native_attempt_c/attempt-status.json",
+      "cause": "Paint, roughness and topology passed; fresh procedural ownership rejected existing structured IDs. Explicit source adoption was implemented and qualified in later native attempts."
+    },
+    {
+      "path": "evidence/surface_paint_v051/native_attempt_d/attempt-status.json",
+      "cause": "Native paint, topology and fresh adoption passed. Material selection and the generic geometry consumer used context-dependent private cache IDs.",
+      "correction": "evidence/surface_paint_v051/native_attempt_d/geometry-scope-correction.json",
+      "scope_note": "The correction preserves the initial report and clarifies that all numeric geometry checks passed while its aggregate also failed the dial material-ID predicate."
+    },
+    {
+      "path": "evidence/surface_paint_v051/native_attempt_e/attempt-status.json",
+      "cause": "Full native continuation and decoded material channels passed. The separate generic geometry checker still compared the local and export-frozen private material IDs literally.",
+      "follow_on": "consumer_attempt_f separately qualifies these exact candidate bytes against the immutable native proof and unchanged application. E retains its original stopped checker status."
+    }
+  ],
+  "affected_validation": {
+    "application_basis": "808bbf4452bffcde61e23ec260d429c610647cdfaba2552945b67a1851da0744",
+    "broad": "evidence/surface_paint_v051/affected_regression_attempt_b/summary.json",
+    "broad_modules": 33,
+    "broad_collected": 490,
+    "broad_passed": 489,
+    "broad_failed": 0,
+    "broad_errors": 0,
+    "broad_skipped": 1,
+    "broad_skip_reason": "Unchanged unavailable original curated head fixture",
+    "current_consumer_checker": "evidence/surface_paint_v051/harness_recheck_attempt_c/summary.json",
+    "current_checker_passed": 25,
+    "scope_note": "The broad run retains its original checker source. Subsequent pure consumer-checker repairs have their own focused receipts. These overlapping counts are not summed.",
+    "historical_broad": "evidence/surface_paint_v051/affected_regression_attempt_a/summary.json",
+    "historical_checker": "evidence/surface_paint_v051/harness_recheck_attempt_a/summary.json",
+    "intermediate_checker": "evidence/surface_paint_v051/harness_recheck_attempt_b/summary.json"
+  },
+  "native_measurements": {
+    "attempt": "evidence/surface_paint_v051/native_attempt_e",
+    "paint_changed_pixels": 728,
+    "roughness_changed_pixels": 587,
+    "changed_pixel_linear_radiance_threshold": 0.01,
+    "restored_raw_film_identical": true,
+    "protected_top_vertices": 278,
+    "unselected_entities_exact": 12,
+    "source_revision": 27,
+    "producer_complete": true,
+    "full_consumer_qualification_passed": true
+  },
+  "repository_version": "v0.5.1-progress.3",
+  "consumer_qualification": {
+    "summary": "evidence/surface_paint_v051/consumer_attempt_f/consumer-summary.json",
+    "native_parent": "evidence/surface_paint_v051/native_attempt_e",
+    "same_parent_candidate_bytes": true,
+    "parent_input_files_unchanged": 1537,
+    "checks_passed": 12,
+    "material_predicates_passed": 24,
+    "glb_parts": 13,
+    "vertices": 6843,
+    "triangles": 7158,
+    "base_color_maximum_linear_error": 0.003880500026919864,
+    "roughness_maximum_linear_error": 0.0019606554322117997,
+    "normal_texels_exact": true,
+    "portable_png_identical": true,
+    "portable_raw_film_identical": true,
+    "native_producer_rerun": false,
+    "actual_review": "evidence/surface_paint_v051/consumer_attempt_f/actual-portable-review.json"
+  }
+}

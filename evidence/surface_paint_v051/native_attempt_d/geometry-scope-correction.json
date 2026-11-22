@@ -1,0 +1,11 @@
+{
+  "corrects": "attempt-status.json/geometry_consumers_passed",
+  "prior_status_sha256": "3bf8bb7fa811f7cdcc669ddcfa6eae9b128c2e4f0edbb62f7e0982c32b672ec2",
+  "correct_value": false,
+  "all_numeric_geometry_checks_passed": true,
+  "generic_geometry_report_passed": false,
+  "failed_predicate": "parts/survey-dial/dial/checks/material_assignment",
+  "explanation": "Root initially read a truncated report and over-stated the generic consumer aggregate. All13 parts pass numeric positions, transforms, faces, indices and UV checks. The dial cache-ID assignment predicate is false. The original native/continuation scope and stopped consumer status remain unchanged; this correction preserves the prior report bytes.",
+  "evidence": "glb-geometry.json",
+  "implementation_hash": "808bbf4452bffcde61e23ec260d429c610647cdfaba2552945b67a1851da0744"
+}

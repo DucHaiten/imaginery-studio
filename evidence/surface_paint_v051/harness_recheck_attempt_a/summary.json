@@ -1,0 +1,40 @@
+{
+  "schema": "imaginery.targeted-material-consumer-validation.v1",
+  "application_implementation_hash": "c76a58ed849dbb27f57da2f745077b39ff6cb0c0e1449723c1b8d0ece9cf5efd",
+  "scope": "Independent GLB sampler/channel proofs, real compiled isolation across per-job dependency paths, and portable worker basis",
+  "counts": {
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "passed": 15,
+  "status": "passed",
+  "source_identity_capture": "After the targeted run; these coordinated source files were not changed during the run",
+  "sources": [
+    {
+      "path": "tools/qualify_surface_paint_v051.py",
+      "sha256": "895a2b6b66ef12fbb37bee82394fbf81727219c55fcaa26268aaeae85ee8f92f"
+    },
+    {
+      "path": "tests/test_surface_paint_qualification_v051.py",
+      "sha256": "e28414c530a310bd4525b26a8a75abe231afaf1bec4cdc052ad0187f2670d44c"
+    }
+  ],
+  "junit": {
+    "path": "/workspace/scratch/fd1dccedd6db/paint-harness-current.xml",
+    "sha256": "720ef61739404d4d9bd921deeb203b3022282d463e68a1633c945c18c7364344"
+  },
+  "elapsed_seconds": 2.724,
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_surface_paint_qualification_v051.py",
+    "--disable-warnings",
+    "--junitxml=/workspace/scratch/fd1dccedd6db/paint-harness-current.xml"
+  ],
+  "application_mutated_for_harness_repair": false,
+  "broad_regression_replaced": false
+}

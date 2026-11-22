@@ -1,0 +1,17 @@
+{
+  "schema": "imaginery.surface-paint-failed-attempt.v051",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "implementation_hash": "c76a58ed849dbb27f57da2f745077b39ff6cb0c0e1449723c1b8d0ece9cf5efd",
+  "status": "failed_retained",
+  "phase": "compiled_material_isolation_check",
+  "cause": "The checker compared raw native snapshot file paths. Each native job intentionally owns a distinct frozen dependency directory, so equal unchanged mesh and texture bytes had different absolute paths. Both independent source-channel equations passed before this checker stopped the run.",
+  "diagnostic_observation": {
+    "other_entities_equal_after_actual_file_content_projection": true,
+    "existing_materials_equal_after_actual_file_content_projection": true
+  },
+  "repair_direction": "Compare existing source fields with actual file references replaced by their read SHA256 identity, and retain all nonpath fields and material assignments. Add a different-path/same-bytes positive test and different-path/different-bytes rejection.",
+  "harness_sha256": "e4be18dba04584f4d20880fb4bc5da31c2bea89ef4b6238381a4791c67389a66",
+  "application_change_required": false,
+  "requirements_or_tolerances_changed": false,
+  "later_attempt_required": true
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "imaginery.surface-paint-failed-attempt.v051",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "implementation_hash": "7d0aa57dd1c4d959faa03b2ab2a43bfdabcb45b4746af8ba648b3ac058595f22",
+  "status": "failed_retained",
+  "phase": "ordinary_compound_paint",
+  "observed": {
+    "status": "edit_rejected",
+    "source_committed": false,
+    "error": {
+      "type": "SurfacePaintError",
+      "message": "Local paint requires the bounded domain in one texture tile; use an explicit common-chart bake for repeated or clamped aliasing"
+    }
+  },
+  "cause": "The initial admission rule required every coordinate in the selected part bounds to fit one texture tile. The actual retained compass has a clamped side strip outside that tile, although the requested stroke is strictly interior and leaves all clamped boundary texels unchanged.",
+  "repair_direction": "Use channel-specific transformed stroke-support proof with a half-texel border margin for clamp-only exterior coordinates, preserving original maps, sampling and full domain bounds. Repeat/mirror aliases and boundary-crossing strokes remain explicitly unsupported until a correspondence-preserving rebake is implemented.",
+  "requirements_unchanged": true,
+  "source_geometry_or_texture_changed_to_pass": false,
+  "later_attempt_required": true,
+  "artifacts": [
+    "contract.json",
+    "before.png",
+    "before.exr",
+    "painted-request.json",
+    "painted-result.json",
+    "failed-implementation.zip",
+    "failed-implementation-manifest.json"
+  ]
+}

@@ -15,7 +15,7 @@ import re
 
 import numpy as np
 
-from .authoring_geometry import _persist, _read
+from .authoring_geometry import _owner_check, _persist, _read
 from .meshes import active_geometry_parts, primitive_mesh_arrays, rounded_box, validate_mesh_arrays
 from .physics import matrix
 from .store import digest, validate_source
@@ -154,9 +154,12 @@ def _materials(values, prefix):
 
 
 def _configuration(args, source):
-    allowed = {'recipe', 'prefix', 'name', 'materials', 'stages', 'parts', 'lights', 'spatial_relations'}
+    allowed = {'recipe', 'prefix', 'name', 'materials', 'stages', 'parts', 'lights', 'spatial_relations', 'adopt_existing'}
     if not isinstance(args, dict) or set(args) - allowed or args.get('recipe') != 'asset':
         raise ValueError('Unknown structured asset arguments')
+    adopt = args.get('adopt_existing', False)
+    if type(adopt) is not bool:
+        raise ValueError('adopt_existing must be an explicit boolean')
     prefix = _id(args.get('prefix', 'asset'), 'asset prefix')
     stages = args.get('stages', ['blockout', 'structure', 'detail'])
     if not isinstance(stages, list) or not 1 <= len(stages) <= 8 or len(set(stages)) != len(stages):
@@ -226,10 +229,12 @@ def _configuration(args, source):
         lights.append(light)
     ids = [prefix + '-' + p['id'] for p in parts] + [l['id'] for l in lights]
     existing = {e['id'] for e in source['entities']} | {l['id'] for l in source.get('lights', [])}
-    if len(set(ids)) != len(ids) or existing & set(ids):
+    if len(set(ids)) != len(ids) or not adopt and existing & set(ids):
         raise ValueError('Asset instance IDs collide; choose a distinct prefix')
-    if {m['id'] for m in materials.values()} & set(source.get('materials', {})):
+    if not adopt and {m['id'] for m in materials.values()} & set(source.get('materials', {})):
         raise ValueError('Asset material IDs already exist; choose a distinct prefix')
+    if adopt:
+        _adopt_retained(source, prefix, parts, materials, lights)
     name = args.get('name', prefix)
     if not isinstance(name, str) or not name:
         raise ValueError('Asset name must be a nonempty string')
@@ -237,7 +242,71 @@ def _configuration(args, source):
     if not isinstance(relations, list):
         raise ValueError('Asset spatial_relations must be an explicit relation list')
     return {'prefix': prefix, 'name': name, 'stages': [s for s in stages if any(p['stage'] == s for p in parts)],
-            'materials': materials, 'parts': parts, 'lights': lights, 'spatial_relations': copy.deepcopy(relations)}
+            'materials': materials, 'parts': parts, 'lights': lights, 'spatial_relations': copy.deepcopy(relations),
+            'adopt_existing': adopt}
+
+
+def _retained_part(source, entity, part, prefix, *, root=None):
+    """Admit one declared rigid owner without rewriting its retained source."""
+    eid = prefix + '-' + part['id']
+    params = entity.get('params', {})
+    owner = params.get('asset_authoring', {})
+    if (entity.get('id') != eid or entity.get('kind') != 'mesh' or not isinstance(owner, dict) or
+            owner.get('schema') != SCHEMA or type(owner.get('version')) is not int or owner['version'] != VERSION or
+            owner.get('part_id') != part['id']):
+        raise ValueError('Adoption requires the declared retained asset owner for ' + eid)
+    _owner_check(source, entity)
+    if params.get('source_mesh') or params.get('import'):
+        raise ValueError('Adoption cannot replace an inline or imported geometry owner for ' + eid)
+    _shape(owner.get('shape'))
+    if not isinstance(owner.get('spec_sha256'), str) or re.fullmatch(r'[0-9a-f]{64}', owner['spec_sha256']) is None:
+        raise ValueError('Adoption requires a retained asset specification identity for ' + eid)
+    generated = owner.get('generated_transform')
+    expected_parent = prefix + '-' + part['attach']['part'] if 'attach' in part else None
+    if not isinstance(generated, dict) or 'parent' not in generated or generated['parent'] != expected_parent:
+        raise ValueError('Adoption attachment ownership differs for ' + eid)
+    for field in ('position', 'rotation', 'scale'):
+        _vector(generated.get(field), 'retained generated ' + field, positive=field == 'scale')
+    material = source.get('materials', {}).get(entity.get('material'))
+    if not isinstance(material, dict) or material.get('id') != entity.get('material'):
+        raise ValueError('Adoption requires the retained part material for ' + eid)
+    for label, geometry in (('geometry', entity.get('geometry')), ('baseline', owner.get('baseline_geometry'))):
+        if (not isinstance(geometry, dict) or geometry.get('parts') or geometry.get('import_record') or
+                geometry.get('id') != part['id'] or geometry.get('source_entity_id') != eid or
+                geometry.get('format') != 'ply'):
+            raise ValueError('Adoption requires matching retained PLY ' + label + ' ownership for ' + eid)
+        name, sha = geometry.get('path'), geometry.get('artifact_sha256')
+        if (not isinstance(name, str) or not name or Path(name).is_absolute() or '..' in Path(name).parts or
+                Path(name).suffix.lower() != '.ply' or not isinstance(sha, str) or re.fullmatch(r'[0-9a-f]{64}', sha) is None):
+            raise ValueError('Adoption requires a retained PLY ' + label + ' path and byte identity for ' + eid)
+        if root is not None:
+            _read(geometry, root)
+
+
+def _adopt_retained(source, prefix, parts, materials, lights, *, root=None):
+    """Explicit adoption requires every declared owner, never a partial collision bypass.
+
+    Portable projects retain these source declarations and mesh dependencies;
+    they do not retain a live procedural checkpoint. This validates a fresh
+    plan against that source. Execution rechecks the current chunk and bytes
+    before generating anything, then uses the same ordinary merge path.
+    """
+    entities = source.get('entities', []);retained_lights = source.get('lights', [])
+    for part in parts:
+        eid = prefix + '-' + part['id']
+        matches = [entity for entity in entities if entity.get('id') == eid]
+        if len(matches) != 1 or any(light.get('id') == eid for light in retained_lights):
+            raise ValueError('Adoption requires exactly one retained asset part ' + eid)
+        _retained_part(source, matches[0], part, prefix, root=root)
+    for material in materials.values():
+        retained = source.get('materials', {}).get(material['id'])
+        if not isinstance(retained, dict) or retained.get('id') != material['id']:
+            raise ValueError('Adoption requires the declared asset material ' + material['id'])
+    for light in lights:
+        matches = [item for item in retained_lights if item.get('id') == light['id']]
+        if (len(matches) != 1 or any(entity.get('id') == light['id'] for entity in entities) or
+                matches[0].get('type') != light['type']):
+            raise ValueError('Adoption requires the declared asset light owner ' + light['id'])
 
 
 def build_plan(args, source):
@@ -251,13 +320,19 @@ def build_plan(args, source):
         parents = {p['attach']['part'] for p in parts if 'attach' in p}
         dependencies = sorted({prefix + ':' + by_id[p]['stage'] for p in parents} |
                               ({prefix + ':' + config['stages'][index - 1]} if index else set()))
+        reads = ['/entities/' + prefix + '-' + p + '/' + field for p in parents for field in ('kind', 'geometry')]
+        reads += ['/entities/' + prefix + '-' + p['id'] + '/params/asset_authoring/shape' for p in parts]
+        if config['adopt_existing']:
+            reads += ['/entities/' + prefix + '-' + p['id'] for p in parts]
+            reads += ['/materials/' + material['id'] + '/id' for material in config['materials'].values()]
+            reads += ['/lights/' + light['id'] for light in config['lights']] if index == 0 else []
         chunks.append({'id': prefix + ':' + stage, 'depends_on': dependencies,
-            'reads': sorted(['/entities/' + prefix + '-' + p + '/' + field for p in parents for field in ('kind', 'geometry')] +
-                            ['/entities/' + prefix + '-' + p['id'] + '/params/asset_authoring/shape' for p in parts]),
+            'reads': sorted(set(reads)),
             'writes': [prefix + '-' + part['id'] for part in parts],
             'light_writes': [l['id'] for l in config['lights']] if index == 0 else [],
             'payload': {'stage': stage, 'prefix': prefix, 'parts': parts,
-                        'materials': config['materials'], 'lights': config['lights'] if index == 0 else []}})
+                        'materials': config['materials'], 'lights': config['lights'] if index == 0 else [],
+                        'adopt_existing': config['adopt_existing']}})
     return {'id': prefix + ':structured-asset', 'schema': SCHEMA, 'version': VERSION,
             'name': config['name'], 'owned_entity_ids': owned,
             'owned_light_ids': [l['id'] for l in config['lights']],
@@ -362,6 +437,9 @@ def _merge(existing, candidate, root):
     if baseline.get('artifact_sha256') == fresh['baseline_geometry']['artifact_sha256']:
         _read(existing['geometry'], root)
         candidate['geometry'] = copy.deepcopy(existing['geometry'])
+        # A portable archive rewrites dependency paths without changing bytes.
+        # Keep that validated reference when the baseline itself did not change.
+        fresh['baseline_geometry'] = copy.deepcopy(baseline)
     elif existing['geometry'].get('artifact_sha256') == baseline.get('artifact_sha256'):
         # A retained, unedited baseline can be regenerated with a different
         # tessellation. There are no vertex/UV deltas requiring correspondence.
@@ -410,6 +488,8 @@ def _merge(existing, candidate, root):
 
 def execute_chunk(chunk, source, root):
     root = Path(root).resolve();payload = chunk['payload'];proposal = copy.deepcopy(source)
+    if payload.get('adopt_existing'):
+        _adopt_retained(source, payload['prefix'], payload['parts'], payload['materials'], payload['lights'], root=root)
     material_ids = []
     for material in payload['materials'].values():
         if material['id'] not in proposal['materials']:

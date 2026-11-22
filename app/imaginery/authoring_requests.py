@@ -43,12 +43,12 @@ def validate_edit_request(request):
     adopt = request.get('adopt_current', False)
     if type(adopt) is not bool:
         reject('adopt_type', 'adopt_current must be boolean')
-    names = ('patches', 'geometry_edits', 'geometry_brushes', 'uv_edits', 'uv_atlas', 'topology_refinements', 'surface_domains')
+    names = ('patches', 'geometry_edits', 'geometry_brushes', 'uv_edits', 'uv_atlas', 'topology_refinements', 'surface_domains', 'surface_strokes')
     lists = {key: request.get(key, []) for key in names}
     if any(not isinstance(value, list) for value in lists.values()):
         reject('edit_lists', 'Authoring edits must be explicit lists')
     if sum(bool(lists[key]) for key in names[1:]) > 1:
-        reject('exclusive_geometry', 'Choose one geometry edit, brush, UV edit, UV atlas, topology refinement or surface binding per transaction')
+        reject('exclusive_geometry', 'Choose one geometry edit, brush, UV edit, UV atlas, topology refinement, surface binding or surface stroke transaction')
     if adopt and any(lists.values()):
         reject('adopt_with_edit', 'Adopting current source cannot also submit a new mutation')
     for item in lists['patches']:
@@ -77,6 +77,12 @@ def validate_edit_request(request):
                     not math.isfinite(value) or value <= 0 for value in scale) or
                 item['uv_units'] == 'metres' and scale != [1, 1]):
             reject('surface_binding_envelope', 'Surface metre_scale must be two finite positive numbers, or [1, 1] for metres')
+    if lists['surface_strokes']:
+        from .authoring_surface_paint import validate_surface_stroke_requests
+        try:
+            validate_surface_stroke_requests(lists['surface_strokes'])
+        except (ValueError, TypeError) as exc:
+            reject('surface_stroke_envelope', str(exc))
     protected = request.get('protect_fields', [])
     if (not isinstance(protected, list) or any(not isinstance(value, str) or not value for value in protected)
             or len(set(protected)) != len(protected)):

@@ -1,0 +1,48 @@
+{
+  "reviewer": "ChatGPT/root",
+  "reviewed_at_utc": "2026-11-22T19:16:07.599537+00:00",
+  "implementation_hash": "808bbf4452bffcde61e23ec260d429c610647cdfaba2552945b67a1851da0744",
+  "method": "Actual view_image inspection of all listed saved native PNGs, with separate quantitative comparisons retained by the harness.",
+  "observations": [
+    "The baseline compass has an ivory dial, gold rim, dark lower body, red and dark needles, printed graduations and cardinal letters.",
+    "The painted frame adds a narrow ochre vertical mark on the left side of the dial, below the W label. The rim, numerals, needles and surrounding regions retain their positions and appearance.",
+    "With the same changed lighting, the colour-only mark is lighter than the colour-plus-roughness mark. The visible change is local to the mark; the numerical isolated roughness comparison identifies 587 changed pixels above its declared threshold.",
+    "The restored-painted frame visually matches the first painted frame; its retained raw EXR bytes are identical.",
+    "The topology frame retains the mark and dial details after re-atlas and local refinement. Sampling grain is visible at the declared native settings."
+  ],
+  "images": [
+    {
+      "path": "before.png",
+      "sha256": "5f67f400540028856ce96aa588a5740e584c56aa0a6856690dd78a22fe6db23d"
+    },
+    {
+      "path": "painted.png",
+      "sha256": "3f27b7b4dce18f9c85896d5740858117355ec22c9fc966245b7a7672c0968f5a"
+    },
+    {
+      "path": "painted-relit.png",
+      "sha256": "85e6ee7869caac6f86958eb5aa9ddc526ffef12c1371136b2edc302b838ff979"
+    },
+    {
+      "path": "colour-only-relit.png",
+      "sha256": "91423f6daa9c7e0e9a000a99a049193fa55cacd3f82b6327e74d4eaaf17dac86"
+    },
+    {
+      "path": "restored-painted.png",
+      "sha256": "3f27b7b4dce18f9c85896d5740858117355ec22c9fc966245b7a7672c0968f5a"
+    },
+    {
+      "path": "topology.png",
+      "sha256": "0d94f902125ed4658199aa30b2d5f3eddb43e139c95fd989419d41dc0cf8252c"
+    }
+  ],
+  "bounded_material_visual_acceptance": true,
+  "full_product_acceptance": false,
+  "measurement_refs": [
+    "paint-native-comparison.json",
+    "roughness-native-comparison.json",
+    "restored-native-comparison.json",
+    "topology-retention.json",
+    "compiled-isolation.json"
+  ]
+}

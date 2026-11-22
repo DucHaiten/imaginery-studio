@@ -1,0 +1,165 @@
+{
+  "schema": "imaginery.surface-paint-native-qualification.v051",
+  "implementation_hash": "808bbf4452bffcde61e23ec260d429c610647cdfaba2552945b67a1851da0744",
+  "seed": {
+    "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/surface_domain_v051/compass_attempt_a/candidates/surface-survey-compass.imaginery-4bcddba5ef68.zip",
+    "sha256": "e1bb454205455224724d423cecb7be88833e8888e150218781064c67421642cb",
+    "bytes": 7543524
+  },
+  "seed_receipt": {
+    "path": "/workspace/scratch/9fa6c7ee85c2/surface_domain_retention_roundtrip_2d403/compass_attempt_a/candidates/surface-survey-compass.imaginery-4bcddba5ef68.zip.receipt.json",
+    "sha256": "51a5a69f4bbc5a8bb7e4b65a82691a87af5e08d1750b802480306863a99f3ebe",
+    "bytes": 30507
+  },
+  "tools": [
+    {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/tools/qualify_surface_paint_v051.py",
+      "sha256": "f726128916afa9082f228a2a44deb22c95f39b809b5e1f7671d8f111b21e6f92",
+      "bytes": 46647
+    },
+    {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/tools/qualify_surface_domain_v051.py",
+      "sha256": "19c27e1636694fefcd04446f9654463adf92bd4b9ecf3cc28e099cffcd4baaf3",
+      "bytes": 36063
+    },
+    {
+      "path": "/workspace/scratch/4e40bba42bb2/imaginery-studio/tools/consume_asset_exports_v051.py",
+      "sha256": "850b4a66e9081c8777ad7cb613816827ea50459c8d3044edd2f7e4f33efdd136",
+      "bytes": 46904
+    }
+  ],
+  "settings": {
+    "width": 640,
+    "height": 640,
+    "spp": 96,
+    "batch_spp": 16,
+    "seed": 173,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "max_depth": 5,
+    "denoise": false,
+    "aov": false,
+    "threads": 2,
+    "memory_budget_bytes": 2000000000
+  },
+  "camera": {
+    "position": [
+      0.11,
+      -0.145,
+      0.23
+    ],
+    "target": [
+      0.004,
+      0,
+      0.016
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 44
+  },
+  "stroke": {
+    "stroke_id": "oxide-wear",
+    "uv_path_m": [
+      [
+        -0.046,
+        -0.012
+      ],
+      [
+        -0.038,
+        -0.021
+      ],
+      [
+        -0.03,
+        -0.03
+      ]
+    ],
+    "radius_m": 0.0024,
+    "opacity": 0.86,
+    "falloff": "smoothstep",
+    "base_color": [
+      0.3,
+      0.075,
+      0.025
+    ],
+    "roughness": 0.88
+  },
+  "transient": {
+    "stroke_id": "temporary-inspection-mark",
+    "uv_path_m": [
+      [
+        0.028,
+        0.026
+      ],
+      [
+        0.035,
+        0.024
+      ]
+    ],
+    "radius_m": 0.0015,
+    "opacity": 0.65,
+    "falloff": "smoothstep",
+    "base_color": [
+      0.02,
+      0.22,
+      0.3
+    ],
+    "roughness": 0.18
+  },
+  "probes_m": [
+    [
+      -0.046,
+      -0.012
+    ],
+    [
+      -0.038,
+      -0.021
+    ],
+    [
+      -0.03,
+      -0.03
+    ],
+    [
+      0,
+      -0.018
+    ],
+    [
+      0,
+      -0.024
+    ],
+    [
+      0,
+      0.044
+    ],
+    [
+      0.044,
+      0
+    ],
+    [
+      0,
+      -0.044
+    ],
+    [
+      -0.044,
+      0
+    ],
+    [
+      0.061,
+      0.02
+    ]
+  ],
+  "limits": {
+    "compiled_channel_maximum_error": 0.0045,
+    "glb_linear_base_maximum_error": 0.009,
+    "glb_linear_roughness_maximum_error": 0.0045,
+    "raw_exact_mean_error": 2e-05,
+    "raw_exact_maximum_error": 0.003,
+    "paint_minimum_changed_pixels": 30,
+    "roughness_minimum_changed_pixels": 5
+  },
+  "final_product_acceptance": false,
+  "active_authoring_session_relocation_claimed": false,
+  "scope": "Rigid metric strokes on one retained compass through native render, compatible topology, producer replay and static consumers"
+}

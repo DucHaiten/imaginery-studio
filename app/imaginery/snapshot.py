@@ -6,7 +6,7 @@ from .store import atomic_json, digest, evaluate_timeline
 
 PROCEDURAL_KINDS={'wall','terrain','stairs','frame','arch','rock','boolean'}
 MODULE=Path(__file__).resolve().parent
-COMPILER_HASH=hashlib.sha256(b''.join((MODULE/name).read_bytes() for name in ['snapshot.py','meshes.py','geometry.py','fields.py','bindings.py','physics.py','geometry_v050.py','actors.py','gpu_actor_adapter.py','gpu_deform.py','face_body_composition.py','surface_domain.py','authoring_surface_domain.py'])).hexdigest()
+COMPILER_HASH=hashlib.sha256(b''.join((MODULE/name).read_bytes() for name in ['snapshot.py','meshes.py','geometry.py','fields.py','bindings.py','physics.py','geometry_v050.py','actors.py','gpu_actor_adapter.py','gpu_deform.py','face_body_composition.py','surface_domain.py','authoring_surface_domain.py','surface_paint.py','authoring_surface_paint.py'])).hexdigest()
 
 def prepare_snapshot(source, project_dir, time=None, progress=None):
     project_dir=Path(project_dir).resolve();project_dir.mkdir(parents=True,exist_ok=True)
@@ -106,7 +106,9 @@ def prepare_snapshot(source, project_dir, time=None, progress=None):
             atomic_json(cache,compiled)
         snapshot['materials'][mid]=compiled
         if progress:progress({'phase':'material','material_id':mid})
-    diagnostics=native_diagnostics+surface_diagnostics
+    from .authoring_surface_paint import compile_surface_paint
+    paint_diagnostics=compile_surface_paint(snapshot,source,project_dir)
+    diagnostics=native_diagnostics+surface_diagnostics+paint_diagnostics
     for entity in snapshot['entities']:
         geometry=entity.get('geometry',{});features=geometry.get('features',{})
         if features.get('undersampled_microdetail'):

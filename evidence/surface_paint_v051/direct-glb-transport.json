@@ -1,0 +1,38 @@
+{
+  "schema": "imaginery.binary-parts-transport-verification.v1",
+  "application_implementation_hash": "808bbf4452bffcde61e23ec260d429c610647cdfaba2552945b67a1851da0744",
+  "publication_change_only": true,
+  "original_candidate": "evidence/surface_paint_v051/native_attempt_e/candidates/painted-compass-3cb5be536730.glb",
+  "original_candidate_qualification": "Native attempt E and consumer attempt F; original records unchanged",
+  "original_glb_retained_in_evidence_archive": true,
+  "transport_reason": "The14,655,296-byte GLB base64 request exceeds the connector16MiB request-body limit; lossless ZIP remains too large.",
+  "original_bytes": 14655296,
+  "original_sha256": "b218c0d490941faa173e8d6ad248eee3595e6c6587aec04e0ec01a59cdf2b575",
+  "parts_manifest": "evidence/surface_paint_v051/native_attempt_e/candidates/painted-compass-3cb5be536730.glb.parts.json",
+  "parts": [
+    {
+      "filename": "painted-compass-3cb5be536730.glb.part001",
+      "bytes": 8000000,
+      "sha256": "05197cebfa12e835b9ba45927ef4f78209c71ea4dd8274827d0a4b5f6fb62e1e"
+    },
+    {
+      "filename": "painted-compass-3cb5be536730.glb.part002",
+      "bytes": 6655296,
+      "sha256": "52eeb73ac149d5558292c786976497178b22d724d17192a24704cbd5db2dc651"
+    }
+  ],
+  "maximum_part_bytes": 8000000,
+  "utility": "tools/reconstruct_binary_parts.py",
+  "utility_sha256": "b226298e96369b0908e4f6885fa74ae1f4fcf5c0782226952157c75e988987d4",
+  "actual_reconstruction": {
+    "command": "python tools/reconstruct_binary_parts.py evidence/surface_paint_v051/native_attempt_e/candidates/painted-compass-3cb5be536730.glb.parts.json --output reconstructed-compass-808bbf.glb",
+    "bytes": 14655296,
+    "sha256": "b218c0d490941faa173e8d6ad248eee3595e6c6587aec04e0ec01a59cdf2b575",
+    "byte_identical_to_original": true,
+    "glb_magic": "glTF",
+    "glb_version": 2,
+    "glb_declared_length": 14655296,
+    "passed": true
+  },
+  "original_application_and_native_evidence_rewritten": false
+}

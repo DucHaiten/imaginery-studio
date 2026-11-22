@@ -36,6 +36,21 @@ def schemas():
     authoring_patch={'type':'object','properties':{
         'target':{'type':'string','pattern':'^(camera|(?:entity|material|light):.+)$'},'patch':obj},
         'required':['target','patch'],'additionalProperties':False}
+    stroke={'type':'object','properties':{
+        'stroke_id':text,'uv_path_m':{'type':'array','items':{'type':'array','items':num,'minItems':2,'maxItems':2},'minItems':1},
+        'radius_m':positive,'opacity':{'type':'number','minimum':0,'maximum':1},
+        'falloff':{'enum':['smoothstep']},
+        'base_color':{'type':'array','items':{'type':'number','minimum':0,'maximum':1},'minItems':3,'maxItems':3},
+        'roughness':{'type':'number','minimum':0,'maximum':1}},
+        'required':['stroke_id','uv_path_m','radius_m'],
+        'anyOf':[{'required':['base_color']},{'required':['roughness']}], 'additionalProperties':False}
+    surface_stroke={'type':'object','properties':{
+        'entity_id':text,'part_id':text,'domain_id':text,
+        'expected_domain_sha256':{'type':'string','pattern':'^[0-9a-f]{64}$'},
+        'op':{'enum':['add','replace','remove']},'stroke':stroke,'stroke_id':text},
+        'required':['entity_id','domain_id','expected_domain_sha256','op'],'additionalProperties':False,
+        'oneOf':[{'properties':{'op':{'enum':['add','replace']}},'required':['stroke'],'not':{'required':['stroke_id']}},
+                 {'properties':{'op':{'const':'remove'}},'required':['stroke_id'],'not':{'required':['stroke']}}]}
     add('authoring.edit',{**authoring_basis,'patches':{'type':'array','items':authoring_patch},'geometry_edits':{'type':'array','items':{
         'type':'object','properties':{'entity_id':text,'part_id':text,
             'vertex_indices':{'type':'array','items':integer,'minItems':1},
@@ -68,12 +83,13 @@ def schemas():
             'uv_units':{'enum':['metres','scaled']},
             'metre_scale':{'type':'array','items':positive,'minItems':2,'maxItems':2}},
             'required':['entity_id','expected_mesh_sha256','uv_units','metre_scale'],'additionalProperties':False}},
+        'surface_strokes':{'type':'array','items':surface_stroke,'minItems':1,'maxItems':128},
         'adopt_current':boolean,'protect_fields':strings},authoring_required)
     authoring_observation={'settings':obj,'camera':obj,'timeout_seconds':{'type':'number','minimum':1,'maximum':7200},
         'pick':boolean,'x':num,'y':num,'roi':{'type':'array','items':{'type':'integer'},'minItems':4,'maxItems':4}}
     add('authoring.observe',{**authoring_basis,**authoring_observation},authoring_required)
     add('authoring.step',{**authoring_basis,**{key:result['authoring.edit'][0][key] for key in
-        ('patches','geometry_edits','geometry_brushes','uv_edits','uv_atlas','topology_refinements','surface_domains')},'observation':{
+        ('patches','geometry_edits','geometry_brushes','uv_edits','uv_atlas','topology_refinements','surface_domains','surface_strokes')},'observation':{
             'type':'object','properties':authoring_observation,'additionalProperties':False}},authoring_required)
     add('authoring.review',{**authoring_basis,'observation_ids':{'type':'array','items':text,'minItems':1},
         'decision':{'enum':['advance','revise']},'reviewer':text,'notes':text},

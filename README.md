@@ -1,16 +1,18 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.2](REPOSITORY_VERSION.json), ngày 23/11/2026, múi giờ Asia/Saigon. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.3](REPOSITORY_VERSION.json), ngày 23/11/2026, múi giờ Asia/Saigon. Phiên bản ứng dụng: 0.5.1.
 
-Bản này bổ sung miền vật liệu theo mét riêng với UV đang chỉnh sửa. Chi tiết trên mặt la bàn được giữ qua đổi atlas, chia nhỏ lưới, nặn cục bộ, thêm núm chỉnh và dựng lại khối nguồn. Cùng dữ liệu được dùng trong renderer native, GLB và dự án di động.
+Bản này bổ sung nét sơn màu và độ nhám có thể thêm, thay hoặc xóa qua authoring thông thường. Nét sơn bám vào miền vật liệu theo mét và được giữ khi đổi UV, chia lưới hoặc dựng lại khối nguồn. Một dự án đã mở lại có thể tiếp tục bằng phiên dựng mới trên đúng tài sản đã lưu, giữ các chỉnh sửa trước đó.
 
-Bài kiểm có 13 bộ phận, 6.840 đỉnh và 7.152 tam giác. Ảnh trước/sau đổi atlas trùng byte; ảnh render từ dự án mở lại và bản portable cũng trùng byte. Phần nặn có dịch chuyển tối đa 1,425 mm; 142 đỉnh mặt trên đã chỉnh và tọa độ vật liệu được giữ khi thay độ dày đáy. Hai bộ đọc GLB kiểm độc lập hình học, normal và tọa độ vật liệu. Đây là mốc lưới cứng và giữ chi tiết, chưa phải nghiệm thu hình ảnh sản phẩm cuối.
+Bài kiểm la bàn có 13 bộ phận, 6.843 đỉnh và 7.158 tam giác. Khi thay độ dày đáy, toàn bộ 278 đỉnh mặt trên được bảo vệ, nét sơn và 12 bộ phận còn lại giữ nguyên. Phép thử riêng độ nhám ghi nhận 587 pixel thay đổi ở ngưỡng bức xạ tuyến tính 0,01. Khôi phục nét sơn và ánh sáng cho dữ liệu render trùng từng byte. GLB đã được đọc độc lập theo đúng bộ phận, hình học, tọa độ vật liệu và các kênh ảnh; PNG cùng EXR từ gói dự án mở bằng tiến trình mới cũng trùng từng byte với nguồn cuối.
 
-![La bàn native sau chỉnh lưới và dựng lại](evidence/surface_domain_v051/compass_attempt_a/reopened-final.png)
+![La bàn với nét sơn được giữ qua dựng lại và mở gói](evidence/surface_paint_v051/consumer_attempt_f/portable-native.png)
 
-[GLB la bàn](evidence/surface_domain_v051/compass_attempt_a/candidates/surface-survey-compass-62c706142bd0.glb?raw=true) · [Dự án có thể mở lại](evidence/surface_domain_v051/compass_attempt_a/candidates/surface-survey-compass.imaginery-4bcddba5ef68.zip?raw=true) · [Bằng chứng và phạm vi](evidence/surface_domain_v051/README.md) · [API miền bề mặt](docs/development/surface_domain_api_v051.md)
+[GLB la bàn, manifest hai phần](evidence/surface_paint_v051/native_attempt_e/candidates/painted-compass-3cb5be536730.glb.parts.json) · [Dự án có thể mở lại](evidence/surface_paint_v051/native_attempt_e/candidates/painted-compass.imaginery-3c422e5b613c.zip?raw=true) · [Bằng chứng và phạm vi](evidence/surface_paint_v051/README.md) · [API nét sơn](docs/development/surface_paint_api_v051.md)
 
-Hồi quy hiện hành: 376 ca đạt, 0 lỗi, 1 ca bỏ qua vì checkout không có đúng file head.OBJ gốc của bài nhập model. Implementation được kiểm là 2d403073; [receipt đầy đủ](evidence/surface_domain_v051/final_validation_attempt_c/summary.json) giữ danh sách nguồn, điều kiện chạy và ca bỏ qua. Mốc 419b2063 cùng 502 ca kiểm trước đó tiếp tục được giữ theo phạm vi lịch sử.
+GLB được chia thành hai phần nhị phân để tải qua repo. [Hướng dẫn ghép và kiểm SHA256](evidence/surface_paint_v051/README.md#reconstruct-the-downloadable-glb) tạo lại đúng file 14.655.296 byte đã qua kiểm; dữ liệu hình học và ảnh không đổi.
+
+Hồi quy ứng dụng 808bbf44: 489 ca đạt trong 33 module, không có lỗi, một ca bỏ qua vì thiếu đúng file head.OBJ gốc. [Receipt hồi quy](evidence/surface_paint_v051/affected_regression_attempt_b/summary.json) giữ nguyên mã đã chạy; [25 ca kiểm bộ đọc cuối](evidence/surface_paint_v051/harness_recheck_attempt_c/summary.json) có receipt riêng. Hai tập kiểm có phần giao nhau và không được cộng thành một tổng. Nguồn native thuộc lần E; [lần kiểm consumer F](evidence/surface_paint_v051/consumer_attempt_f/consumer-summary.json) dùng đúng GLB, ZIP và ảnh của E, kiểm lại nguồn cùng bằng chứng rồi mở gói trong tiến trình mới. Phạm vi được xác nhận là sơn trên lưới cứng, tiếp tục dựng và các consumer đã khai báo. Các mốc nhân vật, game và phim tiếp tục theo mục tiêu đã xác nhận.
 
 Studio 3D chỉnh sửa được với bộ chạy Windows x64 và Linux x86_64, lựa chọn CPU hoặc GPU trong giao diện, CLI và MCP. Ứng dụng có giao diện Qt, nguồn cảnh có revision, recipe Python, timeline, nhập model, xuất ảnh/video và các adapter render Mitsuba, LuxCore. Công cụ hình học Ink được giữ cùng nguồn và giấy phép MIT.
 

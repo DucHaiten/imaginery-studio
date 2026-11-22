@@ -1,0 +1,1054 @@
+{
+  "passed": true,
+  "checks": {
+    "compiled_material_passed": true,
+    "native_material_passed": true,
+    "source_unchanged_by_compile_render": true,
+    "frame_current": true,
+    "all_dependencies_relocated": true,
+    "implementation_unchanged": true
+  },
+  "worker_pid": 17,
+  "implementation_hash": "808bbf4452bffcde61e23ec260d429c610647cdfaba2552945b67a1851da0744",
+  "job": {
+    "id": "render_45c24b64a184",
+    "kind": "render",
+    "status": "completed",
+    "source_id": "project_cec1c6b13780",
+    "revision": 28,
+    "requested_revision": 28,
+    "actual_source_revision": 28,
+    "project_dir": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project",
+    "output_dir": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184",
+    "created_at": 1795376519.9771607,
+    "started_at": 1795376519.9814117,
+    "finished_at": 1795376530.3284998,
+    "settings": {
+      "width": 640,
+      "height": 640,
+      "spp": 96,
+      "batch_spp": 16,
+      "seed": 173,
+      "backend": "mitsuba",
+      "device": "cpu",
+      "max_depth": 5,
+      "denoise": false,
+      "aov": false,
+      "threads": 2,
+      "memory_budget_bytes": 2000000000
+    },
+    "progress": {
+      "event": "render_finished",
+      "status": "completed",
+      "fraction": 1.0,
+      "revision": 28,
+      "elapsed_seconds": 5.632492074000766,
+      "peak_rss_bytes": 740700160
+    },
+    "error": null,
+    "result": {
+      "status": "completed",
+      "revision": 28,
+      "source_id": "project_cec1c6b13780",
+      "snapshot_sha256": "5bf9bbba9d421277b3e80b03bcefa0770ca2aa60509352b3904b6606de5fe669",
+      "camera": {
+        "position": [
+          0.11,
+          -0.145,
+          0.23
+        ],
+        "target": [
+          0.004,
+          0,
+          0.016
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 44,
+        "near_clip": 0.02,
+        "far_clip": 1000,
+        "aperture_radius": 0,
+        "focus_distance": 10,
+        "exposure": 0,
+        "profile": "neutral",
+        "distortion": 0,
+        "chromatic_aberration": 0,
+        "grain": 0,
+        "shutter": 0
+      },
+      "display_profile": {
+        "distortion": 0.0,
+        "chromatic_aberration": 0.0,
+        "grain": 0.0,
+        "vignette": 0.0,
+        "contrast": 1.0,
+        "name": "neutral",
+        "exposure_ev": 0.0,
+        "view_transform": "fixed ACES fitted RGB curve then sRGB OETF",
+        "auto_exposure": false,
+        "lens_crop_scale": 1,
+        "lens_edge_policy": "inscribed lens crop; no stretched edge pixels"
+      },
+      "dimensions": [
+        640,
+        640
+      ],
+      "width": 640,
+      "height": 640,
+      "settings": {
+        "width": 640,
+        "height": 640,
+        "spp": 96,
+        "seed": 173,
+        "max_depth": 5,
+        "integrator": "path",
+        "denoise": false,
+        "batch_spp": 16,
+        "tile_size": 512,
+        "aov": false,
+        "transparent_background": false,
+        "release_native_before_postprocess": "auto",
+        "backend": "mitsuba",
+        "device": "cpu"
+      },
+      "paths": {
+        "snapshot": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/snapshot.json",
+        "metadata": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/frame.json",
+        "preview": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/preview.png",
+        "progress": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/progress.json",
+        "linear_exr": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/linear.exr",
+        "png": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/frame.png"
+      },
+      "renderer": {
+        "name": "Mitsuba",
+        "version": "3.9.1",
+        "drjit_version": "1.5.0",
+        "implementation_sha256": "c9e6fb56d18bc0e5b6740dfd2d84bf4bd8fbb88b13ac04e50ca01845ca2463dc",
+        "native_core_identity": null,
+        "variant": "llvm_ad_rgb",
+        "device": "CPU · Mitsuba LLVM/Embree",
+        "backend": "mitsuba",
+        "device_type": "cpu",
+        "device_selection": {
+          "id": "mitsuba:cpu",
+          "backend": "mitsuba",
+          "device": "cpu",
+          "device_type": "cpu",
+          "device_index": null,
+          "variant": "llvm_ad_rgb",
+          "label": "CPU · Mitsuba LLVM/Embree",
+          "name": "x86_64",
+          "vendor": "CPU",
+          "available": true,
+          "hardware_render_verified": true,
+          "requested_backend": "mitsuba",
+          "requested_device": "cpu",
+          "automatic_cpu_selection": false,
+          "required_features": [],
+          "feature_rejections": []
+        },
+        "native_curve_backend": null,
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "thread_count": 2
+      },
+      "scene_audit": {
+        "materials": {
+          "survey-material-enamel": {
+            "source_type": "principled",
+            "source_id": "survey-material-enamel",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "principled"
+          },
+          "survey-material-brass": {
+            "source_type": "principled",
+            "source_id": "survey-material-brass",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "principled"
+          },
+          "survey-material-red": {
+            "source_type": "principled",
+            "source_id": "survey-material-red",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "principled"
+          },
+          "survey-material-steel": {
+            "source_type": "principled",
+            "source_id": "survey-material-steel",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "principled"
+          },
+          "survey-material-foot": {
+            "source_type": "principled",
+            "source_id": "survey-material-foot",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "principled"
+          },
+          "survey-material-dial-paint-02a946590d591be2227e": {
+            "source_type": "principled",
+            "source_id": "survey-material-dial-paint-02a946590d591be2227e",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [
+                "base_color",
+                "roughness"
+              ],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "normalmap"
+          }
+        },
+        "shapes": {
+          "[\"survey-housing\",null]": {
+            "entity_id": "survey-housing",
+            "part_id": null,
+            "material_id": "survey-material-enamel",
+            "source_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/files/166c586143c9d0dace03/mesh-671dc382865c92075a7ef5b415211e0cbb9354f91e6725c8bca64d116fae541f.ply",
+            "native_type": "ply"
+          },
+          "[\"survey-foot\",null]": {
+            "entity_id": "survey-foot",
+            "part_id": null,
+            "material_id": "survey-material-foot",
+            "source_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/files/166c586143c9d0dace03/mesh-b6432df908d8a3e94fcc96fa289f98ecf1fe84429d25d635aff0d0703f4b53df.ply",
+            "native_type": "ply"
+          },
+          "[\"survey-dial\",null]": {
+            "entity_id": "survey-dial",
+            "part_id": null,
+            "material_id": "survey-material-dial-paint-02a946590d591be2227e",
+            "source_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/files/525fe9a421e473be952a/material-4649cd8dbd98ebcd8a7ad89835bca1a300ad00a5f3d82642727ff8bc73a5fd57.ply",
+            "native_type": "ply"
+          },
+          "[\"survey-bezel\",null]": {
+            "entity_id": "survey-bezel",
+            "part_id": null,
+            "material_id": "survey-material-brass",
+            "source_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/files/166c586143c9d0dace03/mesh-90856b9f21e9d0db077623c08e5d71b723e391f9c852391f80cdc4ff5933de6d.ply",
+            "native_type": "ply"
+          },
+          "[\"survey-north-pointer\",null]": {
+            "entity_id": "survey-north-pointer",
+            "part_id": null,
+            "material_id": "survey-material-red",
+            "source_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/files/166c586143c9d0dace03/mesh-ab78cf7b658409f23e444150b814ef79a1d8b823ee23afe243f81dfecd3d4371.ply",
+            "native_type": "ply"
+          },
+          "[\"survey-south-pointer\",null]": {
+            "entity_id": "survey-south-pointer",
+            "part_id": null,
+            "material_id": "survey-material-steel",
+            "source_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/files/166c586143c9d0dace03/mesh-ab78cf7b658409f23e444150b814ef79a1d8b823ee23afe243f81dfecd3d4371.ply",
+            "native_type": "ply"
+          },
+          "[\"survey-pivot\",null]": {
+            "entity_id": "survey-pivot",
+            "part_id": null,
+            "material_id": "survey-material-brass",
+            "source_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/files/166c586143c9d0dace03/mesh-a1c974ff17f6b01bca63172bc537d4209ebbebe531f2f22ac9a7ad0dd6f1353e.ply",
+            "native_type": "ply"
+          },
+          "[\"survey-screw-ne\",null]": {
+            "entity_id": "survey-screw-ne",
+            "part_id": null,
+            "material_id": "survey-material-steel",
+            "source_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/files/166c586143c9d0dace03/mesh-e48eead575724ad385b3a0e88b27e2ec2d4b9e4646ceb36581fec3700cdb70da.ply",
+            "native_type": "ply"
+          },
+          "[\"survey-screw-nw\",null]": {
+            "entity_id": "survey-screw-nw",
+            "part_id": null,
+            "material_id": "survey-material-steel",
+            "source_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/files/166c586143c9d0dace03/mesh-e48eead575724ad385b3a0e88b27e2ec2d4b9e4646ceb36581fec3700cdb70da.ply",
+            "native_type": "ply"
+          },
+          "[\"survey-screw-se\",null]": {
+            "entity_id": "survey-screw-se",
+            "part_id": null,
+            "material_id": "survey-material-steel",
+            "source_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/files/166c586143c9d0dace03/mesh-e48eead575724ad385b3a0e88b27e2ec2d4b9e4646ceb36581fec3700cdb70da.ply",
+            "native_type": "ply"
+          },
+          "[\"survey-screw-sw\",null]": {
+            "entity_id": "survey-screw-sw",
+            "part_id": null,
+            "material_id": "survey-material-steel",
+            "source_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/files/166c586143c9d0dace03/mesh-e48eead575724ad385b3a0e88b27e2ec2d4b9e4646ceb36581fec3700cdb70da.ply",
+            "native_type": "ply"
+          },
+          "[\"survey-crown\",null]": {
+            "entity_id": "survey-crown",
+            "part_id": null,
+            "material_id": "survey-material-brass",
+            "source_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/files/166c586143c9d0dace03/mesh-ed4d98b5cab61a5c44043bdb612bac7a885a24987db336b7b9ebe92ecb053bf8.ply",
+            "native_type": "ply"
+          },
+          "[\"survey-crown-collar\",null]": {
+            "entity_id": "survey-crown-collar",
+            "part_id": null,
+            "material_id": "survey-material-steel",
+            "source_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/files/166c586143c9d0dace03/mesh-f3a769e258389326ea54cbf127740787cb0b8beb1a7deab0d49ebda6c31d93fb.ply",
+            "native_type": "ply"
+          }
+        },
+        "lights": {
+          "survey-key": {
+            "type": "area",
+            "emission_direction": "local +Z",
+            "intensity": 3.0,
+            "quantity": "RGB radiance"
+          },
+          "survey-fill": {
+            "type": "point",
+            "emission_direction": "local +Z",
+            "intensity": 0.2,
+            "quantity": "RGB radiant intensity"
+          }
+        },
+        "coordinate_system": "metres, right handed, Z up",
+        "rotation_order": "local X then Y then Z, degrees",
+        "camera_fov_axis": "vertical",
+        "integrator_selection": {
+          "requested": "path",
+          "native": "path",
+          "has_participating_media": false,
+          "reason": "surface path transport is physically equivalent when no participating medium exists"
+        },
+        "unused_source_materials_not_loaded": [
+          "default",
+          "survey-material-dial"
+        ],
+        "directional_emitters": [],
+        "shape_index_mapping": [
+          {
+            "index": 1,
+            "native_id": "[\"survey-housing\",null]"
+          },
+          {
+            "index": 2,
+            "native_id": "[\"survey-foot\",null]"
+          },
+          {
+            "index": 3,
+            "native_id": "[\"survey-dial\",null]"
+          },
+          {
+            "index": 4,
+            "native_id": "[\"survey-bezel\",null]"
+          },
+          {
+            "index": 5,
+            "native_id": "[\"survey-north-pointer\",null]"
+          },
+          {
+            "index": 6,
+            "native_id": "[\"survey-south-pointer\",null]"
+          },
+          {
+            "index": 7,
+            "native_id": "[\"survey-pivot\",null]"
+          },
+          {
+            "index": 8,
+            "native_id": "[\"survey-screw-ne\",null]"
+          },
+          {
+            "index": 9,
+            "native_id": "[\"survey-screw-nw\",null]"
+          },
+          {
+            "index": 10,
+            "native_id": "[\"survey-screw-se\",null]"
+          },
+          {
+            "index": 11,
+            "native_id": "[\"survey-screw-sw\",null]"
+          },
+          {
+            "index": 12,
+            "native_id": "[\"survey-crown\",null]"
+          },
+          {
+            "index": 13,
+            "native_id": "[\"survey-crown-collar\",null]"
+          },
+          {
+            "index": 14,
+            "native_id": "[\"light\",\"survey-key\"]"
+          }
+        ],
+        "shape_index_warning": "AOV indices may mix under partial pixel coverage; exact selection uses a native camera ray and source IDs.",
+        "unique_native_bitmap_objects": 3,
+        "scene_cache": {
+          "hit": false,
+          "content_sha256": "8a8beef6d022328ef233eeab60d4c657ec37cc88ce0f9c5ea4250b7d497535bd",
+          "camera_pose_updated": true,
+          "key_excludes": "camera pose, display controls, source revision, sampling count and random seed",
+          "asset_validation": "resolved path, byte size and modification timestamp"
+        }
+      },
+      "color": {
+        "raw_exr": "linear RGB scene radiance, no exposure or lens effects",
+        "png": "fixed camera exposure + ACES fitted + sRGB + selected display profile"
+      },
+      "motion_blur": {
+        "applied": false,
+        "shutter_seconds_requested": 0,
+        "method": "instantaneous source snapshot; timeline motion blur requires external temporal supersampling"
+      },
+      "memory": {
+        "released_before_postprocess": false,
+        "release_native_before_postprocess_policy": "auto",
+        "automatic_release_pixel_threshold": 8000000,
+        "peak_rss_bytes": 740700160,
+        "scope": "this native worker process"
+      },
+      "sampling": {
+        "requested_spp": 96,
+        "max_wavefront_samples_per_batch": 1048576,
+        "tile_size": 512,
+        "complete_pixel_samples": 39321600,
+        "tile_mapping": "opaque tile coordinates delegated to the unchanged native full-frame camera; no upscaling",
+        "native_batches": 42
+      },
+      "timing": {
+        "build_seconds": 0.30674287999863736,
+        "render_seconds_synchronized": 4.54953010402096,
+        "total_seconds": 5.631368732996634
+      },
+      "finite": true,
+      "mean_linear_rgb": [
+        0.31609606742858887,
+        0.29393431544303894,
+        0.2242289036512375
+      ]
+    },
+    "cancel_requested": false,
+    "basis": {
+      "source_hash": "69889d8294083847003a72972ebbda34c9551076b48074fdc892bdb5d3fb5466",
+      "assets": [
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/assets/generation-inputs/dejavu/COPYRIGHT.txt",
+          "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+          "bytes": 3859
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/assets/generation-inputs/dejavu/DejaVuSans.ttf",
+          "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+          "bytes": 759720
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-23dc7932fb7552b177d21db105365906f4166ca2820817d455865fa60b18622a.ply",
+          "sha256": "23dc7932fb7552b177d21db105365906f4166ca2820817d455865fa60b18622a",
+          "bytes": 24660
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-3f8d673aea718170a72f53699863bec61c7f2a3259c3b9059d8827ba10afc0cb.ply",
+          "sha256": "3f8d673aea718170a72f53699863bec61c7f2a3259c3b9059d8827ba10afc0cb",
+          "bytes": 23790
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-512f493c7f5ac50280666da3743dd31e5fcbc95369dfeb3b96c6119abc75f2e1.ply",
+          "sha256": "512f493c7f5ac50280666da3743dd31e5fcbc95369dfeb3b96c6119abc75f2e1",
+          "bytes": 24660
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-671dc382865c92075a7ef5b415211e0cbb9354f91e6725c8bca64d116fae541f.ply",
+          "sha256": "671dc382865c92075a7ef5b415211e0cbb9354f91e6725c8bca64d116fae541f",
+          "bytes": 58288
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-6feb7a50dff32e8bc85ca6f606d563082d08469e4258f90ba178207f4772d2e9.ply",
+          "sha256": "6feb7a50dff32e8bc85ca6f606d563082d08469e4258f90ba178207f4772d2e9",
+          "bytes": 23534
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-8d9fa4dec691b8ea755de49c8af5714b393d4f7fbb1e35cd867bed71f2999434.ply",
+          "sha256": "8d9fa4dec691b8ea755de49c8af5714b393d4f7fbb1e35cd867bed71f2999434",
+          "bytes": 23534
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-90856b9f21e9d0db077623c08e5d71b723e391f9c852391f80cdc4ff5933de6d.ply",
+          "sha256": "90856b9f21e9d0db077623c08e5d71b723e391f9c852391f80cdc4ff5933de6d",
+          "bytes": 69808
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-9d232cbc1dd1205e70c08f70e1577900f887034b8ef96c5854c0aca91b5509b8.ply",
+          "sha256": "9d232cbc1dd1205e70c08f70e1577900f887034b8ef96c5854c0aca91b5509b8",
+          "bytes": 24486
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-a1c974ff17f6b01bca63172bc537d4209ebbebe531f2f22ac9a7ad0dd6f1353e.ply",
+          "sha256": "a1c974ff17f6b01bca63172bc537d4209ebbebe531f2f22ac9a7ad0dd6f1353e",
+          "bytes": 13518
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-ab78cf7b658409f23e444150b814ef79a1d8b823ee23afe243f81dfecd3d4371.ply",
+          "sha256": "ab78cf7b658409f23e444150b814ef79a1d8b823ee23afe243f81dfecd3d4371",
+          "bytes": 20234
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-b6432df908d8a3e94fcc96fa289f98ecf1fe84429d25d635aff0d0703f4b53df.ply",
+          "sha256": "b6432df908d8a3e94fcc96fa289f98ecf1fe84429d25d635aff0d0703f4b53df",
+          "bytes": 26478
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-bfd8872235014d802a5c6b807e425123e63ea67c8ea53f5734142666fbd5ff83.ply",
+          "sha256": "bfd8872235014d802a5c6b807e425123e63ea67c8ea53f5734142666fbd5ff83",
+          "bytes": 24486
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-c85dd5380fbea12bbf570088bfe1d235421b384926bd49b0e4698072bc833787.ply",
+          "sha256": "c85dd5380fbea12bbf570088bfe1d235421b384926bd49b0e4698072bc833787",
+          "bytes": 24486
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-ddb3e7d4a71ccd217dbf30f6a4f481a73c5201cbbfc09ac1c7ff62cd71573c91.ply",
+          "sha256": "ddb3e7d4a71ccd217dbf30f6a4f481a73c5201cbbfc09ac1c7ff62cd71573c91",
+          "bytes": 23534
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-e48eead575724ad385b3a0e88b27e2ec2d4b9e4646ceb36581fec3700cdb70da.ply",
+          "sha256": "e48eead575724ad385b3a0e88b27e2ec2d4b9e4646ceb36581fec3700cdb70da",
+          "bytes": 6254
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-ed4d98b5cab61a5c44043bdb612bac7a885a24987db336b7b9ebe92ecb053bf8.ply",
+          "sha256": "ed4d98b5cab61a5c44043bdb612bac7a885a24987db336b7b9ebe92ecb053bf8",
+          "bytes": 48592
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-f3a769e258389326ea54cbf127740787cb0b8beb1a7deab0d49ebda6c31d93fb.ply",
+          "sha256": "f3a769e258389326ea54cbf127740787cb0b8beb1a7deab0d49ebda6c31d93fb",
+          "bytes": 9134
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/topology/refinement-12b498b9bdd052457a106941a44ff6f666f9ef2b830085a6b7f339a29a245d1e.json",
+          "sha256": "12b498b9bdd052457a106941a44ff6f666f9ef2b830085a6b7f339a29a245d1e",
+          "bytes": 11289
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/topology/refinement-17c23dd6d64c6a10a68180381bd38e797842b98ddda1130b968445982de34c7f.json",
+          "sha256": "17c23dd6d64c6a10a68180381bd38e797842b98ddda1130b968445982de34c7f",
+          "bytes": 11933
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/topology/refinement-2ac6b7ee1537b95aaaec8e89bda1645aaf00607d7e654b785026b3caade42769.json",
+          "sha256": "2ac6b7ee1537b95aaaec8e89bda1645aaf00607d7e654b785026b3caade42769",
+          "bytes": 3985
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/topology/refinement-36b859c3b5ebdbf22df425b5c8920f1142bfffe365f7b05cd117bc418f0a1c5d.json",
+          "sha256": "36b859c3b5ebdbf22df425b5c8920f1142bfffe365f7b05cd117bc418f0a1c5d",
+          "bytes": 3300
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-2a532ca63aecf01836a56a7b97d7a30fdc7615bd52b5616cf8afb853c077d6a6.json",
+          "sha256": "2a532ca63aecf01836a56a7b97d7a30fdc7615bd52b5616cf8afb853c077d6a6",
+          "bytes": 27351
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-4355d6252424062d609b7731864cfe97dc560d52fa46549004687b58e22d0af6.json",
+          "sha256": "4355d6252424062d609b7731864cfe97dc560d52fa46549004687b58e22d0af6",
+          "bytes": 21760
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-893a1fc0ee6d2f27c04167ed5b19c95966dd66ab4d09558f5313b6780a2cf2b9.json",
+          "sha256": "893a1fc0ee6d2f27c04167ed5b19c95966dd66ab4d09558f5313b6780a2cf2b9",
+          "bytes": 28346
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-baf721448afb4b210c0c54ce4a205ff2624fe696d2cdb0a4b4548c9caa231e72.json",
+          "sha256": "baf721448afb4b210c0c54ce4a205ff2624fe696d2cdb0a4b4548c9caa231e72",
+          "bytes": 26633
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-c34d65b8c66d8854c0cf2387f4f7c2c04937c07ea58f956eea5b606c30cd91dd.json",
+          "sha256": "c34d65b8c66d8854c0cf2387f4f7c2c04937c07ea58f956eea5b606c30cd91dd",
+          "bytes": 27784
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/textures/survey-dial-base_color.png",
+          "sha256": "e7e5543232ef520a90a9f5cf3b7410be04d1d0fc62c41900a8b99c19bb118bab",
+          "bytes": 2521898
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/textures/survey-dial-normal.png",
+          "sha256": "a25ce8d6136ba3ba9d680867d76a6740fcbebea7171fe706fd3edc8add761fb0",
+          "bytes": 1530028
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/textures/survey-dial-roughness.png",
+          "sha256": "5b0178648a1ad1eef7bbd14fd4c4b13a9cb212907500d52bf58164d82573b9c0",
+          "bytes": 2808329
+        }
+      ],
+      "implementation_hash": "808bbf4452bffcde61e23ec260d429c610647cdfaba2552945b67a1851da0744",
+      "content_fingerprint": "8087dbcc844dc6746897cc5c5ed556e925f3c0a036cec75506c01b821625e4c7",
+      "fingerprint": "3650b55854ebc2eacfc1b9723656ff29af861a4b461ddab333127525a0f66fc2"
+    },
+    "input_basis": {
+      "source_hash": "69889d8294083847003a72972ebbda34c9551076b48074fdc892bdb5d3fb5466",
+      "assets": [
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/assets/generation-inputs/dejavu/COPYRIGHT.txt",
+          "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+          "bytes": 3859
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/assets/generation-inputs/dejavu/DejaVuSans.ttf",
+          "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+          "bytes": 759720
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-23dc7932fb7552b177d21db105365906f4166ca2820817d455865fa60b18622a.ply",
+          "sha256": "23dc7932fb7552b177d21db105365906f4166ca2820817d455865fa60b18622a",
+          "bytes": 24660
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-3f8d673aea718170a72f53699863bec61c7f2a3259c3b9059d8827ba10afc0cb.ply",
+          "sha256": "3f8d673aea718170a72f53699863bec61c7f2a3259c3b9059d8827ba10afc0cb",
+          "bytes": 23790
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-512f493c7f5ac50280666da3743dd31e5fcbc95369dfeb3b96c6119abc75f2e1.ply",
+          "sha256": "512f493c7f5ac50280666da3743dd31e5fcbc95369dfeb3b96c6119abc75f2e1",
+          "bytes": 24660
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-671dc382865c92075a7ef5b415211e0cbb9354f91e6725c8bca64d116fae541f.ply",
+          "sha256": "671dc382865c92075a7ef5b415211e0cbb9354f91e6725c8bca64d116fae541f",
+          "bytes": 58288
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-6feb7a50dff32e8bc85ca6f606d563082d08469e4258f90ba178207f4772d2e9.ply",
+          "sha256": "6feb7a50dff32e8bc85ca6f606d563082d08469e4258f90ba178207f4772d2e9",
+          "bytes": 23534
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-8d9fa4dec691b8ea755de49c8af5714b393d4f7fbb1e35cd867bed71f2999434.ply",
+          "sha256": "8d9fa4dec691b8ea755de49c8af5714b393d4f7fbb1e35cd867bed71f2999434",
+          "bytes": 23534
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-90856b9f21e9d0db077623c08e5d71b723e391f9c852391f80cdc4ff5933de6d.ply",
+          "sha256": "90856b9f21e9d0db077623c08e5d71b723e391f9c852391f80cdc4ff5933de6d",
+          "bytes": 69808
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-9d232cbc1dd1205e70c08f70e1577900f887034b8ef96c5854c0aca91b5509b8.ply",
+          "sha256": "9d232cbc1dd1205e70c08f70e1577900f887034b8ef96c5854c0aca91b5509b8",
+          "bytes": 24486
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-a1c974ff17f6b01bca63172bc537d4209ebbebe531f2f22ac9a7ad0dd6f1353e.ply",
+          "sha256": "a1c974ff17f6b01bca63172bc537d4209ebbebe531f2f22ac9a7ad0dd6f1353e",
+          "bytes": 13518
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-ab78cf7b658409f23e444150b814ef79a1d8b823ee23afe243f81dfecd3d4371.ply",
+          "sha256": "ab78cf7b658409f23e444150b814ef79a1d8b823ee23afe243f81dfecd3d4371",
+          "bytes": 20234
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-b6432df908d8a3e94fcc96fa289f98ecf1fe84429d25d635aff0d0703f4b53df.ply",
+          "sha256": "b6432df908d8a3e94fcc96fa289f98ecf1fe84429d25d635aff0d0703f4b53df",
+          "bytes": 26478
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-bfd8872235014d802a5c6b807e425123e63ea67c8ea53f5734142666fbd5ff83.ply",
+          "sha256": "bfd8872235014d802a5c6b807e425123e63ea67c8ea53f5734142666fbd5ff83",
+          "bytes": 24486
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-c85dd5380fbea12bbf570088bfe1d235421b384926bd49b0e4698072bc833787.ply",
+          "sha256": "c85dd5380fbea12bbf570088bfe1d235421b384926bd49b0e4698072bc833787",
+          "bytes": 24486
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-ddb3e7d4a71ccd217dbf30f6a4f481a73c5201cbbfc09ac1c7ff62cd71573c91.ply",
+          "sha256": "ddb3e7d4a71ccd217dbf30f6a4f481a73c5201cbbfc09ac1c7ff62cd71573c91",
+          "bytes": 23534
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-e48eead575724ad385b3a0e88b27e2ec2d4b9e4646ceb36581fec3700cdb70da.ply",
+          "sha256": "e48eead575724ad385b3a0e88b27e2ec2d4b9e4646ceb36581fec3700cdb70da",
+          "bytes": 6254
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-ed4d98b5cab61a5c44043bdb612bac7a885a24987db336b7b9ebe92ecb053bf8.ply",
+          "sha256": "ed4d98b5cab61a5c44043bdb612bac7a885a24987db336b7b9ebe92ecb053bf8",
+          "bytes": 48592
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-f3a769e258389326ea54cbf127740787cb0b8beb1a7deab0d49ebda6c31d93fb.ply",
+          "sha256": "f3a769e258389326ea54cbf127740787cb0b8beb1a7deab0d49ebda6c31d93fb",
+          "bytes": 9134
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/topology/refinement-12b498b9bdd052457a106941a44ff6f666f9ef2b830085a6b7f339a29a245d1e.json",
+          "sha256": "12b498b9bdd052457a106941a44ff6f666f9ef2b830085a6b7f339a29a245d1e",
+          "bytes": 11289
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/topology/refinement-17c23dd6d64c6a10a68180381bd38e797842b98ddda1130b968445982de34c7f.json",
+          "sha256": "17c23dd6d64c6a10a68180381bd38e797842b98ddda1130b968445982de34c7f",
+          "bytes": 11933
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/topology/refinement-2ac6b7ee1537b95aaaec8e89bda1645aaf00607d7e654b785026b3caade42769.json",
+          "sha256": "2ac6b7ee1537b95aaaec8e89bda1645aaf00607d7e654b785026b3caade42769",
+          "bytes": 3985
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/topology/refinement-36b859c3b5ebdbf22df425b5c8920f1142bfffe365f7b05cd117bc418f0a1c5d.json",
+          "sha256": "36b859c3b5ebdbf22df425b5c8920f1142bfffe365f7b05cd117bc418f0a1c5d",
+          "bytes": 3300
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-2a532ca63aecf01836a56a7b97d7a30fdc7615bd52b5616cf8afb853c077d6a6.json",
+          "sha256": "2a532ca63aecf01836a56a7b97d7a30fdc7615bd52b5616cf8afb853c077d6a6",
+          "bytes": 27351
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-4355d6252424062d609b7731864cfe97dc560d52fa46549004687b58e22d0af6.json",
+          "sha256": "4355d6252424062d609b7731864cfe97dc560d52fa46549004687b58e22d0af6",
+          "bytes": 21760
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-893a1fc0ee6d2f27c04167ed5b19c95966dd66ab4d09558f5313b6780a2cf2b9.json",
+          "sha256": "893a1fc0ee6d2f27c04167ed5b19c95966dd66ab4d09558f5313b6780a2cf2b9",
+          "bytes": 28346
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-baf721448afb4b210c0c54ce4a205ff2624fe696d2cdb0a4b4548c9caa231e72.json",
+          "sha256": "baf721448afb4b210c0c54ce4a205ff2624fe696d2cdb0a4b4548c9caa231e72",
+          "bytes": 26633
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-c34d65b8c66d8854c0cf2387f4f7c2c04937c07ea58f956eea5b606c30cd91dd.json",
+          "sha256": "c34d65b8c66d8854c0cf2387f4f7c2c04937c07ea58f956eea5b606c30cd91dd",
+          "bytes": 27784
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/textures/survey-dial-base_color.png",
+          "sha256": "e7e5543232ef520a90a9f5cf3b7410be04d1d0fc62c41900a8b99c19bb118bab",
+          "bytes": 2521898
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/textures/survey-dial-normal.png",
+          "sha256": "a25ce8d6136ba3ba9d680867d76a6740fcbebea7171fe706fd3edc8add761fb0",
+          "bytes": 1530028
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/textures/survey-dial-roughness.png",
+          "sha256": "5b0178648a1ad1eef7bbd14fd4c4b13a9cb212907500d52bf58164d82573b9c0",
+          "bytes": 2808329
+        }
+      ],
+      "implementation_hash": "808bbf4452bffcde61e23ec260d429c610647cdfaba2552945b67a1851da0744",
+      "content_fingerprint": "8087dbcc844dc6746897cc5c5ed556e925f3c0a036cec75506c01b821625e4c7",
+      "fingerprint": "3650b55854ebc2eacfc1b9723656ff29af861a4b461ddab333127525a0f66fc2"
+    },
+    "retained_source_manifest": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/input/closure.json",
+    "input_manifest": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/input/closure.json",
+    "detached": false,
+    "resource_lineage": {
+      "lineage_id": "03dc0c047dac44768fb7d5d1483b751c",
+      "owner_scope": "native-job:/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project",
+      "work_id": "render_45c24b64a184",
+      "label": "render_45c24b64a184",
+      "parent_lineage": null,
+      "root_lineage": "03dc0c047dac44768fb7d5d1483b751c",
+      "age_sequence": 4,
+      "ready_at": 1795376519.761754,
+      "created_at": 1795376519.7617545
+    },
+    "owner_pid": 17,
+    "owner_identity": "linux:17:5556818",
+    "resource_policy": "FIFO CPU/RAM/VRAM reservations shared by processes and projects; measured worker RSS bound; resident idle cache remains accounted and evictable",
+    "compile_content_hash": "809eb6ce92e11ee314bea8f5b7935400603727b0a009ebb16dfabcca3e97d5cf",
+    "released_idle_cache_before_compile": false,
+    "resource_admission": {
+      "owner_pid": 17,
+      "owner_identity": "linux:17:5556818",
+      "resources": {
+        "cpu": 2,
+        "ram_bytes": 2000000000,
+        "vram_bytes": 0
+      },
+      "label": "render:render_45c24b64a184",
+      "state": "active",
+      "admitted_at": 1795376520.2682588,
+      "wait_seconds": 0.0005401630041887984,
+      "sequence": 5,
+      "lineage_id": "03dc0c047dac44768fb7d5d1483b751c",
+      "lineage_age_sequence": 4,
+      "lineage_root": "03dc0c047dac44768fb7d5d1483b751c"
+    },
+    "compiled_manifest": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/closure.json",
+    "retained_compiled_manifest": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/compiled-input/closure.json",
+    "worker_pid": 30,
+    "worker_reused": false,
+    "peak_worker_rss_bytes": 240136192,
+    "output_artifacts": {
+      "frame.png": "bfe1c44f52e745e3b9c2ad41bc65986f3b9b061ccfb092c134517c9b5ca27531",
+      "frame.json": "f2131fbcf5edc5dba98dd6636540d8322d1911975606531b099d9f9eb634579f",
+      "snapshot.json": "29d94dff7e361cba488a5f762be9205d0d476b5e48ac66b12f55846474c246ef"
+    },
+    "current_revision": 28,
+    "is_current": true,
+    "owner_alive": true
+  },
+  "frame": {
+    "job_id": "render_45c24b64a184",
+    "revision": 28,
+    "current_revision": 28,
+    "is_current": true,
+    "input_basis": {
+      "source_hash": "69889d8294083847003a72972ebbda34c9551076b48074fdc892bdb5d3fb5466",
+      "assets": [
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/assets/generation-inputs/dejavu/COPYRIGHT.txt",
+          "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+          "bytes": 3859
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/assets/generation-inputs/dejavu/DejaVuSans.ttf",
+          "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+          "bytes": 759720
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-23dc7932fb7552b177d21db105365906f4166ca2820817d455865fa60b18622a.ply",
+          "sha256": "23dc7932fb7552b177d21db105365906f4166ca2820817d455865fa60b18622a",
+          "bytes": 24660
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-3f8d673aea718170a72f53699863bec61c7f2a3259c3b9059d8827ba10afc0cb.ply",
+          "sha256": "3f8d673aea718170a72f53699863bec61c7f2a3259c3b9059d8827ba10afc0cb",
+          "bytes": 23790
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-512f493c7f5ac50280666da3743dd31e5fcbc95369dfeb3b96c6119abc75f2e1.ply",
+          "sha256": "512f493c7f5ac50280666da3743dd31e5fcbc95369dfeb3b96c6119abc75f2e1",
+          "bytes": 24660
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-671dc382865c92075a7ef5b415211e0cbb9354f91e6725c8bca64d116fae541f.ply",
+          "sha256": "671dc382865c92075a7ef5b415211e0cbb9354f91e6725c8bca64d116fae541f",
+          "bytes": 58288
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-6feb7a50dff32e8bc85ca6f606d563082d08469e4258f90ba178207f4772d2e9.ply",
+          "sha256": "6feb7a50dff32e8bc85ca6f606d563082d08469e4258f90ba178207f4772d2e9",
+          "bytes": 23534
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-8d9fa4dec691b8ea755de49c8af5714b393d4f7fbb1e35cd867bed71f2999434.ply",
+          "sha256": "8d9fa4dec691b8ea755de49c8af5714b393d4f7fbb1e35cd867bed71f2999434",
+          "bytes": 23534
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-90856b9f21e9d0db077623c08e5d71b723e391f9c852391f80cdc4ff5933de6d.ply",
+          "sha256": "90856b9f21e9d0db077623c08e5d71b723e391f9c852391f80cdc4ff5933de6d",
+          "bytes": 69808
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-9d232cbc1dd1205e70c08f70e1577900f887034b8ef96c5854c0aca91b5509b8.ply",
+          "sha256": "9d232cbc1dd1205e70c08f70e1577900f887034b8ef96c5854c0aca91b5509b8",
+          "bytes": 24486
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-a1c974ff17f6b01bca63172bc537d4209ebbebe531f2f22ac9a7ad0dd6f1353e.ply",
+          "sha256": "a1c974ff17f6b01bca63172bc537d4209ebbebe531f2f22ac9a7ad0dd6f1353e",
+          "bytes": 13518
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-ab78cf7b658409f23e444150b814ef79a1d8b823ee23afe243f81dfecd3d4371.ply",
+          "sha256": "ab78cf7b658409f23e444150b814ef79a1d8b823ee23afe243f81dfecd3d4371",
+          "bytes": 20234
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-b6432df908d8a3e94fcc96fa289f98ecf1fe84429d25d635aff0d0703f4b53df.ply",
+          "sha256": "b6432df908d8a3e94fcc96fa289f98ecf1fe84429d25d635aff0d0703f4b53df",
+          "bytes": 26478
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-bfd8872235014d802a5c6b807e425123e63ea67c8ea53f5734142666fbd5ff83.ply",
+          "sha256": "bfd8872235014d802a5c6b807e425123e63ea67c8ea53f5734142666fbd5ff83",
+          "bytes": 24486
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-c85dd5380fbea12bbf570088bfe1d235421b384926bd49b0e4698072bc833787.ply",
+          "sha256": "c85dd5380fbea12bbf570088bfe1d235421b384926bd49b0e4698072bc833787",
+          "bytes": 24486
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-ddb3e7d4a71ccd217dbf30f6a4f481a73c5201cbbfc09ac1c7ff62cd71573c91.ply",
+          "sha256": "ddb3e7d4a71ccd217dbf30f6a4f481a73c5201cbbfc09ac1c7ff62cd71573c91",
+          "bytes": 23534
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-e48eead575724ad385b3a0e88b27e2ec2d4b9e4646ceb36581fec3700cdb70da.ply",
+          "sha256": "e48eead575724ad385b3a0e88b27e2ec2d4b9e4646ceb36581fec3700cdb70da",
+          "bytes": 6254
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-ed4d98b5cab61a5c44043bdb612bac7a885a24987db336b7b9ebe92ecb053bf8.ply",
+          "sha256": "ed4d98b5cab61a5c44043bdb612bac7a885a24987db336b7b9ebe92ecb053bf8",
+          "bytes": 48592
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/mesh-f3a769e258389326ea54cbf127740787cb0b8beb1a7deab0d49ebda6c31d93fb.ply",
+          "sha256": "f3a769e258389326ea54cbf127740787cb0b8beb1a7deab0d49ebda6c31d93fb",
+          "bytes": 9134
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/topology/refinement-12b498b9bdd052457a106941a44ff6f666f9ef2b830085a6b7f339a29a245d1e.json",
+          "sha256": "12b498b9bdd052457a106941a44ff6f666f9ef2b830085a6b7f339a29a245d1e",
+          "bytes": 11289
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/topology/refinement-17c23dd6d64c6a10a68180381bd38e797842b98ddda1130b968445982de34c7f.json",
+          "sha256": "17c23dd6d64c6a10a68180381bd38e797842b98ddda1130b968445982de34c7f",
+          "bytes": 11933
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/topology/refinement-2ac6b7ee1537b95aaaec8e89bda1645aaf00607d7e654b785026b3caade42769.json",
+          "sha256": "2ac6b7ee1537b95aaaec8e89bda1645aaf00607d7e654b785026b3caade42769",
+          "bytes": 3985
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/authoring/topology/refinement-36b859c3b5ebdbf22df425b5c8920f1142bfffe365f7b05cd117bc418f0a1c5d.json",
+          "sha256": "36b859c3b5ebdbf22df425b5c8920f1142bfffe365f7b05cd117bc418f0a1c5d",
+          "bytes": 3300
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-2a532ca63aecf01836a56a7b97d7a30fdc7615bd52b5616cf8afb853c077d6a6.json",
+          "sha256": "2a532ca63aecf01836a56a7b97d7a30fdc7615bd52b5616cf8afb853c077d6a6",
+          "bytes": 27351
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-4355d6252424062d609b7731864cfe97dc560d52fa46549004687b58e22d0af6.json",
+          "sha256": "4355d6252424062d609b7731864cfe97dc560d52fa46549004687b58e22d0af6",
+          "bytes": 21760
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-893a1fc0ee6d2f27c04167ed5b19c95966dd66ab4d09558f5313b6780a2cf2b9.json",
+          "sha256": "893a1fc0ee6d2f27c04167ed5b19c95966dd66ab4d09558f5313b6780a2cf2b9",
+          "bytes": 28346
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-baf721448afb4b210c0c54ce4a205ff2624fe696d2cdb0a4b4548c9caa231e72.json",
+          "sha256": "baf721448afb4b210c0c54ce4a205ff2624fe696d2cdb0a4b4548c9caa231e72",
+          "bytes": 26633
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/geometry/surface_domains/domain-c34d65b8c66d8854c0cf2387f4f7c2c04937c07ea58f956eea5b606c30cd91dd.json",
+          "sha256": "c34d65b8c66d8854c0cf2387f4f7c2c04937c07ea58f956eea5b606c30cd91dd",
+          "bytes": 27784
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/textures/survey-dial-base_color.png",
+          "sha256": "e7e5543232ef520a90a9f5cf3b7410be04d1d0fc62c41900a8b99c19bb118bab",
+          "bytes": 2521898
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/textures/survey-dial-normal.png",
+          "sha256": "a25ce8d6136ba3ba9d680867d76a6740fcbebea7171fe706fd3edc8add761fb0",
+          "bytes": 1530028
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/textures/survey-dial-roughness.png",
+          "sha256": "5b0178648a1ad1eef7bbd14fd4c4b13a9cb212907500d52bf58164d82573b9c0",
+          "bytes": 2808329
+        }
+      ],
+      "implementation_hash": "808bbf4452bffcde61e23ec260d429c610647cdfaba2552945b67a1851da0744",
+      "content_fingerprint": "8087dbcc844dc6746897cc5c5ed556e925f3c0a036cec75506c01b821625e4c7",
+      "fingerprint": "3650b55854ebc2eacfc1b9723656ff29af861a4b461ddab333127525a0f66fc2"
+    },
+    "dimensions": [
+      640,
+      640
+    ],
+    "camera": {
+      "position": [
+        0.11,
+        -0.145,
+        0.23
+      ],
+      "target": [
+        0.004,
+        0,
+        0.016
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 44,
+      "near_clip": 0.02,
+      "far_clip": 1000,
+      "aperture_radius": 0,
+      "focus_distance": 10,
+      "exposure": 0,
+      "profile": "neutral",
+      "distortion": 0,
+      "chromatic_aberration": 0,
+      "grain": 0,
+      "shutter": 0
+    },
+    "image_path": "/workspace/scratch/fd1dccedd6db/surface_paint_native/consumer_attempt_f/portable-project/renders/render_45c24b64a184/frame.png",
+    "source_hash": "69aa1f79331c3b03b7c267bc4eda2f8e157c3ada0ccb6187e831a626eec9fad7",
+    "hit_semantics": "primary camera ray, not reflected object or shadow-light attribution"
+  },
+  "active_authoring_session_relocation_claimed": false
+}
