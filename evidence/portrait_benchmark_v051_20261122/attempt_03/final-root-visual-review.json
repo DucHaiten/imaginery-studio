@@ -1,0 +1,90 @@
+{
+  "reviewer": "root",
+  "status": "NOT_ACCEPTED",
+  "purpose": "Actual native candidate for requested human assessment",
+  "images": [
+    {
+      "view": "front",
+      "file": "delivery_03/media/Portrait_front.png",
+      "sha256": "99235e40a7892c9c08ec9bcbab5f3d7300216d862b4c1a515ebbbb3e108e8d32",
+      "reviewed_directly": true,
+      "findings": [
+        "Skin-colored anatomical cap projects above the hair envelope.",
+        "Temple hairline is angular; dark separation and jagged skin boundaries remain at neck/collar.",
+        "Face material and eyes are visible, but the rendered candidate is not visually accepted."
+      ]
+    },
+    {
+      "view": "profile",
+      "file": "delivery_03/media/Portrait_profile.png",
+      "sha256": "d23aaced81dc9624a8eb9aff7a9749b6c060d70bfdc95f82a0ef57b5529fbfe0",
+      "reviewed_directly": true,
+      "findings": [
+        "Large skin-colored scalp region remains visible above the hair.",
+        "Skin region is visible through or outside the shoulder garment silhouette.",
+        "Far-eye region remains visible compared with original profile; anatomical/material support around the ear has jagged boundaries."
+      ]
+    },
+    {
+      "view": "back",
+      "file": "delivery_03/media/Portrait_back.png",
+      "sha256": "53f023790f8c7465658dfe8b10b70fa8b3a4a2b243c5b30e62c17e421ef98b54",
+      "reviewed_directly": true,
+      "findings": [
+        "Exposed scalp interrupts the top silhouette and the surrounding hair envelope.",
+        "Rear hair mass is recognizable but edge strips and nape are irregular."
+      ]
+    },
+    {
+      "view": "elevated",
+      "file": "delivery_03/media/Portrait_elevated.png",
+      "sha256": "117f6ee7623ab60dbfe5c8dceceeb7ca728ccd96a489a32c94e845227aceee44",
+      "reviewed_directly": true,
+      "findings": [
+        "Large exposed scalp cap and skin-colored regions outside both shoulder envelopes.",
+        "Original elevated expression is not reproduced by this static fit."
+      ]
+    },
+    {
+      "view": "bust",
+      "file": "delivery_03/media/Portrait_bust.png",
+      "sha256": "6e22e0228d6de6104d0334d173c7d313a9bac147ff5a9525f7fb30ab201cc93c",
+      "reviewed_directly": true,
+      "findings": [
+        "Lower clothing forms a broad box-like closed volume with softened/inferred material.",
+        "Shoulder anatomy protrudes beyond the garment envelope."
+      ]
+    },
+    {
+      "view": "three_quarter",
+      "file": "delivery_03/media/Portrait_three_quarter.png",
+      "sha256": "e79f0aef5b1b4e52e3adf35a4da900e903ba54ea890e6a2f6f42da20fbd8949e",
+      "reviewed_directly": true,
+      "findings": [
+        "Whole-bust view retains the exposed scalp, neck/collar separation, shoulder protrusion and bulky lower garment."
+      ]
+    },
+    {
+      "view": "opposite_profile",
+      "file": "delivery_03/media/Portrait_opposite_profile.png",
+      "sha256": "f7c359de9614098cb64095beab9a90084d246dc7ea79b32dbd786df47a497c67",
+      "reviewed_directly": true,
+      "findings": [
+        "The reverse profile also exposes a large skin-colored scalp cap, an irregular ear/temple boundary and skin protruding at the shoulder.",
+        "The opposite side also has conspicuous horizontal texture stretching over the hair, cheek, ear and neck."
+      ]
+    }
+  ],
+  "comparison_conclusion": "Not yet surpassing the v0.3 R19 finished bust in whole-model visual quality.",
+  "additional_views_pending": false,
+  "production_inspection": "delivery_03/inspect-result.json",
+  "production_inspection_status": "FAIL",
+  "production_blockers": [
+    "clothing: 1 near-degenerate triangle according to the final mesh inspector",
+    "anatomy: 8 triangles reverse relative to canonical orientation",
+    "eye 0: nearest measured eyelid/eyeball gap 2.241 mm",
+    "eye 1: nearest measured eyelid/eyeball gap 1.996 mm"
+  ],
+  "interpretation": "Stage-local zero-intersection receipts do not establish finished-model contact, coverage, or visual acceptance.",
+  "independent_review": "final-independent-visual-review.json"
+}

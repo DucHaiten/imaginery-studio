@@ -1,0 +1,360 @@
+{
+  "schema": "imaginery.portrait-benchmark-delivery.v1",
+  "status": "DELIVERED_FOR_HUMAN_REVIEW_QUALITY_NOT_ACCEPTED",
+  "started_at_utc": "2026-11-22T06:40:02Z",
+  "source_commit": "e6ba607f0574c9b3178a42b9ab6bcb58fce50640",
+  "original_base_commit": "7f06423511a37dacc829efc76a4ee66df311495e",
+  "public_producer_attempt": "attempt_03",
+  "producer_completed": true,
+  "source_basis": "49839efe646a03c1b0d2dbf8bb4e3ad7bc85a9e3427e104bddd44d91a2c0deb0",
+  "quality": {
+    "visual_status": "NOT_ACCEPTED",
+    "reference_status": "FAIL",
+    "production_inspection_status": "FAIL",
+    "surpassed_v03_R19": false,
+    "root_review": "attempt_03/final-root-visual-review.json",
+    "independent_review": "attempt_03/final-independent-visual-review.json",
+    "visible_findings": [
+      "Large exposed scalp cap above the hair",
+      "Angular hairline and ear boundaries with dark gaps",
+      "Discontinuous chin/neck/collar transition",
+      "Shoulder skin protrudes outside a coarse garment volume",
+      "Strong horizontal texture stretching on the opposite profile",
+      "Reference profile still exposes the far eye"
+    ],
+    "human_review": "PENDING"
+  },
+  "native_media": "No image generation or retouching; completed native render observations and retained original reference images.",
+  "baseline": {
+    "version": "0.3.0",
+    "artifact_revision": "R19 final rebuilt bust",
+    "recording_duration_seconds": 14878.6,
+    "timing_scope": "Recorded working interval only; excludes earlier preparation and later packaging. This is a lower bound, not the old total elapsed time."
+  },
+  "criteria_unchanged": {
+    "max_landmark_rms_px": 5,
+    "min_silhouette_iou": 0.85,
+    "require_heldout": false
+  },
+  "observations": {
+    "fit_count": 4,
+    "heldout_count": 0,
+    "working_image_dimensions": [
+      960,
+      540
+    ],
+    "original_image_dimensions": [
+      1672,
+      941
+    ]
+  },
+  "final_reference_metrics": {
+    "rms_all_px": 6.9596,
+    "rms_worst_px": 7.6954327276566525,
+    "minimum_silhouette_iou": 0.849115
+  },
+  "model_counts": {
+    "parts": 15,
+    "active_materials": 15,
+    "texture_maps": 45,
+    "triangles": 2177750,
+    "vertex_records": 2151844
+  },
+  "source_repairs": [
+    "Exact Float32 return-edge welding and bounded contact correspondence correction",
+    "Three-direction native ray sign classification on a closed temporary anatomical support",
+    "Canonical periocular observation correspondence correction",
+    "Local body active constraints that preserve protected anatomy",
+    "Standard view bounds from all active geometry parts",
+    "Separate scheduler controls from native transport settings"
+  ],
+  "runtime_repairs": [
+    "Restored the already pinned pyoidn 2.5.1.0 dependency in the recovered minimal Linux runtime",
+    "Native image RAM reservation set to 6 GB with measured worker enforcement; observed worker use about 1.9 GB before denoising"
+  ],
+  "limitations": [
+    "Full visual review is not accepted.",
+    "Final project inspector reports one degenerate clothing triangle, eight canonical orientation changes and two eyelid contact mismatches.",
+    "Single-thread native EXR writing timed out in two small fixtures; not claimed fixed, benchmark uses 2 threads for stills and 8 for video.",
+    "No matched-hardware or equivalent-quality speedup claim against v0.3."
+  ],
+  "artifacts": [
+    {
+      "filename": "Portrait_Comparison.png",
+      "bytes": 1867143,
+      "sha256": "01a73db41b667243c81e68c51721ef514c64a0e1130edf1961251aff478f234d",
+      "delivery_status": "succeeded"
+    },
+    {
+      "filename": "Portrait_Preview.png",
+      "bytes": 444264,
+      "sha256": "e79f0aef5b1b4e52e3adf35a4da900e903ba54ea890e6a2f6f42da20fbd8949e",
+      "delivery_status": "succeeded"
+    },
+    {
+      "filename": "Imaginery_v051_Portrait_Review_Images.zip",
+      "bytes": 19673052,
+      "sha256": "793550518b53b6696bcf857c3cd9710a7edd2fc629294edb96378c1abc1a7fd5",
+      "delivery_status": "succeeded"
+    },
+    {
+      "filename": "Imaginery_v051_Portrait.glb",
+      "bytes": 159987648,
+      "sha256": "a6b254f74495951477933af7d2a2ac4ee3d92df61e74fd5531d1a4eec8831130",
+      "delivery_status": "succeeded"
+    },
+    {
+      "filename": "Imaginery_v051_Portrait_360.mp4",
+      "bytes": 1060751,
+      "sha256": "8b73869b225e1058a3e310228aa7523b005e05df8f03d31c5cf2a75dd98be025",
+      "delivery_status": "succeeded"
+    },
+    {
+      "filename": "Imaginery_v051_Portrait_Project.zip",
+      "bytes": 163423959,
+      "sha256": "ede7c488dfbd442130b6b3be11f0282771bd3ebc14593399bbdd9ec38f5a7100",
+      "delivery_status": "succeeded"
+    },
+    {
+      "filename": "Imaginery_v051_Portrait_Review.txt",
+      "bytes": 6382,
+      "sha256": "e4bef202bcea884969d5a3aeba5dbde8acb382b847a3a92e7d36dd9489e6c2b5",
+      "delivery_status": "succeeded"
+    }
+  ],
+  "glb": {
+    "status": "candidate",
+    "consumer_passed": true,
+    "triangles": 2177750,
+    "bytes": 159987648,
+    "sha256": "a6b254f74495951477933af7d2a2ac4ee3d92df61e74fd5531d1a4eec8831130",
+    "all_material_channel_pixel_error_8bit": 0,
+    "gltf_mesh_count": 1,
+    "primitive_count": 15,
+    "consumer_geometry_count": 15,
+    "maximum_geometry_error_m": 0.0,
+    "declared_material_count": 17,
+    "verified_used_material_count": 15
+  },
+  "native_views": {
+    "passed": true,
+    "required_view_count": 8
+  },
+  "authoring_review": {
+    "status": "needs_revision",
+    "decision": "revise",
+    "observations": 7,
+    "source_basis_unchanged": true,
+    "human_review": "PENDING"
+  },
+  "benchmark_configuration": {
+    "name": "Original four-view portrait benchmark v0.5.1",
+    "setup": [
+      [
+        "workflow.configure",
+        {
+          "goal": {
+            "intent": "Rebuild the original four-reference portrait as an editable finished bust, with recognizable likeness, continuous native review and preserved valid geometry, for human visual assessment against v0.3.",
+            "profile": "reference_asset",
+            "required_parts": [
+              "anatomy",
+              "hair",
+              "clothing"
+            ],
+            "verify_exported_artifacts": true,
+            "observation_settings": {
+              "width": 640,
+              "height": 640,
+              "spp": 32,
+              "denoise": false
+            }
+          }
+        }
+      ],
+      [
+        "environment.set",
+        {
+          "patch": {
+            "type": "constant",
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "strength": 0.65
+          }
+        }
+      ],
+      [
+        "render.set",
+        {
+          "patch": {
+            "backend": "mitsuba",
+            "device": "cpu",
+            "width": 960,
+            "height": 540,
+            "spp": 64,
+            "batch_spp": 8,
+            "max_depth": 4,
+            "denoise": false
+          }
+        }
+      ]
+    ],
+    "producer": {
+      "provider": "portrait",
+      "entity_id": "portrait_v051",
+      "images": [
+        {
+          "id": "front",
+          "path": "references/front.png",
+          "view_role": "front",
+          "role": "fit",
+          "sha256": "5ef62fbfc92197cecc4c350b3bb1e6b6fdb2fa2eda645a22d521368d0886eba6",
+          "bytes": 2083949
+        },
+        {
+          "id": "profile",
+          "path": "references/profile.png",
+          "view_role": "right",
+          "role": "fit",
+          "sha256": "0a25b4515236c2f67e723f006a2ba13b601043638575edf33b616205cf5d8819",
+          "bytes": 2417442
+        },
+        {
+          "id": "back",
+          "path": "references/back.png",
+          "view_role": "back",
+          "role": "fit",
+          "sha256": "c547f13b215cfc43deb63bb210163fefe4d1069acaee12910a98f025d961f77a",
+          "bytes": 2349373
+        },
+        {
+          "id": "elevated",
+          "path": "references/elevated.png",
+          "view_role": "elevated",
+          "role": "fit",
+          "sha256": "c4a17a584b27dac264394cd0e979cab3b64b5cbb9057e4ae024d192559a1651b",
+          "bytes": 2443197
+        }
+      ],
+      "working_image_size": 960,
+      "appearance_image_size": 2048,
+      "fit_iterations": 24,
+      "resolution": 112,
+      "criteria": {
+        "max_landmark_rms_px": 5,
+        "min_silhouette_iou": 0.85,
+        "require_heldout": false
+      },
+      "detail_options": {
+        "hair_fibres": 8000,
+        "brow_fibres": 1500,
+        "beard_fibres": 6000,
+        "eye_sectors": 96,
+        "garment_layers": true,
+        "seed": 27183
+      }
+    }
+  },
+  "production_defaults_retained": {
+    "garment_support_iterations": 16,
+    "isolated_64_iteration_diagnostic_applied": false
+  },
+  "final_presentation": {
+    "illumination": "Same environment and four area lights as recovered v0.3 R19 final_bust source",
+    "still_width_px": 1200,
+    "still_spp": 64,
+    "native_view_count": 7,
+    "video": {
+      "width": 720,
+      "height": 720,
+      "fps": 24,
+      "duration_seconds": 6,
+      "frame_count": 144,
+      "spp": 64,
+      "reconstruction": "r2",
+      "warmup_frames": 4,
+      "temporal_samples": 1
+    }
+  },
+  "timing": {
+    "started_at_utc": "2026-11-22T06:40:02Z",
+    "started_at_local": "2026-11-22T13:40:02+07:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "public_producer_calls_seconds": 2116.026,
+    "attempt_03_to_appearance_seconds": 2557.656,
+    "benchmark_start_to_appearance_seconds": 7696.842,
+    "total_elapsed_seconds": 12924,
+    "total_timing_scope": "All preparation, recovery, implementation, failed attempts, rendering, queues, verification, packaging and verified file delivery through 10:15:26 UTC. The final evidence publication follows this measurement and is included in the rounded elapsed time in the final chat response.",
+    "native_verification_completed_at_utc": "2026-11-22T10:13:25Z",
+    "native_verification_elapsed_seconds": 12803,
+    "artifact_delivery_verified_at_utc": "2026-11-22T10:15:26Z",
+    "artifact_delivery_verified_at_local": "2026-11-22T17:15:26+07:00"
+  },
+  "video": {
+    "status": "candidate",
+    "native_sequence_status": "completed",
+    "native_elapsed_seconds": 2839.8687025180006,
+    "sha256": "8b73869b225e1058a3e310228aa7523b005e05df8f03d31c5cf2a75dd98be025",
+    "bytes": 1060751,
+    "encoded_media_validation": "PASS",
+    "independent_checker_passed": true,
+    "motion": {
+      "native_frames": 144,
+      "fps": 24,
+      "duration_seconds": 6.0,
+      "position_keyframes": 145,
+      "unique_camera_positions": 144,
+      "unique_decoded_rgb_frames": 144,
+      "unique_native_pngs": 144,
+      "max_camera_numeric_error": 0.0,
+      "orbit_degrees": 360.0,
+      "radius_m": 1.7121175560555433,
+      "closing_endpoint_encoded": false,
+      "static_scene_fingerprint_count": 1,
+      "native_reconstruction": {
+        "mode": "r2",
+        "settings": {
+          "spatial_iterations": 0,
+          "shutter_fraction": 0.0
+        },
+        "warmup_frames": 4,
+        "warmup_completed": 4,
+        "native_resolution": true,
+        "upscale": false
+      },
+      "new_frame_generation": "Each time has a completed native ray-traced source snapshot; no inserted display-frame interpolation"
+    },
+    "visual_status": "NOT_ACCEPTED",
+    "visual_review": "attempt_03/video-visual-review.json"
+  },
+  "portable": {
+    "export_status": "candidate",
+    "production_inspection_status": "FAIL",
+    "production_inspection_passed": false,
+    "sha256": "ede7c488dfbd442130b6b3be11f0282771bd3ebc14593399bbdd9ec38f5a7100",
+    "bytes": 163423959,
+    "counts": {
+      "archive_member_count": 122,
+      "reopened_dependency_count": 118,
+      "outside_dependency_count": 0,
+      "compiled_entity_count": 1,
+      "triangle_count": 2177750,
+      "part_count": 15
+    },
+    "measurements": {
+      "crc_verified": true,
+      "independent_relocation_open": true,
+      "actual_snapshot_compiled": true,
+      "data_fingerprint": "49acdb0597529747b877d14fe4c9ea8fc1e96793b34151bbeb01c050b1db5e92",
+      "source_data_fingerprint": "49acdb0597529747b877d14fe4c9ea8fc1e96793b34151bbeb01c050b1db5e92"
+    },
+    "blocker_codes": [
+      "portable_project_inspection_failed",
+      "current_project_inspection_failed"
+    ],
+    "interpretation": "Archive integrity, relocation, compilation and decoded data equality succeeded. Overall inspection remains FAIL because the same four pre-existing source model quality blockers remain in both copies."
+  },
+  "evidence_summary": "delivery_checks.json"
+}
