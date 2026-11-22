@@ -1,0 +1,137 @@
+{
+  "schema": "imaginery.actual-face-normal-visual-review.v051",
+  "reviewer": "root",
+  "method": "Directly inspected each of the seven actual native PNG outputs through view_image, then directly inspected both contact sheets containing every decoded video frame in chronological order. The numerical consumer reports were read separately.",
+  "application_sha256": "0d4db13ea59bfa678ad17800c25b55cf26b3d908b06c5cfcd6e31ef57f8e9896",
+  "native_tool_sha256": "c9aaca9e731b7608037b365d628429191859f67cf8a4d5a868293da3f9ad5538",
+  "images": [
+    {
+      "path": "rest-front.png",
+      "bytes": 227777,
+      "sha256": "d8a5a86641a4cad12f81298221f8d250ec530e120cb938a8f9b553fb8583d98e",
+      "directly_viewed": true,
+      "observation": "Frontal gridded head and shoulder crop, angular red mark on screen-right cheek, dark blue collar and separate dark eye parts are directly visible."
+    },
+    {
+      "path": "interior-front.png",
+      "bytes": 230616,
+      "sha256": "0f7c88e64253d33a045c4ef39de020b12b558beaa300908633bdecf36dd9ca22",
+      "directly_viewed": true,
+      "observation": "Intermediate sample shows changed lip and muzzle contour and head orientation. The red mark stays on the same cheek region; grid, collar and eye parts remain visible."
+    },
+    {
+      "path": "open-front.png",
+      "bytes": 231579,
+      "sha256": "7d3e7f912581134c42cda72e8c2ac067d4f2ea015276ce225011c31376c98b9b",
+      "directly_viewed": true,
+      "observation": "Authored open-control endpoint visibly changes lip and muzzle contour while the head turns slightly. The red mark remains attached to the cheek."
+    },
+    {
+      "path": "open-oblique.png",
+      "bytes": 256071,
+      "sha256": "8596e09fe59a0860cd530febc26be542f62077d536544f7031b92f1182858805",
+      "directly_viewed": true,
+      "observation": "Oblique view exposes the cheek, ear, neck and collar with the authored facial pose. The grid and red cheek mark follow the visible surface."
+    },
+    {
+      "path": "round-front.png",
+      "bytes": 225670,
+      "sha256": "831bfd9b7b09b490577fc3e9ad073fde25031077d46ced19170cdcd3d7214a9b",
+      "directly_viewed": true,
+      "observation": "Authored round-control endpoint shows a different lip contour and head orientation from rest and open-control frames. The same material mark and protected parts remain visible."
+    },
+    {
+      "path": "return-front.png",
+      "bytes": 227777,
+      "sha256": "d8a5a86641a4cad12f81298221f8d250ec530e120cb938a8f9b553fb8583d98e",
+      "directly_viewed": true,
+      "observation": "Return view visually restores the rest framing, lip contour, head orientation, grid, red cheek mark and collar."
+    },
+    {
+      "path": "portable-front.png",
+      "bytes": 227777,
+      "sha256": "d8a5a86641a4cad12f81298221f8d250ec530e120cb938a8f9b553fb8583d98e",
+      "directly_viewed": true,
+      "observation": "Fresh portable view visually matches the rest view including the grid, red cheek mark, collar, eye parts and support."
+    }
+  ],
+  "video": {
+    "path": "native-continuous.mp4",
+    "bytes": 832696,
+    "sha256": "36a4d2103adca1f637300d2c6197b5da1b7da92d524d5e5436892036e9f36fdf",
+    "width": 384,
+    "height": 480,
+    "frames": 24,
+    "fps": 12,
+    "duration_seconds": 2,
+    "review_method": "All24 actual H264-decoded frames inspected in two chronological contact sheets; this is frame inspection, not a claim of real-time playback.",
+    "contact_sheets": [
+      {
+        "path": "actual-video-review/frames-00-11.png",
+        "bytes": 2196191,
+        "sha256": "82a308debcc630697ced4cd28b87e7e71f261ce9efffd446fd67b53349452691"
+      },
+      {
+        "path": "actual-video-review/frames-12-23.png",
+        "bytes": 2187817,
+        "sha256": "a2a2b5d6502b8c77b08befb46fb95757e1ff82dbac55a8fd7f1a444bc02ae341"
+      }
+    ],
+    "decoded_frame_record": {
+      "path": "actual-video-review/decoded-frames.json",
+      "bytes": 4432,
+      "sha256": "86c4f29cb9bd4cbdeddcef893a8f55c6208b7ed50ac33f38d66027c9e1a112b8"
+    },
+    "observations": [
+      "Head orientation and authored lip contour change progressively across the decoded frame sequence and return toward the starting pose.",
+      "The red cheek mark remains attached to the visible cheek throughout all24 inspected frames.",
+      "The grid, collar and eye parts remain present, with no blank frame or visible part replacement in the inspected sequence."
+    ]
+  },
+  "read_numerical_evidence": {
+    "summary": {
+      "path": "summary.json",
+      "bytes": 3490,
+      "sha256": "6d504bbe11d0f925b7bd901964f74d55363d4fc7562548feedcfee44c29148ef"
+    },
+    "glb_consumer": {
+      "path": "glb-consumer.json",
+      "bytes": 13792,
+      "sha256": "91abbfd6bb06c37e7cdf50aca08ae62c1bbf955e19630073bdb1c5b4226a8aeb"
+    },
+    "material_consumer": {
+      "path": "material-consumer.json",
+      "bytes": 6233,
+      "sha256": "8ebdb2081418ae92de27eb7dbf4bed2e864c1d71cf24c29cdad87a30f8c27860"
+    },
+    "direct_native_glb_channels": {
+      "path": "direct-native-glb-channel-observation.json",
+      "bytes": 5863,
+      "sha256": "082c375182088aad701592f66760f2aae430a16e7c5774d917ab9399996207e3"
+    },
+    "all70_native_checks_passed": true,
+    "all_glb_checks_passed": true,
+    "all_material_checks_passed": true,
+    "maximum_glb_position_error_m": 2.3961897627486e-08,
+    "maximum_glb_normal_component_error": 7.589489603443411e-08,
+    "rest_return_png_bytes_identical": true,
+    "rest_portable_png_bytes_identical": true,
+    "raw_comparisons": {
+      "return": {
+        "mean": 5.389598137358828e-14,
+        "max": 2.9802322387695312e-08
+      },
+      "portable": {
+        "mean": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "decision": "accepted_for_bounded_native_face_normal_policy_surface_paint_and_portable_continuation_slice",
+  "passed": true,
+  "scope": "Authored head-neck facial controls with two native skin joints, protected source parts, fixed rest surface ownership, native material marks, actual animated GLB and portable continuation. Native render grain remains visible at this evidence render setting.",
+  "final_character_acceptance": false,
+  "natural_speech_acceptance": false,
+  "photoreal_or_anime_character_acceptance": false,
+  "full_master_goal_acceptance": false
+}

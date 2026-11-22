@@ -1,0 +1,1654 @@
+[
+  {
+    "source_revision": 7,
+    "time_seconds": 0.0,
+    "surface_binding_identity": "e13aab0d3fea1f5591f7569eda063ca9643d3829711c96856f2c72997fa9d50f",
+    "rest_mesh_sha256": "36f5c2647662b5d5be5e3ede85c5c2972e155b4decb70059e2b5c16d6fce4eaa",
+    "skin_sha256": "c84c8a849ade8ee6719273fbc3ee59f64c76dc5e5e7acfb1ebf02fc1cbff06a6",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+      "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+      "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+      "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+      "vertices": 5280,
+      "targets": 2,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "composition": {
+      "performance_id": "467c2aebfa18079d51cd7de3",
+      "owner": "native_actor",
+      "deformation_sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+      "implementation_sha256": "99c5a5748d6a3944173d3ee667f14c48a49ec63ff7aa03b12e763399f4434638",
+      "rest_mesh_identity": "4e6cbd417fc7c0293e842420ca5f9fd0fcc51f4cc63d39121c71afd64b3b0e46",
+      "rig_identity": "4e8777483fdbcd3c5be9ea341b94674926bf11d47f5306c681ac0e1964c2a1bb",
+      "time_seconds": 0.0,
+      "local_time_seconds": 0.0,
+      "weights": [
+        0.0,
+        0.0
+      ],
+      "max_facial_displacement_m": 0.0,
+      "protected_facial_displacement_m": 0.0,
+      "order": "target-local facial morph then native actor skin",
+      "normal_policy": "target_linear",
+      "normal_basis": {
+        "schema": "imaginery.face-target-normals.v1",
+        "policy": "target_linear",
+        "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+        "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+        "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+        "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+        "vertices": 5280,
+        "targets": 2,
+        "component_type": "Float32",
+        "support": "active vertices incident to faces containing a displaced vertex of that target",
+        "minimum_direction_length": 1e-06
+      },
+      "minimum_normal_blend_length": 0.7351804033159438,
+      "protected_facial_normal_delta_max": 0.0,
+      "normal_semantics": "interpolated endpoint shading directions, then skin and normalization",
+      "body_motion_id": "two-joint-return",
+      "body_sample": {
+        "time": 0.0,
+        "pose": {
+          "joint_0": {
+            "rotation": [
+              -1.530376940728445e-18,
+              -2.2067820516299828e-38,
+              1.441985953198939e-20,
+              1.0
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "joint_1": {
+            "rotation": [
+              3.08342979052082e-17,
+              -1.5906140926277647e-40,
+              -5.158587030318259e-24,
+              1.0
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "root_translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "uncontrolled_source": [
+      {
+        "id": "support",
+        "kind": "mesh",
+        "name": "Uncontrolled support",
+        "material": "collar-blue",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "params": {},
+        "geometry": {
+          "path": "geometry/floor.ply",
+          "format": "ply",
+          "artifact_sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b"
+        }
+      }
+    ],
+    "uncontrolled_compiled": {
+      "support/None": {
+        "arrays": {
+          "vertices": "4c02113e6307c1cdf03d5efbc14e60e14692a9f495435e090c17b53df8323c14",
+          "faces": "d2e48164181367aef6a64ff681f96d02165444d4e54922f76121238e5c5ab7e0",
+          "normals": "dcc93b6415f123c218bf551d1c9d9f65a88e3cdd79590de0518e0c763dc0ab9e",
+          "uv": "d4e74ccad9daa283e2f16eafc19b58a905f56eaf722529315d42e77f43c56bba"
+        },
+        "material": "collar-blue"
+      }
+    },
+    "parts": [
+      {
+        "part_id": "anatomy",
+        "corners": 26688,
+        "protected_corners": 3378,
+        "uv_sha256": "90b4268e1ef8f3b978d602e63aded1f50a7fc8092aa7a43c4be7a06a90bfd1b9",
+        "rest_corners_sha256": "c95a51a3f1394e4fe8da311c92f1503d20512e34866d9aeaea6a11ca50a7df36",
+        "position_sha256": "46169f85a17840f82ec5fb054fa5721cc9aa5ddf9f50e40bbef2a49743013d60",
+        "normal_sha256": "3223afc7ed04f5020ad3b474c939186a8c6787aad4434fa925f71cb40291d61e",
+        "map_sha256": {
+          "base_color": "3e98f3d7dedf68572563ebd5d703543cf7a32d7ca2d1e1d0278c0a08dce21f3c",
+          "normal": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "roughness": "8eaf72aef014d7debd4466d24220e3d38aa2c1dc783d6c85b7067f4ac430ccfc"
+        },
+        "material_id": "skin-grid-paint-f08ab475ad1a746b1ab8",
+        "body_only_max_displacement_m": 4.022010218583937e-17,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "collar",
+        "corners": 384,
+        "protected_corners": 384,
+        "uv_sha256": "cbda229b80972de0f0f5c3a43b8de48ccb5efc7a539bd92e8e4aca618f0b2119",
+        "rest_corners_sha256": "15c97ab0ac4e74fcff0e0332af517609f7b28f0c7a80335ef5c22feff2be4d48",
+        "position_sha256": "861a6def2afdcd1068e5df663c9fb6d81dbe87e39fb45560c264fafc74fa120b",
+        "normal_sha256": "6059c436960c2333c9b024f12e01a18afcdfa472f24cc52eeb195181616e90e4",
+        "map_sha256": {},
+        "material_id": "collar-blue",
+        "body_only_max_displacement_m": 1.5068004756327207e-19,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-0",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "c2e356a45287cbb18882f32b4395aeea9f1f246c1ddeda4225fbd2ec3f0f3b28",
+        "position_sha256": "be3c6e2c39db55a8a7db31a9a76d73987fb5bf54784e84afba0d7fd99e4a78c9",
+        "normal_sha256": "96e0d7eabd3df1ce392226967b779ad41b6cd39002a5a6e64876ef8610cf7998",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.0,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-1",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "43d5bcf0014debd236a8bf5951c02fa00d6b76f892909bb821bd6ed0a6249812",
+        "position_sha256": "0363226c1ca404a93886223d3df4fe1a5616c326d8904e12d25c20c9471b4de0",
+        "normal_sha256": "729d51ef2e0853a2a9525950f6f0a9168179efd0ce28c5d87e6fa0df83f4974b",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.0,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      }
+    ],
+    "checks": {
+      "anatomy_protected_positions_exact": true,
+      "anatomy_protected_normals_exact": true,
+      "collar_protected_positions_exact": true,
+      "collar_protected_normals_exact": true,
+      "eye-0_protected_positions_exact": true,
+      "eye-0_protected_normals_exact": true,
+      "eye-1_protected_positions_exact": true,
+      "eye-1_protected_normals_exact": true
+    },
+    "passed": true
+  },
+  {
+    "source_revision": 8,
+    "time_seconds": 0.17,
+    "surface_binding_identity": "e13aab0d3fea1f5591f7569eda063ca9643d3829711c96856f2c72997fa9d50f",
+    "rest_mesh_sha256": "36f5c2647662b5d5be5e3ede85c5c2972e155b4decb70059e2b5c16d6fce4eaa",
+    "skin_sha256": "c84c8a849ade8ee6719273fbc3ee59f64c76dc5e5e7acfb1ebf02fc1cbff06a6",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+      "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+      "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+      "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+      "vertices": 5280,
+      "targets": 2,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "composition": {
+      "performance_id": "467c2aebfa18079d51cd7de3",
+      "owner": "native_actor",
+      "deformation_sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+      "implementation_sha256": "99c5a5748d6a3944173d3ee667f14c48a49ec63ff7aa03b12e763399f4434638",
+      "rest_mesh_identity": "4e6cbd417fc7c0293e842420ca5f9fd0fcc51f4cc63d39121c71afd64b3b0e46",
+      "rig_identity": "4e8777483fdbcd3c5be9ea341b94674926bf11d47f5306c681ac0e1964c2a1bb",
+      "time_seconds": 0.17,
+      "local_time_seconds": 0.17,
+      "weights": [
+        0.2833333333333334,
+        0.0
+      ],
+      "max_facial_displacement_m": 0.0027314587267715735,
+      "protected_facial_displacement_m": 0.0,
+      "order": "target-local facial morph then native actor skin",
+      "normal_policy": "target_linear",
+      "normal_basis": {
+        "schema": "imaginery.face-target-normals.v1",
+        "policy": "target_linear",
+        "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+        "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+        "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+        "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+        "vertices": 5280,
+        "targets": 2,
+        "component_type": "Float32",
+        "support": "active vertices incident to faces containing a displaced vertex of that target",
+        "minimum_direction_length": 1e-06
+      },
+      "minimum_normal_blend_length": 0.7351804033159438,
+      "protected_facial_normal_delta_max": 0.0,
+      "normal_semantics": "interpolated endpoint shading directions, then skin and normalization",
+      "body_motion_id": "two-joint-return",
+      "body_sample": {
+        "time": 0.17,
+        "pose": {
+          "joint_0": {
+            "rotation": [
+              0.00507284139373106,
+              -0.007329745262026991,
+              0.005072841393731056,
+              0.9999474023141327
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "joint_1": {
+            "rotation": [
+              0.015831117946950825,
+              0.018967202696119,
+              -0.0158311179469508,
+              0.9995694056097275
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "root_translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "uncontrolled_source": [
+      {
+        "id": "support",
+        "kind": "mesh",
+        "name": "Uncontrolled support",
+        "material": "collar-blue",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "params": {},
+        "geometry": {
+          "path": "geometry/floor.ply",
+          "format": "ply",
+          "artifact_sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b"
+        }
+      }
+    ],
+    "uncontrolled_compiled": {
+      "support/None": {
+        "arrays": {
+          "vertices": "4c02113e6307c1cdf03d5efbc14e60e14692a9f495435e090c17b53df8323c14",
+          "faces": "d2e48164181367aef6a64ff681f96d02165444d4e54922f76121238e5c5ab7e0",
+          "normals": "dcc93b6415f123c218bf551d1c9d9f65a88e3cdd79590de0518e0c763dc0ab9e",
+          "uv": "d4e74ccad9daa283e2f16eafc19b58a905f56eaf722529315d42e77f43c56bba"
+        },
+        "material": "collar-blue"
+      }
+    },
+    "parts": [
+      {
+        "part_id": "anatomy",
+        "corners": 26688,
+        "protected_corners": 3378,
+        "uv_sha256": "90b4268e1ef8f3b978d602e63aded1f50a7fc8092aa7a43c4be7a06a90bfd1b9",
+        "rest_corners_sha256": "c95a51a3f1394e4fe8da311c92f1503d20512e34866d9aeaea6a11ca50a7df36",
+        "position_sha256": "8c1277c1396a6b4a7c941d61924e42d48f7b68f94ee9575e0f800fb4f71f6690",
+        "normal_sha256": "24388a517cf04553211a0d073c675feddef2b5c1bd8762eb4da12ef0d216cc3f",
+        "map_sha256": {
+          "base_color": "3e98f3d7dedf68572563ebd5d703543cf7a32d7ca2d1e1d0278c0a08dce21f3c",
+          "normal": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "roughness": "8eaf72aef014d7debd4466d24220e3d38aa2c1dc783d6c85b7067f4ac430ccfc"
+        },
+        "material_id": "skin-grid-paint-f08ab475ad1a746b1ab8",
+        "body_only_max_displacement_m": 0.006106931256514991,
+        "face_only_max_displacement_m": 0.0027311367448419333,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "collar",
+        "corners": 384,
+        "protected_corners": 384,
+        "uv_sha256": "cbda229b80972de0f0f5c3a43b8de48ccb5efc7a539bd92e8e4aca618f0b2119",
+        "rest_corners_sha256": "15c97ab0ac4e74fcff0e0332af517609f7b28f0c7a80335ef5c22feff2be4d48",
+        "position_sha256": "d32d8e0d8cb546d403617e95f06656738214bfb202100bf9a81f6c6d6d3ff211",
+        "normal_sha256": "7429ac17ac2898da54ea28e1a95327823b73a66d5e4fbd5855635fda2a7cc32d",
+        "map_sha256": {},
+        "material_id": "collar-blue",
+        "body_only_max_displacement_m": 0.0028825785107333916,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-0",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "c2e356a45287cbb18882f32b4395aeea9f1f246c1ddeda4225fbd2ec3f0f3b28",
+        "position_sha256": "8f2566c255fe947d5d4cb5d7ddbc10df1d736d353267bb50838b90523f273781",
+        "normal_sha256": "9ce7a2ca8ce9f5bd7483223f670f4b2485dc7a36c83f5c281151b930371d3942",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.003956860727201201,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-1",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "43d5bcf0014debd236a8bf5951c02fa00d6b76f892909bb821bd6ed0a6249812",
+        "position_sha256": "f3c2f314205608873c6645a1520d781d61422b48c22dea077cfb68df452cfe12",
+        "normal_sha256": "36d6bb9b56e1794e5f4bd5b707abc2ce6a094e42ab7efa192e19eec7f4a188a7",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.004019980238457507,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      }
+    ],
+    "checks": {
+      "anatomy_protected_positions_exact": true,
+      "anatomy_protected_normals_exact": true,
+      "collar_protected_positions_exact": true,
+      "collar_protected_normals_exact": true,
+      "eye-0_protected_positions_exact": true,
+      "eye-0_protected_normals_exact": true,
+      "eye-1_protected_positions_exact": true,
+      "eye-1_protected_normals_exact": true
+    },
+    "passed": true
+  },
+  {
+    "source_revision": 9,
+    "time_seconds": 0.43,
+    "surface_binding_identity": "e13aab0d3fea1f5591f7569eda063ca9643d3829711c96856f2c72997fa9d50f",
+    "rest_mesh_sha256": "36f5c2647662b5d5be5e3ede85c5c2972e155b4decb70059e2b5c16d6fce4eaa",
+    "skin_sha256": "c84c8a849ade8ee6719273fbc3ee59f64c76dc5e5e7acfb1ebf02fc1cbff06a6",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+      "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+      "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+      "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+      "vertices": 5280,
+      "targets": 2,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "composition": {
+      "performance_id": "467c2aebfa18079d51cd7de3",
+      "owner": "native_actor",
+      "deformation_sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+      "implementation_sha256": "99c5a5748d6a3944173d3ee667f14c48a49ec63ff7aa03b12e763399f4434638",
+      "rest_mesh_identity": "4e6cbd417fc7c0293e842420ca5f9fd0fcc51f4cc63d39121c71afd64b3b0e46",
+      "rig_identity": "4e8777483fdbcd3c5be9ea341b94674926bf11d47f5306c681ac0e1964c2a1bb",
+      "time_seconds": 0.43,
+      "local_time_seconds": 0.43,
+      "weights": [
+        0.7166666666666667,
+        0.0
+      ],
+      "max_facial_displacement_m": 0.006908983838304566,
+      "protected_facial_displacement_m": 0.0,
+      "order": "target-local facial morph then native actor skin",
+      "normal_policy": "target_linear",
+      "normal_basis": {
+        "schema": "imaginery.face-target-normals.v1",
+        "policy": "target_linear",
+        "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+        "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+        "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+        "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+        "vertices": 5280,
+        "targets": 2,
+        "component_type": "Float32",
+        "support": "active vertices incident to faces containing a displaced vertex of that target",
+        "minimum_direction_length": 1e-06
+      },
+      "minimum_normal_blend_length": 0.7351804033159438,
+      "protected_facial_normal_delta_max": 0.0,
+      "normal_semantics": "interpolated endpoint shading directions, then skin and normalization",
+      "body_motion_id": "two-joint-return",
+      "body_sample": {
+        "time": 0.43,
+        "pose": {
+          "joint_0": {
+            "rotation": [
+              0.012830090369681966,
+              -0.018538189310387133,
+              0.012830090369681954,
+              0.9996634999335046
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "joint_1": {
+            "rotation": [
+              0.04001239467300054,
+              0.04793869912807313,
+              -0.04001239467300053,
+              0.997246157009879
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "root_translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "uncontrolled_source": [
+      {
+        "id": "support",
+        "kind": "mesh",
+        "name": "Uncontrolled support",
+        "material": "collar-blue",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "params": {},
+        "geometry": {
+          "path": "geometry/floor.ply",
+          "format": "ply",
+          "artifact_sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b"
+        }
+      }
+    ],
+    "uncontrolled_compiled": {
+      "support/None": {
+        "arrays": {
+          "vertices": "4c02113e6307c1cdf03d5efbc14e60e14692a9f495435e090c17b53df8323c14",
+          "faces": "d2e48164181367aef6a64ff681f96d02165444d4e54922f76121238e5c5ab7e0",
+          "normals": "dcc93b6415f123c218bf551d1c9d9f65a88e3cdd79590de0518e0c763dc0ab9e",
+          "uv": "d4e74ccad9daa283e2f16eafc19b58a905f56eaf722529315d42e77f43c56bba"
+        },
+        "material": "collar-blue"
+      }
+    },
+    "parts": [
+      {
+        "part_id": "anatomy",
+        "corners": 26688,
+        "protected_corners": 3378,
+        "uv_sha256": "90b4268e1ef8f3b978d602e63aded1f50a7fc8092aa7a43c4be7a06a90bfd1b9",
+        "rest_corners_sha256": "c95a51a3f1394e4fe8da311c92f1503d20512e34866d9aeaea6a11ca50a7df36",
+        "position_sha256": "dd1299f6b1cd98bf6fe6519ccfb27b50dadd0b57d1847df5f8195f165cf590fd",
+        "normal_sha256": "a24137b4ac7f519b827f9354693d8d124e5c0999b75d1aabc9db47f103003bd9",
+        "map_sha256": {
+          "base_color": "3e98f3d7dedf68572563ebd5d703543cf7a32d7ca2d1e1d0278c0a08dce21f3c",
+          "normal": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "roughness": "8eaf72aef014d7debd4466d24220e3d38aa2c1dc783d6c85b7067f4ac430ccfc"
+        },
+        "material_id": "skin-grid-paint-f08ab475ad1a746b1ab8",
+        "body_only_max_displacement_m": 0.015618647979213345,
+        "face_only_max_displacement_m": 0.00690376665443182,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "collar",
+        "corners": 384,
+        "protected_corners": 384,
+        "uv_sha256": "cbda229b80972de0f0f5c3a43b8de48ccb5efc7a539bd92e8e4aca618f0b2119",
+        "rest_corners_sha256": "15c97ab0ac4e74fcff0e0332af517609f7b28f0c7a80335ef5c22feff2be4d48",
+        "position_sha256": "7b58807cd6e8e604d2422a7564a2b3de15b1b87197700a5b9164b469946f3aee",
+        "normal_sha256": "a9bf01f6aaae244e217b2edc1b0c849e4012926c0f212fa0e71b5b40ab0f3cc5",
+        "map_sha256": {},
+        "material_id": "collar-blue",
+        "body_only_max_displacement_m": 0.0072996122364848166,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-0",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "c2e356a45287cbb18882f32b4395aeea9f1f246c1ddeda4225fbd2ec3f0f3b28",
+        "position_sha256": "7b1be1c7b0de76de5afd2ffebae7c887d958cf1eb28874de262c17419d2df9db",
+        "normal_sha256": "19b94615333964d1cc68ed529704ca8ec8c046003c55da9dd5dcca97d8dec9d3",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.010092443413250822,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-1",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "43d5bcf0014debd236a8bf5951c02fa00d6b76f892909bb821bd6ed0a6249812",
+        "position_sha256": "f64e7634d6fe96c905554d87a20d6a619a2cde45cbbd232a9b9eef0380249d42",
+        "normal_sha256": "90d746ff4b955fad9c8455b8c207f485ec794d72539ff6a386489a89d338067f",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.01020854907175738,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      }
+    ],
+    "checks": {
+      "anatomy_protected_positions_exact": true,
+      "anatomy_protected_normals_exact": true,
+      "collar_protected_positions_exact": true,
+      "collar_protected_normals_exact": true,
+      "eye-0_protected_positions_exact": true,
+      "eye-0_protected_normals_exact": true,
+      "eye-1_protected_positions_exact": true,
+      "eye-1_protected_normals_exact": true
+    },
+    "passed": true
+  },
+  {
+    "source_revision": 10,
+    "time_seconds": 0.6,
+    "surface_binding_identity": "e13aab0d3fea1f5591f7569eda063ca9643d3829711c96856f2c72997fa9d50f",
+    "rest_mesh_sha256": "36f5c2647662b5d5be5e3ede85c5c2972e155b4decb70059e2b5c16d6fce4eaa",
+    "skin_sha256": "c84c8a849ade8ee6719273fbc3ee59f64c76dc5e5e7acfb1ebf02fc1cbff06a6",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+      "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+      "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+      "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+      "vertices": 5280,
+      "targets": 2,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "composition": {
+      "performance_id": "467c2aebfa18079d51cd7de3",
+      "owner": "native_actor",
+      "deformation_sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+      "implementation_sha256": "99c5a5748d6a3944173d3ee667f14c48a49ec63ff7aa03b12e763399f4434638",
+      "rest_mesh_identity": "4e6cbd417fc7c0293e842420ca5f9fd0fcc51f4cc63d39121c71afd64b3b0e46",
+      "rig_identity": "4e8777483fdbcd3c5be9ea341b94674926bf11d47f5306c681ac0e1964c2a1bb",
+      "time_seconds": 0.6,
+      "local_time_seconds": 0.6,
+      "weights": [
+        1.0,
+        0.0
+      ],
+      "max_facial_displacement_m": 0.00964044256507614,
+      "protected_facial_displacement_m": 0.0,
+      "order": "target-local facial morph then native actor skin",
+      "normal_policy": "target_linear",
+      "normal_basis": {
+        "schema": "imaginery.face-target-normals.v1",
+        "policy": "target_linear",
+        "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+        "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+        "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+        "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+        "vertices": 5280,
+        "targets": 2,
+        "component_type": "Float32",
+        "support": "active vertices incident to faces containing a displaced vertex of that target",
+        "minimum_direction_length": 1e-06
+      },
+      "minimum_normal_blend_length": 0.7351804033159438,
+      "protected_facial_normal_delta_max": 0.0,
+      "normal_semantics": "interpolated endpoint shading directions, then skin and normalization",
+      "body_motion_id": "two-joint-return",
+      "body_sample": {
+        "time": 0.6,
+        "pose": {
+          "joint_0": {
+            "rotation": [
+              0.017900549918883804,
+              -0.02586449304678816,
+              0.017900549918883783,
+              0.9993448697144725
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "joint_1": {
+            "rotation": [
+              0.05578268709407976,
+              0.06683302699108369,
+              -0.05578268709407976,
+              0.9946406035067828
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "root_translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "uncontrolled_source": [
+      {
+        "id": "support",
+        "kind": "mesh",
+        "name": "Uncontrolled support",
+        "material": "collar-blue",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "params": {},
+        "geometry": {
+          "path": "geometry/floor.ply",
+          "format": "ply",
+          "artifact_sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b"
+        }
+      }
+    ],
+    "uncontrolled_compiled": {
+      "support/None": {
+        "arrays": {
+          "vertices": "4c02113e6307c1cdf03d5efbc14e60e14692a9f495435e090c17b53df8323c14",
+          "faces": "d2e48164181367aef6a64ff681f96d02165444d4e54922f76121238e5c5ab7e0",
+          "normals": "dcc93b6415f123c218bf551d1c9d9f65a88e3cdd79590de0518e0c763dc0ab9e",
+          "uv": "d4e74ccad9daa283e2f16eafc19b58a905f56eaf722529315d42e77f43c56bba"
+        },
+        "material": "collar-blue"
+      }
+    },
+    "parts": [
+      {
+        "part_id": "anatomy",
+        "corners": 26688,
+        "protected_corners": 3378,
+        "uv_sha256": "90b4268e1ef8f3b978d602e63aded1f50a7fc8092aa7a43c4be7a06a90bfd1b9",
+        "rest_corners_sha256": "c95a51a3f1394e4fe8da311c92f1503d20512e34866d9aeaea6a11ca50a7df36",
+        "position_sha256": "256b8893752733cdd0e671b78a21b417c5e75571448552f605eb227a2effbe63",
+        "normal_sha256": "b4bbd3f6e7f1cf72bb98ba9a21e68b72d70f5dbc040c3115e0b7348bf67b2b4b",
+        "map_sha256": {
+          "base_color": "3e98f3d7dedf68572563ebd5d703543cf7a32d7ca2d1e1d0278c0a08dce21f3c",
+          "normal": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "roughness": "8eaf72aef014d7debd4466d24220e3d38aa2c1dc783d6c85b7067f4ac430ccfc"
+        },
+        "material_id": "skin-grid-paint-f08ab475ad1a746b1ab8",
+        "body_only_max_displacement_m": 0.021941546530455516,
+        "face_only_max_displacement_m": 0.009626280516386032,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "collar",
+        "corners": 384,
+        "protected_corners": 384,
+        "uv_sha256": "cbda229b80972de0f0f5c3a43b8de48ccb5efc7a539bd92e8e4aca618f0b2119",
+        "rest_corners_sha256": "15c97ab0ac4e74fcff0e0332af517609f7b28f0c7a80335ef5c22feff2be4d48",
+        "position_sha256": "b04571224606d4ac4a87fb4c88bbb32d34628601f7d171e436f8eeff78d87d9e",
+        "normal_sha256": "b650e2bae9a7d621c902577d31f28bbd27a032e1624c25e72679274e24ff29c7",
+        "map_sha256": {},
+        "material_id": "collar-blue",
+        "body_only_max_displacement_m": 0.010193000445219577,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-0",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "c2e356a45287cbb18882f32b4395aeea9f1f246c1ddeda4225fbd2ec3f0f3b28",
+        "position_sha256": "8d3128bc0227a0e6794d14302a3e5f7cc6985f5fcad40b324342f96197d3ce1d",
+        "normal_sha256": "d9db021e3747896ea1d372455dfc96a7c9c1a2f7dd7b27f0db72cde9e4ba3c2c",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.014160251698991617,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-1",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "43d5bcf0014debd236a8bf5951c02fa00d6b76f892909bb821bd6ed0a6249812",
+        "position_sha256": "25e604ed8fb82d8cff69153483b095c4ee2a913fc085e5706aeea28d21d18b9d",
+        "normal_sha256": "91a18356652d1bc40e2810720b0988f4d734d5d407c970c0f61a7a1b7b6559f3",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.014279913178676903,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      }
+    ],
+    "checks": {
+      "anatomy_protected_positions_exact": true,
+      "anatomy_protected_normals_exact": true,
+      "collar_protected_positions_exact": true,
+      "collar_protected_normals_exact": true,
+      "eye-0_protected_positions_exact": true,
+      "eye-0_protected_normals_exact": true,
+      "eye-1_protected_positions_exact": true,
+      "eye-1_protected_normals_exact": true
+    },
+    "passed": true
+  },
+  {
+    "source_revision": 11,
+    "time_seconds": 0.79,
+    "surface_binding_identity": "e13aab0d3fea1f5591f7569eda063ca9643d3829711c96856f2c72997fa9d50f",
+    "rest_mesh_sha256": "36f5c2647662b5d5be5e3ede85c5c2972e155b4decb70059e2b5c16d6fce4eaa",
+    "skin_sha256": "c84c8a849ade8ee6719273fbc3ee59f64c76dc5e5e7acfb1ebf02fc1cbff06a6",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+      "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+      "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+      "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+      "vertices": 5280,
+      "targets": 2,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "composition": {
+      "performance_id": "467c2aebfa18079d51cd7de3",
+      "owner": "native_actor",
+      "deformation_sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+      "implementation_sha256": "99c5a5748d6a3944173d3ee667f14c48a49ec63ff7aa03b12e763399f4434638",
+      "rest_mesh_identity": "4e6cbd417fc7c0293e842420ca5f9fd0fcc51f4cc63d39121c71afd64b3b0e46",
+      "rig_identity": "4e8777483fdbcd3c5be9ea341b94674926bf11d47f5306c681ac0e1964c2a1bb",
+      "time_seconds": 0.79,
+      "local_time_seconds": 0.79,
+      "weights": [
+        0.7625,
+        0.31666666666666676
+      ],
+      "max_facial_displacement_m": 0.008119364320149557,
+      "protected_facial_displacement_m": 0.0,
+      "order": "target-local facial morph then native actor skin",
+      "normal_policy": "target_linear",
+      "normal_basis": {
+        "schema": "imaginery.face-target-normals.v1",
+        "policy": "target_linear",
+        "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+        "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+        "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+        "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+        "vertices": 5280,
+        "targets": 2,
+        "component_type": "Float32",
+        "support": "active vertices incident to faces containing a displaced vertex of that target",
+        "minimum_direction_length": 1e-06
+      },
+      "minimum_normal_blend_length": 0.7351804033159438,
+      "protected_facial_normal_delta_max": 0.0,
+      "normal_semantics": "interpolated endpoint shading directions, then skin and normalization",
+      "body_motion_id": "two-joint-return",
+      "body_sample": {
+        "time": 0.79,
+        "pose": {
+          "joint_0": {
+            "rotation": [
+              0.006804757306151476,
+              -0.012055892411335103,
+              0.006804757306151454,
+              0.9998810159284829
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "joint_1": {
+            "rotation": [
+              0.02787374624808139,
+              0.02868877589773418,
+              -0.0249555444591593,
+              0.9988879963280839
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "root_translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "uncontrolled_source": [
+      {
+        "id": "support",
+        "kind": "mesh",
+        "name": "Uncontrolled support",
+        "material": "collar-blue",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "params": {},
+        "geometry": {
+          "path": "geometry/floor.ply",
+          "format": "ply",
+          "artifact_sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b"
+        }
+      }
+    ],
+    "uncontrolled_compiled": {
+      "support/None": {
+        "arrays": {
+          "vertices": "4c02113e6307c1cdf03d5efbc14e60e14692a9f495435e090c17b53df8323c14",
+          "faces": "d2e48164181367aef6a64ff681f96d02165444d4e54922f76121238e5c5ab7e0",
+          "normals": "dcc93b6415f123c218bf551d1c9d9f65a88e3cdd79590de0518e0c763dc0ab9e",
+          "uv": "d4e74ccad9daa283e2f16eafc19b58a905f56eaf722529315d42e77f43c56bba"
+        },
+        "material": "collar-blue"
+      }
+    },
+    "parts": [
+      {
+        "part_id": "anatomy",
+        "corners": 26688,
+        "protected_corners": 3378,
+        "uv_sha256": "90b4268e1ef8f3b978d602e63aded1f50a7fc8092aa7a43c4be7a06a90bfd1b9",
+        "rest_corners_sha256": "c95a51a3f1394e4fe8da311c92f1503d20512e34866d9aeaea6a11ca50a7df36",
+        "position_sha256": "86add1cde1ddba4f9e9516c5f6cf3f31d806f552043c94e326b236c70032b30d",
+        "normal_sha256": "c2a35b7ae31faa7510b97357b8b150f48558f881a1602c002ec0974a29970090",
+        "map_sha256": {
+          "base_color": "3e98f3d7dedf68572563ebd5d703543cf7a32d7ca2d1e1d0278c0a08dce21f3c",
+          "normal": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "roughness": "8eaf72aef014d7debd4466d24220e3d38aa2c1dc783d6c85b7067f4ac430ccfc"
+        },
+        "material_id": "skin-grid-paint-f08ab475ad1a746b1ab8",
+        "body_only_max_displacement_m": 0.008828701702892473,
+        "face_only_max_displacement_m": 0.008117353543639183,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "collar",
+        "corners": 384,
+        "protected_corners": 384,
+        "uv_sha256": "cbda229b80972de0f0f5c3a43b8de48ccb5efc7a539bd92e8e4aca618f0b2119",
+        "rest_corners_sha256": "15c97ab0ac4e74fcff0e0332af517609f7b28f0c7a80335ef5c22feff2be4d48",
+        "position_sha256": "091e53ee57aae5080eeae576559ee7be1df8b5e3c93cf9dc0c2fee52371f1b81",
+        "normal_sha256": "2f75dd74b9ac6e17b63008ff38844c627d57814aabe08534b1edae102f9cada1",
+        "map_sha256": {},
+        "material_id": "collar-blue",
+        "body_only_max_displacement_m": 0.0041894084178757925,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-0",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "c2e356a45287cbb18882f32b4395aeea9f1f246c1ddeda4225fbd2ec3f0f3b28",
+        "position_sha256": "1ef3ef2866e148e31b3f967c3bfa2c9ad1b7b30eae3b6f4181626ac19ca0f6b6",
+        "normal_sha256": "9dd4e3167239fb178e8ce8fa3d56509a6a07f381e02a99ff4ba3799e997c4145",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.005351183598787497,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-1",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "43d5bcf0014debd236a8bf5951c02fa00d6b76f892909bb821bd6ed0a6249812",
+        "position_sha256": "8ebaec8e571cc08ce051906d6f4495cea8701e078b5931e418aa59074fd8a144",
+        "normal_sha256": "31f793160b3d97bf1fed4719cafa3622a884b64ce4950bd5fe76a989d91a9141",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.005400296771886776,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      }
+    ],
+    "checks": {
+      "anatomy_protected_positions_exact": true,
+      "anatomy_protected_normals_exact": true,
+      "collar_protected_positions_exact": true,
+      "collar_protected_normals_exact": true,
+      "eye-0_protected_positions_exact": true,
+      "eye-0_protected_normals_exact": true,
+      "eye-1_protected_positions_exact": true,
+      "eye-1_protected_normals_exact": true
+    },
+    "passed": true
+  },
+  {
+    "source_revision": 12,
+    "time_seconds": 1.2,
+    "surface_binding_identity": "e13aab0d3fea1f5591f7569eda063ca9643d3829711c96856f2c72997fa9d50f",
+    "rest_mesh_sha256": "36f5c2647662b5d5be5e3ede85c5c2972e155b4decb70059e2b5c16d6fce4eaa",
+    "skin_sha256": "c84c8a849ade8ee6719273fbc3ee59f64c76dc5e5e7acfb1ebf02fc1cbff06a6",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+      "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+      "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+      "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+      "vertices": 5280,
+      "targets": 2,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "composition": {
+      "performance_id": "467c2aebfa18079d51cd7de3",
+      "owner": "native_actor",
+      "deformation_sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+      "implementation_sha256": "99c5a5748d6a3944173d3ee667f14c48a49ec63ff7aa03b12e763399f4434638",
+      "rest_mesh_identity": "4e6cbd417fc7c0293e842420ca5f9fd0fcc51f4cc63d39121c71afd64b3b0e46",
+      "rig_identity": "4e8777483fdbcd3c5be9ea341b94674926bf11d47f5306c681ac0e1964c2a1bb",
+      "time_seconds": 1.2,
+      "local_time_seconds": 1.2,
+      "weights": [
+        0.25,
+        1.0
+      ],
+      "max_facial_displacement_m": 0.007097325227041774,
+      "protected_facial_displacement_m": 0.0,
+      "order": "target-local facial morph then native actor skin",
+      "normal_policy": "target_linear",
+      "normal_basis": {
+        "schema": "imaginery.face-target-normals.v1",
+        "policy": "target_linear",
+        "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+        "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+        "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+        "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+        "vertices": 5280,
+        "targets": 2,
+        "component_type": "Float32",
+        "support": "active vertices incident to faces containing a displaced vertex of that target",
+        "minimum_direction_length": 1e-06
+      },
+      "minimum_normal_blend_length": 0.7351804033159438,
+      "protected_facial_normal_delta_max": 0.0,
+      "normal_semantics": "interpolated endpoint shading directions, then skin and normalization",
+      "body_motion_id": "two-joint-return",
+      "body_sample": {
+        "time": 1.2,
+        "pose": {
+          "joint_0": {
+            "rotation": [
+              -0.017142550569602483,
+              0.0177516307705112,
+              -0.017142550569602504,
+              0.9995484708231637
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "joint_1": {
+            "rotation": [
+              -0.03253702539916652,
+              -0.053774501116682055,
+              0.04170831306392242,
+              0.9971509723352768
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "root_translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "uncontrolled_source": [
+      {
+        "id": "support",
+        "kind": "mesh",
+        "name": "Uncontrolled support",
+        "material": "collar-blue",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "params": {},
+        "geometry": {
+          "path": "geometry/floor.ply",
+          "format": "ply",
+          "artifact_sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b"
+        }
+      }
+    ],
+    "uncontrolled_compiled": {
+      "support/None": {
+        "arrays": {
+          "vertices": "4c02113e6307c1cdf03d5efbc14e60e14692a9f495435e090c17b53df8323c14",
+          "faces": "d2e48164181367aef6a64ff681f96d02165444d4e54922f76121238e5c5ab7e0",
+          "normals": "dcc93b6415f123c218bf551d1c9d9f65a88e3cdd79590de0518e0c763dc0ab9e",
+          "uv": "d4e74ccad9daa283e2f16eafc19b58a905f56eaf722529315d42e77f43c56bba"
+        },
+        "material": "collar-blue"
+      }
+    },
+    "parts": [
+      {
+        "part_id": "anatomy",
+        "corners": 26688,
+        "protected_corners": 3378,
+        "uv_sha256": "90b4268e1ef8f3b978d602e63aded1f50a7fc8092aa7a43c4be7a06a90bfd1b9",
+        "rest_corners_sha256": "c95a51a3f1394e4fe8da311c92f1503d20512e34866d9aeaea6a11ca50a7df36",
+        "position_sha256": "616228072623c9e6530516598a4876ebb4a3872e1aaf9119a47eb6ce93df875d",
+        "normal_sha256": "4b267d9cb1542d367d39404605ceb97bca18d27652fb1ea3fec97f52abf539e2",
+        "map_sha256": {
+          "base_color": "3e98f3d7dedf68572563ebd5d703543cf7a32d7ca2d1e1d0278c0a08dce21f3c",
+          "normal": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "roughness": "8eaf72aef014d7debd4466d24220e3d38aa2c1dc783d6c85b7067f4ac430ccfc"
+        },
+        "material_id": "skin-grid-paint-f08ab475ad1a746b1ab8",
+        "body_only_max_displacement_m": 0.01881476783698347,
+        "face_only_max_displacement_m": 0.007094216533005238,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "collar",
+        "corners": 384,
+        "protected_corners": 384,
+        "uv_sha256": "cbda229b80972de0f0f5c3a43b8de48ccb5efc7a539bd92e8e4aca618f0b2119",
+        "rest_corners_sha256": "15c97ab0ac4e74fcff0e0332af517609f7b28f0c7a80335ef5c22feff2be4d48",
+        "position_sha256": "3d9a2ba96f5a11b3201a9eadeef008e498efccccbbb1cdae20993f38fa21c442",
+        "normal_sha256": "7e812dcacf81a5e55ba0036661577b58c4c39f242fd307d490c7ee59fc486140",
+        "map_sha256": {},
+        "material_id": "collar-blue",
+        "body_only_max_displacement_m": 0.008848901985554767,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-0",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "c2e356a45287cbb18882f32b4395aeea9f1f246c1ddeda4225fbd2ec3f0f3b28",
+        "position_sha256": "63e86b38958ff250908bac4ec91654301e9fb67c940b93a49cffc90096d38054",
+        "normal_sha256": "5ade77c4c6b7395a0b1d4578ac4367029d1a6c54eae08e57a32f298210df7a83",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.013159061562708557,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-1",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "43d5bcf0014debd236a8bf5951c02fa00d6b76f892909bb821bd6ed0a6249812",
+        "position_sha256": "3f13fedc23a61ba866e68aec89311f4fa76830294218d91118864b32e70cd940",
+        "normal_sha256": "519d7afe227fa747c0b86b9e0caf313e639851ba716ac0d12cf876d6e51672f2",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.013623528804423555,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      }
+    ],
+    "checks": {
+      "anatomy_protected_positions_exact": true,
+      "anatomy_protected_normals_exact": true,
+      "collar_protected_positions_exact": true,
+      "collar_protected_normals_exact": true,
+      "eye-0_protected_positions_exact": true,
+      "eye-0_protected_normals_exact": true,
+      "eye-1_protected_positions_exact": true,
+      "eye-1_protected_normals_exact": true
+    },
+    "passed": true
+  },
+  {
+    "source_revision": 13,
+    "time_seconds": 1.47,
+    "surface_binding_identity": "e13aab0d3fea1f5591f7569eda063ca9643d3829711c96856f2c72997fa9d50f",
+    "rest_mesh_sha256": "36f5c2647662b5d5be5e3ede85c5c2972e155b4decb70059e2b5c16d6fce4eaa",
+    "skin_sha256": "c84c8a849ade8ee6719273fbc3ee59f64c76dc5e5e7acfb1ebf02fc1cbff06a6",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+      "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+      "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+      "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+      "vertices": 5280,
+      "targets": 2,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "composition": {
+      "performance_id": "467c2aebfa18079d51cd7de3",
+      "owner": "native_actor",
+      "deformation_sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+      "implementation_sha256": "99c5a5748d6a3944173d3ee667f14c48a49ec63ff7aa03b12e763399f4434638",
+      "rest_mesh_identity": "4e6cbd417fc7c0293e842420ca5f9fd0fcc51f4cc63d39121c71afd64b3b0e46",
+      "rig_identity": "4e8777483fdbcd3c5be9ea341b94674926bf11d47f5306c681ac0e1964c2a1bb",
+      "time_seconds": 1.47,
+      "local_time_seconds": 1.47,
+      "weights": [
+        0.1375,
+        0.55
+      ],
+      "max_facial_displacement_m": 0.003903528874872976,
+      "protected_facial_displacement_m": 0.0,
+      "order": "target-local facial morph then native actor skin",
+      "normal_policy": "target_linear",
+      "normal_basis": {
+        "schema": "imaginery.face-target-normals.v1",
+        "policy": "target_linear",
+        "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+        "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+        "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+        "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+        "vertices": 5280,
+        "targets": 2,
+        "component_type": "Float32",
+        "support": "active vertices incident to faces containing a displaced vertex of that target",
+        "minimum_direction_length": 1e-06
+      },
+      "minimum_normal_blend_length": 0.7351804033159438,
+      "protected_facial_normal_delta_max": 0.0,
+      "normal_semantics": "interpolated endpoint shading directions, then skin and normalization",
+      "body_motion_id": "two-joint-return",
+      "body_sample": {
+        "time": 1.47,
+        "pose": {
+          "joint_0": {
+            "rotation": [
+              -0.009429392777320529,
+              0.009764422061553276,
+              -0.009429392777320541,
+              0.9998634052536907
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "joint_1": {
+            "rotation": [
+              -0.017907230341474782,
+              -0.029595587371025817,
+              0.022954783359179887,
+              0.9991378834928613
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "root_translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "uncontrolled_source": [
+      {
+        "id": "support",
+        "kind": "mesh",
+        "name": "Uncontrolled support",
+        "material": "collar-blue",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "params": {},
+        "geometry": {
+          "path": "geometry/floor.ply",
+          "format": "ply",
+          "artifact_sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b"
+        }
+      }
+    ],
+    "uncontrolled_compiled": {
+      "support/None": {
+        "arrays": {
+          "vertices": "4c02113e6307c1cdf03d5efbc14e60e14692a9f495435e090c17b53df8323c14",
+          "faces": "d2e48164181367aef6a64ff681f96d02165444d4e54922f76121238e5c5ab7e0",
+          "normals": "dcc93b6415f123c218bf551d1c9d9f65a88e3cdd79590de0518e0c763dc0ab9e",
+          "uv": "d4e74ccad9daa283e2f16eafc19b58a905f56eaf722529315d42e77f43c56bba"
+        },
+        "material": "collar-blue"
+      }
+    },
+    "parts": [
+      {
+        "part_id": "anatomy",
+        "corners": 26688,
+        "protected_corners": 3378,
+        "uv_sha256": "90b4268e1ef8f3b978d602e63aded1f50a7fc8092aa7a43c4be7a06a90bfd1b9",
+        "rest_corners_sha256": "c95a51a3f1394e4fe8da311c92f1503d20512e34866d9aeaea6a11ca50a7df36",
+        "position_sha256": "722f54e46e8755b6e677f30c42b2acaf3c15d310a8adb81ac3918dfa03acae4f",
+        "normal_sha256": "2c4eef951c0b7f7559210418c59bb61838173f8527f22b0c71cc5c1815f2c186",
+        "map_sha256": {
+          "base_color": "3e98f3d7dedf68572563ebd5d703543cf7a32d7ca2d1e1d0278c0a08dce21f3c",
+          "normal": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "roughness": "8eaf72aef014d7debd4466d24220e3d38aa2c1dc783d6c85b7067f4ac430ccfc"
+        },
+        "material_id": "skin-grid-paint-f08ab475ad1a746b1ab8",
+        "body_only_max_displacement_m": 0.010412744500704455,
+        "face_only_max_displacement_m": 0.003903011092916131,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "collar",
+        "corners": 384,
+        "protected_corners": 384,
+        "uv_sha256": "cbda229b80972de0f0f5c3a43b8de48ccb5efc7a539bd92e8e4aca618f0b2119",
+        "rest_corners_sha256": "15c97ab0ac4e74fcff0e0332af517609f7b28f0c7a80335ef5c22feff2be4d48",
+        "position_sha256": "981991279fa1fa70e4df03c726c8efc63e9691442921cec05dbc43b391ba5f9a",
+        "normal_sha256": "e7384e932cdfe854880ec641212c78ed8e6433d5893c1eac66200f815a039b0a",
+        "map_sha256": {},
+        "material_id": "collar-blue",
+        "body_only_max_displacement_m": 0.004871307984180508,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-0",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "c2e356a45287cbb18882f32b4395aeea9f1f246c1ddeda4225fbd2ec3f0f3b28",
+        "position_sha256": "507775794561137166166ab830e4a7c5548ac081b1ff4c4050683a4c88c56b97",
+        "normal_sha256": "25ee2108c77d940beb465cae41813e9b624f1b9a8891213e3986522ddb0011ac",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.007273220396419751,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-1",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "43d5bcf0014debd236a8bf5951c02fa00d6b76f892909bb821bd6ed0a6249812",
+        "position_sha256": "243ff8d94300a90d9d7224c35944bf93ad03dad0225ee07f1ab8df6cce13a7c1",
+        "normal_sha256": "3fbe8d9c4ff61f335e94d13d385c7453d1951f9ba3ad05773b6b22a2c1d6107c",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.0075124149764932025,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      }
+    ],
+    "checks": {
+      "anatomy_protected_positions_exact": true,
+      "anatomy_protected_normals_exact": true,
+      "collar_protected_positions_exact": true,
+      "collar_protected_normals_exact": true,
+      "eye-0_protected_positions_exact": true,
+      "eye-0_protected_normals_exact": true,
+      "eye-1_protected_positions_exact": true,
+      "eye-1_protected_normals_exact": true
+    },
+    "passed": true
+  },
+  {
+    "source_revision": 14,
+    "time_seconds": 1.8,
+    "surface_binding_identity": "e13aab0d3fea1f5591f7569eda063ca9643d3829711c96856f2c72997fa9d50f",
+    "rest_mesh_sha256": "36f5c2647662b5d5be5e3ede85c5c2972e155b4decb70059e2b5c16d6fce4eaa",
+    "skin_sha256": "c84c8a849ade8ee6719273fbc3ee59f64c76dc5e5e7acfb1ebf02fc1cbff06a6",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+      "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+      "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+      "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+      "vertices": 5280,
+      "targets": 2,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "composition": {
+      "performance_id": "467c2aebfa18079d51cd7de3",
+      "owner": "native_actor",
+      "deformation_sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+      "implementation_sha256": "99c5a5748d6a3944173d3ee667f14c48a49ec63ff7aa03b12e763399f4434638",
+      "rest_mesh_identity": "4e6cbd417fc7c0293e842420ca5f9fd0fcc51f4cc63d39121c71afd64b3b0e46",
+      "rig_identity": "4e8777483fdbcd3c5be9ea341b94674926bf11d47f5306c681ac0e1964c2a1bb",
+      "time_seconds": 1.8,
+      "local_time_seconds": 1.8,
+      "weights": [
+        0.0,
+        0.0
+      ],
+      "max_facial_displacement_m": 0.0,
+      "protected_facial_displacement_m": 0.0,
+      "order": "target-local facial morph then native actor skin",
+      "normal_policy": "target_linear",
+      "normal_basis": {
+        "schema": "imaginery.face-target-normals.v1",
+        "policy": "target_linear",
+        "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+        "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+        "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+        "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+        "vertices": 5280,
+        "targets": 2,
+        "component_type": "Float32",
+        "support": "active vertices incident to faces containing a displaced vertex of that target",
+        "minimum_direction_length": 1e-06
+      },
+      "minimum_normal_blend_length": 0.7351804033159438,
+      "protected_facial_normal_delta_max": 0.0,
+      "normal_semantics": "interpolated endpoint shading directions, then skin and normalization",
+      "body_motion_id": "two-joint-return",
+      "body_sample": {
+        "time": 1.8,
+        "pose": {
+          "joint_0": {
+            "euler_deg": [
+              -1.7536827953576486e-16,
+              0.0,
+              1.652394184708965e-18
+            ]
+          },
+          "joint_1": {
+            "euler_deg": [
+              3.5333502684350105e-15,
+              0.0,
+              -5.911305301763221e-22
+            ]
+          }
+        },
+        "root_translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "uncontrolled_source": [
+      {
+        "id": "support",
+        "kind": "mesh",
+        "name": "Uncontrolled support",
+        "material": "collar-blue",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "params": {},
+        "geometry": {
+          "path": "geometry/floor.ply",
+          "format": "ply",
+          "artifact_sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b"
+        }
+      }
+    ],
+    "uncontrolled_compiled": {
+      "support/None": {
+        "arrays": {
+          "vertices": "4c02113e6307c1cdf03d5efbc14e60e14692a9f495435e090c17b53df8323c14",
+          "faces": "d2e48164181367aef6a64ff681f96d02165444d4e54922f76121238e5c5ab7e0",
+          "normals": "dcc93b6415f123c218bf551d1c9d9f65a88e3cdd79590de0518e0c763dc0ab9e",
+          "uv": "d4e74ccad9daa283e2f16eafc19b58a905f56eaf722529315d42e77f43c56bba"
+        },
+        "material": "collar-blue"
+      }
+    },
+    "parts": [
+      {
+        "part_id": "anatomy",
+        "corners": 26688,
+        "protected_corners": 3378,
+        "uv_sha256": "90b4268e1ef8f3b978d602e63aded1f50a7fc8092aa7a43c4be7a06a90bfd1b9",
+        "rest_corners_sha256": "c95a51a3f1394e4fe8da311c92f1503d20512e34866d9aeaea6a11ca50a7df36",
+        "position_sha256": "46169f85a17840f82ec5fb054fa5721cc9aa5ddf9f50e40bbef2a49743013d60",
+        "normal_sha256": "3223afc7ed04f5020ad3b474c939186a8c6787aad4434fa925f71cb40291d61e",
+        "map_sha256": {
+          "base_color": "3e98f3d7dedf68572563ebd5d703543cf7a32d7ca2d1e1d0278c0a08dce21f3c",
+          "normal": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "roughness": "8eaf72aef014d7debd4466d24220e3d38aa2c1dc783d6c85b7067f4ac430ccfc"
+        },
+        "material_id": "skin-grid-paint-f08ab475ad1a746b1ab8",
+        "body_only_max_displacement_m": 4.022010218583937e-17,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "collar",
+        "corners": 384,
+        "protected_corners": 384,
+        "uv_sha256": "cbda229b80972de0f0f5c3a43b8de48ccb5efc7a539bd92e8e4aca618f0b2119",
+        "rest_corners_sha256": "15c97ab0ac4e74fcff0e0332af517609f7b28f0c7a80335ef5c22feff2be4d48",
+        "position_sha256": "861a6def2afdcd1068e5df663c9fb6d81dbe87e39fb45560c264fafc74fa120b",
+        "normal_sha256": "6059c436960c2333c9b024f12e01a18afcdfa472f24cc52eeb195181616e90e4",
+        "map_sha256": {},
+        "material_id": "collar-blue",
+        "body_only_max_displacement_m": 1.5068004756327207e-19,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-0",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "c2e356a45287cbb18882f32b4395aeea9f1f246c1ddeda4225fbd2ec3f0f3b28",
+        "position_sha256": "be3c6e2c39db55a8a7db31a9a76d73987fb5bf54784e84afba0d7fd99e4a78c9",
+        "normal_sha256": "96e0d7eabd3df1ce392226967b779ad41b6cd39002a5a6e64876ef8610cf7998",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.0,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-1",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "43d5bcf0014debd236a8bf5951c02fa00d6b76f892909bb821bd6ed0a6249812",
+        "position_sha256": "0363226c1ca404a93886223d3df4fe1a5616c326d8904e12d25c20c9471b4de0",
+        "normal_sha256": "729d51ef2e0853a2a9525950f6f0a9168179efd0ce28c5d87e6fa0df83f4974b",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.0,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      }
+    ],
+    "checks": {
+      "anatomy_protected_positions_exact": true,
+      "anatomy_protected_normals_exact": true,
+      "collar_protected_positions_exact": true,
+      "collar_protected_normals_exact": true,
+      "eye-0_protected_positions_exact": true,
+      "eye-0_protected_normals_exact": true,
+      "eye-1_protected_positions_exact": true,
+      "eye-1_protected_normals_exact": true
+    },
+    "passed": true
+  }
+]

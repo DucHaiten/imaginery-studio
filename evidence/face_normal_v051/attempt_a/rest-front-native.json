@@ -1,0 +1,743 @@
+{
+  "job": {
+    "id": "render_8855bdecaf72",
+    "kind": "render",
+    "status": "completed",
+    "source_id": "project_40fc3f341c6d",
+    "revision": 16,
+    "requested_revision": 16,
+    "actual_source_revision": 16,
+    "project_dir": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project",
+    "output_dir": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72",
+    "created_at": 1795377037.4494197,
+    "started_at": 1795377037.4924989,
+    "finished_at": 1795377049.013787,
+    "settings": {
+      "width": 384,
+      "height": 480,
+      "spp": 32,
+      "batch_spp": 8,
+      "backend": "mitsuba",
+      "device": "cpu",
+      "threads": 2,
+      "seed": 183,
+      "max_depth": 5,
+      "denoise": false,
+      "aov": false
+    },
+    "progress": {
+      "event": "render_finished",
+      "status": "completed",
+      "fraction": 1.0,
+      "revision": 16,
+      "elapsed_seconds": 4.034758745998261,
+      "peak_rss_bytes": 387203072
+    },
+    "error": null,
+    "result": {
+      "status": "completed",
+      "revision": 16,
+      "source_id": "project_40fc3f341c6d",
+      "snapshot_sha256": "e09fcdb1de2a39bc92cf34f265633095208b473fb8fe10fa5cb973833c24347e",
+      "camera": {
+        "position": [
+          0.035,
+          -0.63,
+          0.055
+        ],
+        "target": [
+          0,
+          0.065,
+          -0.025
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 33,
+        "near_clip": 0.02,
+        "far_clip": 1000,
+        "aperture_radius": 0,
+        "focus_distance": 10,
+        "exposure": 0,
+        "profile": "neutral",
+        "distortion": 0,
+        "chromatic_aberration": 0,
+        "grain": 0,
+        "shutter": 0
+      },
+      "display_profile": {
+        "distortion": 0.0,
+        "chromatic_aberration": 0.0,
+        "grain": 0.0,
+        "vignette": 0.0,
+        "contrast": 1.0,
+        "name": "neutral",
+        "exposure_ev": 0.0,
+        "view_transform": "fixed ACES fitted RGB curve then sRGB OETF",
+        "auto_exposure": false,
+        "lens_crop_scale": 1,
+        "lens_edge_policy": "inscribed lens crop; no stretched edge pixels"
+      },
+      "dimensions": [
+        384,
+        480
+      ],
+      "width": 384,
+      "height": 480,
+      "settings": {
+        "width": 384,
+        "height": 480,
+        "spp": 32,
+        "seed": 183,
+        "max_depth": 5,
+        "integrator": "path",
+        "denoise": false,
+        "batch_spp": 8,
+        "tile_size": 512,
+        "aov": false,
+        "transparent_background": false,
+        "release_native_before_postprocess": "auto",
+        "backend": "mitsuba",
+        "device": "cpu"
+      },
+      "paths": {
+        "snapshot": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/snapshot.json",
+        "metadata": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/frame.json",
+        "preview": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/preview.png",
+        "progress": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/progress.json",
+        "linear_exr": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/linear.exr",
+        "png": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/frame.png"
+      },
+      "renderer": {
+        "name": "Mitsuba",
+        "version": "3.9.1",
+        "drjit_version": "1.5.0",
+        "implementation_sha256": "c9e6fb56d18bc0e5b6740dfd2d84bf4bd8fbb88b13ac04e50ca01845ca2463dc",
+        "native_core_identity": null,
+        "variant": "llvm_ad_rgb",
+        "device": "CPU · Mitsuba LLVM/Embree",
+        "backend": "mitsuba",
+        "device_type": "cpu",
+        "device_selection": {
+          "id": "mitsuba:cpu",
+          "backend": "mitsuba",
+          "device": "cpu",
+          "device_type": "cpu",
+          "device_index": null,
+          "variant": "llvm_ad_rgb",
+          "label": "CPU · Mitsuba LLVM/Embree",
+          "name": "x86_64",
+          "vendor": "CPU",
+          "available": true,
+          "hardware_render_verified": true,
+          "requested_backend": "mitsuba",
+          "requested_device": "cpu",
+          "automatic_cpu_selection": false,
+          "required_features": [],
+          "feature_rejections": []
+        },
+        "native_curve_backend": null,
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "thread_count": 2
+      },
+      "scene_audit": {
+        "materials": {
+          "collar-blue": {
+            "source_type": "principled",
+            "source_id": "collar-blue",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "principled"
+          },
+          "eye-neutral": {
+            "source_type": "principled",
+            "source_id": "eye-neutral",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "principled"
+          },
+          "skin-grid-paint-78dd597cfb3b75529d72": {
+            "source_type": "principled",
+            "source_id": "skin-grid-paint-78dd597cfb3b75529d72",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [
+                "base_color",
+                "roughness"
+              ],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "normalmap"
+          }
+        },
+        "shapes": {
+          "[\"anatomical-specimen\",\"anatomy\"]": {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "material_id": "skin-grid-paint-78dd597cfb3b75529d72",
+            "source_path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/compiled-input/files/944b250f292c2c0e915b/part-65901005cb96e1d40d2e.ply",
+            "native_type": "ply"
+          },
+          "[\"anatomical-specimen\",\"collar\"]": {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "material_id": "collar-blue",
+            "source_path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/compiled-input/files/944b250f292c2c0e915b/part-29a4e700cee234e0b263.ply",
+            "native_type": "ply"
+          },
+          "[\"anatomical-specimen\",\"eye-0\"]": {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "material_id": "eye-neutral",
+            "source_path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/compiled-input/files/944b250f292c2c0e915b/part-2ec29dd33727ba5246ee.ply",
+            "native_type": "ply"
+          },
+          "[\"anatomical-specimen\",\"eye-1\"]": {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "material_id": "eye-neutral",
+            "source_path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/compiled-input/files/944b250f292c2c0e915b/part-1f818223763672ac8211.ply",
+            "native_type": "ply"
+          },
+          "[\"support\",null]": {
+            "entity_id": "support",
+            "part_id": null,
+            "material_id": "collar-blue",
+            "source_path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/compiled-input/files/8af77827e1d03491a92f/floor.ply",
+            "native_type": "ply"
+          }
+        },
+        "lights": {
+          "key": {
+            "type": "point",
+            "emission_direction": "local +Z",
+            "intensity": 0.65,
+            "quantity": "RGB radiant intensity"
+          },
+          "rim": {
+            "type": "point",
+            "emission_direction": "local +Z",
+            "intensity": 0.38,
+            "quantity": "RGB radiant intensity"
+          }
+        },
+        "coordinate_system": "metres, right handed, Z up",
+        "rotation_order": "local X then Y then Z, degrees",
+        "camera_fov_axis": "vertical",
+        "integrator_selection": {
+          "requested": "path",
+          "native": "path",
+          "has_participating_media": false,
+          "reason": "surface path transport is physically equivalent when no participating medium exists"
+        },
+        "unused_source_materials_not_loaded": [
+          "default",
+          "skin-grid"
+        ],
+        "directional_emitters": [],
+        "shape_index_mapping": [
+          {
+            "index": 1,
+            "native_id": "[\"anatomical-specimen\",\"anatomy\"]"
+          },
+          {
+            "index": 2,
+            "native_id": "[\"anatomical-specimen\",\"collar\"]"
+          },
+          {
+            "index": 3,
+            "native_id": "[\"anatomical-specimen\",\"eye-0\"]"
+          },
+          {
+            "index": 4,
+            "native_id": "[\"anatomical-specimen\",\"eye-1\"]"
+          },
+          {
+            "index": 5,
+            "native_id": "[\"support\",null]"
+          }
+        ],
+        "shape_index_warning": "AOV indices may mix under partial pixel coverage; exact selection uses a native camera ray and source IDs.",
+        "unique_native_bitmap_objects": 3,
+        "scene_cache": {
+          "hit": false,
+          "content_sha256": "9be5db012af860c11cf7c62587fd64b1a61f6228ca0874467cb265f4c20cf166",
+          "camera_pose_updated": true,
+          "key_excludes": "camera pose, display controls, source revision, sampling count and random seed",
+          "asset_validation": "resolved path, byte size and modification timestamp"
+        }
+      },
+      "color": {
+        "raw_exr": "linear RGB scene radiance, no exposure or lens effects",
+        "png": "fixed camera exposure + ACES fitted + sRGB + selected display profile"
+      },
+      "motion_blur": {
+        "applied": false,
+        "shutter_seconds_requested": 0,
+        "method": "instantaneous source snapshot; timeline motion blur requires external temporal supersampling"
+      },
+      "memory": {
+        "released_before_postprocess": false,
+        "release_native_before_postprocess_policy": "auto",
+        "automatic_release_pixel_threshold": 8000000,
+        "peak_rss_bytes": 387203072,
+        "scope": "this native worker process"
+      },
+      "sampling": {
+        "requested_spp": 32,
+        "max_wavefront_samples_per_batch": 1048576,
+        "tile_size": 512,
+        "complete_pixel_samples": 5898240,
+        "tile_mapping": "opaque tile coordinates delegated to the unchanged native full-frame camera; no upscaling",
+        "native_batches": 7
+      },
+      "timing": {
+        "build_seconds": 0.4473842420047731,
+        "render_seconds_synchronized": 3.2131873040052596,
+        "total_seconds": 4.0340901640011
+      },
+      "finite": true,
+      "mean_linear_rgb": [
+        0.1793966293334961,
+        0.18862704932689667,
+        0.20786701142787933
+      ]
+    },
+    "cancel_requested": false,
+    "basis": {
+      "source_hash": "093011cf647904b79c5e6d3e0e82f760b2812847ad1b9b34c04e54ee80290cf7",
+      "assets": [
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/anatomy.ply",
+          "sha256": "d733d7d60fd44caaf619b681b5c08f44a27bbf0b74237a5d310547f640033682",
+          "bytes": 259952
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/collar.ply",
+          "sha256": "26f8a18c2a164ca3e3008e185773090b109c7231a2babd6788b875afaf2b0457",
+          "bytes": 6126
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/eye-0.ply",
+          "sha256": "eeb8db37b595fe8aa18c598ba5d2375e20347c7f58f501c8cfcb06f61242fbc8",
+          "bytes": 17566
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/eye-1.ply",
+          "sha256": "be88217fcf35ea9f55f5fd90817f1da93a871b5591a83e0bcc182495dfc49747",
+          "bytes": 17566
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/face_body_composition/82220ddd3162beba8b2d6d34/deformation.npz",
+          "sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+          "bytes": 256497
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/floor.ply",
+          "sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b",
+          "bytes": 452
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/surface_domains/domain-61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856.json",
+          "sha256": "61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856",
+          "bytes": 204346
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/HUMANFORGE_LICENSE",
+          "sha256": "06a96cd7061792a724da54b6b5b8435ea7328d4a241301092f9acd7e72d6db90",
+          "bytes": 1080
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/MAKEHUMAN_CC0.md",
+          "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c",
+          "bytes": 6962
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/MEDIAPIPE_LICENSE",
+          "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+          "bytes": 12331
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/face_map.json",
+          "sha256": "f8248d7423ea456151e9e873072ace782d409cc06a8db5c7e274390e6050f554",
+          "bytes": 19309
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/humanforge_faceMap.ts",
+          "sha256": "68729961cab3fba52d40554a6f6c5626b5dcd6f35e802055ca42f559df9b57d5",
+          "bytes": 17864
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/makehuman_base.obj",
+          "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+          "bytes": 1749303
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/source-mapping.npz",
+          "sha256": "f64f14bf675276e75417f75fca6d4162dd772d285486aa58c83f39518c8d6b06",
+          "bytes": 118253
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/upstream-manifest.json",
+          "sha256": "6507bb314fe7b7fb5514174b4c204517d4e827207d74b8d950788709dca1b5a9",
+          "bytes": 3777
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/textures/base_color.png",
+          "sha256": "e15dcc2490b1cf16a16520f8e29952369f143f891c3b3d0be7f920c3ad4af141",
+          "bytes": 2744
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/textures/normal.png",
+          "sha256": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "bytes": 1891
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/textures/roughness.png",
+          "sha256": "554a3e2e06e0374bb89750b925c9e5c332fbfb24a652d65b361cb866696cbd6e",
+          "bytes": 1301
+        }
+      ],
+      "implementation_hash": "0d4db13ea59bfa678ad17800c25b55cf26b3d908b06c5cfcd6e31ef57f8e9896",
+      "content_fingerprint": "5f6a0867513afe4b70db9c57ff011f92d5cba8efe971ff8105f775d7dbf5ac19",
+      "fingerprint": "9d91f548cdb7626c82fac08a0c5c6409119f274699cda1536181f99daff415a3"
+    },
+    "input_basis": {
+      "source_hash": "093011cf647904b79c5e6d3e0e82f760b2812847ad1b9b34c04e54ee80290cf7",
+      "assets": [
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/anatomy.ply",
+          "sha256": "d733d7d60fd44caaf619b681b5c08f44a27bbf0b74237a5d310547f640033682",
+          "bytes": 259952
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/collar.ply",
+          "sha256": "26f8a18c2a164ca3e3008e185773090b109c7231a2babd6788b875afaf2b0457",
+          "bytes": 6126
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/eye-0.ply",
+          "sha256": "eeb8db37b595fe8aa18c598ba5d2375e20347c7f58f501c8cfcb06f61242fbc8",
+          "bytes": 17566
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/eye-1.ply",
+          "sha256": "be88217fcf35ea9f55f5fd90817f1da93a871b5591a83e0bcc182495dfc49747",
+          "bytes": 17566
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/face_body_composition/82220ddd3162beba8b2d6d34/deformation.npz",
+          "sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+          "bytes": 256497
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/floor.ply",
+          "sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b",
+          "bytes": 452
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/surface_domains/domain-61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856.json",
+          "sha256": "61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856",
+          "bytes": 204346
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/HUMANFORGE_LICENSE",
+          "sha256": "06a96cd7061792a724da54b6b5b8435ea7328d4a241301092f9acd7e72d6db90",
+          "bytes": 1080
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/MAKEHUMAN_CC0.md",
+          "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c",
+          "bytes": 6962
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/MEDIAPIPE_LICENSE",
+          "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+          "bytes": 12331
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/face_map.json",
+          "sha256": "f8248d7423ea456151e9e873072ace782d409cc06a8db5c7e274390e6050f554",
+          "bytes": 19309
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/humanforge_faceMap.ts",
+          "sha256": "68729961cab3fba52d40554a6f6c5626b5dcd6f35e802055ca42f559df9b57d5",
+          "bytes": 17864
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/makehuman_base.obj",
+          "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+          "bytes": 1749303
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/source-mapping.npz",
+          "sha256": "f64f14bf675276e75417f75fca6d4162dd772d285486aa58c83f39518c8d6b06",
+          "bytes": 118253
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/upstream-manifest.json",
+          "sha256": "6507bb314fe7b7fb5514174b4c204517d4e827207d74b8d950788709dca1b5a9",
+          "bytes": 3777
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/textures/base_color.png",
+          "sha256": "e15dcc2490b1cf16a16520f8e29952369f143f891c3b3d0be7f920c3ad4af141",
+          "bytes": 2744
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/textures/normal.png",
+          "sha256": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "bytes": 1891
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/textures/roughness.png",
+          "sha256": "554a3e2e06e0374bb89750b925c9e5c332fbfb24a652d65b361cb866696cbd6e",
+          "bytes": 1301
+        }
+      ],
+      "implementation_hash": "0d4db13ea59bfa678ad17800c25b55cf26b3d908b06c5cfcd6e31ef57f8e9896",
+      "content_fingerprint": "5f6a0867513afe4b70db9c57ff011f92d5cba8efe971ff8105f775d7dbf5ac19",
+      "fingerprint": "9d91f548cdb7626c82fac08a0c5c6409119f274699cda1536181f99daff415a3"
+    },
+    "retained_source_manifest": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/input/closure.json",
+    "input_manifest": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/input/closure.json",
+    "detached": false,
+    "resource_lineage": {
+      "lineage_id": "d37b77ba1437491185756f711e89c3dc",
+      "owner_scope": "native-job:/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project",
+      "work_id": "render_8855bdecaf72",
+      "label": "render_8855bdecaf72",
+      "parent_lineage": null,
+      "root_lineage": "d37b77ba1437491185756f711e89c3dc",
+      "age_sequence": 9,
+      "ready_at": 1795377034.5962348,
+      "created_at": 1795377034.596235
+    },
+    "owner_pid": 5,
+    "owner_identity": "linux:5:5598779",
+    "resource_policy": "FIFO CPU/RAM/VRAM reservations shared by processes and projects; measured worker RSS bound; resident idle cache remains accounted and evictable",
+    "compile_content_hash": "3b0de09fa2390417e46e43c200d54315d60a9b35a8eeeb27b35a758bbb303bc9",
+    "released_idle_cache_before_compile": false,
+    "resource_admission": {
+      "owner_pid": 5,
+      "owner_identity": "linux:5:5598779",
+      "resources": {
+        "cpu": 2,
+        "ram_bytes": 768000000,
+        "vram_bytes": 0
+      },
+      "label": "render:render_8855bdecaf72",
+      "state": "active",
+      "admitted_at": 1795377037.8325968,
+      "wait_seconds": 0.000614652999502141,
+      "sequence": 10,
+      "lineage_id": "d37b77ba1437491185756f711e89c3dc",
+      "lineage_age_sequence": 9,
+      "lineage_root": "d37b77ba1437491185756f711e89c3dc"
+    },
+    "compiled_manifest": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/compiled-input/closure.json",
+    "retained_compiled_manifest": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/compiled-input/closure.json",
+    "worker_pid": 32,
+    "worker_reused": false,
+    "peak_worker_rss_bytes": 185470976,
+    "output_artifacts": {
+      "frame.png": "d8a5a86641a4cad12f81298221f8d250ec530e120cb938a8f9b553fb8583d98e",
+      "frame.json": "28da341c60e1a049dba42524d8d6c1ba7255bbd6beee4b8265e0f1bbb808f95d",
+      "snapshot.json": "119e8307f700b26f922a4c5551494cc55204077f48d21bd07e3025e042ae153a"
+    },
+    "current_revision": 16,
+    "is_current": true,
+    "owner_alive": true
+  },
+  "frame": {
+    "job_id": "render_8855bdecaf72",
+    "revision": 16,
+    "current_revision": 16,
+    "is_current": true,
+    "input_basis": {
+      "source_hash": "093011cf647904b79c5e6d3e0e82f760b2812847ad1b9b34c04e54ee80290cf7",
+      "assets": [
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/anatomy.ply",
+          "sha256": "d733d7d60fd44caaf619b681b5c08f44a27bbf0b74237a5d310547f640033682",
+          "bytes": 259952
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/collar.ply",
+          "sha256": "26f8a18c2a164ca3e3008e185773090b109c7231a2babd6788b875afaf2b0457",
+          "bytes": 6126
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/eye-0.ply",
+          "sha256": "eeb8db37b595fe8aa18c598ba5d2375e20347c7f58f501c8cfcb06f61242fbc8",
+          "bytes": 17566
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/eye-1.ply",
+          "sha256": "be88217fcf35ea9f55f5fd90817f1da93a871b5591a83e0bcc182495dfc49747",
+          "bytes": 17566
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/face_body_composition/82220ddd3162beba8b2d6d34/deformation.npz",
+          "sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+          "bytes": 256497
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/floor.ply",
+          "sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b",
+          "bytes": 452
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/geometry/surface_domains/domain-61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856.json",
+          "sha256": "61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856",
+          "bytes": 204346
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/HUMANFORGE_LICENSE",
+          "sha256": "06a96cd7061792a724da54b6b5b8435ea7328d4a241301092f9acd7e72d6db90",
+          "bytes": 1080
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/MAKEHUMAN_CC0.md",
+          "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c",
+          "bytes": 6962
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/MEDIAPIPE_LICENSE",
+          "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+          "bytes": 12331
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/face_map.json",
+          "sha256": "f8248d7423ea456151e9e873072ace782d409cc06a8db5c7e274390e6050f554",
+          "bytes": 19309
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/humanforge_faceMap.ts",
+          "sha256": "68729961cab3fba52d40554a6f6c5626b5dcd6f35e802055ca42f559df9b57d5",
+          "bytes": 17864
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/makehuman_base.obj",
+          "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+          "bytes": 1749303
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/source-mapping.npz",
+          "sha256": "f64f14bf675276e75417f75fca6d4162dd772d285486aa58c83f39518c8d6b06",
+          "bytes": 118253
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/references/anatomical_source/upstream-manifest.json",
+          "sha256": "6507bb314fe7b7fb5514174b4c204517d4e827207d74b8d950788709dca1b5a9",
+          "bytes": 3777
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/textures/base_color.png",
+          "sha256": "e15dcc2490b1cf16a16520f8e29952369f143f891c3b3d0be7f920c3ad4af141",
+          "bytes": 2744
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/textures/normal.png",
+          "sha256": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "bytes": 1891
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/textures/roughness.png",
+          "sha256": "554a3e2e06e0374bb89750b925c9e5c332fbfb24a652d65b361cb866696cbd6e",
+          "bytes": 1301
+        }
+      ],
+      "implementation_hash": "0d4db13ea59bfa678ad17800c25b55cf26b3d908b06c5cfcd6e31ef57f8e9896",
+      "content_fingerprint": "5f6a0867513afe4b70db9c57ff011f92d5cba8efe971ff8105f775d7dbf5ac19",
+      "fingerprint": "9d91f548cdb7626c82fac08a0c5c6409119f274699cda1536181f99daff415a3"
+    },
+    "dimensions": [
+      384,
+      480
+    ],
+    "camera": {
+      "position": [
+        0.035,
+        -0.63,
+        0.055
+      ],
+      "target": [
+        0,
+        0.065,
+        -0.025
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 33,
+      "near_clip": 0.02,
+      "far_clip": 1000,
+      "aperture_radius": 0,
+      "focus_distance": 10,
+      "exposure": 0,
+      "profile": "neutral",
+      "distortion": 0,
+      "chromatic_aberration": 0,
+      "grain": 0,
+      "shutter": 0
+    },
+    "image_path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a/project/renders/render_8855bdecaf72/frame.png",
+    "source_hash": "87ae7f5c4a86526ed83608b13e3ae46587f491b239cb4c9bc30a9cedba337396",
+    "hit_semantics": "primary camera ray, not reflected object or shadow-light attribution"
+  },
+  "settings": {
+    "width": 384,
+    "height": 480,
+    "spp": 32,
+    "batch_spp": 8,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "threads": 2,
+    "seed": 183,
+    "max_depth": 5,
+    "denoise": false,
+    "aov": false
+  },
+  "camera": {
+    "position": [
+      0.035,
+      -0.63,
+      0.055
+    ],
+    "target": [
+      0,
+      0.065,
+      -0.025
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 33
+  }
+}

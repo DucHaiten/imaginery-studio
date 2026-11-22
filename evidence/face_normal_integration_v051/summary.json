@@ -1,0 +1,33 @@
+{
+  "schema": "imaginery.postintegration-regression.v051",
+  "scope": "Actual main integration using inherited current paint helper; normal policy, independent consumer and actor surface cases",
+  "application_hash": "0d4db13ea59bfa678ad17800c25b55cf26b3d908b06c5cfcd6e31ef57f8e9896",
+  "application_after": "0d4db13ea59bfa678ad17800c25b55cf26b3d908b06c5cfcd6e31ef57f8e9896",
+  "source_files_unchanged": true,
+  "source_file_count": 137,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-rs",
+    "tests/test_face_normal_v051.py",
+    "tests/test_face_normal_consumer_v051.py",
+    "tests/test_actor_surface_v051.py",
+    "--junitxml=/workspace/scratch/4e40bba42bb2/imaginery-studio/evidence/face_normal_integration_v051/results.xml"
+  ],
+  "counts": {
+    "tests": 46,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 46
+  },
+  "returncode": 0,
+  "seconds": 15.17956409099861,
+  "passed": true,
+  "overlaps_prior_101_and_46_scopes": true,
+  "unique_test_total_claimed": false,
+  "basis_before_sha256": "1b4c9e4ef0e7b902ff7239146df77624f666394460933d9ff86482af5e8cf2e0",
+  "basis_after_sha256": "1b4c9e4ef0e7b902ff7239146df77624f666394460933d9ff86482af5e8cf2e0"
+}

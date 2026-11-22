@@ -1,0 +1,146 @@
+{
+  "schema": "imaginery.direct-native-glb-channel-observation.v051",
+  "scope": "Direct decoded base-color and roughness comparison between actual compiled native PNG maps and the actual animated GLB, separate from source stroke-equation bounds",
+  "acceptance_claimed": false,
+  "visual_acceptance_claimed": false,
+  "cross_renderer_appearance_equivalence_claimed": false,
+  "method": {
+    "base_color": "Decode both PNG RGB byte arrays. Compare bytes and Float64 sRGB-to-linear values. Apply observed native texture factor and actual GLB baseColorFactor for effective linear comparison.",
+    "roughness": "Compare native PNG first channel with GLB metallicRoughnessTexture green channel. Divide each by 255 and apply observed roughness factors for effective linear comparison.",
+    "png_payload": "Hashes identify original compressed payloads separately from decoded pixels; differing PNG payloads are not treated as differing pixel values."
+  },
+  "inputs": {
+    "source": {
+      "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_b/authored-source.json",
+      "sha256": "bd2fd6ecbc056ef4e50da56fc52b9b36696b212e9ed769706079a2579ca450ab",
+      "bytes": 3715447
+    },
+    "compiled_snapshot": {
+      "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_b/sample-2-snapshot.json",
+      "sha256": "4ffd9249ea5fb67634d08ee378176b68939113183871f3bdb8197cd9ebcf7c1b",
+      "bytes": 4563039
+    },
+    "geometry_consumer_report": {
+      "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_b/glb-consumer.json",
+      "sha256": "91abbfd6bb06c37e7cdf50aca08ae62c1bbf955e19630073bdb1c5b4226a8aeb",
+      "bytes": 13792
+    },
+    "material_consumer_report": {
+      "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_b/material-consumer.json",
+      "sha256": "8ebdb2081418ae92de27eb7dbf4bed2e864c1d71cf24c29cdad87a30f8c27860",
+      "bytes": 6233
+    },
+    "animated_glb": {
+      "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_b/candidates/animated-c6eeca94d6b0.glb",
+      "sha256": "88d87f6af0e40d8e44180137b48e256bbc8f6291f866d3a8f8c45b0413942cd1",
+      "bytes": 770004
+    }
+  },
+  "ownership": {
+    "entity_id": "anatomical-specimen",
+    "part_id": "anatomy",
+    "source_material_id": "skin-grid",
+    "native_material_id": "skin-grid-paint-f08ab475ad1a746b1ab8",
+    "glb_material_id": "skin-grid-paint-fb6bd9ebb4dcc283d9b4",
+    "glb_node_index": 0,
+    "glb_primitive_index": 0,
+    "glb_material_index": 4
+  },
+  "native_time_seconds": 0.43,
+  "channels": {
+    "base_color": {
+      "native_png": {
+        "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_b/project/textures/surface_paint/f08ab475ad1a746b1ab8bbd8c794e14f0aacfa648bfaf308b3661bdac78c6304/base_color.png",
+        "sha256": "3e98f3d7dedf68572563ebd5d703543cf7a32d7ca2d1e1d0278c0a08dce21f3c",
+        "bytes": 4126
+      },
+      "embedded_png": {
+        "sha256": "b39140d189b63b0a988427e253d63ad581e16f06b999df7f8288a8de6c5b1854",
+        "bytes": 4831,
+        "image_index": 3,
+        "buffer_view": 3,
+        "native_png_payload_identical": false
+      },
+      "dimensions": [
+        512,
+        512
+      ],
+      "decoded_uint8_components": {
+        "equal_exactly": true,
+        "component_count": 786432,
+        "unequal_components": 0,
+        "maximum_absolute_component_error": 0.0,
+        "mean_absolute_component_error": 0.0
+      },
+      "decoded_linear_components": {
+        "equal_exactly": true,
+        "component_count": 786432,
+        "unequal_components": 0,
+        "maximum_absolute_component_error": 0.0,
+        "mean_absolute_component_error": 0.0
+      },
+      "effective_linear_components_with_factors": {
+        "equal_exactly": true,
+        "component_count": 786432,
+        "unequal_components": 0,
+        "maximum_absolute_component_error": 0.0,
+        "mean_absolute_component_error": 0.0
+      },
+      "native_texture_factor": 1.0,
+      "glb_factor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "existing_independent_equation_observation": {
+        "native_maximum_linear_error": 0.003123597603381878,
+        "glb_maximum_linear_error": 0.003123597603381878
+      }
+    },
+    "roughness": {
+      "native_png": {
+        "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_b/project/textures/surface_paint/f08ab475ad1a746b1ab8bbd8c794e14f0aacfa648bfaf308b3661bdac78c6304/roughness.png",
+        "sha256": "8eaf72aef014d7debd4466d24220e3d38aa2c1dc783d6c85b7067f4ac430ccfc",
+        "bytes": 1820
+      },
+      "embedded_png": {
+        "sha256": "b27afcba103244bfc5406092c91e5a222d80d296177002baf0e16a73aee885a7",
+        "bytes": 2565,
+        "image_index": 4,
+        "buffer_view": 4,
+        "native_png_payload_identical": false
+      },
+      "dimensions": [
+        512,
+        512
+      ],
+      "decoded_uint8_components": {
+        "equal_exactly": true,
+        "component_count": 262144,
+        "unequal_components": 0,
+        "maximum_absolute_component_error": 0.0,
+        "mean_absolute_component_error": 0.0
+      },
+      "decoded_linear_components": {
+        "equal_exactly": true,
+        "component_count": 262144,
+        "unequal_components": 0,
+        "maximum_absolute_component_error": 0.0,
+        "mean_absolute_component_error": 0.0
+      },
+      "effective_linear_components_with_factors": {
+        "equal_exactly": true,
+        "component_count": 262144,
+        "unequal_components": 0,
+        "maximum_absolute_component_error": 0.0,
+        "mean_absolute_component_error": 0.0
+      },
+      "native_texture_factor": 1.0,
+      "glb_factor": 1.0,
+      "existing_independent_equation_observation": {
+        "native_maximum_linear_error": 0.0019550155913885536,
+        "glb_maximum_linear_error": 0.0019550155913885536
+      }
+    }
+  }
+}

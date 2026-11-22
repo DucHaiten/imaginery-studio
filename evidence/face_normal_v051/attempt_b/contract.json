@@ -1,0 +1,105 @@
+{
+  "implementation_hash": "0d4db13ea59bfa678ad17800c25b55cf26b3d908b06c5cfcd6e31ef57f8e9896",
+  "script": {
+    "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_b/qualification-source.py",
+    "sha256": "c9aaca9e731b7608037b365d628429191859f67cf8a4d5a868293da3f9ad5538",
+    "bytes": 30130
+  },
+  "consumer_dependencies": [
+    {
+      "path": "/workspace/scratch/fd1dccedd6db/face_normal_work/tools/consume_face_normal_v051.py",
+      "sha256": "87cc450d9ab9f57231adcd1bf6808320631384457d0f64ec2b0536454eecc037",
+      "bytes": 41160
+    },
+    {
+      "path": "/workspace/scratch/fd1dccedd6db/face_normal_work/tools/qualify_surface_paint_v051.py",
+      "sha256": "63d88a8a7fff24886eb1f920a3a4b5dedbeff75a36bb457094a0f640522bc6a0",
+      "bytes": 43289
+    },
+    {
+      "path": "/workspace/scratch/fd1dccedd6db/face_normal_work/tools/consume_asset_exports_v051.py",
+      "sha256": "850b4a66e9081c8777ad7cb613816827ea50459c8d3044edd2f7e4f33efdd136",
+      "bytes": 46904
+    }
+  ],
+  "sample_times_seconds": [
+    0.0,
+    0.17,
+    0.43,
+    0.6,
+    0.79,
+    1.2,
+    1.47,
+    1.8
+  ],
+  "control_times_seconds": [
+    0.0,
+    0.6,
+    1.2,
+    1.8
+  ],
+  "settings": {
+    "width": 384,
+    "height": 480,
+    "spp": 32,
+    "batch_spp": 8,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "threads": 2,
+    "seed": 183,
+    "max_depth": 5,
+    "denoise": false,
+    "aov": false
+  },
+  "cameras": {
+    "front": {
+      "position": [
+        0.035,
+        -0.63,
+        0.055
+      ],
+      "target": [
+        0,
+        0.065,
+        -0.025
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 33
+    },
+    "oblique": {
+      "position": [
+        0.38,
+        -0.48,
+        0.08
+      ],
+      "target": [
+        0,
+        0.065,
+        -0.025
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 33
+    }
+  },
+  "normal_policy": "target_linear",
+  "limits": {
+    "position_max_m": 1e-06,
+    "normal_component_max": 2e-06,
+    "protected_position_max_m": 0.0,
+    "protected_normal_component_max": 0.0,
+    "raw_return_mean": 2e-05,
+    "raw_return_max": 0.003
+  },
+  "clock": "Existing timeline and composed actor APIs, authored viseme morph followed by two-joint skin",
+  "scope": "WP06 continuous shading-normal mechanism on one retained anatomical source",
+  "visual_acceptance": "pending_actual_observer",
+  "final_character_acceptance": false
+}

@@ -1,0 +1,306 @@
+{
+  "actor_id": "face-actor",
+  "entity_id": "anatomical-specimen",
+  "rig": {
+    "schema": "imaginery.rig.v1",
+    "units": "m",
+    "up_axis": "Z",
+    "quaternion_order": "xyzw",
+    "root_id": "joint_0",
+    "joints": [
+      {
+        "id": "joint_0",
+        "parent": null,
+        "role": "chain_0",
+        "rest_position": [
+          0.00020489048849916462,
+          0.17067531333810304,
+          -0.18975457526535636
+        ],
+        "rest_local_translation": [
+          0.00020489048849916462,
+          0.17067531333810304,
+          -0.18975457526535636
+        ],
+        "rest_local_rotation": [
+          0.9097434788636527,
+          0.0006006313030633959,
+          -0.0002741039380374471,
+          0.415170286477883
+        ],
+        "rest_world_matrix": [
+          [
+            0.9999991282181377,
+            0.001320440443286051,
+            1.0842021724855044e-19,
+            0.00020489048849916462
+          ],
+          [
+            0.0008652412013671597,
+            -0.6552665449358206,
+            -0.7553972507532282,
+            0.17067531333810304
+          ],
+          [
+            -0.0009974570806416568,
+            0.7553965922116064,
+            -0.6552671161858072,
+            -0.18975457526535636
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "inverse_bind_matrix": [
+          [
+            0.9999991282181381,
+            0.0008652412013671602,
+            -0.000997457080641657,
+            -0.0005418376677183098
+          ],
+          [
+            0.001320440443286051,
+            -0.6552665449358207,
+            0.7553965922116063,
+            0.25517751184322085
+          ],
+          [
+            1.2003195641392293e-19,
+            -0.7553972507532285,
+            -0.6552671161858075,
+            0.004587729149856053
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "limits_deg": {
+          "min": [
+            -180,
+            -180,
+            -180
+          ],
+          "max": [
+            180,
+            180,
+            180
+          ]
+        }
+      },
+      {
+        "id": "joint_1",
+        "parent": "joint_0",
+        "role": "chain_1",
+        "rest_position": [
+          0.0006269665519155393,
+          -0.03877928583085428,
+          0.05170638693098944
+        ],
+        "rest_local_translation": [
+          1.0842021724855044e-19,
+          0.31964793683991927,
+          3.209238430557093e-17
+        ],
+        "rest_local_rotation": [
+          -3.2364674845936636e-17,
+          -4.695294361597737e-20,
+          1.4425018119017265e-20,
+          1.0
+        ],
+        "rest_world_matrix": [
+          [
+            0.9999991282181377,
+            0.001320440443286051,
+            1.0842021724855044e-19,
+            0.0006269665519155393
+          ],
+          [
+            0.0008652412013671597,
+            -0.6552665449358206,
+            -0.7553972507532282,
+            -0.03877928583085428
+          ],
+          [
+            -0.0009974570806416568,
+            0.7553965922116064,
+            -0.6552671161858072,
+            0.05170638693098944
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "inverse_bind_matrix": [
+          [
+            0.9999991282181381,
+            0.0008652412013671602,
+            -0.000997457080641657,
+            -0.0005418376677183098
+          ],
+          [
+            0.001320440443286051,
+            -0.6552665449358207,
+            0.7553965922116063,
+            -0.0644704249966984
+          ],
+          [
+            1.2003195641392293e-19,
+            -0.7553972507532285,
+            -0.6552671161858075,
+            0.004587729149856021
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "limits_deg": {
+          "min": [
+            -180,
+            -180,
+            -180
+          ],
+          "max": [
+            180,
+            180,
+            180
+          ]
+        }
+      }
+    ],
+    "domain": "chain",
+    "provenance": {
+      "mesh_identity": "4e6cbd417fc7c0293e842420ca5f9fd0fcc51f4cc63d39121c71afd64b3b0e46",
+      "input": "raw_unrigged_mesh",
+      "inferred": [
+        "principal axis",
+        "cross-section centers",
+        "metric length"
+      ],
+      "priors": [
+        "serial articulation",
+        "2 joints"
+      ]
+    },
+    "identity": "4e8777483fdbcd3c5be9ea341b94674926bf11d47f5306c681ac0e1964c2a1bb"
+  },
+  "skin_summary": {
+    "schema": "imaginery.skin.v1",
+    "joint_order": [
+      "joint_0",
+      "joint_1"
+    ],
+    "mesh_identity": "4e6cbd417fc7c0293e842420ca5f9fd0fcc51f4cc63d39121c71afd64b3b0e46",
+    "rig_identity": "4e8777483fdbcd3c5be9ea341b94674926bf11d47f5306c681ac0e1964c2a1bb",
+    "method": "diffusion",
+    "influences": 2,
+    "smoothing": 2.0,
+    "normalization_max_error": 1.1102230246251565e-16
+  },
+  "surface_binding": {
+    "schema": "imaginery.native-actor-surface.v051",
+    "actor_id": "face-actor",
+    "entity_id": "anatomical-specimen",
+    "rest_mesh_identity": "4e6cbd417fc7c0293e842420ca5f9fd0fcc51f4cc63d39121c71afd64b3b0e46",
+    "rest_mesh_sha256": "36f5c2647662b5d5be5e3ede85c5c2972e155b4decb70059e2b5c16d6fce4eaa",
+    "rig_identity": "4e8777483fdbcd3c5be9ea341b94674926bf11d47f5306c681ac0e1964c2a1bb",
+    "skin_sha256": "c84c8a849ade8ee6719273fbc3ee59f64c76dc5e5e7acfb1ebf02fc1cbff06a6",
+    "parts": [
+      {
+        "id": "anatomy",
+        "vertex_start": 0,
+        "vertex_count": 4500,
+        "face_start": 0,
+        "face_count": 8896,
+        "part_id": "anatomy",
+        "material_id": "skin-grid",
+        "source_mesh": {
+          "path": "geometry/anatomy.ply",
+          "sha256": "d733d7d60fd44caaf619b681b5c08f44a27bbf0b74237a5d310547f640033682",
+          "immutable": true
+        },
+        "surface_domain": {
+          "path": "geometry/surface_domains/domain-61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856.json",
+          "sha256": "61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856",
+          "immutable": true
+        },
+        "domain_id": "surface-5382712da1f39e569ea9369caaae3dca01ab08f9dadc76c98e90a21182eaa679",
+        "domain_coordinates_sha256": "ef6aef01636b2d3fc902d04f546272ea8ee67924bea754d1b9db09cee4e6e64a"
+      },
+      {
+        "id": "collar",
+        "vertex_start": 4500,
+        "vertex_count": 130,
+        "face_start": 8896,
+        "face_count": 128,
+        "part_id": "collar",
+        "material_id": "collar-blue",
+        "source_mesh": {
+          "path": "geometry/collar.ply",
+          "sha256": "26f8a18c2a164ca3e3008e185773090b109c7231a2babd6788b875afaf2b0457",
+          "immutable": true
+        }
+      },
+      {
+        "id": "eye-0",
+        "vertex_start": 4630,
+        "vertex_count": 325,
+        "face_start": 9024,
+        "face_count": 528,
+        "part_id": "eye-0",
+        "material_id": "eye-neutral",
+        "source_mesh": {
+          "path": "geometry/eye-0.ply",
+          "sha256": "eeb8db37b595fe8aa18c598ba5d2375e20347c7f58f501c8cfcb06f61242fbc8",
+          "immutable": true
+        }
+      },
+      {
+        "id": "eye-1",
+        "vertex_start": 4955,
+        "vertex_count": 325,
+        "face_start": 9552,
+        "face_count": 528,
+        "part_id": "eye-1",
+        "material_id": "eye-neutral",
+        "source_mesh": {
+          "path": "geometry/eye-1.ply",
+          "sha256": "be88217fcf35ea9f55f5fd90817f1da93a871b5591a83e0bcc182495dfc49747",
+          "immutable": true
+        }
+      }
+    ],
+    "identity": "e13aab0d3fea1f5591f7569eda063ca9643d3829711c96856f2c72997fa9d50f"
+  },
+  "revision": 2,
+  "effects": {
+    "changed_domains": [
+      "geometry",
+      "motion"
+    ],
+    "invalidated_domains": [
+      "collider",
+      "export",
+      "geometry",
+      "lod",
+      "motion",
+      "observation",
+      "pose",
+      "render",
+      "skin_binding",
+      "uv"
+    ],
+    "basis": "actual source-field comparison; disk dependency bytes are checked at compute/publication"
+  }
+}

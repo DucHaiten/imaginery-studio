@@ -290,7 +290,10 @@ def export_rest(snapshot, source, root, entity_id, *, export_mode='animated'):
         if deformation_options(data['actor'].get('deformation'))['normal_policy'] != 'skin':
             raise AuthoringMeshError('Native actor source/animated surface export requires skin normals; geometry normals need static_snapshot')
         if data['actor'].get('facial_composition'):
-            raise AuthoringMeshError('Native actor source/animated surface export cannot preserve recomputed facial normals between morph keys; use static_snapshot')
+            from .face_body_composition import _read as read_composition, normal_policy
+            binding, _ = read_composition(data['actor'], root)
+            if normal_policy(binding.get('normal_policy')) != 'target_linear':
+                raise AuthoringMeshError('Native actor source/animated surface export cannot preserve recomputed facial normals between morph keys; use static_snapshot or explicitly bind target_linear')
     result = copy.deepcopy(data['actor']['rest_mesh'])
     result['uv'] = data['material_uv'].tolist()
     entity = next(row for row in snapshot['entities'] if row['id'] == entity_id)

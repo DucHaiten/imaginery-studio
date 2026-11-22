@@ -1,0 +1,144 @@
+{
+  "schema": "imaginery.work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "work_packages": [
+    "WP04",
+    "WP06"
+  ],
+  "objective": "One opt-in shared endpoint-normal basis for native facial composition and animated GLB, retaining source surface/paint and unchanged geometry default",
+  "status": "qualified_integrated_publication_prepared",
+  "application_hash": "0d4db13ea59bfa678ad17800c25b55cf26b3d908b06c5cfcd6e31ef57f8e9896",
+  "predecessor_application_hash": "415e587662d3b47933a3e145e78b24e188c70799377dc8d2490d6ba0ef2132a7",
+  "api_document": "docs/api/face_target_normal_policy.md",
+  "application_files": [
+    "app/imaginery/face_body_composition.py",
+    "app/imaginery/actor_surface.py",
+    "app/imaginery/tool_schemas_v050.py"
+  ],
+  "test_files": [
+    "tests/test_face_normal_v051.py",
+    "tests/test_face_normal_consumer_v051.py"
+  ],
+  "tools": [
+    "tools/qualify_face_normal_v051.py",
+    "tools/consume_face_normal_v051.py"
+  ],
+  "evidence_root": "evidence/face_normal_v051",
+  "regressions": [
+    {
+      "path": "evidence/face_normal_v051/regression-101-0d4db13.json",
+      "passed": 101,
+      "skipped": 1
+    },
+    {
+      "path": "evidence/face_normal_v051/regression-46-0d4db13.json",
+      "passed": 46,
+      "skipped": 0
+    }
+  ],
+  "unique_test_total_claimed": false,
+  "attempts": [
+    {
+      "id": "attempt_a",
+      "path": "evidence/face_normal_v051/attempt_a",
+      "status": "failed_harness_after_first_native_frame",
+      "failure_sha256": "61be8cd2b123db04f42deae22c4daf1b149459219dd38842efe9d81e7a2e343f",
+      "application_changed": false,
+      "observed_baseline_only": true,
+      "accepted": false,
+      "original_path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_a"
+    },
+    {
+      "id": "attempt_b",
+      "path": "evidence/face_normal_v051/attempt_b",
+      "status": "passed_all70_summary_checks",
+      "contract_sha256": "d10cbad8837cce80463e85acfe5057bccd616df71ae6d209482544c83f571ce4",
+      "accepted": true,
+      "review_sha256": "2c1e2a4d05817da1c2c340d8c8e1f09a130bc4c5cfb3a9318c2c726619e3c1a9",
+      "review_path": "evidence/face_normal_v051/attempt_b/actual-native-review.json",
+      "original_path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_b"
+    }
+  ],
+  "source": {
+    "template": "MakeHuman base mesh",
+    "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+    "license": "CC0-1.0",
+    "semantic_map_sha256": "f8248d7423ea456151e9e873072ace782d409cc06a8db5c7e274390e6050f554",
+    "semantic_map_license": "MIT; generated map includes Apache-2.0 canonical face data",
+    "face_controls": "Existing authored open/round viseme basis; no observed speech claim"
+  },
+  "final_character_acceptance": false,
+  "six_character_qualification_set_expanded": false,
+  "scope": "Fixed native PLY topology, CPU skin normals, retained active facial owner and incident-topology support, ordinary owned paint, actual off-key GLB morph/SLERP/skin decode",
+  "pending": [
+    "Remote progress.5 publication and independent tree verification"
+  ],
+  "main_version_and_master_updates_owned_by": "root",
+  "measurements": {
+    "native_summary_checks": 70,
+    "sample_times_seconds": [
+      0,
+      0.17,
+      0.43,
+      0.6,
+      0.79,
+      1.2,
+      1.47,
+      1.8
+    ],
+    "maximum_face_m": 0.00964044256507614,
+    "maximum_body_m": 0.021941546530455516,
+    "maximum_glb_position_m": 2.3961897627486e-08,
+    "maximum_glb_normal_component": 7.589489603443411e-08,
+    "protected_position_and_normal_error": 0,
+    "native_glb_base_and_roughness_pixel_error": 0,
+    "native_video_frames": 24,
+    "native_video_fps": 12,
+    "native_video_duration_seconds": 2,
+    "portable_raw_error": 0
+  },
+  "evidence_paths": {
+    "summary": "evidence/face_normal_v051/attempt_b/summary.json",
+    "geometry_consumer": "evidence/face_normal_v051/attempt_b/glb-consumer.json",
+    "material_consumer": "evidence/face_normal_v051/attempt_b/material-consumer.json",
+    "exact_channels": "evidence/face_normal_v051/attempt_b/direct-native-glb-channel-observation.json",
+    "review": "evidence/face_normal_v051/attempt_b/actual-native-review.json",
+    "video": "evidence/face_normal_v051/attempt_b/native-continuous.mp4"
+  },
+  "retention": {
+    "manifest": "evidence/face_normal_v051/retained-data-manifest.json",
+    "proof": "evidence/face_normal_v051/retention-roundtrip.json",
+    "archive_sha256": "61c0a16c253cc28b888f4302818d868bffe47a6a8b8b8fc23eaf149cd43d47cb",
+    "archive_bytes": 241188026,
+    "parts": 242,
+    "retained_files": 1954,
+    "unique_objects": 784,
+    "raw_exr_files": 40,
+    "passed": true
+  },
+  "portable_transport": {
+    "manifest": "evidence/face_normal_v051/attempt_b/candidates/face-normal.imaginery-6fc005895f18.zip.parts.json",
+    "roundtrip": "evidence/face_normal_v051/portable-binary-parts-roundtrip.json",
+    "tool": "tools/reconstruct_binary_parts.py",
+    "original_zip_retained_in_archive": true,
+    "raw_zip_excluded_only_from_direct_publication": true
+  },
+  "predecessor_publication": {
+    "version": "v0.5.1-progress.4",
+    "commit": "4d84123052abd3fd81984815774991b54b606dd6",
+    "tree": "445991ec634356f1735669eb3be7e6fdff59c5b0",
+    "verified": true
+  },
+  "publication": {
+    "version": "v0.5.1-progress.5",
+    "state": "prepared_awaiting_remote_tree_verification"
+  },
+  "main_integration_recheck": {
+    "path": "evidence/face_normal_integration_v051/summary.json",
+    "sha256": "d71e77a33c834dfea2337137e6d40b1641dad1c6ab01058942bf44298de88de4",
+    "passed": 46,
+    "application_hash": "0d4db13ea59bfa678ad17800c25b55cf26b3d908b06c5cfcd6e31ef57f8e9896",
+    "source_files_unchanged": true,
+    "overlaps_original_regressions": true
+  }
+}

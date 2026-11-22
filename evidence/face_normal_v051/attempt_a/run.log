@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/fd1dccedd6db/face_normal_work/tools/qualify_face_normal_v051.py", line 444, in <module>
+    main()
+  File "/workspace/scratch/fd1dccedd6db/face_normal_work/tools/qualify_face_normal_v051.py", line 440, in main
+    else: print(json.dumps(run(args.output.resolve(), args.expected_implementation)))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/fd1dccedd6db/face_normal_work/tools/qualify_face_normal_v051.py", line 359, in run
+    render(service, output, label + '-front', CAMERAS['front'])
+  File "/workspace/scratch/fd1dccedd6db/face_normal_work/tools/qualify_face_normal_v051.py", line 300, in render
+    measured, arrays = inspect(source, snapshot, service.store.project_dir)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/fd1dccedd6db/face_normal_work/tools/qualify_face_normal_v051.py", line 247, in inspect
+    rest, receipt = compose_actor_rest(actor, snapshot, root)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/fd1dccedd6db/face_normal_work/app/imaginery/face_body_composition.py", line 170, in compose_actor_rest
+    raise ValueError('Facial composition lost its source performance record')
+ValueError: Facial composition lost its source performance record

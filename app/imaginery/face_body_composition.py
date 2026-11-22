@@ -11,6 +11,90 @@ import numpy as np
 from .store import atomic_json, digest
 
 
+NORMAL_POLICIES = {'geometry', 'target_linear'}
+# A normalized direction cannot be recovered reliably from a Float32 vector
+# this close to zero. This bound applies to the entire authored linear clock,
+# including its interval interiors, and is independent of a specimen.
+MIN_TARGET_NORMAL_LENGTH = .000001
+NORMAL_SCHEMA = 'imaginery.face-target-normals.v1'
+
+
+def normal_policy(value=None):
+    policy = 'geometry' if value is None else value
+    if not isinstance(policy, str) or policy not in NORMAL_POLICIES:
+        raise ValueError('Facial normal_policy must be geometry or target_linear')
+    return policy
+
+
+def _normal_blend_minimum(base, deltas, weights, *, include_lead_in=False):
+    """Check every linear normal segment, not only its weight keys."""
+    base = np.asarray(base, dtype=np.float64); deltas = np.asarray(deltas, dtype=np.float64)
+    weights = np.asarray(weights, dtype=np.float64)
+    minimum = float(np.linalg.norm(base, axis=1).min())
+    # Export represents a delayed nonzero onset with adjacent Float32 clock
+    # keys. Its very short LINEAR transition must also remain nonsingular.
+    previous = base if include_lead_in else None
+    for weight in weights:
+        current = base + np.einsum('k,knj->nj', weight, deltas)
+        if not np.isfinite(current).all():
+            raise ValueError('Facial target normal blend is nonfinite')
+        minimum = min(minimum, float(np.linalg.norm(current, axis=1).min()))
+        if previous is not None:
+            difference = current - previous
+            squared = np.einsum('nj,nj->n', difference, difference)
+            fraction = np.zeros(len(base), dtype=np.float64)
+            moving = squared > 0
+            fraction[moving] = np.clip(-np.einsum('nj,nj->n', previous[moving], difference[moving]) / squared[moving], 0, 1)
+            closest = previous + fraction[:, None] * difference
+            minimum = min(minimum, float(np.linalg.norm(closest, axis=1).min()))
+        previous = current
+    if minimum <= MIN_TARGET_NORMAL_LENGTH:
+        raise ValueError('Facial target normal blend is singular or below the Float32 direction bound within its linear clock')
+    return minimum
+
+
+def target_normal_basis(actor, arrays):
+    """Canonical authored base and locally owned Float32 endpoint deltas.
+
+    An endpoint recalculates normals only on active vertices incident to faces
+    touched by that target. Protected and remote vertices retain their authored
+    normal direction exactly. These are explicitly interpolated shading normals,
+    not recalculated normals of the intermediate morphed geometry.
+    """
+    from .geometry_v050 import _normals
+    rest = np.asarray(arrays['rest'], dtype=np.float64)
+    faces = np.asarray(arrays['faces'], dtype=np.int64)
+    basis = np.asarray(arrays['basis'], dtype=np.float64)
+    active = np.asarray(arrays['active'], dtype=bool)
+    authored = actor['rest_mesh'].get('normals')
+    raw = _normals(rest, faces) if authored is None else np.asarray(authored, dtype=np.float64)
+    length = np.linalg.norm(raw, axis=1)
+    if raw.shape != rest.shape or not np.isfinite(raw).all() or np.any(length == 0):
+        raise ValueError('Facial target normal base must contain finite nonzero rest directions')
+    base = np.asarray(raw / length[:, None], dtype='<f4')
+    deltas = np.zeros(basis.shape, dtype='<f4'); support = np.zeros(basis.shape[:2], dtype=bool)
+    for index, delta in enumerate(basis):
+        moved = np.any(delta != 0, axis=1)
+        changed_faces = np.any(moved[faces], axis=1)
+        support[index, faces[changed_faces].reshape(-1)] = True
+        support[index] &= active
+        endpoint = np.asarray(_normals(rest + delta, faces), dtype='<f4')
+        owned = support[index]
+        deltas[index, owned] = np.asarray(endpoint[owned].astype(np.float64) - base[owned].astype(np.float64), dtype='<f4')
+    minimum = _normal_blend_minimum(base, deltas, arrays['weights'],
+        include_lead_in=actor.get('facial_composition', {}).get('start_seconds', 0) > 0)
+    def array_sha(value):
+        return hashlib.sha256(np.ascontiguousarray(value).tobytes()).hexdigest()
+    identity = {'schema': NORMAL_SCHEMA, 'policy': 'target_linear',
+        'base_sha256': array_sha(base), 'target_deltas_sha256': array_sha(deltas),
+        'active_sha256': array_sha(active), 'support_sha256': array_sha(support),
+        'vertices': len(base), 'targets': len(deltas), 'component_type': 'Float32',
+        'support': 'active vertices incident to faces containing a displaced vertex of that target',
+        'minimum_direction_length': MIN_TARGET_NORMAL_LENGTH}
+    return {'base': base, 'deltas': deltas, 'support': support, 'identity': identity,
+            'minimum_blend_length': minimum}
+
+
 def _read(actor, root):
     from .reference import _resolve, _sha
     from .actors import mesh_identity
@@ -52,6 +136,16 @@ def _read(actor, root):
                           root_translation=frame.get('root_translation', [0, 0, 0]))['world_matrices'] for frame in (first, last)]
             if any(not np.allclose(transforms[0][key], transforms[1][key], rtol=0, atol=.0000001) for key in transforms[0]):
                 raise ValueError('Looping composed body motion requires matching endpoint transforms')
+    policy = normal_policy(binding.get('normal_policy'))
+    if policy == 'target_linear':
+        from .gpu_actor_adapter import deformation_options
+        options = deformation_options(actor.get('deformation'))
+        if options['backend'] != 'cpu' or options['normal_policy'] != 'skin':
+            raise ValueError('Facial target_linear normals require native CPU deformation with skin normal policy')
+        normals = target_normal_basis(actor, arrays)
+        if binding.get('normal_basis') != normals['identity']:
+            raise ValueError('Facial target normal basis is absent, stale or altered')
+        arrays['target_normals'] = normals
     return binding, arrays
 
 
@@ -78,7 +172,18 @@ def compose_actor_rest(actor, snapshot, project_dir):
     weights, local = _sample(binding, arrays, time)
     delta = np.einsum('k,knj->nj', weights, arrays['basis'])
     rest = copy.deepcopy(actor['rest_mesh']); v = np.asarray(rest['vertices']) + delta
-    rest['vertices'] = v.tolist(); rest['normals'] = _normals(v, np.asarray(rest['faces'])).tolist()
+    rest['vertices'] = v.tolist()
+    policy = normal_policy(binding.get('normal_policy'))
+    if policy == 'target_linear':
+        normals = arrays['target_normals']
+        # Keep the weighted vector unnormalized until the existing skin path
+        # transforms and normalizes it, matching glTF morph-before-skin order.
+        blended = normals['base'].astype(np.float64) + np.einsum('k,knj->nj', weights, normals['deltas'].astype(np.float64))
+        if np.any(np.linalg.norm(blended, axis=1) <= MIN_TARGET_NORMAL_LENGTH):
+            raise ValueError('Sampled facial target normal blend is singular')
+        rest['normals'] = blended.tolist()
+    else:
+        rest['normals'] = _normals(v, np.asarray(rest['faces'])).tolist()
     receipt = {'performance_id': binding['performance_id'], 'owner': 'native_actor',
                'deformation_sha256': binding['deformation']['sha256'],
                'implementation_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -86,7 +191,12 @@ def compose_actor_rest(actor, snapshot, project_dir):
                'time_seconds': float(time), 'local_time_seconds': float(local), 'weights': weights.tolist(),
                'max_facial_displacement_m': float(np.linalg.norm(delta, axis=1).max()),
                'protected_facial_displacement_m': float(np.linalg.norm(delta[~arrays['active']], axis=1).max()) if (~arrays['active']).any() else 0.,
-               'order': 'target-local facial morph then native actor skin'}
+               'order': 'target-local facial morph then native actor skin', 'normal_policy': policy}
+    if policy == 'target_linear':
+        receipt.update(normal_basis=copy.deepcopy(normals['identity']),
+            minimum_normal_blend_length=normals['minimum_blend_length'],
+            protected_facial_normal_delta_max=0.,
+            normal_semantics='interpolated endpoint shading directions, then skin and normalization')
     if binding.get('body_motion_id') and local >= arrays['times'][0]:
         motion_id = binding['body_motion_id']
         if motion_id not in actor['motions']: raise ValueError('Composed body motion no longer exists')
@@ -97,6 +207,7 @@ def compose_actor_rest(actor, snapshot, project_dir):
 
 def _attach(source, root, record, args):
     from .actors import mesh_identity, _rest_from_entity
+    policy = normal_policy(args.get('normal_policy', record.get('normal_policy')))
     proposal = copy.deepcopy(source); actor_id = args['actor_id']
     actor = proposal.get('actors', {}).get(actor_id)
     if actor is None: raise ValueError('Facial composition requires an authored native actor')
@@ -122,8 +233,18 @@ def _attach(source, root, record, args):
                'rig_identity': actor['rig']['identity'], 'start_seconds': start,
                'loop': bool(args.get('loop', record.get('loop', False))), 'body_motion_id': body_motion}
     actor['facial_composition'] = binding
-    _read(actor, root)
-    record = {**copy.deepcopy(record), **binding, 'owner': 'native_actor',
+    # Validate the existing rest/rig/clock contract before attaching the new
+    # explicitly requested normal representation to this unpublished proposal.
+    _, arrays = _read(actor, root)
+    if policy == 'target_linear':
+        binding.update(normal_policy=policy, normal_basis=target_normal_basis(actor, arrays)['identity'])
+        _read(actor, root)
+    elif 'normal_policy' in args or 'normal_policy' in record:
+        binding['normal_policy'] = policy
+    record = copy.deepcopy(record)
+    if policy != 'target_linear':
+        record.pop('normal_basis', None)
+    record = {**record, **binding, 'owner': 'native_actor',
               'entity_id': actor['entity_id'], 'entity_ids': [actor['entity_id']],
               'composition_order': 'target-local facial morph then native actor skin'}
     proposal.setdefault('face_performances', {})[record['id']] = record
@@ -135,6 +256,7 @@ def _attach(source, root, record, args):
 
 def author_actor_face_clip(source, rig, times, basis, weights, names, root, receipt, args):
     from .reference import _asset
+    policy = normal_policy(args.get('normal_policy'))
     actor_id = args.get('actor_id')
     matches = [key for key, actor in source.get('actors', {}).items() if actor['entity_id'] == rig['entity_id']]
     if actor_id is None:
@@ -145,11 +267,14 @@ def author_actor_face_clip(source, rig, times, basis, weights, names, root, rece
     if (rig['vertices'].shape != np.shape(rest['vertices']) or not np.allclose(rig['vertices'], rest['vertices'], rtol=0, atol=.0000001)
             or not np.array_equal(rig['faces'], rest['faces'])):
         raise ValueError('Facial target and native actor do not share exact rest vertex/triangle correspondence')
+    if policy == 'target_linear':
+        target_normal_basis(actor, {'rest': np.asarray(rest['vertices']), 'faces': np.asarray(rest['faces']),
+            'basis': np.asarray(basis), 'weights': np.asarray(weights), 'active': np.asarray(rig['active'])})
     identity = digest({'actor_id': actor_id, 'rig': actor['rig']['identity'], 'rest': rest,
                        'basis': hashlib.sha256(np.ascontiguousarray(basis).tobytes()).hexdigest(),
                        'weights': np.asarray(weights).tolist(), 'times': np.asarray(times).tolist(), 'producer': receipt,
                        'active': np.asarray(rig['active']).tolist(), 'names': list(names),
-                       'binding': {k: args.get(k) for k in ('start_seconds', 'loop', 'body_motion_id')},
+                       'binding': {k: args.get(k) for k in ('start_seconds', 'loop', 'body_motion_id', 'normal_policy')},
                        'implementation': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()})
     folder = Path(root) / 'geometry' / 'face_body_composition' / identity[:24]; folder.mkdir(parents=True, exist_ok=True)
     path = folder / 'deformation.npz'
@@ -245,11 +370,18 @@ def export_actor_face_binding(builder, actor, mesh_node_index, conversion_matrix
     node = builder.doc['nodes'][mesh_node_index]; mesh = builder.doc['meshes'][node['mesh']]
     conversion = np.asarray(conversion_matrix)[:3, :3]
     rest, faces, basis = arrays['rest'], arrays['faces'], arrays['basis']
-    original_normals = np.asarray(actor['rest_mesh'].get('normals')) if actor['rest_mesh'].get('normals') is not None else _vertex_normals(rest, faces)
-    normal_deltas = [_vertex_normals(rest + delta, faces) - original_normals for delta in basis]
+    policy = normal_policy(binding.get('normal_policy'))
+    if policy == 'target_linear':
+        original_normals = arrays['target_normals']['base']
+        normal_deltas = arrays['target_normals']['deltas']
+    else:
+        original_normals = np.asarray(actor['rest_mesh'].get('normals')) if actor['rest_mesh'].get('normals') is not None else _vertex_normals(rest, faces)
+        normal_deltas = [_vertex_normals(rest + delta, faces) - original_normals for delta in basis]
     for primitive in mesh['primitives']:
         start = primitive['extras']['imaginery_actor_vertex_start']; count = builder.doc['accessors'][primitive['attributes']['POSITION']]['count']
         if start < 0 or start + count > len(rest): raise ValueError('Composed export vertex range changed')
+        if policy == 'target_linear':
+            primitive['attributes']['NORMAL'] = builder.accessor(original_normals[start:start + count] @ conversion.T, 'VEC3', target=34962)
         primitive['targets'] = [{'POSITION': builder.accessor(delta[start:start + count] @ conversion.T, 'VEC3', target=34962),
                                  'NORMAL': builder.accessor(nd[start:start + count] @ conversion.T, 'VEC3', target=34962)} for delta, nd in zip(basis, normal_deltas)]
     mesh['weights'] = [0.] * len(basis)
@@ -294,4 +426,5 @@ def export_actor_face_binding(builder, actor, mesh_node_index, conversion_matrix
             'rest_mesh_identity': binding['rest_mesh_identity'], 'deformation_sha256': binding['deformation']['sha256'],
             'composition_order': 'glTF morph targets before skin', 'body_motion_id': binding.get('body_motion_id'),
             'clock_scope': 'one composed clip cycle; player selects loop playback',
-            'loop': binding.get('loop', False), 'start_seconds': binding['start_seconds']}
+            'loop': binding.get('loop', False), 'start_seconds': binding['start_seconds'],
+            'normal_policy': policy, 'normal_basis': copy.deepcopy(binding.get('normal_basis'))}

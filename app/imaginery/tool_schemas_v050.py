@@ -125,8 +125,9 @@ def schemas():
     add('depth.reconstruct',{'estimate':obj,'camera':obj,'scale_policy':{'enum':['metric','allow_assumed']},
         'surface':obj,'mask':text,'entity_id':text,'material':text,'replace':boolean,'expected_revision':integer},['estimate'])
     add('media.speech_to_face',{'speech':obj,'align':obj,'face':obj,'expected_revision':integer},['speech','face'])
+    facial_normal_policy={'enum':['geometry','target_linear']}
     add('face.compose_body',{'actor_id':text,'performance_id':text,'body_motion_id':text,'start_seconds':num,
-        'loop':boolean,'expected_revision':integer},['actor_id','performance_id'])
+        'loop':boolean,'normal_policy':facial_normal_policy,'expected_revision':integer},['actor_id','performance_id'])
     add('space.create_world',{'layout_id':text,'operation':{'enum':['space.generate','space.from_floorplan','space.edit']},
         'space_args':obj,'world':obj,'extra_bodies':objects,'expected_revision':integer},['layout_id'])
     gpu_backend={'enum':['d3d12','d3d12_warp']}
@@ -268,8 +269,9 @@ def schemas():
     add('actor.gait_from_world',{'actor_id':text,'world_id':text,'root_entity_id':text,'commands':objects,'event_ids':strings,'support_entity_id':text,'support':obj,'run_id':text,'sample_seconds':positive,'foot_joints':strings,'stride_m':positive,'lift_m':num,'stance_fraction':num,'tolerance_m':positive,'motion_id':text},['actor_id','world_id'])
     face={'entity_id':text,'landmark_vertices':obj,'part_ids':strings,'protected_vertices':array,'clip_name':text,'loop':boolean,'start_seconds':num}
     add('face.build_rig',face)
-    add('face.from_video',{**face,'video':text,'frames':array,'frame_count':integer,'max_frames':integer,'portrait_package':text,'face_index':integer,'allow_missing_observations':boolean,'max_expression_m':positive,'temporal_smoothing_seconds':num,'max_targets':integer,'max_vertex_error_m':positive},['video'])
-    add('face.from_audio',{**face,'audio':text,'path':text,'audio_id':text,'alignment':{},'sample_rate':integer})
+    native_face={'actor_id':text,'body_motion_id':text,'normal_policy':facial_normal_policy}
+    add('face.from_video',{**face,**native_face,'video':text,'frames':array,'frame_count':integer,'max_frames':integer,'portrait_package':text,'face_index':integer,'allow_missing_observations':boolean,'max_expression_m':positive,'temporal_smoothing_seconds':num,'max_targets':integer,'max_vertex_error_m':positive},['video'])
+    add('face.from_audio',{**face,**native_face,'audio':text,'path':text,'audio_id':text,'alignment':{},'sample_rate':integer})
     add('face.evaluate',{'performance_id':text,'sample_fractions':array,'max_roundtrip_error_m':positive})
     add('media.vector',{'width':integer,'height':integer,'shapes':objects,'path':text})
     add('media.atlas',{'frames':objects,'padding':integer,'max_size':integer,'width':integer,'duration':positive},['frames'])

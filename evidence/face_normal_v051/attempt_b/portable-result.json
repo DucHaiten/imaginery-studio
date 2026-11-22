@@ -1,0 +1,891 @@
+{
+  "implementation_hash": "0d4db13ea59bfa678ad17800c25b55cf26b3d908b06c5cfcd6e31ef57f8e9896",
+  "worker_pid": 221,
+  "measurement": {
+    "source_revision": 29,
+    "time_seconds": 1.8,
+    "surface_binding_identity": "e13aab0d3fea1f5591f7569eda063ca9643d3829711c96856f2c72997fa9d50f",
+    "rest_mesh_sha256": "36f5c2647662b5d5be5e3ede85c5c2972e155b4decb70059e2b5c16d6fce4eaa",
+    "skin_sha256": "c84c8a849ade8ee6719273fbc3ee59f64c76dc5e5e7acfb1ebf02fc1cbff06a6",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+      "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+      "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+      "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+      "vertices": 5280,
+      "targets": 2,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "composition": {
+      "performance_id": "467c2aebfa18079d51cd7de3",
+      "owner": "native_actor",
+      "deformation_sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+      "implementation_sha256": "99c5a5748d6a3944173d3ee667f14c48a49ec63ff7aa03b12e763399f4434638",
+      "rest_mesh_identity": "4e6cbd417fc7c0293e842420ca5f9fd0fcc51f4cc63d39121c71afd64b3b0e46",
+      "rig_identity": "4e8777483fdbcd3c5be9ea341b94674926bf11d47f5306c681ac0e1964c2a1bb",
+      "time_seconds": 1.8,
+      "local_time_seconds": 1.8,
+      "weights": [
+        0.0,
+        0.0
+      ],
+      "max_facial_displacement_m": 0.0,
+      "protected_facial_displacement_m": 0.0,
+      "order": "target-local facial morph then native actor skin",
+      "normal_policy": "target_linear",
+      "normal_basis": {
+        "schema": "imaginery.face-target-normals.v1",
+        "policy": "target_linear",
+        "base_sha256": "35cb72259f94323ddee705e9d72cc2c1222d7b126f0265223c0dcc4aca583f15",
+        "target_deltas_sha256": "788a4094160b749dd30e41fc85567051635b70482b35c5bbfc6ae8377d521087",
+        "active_sha256": "a6254d0b12460046c823dd1f5ed472b2438b2d04f3bfc5aa9f80cfb90b41d4d2",
+        "support_sha256": "e9252edfbf1729c4d7fdc0c5f6a51b1321ed7952055fbdd487b2f8dc90a8f840",
+        "vertices": 5280,
+        "targets": 2,
+        "component_type": "Float32",
+        "support": "active vertices incident to faces containing a displaced vertex of that target",
+        "minimum_direction_length": 1e-06
+      },
+      "minimum_normal_blend_length": 0.7351804033159438,
+      "protected_facial_normal_delta_max": 0.0,
+      "normal_semantics": "interpolated endpoint shading directions, then skin and normalization",
+      "body_motion_id": "two-joint-return",
+      "body_sample": {
+        "time": 1.8,
+        "pose": {
+          "joint_0": {
+            "euler_deg": [
+              -1.7536827953576486e-16,
+              0.0,
+              1.652394184708965e-18
+            ]
+          },
+          "joint_1": {
+            "euler_deg": [
+              3.5333502684350105e-15,
+              0.0,
+              -5.911305301763221e-22
+            ]
+          }
+        },
+        "root_translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "uncontrolled_source": [
+      {
+        "id": "support",
+        "kind": "mesh",
+        "name": "Uncontrolled support",
+        "material": "collar-blue",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "params": {},
+        "geometry": {
+          "path": "geometry/floor.ply",
+          "format": "ply",
+          "artifact_sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b"
+        }
+      }
+    ],
+    "uncontrolled_compiled": {
+      "support/None": {
+        "arrays": {
+          "vertices": "4c02113e6307c1cdf03d5efbc14e60e14692a9f495435e090c17b53df8323c14",
+          "faces": "d2e48164181367aef6a64ff681f96d02165444d4e54922f76121238e5c5ab7e0",
+          "normals": "dcc93b6415f123c218bf551d1c9d9f65a88e3cdd79590de0518e0c763dc0ab9e",
+          "uv": "d4e74ccad9daa283e2f16eafc19b58a905f56eaf722529315d42e77f43c56bba"
+        },
+        "material": "collar-blue"
+      }
+    },
+    "parts": [
+      {
+        "part_id": "anatomy",
+        "corners": 26688,
+        "protected_corners": 3378,
+        "uv_sha256": "90b4268e1ef8f3b978d602e63aded1f50a7fc8092aa7a43c4be7a06a90bfd1b9",
+        "rest_corners_sha256": "c95a51a3f1394e4fe8da311c92f1503d20512e34866d9aeaea6a11ca50a7df36",
+        "position_sha256": "46169f85a17840f82ec5fb054fa5721cc9aa5ddf9f50e40bbef2a49743013d60",
+        "normal_sha256": "3223afc7ed04f5020ad3b474c939186a8c6787aad4434fa925f71cb40291d61e",
+        "map_sha256": {
+          "base_color": "3e98f3d7dedf68572563ebd5d703543cf7a32d7ca2d1e1d0278c0a08dce21f3c",
+          "roughness": "8eaf72aef014d7debd4466d24220e3d38aa2c1dc783d6c85b7067f4ac430ccfc",
+          "normal": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e"
+        },
+        "material_id": "skin-grid-paint-17e5c77a739bb2460bbe",
+        "body_only_max_displacement_m": 4.022010218583937e-17,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "collar",
+        "corners": 384,
+        "protected_corners": 384,
+        "uv_sha256": "cbda229b80972de0f0f5c3a43b8de48ccb5efc7a539bd92e8e4aca618f0b2119",
+        "rest_corners_sha256": "15c97ab0ac4e74fcff0e0332af517609f7b28f0c7a80335ef5c22feff2be4d48",
+        "position_sha256": "861a6def2afdcd1068e5df663c9fb6d81dbe87e39fb45560c264fafc74fa120b",
+        "normal_sha256": "6059c436960c2333c9b024f12e01a18afcdfa472f24cc52eeb195181616e90e4",
+        "map_sha256": {},
+        "material_id": "collar-blue",
+        "body_only_max_displacement_m": 1.5068004756327207e-19,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-0",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "c2e356a45287cbb18882f32b4395aeea9f1f246c1ddeda4225fbd2ec3f0f3b28",
+        "position_sha256": "be3c6e2c39db55a8a7db31a9a76d73987fb5bf54784e84afba0d7fd99e4a78c9",
+        "normal_sha256": "96e0d7eabd3df1ce392226967b779ad41b6cd39002a5a6e64876ef8610cf7998",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.0,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      },
+      {
+        "part_id": "eye-1",
+        "corners": 1584,
+        "protected_corners": 1584,
+        "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+        "rest_corners_sha256": "43d5bcf0014debd236a8bf5951c02fa00d6b76f892909bb821bd6ed0a6249812",
+        "position_sha256": "0363226c1ca404a93886223d3df4fe1a5616c326d8904e12d25c20c9471b4de0",
+        "normal_sha256": "729d51ef2e0853a2a9525950f6f0a9168179efd0ce28c5d87e6fa0df83f4974b",
+        "map_sha256": {},
+        "material_id": "eye-neutral",
+        "body_only_max_displacement_m": 0.0,
+        "face_only_max_displacement_m": 0.0,
+        "protected_position_error_m": 0.0,
+        "protected_normal_error": 0.0
+      }
+    ],
+    "checks": {
+      "anatomy_protected_positions_exact": true,
+      "anatomy_protected_normals_exact": true,
+      "collar_protected_positions_exact": true,
+      "collar_protected_normals_exact": true,
+      "eye-0_protected_positions_exact": true,
+      "eye-0_protected_normals_exact": true,
+      "eye-1_protected_positions_exact": true,
+      "eye-1_protected_normals_exact": true
+    },
+    "passed": true
+  },
+  "geometry_consumer": {
+    "schema": "imaginery.independent-face-normal-consumer.v051",
+    "passed": true,
+    "artifact": {
+      "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_b/candidates/portable-animated-d7165b439242.glb",
+      "sha256": "49b632545ef2fdeb2371d7ae94a26077973f0dee8ae665d968db234e83a540b3",
+      "bytes": 770012
+    },
+    "limits": {
+      "position_m": 1e-06,
+      "normal_component": 2e-06
+    },
+    "checks": {
+      "endpoint_samples": true,
+      "off_key_samples": true,
+      "exact_part_ownership": true,
+      "protected_morph_deltas_exact": true,
+      "all_sampled_corners": true
+    },
+    "samples": [
+      {
+        "time_seconds": 0.0,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 26688,
+            "position_max_m": 1.7824218383930016e-08,
+            "normal_component_max": 3.998158951135089e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 1.806089570024401e-08,
+            "normal_component_max": 3.784302462907868e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 9.65770835882829e-09,
+            "normal_component_max": 3.992052988177619e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 9.644352501871086e-09,
+            "normal_component_max": 3.992052982626504e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 0.17,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 26688,
+            "position_max_m": 2.276461611108071e-08,
+            "normal_component_max": 7.589489603443411e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.2097670786081288e-08,
+            "normal_component_max": 3.484615446192052e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 9.205280512035995e-09,
+            "normal_component_max": 4.833365796486078e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 9.644570079135377e-09,
+            "normal_component_max": 6.117525119808676e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 0.43,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 26688,
+            "position_max_m": 2.2764709676882695e-08,
+            "normal_component_max": 6.948328690192795e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.3297738133071226e-08,
+            "normal_component_max": 2.99318674533422e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 8.165904278652862e-09,
+            "normal_component_max": 4.6641284723314413e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 8.89971231133015e-09,
+            "normal_component_max": 4.850233337183596e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 0.6,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 26688,
+            "position_max_m": 2.3961897627486e-08,
+            "normal_component_max": 5.7843698941795196e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.1647080180134766e-08,
+            "normal_component_max": 3.72111749191717e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 6.944065010413052e-09,
+            "normal_component_max": 5.150524695629599e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 8.217232717089966e-09,
+            "normal_component_max": 4.7554401250149425e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 0.79,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 26688,
+            "position_max_m": 2.395059345499004e-08,
+            "normal_component_max": 6.988831646737026e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.258064513711796e-08,
+            "normal_component_max": 3.2871960375935316e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 6.431705015433608e-09,
+            "normal_component_max": 4.471403258765605e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 6.470876314427483e-09,
+            "normal_component_max": 5.738062336391181e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 1.2,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 26688,
+            "position_max_m": 2.3218318019502046e-08,
+            "normal_component_max": 6.73822598828977e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.1869249773837448e-08,
+            "normal_component_max": 2.979278945769437e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 7.415251809502539e-09,
+            "normal_component_max": 3.581872853875012e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 6.757822370172493e-09,
+            "normal_component_max": 3.6954554638590764e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 1.47,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 26688,
+            "position_max_m": 2.2546399033791318e-08,
+            "normal_component_max": 6.400658025818018e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.17697122560175e-08,
+            "normal_component_max": 3.888342958724422e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 6.353790080964356e-09,
+            "normal_component_max": 3.9971953524897685e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 5.945504778433847e-09,
+            "normal_component_max": 3.708585982753476e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 1.8,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 26688,
+            "position_max_m": 1.7824218383930016e-08,
+            "normal_component_max": 3.998158951135089e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 1.806089570024401e-08,
+            "normal_component_max": 3.784302462907868e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 9.65770835882829e-09,
+            "normal_component_max": 3.992052988177619e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 9.644352501871086e-09,
+            "normal_component_max": 3.992052982626504e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "visual_acceptance_claimed": false,
+    "material_appearance_claimed": false,
+    "scope": "Actual native PLY corners versus independently decoded GLB morph/skin at declared times",
+    "actor_id": "face-actor",
+    "entity_id": "anatomical-specimen"
+  },
+  "material_consumer": {
+    "schema": "imaginery.independent-face-material-consumer.v051",
+    "passed": true,
+    "artifact": {
+      "path": "/workspace/scratch/fd1dccedd6db/face_normal_native/attempt_b/candidates/portable-animated-d7165b439242.glb",
+      "sha256": "49b632545ef2fdeb2371d7ae94a26077973f0dee8ae665d968db234e83a540b3",
+      "bytes": 770012
+    },
+    "checks": {
+      "exact_visible_part_ownership": true,
+      "assignment:('anatomical-specimen', 'anatomy')": true,
+      "assignment:('anatomical-specimen', 'collar')": true,
+      "assignment:('anatomical-specimen', 'eye-0')": true,
+      "assignment:('anatomical-specimen', 'eye-1')": true,
+      "assignment:('support', None)": true,
+      "opaque_base_factor": true,
+      "base_color_native_dimensions": true,
+      "base_color_native_equation": true,
+      "base_color_native_outside_strokes": true,
+      "base_color_native_sampling": true,
+      "base_color_native_transform": true,
+      "base_color_native_factor": true,
+      "base_color_glb_dimensions": true,
+      "base_color_glb_equation_and_factor": true,
+      "base_color_glb_coordinate_set": true,
+      "base_color_glb_sampler": true,
+      "base_color_glb_transform_extension_declared": true,
+      "base_color_glb_transform": true,
+      "roughness_native_dimensions": true,
+      "roughness_native_equation": true,
+      "roughness_native_outside_strokes": true,
+      "roughness_native_sampling": true,
+      "roughness_native_transform": true,
+      "roughness_native_factor": true,
+      "roughness_glb_dimensions": true,
+      "roughness_glb_equation_and_factor": true,
+      "roughness_glb_coordinate_set": true,
+      "roughness_glb_sampler": true,
+      "roughness_glb_transform_extension_declared": true,
+      "roughness_glb_transform": true,
+      "normal_native_bytes": true,
+      "normal_native_transform": true,
+      "normal_native_sampling": true,
+      "normal_glb_dimensions_and_texels": true,
+      "normal_glb_coordinate_set": true,
+      "normal_glb_sampler": true,
+      "normal_glb_transform_extension_declared": true,
+      "normal_glb_transform": true,
+      "normal_glb_strength": true,
+      "packed_scalar_metallic": true
+    },
+    "assignments": [
+      {
+        "entity_id": "anatomical-specimen",
+        "part_id": "anatomy",
+        "painted": true,
+        "source_material_id": "skin-grid",
+        "compiled_material_id": "skin-grid-paint-f08ab475ad1a746b1ab8",
+        "glb_material_id": "skin-grid-paint-f8e41e4a3585167f84ea",
+        "passed": true
+      },
+      {
+        "entity_id": "anatomical-specimen",
+        "part_id": "collar",
+        "painted": false,
+        "source_material_id": "collar-blue",
+        "compiled_material_id": "collar-blue",
+        "glb_material_id": "collar-blue",
+        "passed": true
+      },
+      {
+        "entity_id": "anatomical-specimen",
+        "part_id": "eye-0",
+        "painted": false,
+        "source_material_id": "eye-neutral",
+        "compiled_material_id": "eye-neutral",
+        "glb_material_id": "eye-neutral",
+        "passed": true
+      },
+      {
+        "entity_id": "anatomical-specimen",
+        "part_id": "eye-1",
+        "painted": false,
+        "source_material_id": "eye-neutral",
+        "compiled_material_id": "eye-neutral",
+        "glb_material_id": "eye-neutral",
+        "passed": true
+      },
+      {
+        "entity_id": "support",
+        "part_id": null,
+        "painted": false,
+        "source_material_id": "collar-blue",
+        "compiled_material_id": "collar-blue",
+        "glb_material_id": "collar-blue",
+        "passed": true
+      }
+    ],
+    "channels": {
+      "base_color": {
+        "native_maximum_linear_error": 0.003123597603381878,
+        "glb_maximum_linear_error": 0.003123597603381878,
+        "dimensions": [
+          512,
+          512
+        ],
+        "affected_texels": 421,
+        "embedded_image_sha256": "b39140d189b63b0a988427e253d63ad581e16f06b999df7f8288a8de6c5b1854",
+        "transform": {
+          "scale": [
+            1.454880820384435,
+            3.3122453711370925
+          ],
+          "offset": [
+            -0.007317464255879236,
+            -0.0
+          ],
+          "rotation": 0.0
+        },
+        "sampling": {
+          "coordinate_set": 0,
+          "wrap_s": 33071,
+          "wrap_t": 33071,
+          "mag_filter": 9729,
+          "min_filter": 9987
+        },
+        "glb_factor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "roughness": {
+        "native_maximum_linear_error": 0.0019550155913885536,
+        "glb_maximum_linear_error": 0.0019550155913885536,
+        "dimensions": [
+          512,
+          512
+        ],
+        "affected_texels": 421,
+        "embedded_image_sha256": "b27afcba103244bfc5406092c91e5a222d80d296177002baf0e16a73aee885a7",
+        "transform": {
+          "scale": [
+            1.454880820384435,
+            3.3122453711370925
+          ],
+          "offset": [
+            -0.007317464255879236,
+            -0.0
+          ],
+          "rotation": 0.0
+        },
+        "sampling": {
+          "coordinate_set": 0,
+          "wrap_s": 33071,
+          "wrap_t": 33071,
+          "mag_filter": 9729,
+          "min_filter": 9987
+        },
+        "glb_factor": 1.0
+      },
+      "normal": {
+        "dimensions": [
+          512,
+          512
+        ],
+        "embedded_image_sha256": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+        "transform": {
+          "scale": [
+            1.454880820384435,
+            3.3122453711370925
+          ],
+          "offset": [
+            -0.007317464255879236,
+            -0.0
+          ],
+          "rotation": 0.0
+        },
+        "sampling": {
+          "coordinate_set": 0,
+          "wrap_s": 33071,
+          "wrap_t": 33071,
+          "mag_filter": 9729,
+          "min_filter": 9987
+        }
+      }
+    },
+    "failures": [],
+    "visual_acceptance_claimed": false,
+    "scope": "All visible source part assignments; one painted part original-map stroke equation, actual native and GLB channels/sampling; no cross-renderer appearance equivalence",
+    "helper": {
+      "path": "/workspace/scratch/fd1dccedd6db/face_normal_work/tools/qualify_surface_paint_v051.py",
+      "sha256": "63d88a8a7fff24886eb1f920a3a4b5dedbeff75a36bb457094a0f640522bc6a0"
+    },
+    "limits": {
+      "compiled_channel_maximum_error": 0.0045,
+      "glb_linear_base_maximum_error": 0.009,
+      "glb_linear_roughness_maximum_error": 0.0045
+    },
+    "painted_part": {
+      "entity_id": "anatomical-specimen",
+      "part_id": "anatomy",
+      "stroke_ids": [
+        "right-cheek-copper"
+      ]
+    }
+  }
+}
