@@ -120,6 +120,13 @@ def _read(actor, root):
         raise ValueError('Facial composition has invalid clock, dimensions or protected displacement')
     if binding.get('loop') and not np.allclose(weights[0], weights[-1], rtol=0, atol=.0000001):
         raise ValueError('Looping composed facial clips require matching endpoint weights')
+    if actor.get('oral_region'):
+        from .oral_region import validate_oral_binding, validate_control
+        validate_oral_binding(actor, root)
+        if binding.get('oral_control'):
+            validate_control(actor, root, binding['oral_control'], arrays)
+    elif binding.get('oral_control'):
+        raise ValueError('Facial oral control lost its retained oral owner')
     if binding.get('body_motion_id'):
         from .actors import sample_motion, forward_kinematics
         motion = actor.get('motions', {}).get(binding['body_motion_id'])
@@ -202,6 +209,11 @@ def compose_actor_rest(actor, snapshot, project_dir):
         if motion_id not in actor['motions']: raise ValueError('Composed body motion no longer exists')
         receipt['body_motion_id'] = motion_id
         receipt['body_sample'] = sample_motion(actor['motions'][motion_id], actor['rig'], local, loop=binding.get('loop', False))
+    if binding.get('oral_control'):
+        from .oral_region import apply_control
+        receipt['body_sample'], angle = apply_control(actor, binding['oral_control'], weights, receipt.get('body_sample'))
+        receipt['oral_control'] = {**copy.deepcopy(binding['oral_control']), 'angle_deg': angle,
+            'interpolation': 'linear fixed-axis angle; native joint rotation, exported as glTF SLERP'}
     return rest, receipt
 
 
@@ -232,6 +244,8 @@ def _attach(source, root, record, args):
                'rest_mesh_identity': mesh_identity(actor['rest_mesh']['vertices'], actor['rest_mesh']['faces']),
                'rig_identity': actor['rig']['identity'], 'start_seconds': start,
                'loop': bool(args.get('loop', record.get('loop', False))), 'body_motion_id': body_motion}
+    if record.get('oral_control'):
+        binding['oral_control'] = copy.deepcopy(record['oral_control'])
     actor['facial_composition'] = binding
     # Validate the existing rest/rig/clock contract before attaching the new
     # explicitly requested normal representation to this unpublished proposal.
@@ -292,6 +306,11 @@ def author_actor_face_clip(source, rig, times, basis, weights, names, root, rece
               'duration_seconds': float(times[-1] - times[0]), 'morph_targets': len(basis), 'keyframes': len(times),
               'producer': copy.deepcopy(receipt), 'rest_identity_preserved': True,
               'protected_vertices': int((~rig['active']).sum()), 'inferred_anchors': rig['inferred_anchors']}
+    if rig.get('oral_region'):
+        from .oral_region import control_binding
+        control = control_binding(actor, root, names, basis)
+        if control is not None:
+            record['oral_control'] = control
     proposal, record = _attach(source, root, record, {**args, 'actor_id': actor_id})
     record['evaluation'] = evaluate_composed_performance(proposal, root, {'performance_id': record['id']})
     if record['evaluation']['status'] != 'PASS':
@@ -388,8 +407,10 @@ def export_actor_face_binding(builder, actor, mesh_node_index, conversion_matrix
     mesh.setdefault('extras', {})['targetNames'] = ['face_' + str(i) for i in range(len(basis))]
     times = arrays['times'] + binding['start_seconds']; weights = arrays['weights']
     if times[0] > 0:
-        # A pose is held up to the onset, including when the first facial key is
-        # nonzero. Adjacent representable float32 keys preserve this boundary.
+        # The existing non-oral path represents an onset by adjacent Float32
+        # keys; an arbitrary Float64 discontinuity cannot be exact inside that
+        # tiny interval. Oral controls require zero initial weights for delayed
+        # starts, so their native and GLB onset remains continuous.
         before = float(np.nextafter(np.float32(times[0]), np.float32(-np.inf)))
         head = [0., before] if before > 0 else [0.]
         times = np.r_[head, times]; weights = np.vstack([np.zeros((len(head), weights.shape[1])), weights])
@@ -421,6 +442,9 @@ def export_actor_face_binding(builder, actor, mesh_node_index, conversion_matrix
     animation['samplers'].append({'input': builder.accessor(times, 'SCALAR', bounds=True),
                                  'output': builder.accessor(weights.reshape(-1), 'SCALAR'), 'interpolation': 'LINEAR'})
     animation['channels'].append({'sampler': sampler, 'target': {'node': mesh_node_index, 'path': 'weights'}})
+    if binding.get('oral_control'):
+        from .oral_region import export_control
+        export_control(builder, actor, animation, mesh_node_index, conversion, times, weights)
     animation.setdefault('extras', {})['imaginery_facial_composition'] = copy.deepcopy(binding)
     return {'performance_id': binding['performance_id'], 'morph_targets': len(basis), 'keyframes': len(times),
             'rest_mesh_identity': binding['rest_mesh_identity'], 'deformation_sha256': binding['deformation']['sha256'],

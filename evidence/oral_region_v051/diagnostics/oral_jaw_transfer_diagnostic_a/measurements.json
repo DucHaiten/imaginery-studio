@@ -1,0 +1,1933 @@
+{
+  "schema": "imaginery.read-only-jaw-transfer-diagnostic.v051",
+  "scope": "Retained failed native A geometry; independent source FK and linear blend reconstruction against saved PLY. Proposed transfer is numeric only, never rendered or committed.",
+  "native_failure": {
+    "passed": false,
+    "phase": "first_native_render",
+    "implementation_hash": "e0c8a1452fed4a6794f352c32ee6fe5db5bfc8d85f8c9689df8cac19f37f8589",
+    "reason": "MakeHuman source texture descriptor incorrectly includes provenance bytes; renderer rejects unsupported texture field",
+    "native_pngs": 0,
+    "source_or_measurements_unchanged": true,
+    "source_archive": "qualification-code/basis.json"
+  },
+  "visual_acceptance": null,
+  "current_policy": "Only retained head-parent weight h is split: jaw h*f; head h*(1-f); all other prior influences unchanged.",
+  "diagnostic_policy": "For old vertices with source jaw fraction f>0, all prior influences are multiplied by (1-f) and jaw receives f. All old f=0 rows and all appended oral part rows remain byte-for-byte identical.",
+  "comparison": "Each jaw-only pair uses the same source body pose and identical facial morph offsets; neutral rebase is alternative jaw-zero minus current jaw-zero at that body pose. All-facial motion additionally includes the current authored soft viseme morph.",
+  "warning_scope": "Centroid separation and point movement do not establish visible aperture, collision absence, or visual acceptance. A contains no native images.",
+  "current_weight_reconstruction_max_error": 5.551115123125783e-17,
+  "lower_rim_summary": {
+    "count": 13,
+    "retained_head_parent_weight": {
+      "min": 0.2835923368003963,
+      "mean": 0.2954348196579827,
+      "max": 0.31111544129602176
+    },
+    "source_jaw_fraction": {
+      "min": 0.40940942615270615,
+      "mean": 0.6661396141235645,
+      "max": 0.8770000636577606
+    },
+    "current_effective_jaw_weight": {
+      "min": 0.11610742470504243,
+      "mean": 0.1985831504468346,
+      "max": 0.27284823864161667
+    },
+    "total_transfer_jaw_weight": {
+      "min": 0.40940942615270615,
+      "mean": 0.6661396141235645,
+      "max": 0.8770000636577606
+    },
+    "current_fraction_of_total_transfer_jaw_only_movement": {
+      "min": 0.2835923368003963,
+      "mean": 0.2954348196579827,
+      "max": 0.31111544129602176
+    },
+    "total_transfer_multiplier": {
+      "min": 3.214240977028571,
+      "mean": 3.389591849677524,
+      "max": 3.5261883705406336
+    }
+  },
+  "lower_rim_vertices": [
+    {
+      "rest_vertex": 1448,
+      "source_vertex": 3707,
+      "retained_head_parent_weight": 0.2835973411656022,
+      "source_jaw_fraction": 0.40940942615270615,
+      "current_effective_jaw_weight": 0.11610742470504243,
+      "total_transfer_jaw_weight": 0.40940942615270615
+    },
+    {
+      "rest_vertex": 444,
+      "source_vertex": 444,
+      "retained_head_parent_weight": 0.2835923368003963,
+      "source_jaw_fraction": 0.5034965425729752,
+      "current_effective_jaw_weight": 0.14278776107919025,
+      "total_transfer_jaw_weight": 0.5034965425729752
+    },
+    {
+      "rest_vertex": 437,
+      "source_vertex": 437,
+      "retained_head_parent_weight": 0.28672827043130883,
+      "source_jaw_fraction": 0.6029999852180481,
+      "current_effective_jaw_weight": 0.17289714283167573,
+      "total_transfer_jaw_weight": 0.6029999852180481
+    },
+    {
+      "rest_vertex": 475,
+      "source_vertex": 475,
+      "retained_head_parent_weight": 0.29418438299914407,
+      "source_jaw_fraction": 0.6993007361888885,
+      "current_effective_jaw_weight": 0.2057233556065754,
+      "total_transfer_jaw_weight": 0.6993007361888885
+    },
+    {
+      "rest_vertex": 481,
+      "source_vertex": 481,
+      "retained_head_parent_weight": 0.306311378935718,
+      "source_jaw_fraction": 0.7992007434368134,
+      "current_effective_jaw_weight": 0.2448042817685813,
+      "total_transfer_jaw_weight": 0.7992007434368134
+    },
+    {
+      "rest_vertex": 487,
+      "source_vertex": 487,
+      "retained_head_parent_weight": 0.3098923326185319,
+      "source_jaw_fraction": 0.8770000636577606,
+      "current_effective_jaw_weight": 0.2717755954335044,
+      "total_transfer_jaw_weight": 0.8770000636577606
+    },
+    {
+      "rest_vertex": 493,
+      "source_vertex": 493,
+      "retained_head_parent_weight": 0.31111544129602176,
+      "source_jaw_fraction": 0.8769999891519547,
+      "current_effective_jaw_weight": 0.27284823864161667,
+      "total_transfer_jaw_weight": 0.8769999891519547
+    },
+    {
+      "rest_vertex": 2754,
+      "source_vertex": 7242,
+      "retained_head_parent_weight": 0.30993910378092604,
+      "source_jaw_fraction": 0.8770000636577606,
+      "current_effective_jaw_weight": 0.27181661374590144,
+      "total_transfer_jaw_weight": 0.8770000636577606
+    },
+    {
+      "rest_vertex": 2748,
+      "source_vertex": 7236,
+      "retained_head_parent_weight": 0.30641182708799447,
+      "source_jaw_fraction": 0.7992007434368134,
+      "current_effective_jaw_weight": 0.24488456000655748,
+      "total_transfer_jaw_weight": 0.7992007434368134
+    },
+    {
+      "rest_vertex": 2742,
+      "source_vertex": 7230,
+      "retained_head_parent_weight": 0.2943361273356539,
+      "source_jaw_fraction": 0.6993007361888885,
+      "current_effective_jaw_weight": 0.2058294705328092,
+      "total_transfer_jaw_weight": 0.6993007361888885
+    },
+    {
+      "rest_vertex": 2709,
+      "source_vertex": 7197,
+      "retained_head_parent_weight": 0.2869239682146837,
+      "source_jaw_fraction": 0.6029999852180481,
+      "current_effective_jaw_weight": 0.17301514859215797,
+      "total_transfer_jaw_weight": 0.6029999852180481
+    },
+    {
+      "rest_vertex": 2716,
+      "source_vertex": 7204,
+      "retained_head_parent_weight": 0.2838042666196322,
+      "source_jaw_fraction": 0.5034965425729752,
+      "current_effective_jaw_weight": 0.14289446701044364,
+      "total_transfer_jaw_weight": 0.5034965425729752
+    },
+    {
+      "rest_vertex": 3648,
+      "source_vertex": 10375,
+      "retained_head_parent_weight": 0.28381587826816185,
+      "source_jaw_fraction": 0.40940942615270615,
+      "current_effective_jaw_weight": 0.11619689585479445,
+      "total_transfer_jaw_weight": 0.40940942615270615
+    }
+  ],
+  "centre_lower_493": {
+    "rest_vertex": 493,
+    "retained_head_parent_weight": 0.31111544129602176,
+    "source_jaw_fraction": 0.8769999891519547,
+    "current_effective_jaw_weight": 0.27284823864161667
+  },
+  "support_counts": {
+    "old_vertices": 5280,
+    "source_jaw_positive_vertices": 869,
+    "source_jaw_zero_vertices": 4411,
+    "upper_rim": 23,
+    "lower_rim": 13,
+    "rigid_lower_dental_vertices_with_uv_copies": 1274
+  },
+  "source_identity_checks": {
+    "read_inputs_unchanged": true,
+    "input_count": 90
+  },
+  "samples": [
+    {
+      "time_seconds": 0.0,
+      "jaw_angle_deg": 0.0,
+      "facial_weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_reconstruction_vs_actual_ply_max_component_error_m": 1.1102230246251565e-16,
+      "float32_current_reconstruction_vs_actual_ply_max_component_error_m": 0.0,
+      "lower_rim": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 4.336808689942018e-15,
+            "mean": 1.0613814431054817e-14,
+            "max": 1.7690777709386486e-14
+          },
+          "centroid_vector_mm": [
+            5.421010862427522e-16,
+            8.673617379884035e-15,
+            -3.2025664171879516e-15
+          ],
+          "centroid_distance_mm": 9.261854225630636e-15
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        }
+      },
+      "centre_lower_493": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 1.3878211317825933e-14,
+            "mean": 1.3878211317825933e-14,
+            "max": 1.3878211317825933e-14
+          },
+          "centroid_vector_mm": [
+            1.0842021724855044e-16,
+            1.3877787807814457e-14,
+            0.0
+          ],
+          "centroid_distance_mm": 1.3878211317825933e-14
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        }
+      },
+      "lower_teeth": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "current_vs_proposed_positions_exact": true
+      },
+      "rim_centroid_separation_mm": {
+        "actual_native": 3.223997005155951,
+        "current_closed_no_facial_morph": 3.2239970051559594,
+        "current_same_morph_jaw_zero": 3.2239970051559594,
+        "total_transfer_open": 3.2239970051559714,
+        "total_transfer_closed_no_facial_morph": 3.2239970051559714,
+        "total_transfer_same_morph_jaw_zero": 3.2239970051559714
+      },
+      "centre_rim_474_to_493_distance_mm": {
+        "current_open": 1.4981642494449883,
+        "total_transfer_open": 1.4981642494450007,
+        "current_closed": 1.4981642494449883,
+        "total_transfer_closed": 1.4981642494450007
+      },
+      "outside_source_jaw_support": {
+        "old_vertex_count": 4411,
+        "current_vs_proposed_positions_exact": true,
+        "max_component_difference_m": 0.0
+      }
+    },
+    {
+      "time_seconds": 0.30600000000000005,
+      "jaw_angle_deg": 0.0,
+      "facial_weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_reconstruction_vs_actual_ply_max_component_error_m": 7.4411841965993375e-09,
+      "float32_current_reconstruction_vs_actual_ply_max_component_error_m": 0.0,
+      "lower_rim": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 1.6255849925328218,
+            "mean": 3.2902324791368183,
+            "max": 4.3660905238497625
+          },
+          "centroid_vector_mm": [
+            -1.1304221418072462,
+            2.9314096659553637,
+            0.8990820981777339
+          ],
+          "centroid_distance_mm": 3.2679298443522766
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        }
+      },
+      "centre_lower_493": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 4.0879150318454665,
+            "mean": 4.0879150318454665,
+            "max": 4.0879150318454665
+          },
+          "centroid_vector_mm": [
+            -1.1277493191854888,
+            3.813214224723412,
+            0.9479599448456721
+          ],
+          "centroid_distance_mm": 4.0879150318454665
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        }
+      },
+      "lower_teeth": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "current_vs_proposed_positions_exact": true
+      },
+      "rim_centroid_separation_mm": {
+        "actual_native": 3.1656713807382153,
+        "current_closed_no_facial_morph": 3.165671167517588,
+        "current_same_morph_jaw_zero": 3.165671167517588,
+        "total_transfer_open": 5.873896772751513,
+        "total_transfer_closed_no_facial_morph": 5.873896772751513,
+        "total_transfer_same_morph_jaw_zero": 5.873896772751513
+      },
+      "centre_rim_474_to_493_distance_mm": {
+        "current_open": 1.4697150104982513,
+        "total_transfer_open": 5.270493899908529,
+        "current_closed": 1.4697150104982513,
+        "total_transfer_closed": 5.270493899908529
+      },
+      "outside_source_jaw_support": {
+        "old_vertex_count": 4411,
+        "current_vs_proposed_positions_exact": true,
+        "max_component_difference_m": 0.0
+      }
+    },
+    {
+      "time_seconds": 0.774,
+      "jaw_angle_deg": 0.0,
+      "facial_weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_reconstruction_vs_actual_ply_max_component_error_m": 7.4436928565457805e-09,
+      "float32_current_reconstruction_vs_actual_ply_max_component_error_m": 0.0,
+      "lower_rim": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 1.7577271300686754,
+            "mean": 3.4717476051820464,
+            "max": 4.596720804321083
+          },
+          "centroid_vector_mm": [
+            -1.1467064950481645,
+            3.1134659668296676,
+            0.9543521257300382
+          ],
+          "centroid_distance_mm": 3.452447550981432
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        }
+      },
+      "centre_lower_493": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 4.332244380679306,
+            "mean": 4.332244380679306,
+            "max": 4.332244380679306
+          },
+          "centroid_vector_mm": [
+            -1.166974759058725,
+            4.049148126709361,
+            1.0054405669224498
+          ],
+          "centroid_distance_mm": 4.332244380679306
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        }
+      },
+      "lower_teeth": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "current_vs_proposed_positions_exact": true
+      },
+      "rim_centroid_separation_mm": {
+        "actual_native": 3.1623994800178576,
+        "current_closed_no_facial_morph": 3.1623994430581335,
+        "current_same_morph_jaw_zero": 3.1623994430581335,
+        "total_transfer_open": 6.038445565715114,
+        "total_transfer_closed_no_facial_morph": 6.038445565715114,
+        "total_transfer_same_morph_jaw_zero": 6.038445565715114
+      },
+      "centre_rim_474_to_493_distance_mm": {
+        "current_open": 1.468097048193155,
+        "total_transfer_open": 5.509813198853731,
+        "current_closed": 1.468097048193155,
+        "total_transfer_closed": 5.509813198853731
+      },
+      "outside_source_jaw_support": {
+        "old_vertex_count": 4411,
+        "current_vs_proposed_positions_exact": true,
+        "max_component_difference_m": 0.0
+      }
+    },
+    {
+      "time_seconds": 0.8243083900226758,
+      "jaw_angle_deg": 9.0,
+      "facial_weights": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_reconstruction_vs_actual_ply_max_component_error_m": 7.445329602839834e-09,
+      "float32_current_reconstruction_vs_actual_ply_max_component_error_m": 0.0,
+      "lower_rim": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 1.5142623797029626,
+            "mean": 2.816561654241307,
+            "max": 4.129657077927969
+          },
+          "centroid_vector_mm": [
+            -0.056828852222321646,
+            1.2257360562840847,
+            -2.5348018063268514
+          ],
+          "centroid_distance_mm": 2.816181562946117
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 5.3394801710032205,
+            "mean": 9.427585911721966,
+            "max": 13.273713000952172
+          },
+          "centroid_vector_mm": [
+            -0.19039944720887303,
+            4.107910993637983,
+            -8.4819754708662
+          ],
+          "centroid_distance_mm": 9.42629792492923
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 1.3702525301567146,
+            "mean": 2.586138604186662,
+            "max": 3.391225655281018
+          },
+          "centroid_vector_mm": [
+            -0.7773881343937515,
+            2.3681773383441986,
+            0.6468898628758651
+          ],
+          "centroid_distance_mm": 2.5750849912254865
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 3.420675904704098,
+            "mean": 3.80953775177846,
+            "max": 4.096741297166175
+          },
+          "centroid_vector_mm": [
+            -0.06424727229304594,
+            -0.6824641589792388,
+            -2.699429555080619
+          ],
+          "centroid_distance_mm": 2.7851041206983784
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 5.7864946640400365,
+            "mean": 9.379490287308771,
+            "max": 12.734191564665712
+          },
+          "centroid_vector_mm": [
+            -0.14410933126868186,
+            2.2042114577714695,
+            -8.689132722241034
+          ],
+          "centroid_distance_mm": 8.965508525156263
+        }
+      },
+      "centre_lower_493": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 4.129657077927969,
+            "mean": 4.129657077927969,
+            "max": 4.129657077927969
+          },
+          "centroid_vector_mm": [
+            -0.08108187994685474,
+            1.7340698257601075,
+            -3.7470648712576575
+          ],
+          "centroid_distance_mm": 4.129657077927969
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 13.273713000952172,
+            "mean": 13.273713000952172,
+            "max": 13.273713000952172
+          },
+          "centroid_vector_mm": [
+            -0.26061670101969103,
+            5.573718290986933,
+            -12.043969452780676
+          ],
+          "centroid_distance_mm": 13.273713000952172
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 3.240117005288747,
+            "mean": 3.240117005288747,
+            "max": 3.240117005288747
+          },
+          "centroid_vector_mm": [
+            -0.7746812342486359,
+            3.077447282478097,
+            0.6538695717285686
+          ],
+          "centroid_distance_mm": 3.2401170052887465
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 3.995771226666683,
+            "mean": 3.995771226666683,
+            "max": 3.995771226666683
+          },
+          "centroid_vector_mm": [
+            -0.08825827938399675,
+            -0.5980451400374697,
+            -3.949777232003737
+          ],
+          "centroid_distance_mm": 3.9957712266666823
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 12.734191564665712,
+            "mean": 12.734191564665712,
+            "max": 12.734191564665712
+          },
+          "centroid_vector_mm": [
+            -0.1859585717043878,
+            3.2484512018843628,
+            -12.311483217069707
+          ],
+          "centroid_distance_mm": 12.734191564665712
+        }
+      },
+      "lower_teeth": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 5.730584282470222,
+            "mean": 10.527255265289282,
+            "max": 13.838054485191575
+          },
+          "centroid_vector_mm": [
+            -0.23398202206581165,
+            5.194147099934671,
+            -9.13499550053791
+          ],
+          "centroid_distance_mm": 10.511044404684894
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 5.730584282470222,
+            "mean": 10.527255265289282,
+            "max": 13.838054485191575
+          },
+          "centroid_vector_mm": [
+            -0.23398202206581165,
+            5.194147099934671,
+            -9.13499550053791
+          ],
+          "centroid_distance_mm": 10.511044404684894
+        },
+        "current_vs_proposed_positions_exact": true
+      },
+      "rim_centroid_separation_mm": {
+        "actual_native": 5.4643025998646495,
+        "current_closed_no_facial_morph": 3.1781240487820597,
+        "current_same_morph_jaw_zero": 3.489688274002652,
+        "total_transfer_open": 12.31035111611904,
+        "total_transfer_closed_no_facial_morph": 5.3231738882242965,
+        "total_transfer_same_morph_jaw_zero": 5.642655996235448
+      },
+      "centre_rim_474_to_493_distance_mm": {
+        "current_open": 5.506720057193707,
+        "total_transfer_open": 15.836527978091688,
+        "current_closed": 1.475693428068354,
+        "total_transfer_closed": 4.4803696208666395
+      },
+      "outside_source_jaw_support": {
+        "old_vertex_count": 4411,
+        "current_vs_proposed_positions_exact": true,
+        "max_component_difference_m": 0.0
+      }
+    },
+    {
+      "time_seconds": 1.2379718820861676,
+      "jaw_angle_deg": 11.339999999999819,
+      "facial_weights": [
+        0.6299999999999899,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_reconstruction_vs_actual_ply_max_component_error_m": 7.445543653838982e-09,
+      "float32_current_reconstruction_vs_actual_ply_max_component_error_m": 0.0,
+      "lower_rim": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 1.8729257874782317,
+            "mean": 3.4707325483897713,
+            "max": 5.077555427323593
+          },
+          "centroid_vector_mm": [
+            0.08388996119531687,
+            1.114213874985315,
+            -3.285465281773265
+          ],
+          "centroid_distance_mm": 3.470272640951518
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 6.604172591253484,
+            "mean": 11.618083320248415,
+            "max": 16.320486717637284
+          },
+          "centroid_vector_mm": [
+            0.2813580319523065,
+            3.736344675152446,
+            -10.99564554325123
+          ],
+          "centroid_distance_mm": 11.616525073639911
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 1.6609605034604438,
+            "mean": 3.5933817932499945,
+            "max": 4.824463338700366
+          },
+          "centroid_vector_mm": [
+            1.2684517057428544,
+            -3.2582171102635638,
+            -0.6143718594478662
+          ],
+          "centroid_distance_mm": 3.5499860913949557
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 1.8729257874782317,
+            "mean": 3.4707325483897713,
+            "max": 5.077555427323593
+          },
+          "centroid_vector_mm": [
+            0.08388996119531687,
+            1.114213874985315,
+            -3.285465281773265
+          ],
+          "centroid_distance_mm": 3.470272640951518
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 6.604172591253484,
+            "mean": 11.618083320248415,
+            "max": 16.320486717637284
+          },
+          "centroid_vector_mm": [
+            0.2813580319523065,
+            3.736344675152446,
+            -10.99564554325123
+          ],
+          "centroid_distance_mm": 11.616525073639911
+        }
+      },
+      "centre_lower_493": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 5.077555427323593,
+            "mean": 5.077555427323593,
+            "max": 5.077555427323593
+          },
+          "centroid_vector_mm": [
+            0.11609189518509491,
+            1.5493942274863985,
+            -4.833991034047067
+          ],
+          "centroid_distance_mm": 5.077555427323593
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 16.320486717637284,
+            "mean": 16.320486717637284,
+            "max": 16.320486717637284
+          },
+          "centroid_vector_mm": [
+            0.37314732660483596,
+            4.98012641555831,
+            -15.537612064222772
+          ],
+          "centroid_distance_mm": 16.320486717637284
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 4.3931277763221335,
+            "mean": 4.3931277763221335,
+            "max": 4.3931277763221335
+          },
+          "centroid_vector_mm": [
+            1.1613101097771255,
+            -4.199325931599464,
+            -0.5626652719146474
+          ],
+          "centroid_distance_mm": 4.3931277763221335
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 5.077555427323593,
+            "mean": 5.077555427323593,
+            "max": 5.077555427323593
+          },
+          "centroid_vector_mm": [
+            0.11609189518509491,
+            1.5493942274863985,
+            -4.833991034047067
+          ],
+          "centroid_distance_mm": 5.077555427323593
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 16.320486717637284,
+            "mean": 16.320486717637284,
+            "max": 16.320486717637284
+          },
+          "centroid_vector_mm": [
+            0.37314732660483596,
+            4.98012641555831,
+            -15.537612064222772
+          ],
+          "centroid_distance_mm": 16.320486717637284
+        }
+      },
+      "lower_teeth": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 7.216173251377999,
+            "mean": 13.256326774250454,
+            "max": 17.42541313502965
+          },
+          "centroid_vector_mm": [
+            0.3819372540505563,
+            5.002305263540821,
+            -12.248284384425768
+          ],
+          "centroid_distance_mm": 13.235913431926335
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 7.216173251377999,
+            "mean": 13.256326774250454,
+            "max": 17.42541313502965
+          },
+          "centroid_vector_mm": [
+            0.3819372540505563,
+            5.002305263540821,
+            -12.248284384425768
+          ],
+          "centroid_distance_mm": 13.235913431926335
+        },
+        "current_vs_proposed_positions_exact": true
+      },
+      "rim_centroid_separation_mm": {
+        "actual_native": 6.152432308809861,
+        "current_closed_no_facial_morph": 3.278366795096584,
+        "current_same_morph_jaw_zero": 3.482008623054207,
+        "total_transfer_open": 12.767211380773393,
+        "total_transfer_closed_no_facial_morph": 1.8201671018571965,
+        "total_transfer_same_morph_jaw_zero": 2.2950182417723433
+      },
+      "centre_rim_474_to_493_distance_mm": {
+        "current_open": 6.871637396043794,
+        "total_transfer_open": 17.69102088135351,
+        "current_closed": 1.5256087203519246,
+        "total_transfer_closed": 3.3415250607461933
+      },
+      "outside_source_jaw_support": {
+        "old_vertex_count": 4411,
+        "current_vs_proposed_positions_exact": true,
+        "max_component_difference_m": 0.0
+      }
+    },
+    {
+      "time_seconds": 1.242267573696145,
+      "jaw_angle_deg": 18.0,
+      "facial_weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_reconstruction_vs_actual_ply_max_component_error_m": 7.436274013228328e-09,
+      "float32_current_reconstruction_vs_actual_ply_max_component_error_m": 0.0,
+      "lower_rim": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 2.965525515068024,
+            "mean": 5.495437137466694,
+            "max": 8.03962456738571
+          },
+          "centroid_vector_mm": [
+            0.15619811093232516,
+            2.0661266017271886,
+            -5.089061731547654
+          ],
+          "centroid_distance_mm": 5.494708936033497
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 10.45681705928389,
+            "mean": 18.395668826137786,
+            "max": 25.84129072441672
+          },
+          "centroid_vector_mm": [
+            0.5236976661962641,
+            6.926427659730413,
+            -17.031153924106277
+          ],
+          "centroid_distance_mm": 18.393201552684044
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 1.6482863871885371,
+            "mean": 3.5659621534920847,
+            "max": 4.787649814732246
+          },
+          "centroid_vector_mm": [
+            1.2592155518480876,
+            -3.232893583069352,
+            -0.6112141036726826
+          ],
+          "centroid_distance_mm": 3.522897586645896
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 2.965525515068024,
+            "mean": 5.495437137466694,
+            "max": 8.03962456738571
+          },
+          "centroid_vector_mm": [
+            0.15619811093232516,
+            2.0661266017271886,
+            -5.089061731547654
+          ],
+          "centroid_distance_mm": 5.494708936033497
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 10.45681705928389,
+            "mean": 18.395668826137786,
+            "max": 25.84129072441672
+          },
+          "centroid_vector_mm": [
+            0.5236976661962641,
+            6.926427659730413,
+            -17.031153924106277
+          ],
+          "centroid_distance_mm": 18.393201552684044
+        }
+      },
+      "centre_lower_493": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 8.03962456738571,
+            "mean": 8.03962456738571,
+            "max": 8.03962456738571
+          },
+          "centroid_vector_mm": [
+            0.21829071910406742,
+            2.897719198262098,
+            -7.496074692429911
+          ],
+          "centroid_distance_mm": 8.03962456738571
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 25.84129072441672,
+            "mean": 25.84129072441672,
+            "max": 25.84129072441672
+          },
+          "centroid_vector_mm": [
+            0.7016389742493314,
+            9.313967786976415,
+            -24.09419044327503
+          ],
+          "centroid_distance_mm": 25.84129072441672
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 4.359605599173167,
+            "mean": 4.359605599173167,
+            "max": 4.359605599173167
+          },
+          "centroid_vector_mm": [
+            1.1530151634567363,
+            -4.16685991728281,
+            -0.5603529628035869
+          ],
+          "centroid_distance_mm": 4.359605599173167
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 8.03962456738571,
+            "mean": 8.03962456738571,
+            "max": 8.03962456738571
+          },
+          "centroid_vector_mm": [
+            0.21829071910406742,
+            2.897719198262098,
+            -7.496074692429911
+          ],
+          "centroid_distance_mm": 8.03962456738571
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 25.84129072441672,
+            "mean": 25.84129072441672,
+            "max": 25.84129072441672
+          },
+          "centroid_vector_mm": [
+            0.7016389742493314,
+            9.313967786976415,
+            -24.09419044327503
+          ],
+          "centroid_distance_mm": 25.84129072441672
+        }
+      },
+      "lower_teeth": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 11.425837607226368,
+            "mean": 20.989606501200463,
+            "max": 27.590792762861927
+          },
+          "centroid_vector_mm": [
+            0.691015807123095,
+            9.043766373509872,
+            -18.892870877517836
+          ],
+          "centroid_distance_mm": 20.957284725337953
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 11.425837607226368,
+            "mean": 20.989606501200463,
+            "max": 27.590792762861927
+          },
+          "centroid_vector_mm": [
+            0.691015807123095,
+            9.043766373509872,
+            -18.892870877517836
+          ],
+          "centroid_distance_mm": 20.957284725337953
+        },
+        "current_vs_proposed_positions_exact": true
+      },
+      "rim_centroid_separation_mm": {
+        "actual_native": 8.25225204522658,
+        "current_closed_no_facial_morph": 3.2779911488361386,
+        "current_same_morph_jaw_zero": 3.6370372348469377,
+        "total_transfer_open": 19.299615590585997,
+        "total_transfer_closed_no_facial_morph": 1.8145268359283488,
+        "total_transfer_same_morph_jaw_zero": 2.5855904939764516
+      },
+      "centre_rim_474_to_493_distance_mm": {
+        "current_open": 10.210985505046818,
+        "total_transfer_open": 27.28979734816741,
+        "current_closed": 1.5254142593912603,
+        "total_transfer_closed": 3.309839773251169
+      },
+      "outside_source_jaw_support": {
+        "old_vertex_count": 4411,
+        "current_vs_proposed_positions_exact": true,
+        "max_component_difference_m": 0.0
+      }
+    },
+    {
+      "time_seconds": 1.3583673469387756,
+      "jaw_angle_deg": 0.0,
+      "facial_weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_reconstruction_vs_actual_ply_max_component_error_m": 7.4496611934815604e-09,
+      "float32_current_reconstruction_vs_actual_ply_max_component_error_m": 0.0,
+      "lower_rim": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 1.3055724556922115,
+            "mean": 2.8245224870061447,
+            "max": 3.792195199934853
+          },
+          "centroid_vector_mm": [
+            1.0069112620137493,
+            -2.5505913618386256,
+            -0.5167323667985296
+          ],
+          "centroid_distance_mm": 2.7904119630536894
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        }
+      },
+      "centre_lower_493": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 3.4531505157125193,
+            "mean": 3.4531505157125193,
+            "max": 3.4531505157125193
+          },
+          "centroid_vector_mm": [
+            0.9254418226690865,
+            -3.2911253200244674,
+            -0.48610703030752683
+          ],
+          "centroid_distance_mm": 3.4531505157125193
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        }
+      },
+      "lower_teeth": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "current_vs_proposed_positions_exact": true
+      },
+      "rim_centroid_separation_mm": {
+        "actual_native": 3.2676026031698773,
+        "current_closed_no_facial_morph": 3.267602557899389,
+        "current_same_morph_jaw_zero": 3.267602557899389,
+        "total_transfer_open": 1.781623447805289,
+        "total_transfer_closed_no_facial_morph": 1.781623447805289,
+        "total_transfer_same_morph_jaw_zero": 1.781623447805289
+      },
+      "centre_rim_474_to_493_distance_mm": {
+        "current_open": 1.520067422469142,
+        "total_transfer_open": 2.4675784349930168,
+        "current_closed": 1.520067422469142,
+        "total_transfer_closed": 2.4675784349930168
+      },
+      "outside_source_jaw_support": {
+        "old_vertex_count": 4411,
+        "current_vs_proposed_positions_exact": true,
+        "max_component_difference_m": 0.0
+      }
+    },
+    {
+      "time_seconds": 1.4220000000000002,
+      "jaw_angle_deg": 0.0,
+      "facial_weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_reconstruction_vs_actual_ply_max_component_error_m": 7.441905341964983e-09,
+      "float32_current_reconstruction_vs_actual_ply_max_component_error_m": 0.0,
+      "lower_rim": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 1.117612869299389,
+            "mean": 2.4178839461115165,
+            "max": 3.246243546165713
+          },
+          "centroid_vector_mm": [
+            0.8664363177194255,
+            -2.1784792377206093,
+            -0.45752443887544214
+          ],
+          "centroid_distance_mm": 2.388684218144218
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        }
+      },
+      "centre_lower_493": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 2.9560101694562366,
+            "mean": 2.9560101694562366,
+            "max": 2.9560101694562366
+          },
+          "centroid_vector_mm": [
+            0.7979410241703653,
+            -2.8127077203349873,
+            -0.435845756939994
+          ],
+          "centroid_distance_mm": 2.9560101694562366
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        }
+      },
+      "lower_teeth": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "current_vs_proposed_positions_exact": true
+      },
+      "rim_centroid_separation_mm": {
+        "actual_native": 3.2617165463484548,
+        "current_closed_no_facial_morph": 3.261716653387452,
+        "current_same_morph_jaw_zero": 3.261716653387452,
+        "total_transfer_open": 1.8616829473279788,
+        "total_transfer_closed_no_facial_morph": 1.8616829473279788,
+        "total_transfer_same_morph_jaw_zero": 1.8616829473279788
+      },
+      "centre_rim_474_to_493_distance_mm": {
+        "current_open": 1.517062941124887,
+        "total_transfer_open": 2.0252894814445725,
+        "current_closed": 1.517062941124887,
+        "total_transfer_closed": 2.0252894814445725
+      },
+      "outside_source_jaw_support": {
+        "old_vertex_count": 4411,
+        "current_vs_proposed_positions_exact": true,
+        "max_component_difference_m": 0.0
+      }
+    },
+    {
+      "time_seconds": 1.8,
+      "jaw_angle_deg": 0.0,
+      "facial_weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_reconstruction_vs_actual_ply_max_component_error_m": 1.1102230246251565e-16,
+      "float32_current_reconstruction_vs_actual_ply_max_component_error_m": 0.0,
+      "lower_rim": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 4.336808689942018e-15,
+            "mean": 1.0613814431054817e-14,
+            "max": 1.7690777709386486e-14
+          },
+          "centroid_vector_mm": [
+            5.421010862427522e-16,
+            8.673617379884035e-15,
+            -3.2025664171879516e-15
+          ],
+          "centroid_distance_mm": 9.261854225630636e-15
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        }
+      },
+      "centre_lower_493": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_neutral_rebase": {
+          "vertex_distance_mm": {
+            "min": 1.3878211317825933e-14,
+            "mean": 1.3878211317825933e-14,
+            "max": 1.3878211317825933e-14
+          },
+          "centroid_vector_mm": [
+            1.0842021724855044e-16,
+            1.3877787807814457e-14,
+            0.0
+          ],
+          "centroid_distance_mm": 1.3878211317825933e-14
+        },
+        "current_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_all_facial_motion": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        }
+      },
+      "lower_teeth": {
+        "current_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "total_transfer_jaw_only": {
+          "vertex_distance_mm": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "centroid_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "centroid_distance_mm": 0.0
+        },
+        "current_vs_proposed_positions_exact": true
+      },
+      "rim_centroid_separation_mm": {
+        "actual_native": 3.223997005155951,
+        "current_closed_no_facial_morph": 3.2239970051559594,
+        "current_same_morph_jaw_zero": 3.2239970051559594,
+        "total_transfer_open": 3.2239970051559714,
+        "total_transfer_closed_no_facial_morph": 3.2239970051559714,
+        "total_transfer_same_morph_jaw_zero": 3.2239970051559714
+      },
+      "centre_rim_474_to_493_distance_mm": {
+        "current_open": 1.4981642494449883,
+        "total_transfer_open": 1.4981642494450007,
+        "current_closed": 1.4981642494449883,
+        "total_transfer_closed": 1.4981642494450007
+      },
+      "outside_source_jaw_support": {
+        "old_vertex_count": 4411,
+        "current_vs_proposed_positions_exact": true,
+        "max_component_difference_m": 0.0
+      }
+    }
+  ]
+}

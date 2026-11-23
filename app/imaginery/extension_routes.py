@@ -135,6 +135,7 @@ TOOLS={
  'actor.gait_from_world':'Drive articulated gait from signed accepted native root motion and moving-support readback',
  'actor.motion_from_video':'Recover a target rig motion clip from actual video pixels and source PTS',
  'face.build_rig':'Bind target facial landmarks and protected neck/clothing to a reusable deformation rig',
+ 'face.bind_oral_region':'Bind retained lip rims, actual oral components and a native jaw while preserving the actor and its surface strokes',
  'face.from_video':'Recover facial expression from decoded video and author a target-bound native morph clip',
  'face.from_audio':'Generate native viseme deformation from real sample-aligned speech phonemes',
  'face.evaluate':'Measure native facial replay and protected-region preservation at independent times',

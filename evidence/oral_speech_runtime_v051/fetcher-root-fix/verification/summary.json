@@ -1,0 +1,119 @@
+{
+  "schema": "imaginery.model-fetcher-relative-root-fix.v1",
+  "passed": false,
+  "change": "Normalize root once with Path(root).resolve() at the start of fetch; every other historical script byte is preserved.",
+  "code": {
+    "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/overlay/tools/fetch_models_v050.py",
+    "bytes": 3420,
+    "sha256": "95ef57fef5d38ce1c5468e572fb7d5b69c9144eed04136b0cde62cf6ea34bb14"
+  },
+  "test": {
+    "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/overlay/tests/test_fetch_models_root_v051.py",
+    "bytes": 3018,
+    "sha256": "453ec39fd4eddf4a09311bd8a08e63b37e44da387410d9c5e387c8d3071f17e6"
+  },
+  "historical_script": {
+    "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/historical/fetch_models_v050.py",
+    "bytes": 3390,
+    "sha256": "f8ddb1ffdcac2b5b2680f7e6214a7ed5f24642f3de3edad72a82e3a9debbcd7c"
+  },
+  "original_relative_root_failure_reproduced": true,
+  "focused_regression": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp",
+      "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verification/pytest-tmp",
+      "--junitxml",
+      "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verification/junit.xml",
+      "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/overlay/tests/test_fetch_models_root_v051.py"
+    ],
+    "cwd": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/overlay",
+    "exit_code": 1,
+    "stdout": {
+      "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verification/focused-regression.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verification/focused-regression.stderr.txt",
+      "bytes": 98,
+      "sha256": "a638fde482278dbb4e0085e3a8dffd741f866654f77984dfc6e25d536fdae37a"
+    }
+  },
+  "counts": {
+    "passed": 0,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "actual_relative_root_verification": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/overlay/tools/fetch_models_v050.py",
+      "--root",
+      "runtime/models/piper-vi-vais1000",
+      "--verify"
+    ],
+    "cwd": "/workspace/scratch/4e40bba42bb2/imaginery-studio",
+    "exit_code": 0,
+    "stdout": {
+      "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verification/fixed-relative-root-actual-voice.stdout.txt",
+      "bytes": 54,
+      "sha256": "bfed061f00f75cd326a1e8f79716340aee80c2836b87332bd53735ab62706225"
+    },
+    "stderr": {
+      "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verification/fixed-relative-root-actual-voice.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "actual_result": {
+    "status": "verified",
+    "files": 4,
+    "bytes": 63207012
+  },
+  "actual_file_identities": {
+    "status": "verified",
+    "files": [
+      {
+        "path": "vi_VN-vais1000-medium.onnx",
+        "sha256": "ec7c89e2c85f4d1edc24b6120c18aaf1bda614f06b511567eb9c7c0de15e2dab",
+        "bytes": 63201294
+      },
+      {
+        "path": "vi_VN-vais1000-medium.onnx.json",
+        "sha256": "fafb9da1354ed4b77c31af228ed41fb41cd825c14cffa105454b25e6ae751ee0",
+        "bytes": 4860
+      },
+      {
+        "path": "MODEL_CARD",
+        "sha256": "302db8a930ffc2b1c2181db26deaf8272116eca2b08b8f80da6375b0a994af7b",
+        "bytes": 361
+      },
+      {
+        "path": "README.md",
+        "sha256": "33e93643fce5180886300f9f0070eeeab8af148efb8e84361f8904def80fd9fb",
+        "bytes": 497
+      }
+    ],
+    "bytes": 63207012
+  },
+  "all_captured_inputs_unchanged": true,
+  "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+  "main_and_oral_application_hash_unchanged": true,
+  "native_d_source_identities_unchanged": true,
+  "installed_model_and_metadata_unchanged": true,
+  "download_performed": false,
+  "main_or_oral_source_edit_performed": false,
+  "harness": {
+    "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verify_fix.py",
+    "bytes": 7638,
+    "sha256": "0969ca0b5e7f768af75bba0ebaa6eaf4738903e4375ea687ff09a76f4be9855f"
+  },
+  "finished_at_utc": "2026-11-22T21:58:08.135309+00:00"
+}

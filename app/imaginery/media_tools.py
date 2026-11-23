@@ -5,11 +5,15 @@ identified neural voice. Receipts retain input hashes, clocks and parameters.
 """
 from __future__ import annotations
 import copy
+import hashlib
+import io
 import json
 import math
 import os
 from pathlib import Path
 import time
+import tempfile
+import threading
 import xml.etree.ElementTree as ET
 import numpy as np
 from .store import atomic_json,digest
@@ -206,6 +210,24 @@ def audio(store,args):
     atomic_json(receipt,result);return {**result,'manifest':str(receipt)}
 
 _VOICES={}
+_VOICE_CACHE_LOCK=threading.RLock()
+
+
+def _immutable_speech_bytes(folder, payload, suffix):
+    """Publish complete content once; concurrent equal outputs share its bytes."""
+    identity=hashlib.sha256(payload).hexdigest();path=folder/(identity+suffix)
+    temporary=None
+    try:
+        with tempfile.NamedTemporaryFile(dir=folder,prefix='.speech-',suffix='.tmp',delete=False) as stream:
+            temporary=Path(stream.name);stream.write(payload);stream.flush();os.fsync(stream.fileno())
+        try:
+            os.link(temporary,path)
+        except FileExistsError:
+            if path.is_symlink() or not path.is_file() or path.stat().st_size!=len(payload) or file_sha256(path)!=identity:
+                raise RuntimeError('Immutable speech output already has different bytes: '+str(path))
+        return path,identity
+    finally:
+        if temporary is not None:temporary.unlink(missing_ok=True)
 
 def speech(store,args):
     from .runtime_paths import private_onnxruntime
@@ -216,11 +238,21 @@ def speech(store,args):
     text=args.get('text')
     if not isinstance(text,str) or not text.strip():raise ValueError('Speech needs actual text')
     default=Path(__file__).resolve().parents[2]/'runtime/models/piper-vi-vais1000/vi_VN-vais1000-medium.onnx'
-    model=_input(store,args['model']) if args.get('model') else default
+    model=(_input(store,args['model']) if args.get('model') else default).resolve()
     if not model.is_file():raise FileNotFoundError('Voice model is not installed: '+str(model))
-    key=(str(model),file_sha256(model));started=time.perf_counter()
-    if key not in _VOICES:_VOICES[key]=PiperVoice.load(model,use_cuda=False,include_alignments=True)
-    voice=_VOICES[key];config=SynthesisConfig(length_scale=float(args.get('length_scale',1)),noise_scale=float(args.get('noise_scale',.667)),noise_w_scale=float(args.get('noise_w_scale',.8)),speaker_id=args.get('speaker_id'))
+    model_config=Path(str(model)+'.json')
+    if not model_config.is_file():raise FileNotFoundError('Voice model config is not installed: '+str(model_config))
+    key=(str(model),file_sha256(model),file_sha256(model_config));started=time.perf_counter()
+    with _VOICE_CACHE_LOCK:
+        if key not in _VOICES:
+            loaded=PiperVoice.load(model,use_cuda=False,include_alignments=True)
+            if (file_sha256(model),file_sha256(model_config))!=key[1:]:
+                raise RuntimeError('Voice model or config changed while loading')
+            _VOICES[key]=loaded
+        voice=_VOICES[key]
+    parameters={'length_scale':float(args.get('length_scale',1)),'noise_scale':float(args.get('noise_scale',.667)),
+                'noise_w_scale':float(args.get('noise_w_scale',.8)),'speaker_id':args.get('speaker_id')}
+    config=SynthesisConfig(**parameters)
     chunks=[];alignment=[];cursor=0;clock=None
     for chunk in voice.synthesize(text,config,include_alignments=True):
         if clock is not None and clock!=chunk.sample_rate:raise RuntimeError('Voice changed sample clock')
@@ -232,9 +264,18 @@ def speech(store,args):
             if offset>cursor+len(wave)+1024:raise RuntimeError('Model alignment exceeds generated sample clock')
         cursor+=len(wave)
     if not chunks:raise RuntimeError('Voice returned no actual speech')
-    pcm=np.concatenate(chunks);identity=digest({'text':text,'model':key,'args':args})[:20];folder=_root(store,'speech');path=folder/(identity+'.wav');manifest=folder/(identity+'.json')
-    sf.write(path,pcm,clock,subtype='PCM_16');result={'path':str(path),'sha256':file_sha256(path),'model_sha256':key[1],'provider':'piper_onnx','sample_rate':clock,'sample_count':len(pcm),'duration_seconds':len(pcm)/clock,'phonemes':alignment,'alignment_method':'model_monotonic_alignment' if alignment else 'unavailable_in_model','elapsed_seconds':time.perf_counter()-started,'text':text}
-    atomic_json(manifest,result);return {**result,'alignment_path':str(manifest)}
+    if (file_sha256(model),file_sha256(model_config))!=key[1:]:
+        raise RuntimeError('Voice model or config changed during synthesis')
+    pcm=np.concatenate(chunks);folder=_root(store,'speech');encoded=io.BytesIO()
+    sf.write(encoded,pcm,clock,format='WAV',subtype='PCM_16')
+    path,audio_hash=_immutable_speech_bytes(folder,encoded.getvalue(),'.wav')
+    result={'path':str(path),'sha256':audio_hash,'model_sha256':key[1],'model_config_sha256':key[2],
+            'provider':'piper_onnx','sample_rate':clock,'sample_count':len(pcm),'duration_seconds':len(pcm)/clock,
+            'phonemes':alignment,'alignment_method':'model_monotonic_alignment' if alignment else 'unavailable_in_model',
+            'elapsed_seconds':time.perf_counter()-started,'text':text,'synthesis_parameters':parameters,
+            'request_identity':digest({'text':text,'model_sha256':key[1],'model_config_sha256':key[2],'parameters':parameters})}
+    manifest,manifest_hash=_immutable_speech_bytes(folder,(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+'\n').encode(),'.json')
+    return {**result,'alignment_path':str(manifest),'alignment_sha256':manifest_hash}
 
 def align(store,args):
     import soundfile as sf
@@ -256,8 +297,9 @@ def align(store,args):
         label=next((name for name,symbols in classes.items() if any(c in symbols for c in p['phoneme'])),'neutral')
         visemes.append({**p,'viseme':label,'start_seconds':p['start_sample']/rate,'end_seconds':min(p['end_sample'],len(pcm))/rate})
     result={'audio_sha256':file_sha256(path),'sample_rate':rate,'sample_count':len(pcm),'duration_seconds':len(pcm)/rate,'energy_hop_samples':hop,'energy_window_samples':window,'speech_intervals':segments,'phonemes':phonemes,'visemes':visemes,'method':method,'viseme_semantics':'phoneme-class animation targets; not inferred facial identity'}
-    folder=_root(store,'alignment');output=folder/(digest(result)[:20]+'.json');atomic_json(output,result)
-    return {**result,'path':str(output),'sha256':file_sha256(output)}
+    folder=_root(store,'alignment')
+    output,output_hash=_immutable_speech_bytes(folder,(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+'\n').encode(),'.json')
+    return {**result,'path':str(output),'sha256':output_hash}
 
 def dispatch_media(service,name,args):
     operation=name.split('.',1)[1];producer={'vector':vector,'atlas':atlas,'particles':particles,'audio':audio,'speech':speech,'align':align}[operation]

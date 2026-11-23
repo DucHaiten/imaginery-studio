@@ -1,0 +1,122 @@
+{
+  "schema": "imaginery.oral-retention-roundtrip-summary.v051",
+  "scope": "Compact post-archive report of the actual unchanged-helper roundtrip; full original proof is retained verbatim in reconstructable parts.",
+  "passed": true,
+  "checks": {
+    "all_raw_exr_files_restored": true,
+    "every_retained_file_size_and_hash_matches": true,
+    "exact_restored_file_set": true,
+    "manifest_file_count_matches": true,
+    "retention_core_unchanged": true,
+    "retention_helper_unchanged": true,
+    "signing_keys_excluded_from_restore": true,
+    "source_inventory_unchanged": true
+  },
+  "full_proof": {
+    "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/retention-roundtrip-original.json",
+    "bytes": 16011391,
+    "sha256": "7795237c59b0fac2cc67755f16ded52693dedc0f4d0c2f30126fd4f747700dd8"
+  },
+  "full_proof_parts_manifest": {
+    "path": "/workspace/scratch/fd1dccedd6db/oral_region_work/evidence/oral_region_v051/retained-data/roundtrip/retention-roundtrip-original.json.parts.json",
+    "bytes": 760,
+    "sha256": "b4efa9a953be01324694e458e86ef9d17c65bbf119ed9ff634c62e9dc615499f"
+  },
+  "full_proof_reconstruction": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/fd1dccedd6db/oral_region_work/tools/reconstruct_binary_parts.py",
+      "/workspace/scratch/fd1dccedd6db/oral_region_work/evidence/oral_region_v051/retained-data/roundtrip/retention-roundtrip-original.json.parts.json",
+      "--output",
+      "/workspace/scratch/fd1dccedd6db/oral_region_native/retention-proof-binary-roundtrip/retention-roundtrip-original.json"
+    ],
+    "result": {
+      "output": "/workspace/scratch/fd1dccedd6db/oral_region_native/retention-proof-binary-roundtrip/retention-roundtrip-original.json",
+      "bytes": 16011391,
+      "sha256": "7795237c59b0fac2cc67755f16ded52693dedc0f4d0c2f30126fd4f747700dd8",
+      "verified_parts": 3,
+      "existing_output_verified": false
+    },
+    "reconstructed": {
+      "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/retention-proof-binary-roundtrip/retention-roundtrip-original.json",
+      "bytes": 16011391,
+      "sha256": "7795237c59b0fac2cc67755f16ded52693dedc0f4d0c2f30126fd4f747700dd8"
+    },
+    "exact_json_content_equal": true
+  },
+  "manifest": {
+    "path": "/workspace/scratch/fd1dccedd6db/oral_region_work/evidence/oral_region_v051/retained-data-manifest.json",
+    "bytes": 399534,
+    "sha256": "8159b1beeab4515811927bca4f509fef710c99aa2caf5f0dadbf712650228867"
+  },
+  "pack": {
+    "archive_bytes": 1567772480,
+    "archive_sha256": "4e9336103b1e46a98e02ffa193c2a7deb149ac7343d2d69e7944f30eaf1da8a6",
+    "destination": null,
+    "live_session_relocation_qualified": false,
+    "manifest": "/workspace/scratch/fd1dccedd6db/oral_region_work/evidence/oral_region_v051/retained-data-manifest.json",
+    "omitted_paths": 378,
+    "published_part_count": 1568,
+    "raw_exr_files": 248,
+    "retained_files": 25063,
+    "status": "verified",
+    "unique_objects": 6420
+  },
+  "verify": {
+    "archive_bytes": 1567772480,
+    "archive_sha256": "4e9336103b1e46a98e02ffa193c2a7deb149ac7343d2d69e7944f30eaf1da8a6",
+    "destination": null,
+    "live_session_relocation_qualified": false,
+    "omitted_paths": 378,
+    "raw_exr_files": 248,
+    "retained_files": 25063,
+    "status": "verified",
+    "unique_objects": 6420
+  },
+  "restore": {
+    "archive_bytes": 1567772480,
+    "archive_sha256": "4e9336103b1e46a98e02ffa193c2a7deb149ac7343d2d69e7944f30eaf1da8a6",
+    "destination": "/workspace/scratch/fd1dccedd6db/oral_region_native/retention-restore-final",
+    "live_session_relocation_qualified": false,
+    "omitted_paths": 378,
+    "raw_exr_files": 248,
+    "retained_files": 25063,
+    "status": "restored_and_verified",
+    "unique_objects": 6420
+  },
+  "policy": {
+    "excluded_signing_key_suffix": "history/workflow/receipt.key",
+    "id": "imaginery.surface-domain-public-retention.v1",
+    "live_session_relocation_qualified": false,
+    "original_keys_modified": false,
+    "public_archive_can_reverify_workflow_hmac": false,
+    "receipt_json_rewritten": false,
+    "scope": "Exact stable public evidence bytes; local signing keys and ordinary transient exclusions are enumerated."
+  },
+  "retained_file_count": 25063,
+  "retained_logical_bytes": 10926849909,
+  "raw_exr_files": 248,
+  "independence": {
+    "path": "/workspace/scratch/fd1dccedd6db/oral_region_work/evidence/oral_region_v051/retention-independence.json",
+    "bytes": 972,
+    "sha256": "78c3cd683a7d99930a3626f7a2ee4fde07a0e4a480826a92ca07db34db4173a3"
+  },
+  "cleanup": {
+    "path": "/workspace/scratch/fd1dccedd6db/oral_region_work/evidence/oral_region_v051/retention-cleanup.json",
+    "bytes": 1127,
+    "sha256": "98bccd8ff49e2dbf1ee2a1a096f91c0cef6932cb481830d9ccb28cf727299b62"
+  },
+  "post_retention_wrapper_update": {
+    "path": "/workspace/scratch/fd1dccedd6db/oral_region_work/evidence/oral_region_v051/post-retention-wrapper/update.json",
+    "bytes": 1312,
+    "sha256": "b1f68789b612bf776085ad2c72f1bb9849830205aee87fa3dea76a44cd50a901"
+  },
+  "recorded_after_archive_capture": true,
+  "qualification_reexecuted": false,
+  "script": {
+    "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/finalize_retention_handoff_v051.py",
+    "bytes": 10491,
+    "sha256": "e3497e99a1ea6ddc64fd2f0d87d37b5ddc6a7dad0e4a15eaf2616a7a8a04420b"
+  },
+  "finished_at": 1795388569.5701
+}

@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "id": "project_6b4cb0f99dee",
+  "name": "Public speech retention",
+  "revision": 2,
+  "seed": 27183,
+  "units": "m",
+  "up_axis": "Z",
+  "entities": [],
+  "materials": {
+    "default": {
+      "id": "default",
+      "name": "Neutral plaster",
+      "type": "principled",
+      "base_color": [
+        0.65,
+        0.64,
+        0.59
+      ],
+      "roughness": 0.65,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    }
+  },
+  "lights": [],
+  "environment": {
+    "type": "constant",
+    "color": [
+      0.5,
+      0.62,
+      0.8
+    ],
+    "strength": 0.5
+  },
+  "camera": {
+    "position": [
+      7,
+      -10,
+      5
+    ],
+    "target": [
+      0,
+      0,
+      1.5
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 52,
+    "near_clip": 0.02,
+    "far_clip": 1000,
+    "aperture_radius": 0,
+    "focus_distance": 10,
+    "exposure": 0,
+    "profile": "neutral",
+    "distortion": 0,
+    "chromatic_aberration": 0,
+    "grain": 0,
+    "shutter": 0
+  },
+  "render": {
+    "width": 960,
+    "height": 540,
+    "spp": 32,
+    "seed": 1,
+    "max_depth": 12,
+    "integrator": "path",
+    "denoise": false,
+    "batch_spp": 8,
+    "tile_size": 512
+  },
+  "timeline": {
+    "duration": 15,
+    "fps": 30,
+    "time": 0,
+    "tracks": []
+  },
+  "assets": [
+    {
+      "id": "speech-94a9f79c134bc431-path",
+      "path": "media/speech/26c03bf670587d280c4ebcb6120c613dae87f70235821e3601160cc3f2191491.wav",
+      "kind": "media",
+      "sha256": "26c03bf670587d280c4ebcb6120c613dae87f70235821e3601160cc3f2191491"
+    },
+    {
+      "id": "speech-94a9f79c134bc431-alignment_path",
+      "path": "media/speech/c70519e5fec302c96e903a0c9cff657539890a1fc1f3990e375defadfb120b70.json",
+      "kind": "media",
+      "sha256": "c70519e5fec302c96e903a0c9cff657539890a1fc1f3990e375defadfb120b70"
+    },
+    {
+      "id": "speech-bbc1293f6b6991db-path",
+      "path": "media/speech/fc936f1b0697eb13e855578b003d5565caeda063096da29e15f7c64c33d3fd35.wav",
+      "kind": "media",
+      "sha256": "fc936f1b0697eb13e855578b003d5565caeda063096da29e15f7c64c33d3fd35"
+    },
+    {
+      "id": "speech-bbc1293f6b6991db-alignment_path",
+      "path": "media/speech/8830e278a5bd3d4b1f06ad84780b4f051f704d8709941ddc88736467f274e856.json",
+      "kind": "media",
+      "sha256": "8830e278a5bd3d4b1f06ad84780b4f051f704d8709941ddc88736467f274e856"
+    }
+  ],
+  "references": [],
+  "selection": [],
+  "exports": {
+    "image_width": 3840,
+    "image_height": 2160,
+    "image_spp": 256,
+    "video_width": 3840,
+    "video_height": 2160,
+    "video_spp": 256,
+    "fps": 30,
+    "duration": 15,
+    "video_reconstruction": "r2",
+    "video_temporal_samples": 4,
+    "video_warmup_frames": 4
+  },
+  "annotations": [],
+  "media_assets": {
+    "speech-94a9f79c134bc431": {
+      "kind": "speech",
+      "path": "media/speech/26c03bf670587d280c4ebcb6120c613dae87f70235821e3601160cc3f2191491.wav",
+      "sha256": "26c03bf670587d280c4ebcb6120c613dae87f70235821e3601160cc3f2191491",
+      "model_sha256": "ec7c89e2c85f4d1edc24b6120c18aaf1bda614f06b511567eb9c7c0de15e2dab",
+      "model_config_sha256": "fafb9da1354ed4b77c31af228ed41fb41cd825c14cffa105454b25e6ae751ee0",
+      "provider": "piper_onnx",
+      "sample_rate": 22050,
+      "sample_count": 24064,
+      "duration_seconds": 1.0913378684807256,
+      "phonemes": [
+        {
+          "phoneme": "^",
+          "start_sample": 0,
+          "end_sample": 768
+        },
+        {
+          "phoneme": "m",
+          "start_sample": 768,
+          "end_sample": 1280
+        },
+        {
+          "phoneme": "ˈ",
+          "start_sample": 1280,
+          "end_sample": 2048
+        },
+        {
+          "phoneme": "i",
+          "start_sample": 2048,
+          "end_sample": 2816
+        },
+        {
+          "phoneme": "ɛ",
+          "start_sample": 2816,
+          "end_sample": 3328
+        },
+        {
+          "phoneme": "6",
+          "start_sample": 3328,
+          "end_sample": 3840
+        },
+        {
+          "phoneme": "ŋ",
+          "start_sample": 3840,
+          "end_sample": 4352
+        },
+        {
+          "phoneme": " ",
+          "start_sample": 4352,
+          "end_sample": 5120
+        },
+        {
+          "phoneme": "m",
+          "start_sample": 5120,
+          "end_sample": 5632
+        },
+        {
+          "phoneme": "ˈ",
+          "start_sample": 5632,
+          "end_sample": 6400
+        },
+        {
+          "phoneme": "ə",
+          "start_sample": 6400,
+          "end_sample": 7680
+        },
+        {
+          "phoneme": "ː",
+          "start_sample": 7680,
+          "end_sample": 8960
+        },
+        {
+          "phoneme": "4",
+          "start_sample": 8960,
+          "end_sample": 9472
+        },
+        {
+          "phoneme": " ",
+          "start_sample": 9472,
+          "end_sample": 10752
+        },
+        {
+          "phoneme": "z",
+          "start_sample": 10752,
+          "end_sample": 11520
+        },
+        {
+          "phoneme": "ˈ",
+          "start_sample": 11520,
+          "end_sample": 13056
+        },
+        {
+          "phoneme": "o",
+          "start_sample": 13056,
+          "end_sample": 13568
+        },
+        {
+          "phoneme": "2",
+          "start_sample": 13568,
+          "end_sample": 14592
+        },
+        {
+          "phoneme": "j",
+          "start_sample": 14592,
+          "end_sample": 15360
+        },
+        {
+          "phoneme": " ",
+          "start_sample": 15360,
+          "end_sample": 16128
+        },
+        {
+          "phoneme": "x",
+          "start_sample": 16128,
+          "end_sample": 16896
+        },
+        {
+          "phoneme": "ˈ",
+          "start_sample": 16896,
+          "end_sample": 17408
+        },
+        {
+          "phoneme": "ɛ",
+          "start_sample": 17408,
+          "end_sample": 17920
+        },
+        {
+          "phoneme": "ɜ",
+          "start_sample": 17920,
+          "end_sample": 18432
+        },
+        {
+          "phoneme": "p",
+          "start_sample": 18432,
+          "end_sample": 19200
+        },
+        {
+          "phoneme": " ",
+          "start_sample": 19200,
+          "end_sample": 19712
+        },
+        {
+          "phoneme": "l",
+          "start_sample": 19712,
+          "end_sample": 20224
+        },
+        {
+          "phoneme": "ˈ",
+          "start_sample": 20224,
+          "end_sample": 20992
+        },
+        {
+          "phoneme": "a",
+          "start_sample": 20992,
+          "end_sample": 21504
+        },
+        {
+          "phoneme": "ː",
+          "start_sample": 21504,
+          "end_sample": 22016
+        },
+        {
+          "phoneme": "6",
+          "start_sample": 22016,
+          "end_sample": 22784
+        },
+        {
+          "phoneme": "j",
+          "start_sample": 22784,
+          "end_sample": 23296
+        },
+        {
+          "phoneme": ".",
+          "start_sample": 23296,
+          "end_sample": 23808
+        },
+        {
+          "phoneme": "$",
+          "start_sample": 23808,
+          "end_sample": 24064
+        }
+      ],
+      "alignment_method": "model_monotonic_alignment",
+      "elapsed_seconds": 2.2685058819988626,
+      "text": "Miệng mở rồi khép lại.",
+      "synthesis_parameters": {
+        "length_scale": 1.0,
+        "noise_scale": 0.667,
+        "noise_w_scale": 0.8,
+        "speaker_id": null
+      },
+      "request_identity": "17e14b0f84eec533239669c3c9ec7759a64e45b875e247422273d86eb5bfee46",
+      "alignment_path": "media/speech/c70519e5fec302c96e903a0c9cff657539890a1fc1f3990e375defadfb120b70.json",
+      "alignment_sha256": "c70519e5fec302c96e903a0c9cff657539890a1fc1f3990e375defadfb120b70",
+      "id": "speech-94a9f79c134bc431"
+    },
+    "speech-bbc1293f6b6991db": {
+      "kind": "speech",
+      "path": "media/speech/fc936f1b0697eb13e855578b003d5565caeda063096da29e15f7c64c33d3fd35.wav",
+      "sha256": "fc936f1b0697eb13e855578b003d5565caeda063096da29e15f7c64c33d3fd35",
+      "model_sha256": "ec7c89e2c85f4d1edc24b6120c18aaf1bda614f06b511567eb9c7c0de15e2dab",
+      "model_config_sha256": "fafb9da1354ed4b77c31af228ed41fb41cd825c14cffa105454b25e6ae751ee0",
+      "provider": "piper_onnx",
+      "sample_rate": 22050,
+      "sample_count": 23296,
+      "duration_seconds": 1.0565079365079366,
+      "phonemes": [
+        {
+          "phoneme": "^",
+          "start_sample": 0,
+          "end_sample": 768
+        },
+        {
+          "phoneme": "m",
+          "start_sample": 768,
+          "end_sample": 1280
+        },
+        {
+          "phoneme": "ˈ",
+          "start_sample": 1280,
+          "end_sample": 2048
+        },
+        {
+          "phoneme": "i",
+          "start_sample": 2048,
+          "end_sample": 2816
+        },
+        {
+          "phoneme": "ɛ",
+          "start_sample": 2816,
+          "end_sample": 3328
+        },
+        {
+          "phoneme": "6",
+          "start_sample": 3328,
+          "end_sample": 4352
+        },
+        {
+          "phoneme": "ŋ",
+          "start_sample": 4352,
+          "end_sample": 5120
+        },
+        {
+          "phoneme": " ",
+          "start_sample": 5120,
+          "end_sample": 5888
+        },
+        {
+          "phoneme": "m",
+          "start_sample": 5888,
+          "end_sample": 6400
+        },
+        {
+          "phoneme": "ˈ",
+          "start_sample": 6400,
+          "end_sample": 7680
+        },
+        {
+          "phoneme": "ə",
+          "start_sample": 7680,
+          "end_sample": 8192
+        },
+        {
+          "phoneme": "ː",
+          "start_sample": 8192,
+          "end_sample": 9472
+        },
+        {
+          "phoneme": "4",
+          "start_sample": 9472,
+          "end_sample": 9984
+        },
+        {
+          "phoneme": " ",
+          "start_sample": 9984,
+          "end_sample": 11264
+        },
+        {
+          "phoneme": "z",
+          "start_sample": 11264,
+          "end_sample": 12032
+        },
+        {
+          "phoneme": "ˈ",
+          "start_sample": 12032,
+          "end_sample": 12544
+        },
+        {
+          "phoneme": "o",
+          "start_sample": 12544,
+          "end_sample": 14080
+        },
+        {
+          "phoneme": "2",
+          "start_sample": 14080,
+          "end_sample": 14592
+        },
+        {
+          "phoneme": "j",
+          "start_sample": 14592,
+          "end_sample": 15104
+        },
+        {
+          "phoneme": " ",
+          "start_sample": 15104,
+          "end_sample": 15872
+        },
+        {
+          "phoneme": "x",
+          "start_sample": 15872,
+          "end_sample": 16384
+        },
+        {
+          "phoneme": "ˈ",
+          "start_sample": 16384,
+          "end_sample": 16896
+        },
+        {
+          "phoneme": "ɛ",
+          "start_sample": 16896,
+          "end_sample": 17408
+        },
+        {
+          "phoneme": "ɜ",
+          "start_sample": 17408,
+          "end_sample": 18176
+        },
+        {
+          "phoneme": "p",
+          "start_sample": 18176,
+          "end_sample": 18688
+        },
+        {
+          "phoneme": " ",
+          "start_sample": 18688,
+          "end_sample": 19200
+        },
+        {
+          "phoneme": "l",
+          "start_sample": 19200,
+          "end_sample": 19712
+        },
+        {
+          "phoneme": "ˈ",
+          "start_sample": 19712,
+          "end_sample": 20480
+        },
+        {
+          "phoneme": "a",
+          "start_sample": 20480,
+          "end_sample": 20992
+        },
+        {
+          "phoneme": "ː",
+          "start_sample": 20992,
+          "end_sample": 21504
+        },
+        {
+          "phoneme": "6",
+          "start_sample": 21504,
+          "end_sample": 22016
+        },
+        {
+          "phoneme": "j",
+          "start_sample": 22016,
+          "end_sample": 22528
+        },
+        {
+          "phoneme": ".",
+          "start_sample": 22528,
+          "end_sample": 23040
+        },
+        {
+          "phoneme": "$",
+          "start_sample": 23040,
+          "end_sample": 23296
+        }
+      ],
+      "alignment_method": "model_monotonic_alignment",
+      "elapsed_seconds": 0.41056624699558597,
+      "text": "Miệng mở rồi khép lại.",
+      "synthesis_parameters": {
+        "length_scale": 1.0,
+        "noise_scale": 0.667,
+        "noise_w_scale": 0.8,
+        "speaker_id": null
+      },
+      "request_identity": "17e14b0f84eec533239669c3c9ec7759a64e45b875e247422273d86eb5bfee46",
+      "alignment_path": "media/speech/8830e278a5bd3d4b1f06ad84780b4f051f704d8709941ddc88736467f274e856.json",
+      "alignment_sha256": "8830e278a5bd3d4b1f06ad84780b4f051f704d8709941ddc88736467f274e856",
+      "id": "speech-bbc1293f6b6991db"
+    }
+  }
+}

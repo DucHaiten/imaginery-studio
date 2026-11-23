@@ -20,6 +20,7 @@ from scipy.spatial import cKDTree
 from .store import digest,atomic_json
 
 FACE_PERFORMANCE_COMMANDS={
+    'face.bind_oral_region':'Bind retained lip rims, source oral components and a native jaw joint while preserving the actor and its surface strokes.',
     'face.build_rig':'Bind target facial landmarks, active skin vertices and protected neck/clothing to a reusable facial deformation rig.',
     'face.from_video':'Infer facial expression from actual decoded video landmarks and author a target-preserving native morph clip.',
     'face.from_audio':'Generate target viseme deformations from sample-aligned speech phonemes and author a native morph clip.',
@@ -89,9 +90,16 @@ def _target(source,args,root):
     active&=((local-chin)@up>=-height*.04)
     active&=(np.linalg.norm((local-centre)/height,axis=1)<.95)
     active[np.asarray(args.get('protected_vertices',[]),int)]=False
-    return {'entity_id':target,'entity':entity,'entity_ids':entity_ids,'entities':[next(e for e in source['entities'] if e['id']==eid) for eid in entity_ids],
+    result = {'entity_id':target,'entity':entity,'entity_ids':entity_ids,'entities':[next(e for e in source['entities'] if e['id']==eid) for eid in entity_ids],
             'vertices':local,'faces':faces,'parts':parts,'anchors':anchors,'inferred_anchors':inferred,
             'height_m':height,'right':right,'up':up,'back':back,'active':active,'world_transform':transform}
+    oral = [actor for actor in source.get('actors', {}).values() if actor['entity_id'] == target and actor.get('oral_region')]
+    if oral:
+        if len(oral) != 1:
+            raise ValueError('Facial oral target needs one retained native owner')
+        from .oral_region import validate_oral_binding
+        result['oral_region'] = validate_oral_binding(oral[0], root)
+    return result
 
 
 def _field(rig,ids,deltas):
@@ -110,6 +118,9 @@ def _field(rig,ids,deltas):
 
 
 def viseme_basis(rig):
+    if rig.get('oral_region'):
+        from .oral_region import viseme_basis as oral_viseme_basis
+        return oral_viseme_basis(rig)
     anchors=rig['anchors'];mouth=[i for i in [0,13,14,17,37,39,40,61,84,91,146,181,267,269,270,291,314,321,375,405] if i in anchors]
     points=rig['vertices'][[anchors[i] for i in mouth]];centre=(rig['vertices'][anchors[13]]+rig['vertices'][anchors[14]])*.5
     horizontal=(points-centre)@rig['right'];vertical=(points-centre)@rig['up'];height=rig['height_m'];out={}
@@ -265,6 +276,9 @@ def dispatch_face_performance(name,args,source,root):
     from .reference import _resolve,_asset,_persist_array
     args=copy.deepcopy(args or {});root=Path(root)
     if name=='face.evaluate':return {'result':evaluate_face_performance(source,root,args)}
+    if name=='face.bind_oral_region':
+        from .oral_region import bind_oral_region
+        return bind_oral_region(source,root,args)
     rig=_target(source,args,root)
     if name=='face.build_rig':
         proposal=copy.deepcopy(source);record={'entity_id':rig['entity_id'],'landmark_vertices':{str(k):v for k,v in rig['anchors'].items()},
@@ -339,5 +353,8 @@ def dispatch_face_performance(name,args,source,root):
             'alignment_method':alignment.get('method'),'sample_rate':rate,'sample_count':sample_count,'visemes':copy.deepcopy(visemes),
             'audio':_asset(audio_path,root),'audio_sha256':audio_hash,
             'target_identity':'rest geometry retained; only semantic mouth controls deform active skin'}
+        if rig.get('oral_region'):
+            receipt.update(oral_binding_id=rig['oral_region'][0]['id'],
+                target_identity='retained lip-rim soft fields and a native rigid jaw consume the stored oral binding')
         return _author_clip(source,rig,times,np.stack(list(basis_map.values())),weights,names,root,receipt,args)
     raise KeyError('Unknown facial performance command: '+name)

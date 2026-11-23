@@ -1,0 +1,31 @@
+{
+  "schema": "imaginery.speech-retention-fix.v051",
+  "implementation_hash_after_test_run": "324b3c84bf3b66c7d77194da1e6c0cb55d553d077d01e4683d95fc0e53fd9758",
+  "owned_files": [
+    {
+      "path": "app/imaginery/media_tools.py",
+      "bytes": 22985,
+      "sha256": "c7c427fa996e7fbaa687b39143f23ec7fcef166bddbf7df61ccbd72c3b589009"
+    },
+    {
+      "path": "tests/test_speech_asset_retention_v051.py",
+      "bytes": 9928,
+      "sha256": "76ad804824d792e49205d5b0b7526dddec0dd717466fb8ca09ccb86a853968dc"
+    }
+  ],
+  "source_capture": "After completed test run; neither owned file changed after pytest execution.",
+  "tests": {
+    "command": "PYTHONPATH=app:runtime/python PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 QT_QPA_PLATFORM=offscreen python -m pytest -q tests/test_speech_asset_retention_v051.py",
+    "passed": 10,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": "speech-retention-tests.xml",
+    "junit_sha256": "bbd98ba02e56304dc5bbfac949afb9abb3d1cdca315d03e6bd454e83cccc3ecb"
+  },
+  "main_checkout_changed": false,
+  "runtime_model_or_config_changed": false,
+  "retention": "Actual WAV, raw phoneme manifest and derived alignment JSON use full content SHA names with exclusive complete-file publication; existing unequal bytes are rejected.",
+  "cache_basis": "Resolved ONNX path, exact ONNX SHA256 and exact model.onnx.json SHA256; source files rechecked after load and synthesis.",
+  "source_dependency_scope": "Only generated WAV/manifests are registered assets; model/config are trace hashes, not runtime directory dependencies."
+}

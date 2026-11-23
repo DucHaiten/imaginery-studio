@@ -1,0 +1,367 @@
+{
+  "schema": "imaginery.oral-source-jaw-binding-inspection.v051",
+  "rig": {
+    "path": "/workspace/scratch/fd1dccedd6db/oral_asset_sources/reference/default.mhskel",
+    "bytes": 117790,
+    "sha256": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+    "git_blob_sha1": "b02cbecae00143856410d7561adf006d83bf9b3e"
+  },
+  "weights": {
+    "path": "/workspace/scratch/fd1dccedd6db/oral_asset_sources/reference/default_weights.mhw",
+    "bytes": 897521,
+    "sha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+    "git_blob_sha1": "66185806afacf87749be8e5cf6dbf66496b2a6b0"
+  },
+  "rig_license": "CC0",
+  "weights_license": "CC0",
+  "jaw_bone": {
+    "head": "jaw____head",
+    "parent": "head",
+    "reference": null,
+    "rotation_plane": "jaw____plane",
+    "tail": "jaw____tail"
+  },
+  "source_descendants": [
+    "jaw",
+    "oris01",
+    "oris02",
+    "oris06.L",
+    "oris06.R",
+    "oris07.L",
+    "oris07.R",
+    "special04",
+    "tongue00",
+    "tongue01",
+    "tongue02",
+    "tongue03",
+    "tongue04",
+    "tongue05.L",
+    "tongue05.R",
+    "tongue06.L",
+    "tongue06.R",
+    "tongue07.L",
+    "tongue07.R"
+  ],
+  "weighted_descendants": [
+    "jaw",
+    "oris01",
+    "oris07.L",
+    "oris07.R",
+    "special04",
+    "tongue00",
+    "tongue01",
+    "tongue02",
+    "tongue03",
+    "tongue04",
+    "tongue05.L",
+    "tongue05.R",
+    "tongue06.L",
+    "tongue06.R",
+    "tongue07.L",
+    "tongue07.R"
+  ],
+  "frame_points": {
+    "jaw____head": {
+      "base_vertex_indices": [
+        14590,
+        14591,
+        14592,
+        14593,
+        14594,
+        14595,
+        14596,
+        14597
+      ],
+      "head_position_m": [
+        0.00034750000000000037,
+        0.07326500000000002,
+        -0.03256499999999973
+      ]
+    },
+    "jaw____tail": {
+      "base_vertex_indices": [
+        991
+      ],
+      "head_position_m": [
+        0.00034750000000000053,
+        0.01435000000000003,
+        -0.10548999999999975
+      ]
+    },
+    "neck03____tail": {
+      "base_vertex_indices": [
+        14070,
+        14071,
+        14072,
+        14073,
+        14074,
+        14075,
+        14076,
+        14077
+      ],
+      "head_position_m": [
+        0.00034750000000000037,
+        0.121335,
+        -0.023544999999999705
+      ]
+    }
+  },
+  "ordered_plane": [
+    "neck03____tail",
+    "jaw____tail",
+    "jaw____head"
+  ],
+  "ordered_plane_normal": [
+    -1.0,
+    4.932348463504354e-19,
+    -2.6285808275017007e-18
+  ],
+  "jaw_direction_head_m": [
+    1.6263032587282567e-19,
+    -0.058914999999999995,
+    -0.07292500000000002
+  ],
+  "jaw_length_m": 0.0937498418665333,
+  "opening_axis": {
+    "head_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "sign": "Positive angle about head +X moves the anterior lower jaw down and posteriorly.",
+    "basis": "Sign checked from retained head axes and jaw head-to-tail geometry; source plane determines the same unoriented transverse axis."
+  },
+  "interpretation": "The official default rig explicitly uses the posterior joint-mouth helper as jaw head and body vertex 991 as jaw tail. The joint-jaw helper centre is not this rig tail.",
+  "normalization_reference": {
+    "repository": "makehumancommunity/makehuman",
+    "commit": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+    "file": "makehuman/shared/animation.py",
+    "url": "https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/shared/animation.py",
+    "function": "VertexBoneWeights._build_vertex_weights_data",
+    "scope": "Algorithm reference read from upstream; program source not copied into the asset data or Studio."
+  },
+  "normalization": "Accumulate source totals in Float32 in JSON bone/row order; divide each bone row by its source-vertex total; merge duplicate bone/vertex rows; store Float32; discard each normalized bone weight <= 0.0001; assign zero-total vertices to root. No post-threshold renormalization. Aggregate jaw plus all retained descendants in Float64.",
+  "raw_total_min": 0.32099997997283936,
+  "raw_total_max": 1.6730000972747803,
+  "source_duplicate_rows": 0,
+  "raw_unweighted_vertices": 0,
+  "full_base_jaw_vertices": 1396,
+  "crop_jaw_vertices_including_seam_duplicates": 1011,
+  "crop_jaw_support_bounds": {
+    "minimum_m": [
+      -0.14112249999999998,
+      -0.01916000000000001,
+      -0.17374999999999985
+    ],
+    "maximum_m": [
+      0.14181749999999999,
+      0.13176000000000007,
+      0.009680000000000244
+    ],
+    "centroid_m": [
+      0.00034749999999999554,
+      0.022738110781404572,
+      -0.07470659742828864
+    ]
+  },
+  "crop_jaw_max_weight": 0.921999990940094,
+  "selected_vertex_weights": [
+    {
+      "base_vertex": 455,
+      "head_position_m": [
+        0.00034750000000000075,
+        -0.02231999999999998,
+        -0.05143999999999982
+      ],
+      "aggregate_jaw_weight": 0.0,
+      "source_total_float32": 1.0
+    },
+    {
+      "base_vertex": 467,
+      "head_position_m": [
+        0.0003475000000000007,
+        -0.02270999999999998,
+        -0.053919999999999746
+      ],
+      "aggregate_jaw_weight": 0.0,
+      "source_total_float32": 0.9990000128746033
+    },
+    {
+      "base_vertex": 509,
+      "head_position_m": [
+        0.0003475000000000007,
+        -0.02145999999999998,
+        -0.05612999999999979
+      ],
+      "aggregate_jaw_weight": 0.0,
+      "source_total_float32": 1.0010000467300415
+    },
+    {
+      "base_vertex": 468,
+      "head_position_m": [
+        0.0003475000000000007,
+        -0.02037,
+        -0.05806999999999973
+      ],
+      "aggregate_jaw_weight": 0.0,
+      "source_total_float32": 1.0
+    },
+    {
+      "base_vertex": 474,
+      "head_position_m": [
+        0.0003475000000000007,
+        -0.01788999999999999,
+        -0.060229999999999784
+      ],
+      "aggregate_jaw_weight": 0.0,
+      "source_total_float32": 1.0
+    },
+    {
+      "base_vertex": 520,
+      "head_position_m": [
+        0.0003475000000000007,
+        -0.014029999999999987,
+        -0.05954999999999977
+      ],
+      "aggregate_jaw_weight": 0.0,
+      "source_total_float32": 1.0
+    },
+    {
+      "base_vertex": 554,
+      "head_position_m": [
+        0.0003475000000000007,
+        -0.013289999999999969,
+        -0.05606999999999973
+      ],
+      "aggregate_jaw_weight": 0.0,
+      "source_total_float32": 0.9990000128746033
+    },
+    {
+      "base_vertex": 523,
+      "head_position_m": [
+        0.0003475000000000007,
+        -0.01529999999999998,
+        -0.0604699999999998
+      ],
+      "aggregate_jaw_weight": 0.85114885866642,
+      "source_total_float32": 1.0010000467300415
+    },
+    {
+      "base_vertex": 493,
+      "head_position_m": [
+        0.0003475000000000007,
+        -0.01655000000000001,
+        -0.06089999999999973
+      ],
+      "aggregate_jaw_weight": 0.8769999891519547,
+      "source_total_float32": 1.0
+    },
+    {
+      "base_vertex": 494,
+      "head_position_m": [
+        0.0003475000000000007,
+        -0.017709999999999976,
+        -0.062189999999999745
+      ],
+      "aggregate_jaw_weight": 0.8897795379161835,
+      "source_total_float32": 0.9980000257492065
+    },
+    {
+      "base_vertex": 513,
+      "head_position_m": [
+        0.0003475000000000007,
+        -0.01851999999999998,
+        -0.06367999999999974
+      ],
+      "aggregate_jaw_weight": 0.8921078592538834,
+      "source_total_float32": 1.0010000467300415
+    },
+    {
+      "base_vertex": 495,
+      "head_position_m": [
+        0.0003475000000000007,
+        -0.01916000000000001,
+        -0.06540999999999975
+      ],
+      "aggregate_jaw_weight": 0.8879999667406082,
+      "source_total_float32": 1.0
+    },
+    {
+      "base_vertex": 991,
+      "head_position_m": [
+        0.00034750000000000053,
+        0.01435000000000003,
+        -0.10548999999999975
+      ],
+      "aggregate_jaw_weight": 0.7739999890327454,
+      "source_total_float32": 1.0
+    },
+    {
+      "base_vertex": 15006,
+      "head_position_m": [
+        0.029567499999999997,
+        0.02731,
+        -0.053059999999999774
+      ],
+      "aggregate_jaw_weight": 1.0,
+      "source_total_float32": 1.0
+    },
+    {
+      "base_vertex": 15010,
+      "head_position_m": [
+        0.0003475000000000007,
+        -0.00928000000000001,
+        -0.06174999999999975
+      ],
+      "aggregate_jaw_weight": 1.0,
+      "source_total_float32": 1.0
+    },
+    {
+      "base_vertex": 15041,
+      "head_position_m": [
+        -0.028872499999999995,
+        0.02731000000000003,
+        -0.053059999999999774
+      ],
+      "aggregate_jaw_weight": 1.0,
+      "source_total_float32": 1.0
+    },
+    {
+      "base_vertex": 15069,
+      "head_position_m": [
+        0.0003475000000000007,
+        -0.00935999999999998,
+        -0.06103999999999976
+      ],
+      "aggregate_jaw_weight": 0.0,
+      "source_total_float32": 1.0
+    },
+    {
+      "base_vertex": 15077,
+      "head_position_m": [
+        0.03005749999999999,
+        0.026999999999999996,
+        -0.05223999999999973
+      ],
+      "aggregate_jaw_weight": 0.0,
+      "source_total_float32": 1.0
+    },
+    {
+      "base_vertex": 15111,
+      "head_position_m": [
+        -0.02936249999999999,
+        0.02700000000000001,
+        -0.05223999999999973
+      ],
+      "aggregate_jaw_weight": 0.0,
+      "source_total_float32": 1.0
+    }
+  ],
+  "derived_arrays": {
+    "path": "/workspace/scratch/fd1dccedd6db/oral_asset_sources/inspection/default-jaw-binding.npz",
+    "bytes": 219848,
+    "sha256": "9877e5d5ae55854f9d139bd4b1c0cfcb672ad5ca7d333e74ea31224c91374067",
+    "git_blob_sha1": "78993b5436a25d63140f42e8519f309ad9727d90"
+  },
+  "precision_scope": "Standalone re-evaluation of inspected upstream loading convention, not execution of the complete upstream MakeHuman application."
+}

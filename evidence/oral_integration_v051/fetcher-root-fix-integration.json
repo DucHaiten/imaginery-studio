@@ -1,0 +1,31 @@
+{
+  "schema": "imaginery.model-fetcher-main-integration.v051",
+  "passed": true,
+  "handoff_sha256": "464daa295baf43f4915cb258ae0bd0c3206cad43cadf5bfcde15e0cf66019511",
+  "files": [
+    {
+      "path": "tests/test_fetch_models_root_v051.py",
+      "sha256": "453ec39fd4eddf4a09311bd8a08e63b37e44da387410d9c5e387c8d3071f17e6"
+    },
+    {
+      "path": "tools/fetch_models_v050.py",
+      "sha256": "95ef57fef5d38ce1c5468e572fb7d5b69c9144eed04136b0cde62cf6ea34bb14"
+    }
+  ],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "tools/fetch_models_v050.py",
+    "--root",
+    "runtime/models/piper-vi-vais1000",
+    "--verify"
+  ],
+  "cwd": "/workspace/scratch/4e40bba42bb2/imaginery-studio",
+  "returncode": 0,
+  "stdout": "{\"status\": \"verified\", \"files\": 4, \"bytes\": 63207012}\n",
+  "stderr": "",
+  "retained_regular_files": 37,
+  "symlink_records_retained_in_inventory": 3,
+  "actual_symlinks_copied": false,
+  "application_change": false,
+  "downloads_performed": false
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "pytest",
+    "tests/test_oral_ownership_consumer_v051.py",
+    "tests/test_oral_media_consumer_v051.py",
+    "tests/test_oral_qualification_v051.py",
+    "-q",
+    "--junitxml=/workspace/scratch/fd1dccedd6db/oral_region_work/evidence/oral_region_v051/qualifier-regression-6793/junit.xml",
+    "--basetemp=/workspace/scratch/fd1dccedd6db/oral_region_work/evidence/oral_region_v051/qualifier-regression-6793/pytest-tmp"
+  ],
+  "cwd": "/workspace/scratch/fd1dccedd6db/oral_region_work",
+  "environment": {
+    "PYTHONPATH": "app:runtime/python",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "IMAGINERY_RESOURCE_STATE_DIR": "/workspace/scratch/fd1dccedd6db/oral_region_work/evidence/oral_region_v051/qualifier-regression-6793/resource-state"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "imaginery.actual-native-oral-review.v1",
+  "observer": "root",
+  "application_hash": "37e8d0db6791812f3ecacfc7f63c8cbd87ba1112723813f7b0fa3a3b0a90d1e7",
+  "accepted": false,
+  "status": "held_for_explicit_source_jaw_fraction_rebind",
+  "observed_images": [
+    {
+      "path": "rest-front.png",
+      "sha256": "567292ee091d91145bf9d739faaeb145bd532347fe18a7a14ac133654c1dcb0a"
+    },
+    {
+      "path": "rest-mouth.png",
+      "sha256": "f16c1f3c978eaf8c4422cbd2adb795433f8a07a4342ea0dd6f15a4e4334dafb0"
+    },
+    {
+      "path": "interior-mouth.png",
+      "sha256": "b3e7b975d124f3002c40d59ba878060d4464cfaa3e462829579ec7613e92a6c2"
+    },
+    {
+      "path": "peak-mouth.png",
+      "sha256": "6bdfa86bb0ca4c2f895052ab98da89b2b84fc8492e937582bb2b2a7a59e348b2"
+    },
+    {
+      "path": "peak-oblique.png",
+      "sha256": "b224a5de57456cb60f874b9329cd308227dd6b4eba64471635e61e210b79d0b5"
+    }
+  ],
+  "observations": [
+    "Original head, source grid, cheek mark and collar are retained in the rest and mouth views.",
+    "The aperture is visible at the real interior and peak speech instants.",
+    "The UV-origin conversion is visually confirmed: upper dental segments now sample neutral gray/white instead of the former red or black source regions.",
+    "Both frontal and oblique peak views still leave the lower dental row and tongue visually obscured."
+  ],
+  "supporting_measurements": {
+    "source_positions_rig_and_skin_match_prior_attempt": true,
+    "comparison_receipt": "uv-only-source-comparison.json",
+    "current_lower_rim_jaw_only_centroid_displacement_mm": 5.494709,
+    "current_lower_dental_jaw_only_centroid_displacement_mm": 20.957285,
+    "diagnostic_source": "../oral_jaw_transfer_diagnostic_a is separately retained; source positions/rig/skin are shared with the measured prior attempt"
+  },
+  "decision": {
+    "operation": "Explicit source-total jaw-fraction skin rebind within existing positive source support",
+    "positive_support_vertices": 869,
+    "old_zero_support_rows_preserved_exactly": 4411,
+    "neutral_body_motion_rebind_must_be_declared": true,
+    "source_geometry_uv_texture_light_and_jaw_angle_changes_requested": false
+  },
+  "scope": "Actual still-image review; no native sequence or final oral acceptance for this attempt"
+}

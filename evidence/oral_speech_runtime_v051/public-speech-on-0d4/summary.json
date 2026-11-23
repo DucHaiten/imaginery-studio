@@ -1,0 +1,48 @@
+{
+  "schema": "imaginery.public-speech-runtime-smoke.v1",
+  "passed": true,
+  "application_hash": "0d4db13ea59bfa678ad17800c25b55cf26b3d908b06c5cfcd6e31ef57f8e9896",
+  "checks": {
+    "actual_wav_decoded": true,
+    "finite_nonzero_pcm": true,
+    "model_monotonic_alignment": true,
+    "actual_phonemes": true,
+    "alignment_same_audio": true,
+    "actual_visemes": true,
+    "open_target_present": true,
+    "application_unchanged": true
+  },
+  "speech": {
+    "path": "/workspace/scratch/fd1dccedd6db/oral_speech_runtime_setup/public-speech-smoke/project/media/speech/aab3ec8e0abdd1e9e5eb.wav",
+    "sha256": "3ae8de72f8b01f93d9f07ebb267e014b443e50d65e8cc9e2fcaedec33f87142d",
+    "model_sha256": "ec7c89e2c85f4d1edc24b6120c18aaf1bda614f06b511567eb9c7c0de15e2dab",
+    "sample_rate": 22050,
+    "sample_count": 22528,
+    "duration_seconds": 1.0216780045351475,
+    "phonemes": 34,
+    "alignment_method": "model_monotonic_alignment"
+  },
+  "alignment": {
+    "path": "/workspace/scratch/fd1dccedd6db/oral_speech_runtime_setup/public-speech-smoke/project/media/alignment/d61d6980894896a69776.json",
+    "sha256": "78cd7df1290b1ef12b7c16219688b0c23c76cb99522c0e0851d401fedeea6f70",
+    "visemes": 34,
+    "labels": [
+      "closed",
+      "neutral",
+      "open",
+      "round",
+      "wide"
+    ]
+  },
+  "runtime_versions": {
+    "piper-tts": "1.8.0",
+    "onnxruntime": "1.32.0",
+    "onnx": "1.23.2",
+    "protobuf": "7.36.2",
+    "ml_dtypes": "0.7.0",
+    "pathvalidate": "3.3.1",
+    "soundfile": "0.14.0"
+  },
+  "audio_perceptual_quality_claimed": false,
+  "natural_lip_sync_acceptance": false
+}

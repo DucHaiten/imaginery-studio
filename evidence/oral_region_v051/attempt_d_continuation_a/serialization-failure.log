@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/fd1dccedd6db/oral_region_native/continue_oral_post_video_v051.py", line 149, in <module>
+    run()
+  File "/workspace/scratch/fd1dccedd6db/oral_region_native/continue_oral_post_video_v051.py", line 142, in run
+    write('summary.json', summary)
+  File "/workspace/scratch/fd1dccedd6db/oral_region_native/continue_oral_post_video_v051.py", line 40, in write
+    q.retain(OUTPUT / name, data)
+  File "/workspace/scratch/fd1dccedd6db/oral_region_work/tools/qualify_oral_region_v051.py", line 50, in retain
+    atomic_json(path, value)
+  File "/workspace/scratch/fd1dccedd6db/oral_region_work/app/imaginery/store.py", line 19, in atomic_json
+    json.dump(value,f,ensure_ascii=False,indent=2,allow_nan=False);f.flush();os.fsync(f.fileno())
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable

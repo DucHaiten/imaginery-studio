@@ -1,0 +1,315 @@
+{
+  "source_revision": 40,
+  "time_seconds": 1.242267573696145,
+  "surface_binding_identity": "9828297bb4291515ca2eccf7778a0f4df39967b42476ac51cbae0f9b21e71dbe",
+  "rest_mesh_sha256": "abd9abba38dc300cb68ff27107f71ddc634ee608843b587141ef53c503f451c2",
+  "skin_sha256": "f46debbcb628a2d43949c3c1aab183e359a4a58b2476e33ab54e8d008b588be4",
+  "normal_basis": {
+    "schema": "imaginery.face-target-normals.v1",
+    "policy": "target_linear",
+    "base_sha256": "7e3b951581ac50ac795bcf8edd50045bd6f689779bd91c41eeb85667c3b9a4d5",
+    "target_deltas_sha256": "e62dc5f27597b0670d76ae1873f8f0d4ea24ee117654d03a7b1b965941d67486",
+    "active_sha256": "e7bf763f91449325cf52bb03d6bd6167ec18d514c71f3e0644100fb0b144ad5e",
+    "support_sha256": "9f422c00bfc039703fda8b5c7a48627fdbf6b83c72a7da50e648f719ab94874d",
+    "vertices": 10256,
+    "targets": 5,
+    "component_type": "Float32",
+    "support": "active vertices incident to faces containing a displaced vertex of that target",
+    "minimum_direction_length": 1e-06
+  },
+  "composition": {
+    "performance_id": "000ebea5d5c55a412422e58d",
+    "owner": "native_actor",
+    "deformation_sha256": "79de7dad1e636fb34f7df2d317eb52e843bcc587c920c2a42c7c5aa8c6c84dfb",
+    "implementation_sha256": "4904e65f39f7b0f91581215181155b5dbc5b07197de0843bd03a93546f9fceac",
+    "rest_mesh_identity": "2d3e3f5239d2ca4e24f80f7077e27ab64d4281a0f21bf630b0327317c9af5de3",
+    "rig_identity": "270295b59f095716f35253fdb5408be2948dd433cfb9664ee33b03a24239111e",
+    "time_seconds": 1.242267573696145,
+    "local_time_seconds": 1.242267573696145,
+    "weights": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_facial_displacement_m": 0.0010629783534105485,
+    "protected_facial_displacement_m": 0.0,
+    "order": "target-local facial morph then native actor skin",
+    "normal_policy": "target_linear",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "7e3b951581ac50ac795bcf8edd50045bd6f689779bd91c41eeb85667c3b9a4d5",
+      "target_deltas_sha256": "e62dc5f27597b0670d76ae1873f8f0d4ea24ee117654d03a7b1b965941d67486",
+      "active_sha256": "e7bf763f91449325cf52bb03d6bd6167ec18d514c71f3e0644100fb0b144ad5e",
+      "support_sha256": "9f422c00bfc039703fda8b5c7a48627fdbf6b83c72a7da50e648f719ab94874d",
+      "vertices": 10256,
+      "targets": 5,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "minimum_normal_blend_length": 0.979732855481259,
+    "protected_facial_normal_delta_max": 0.0,
+    "normal_semantics": "interpolated endpoint shading directions, then skin and normalization",
+    "body_motion_id": "two-joint-return",
+    "body_sample": {
+      "time": 1.242267573696145,
+      "pose": {
+        "joint_0": {
+          "rotation": [
+            -0.01593525325742483,
+            0.016501437805993363,
+            -0.015935253257424852,
+            0.9996098428674952
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint_1": {
+          "rotation": [
+            -0.030248831306041727,
+            -0.049992763409980795,
+            0.03877514033481635,
+            0.997538079625669
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "face-actor/oral/jaw": {
+          "euler_deg": [
+            18.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "root_translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "oral_control": {
+      "schema": "imaginery.oral-jaw-control.v1",
+      "oral_binding_id": "e1bd5e55d4d3026ced3523cc3156d4f1398dea3f0bb4586e9c1b409322d3def4",
+      "joint_id": "face-actor/oral/jaw",
+      "names": [
+        "open",
+        "round",
+        "wide",
+        "teeth",
+        "closed"
+      ],
+      "angles_deg": [
+        18.0,
+        9.0,
+        4.0,
+        3.0,
+        0.0
+      ],
+      "angle_deg": 18.0,
+      "interpolation": "linear fixed-axis angle; native joint rotation, exported as glTF SLERP"
+    }
+  },
+  "uncontrolled_source": [
+    {
+      "id": "support",
+      "kind": "mesh",
+      "name": "Uncontrolled support",
+      "material": "collar-blue",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "params": {},
+      "geometry": {
+        "path": "geometry/floor.ply",
+        "format": "ply",
+        "artifact_sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b"
+      }
+    }
+  ],
+  "uncontrolled_compiled": {
+    "support/None": {
+      "arrays": {
+        "vertices": "4c02113e6307c1cdf03d5efbc14e60e14692a9f495435e090c17b53df8323c14",
+        "faces": "d2e48164181367aef6a64ff681f96d02165444d4e54922f76121238e5c5ab7e0",
+        "normals": "dcc93b6415f123c218bf551d1c9d9f65a88e3cdd79590de0518e0c763dc0ab9e",
+        "uv": "d4e74ccad9daa283e2f16eafc19b58a905f56eaf722529315d42e77f43c56bba"
+      },
+      "material": "collar-blue"
+    }
+  },
+  "parts": [
+    {
+      "part_id": "anatomy",
+      "corners": 26688,
+      "protected_corners": 3378,
+      "uv_sha256": "90b4268e1ef8f3b978d602e63aded1f50a7fc8092aa7a43c4be7a06a90bfd1b9",
+      "rest_corners_sha256": "c95a51a3f1394e4fe8da311c92f1503d20512e34866d9aeaea6a11ca50a7df36",
+      "position_sha256": "c34fa54a3a59c4647173990ec7cd8fe41504ff4ed56d60bb8593630814ef53d6",
+      "normal_sha256": "498a988841b604e92c17ce5c128e9fd7b88c8bcab1d439c4d648977dae920c7f",
+      "map_sha256": {
+        "base_color": "3e98f3d7dedf68572563ebd5d703543cf7a32d7ca2d1e1d0278c0a08dce21f3c",
+        "roughness": "8eaf72aef014d7debd4466d24220e3d38aa2c1dc783d6c85b7067f4ac430ccfc",
+        "normal": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e"
+      },
+      "material_id": "skin-grid-paint-f4b3aaddda228ee6abaf",
+      "body_only_max_displacement_m": 0.025450915795426216,
+      "face_only_max_displacement_m": 0.0010625552386045456,
+      "protected_position_error_m": 0.0,
+      "protected_normal_error": 0.0
+    },
+    {
+      "part_id": "collar",
+      "corners": 384,
+      "protected_corners": 384,
+      "uv_sha256": "cbda229b80972de0f0f5c3a43b8de48ccb5efc7a539bd92e8e4aca618f0b2119",
+      "rest_corners_sha256": "15c97ab0ac4e74fcff0e0332af517609f7b28f0c7a80335ef5c22feff2be4d48",
+      "position_sha256": "2d02d9c175918fa94a3837d8cd536b5b238cdb0f786f6a7195ddabb1c2e79c19",
+      "normal_sha256": "ff77c6ebc646a4fb048d889b181844457a45472e58c482d0cfd2ec5e33f526ed",
+      "map_sha256": {},
+      "material_id": "collar-blue",
+      "body_only_max_displacement_m": 0.008226712004280856,
+      "face_only_max_displacement_m": 0.0,
+      "protected_position_error_m": 0.0,
+      "protected_normal_error": 0.0
+    },
+    {
+      "part_id": "eye-0",
+      "corners": 1584,
+      "protected_corners": 1584,
+      "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+      "rest_corners_sha256": "c2e356a45287cbb18882f32b4395aeea9f1f246c1ddeda4225fbd2ec3f0f3b28",
+      "position_sha256": "92dbb74294b079d1345c70073dcade79994b2f21c01898158527129a0686a1fc",
+      "normal_sha256": "81ae9db65966a0c9100924a42ffe29dff0715ea12f6ce127e72e582fb4b1c730",
+      "map_sha256": {},
+      "material_id": "eye-neutral",
+      "body_only_max_displacement_m": 0.012241456549563724,
+      "face_only_max_displacement_m": 0.0,
+      "protected_position_error_m": 0.0,
+      "protected_normal_error": 0.0
+    },
+    {
+      "part_id": "eye-1",
+      "corners": 1584,
+      "protected_corners": 1584,
+      "uv_sha256": "323b94a304a40410df4c81f73bfe2298bbdafe709ceeda8b860c5af1453bfc31",
+      "rest_corners_sha256": "43d5bcf0014debd236a8bf5951c02fa00d6b76f892909bb821bd6ed0a6249812",
+      "position_sha256": "de9eeca9a90fdbfc9fc214b914e5eea44b43fd91192073c54e57acb6de5746e3",
+      "normal_sha256": "f76f923cd340a512e947eae9e4ab86364e435afd317e46286f8e2bd2078d40f8",
+      "map_sha256": {},
+      "material_id": "eye-neutral",
+      "body_only_max_displacement_m": 0.012669045064029154,
+      "face_only_max_displacement_m": 0.0,
+      "protected_position_error_m": 0.0,
+      "protected_normal_error": 0.0
+    },
+    {
+      "part_id": "oral-upper-teeth",
+      "corners": 5376,
+      "protected_corners": 5376,
+      "uv_sha256": "5ed49285790dccfb393ae877e2420ef4a5693c3661b0aeb1f714c45bd3bf13c6",
+      "rest_corners_sha256": "a9469b8f4dc90da533db76b6123f621d75d83ad98b8110feafb09f20fae1647d",
+      "position_sha256": "0642dfb6bbf4068e6f6db3ee4c4ce5a00325389da458f49b1f715c22ebf00bda",
+      "normal_sha256": "dc89323bbb84e28bf53284b9d28a977f25a4012acde2f731264b7e5861b05ca7",
+      "map_sha256": {
+        "base_color": "d0afb57869c6fbb56b98f5efc4aec629ee7593e70d8dd2bfb9de923acfb65f43"
+      },
+      "material_id": "oral-teeth",
+      "body_only_max_displacement_m": 0.015593919738691448,
+      "face_only_max_displacement_m": 0.0,
+      "protected_position_error_m": 0.0,
+      "protected_normal_error": 0.0
+    },
+    {
+      "part_id": "oral-lower-teeth",
+      "corners": 5376,
+      "protected_corners": 5376,
+      "uv_sha256": "00dc4ecd3107a09006113feb6a21b812e4e02fe113a6aeb415ddcfcc9b24c0fa",
+      "rest_corners_sha256": "8361c434f3ff954afcfd54da78bb14ee671c532dd99eaa46bd215b299cb5b3be",
+      "position_sha256": "c15d9102a87befed2423889e64616bde8d488473c839c8861bdb57419a93fad4",
+      "normal_sha256": "8c1da5986d85f6d555f8e70545233d029cf9397fbd352b17ae77a2504f522090",
+      "map_sha256": {
+        "base_color": "d0afb57869c6fbb56b98f5efc4aec629ee7593e70d8dd2bfb9de923acfb65f43"
+      },
+      "material_id": "oral-teeth",
+      "body_only_max_displacement_m": 0.025713542445481654,
+      "face_only_max_displacement_m": 0.0,
+      "protected_position_error_m": 0.0,
+      "protected_normal_error": 0.0
+    },
+    {
+      "part_id": "oral-lining",
+      "corners": 10608,
+      "protected_corners": 10608,
+      "uv_sha256": "350439b45af4ac85cf71351778442443d75a2ae4cde59a1b88e5cdc1c83d4f9a",
+      "rest_corners_sha256": "4757e4b61def5fad2384f731383b92d76110b1db1d97bf16c7916b06f5e5d26f",
+      "position_sha256": "eb0516b1e42679ccb29680d24568be366b4ef5778c27bc360fbb8a6ae1ea67e8",
+      "normal_sha256": "17f9a5ca9f6980a33c638b58e5f0e031bff4b64b1462d0c7f9d204e9f4505a80",
+      "map_sha256": {
+        "base_color": "d0afb57869c6fbb56b98f5efc4aec629ee7593e70d8dd2bfb9de923acfb65f43"
+      },
+      "material_id": "oral-teeth",
+      "body_only_max_displacement_m": 0.026035095341030764,
+      "face_only_max_displacement_m": 0.0,
+      "protected_position_error_m": 0.0,
+      "protected_normal_error": 0.0
+    },
+    {
+      "part_id": "oral-tongue",
+      "corners": 1344,
+      "protected_corners": 1344,
+      "uv_sha256": "0f44b25876e2b53a574f42d6e626027df8a436076cc40849e78328546e9e2177",
+      "rest_corners_sha256": "22276ca27f9262e5c2489f96a14921c4daa3d53683bb62a306f1ead9ac4676a0",
+      "position_sha256": "d8ccaa3bcf15023ac03095a6da92dd822a1e144117a70a36514801f465c0def5",
+      "normal_sha256": "9cb79fb6eee164659ee5bc2af2e91a8b98777dc4ec13f8a2e6b5cfcb3f959b51",
+      "map_sha256": {
+        "base_color": "3150be398e48e8ba1feac164c3143c16c0b2e959d9ffb6155f0171f59cfb4ea9"
+      },
+      "material_id": "oral-tongue",
+      "body_only_max_displacement_m": 0.024721758221175068,
+      "face_only_max_displacement_m": 0.0,
+      "protected_position_error_m": 0.0,
+      "protected_normal_error": 0.0
+    }
+  ],
+  "checks": {
+    "anatomy_protected_positions_exact": true,
+    "anatomy_protected_normals_exact": true,
+    "collar_protected_positions_exact": true,
+    "collar_protected_normals_exact": true,
+    "eye-0_protected_positions_exact": true,
+    "eye-0_protected_normals_exact": true,
+    "eye-1_protected_positions_exact": true,
+    "eye-1_protected_normals_exact": true,
+    "oral-upper-teeth_protected_positions_exact": true,
+    "oral-upper-teeth_protected_normals_exact": true,
+    "oral-lower-teeth_protected_positions_exact": true,
+    "oral-lower-teeth_protected_normals_exact": true,
+    "oral-lining_protected_positions_exact": true,
+    "oral-lining_protected_normals_exact": true,
+    "oral-tongue_protected_positions_exact": true,
+    "oral-tongue_protected_normals_exact": true
+  },
+  "passed": true
+}

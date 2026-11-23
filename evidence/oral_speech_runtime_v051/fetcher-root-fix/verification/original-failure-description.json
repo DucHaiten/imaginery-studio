@@ -1,0 +1,32 @@
+{
+  "observed_by": "Root during final main integration; independently reproduced here with the exact historical script.",
+  "mechanism": "Each payload is resolved to an absolute path, but the unnormalized relative root is passed to path.relative_to when recording the first verified payload.",
+  "relative_root": "runtime/models/piper-vi-vais1000",
+  "expected_failure_reproduced": true,
+  "script": {
+    "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/historical/fetch_models_v050.py",
+    "bytes": 3390,
+    "sha256": "f8ddb1ffdcac2b5b2680f7e6214a7ed5f24642f3de3edad72a82e3a9debbcd7c"
+  },
+  "receipt": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/historical/fetch_models_v050.py",
+      "--root",
+      "runtime/models/piper-vi-vais1000",
+      "--verify"
+    ],
+    "cwd": "/workspace/scratch/4e40bba42bb2/imaginery-studio",
+    "exit_code": 1,
+    "stdout": {
+      "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verification/original-relative-root-failure.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verification/original-relative-root-failure.stderr.txt",
+      "bytes": 1042,
+      "sha256": "fc393176402b4ffa60ac34d55360446cd9f94d0ca8a5758b8f40700e3a912435"
+    }
+  }
+}

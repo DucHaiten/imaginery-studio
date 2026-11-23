@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/historical/fetch_models_v050.py", line 57, in <module>
+    args=parser.parse_args();result=fetch(args.root,args.verify);print(json.dumps({'status':result['status'],'files':len(result['files']),'bytes':result['bytes']}))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/historical/fetch_models_v050.py", line 51, in fetch
+    results.append({'path':str(path.relative_to(root)),'sha256':item['sha256'],'bytes':item['bytes']})
+                               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/models/piper-vi-vais1000/vi_VN-vais1000-medium.onnx' is not in the subpath of 'runtime/models/piper-vi-vais1000'

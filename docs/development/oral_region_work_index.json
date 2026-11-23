@@ -1,0 +1,307 @@
+{
+  "schema": "imaginery.work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "work_packages": [
+    "WP04",
+    "WP06"
+  ],
+  "objective": "One reusable public oral-region binding with actual source dental/tongue geometry, retained lip ownership, native joint motion and shared public speech/native/animated GLB consumers",
+  "status": "bounded_qualification_complete_frozen_handoff_ready_for_root_publication",
+  "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+  "predecessor_application_hash": "0d4db13ea59bfa678ad17800c25b55cf26b3d908b06c5cfcd6e31ef57f8e9896",
+  "predecessor_publication": {
+    "version": "v0.5.1-progress.5",
+    "commit": "45a3715f611e18f5e3f38258d567943bb9ac81a3",
+    "tree": "c9d07b06a2b848000c2c92c3d35b72e2f58a6131",
+    "verified_by": "root"
+  },
+  "api_document": "docs/api/oral_region_v051.md",
+  "application_files": [
+    "app/imaginery/oral_region.py",
+    "app/imaginery/oral_makehuman.py",
+    "app/imaginery/face_performance.py",
+    "app/imaginery/face_body_composition.py",
+    "app/imaginery/actors.py",
+    "app/imaginery/extension_routes.py",
+    "app/imaginery/tool_schemas_v050.py",
+    "app/imaginery/media_tools.py"
+  ],
+  "test_files": [
+    "tests/test_oral_region_v051.py",
+    "tests/test_oral_region_consumer_v051.py",
+    "tests/test_speech_asset_retention_v051.py",
+    "tests/test_oral_ownership_consumer_v051.py",
+    "tests/test_oral_media_consumer_v051.py",
+    "tests/test_oral_qualification_v051.py"
+  ],
+  "tools": [
+    "tools/qualify_oral_region_v051.py",
+    "tools/consume_oral_region_v051.py",
+    "tools/consume_oral_ownership_v051.py",
+    "tools/consume_oral_media_v051.py"
+  ],
+  "public_routes": [
+    "face.bind_oral_region",
+    "media.speech_to_face",
+    "face.from_audio",
+    "face.compose_body",
+    "timeline.set",
+    "render.start",
+    "export.glb",
+    "export.video",
+    "project.bundle"
+  ],
+  "source": {
+    "manifest_sha256": "365ea0e569b0a7f743e3d93d45d0a653e153c32d25adfe34c21e6cbecefdd676",
+    "raw_consumer_inputs": 11,
+    "verified_package_files": 44,
+    "license": "CC0-1.0",
+    "official_pack_verification_sha256": "c517b29e389d3410adda6c5310f3698eda705d50c1093b9cf79444d2acff1a0d",
+    "source_uv_conversion": "Original OBJ vt and corner indices retained; native coordinates are (u, 1-v) before Float32 packing",
+    "source_geometry": "32 tooth shells, one connected lining retaining all 34 cross-owner triangles, and actual tongue01; helper proxies only supply source correspondence",
+    "skin_transfer": "MakeHuman source_total_fraction; generic explicit default parent_fraction; old skin retained as byte-hashed JSON and validated against exact declared transfer"
+  },
+  "speech_runtime": {
+    "model_sha256": "ec7c89e2c85f4d1edc24b6120c18aaf1bda614f06b511567eb9c7c0de15e2dab",
+    "config_sha256": "fafb9da1354ed4b77c31af228ed41fb41cd825c14cffa105454b25e6ae751ee0",
+    "provenance_integration_owned_by": "root",
+    "planned_evidence_root": "evidence/oral_speech_runtime_v051"
+  },
+  "attempts": [
+    {
+      "id": "consumer_clock_failure_a",
+      "original_path": "/workspace/scratch/fd1dccedd6db/oral_consumer_clock_failure_a",
+      "status": "retained_delayed_nonzero_onset_failure",
+      "accepted": false,
+      "resolution": "Oral-only zero-face and held-body FK continuity admission before transaction",
+      "retained_path": "evidence/oral_region_v051/consumer_clock_failure_a"
+    },
+    {
+      "id": "source_preflight_a",
+      "original_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/source_preflight_a",
+      "status": "raw_source_import_only",
+      "accepted": false,
+      "retained_path": "evidence/oral_region_v051/source_preflight_a"
+    },
+    {
+      "id": "attempt_a",
+      "original_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_a",
+      "application_hash": "e0c8a1452fed4a6794f352c32ee6fe5db5bfc8d85f8c9689df8cac19f37f8589",
+      "status": "failed_first_native_render_texture_descriptor",
+      "accepted": false,
+      "resolution": "Renderer descriptor projects supported fields; complete source provenance remains retained",
+      "retained_path": "evidence/oral_region_v051/attempt_a"
+    },
+    {
+      "id": "attempt_b",
+      "original_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_b",
+      "application_hash": "347b9d5e613e582f2dcb4a5d6400e383a69b875b5c8d5487fde932551224ae99",
+      "status": "stopped_after_actual_visual_rejection_before_video",
+      "accepted": false,
+      "review_sha256": "5250da1e8d3fa4a7bb4a35301c15d710a73ab5e68648770759f170279b7696ab",
+      "stop_sha256": "32e19775e5176b272dcc94d6268030b7cf9890c56258c00829e9878c86668f2f",
+      "resolution": "Correct missed OBJ V-origin conversion before judging jaw transfer",
+      "retained_path": "evidence/oral_region_v051/attempt_b"
+    },
+    {
+      "id": "attempt_c",
+      "original_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_c",
+      "application_hash": "37e8d0db6791812f3ecacfc7f63c8cbd87ba1112723813f7b0fa3a3b0a90d1e7",
+      "qualifier_sha256": "2821bab7d2025d2f6f6de1ef5659bccd919fcf469df20657f6ba2a4644033a96",
+      "consumer_sha256": "e36247259a76b2e4d25c5355ff6816a93393c38923a699f3fb8f8fd25516d4c9",
+      "status": "stopped_after_actual_oral_placement_rejection_before_video",
+      "accepted": false,
+      "review_sha256": "735f5b35f24428d34ad98d6f1e5da9c7553ce6212ba1ebfae216d19355f3673d",
+      "stop_sha256": "6b5677b1810d5933c557c189c1fd6b19e5a16299ba0a7ff0be21360988559e50",
+      "resolution": "Explicit source-total skin rebind within original positive jaw support; UV repair accepted as component observation",
+      "retained_path": "evidence/oral_region_v051/attempt_c"
+    },
+    {
+      "id": "attempt_d",
+      "original_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d",
+      "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "qualifier_sha256": "2821bab7d2025d2f6f6de1ef5659bccd919fcf469df20657f6ba2a4644033a96",
+      "consumer_sha256": "180e0a043d149ad71fde50cf818273e4df7bf8ff350d91a6de673d45a055c681",
+      "status": "failed_after_completed_native_video_before_mux_and_summary",
+      "accepted": false,
+      "original_normal_mask_predicate": "Known position-only normal mask; original status and measurements remain unchanged. A separate checker validates canonical incident-topology normal support.",
+      "still_reviews": [
+        {
+          "path": "evidence/oral_region_v051/attempt_d/actual-native-still-review.json",
+          "sha256": "7ff7ae52f47292699ae79c4e42102a7e0c454f27148d1410b265db0594b3f1f9"
+        },
+        {
+          "path": "evidence/oral_region_v051/attempt_d/actual-native-additional-still-review.json",
+          "sha256": "b37d2f7d53d84ff72e4345954009d7496628f3f0330a5114f12f0c6d84d8187b"
+        }
+      ],
+      "original_summary_exists": false,
+      "native_video_frames": 175,
+      "failure": "Review mux imports missing imageio_ffmpeg; independent review generator also lacked av. Existing native ffmpeg/ffprobe are used by the separate follow-on.",
+      "retained_path": "evidence/oral_region_v051/attempt_d"
+    },
+    {
+      "id": "attempt_d_continuation_a",
+      "original_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a",
+      "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "status": "portable_and_media_complete_summary_later_finalized_normal_predicate_separately_corrected",
+      "accepted": false,
+      "scope": "post_video_follow_on",
+      "parent_attempt": "attempt_d",
+      "native_video_rendered_in_this_run": false,
+      "original_parent_summary_remains_absent": true,
+      "retained_path": "evidence/oral_region_v051/attempt_d_continuation_a",
+      "summary_path": "evidence/oral_region_v051/attempt_d_continuation_a/summary.json",
+      "summary_sha256": "093e55718c734eb7003527c14f1dbcc287ca725b917e1f1247ffe6d0a1c47c91",
+      "original_execution_exit_code": 1,
+      "original_summary_serialization_failed": true,
+      "summary_produced_by_separate_read_only_finalizer": true,
+      "final_review_path": "evidence/oral_region_v051/attempt_d_continuation_a/actual-native-final-review.json",
+      "final_review_sha256": "c76626d85f01eeb2ab3b6f3528ae36308f537c16651bf9957163eddb6f7cd970",
+      "numeric_summary_passed": false,
+      "bounded_visual_review_passed": true
+    },
+    {
+      "id": "ownership_correction_d",
+      "original_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/ownership_correction_d",
+      "retained_path": "evidence/oral_region_v051/ownership_correction_d",
+      "status": "retained_failed_literal_capture_context_comparison",
+      "accepted": false,
+      "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "summary_sha256": "801f2572bfb889d7652aa532ac4672c2f32d1e42122d087cc863b1e2a64a7a37",
+      "native_artifacts_regenerated": false
+    },
+    {
+      "id": "ownership_correction_d_recheck_a",
+      "original_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/ownership_correction_d_recheck_a",
+      "retained_path": "evidence/oral_region_v051/ownership_correction_d_recheck_a",
+      "status": "passed_independent_corrected_capture_ownership",
+      "accepted": true,
+      "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "summary_sha256": "3cb021bd74c150aa99860d03721b7aeb5a4ab6552d030da02a060dfaf9513dfd",
+      "native_artifacts_regenerated": false
+    }
+  ],
+  "regressions": [
+    {
+      "original_path": "qualification-receipts/e0c8-affected-111.json",
+      "application_hash": "e0c8a1452fed4a6794f352c32ee6fe5db5bfc8d85f8c9689df8cac19f37f8589",
+      "passed": 111,
+      "skipped": 0,
+      "scope": "Oral operation, inherited normal and actor/surface/portable seams, speech retention"
+    },
+    {
+      "original_path": "qualification-receipts/347b-focused-60.json",
+      "application_hash": "347b9d5e613e582f2dcb4a5d6400e383a69b875b5c8d5487fde932551224ae99",
+      "passed": 60,
+      "skipped": 0,
+      "scope": "Material descriptor correction with oral operation/consumer, speech and normal regressions"
+    },
+    {
+      "original_path": "qualification-receipts/37e8-focused.json",
+      "application_hash": "37e8d0db6791812f3ecacfc7f63c8cbd87ba1112723813f7b0fa3a3b0a90d1e7",
+      "passed": 63,
+      "skipped": 0,
+      "scope": "UV correction, oral operation and independent consumer, inherited normal/paint, speech retention",
+      "receipt_sha256": "df7efae9bb7a6370c02985557ddadca8164c5954dd5f24df5a0836f81700f650",
+      "later_harness_only_change": "Actual AAC cross-correlation sample lag and PCM error records; exercised by subsequent native attempt"
+    },
+    {
+      "original_path": "qualification-receipts/6793-focused.json",
+      "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "passed": 72,
+      "skipped": 0,
+      "scope": "Explicit source-total policy and previous-skin retention, independent source/UV/dental/clock consumer, inherited normal/paint and speech retention",
+      "receipt_sha256": "86af308239d8b80fb789921100e0e082023bbfa5619217dfa99c7d03aaeb956a",
+      "all_recorded_app_test_tool_inputs_unchanged_during_run": true
+    },
+    {
+      "original_path": "/workspace/scratch/fd1dccedd6db/oral_affected_regression_6793/attempt_a",
+      "retained_path": "evidence/oral_region_v051/affected-regression-6793/summary.json",
+      "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "passed": 62,
+      "skipped": 0,
+      "scope": "Separate four-module complement: actor_surface 24, actor_v050 7, surface_domain_deformation 15, portable_import 16. The current 72-case scope was verified unchanged and not rerun.",
+      "receipt_sha256": "366e376efcff7217a333d44c787dfadb1cc5730e4647c2abf870980a0a1f3571",
+      "all_recorded_app_test_tool_inputs_unchanged_during_run": true
+    },
+    {
+      "original_path": "/workspace/scratch/fd1dccedd6db/oral_owner_correction_validation/attempt_a",
+      "retained_path": "evidence/oral_region_v051/normal-support-diagnostics/oral_owner_correction_validation/attempt_a/summary.json",
+      "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "passed": 5,
+      "skipped": 0,
+      "scope": "Separate ownership checker only, actual duplicated-corner protected-normal mutation and the diagnosed 94-vertex mask fixture; no native rerender.",
+      "receipt_sha256": "5c345b1cf5360d961d0497175541cf76ddc65fdfbda5538672d61f02db3607a4",
+      "all_recorded_app_test_tool_inputs_unchanged_during_run": true
+    },
+    {
+      "retained_path": "evidence/oral_region_v051/ownership-validation/attempt_b/summary.json",
+      "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "passed": 13,
+      "skipped": 0,
+      "scope": "Separate post-video continuation admission",
+      "receipt_sha256": "58e5bc1baaebe3175ea6e2e45669f5e4ee85ef61de4d9562ddfba66d9d10b7a4",
+      "all_recorded_app_test_tool_inputs_unchanged_during_run": true
+    },
+    {
+      "retained_path": "evidence/oral_region_v051/ownership-validation/attempt_c/summary.json",
+      "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "passed": 16,
+      "skipped": 0,
+      "scope": "Explicit later scalar-finalizer and failed continuation provenance",
+      "receipt_sha256": "7000b3610c4b2340cd8afa725080e5a43efe6d2ba65964b07b75750e8041fcbc",
+      "all_recorded_app_test_tool_inputs_unchanged_during_run": true
+    },
+    {
+      "retained_path": "evidence/oral_region_v051/ownership-validation/attempt_d/summary.json",
+      "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "passed": 20,
+      "skipped": 0,
+      "scope": "Final captured-domain dependency relocation, exact-byte lineage and ownership",
+      "receipt_sha256": "9c56d9feea21b536ada9e444b704d0df2a376cba1c6f8ed58932d31a780740ea",
+      "all_recorded_app_test_tool_inputs_unchanged_during_run": true
+    },
+    {
+      "retained_path": "evidence/oral_region_v051/qualifier-regression-6793/summary.json",
+      "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "passed": 27,
+      "skipped": 0,
+      "scope": "Final combined current tool gate including all20 ownership cases, actual media and qualifier normal-mask/mux/EXR serialization",
+      "receipt_sha256": "1763619586f78363043d85ac0b94634eedf5bcc7d45be42be1ebf6468a0b7945",
+      "all_recorded_app_test_tool_inputs_unchanged_during_run": true
+    }
+  ],
+  "unique_test_total_claimed": false,
+  "retention": {
+    "state": "archive_verified_and_all_files_independently_restored",
+    "manifest": "evidence/oral_region_v051/retained-data-manifest.json",
+    "manifest_sha256": "8159b1beeab4515811927bca4f509fef710c99aa2caf5f0dadbf712650228867",
+    "proof": "evidence/oral_region_v051/retention-roundtrip.json",
+    "proof_sha256": "1d2a918d6894161b17149c0952c6188bfe728d6daef10200dc45281e813f0639",
+    "archive_sha256": "4e9336103b1e46a98e02ffa193c2a7deb149ac7343d2d69e7944f30eaf1da8a6",
+    "archive_bytes": 1567772480,
+    "archive_parts": 1568,
+    "retained_files": 25063,
+    "raw_exr_files": 248,
+    "post_retention_wrapper_update": "evidence/oral_region_v051/post-retention-wrapper/update.json"
+  },
+  "protected_contract": "Old source positions, UVs, triangles, material assignments, joint frames, body clocks and painted surface remain retained. The new MakeHuman source-total policy explicitly rebinds neutral body motion within 869 positive jaw-support vertices; all 4,411 zero-support rows remain exact. Native and GLB share target_linear normals, facial source clock and fixed-axis jaw rotation.",
+  "scope": "CPU native retained oral mechanism with exact source/skin/paint ownership; bounded oral articulation and portable visual replay reviewed. Frontal lower teeth remain partly occluded; brief actual speech peak is documented.",
+  "final_character_acceptance": false,
+  "natural_speech_acceptance": false,
+  "six_character_qualification_set_expanded": false,
+  "pending": [],
+  "main_version_and_master_updates_owned_by": "root",
+  "frozen_tool_hashes": {
+    "tools/qualify_oral_region_v051.py": "4d74d7002a94fd2d0735b9ff024ed8f5fcdb975921e3ac5e73a59502d540a031",
+    "tools/consume_oral_region_v051.py": "180e0a043d149ad71fde50cf818273e4df7bf8ff350d91a6de673d45a055c681",
+    "tools/consume_oral_ownership_v051.py": "9c20abdef27c8908bf91a714648809c133b2972e4685b48ccc6f72db57cb2135",
+    "tools/consume_oral_media_v051.py": "718b8091ff4eb1c130a5e8dde79e720905f484e01632f1a9beba8c41cca76838"
+  },
+  "qualification_decision": "qualification-receipts/oral-region-qualification-decision-v051.json",
+  "future_qualifier_native_specimen_rerun_claimed": false,
+  "qualification_decision_sha256": "2ec947388fb88def5b271b3d64f6ceed7e29ce7a298b68b39d5a931da4cbbdbb",
+  "publication_performed_by_this_handoff": false,
+  "remaining_blocker_for_this_bounded_handoff": null
+}

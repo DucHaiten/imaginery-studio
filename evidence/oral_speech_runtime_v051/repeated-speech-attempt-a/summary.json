@@ -1,0 +1,56 @@
+{
+  "schema": "imaginery.actual-public-speech-retention.v1",
+  "passed": true,
+  "checks": {
+    "both_actual_wav_clocks_match_receipts": true,
+    "both_actual_waveforms_finite_nonzero": true,
+    "first_wav_and_manifest_unchanged": true,
+    "distinct_waveforms_have_distinct_paths": true,
+    "first_media_records_preserved": true,
+    "first_asset_records_preserved": true,
+    "first_alignment_reused_after_repeat": true,
+    "first_media_records_preserved_after_reopen": true,
+    "both_voice_config_hashes_recorded": true,
+    "application_unchanged": true
+  },
+  "application_hash": "164f521e7db34a675eac2ffc0e29657a01b66369bda6d1116e73479fd828a7d3",
+  "different_actual_waveforms_observed": true,
+  "request": {
+    "text": "Miệng mở rồi khép lại."
+  },
+  "first_input_hashes": {
+    "path": {
+      "path": "/workspace/scratch/fd1dccedd6db/oral_speech_retention_native/attempt_a/project/media/speech/47b5928d7bf493ee1dc2403ce03dd22057d8c971e9f274c97fcf848d00e88a43.wav",
+      "sha256": "47b5928d7bf493ee1dc2403ce03dd22057d8c971e9f274c97fcf848d00e88a43"
+    },
+    "alignment_path": {
+      "path": "/workspace/scratch/fd1dccedd6db/oral_speech_retention_native/attempt_a/project/media/speech/f2308f83f03390b10ed2d344b0db54685754d30d910423d428c81e981643e28c.json",
+      "sha256": "f2308f83f03390b10ed2d344b0db54685754d30d910423d428c81e981643e28c"
+    }
+  },
+  "decoded": [
+    {
+      "rate": 22050,
+      "sample_count": 24320,
+      "finite": true,
+      "nonzero": true,
+      "sha256": "47b5928d7bf493ee1dc2403ce03dd22057d8c971e9f274c97fcf848d00e88a43"
+    },
+    {
+      "rate": 22050,
+      "sample_count": 24064,
+      "finite": true,
+      "nonzero": true,
+      "sha256": "afbefc1d97b8ff0d346df963dbf5b8da4186cbcdde1a0675f7945e7f2197eaf9"
+    }
+  ],
+  "runtime_versions": {
+    "piper-tts": "1.8.0",
+    "onnxruntime": "1.32.0",
+    "onnx": "1.23.2",
+    "soundfile": "0.14.0"
+  },
+  "scope": "Actual public repeated speech production, asset retention and reuse after reopen",
+  "audio_perceptual_quality_claimed": false,
+  "natural_lip_sync_acceptance": false
+}

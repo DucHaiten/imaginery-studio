@@ -1,0 +1,42 @@
+{
+  "schema": "imaginery.actual-native-oral-review.v1",
+  "observer": "root",
+  "application_hash": "347b9d5e613e582f2dcb4a5d6400e383a69b875b5c8d5487fde932551224ae99",
+  "accepted": false,
+  "status": "held_for_source_texture_mapping_diagnosis",
+  "observed_images": [
+    {
+      "path": "rest-front.png",
+      "sha256": "46ceedf96a5ed3a09b8d13ea4b1d77ba5aa23cb838d5d9e83d35bb5a8892c5aa"
+    },
+    {
+      "path": "rest-mouth.png",
+      "sha256": "fe1a2d2d611bd1551c6ac9795aac49b01fe8d038faf4e01fa0737c6ec860fdb7"
+    },
+    {
+      "path": "interior-mouth.png",
+      "sha256": "bc24f72cc10c6a7e1413dffaa8cfaaae78783622e116369656bb3bbab9823576"
+    },
+    {
+      "path": "peak-mouth.png",
+      "sha256": "c478cd634b48fd845bc695a14c2403396d75e0bf1eab49dd73a3c9832b4757e5"
+    },
+    {
+      "path": "peak-oblique.png",
+      "sha256": "a92170b9fa3499dfb53a255546e24152f97e9b33b48aa2f88c722bf870f58572"
+    }
+  ],
+  "observations": [
+    "Rest frontal and mouth views retain the original head, UV grid, cheek paint and collar, with a narrow dark mouth contour.",
+    "Actual interior and peak views show an aperture between upper and lower lips.",
+    "The frontal and oblique peak show a small gray upper dental segment with adjacent red rounded internal segments; the lower dental row is not visually readable.",
+    "The official teeth atlas was separately viewed. Its tooth islands are gray/white and its gingival/lining islands are red."
+  ],
+  "diagnosis_pending": {
+    "question": "Whether raw OBJ vt values were carried into native coordinates without the source V-origin conversion",
+    "primary_code_reference": "The existing ordinary OBJ importer in app/imaginery/assets.py flips V before storing native UVs.",
+    "independent_sampling_probe": "assigned to inspect_goal; not yet a verified cause"
+  },
+  "scope": "Actual still-image observation only; no completed native sequence or final oral acceptance",
+  "unmodified_prior_attempt": "attempt_a retains its own unsupported texture metadata failure and original app bytes"
+}

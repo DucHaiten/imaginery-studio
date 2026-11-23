@@ -17,6 +17,7 @@ def digest(path):
 
 
 def fetch(root,verify_only=False):
+    root=Path(root).resolve()
     entries=[]
     for manifest in sorted(root.rglob('manifest.json')):
         files=json.loads(manifest.read_text()).get('files',[])

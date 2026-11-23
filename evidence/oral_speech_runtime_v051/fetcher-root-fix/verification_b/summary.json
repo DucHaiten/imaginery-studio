@@ -1,0 +1,64 @@
+{
+  "schema": "imaginery.model-fetcher-relative-root-regression.v1",
+  "passed": true,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verification_b/pytest-tmp",
+    "--junitxml",
+    "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verification_b/junit.xml",
+    "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/overlay/tests/test_fetch_models_root_v051.py"
+  ],
+  "cwd": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/overlay",
+  "environment": {
+    "PYTHONPATH": "/workspace/scratch/4e40bba42bb2/imaginery-studio/runtime/python",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"
+  },
+  "exit_code": 0,
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "all_captured_inputs_unchanged": true,
+  "application_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+  "code": {
+    "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/overlay/tools/fetch_models_v050.py",
+    "bytes": 3420,
+    "sha256": "95ef57fef5d38ce1c5468e572fb7d5b69c9144eed04136b0cde62cf6ea34bb14"
+  },
+  "test": {
+    "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/overlay/tests/test_fetch_models_root_v051.py",
+    "bytes": 3018,
+    "sha256": "453ec39fd4eddf4a09311bd8a08e63b37e44da387410d9c5e387c8d3071f17e6"
+  },
+  "original_verification_summary": {
+    "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verification/summary.json",
+    "bytes": 4556,
+    "sha256": "fce23fb43db37f47e0ce11db3da4f5c067d8289bcb6696e90bdcf0c0562dec8b"
+  },
+  "original_verification_scope": "The old relative-root failure and fixed four-file actual verification already succeeded. Initial test collection failed because pytest was absent from the unconfigured interpreter path; this fresh attempt changes only the test runtime path.",
+  "actual_model_verification_not_repeated": true,
+  "harness": {
+    "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verify_regression.py",
+    "bytes": 3896,
+    "sha256": "192962e810e3051e02b4d9c82087d31b16b67313550eae1905213f3cd922d66f"
+  },
+  "stdout": {
+    "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verification_b/stdout.txt",
+    "bytes": 98,
+    "sha256": "ed0d6c079627b8413ba6fa1e9b0419bf2bb3f2c7f1917b91d9f908f1f9a678d2"
+  },
+  "stderr": {
+    "path": "/workspace/scratch/fd1dccedd6db/speech_fetcher_root_fix/verification_b/stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

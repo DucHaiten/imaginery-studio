@@ -1,0 +1,10 @@
+Observed stdout/stderr returned by the review-watcher tool session 33079.
+This is a retained observation of that separate watcher failure, not the original native qualifier log.
+
+Traceback (most recent call last):
+  File "/workspace/scratch/fd1dccedd6db/oral_region_native/create_decoded_video_review.py", line 11, in <module>
+    import av
+ModuleNotFoundError: No module named 'av'
+
+Repeating with the application/runtime PYTHONPATH produced the same missing-av exception.
+configure_runtime() exposed existing imageio, soundfile and OpenCV, but no av or imageio_ffmpeg.

@@ -1,0 +1,119 @@
+{
+  "time_seconds": 0.8243083900226758,
+  "oral_binding_id": "e1bd5e55d4d3026ced3523cc3156d4f1398dea3f0bb4586e9c1b409322d3def4",
+  "normal_basis": {
+    "schema": "imaginery.face-target-normals.v1",
+    "policy": "target_linear",
+    "base_sha256": "7e3b951581ac50ac795bcf8edd50045bd6f689779bd91c41eeb85667c3b9a4d5",
+    "target_deltas_sha256": "e62dc5f27597b0670d76ae1873f8f0d4ea24ee117654d03a7b1b965941d67486",
+    "active_sha256": "e7bf763f91449325cf52bb03d6bd6167ec18d514c71f3e0644100fb0b144ad5e",
+    "support_sha256": "9f422c00bfc039703fda8b5c7a48627fdbf6b83c72a7da50e648f719ab94874d",
+    "vertices": 10256,
+    "targets": 5,
+    "component_type": "Float32",
+    "support": "active vertices incident to faces containing a displaced vertex of that target",
+    "minimum_direction_length": 1e-06
+  },
+  "jaw_angle_deg": 9.0,
+  "weights": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "protected_vertices": 4119,
+  "protected_position_max_m": 0.0,
+  "protected_normal_component_max": 0.020934830722868503,
+  "rim_centroid_separation_m": 0.012310351651682932,
+  "contact": {
+    "upper_lower_min_vertex_distance_m": 0.005460238655387637,
+    "lip_dental_min_vertex_distance_m": 0.00722176787068691,
+    "tongue_dental_min_vertex_distance_m": 0.0002885666158150589,
+    "scope": "actual source vertex proximity; not a collision-free or tissue-contact acceptance claim"
+  },
+  "parts": [
+    {
+      "part_id": "oral-upper-teeth",
+      "role": "upper_teeth",
+      "transition_faces": 0,
+      "rigid": true
+    },
+    {
+      "part_id": "oral-lower-teeth",
+      "role": "lower_teeth",
+      "transition_faces": 0,
+      "rigid": true
+    },
+    {
+      "part_id": "oral-lining",
+      "role": "lining",
+      "transition_faces": 34,
+      "rigid": false
+    },
+    {
+      "part_id": "oral-tongue",
+      "role": "tongue",
+      "transition_faces": 0,
+      "rigid": false
+    }
+  ],
+  "front_visibility": {
+    "grid": [
+      96,
+      64
+    ],
+    "perspective_roi": [
+      [
+        -0.10736572438320822,
+        -0.007573993614556617
+      ],
+      [
+        0.07757357279990174,
+        0.04834546340168485
+      ]
+    ],
+    "hit_counts_by_part": {
+      "anatomy": 3329,
+      "collar": 0,
+      "eye-0": 0,
+      "eye-1": 0,
+      "oral-lining": 18,
+      "oral-lower-teeth": 1072,
+      "oral-tongue": 1725,
+      "oral-upper-teeth": 0
+    },
+    "misses": 0,
+    "scope": "closest two-sided opaque actor geometry in actual projected true-rim ROI",
+    "candidate_triangles": 3567
+  },
+  "oblique_visibility": {
+    "grid": [
+      96,
+      64
+    ],
+    "perspective_roi": [
+      [
+        -0.11647050779529658,
+        -0.02551507043954787
+      ],
+      [
+        0.029901802937275544,
+        0.0285386281093016
+      ]
+    ],
+    "hit_counts_by_part": {
+      "anatomy": 4061,
+      "collar": 0,
+      "eye-0": 0,
+      "eye-1": 0,
+      "oral-lining": 0,
+      "oral-lower-teeth": 758,
+      "oral-tongue": 1172,
+      "oral-upper-teeth": 0
+    },
+    "misses": 153,
+    "scope": "closest two-sided opaque actor geometry in actual projected true-rim ROI",
+    "candidate_triangles": 2950
+  }
+}

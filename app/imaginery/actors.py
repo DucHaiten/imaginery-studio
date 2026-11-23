@@ -623,6 +623,11 @@ def export_binding(builder, actor, mesh_node_index, conversion_matrix, *, projec
     rig, skin, rest = actor['rig'], actor['skin'], actor['rest_mesh']; validate_rig(rig)
     # Verify binding before writing any glTF relationships.
     deform_mesh(rest['vertices'], rest['faces'], rig, skin)
+    if actor.get('oral_region'):
+        if project_dir is None:
+            raise ValueError('Oral actor export requires its dependency root')
+        from .oral_region import validate_oral_binding
+        validate_oral_binding(actor, project_dir)
     conversion = np.asarray(conversion_matrix, dtype=float)
     if conversion.shape != (4, 4) or not np.isfinite(conversion).all() or abs(np.linalg.det(conversion[:3, :3]) - 1) > 1e-6:
         raise ValueError('Actor export requires a proper unit coordinate conversion')
@@ -732,6 +737,11 @@ def prepare_actor_geometry(snapshot, project_dir):
         original_rest = actor['rest_mesh']; rest = original_rest; current = _rest_from_entity(snapshot, project, eid)
         if mesh_identity(current['vertices'], current['faces']) != actor['skin']['mesh_identity']:
             raise ValueError('Actor geometry changed; compute a new skin binding for the edited rest mesh')
+        if actor.get('oral_region'):
+            from .oral_region import validate_oral_binding
+            if current != original_rest:
+                raise ValueError('Oral actor current rest parts or material assignments changed; explicitly rebind')
+            validate_oral_binding(actor, project)
         surface = None
         if actor.get('surface_binding'):
             from .actor_surface import validate_binding

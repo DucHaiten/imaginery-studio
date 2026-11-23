@@ -1,0 +1,1284 @@
+{
+  "job": {
+    "id": "render_88cf122454dc",
+    "kind": "render",
+    "status": "completed",
+    "source_id": "project_3286cb8aca83",
+    "revision": 50,
+    "requested_revision": 50,
+    "actual_source_revision": 50,
+    "project_dir": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project",
+    "output_dir": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc",
+    "created_at": 1795386490.1331718,
+    "started_at": 1795386490.2097719,
+    "finished_at": 1795386508.8714163,
+    "settings": {
+      "width": 480,
+      "height": 480,
+      "spp": 32,
+      "batch_spp": 8,
+      "backend": "mitsuba",
+      "device": "cpu",
+      "threads": 2,
+      "seed": 183,
+      "max_depth": 5,
+      "denoise": false,
+      "aov": false
+    },
+    "progress": {
+      "event": "render_finished",
+      "status": "completed",
+      "fraction": 1.0,
+      "revision": 50,
+      "elapsed_seconds": 2.584641715991893,
+      "peak_rss_bytes": 1300484096
+    },
+    "error": null,
+    "result": {
+      "status": "completed",
+      "revision": 50,
+      "source_id": "project_3286cb8aca83",
+      "snapshot_sha256": "7f471cbd3243f8e07df5457fe1ea478df0a9125059233808ae82fe432b59c9f3",
+      "camera": {
+        "position": [
+          0.035,
+          -0.63,
+          0.055
+        ],
+        "target": [
+          0,
+          0.065,
+          -0.025
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 33,
+        "near_clip": 0.02,
+        "far_clip": 1000,
+        "aperture_radius": 0,
+        "focus_distance": 10,
+        "exposure": 0,
+        "profile": "neutral",
+        "distortion": 0,
+        "chromatic_aberration": 0,
+        "grain": 0,
+        "shutter": 0
+      },
+      "display_profile": {
+        "distortion": 0.0,
+        "chromatic_aberration": 0.0,
+        "grain": 0.0,
+        "vignette": 0.0,
+        "contrast": 1.0,
+        "name": "neutral",
+        "exposure_ev": 0.0,
+        "view_transform": "fixed ACES fitted RGB curve then sRGB OETF",
+        "auto_exposure": false,
+        "lens_crop_scale": 1,
+        "lens_edge_policy": "inscribed lens crop; no stretched edge pixels"
+      },
+      "dimensions": [
+        480,
+        480
+      ],
+      "width": 480,
+      "height": 480,
+      "settings": {
+        "width": 480,
+        "height": 480,
+        "spp": 32,
+        "seed": 183,
+        "max_depth": 5,
+        "integrator": "path",
+        "denoise": false,
+        "batch_spp": 8,
+        "tile_size": 512,
+        "aov": false,
+        "transparent_background": false,
+        "release_native_before_postprocess": "auto",
+        "backend": "mitsuba",
+        "device": "cpu"
+      },
+      "paths": {
+        "snapshot": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/snapshot.json",
+        "metadata": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/frame.json",
+        "preview": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/preview.png",
+        "progress": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/progress.json",
+        "linear_exr": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/linear.exr",
+        "png": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/frame.png"
+      },
+      "renderer": {
+        "name": "Mitsuba",
+        "version": "3.9.1",
+        "drjit_version": "1.5.0",
+        "implementation_sha256": "c9e6fb56d18bc0e5b6740dfd2d84bf4bd8fbb88b13ac04e50ca01845ca2463dc",
+        "native_core_identity": null,
+        "variant": "llvm_ad_rgb",
+        "device": "CPU · Mitsuba LLVM/Embree",
+        "backend": "mitsuba",
+        "device_type": "cpu",
+        "device_selection": {
+          "id": "mitsuba:cpu",
+          "backend": "mitsuba",
+          "device": "cpu",
+          "device_type": "cpu",
+          "device_index": null,
+          "variant": "llvm_ad_rgb",
+          "label": "CPU · Mitsuba LLVM/Embree",
+          "name": "x86_64",
+          "vendor": "CPU",
+          "available": true,
+          "hardware_render_verified": true,
+          "requested_backend": "mitsuba",
+          "requested_device": "cpu",
+          "automatic_cpu_selection": false,
+          "required_features": [],
+          "feature_rejections": []
+        },
+        "native_curve_backend": null,
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "thread_count": 2
+      },
+      "scene_audit": {
+        "materials": {
+          "collar-blue": {
+            "source_type": "principled",
+            "source_id": "collar-blue",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "principled"
+          },
+          "eye-neutral": {
+            "source_type": "principled",
+            "source_id": "eye-neutral",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "principled"
+          },
+          "oral-teeth": {
+            "source_type": "principled",
+            "source_id": "oral-teeth",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [
+                "base_color"
+              ],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "principled"
+          },
+          "oral-tongue": {
+            "source_type": "principled",
+            "source_id": "oral-tongue",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [
+                "base_color"
+              ],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "principled"
+          },
+          "skin-grid-paint-d9458aa6d2de3de03836": {
+            "source_type": "principled",
+            "source_id": "skin-grid-paint-d9458aa6d2de3de03836",
+            "field_manifest": null,
+            "parameterization": "Mitsuba native, not full OpenPBR",
+            "texture_factors": {
+              "values": {},
+              "default": 1,
+              "applied_channels": [
+                "base_color",
+                "roughness"
+              ],
+              "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+            },
+            "unapplied_texture_layers": [],
+            "bsdf_plugin": "normalmap"
+          }
+        },
+        "shapes": {
+          "[\"anatomical-specimen\",\"anatomy\"]": {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "material_id": "skin-grid-paint-d9458aa6d2de3de03836",
+            "source_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/compiled-input/files/17d758dae1f750e26c10/part-65901005cb96e1d40d2e.ply",
+            "native_type": "ply"
+          },
+          "[\"anatomical-specimen\",\"collar\"]": {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "material_id": "collar-blue",
+            "source_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/compiled-input/files/17d758dae1f750e26c10/part-29a4e700cee234e0b263.ply",
+            "native_type": "ply"
+          },
+          "[\"anatomical-specimen\",\"eye-0\"]": {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "material_id": "eye-neutral",
+            "source_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/compiled-input/files/17d758dae1f750e26c10/part-2ec29dd33727ba5246ee.ply",
+            "native_type": "ply"
+          },
+          "[\"anatomical-specimen\",\"eye-1\"]": {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "material_id": "eye-neutral",
+            "source_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/compiled-input/files/17d758dae1f750e26c10/part-1f818223763672ac8211.ply",
+            "native_type": "ply"
+          },
+          "[\"anatomical-specimen\",\"oral-upper-teeth\"]": {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-upper-teeth",
+            "material_id": "oral-teeth",
+            "source_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/compiled-input/files/17d758dae1f750e26c10/part-eae64b38963a29600166.ply",
+            "native_type": "ply"
+          },
+          "[\"anatomical-specimen\",\"oral-lower-teeth\"]": {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lower-teeth",
+            "material_id": "oral-teeth",
+            "source_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/compiled-input/files/17d758dae1f750e26c10/part-6d9a840c11d8c5d351c7.ply",
+            "native_type": "ply"
+          },
+          "[\"anatomical-specimen\",\"oral-lining\"]": {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lining",
+            "material_id": "oral-teeth",
+            "source_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/compiled-input/files/17d758dae1f750e26c10/part-acbfd7da7079610076ac.ply",
+            "native_type": "ply"
+          },
+          "[\"anatomical-specimen\",\"oral-tongue\"]": {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-tongue",
+            "material_id": "oral-tongue",
+            "source_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/compiled-input/files/17d758dae1f750e26c10/part-71fb3bed5f21a0f48fb8.ply",
+            "native_type": "ply"
+          },
+          "[\"support\",null]": {
+            "entity_id": "support",
+            "part_id": null,
+            "material_id": "collar-blue",
+            "source_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/compiled-input/files/1d123fdedec3b9e1ae16/floor.ply",
+            "native_type": "ply"
+          }
+        },
+        "lights": {
+          "key": {
+            "type": "point",
+            "emission_direction": "local +Z",
+            "intensity": 0.65,
+            "quantity": "RGB radiant intensity"
+          },
+          "rim": {
+            "type": "point",
+            "emission_direction": "local +Z",
+            "intensity": 0.38,
+            "quantity": "RGB radiant intensity"
+          }
+        },
+        "coordinate_system": "metres, right handed, Z up",
+        "rotation_order": "local X then Y then Z, degrees",
+        "camera_fov_axis": "vertical",
+        "integrator_selection": {
+          "requested": "path",
+          "native": "path",
+          "has_participating_media": false,
+          "reason": "surface path transport is physically equivalent when no participating medium exists"
+        },
+        "unused_source_materials_not_loaded": [
+          "default",
+          "skin-grid"
+        ],
+        "directional_emitters": [],
+        "shape_index_mapping": [
+          {
+            "index": 1,
+            "native_id": "[\"anatomical-specimen\",\"anatomy\"]"
+          },
+          {
+            "index": 2,
+            "native_id": "[\"anatomical-specimen\",\"collar\"]"
+          },
+          {
+            "index": 3,
+            "native_id": "[\"anatomical-specimen\",\"eye-0\"]"
+          },
+          {
+            "index": 4,
+            "native_id": "[\"anatomical-specimen\",\"eye-1\"]"
+          },
+          {
+            "index": 5,
+            "native_id": "[\"anatomical-specimen\",\"oral-upper-teeth\"]"
+          },
+          {
+            "index": 6,
+            "native_id": "[\"anatomical-specimen\",\"oral-lower-teeth\"]"
+          },
+          {
+            "index": 7,
+            "native_id": "[\"anatomical-specimen\",\"oral-lining\"]"
+          },
+          {
+            "index": 8,
+            "native_id": "[\"anatomical-specimen\",\"oral-tongue\"]"
+          },
+          {
+            "index": 9,
+            "native_id": "[\"support\",null]"
+          }
+        ],
+        "shape_index_warning": "AOV indices may mix under partial pixel coverage; exact selection uses a native camera ray and source IDs.",
+        "unique_native_bitmap_objects": 5,
+        "scene_cache": {
+          "hit": false,
+          "content_sha256": "32b8bab2807814d235041bd445a9ab501a2e4118519bc57c94ae03b8a31e930d",
+          "camera_pose_updated": true,
+          "key_excludes": "camera pose, display controls, source revision, sampling count and random seed",
+          "asset_validation": "resolved path, byte size and modification timestamp"
+        }
+      },
+      "color": {
+        "raw_exr": "linear RGB scene radiance, no exposure or lens effects",
+        "png": "fixed camera exposure + ACES fitted + sRGB + selected display profile"
+      },
+      "motion_blur": {
+        "applied": false,
+        "shutter_seconds_requested": 0,
+        "method": "instantaneous source snapshot; timeline motion blur requires external temporal supersampling"
+      },
+      "memory": {
+        "released_before_postprocess": false,
+        "release_native_before_postprocess_policy": "auto",
+        "automatic_release_pixel_threshold": 8000000,
+        "peak_rss_bytes": 1300484096,
+        "scope": "this native worker process"
+      },
+      "sampling": {
+        "requested_spp": 32,
+        "max_wavefront_samples_per_batch": 1048576,
+        "tile_size": 512,
+        "complete_pixel_samples": 7372800,
+        "tile_mapping": "opaque tile coordinates delegated to the unchanged native full-frame camera; no upscaling",
+        "native_batches": 8
+      },
+      "timing": {
+        "build_seconds": 0.8119706290017348,
+        "render_seconds_synchronized": 1.4376862669741968,
+        "total_seconds": 2.583668242994463
+      },
+      "finite": true,
+      "mean_linear_rgb": [
+        0.17701520025730133,
+        0.18911144137382507,
+        0.21259444952011108
+      ]
+    },
+    "cancel_requested": false,
+    "basis": {
+      "source_hash": "3e3d2b9facae3173b8397091fc035a60758952190cf70b5777adc540dad6c917",
+      "assets": [
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/assets/external/a0ad911fc401b89f/222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8.wav",
+          "sha256": "222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8",
+          "bytes": 59948
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/anatomy.ply",
+          "sha256": "d733d7d60fd44caaf619b681b5c08f44a27bbf0b74237a5d310547f640033682",
+          "bytes": 259952
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/collar.ply",
+          "sha256": "26f8a18c2a164ca3e3008e185773090b109c7231a2babd6788b875afaf2b0457",
+          "bytes": 6126
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/eye-0.ply",
+          "sha256": "eeb8db37b595fe8aa18c598ba5d2375e20347c7f58f501c8cfcb06f61242fbc8",
+          "bytes": 17566
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/eye-1.ply",
+          "sha256": "be88217fcf35ea9f55f5fd90817f1da93a871b5591a83e0bcc182495dfc49747",
+          "bytes": 17566
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/face_body_composition/000ebea5d5c55a412422e58d/deformation.npz",
+          "sha256": "79de7dad1e636fb34f7df2d317eb52e843bcc587c920c2a42c7c5aa8c6c84dfb",
+          "bytes": 278221
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/face_body_composition/1e21160e60cbd6fc322104df/deformation.npz",
+          "sha256": "2e52c2969c05ea1606e7c78828291ddde093aeb3f7dd950e1ad59e2c2450f0b8",
+          "bytes": 333637
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/face_body_composition/82220ddd3162beba8b2d6d34/deformation.npz",
+          "sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+          "bytes": 256497
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/floor.ply",
+          "sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b",
+          "bytes": 452
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/1753468fd19c56c9eedcab6b/teeth-source.npz",
+          "sha256": "4011a5d53da514b6a306c2d29815011768003a4513e8e5208baa477ed0a284e5",
+          "bytes": 121115
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/2a314ba2895d8a05b179e0e5/mesh.ply",
+          "sha256": "77a19a95f9965d21238770a75c3c46bfa994a95301e35edbe41266b39ddb1367",
+          "bytes": 14574
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/36fb2130f350caa901bc51c2/source-ownership.npz",
+          "sha256": "31b123cb0289ae055183a7bfdb26d8a9a2b7df070a0f20ba7f5923c613ec0b8b",
+          "bytes": 215649
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/388a5f3a4fc7460a1a4f8bab/support.npz",
+          "sha256": "cd586a3070303e508952b2b006ada7f40e417bf99ecabad2d11c33eaa56a7549",
+          "bytes": 6344
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/5ad1a531a416e98e75421a53/mesh.ply",
+          "sha256": "4060bbaba16433be7dbf22a047225063eb7ee880c344679a4b2e324add45b9c9",
+          "bytes": 64112
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/604b16a558906b0c877749e4/oral-tongue-correspondence.npz",
+          "sha256": "6ddb25148d6defddf543b9b97f34f31dd94e2f713476f937246f1d6da3501eb4",
+          "bytes": 9398
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/73a44fe6d655f1ee5fa3ce16/tongue-source.npz",
+          "sha256": "59d4640a2b49c428638768c2302117460d214ef2c85a26e7dda8fc6c70e3def3",
+          "bytes": 4474
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/8821b9f71998214432893c16/oral-lower-teeth-correspondence.npz",
+          "sha256": "6d8c65050c3450f55ef6275fd2beb32b9e7bf47e5672f21801d8165d711a6191",
+          "bytes": 31378
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/94ff5556447444fd78c1b8b6/oral-upper-teeth-correspondence.npz",
+          "sha256": "11f31142f5c910cd0ca8160a7533d8d2e8ad0a561291394855731a75685db593",
+          "bytes": 31421
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/c84c8a849ade8ee6719273fb/previous-skin.json",
+          "sha256": "9b729d024d45f2c139fd6485e7d125407cecdb9f82dc09bfb1af01a8d8d0a309",
+          "bytes": 710518
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/d3d72b8a404e293d83a0af11/oral-lining-correspondence.npz",
+          "sha256": "a643c78b261d84c11f4877579efb7d9f8c3f89ac749fe41018763995fc2098d4",
+          "bytes": 59652
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/e0e7be02caa5bf721fa0cf7a/mesh.ply",
+          "sha256": "6cbdda9ce7004f4425f23658538384292d7e279207487a33cad9e5a49722e40f",
+          "bytes": 115776
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/e3b2f7295cf3373429c30868/mesh.ply",
+          "sha256": "fa9a301d428bd6d1e9f7dc34fbab51802fbf90a3effb43dfd148e4f9332943bb",
+          "bytes": 64368
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/surface_domains/domain-61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856.json",
+          "sha256": "61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856",
+          "bytes": 204346
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/media/alignment/f8148be4fdc25790c4cc3cd3e754cd91740aabfbfa074722a7155e8e319e818d.json",
+          "sha256": "f8148be4fdc25790c4cc3cd3e754cd91740aabfbfa074722a7155e8e319e818d",
+          "bytes": 10542
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/media/speech/222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8.wav",
+          "sha256": "222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8",
+          "bytes": 59948
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/media/speech/ea9c6d3ad7cc5864da46b51e117227ab858e9e992204f0c4ac3cbc7d4a4fd3c3.json",
+          "sha256": "4b3a1ce184348ae2b820a0768124b6ac1f5ac88d08c9acb6cc443b2e8b4953f7",
+          "bytes": 3920
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/HUMANFORGE_LICENSE",
+          "sha256": "06a96cd7061792a724da54b6b5b8435ea7328d4a241301092f9acd7e72d6db90",
+          "bytes": 1080
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/MAKEHUMAN_CC0.md",
+          "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c",
+          "bytes": 6962
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/MEDIAPIPE_LICENSE",
+          "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+          "bytes": 12331
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/face_map.json",
+          "sha256": "f8248d7423ea456151e9e873072ace782d409cc06a8db5c7e274390e6050f554",
+          "bytes": 19309
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/humanforge_faceMap.ts",
+          "sha256": "68729961cab3fba52d40554a6f6c5626b5dcd6f35e802055ca42f559df9b57d5",
+          "bytes": 17864
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/makehuman_base.obj",
+          "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+          "bytes": 1749303
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/source-mapping.npz",
+          "sha256": "f64f14bf675276e75417f75fca6d4162dd772d285486aa58c83f39518c8d6b06",
+          "bytes": 118253
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/upstream-manifest.json",
+          "sha256": "6507bb314fe7b7fb5514174b4c204517d4e827207d74b8d950788709dca1b5a9",
+          "bytes": 3777
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/teeth/teeth_base/teeth.mhmat",
+          "sha256": "3baeff72d9eb06ca16c3cff7ca2ab304216717dee247e0d88f1dc33037c8320e",
+          "bytes": 1086
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/teeth/teeth_base/teeth.png",
+          "sha256": "d0afb57869c6fbb56b98f5efc4aec629ee7593e70d8dd2bfb9de923acfb65f43",
+          "bytes": 1799930
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/teeth/teeth_base/teeth_base.mhclo",
+          "sha256": "9edc3deff3bb97a95c791878064dd069a74a38f95ea6d9707a9ba68d888b3b5c",
+          "bytes": 263220
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/teeth/teeth_base/teeth_base.obj",
+          "sha256": "f55198069e55d360c4b4cc7ecb1cc292b2c7665753ab8b65eabf46a8783f2875",
+          "bytes": 313110
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/tongue/tongue01/tongue01.mhclo",
+          "sha256": "61d825899cd78ff3146fa1324118060cb44b095fae1427d408c199ade74e3c9e",
+          "bytes": 2113
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/tongue/tongue01/tongue01.mhmat",
+          "sha256": "7769df66c69b8c09a0ec713d70d8381abbb08ac82207369f5413970495cd4340",
+          "bytes": 1261
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/tongue/tongue01/tongue01.obj",
+          "sha256": "12f4a6a9f85abae2ce3b4aa42d8119e1f679a437e0e89cb928ec68b29a7a1587",
+          "bytes": 17155
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/tongue/tongue01/tongue01_diffuse.png",
+          "sha256": "3150be398e48e8ba1feac164c3143c16c0b2e959d9ffb6155f0171f59cfb4ea9",
+          "bytes": 625419
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/manifest.json",
+          "sha256": "365ea0e569b0a7f743e3d93d45d0a653e153c32d25adfe34c21e6cbecefdd676",
+          "bytes": 21126
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/reference/default.mhskel",
+          "sha256": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+          "bytes": 117790
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/reference/default_weights.mhw",
+          "sha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+          "bytes": 897521
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/reference/makehuman_base.obj",
+          "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+          "bytes": 1749303
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/textures/base_color.png",
+          "sha256": "e15dcc2490b1cf16a16520f8e29952369f143f891c3b3d0be7f920c3ad4af141",
+          "bytes": 2744
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/textures/normal.png",
+          "sha256": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "bytes": 1891
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/textures/roughness.png",
+          "sha256": "554a3e2e06e0374bb89750b925c9e5c332fbfb24a652d65b361cb866696cbd6e",
+          "bytes": 1301
+        }
+      ],
+      "implementation_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "content_fingerprint": "40b08b90a7bd562fdaccd207c2c5ab8600a813ace81c5ac408713f38f4ae4a86",
+      "fingerprint": "e91202fb68551d8d5bf5c9472dd006ced9828bf3d4dade1bff0990f2a2df8fa7"
+    },
+    "input_basis": {
+      "source_hash": "3e3d2b9facae3173b8397091fc035a60758952190cf70b5777adc540dad6c917",
+      "assets": [
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/assets/external/a0ad911fc401b89f/222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8.wav",
+          "sha256": "222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8",
+          "bytes": 59948
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/anatomy.ply",
+          "sha256": "d733d7d60fd44caaf619b681b5c08f44a27bbf0b74237a5d310547f640033682",
+          "bytes": 259952
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/collar.ply",
+          "sha256": "26f8a18c2a164ca3e3008e185773090b109c7231a2babd6788b875afaf2b0457",
+          "bytes": 6126
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/eye-0.ply",
+          "sha256": "eeb8db37b595fe8aa18c598ba5d2375e20347c7f58f501c8cfcb06f61242fbc8",
+          "bytes": 17566
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/eye-1.ply",
+          "sha256": "be88217fcf35ea9f55f5fd90817f1da93a871b5591a83e0bcc182495dfc49747",
+          "bytes": 17566
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/face_body_composition/000ebea5d5c55a412422e58d/deformation.npz",
+          "sha256": "79de7dad1e636fb34f7df2d317eb52e843bcc587c920c2a42c7c5aa8c6c84dfb",
+          "bytes": 278221
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/face_body_composition/1e21160e60cbd6fc322104df/deformation.npz",
+          "sha256": "2e52c2969c05ea1606e7c78828291ddde093aeb3f7dd950e1ad59e2c2450f0b8",
+          "bytes": 333637
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/face_body_composition/82220ddd3162beba8b2d6d34/deformation.npz",
+          "sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+          "bytes": 256497
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/floor.ply",
+          "sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b",
+          "bytes": 452
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/1753468fd19c56c9eedcab6b/teeth-source.npz",
+          "sha256": "4011a5d53da514b6a306c2d29815011768003a4513e8e5208baa477ed0a284e5",
+          "bytes": 121115
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/2a314ba2895d8a05b179e0e5/mesh.ply",
+          "sha256": "77a19a95f9965d21238770a75c3c46bfa994a95301e35edbe41266b39ddb1367",
+          "bytes": 14574
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/36fb2130f350caa901bc51c2/source-ownership.npz",
+          "sha256": "31b123cb0289ae055183a7bfdb26d8a9a2b7df070a0f20ba7f5923c613ec0b8b",
+          "bytes": 215649
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/388a5f3a4fc7460a1a4f8bab/support.npz",
+          "sha256": "cd586a3070303e508952b2b006ada7f40e417bf99ecabad2d11c33eaa56a7549",
+          "bytes": 6344
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/5ad1a531a416e98e75421a53/mesh.ply",
+          "sha256": "4060bbaba16433be7dbf22a047225063eb7ee880c344679a4b2e324add45b9c9",
+          "bytes": 64112
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/604b16a558906b0c877749e4/oral-tongue-correspondence.npz",
+          "sha256": "6ddb25148d6defddf543b9b97f34f31dd94e2f713476f937246f1d6da3501eb4",
+          "bytes": 9398
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/73a44fe6d655f1ee5fa3ce16/tongue-source.npz",
+          "sha256": "59d4640a2b49c428638768c2302117460d214ef2c85a26e7dda8fc6c70e3def3",
+          "bytes": 4474
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/8821b9f71998214432893c16/oral-lower-teeth-correspondence.npz",
+          "sha256": "6d8c65050c3450f55ef6275fd2beb32b9e7bf47e5672f21801d8165d711a6191",
+          "bytes": 31378
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/94ff5556447444fd78c1b8b6/oral-upper-teeth-correspondence.npz",
+          "sha256": "11f31142f5c910cd0ca8160a7533d8d2e8ad0a561291394855731a75685db593",
+          "bytes": 31421
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/c84c8a849ade8ee6719273fb/previous-skin.json",
+          "sha256": "9b729d024d45f2c139fd6485e7d125407cecdb9f82dc09bfb1af01a8d8d0a309",
+          "bytes": 710518
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/d3d72b8a404e293d83a0af11/oral-lining-correspondence.npz",
+          "sha256": "a643c78b261d84c11f4877579efb7d9f8c3f89ac749fe41018763995fc2098d4",
+          "bytes": 59652
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/e0e7be02caa5bf721fa0cf7a/mesh.ply",
+          "sha256": "6cbdda9ce7004f4425f23658538384292d7e279207487a33cad9e5a49722e40f",
+          "bytes": 115776
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/e3b2f7295cf3373429c30868/mesh.ply",
+          "sha256": "fa9a301d428bd6d1e9f7dc34fbab51802fbf90a3effb43dfd148e4f9332943bb",
+          "bytes": 64368
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/surface_domains/domain-61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856.json",
+          "sha256": "61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856",
+          "bytes": 204346
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/media/alignment/f8148be4fdc25790c4cc3cd3e754cd91740aabfbfa074722a7155e8e319e818d.json",
+          "sha256": "f8148be4fdc25790c4cc3cd3e754cd91740aabfbfa074722a7155e8e319e818d",
+          "bytes": 10542
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/media/speech/222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8.wav",
+          "sha256": "222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8",
+          "bytes": 59948
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/media/speech/ea9c6d3ad7cc5864da46b51e117227ab858e9e992204f0c4ac3cbc7d4a4fd3c3.json",
+          "sha256": "4b3a1ce184348ae2b820a0768124b6ac1f5ac88d08c9acb6cc443b2e8b4953f7",
+          "bytes": 3920
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/HUMANFORGE_LICENSE",
+          "sha256": "06a96cd7061792a724da54b6b5b8435ea7328d4a241301092f9acd7e72d6db90",
+          "bytes": 1080
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/MAKEHUMAN_CC0.md",
+          "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c",
+          "bytes": 6962
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/MEDIAPIPE_LICENSE",
+          "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+          "bytes": 12331
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/face_map.json",
+          "sha256": "f8248d7423ea456151e9e873072ace782d409cc06a8db5c7e274390e6050f554",
+          "bytes": 19309
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/humanforge_faceMap.ts",
+          "sha256": "68729961cab3fba52d40554a6f6c5626b5dcd6f35e802055ca42f559df9b57d5",
+          "bytes": 17864
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/makehuman_base.obj",
+          "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+          "bytes": 1749303
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/source-mapping.npz",
+          "sha256": "f64f14bf675276e75417f75fca6d4162dd772d285486aa58c83f39518c8d6b06",
+          "bytes": 118253
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/upstream-manifest.json",
+          "sha256": "6507bb314fe7b7fb5514174b4c204517d4e827207d74b8d950788709dca1b5a9",
+          "bytes": 3777
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/teeth/teeth_base/teeth.mhmat",
+          "sha256": "3baeff72d9eb06ca16c3cff7ca2ab304216717dee247e0d88f1dc33037c8320e",
+          "bytes": 1086
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/teeth/teeth_base/teeth.png",
+          "sha256": "d0afb57869c6fbb56b98f5efc4aec629ee7593e70d8dd2bfb9de923acfb65f43",
+          "bytes": 1799930
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/teeth/teeth_base/teeth_base.mhclo",
+          "sha256": "9edc3deff3bb97a95c791878064dd069a74a38f95ea6d9707a9ba68d888b3b5c",
+          "bytes": 263220
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/teeth/teeth_base/teeth_base.obj",
+          "sha256": "f55198069e55d360c4b4cc7ecb1cc292b2c7665753ab8b65eabf46a8783f2875",
+          "bytes": 313110
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/tongue/tongue01/tongue01.mhclo",
+          "sha256": "61d825899cd78ff3146fa1324118060cb44b095fae1427d408c199ade74e3c9e",
+          "bytes": 2113
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/tongue/tongue01/tongue01.mhmat",
+          "sha256": "7769df66c69b8c09a0ec713d70d8381abbb08ac82207369f5413970495cd4340",
+          "bytes": 1261
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/tongue/tongue01/tongue01.obj",
+          "sha256": "12f4a6a9f85abae2ce3b4aa42d8119e1f679a437e0e89cb928ec68b29a7a1587",
+          "bytes": 17155
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/tongue/tongue01/tongue01_diffuse.png",
+          "sha256": "3150be398e48e8ba1feac164c3143c16c0b2e959d9ffb6155f0171f59cfb4ea9",
+          "bytes": 625419
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/manifest.json",
+          "sha256": "365ea0e569b0a7f743e3d93d45d0a653e153c32d25adfe34c21e6cbecefdd676",
+          "bytes": 21126
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/reference/default.mhskel",
+          "sha256": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+          "bytes": 117790
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/reference/default_weights.mhw",
+          "sha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+          "bytes": 897521
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/reference/makehuman_base.obj",
+          "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+          "bytes": 1749303
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/textures/base_color.png",
+          "sha256": "e15dcc2490b1cf16a16520f8e29952369f143f891c3b3d0be7f920c3ad4af141",
+          "bytes": 2744
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/textures/normal.png",
+          "sha256": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "bytes": 1891
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/textures/roughness.png",
+          "sha256": "554a3e2e06e0374bb89750b925c9e5c332fbfb24a652d65b361cb866696cbd6e",
+          "bytes": 1301
+        }
+      ],
+      "implementation_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "content_fingerprint": "40b08b90a7bd562fdaccd207c2c5ab8600a813ace81c5ac408713f38f4ae4a86",
+      "fingerprint": "e91202fb68551d8d5bf5c9472dd006ced9828bf3d4dade1bff0990f2a2df8fa7"
+    },
+    "retained_source_manifest": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/input/closure.json",
+    "input_manifest": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/input/closure.json",
+    "detached": false,
+    "resource_lineage": {
+      "lineage_id": "896b96096ac744dcb86b2f9f45437b89",
+      "owner_scope": "native-job:/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project",
+      "work_id": "render_88cf122454dc",
+      "label": "render_88cf122454dc",
+      "parent_lineage": null,
+      "root_lineage": "896b96096ac744dcb86b2f9f45437b89",
+      "age_sequence": 48,
+      "ready_at": 1795386484.1949868,
+      "created_at": 1795386484.194987
+    },
+    "owner_pid": 151,
+    "owner_identity": "linux:151:6549031",
+    "resource_policy": "FIFO CPU/RAM/VRAM reservations shared by processes and projects; measured worker RSS bound; resident idle cache remains accounted and evictable",
+    "compile_content_hash": "eef9b89f9e34c08b5d0776dc66782bde2c003c383805c0c3e27bd7fa372d6fec",
+    "released_idle_cache_before_compile": false,
+    "resource_admission": {
+      "owner_pid": 151,
+      "owner_identity": "linux:151:6549031",
+      "resources": {
+        "cpu": 2,
+        "ram_bytes": 768000000,
+        "vram_bytes": 0
+      },
+      "label": "render:render_88cf122454dc",
+      "state": "active",
+      "admitted_at": 1795386491.130356,
+      "wait_seconds": 0.0008276450098492205,
+      "sequence": 49,
+      "lineage_id": "896b96096ac744dcb86b2f9f45437b89",
+      "lineage_age_sequence": 48,
+      "lineage_root": "896b96096ac744dcb86b2f9f45437b89"
+    },
+    "compiled_manifest": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/compiled-input/closure.json",
+    "retained_compiled_manifest": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/compiled-input/closure.json",
+    "worker_pid": 178,
+    "worker_reused": false,
+    "peak_worker_rss_bytes": 233156608,
+    "output_artifacts": {
+      "frame.png": "567292ee091d91145bf9d739faaeb145bd532347fe18a7a14ac133654c1dcb0a",
+      "frame.json": "c28216294a35a2f82302a3f178775e49edaeaa97c1fce2c768a882edda371f55",
+      "snapshot.json": "20c9cc0f88f9e1c34ab11eedd96684486f87102c7a0a73c2b2e5eda390e35bf6"
+    },
+    "current_revision": 50,
+    "is_current": true,
+    "owner_alive": true
+  },
+  "frame": {
+    "job_id": "render_88cf122454dc",
+    "revision": 50,
+    "current_revision": 50,
+    "is_current": true,
+    "input_basis": {
+      "source_hash": "3e3d2b9facae3173b8397091fc035a60758952190cf70b5777adc540dad6c917",
+      "assets": [
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/assets/external/a0ad911fc401b89f/222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8.wav",
+          "sha256": "222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8",
+          "bytes": 59948
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/anatomy.ply",
+          "sha256": "d733d7d60fd44caaf619b681b5c08f44a27bbf0b74237a5d310547f640033682",
+          "bytes": 259952
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/collar.ply",
+          "sha256": "26f8a18c2a164ca3e3008e185773090b109c7231a2babd6788b875afaf2b0457",
+          "bytes": 6126
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/eye-0.ply",
+          "sha256": "eeb8db37b595fe8aa18c598ba5d2375e20347c7f58f501c8cfcb06f61242fbc8",
+          "bytes": 17566
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/eye-1.ply",
+          "sha256": "be88217fcf35ea9f55f5fd90817f1da93a871b5591a83e0bcc182495dfc49747",
+          "bytes": 17566
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/face_body_composition/000ebea5d5c55a412422e58d/deformation.npz",
+          "sha256": "79de7dad1e636fb34f7df2d317eb52e843bcc587c920c2a42c7c5aa8c6c84dfb",
+          "bytes": 278221
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/face_body_composition/1e21160e60cbd6fc322104df/deformation.npz",
+          "sha256": "2e52c2969c05ea1606e7c78828291ddde093aeb3f7dd950e1ad59e2c2450f0b8",
+          "bytes": 333637
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/face_body_composition/82220ddd3162beba8b2d6d34/deformation.npz",
+          "sha256": "89c747b7ffd67f68a4a9be2d5d84f56ef0153f5ca690b244fd370e169cb9442e",
+          "bytes": 256497
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/floor.ply",
+          "sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b",
+          "bytes": 452
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/1753468fd19c56c9eedcab6b/teeth-source.npz",
+          "sha256": "4011a5d53da514b6a306c2d29815011768003a4513e8e5208baa477ed0a284e5",
+          "bytes": 121115
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/2a314ba2895d8a05b179e0e5/mesh.ply",
+          "sha256": "77a19a95f9965d21238770a75c3c46bfa994a95301e35edbe41266b39ddb1367",
+          "bytes": 14574
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/36fb2130f350caa901bc51c2/source-ownership.npz",
+          "sha256": "31b123cb0289ae055183a7bfdb26d8a9a2b7df070a0f20ba7f5923c613ec0b8b",
+          "bytes": 215649
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/388a5f3a4fc7460a1a4f8bab/support.npz",
+          "sha256": "cd586a3070303e508952b2b006ada7f40e417bf99ecabad2d11c33eaa56a7549",
+          "bytes": 6344
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/5ad1a531a416e98e75421a53/mesh.ply",
+          "sha256": "4060bbaba16433be7dbf22a047225063eb7ee880c344679a4b2e324add45b9c9",
+          "bytes": 64112
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/604b16a558906b0c877749e4/oral-tongue-correspondence.npz",
+          "sha256": "6ddb25148d6defddf543b9b97f34f31dd94e2f713476f937246f1d6da3501eb4",
+          "bytes": 9398
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/73a44fe6d655f1ee5fa3ce16/tongue-source.npz",
+          "sha256": "59d4640a2b49c428638768c2302117460d214ef2c85a26e7dda8fc6c70e3def3",
+          "bytes": 4474
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/8821b9f71998214432893c16/oral-lower-teeth-correspondence.npz",
+          "sha256": "6d8c65050c3450f55ef6275fd2beb32b9e7bf47e5672f21801d8165d711a6191",
+          "bytes": 31378
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/94ff5556447444fd78c1b8b6/oral-upper-teeth-correspondence.npz",
+          "sha256": "11f31142f5c910cd0ca8160a7533d8d2e8ad0a561291394855731a75685db593",
+          "bytes": 31421
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/c84c8a849ade8ee6719273fb/previous-skin.json",
+          "sha256": "9b729d024d45f2c139fd6485e7d125407cecdb9f82dc09bfb1af01a8d8d0a309",
+          "bytes": 710518
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/d3d72b8a404e293d83a0af11/oral-lining-correspondence.npz",
+          "sha256": "a643c78b261d84c11f4877579efb7d9f8c3f89ac749fe41018763995fc2098d4",
+          "bytes": 59652
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/e0e7be02caa5bf721fa0cf7a/mesh.ply",
+          "sha256": "6cbdda9ce7004f4425f23658538384292d7e279207487a33cad9e5a49722e40f",
+          "bytes": 115776
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/oral_region/e3b2f7295cf3373429c30868/mesh.ply",
+          "sha256": "fa9a301d428bd6d1e9f7dc34fbab51802fbf90a3effb43dfd148e4f9332943bb",
+          "bytes": 64368
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/geometry/surface_domains/domain-61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856.json",
+          "sha256": "61d1d5668c16d4a727046caab530e7ef31832bad2fc9d8e0c8f60ca567770856",
+          "bytes": 204346
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/media/alignment/f8148be4fdc25790c4cc3cd3e754cd91740aabfbfa074722a7155e8e319e818d.json",
+          "sha256": "f8148be4fdc25790c4cc3cd3e754cd91740aabfbfa074722a7155e8e319e818d",
+          "bytes": 10542
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/media/speech/222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8.wav",
+          "sha256": "222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8",
+          "bytes": 59948
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/media/speech/ea9c6d3ad7cc5864da46b51e117227ab858e9e992204f0c4ac3cbc7d4a4fd3c3.json",
+          "sha256": "4b3a1ce184348ae2b820a0768124b6ac1f5ac88d08c9acb6cc443b2e8b4953f7",
+          "bytes": 3920
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/HUMANFORGE_LICENSE",
+          "sha256": "06a96cd7061792a724da54b6b5b8435ea7328d4a241301092f9acd7e72d6db90",
+          "bytes": 1080
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/MAKEHUMAN_CC0.md",
+          "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c",
+          "bytes": 6962
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/MEDIAPIPE_LICENSE",
+          "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+          "bytes": 12331
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/face_map.json",
+          "sha256": "f8248d7423ea456151e9e873072ace782d409cc06a8db5c7e274390e6050f554",
+          "bytes": 19309
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/humanforge_faceMap.ts",
+          "sha256": "68729961cab3fba52d40554a6f6c5626b5dcd6f35e802055ca42f559df9b57d5",
+          "bytes": 17864
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/makehuman_base.obj",
+          "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+          "bytes": 1749303
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/source-mapping.npz",
+          "sha256": "f64f14bf675276e75417f75fca6d4162dd772d285486aa58c83f39518c8d6b06",
+          "bytes": 118253
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/anatomical_source/upstream-manifest.json",
+          "sha256": "6507bb314fe7b7fb5514174b4c204517d4e827207d74b8d950788709dca1b5a9",
+          "bytes": 3777
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/teeth/teeth_base/teeth.mhmat",
+          "sha256": "3baeff72d9eb06ca16c3cff7ca2ab304216717dee247e0d88f1dc33037c8320e",
+          "bytes": 1086
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/teeth/teeth_base/teeth.png",
+          "sha256": "d0afb57869c6fbb56b98f5efc4aec629ee7593e70d8dd2bfb9de923acfb65f43",
+          "bytes": 1799930
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/teeth/teeth_base/teeth_base.mhclo",
+          "sha256": "9edc3deff3bb97a95c791878064dd069a74a38f95ea6d9707a9ba68d888b3b5c",
+          "bytes": 263220
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/teeth/teeth_base/teeth_base.obj",
+          "sha256": "f55198069e55d360c4b4cc7ecb1cc292b2c7665753ab8b65eabf46a8783f2875",
+          "bytes": 313110
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/tongue/tongue01/tongue01.mhclo",
+          "sha256": "61d825899cd78ff3146fa1324118060cb44b095fae1427d408c199ade74e3c9e",
+          "bytes": 2113
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/tongue/tongue01/tongue01.mhmat",
+          "sha256": "7769df66c69b8c09a0ec713d70d8381abbb08ac82207369f5413970495cd4340",
+          "bytes": 1261
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/tongue/tongue01/tongue01.obj",
+          "sha256": "12f4a6a9f85abae2ce3b4aa42d8119e1f679a437e0e89cb928ec68b29a7a1587",
+          "bytes": 17155
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/assets/tongue/tongue01/tongue01_diffuse.png",
+          "sha256": "3150be398e48e8ba1feac164c3143c16c0b2e959d9ffb6155f0171f59cfb4ea9",
+          "bytes": 625419
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/manifest.json",
+          "sha256": "365ea0e569b0a7f743e3d93d45d0a653e153c32d25adfe34c21e6cbecefdd676",
+          "bytes": 21126
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/reference/default.mhskel",
+          "sha256": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+          "bytes": 117790
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/reference/default_weights.mhw",
+          "sha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+          "bytes": 897521
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/references/oral_source/reference/makehuman_base.obj",
+          "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+          "bytes": 1749303
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/textures/base_color.png",
+          "sha256": "e15dcc2490b1cf16a16520f8e29952369f143f891c3b3d0be7f920c3ad4af141",
+          "bytes": 2744
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/textures/normal.png",
+          "sha256": "1c0a43fd70b3bb693a0ffb2d053eb4cbf63db686457768ece52b71587bd5e46e",
+          "bytes": 1891
+        },
+        {
+          "path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/textures/roughness.png",
+          "sha256": "554a3e2e06e0374bb89750b925c9e5c332fbfb24a652d65b361cb866696cbd6e",
+          "bytes": 1301
+        }
+      ],
+      "implementation_hash": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de",
+      "content_fingerprint": "40b08b90a7bd562fdaccd207c2c5ab8600a813ace81c5ac408713f38f4ae4a86",
+      "fingerprint": "e91202fb68551d8d5bf5c9472dd006ced9828bf3d4dade1bff0990f2a2df8fa7"
+    },
+    "dimensions": [
+      480,
+      480
+    ],
+    "camera": {
+      "position": [
+        0.035,
+        -0.63,
+        0.055
+      ],
+      "target": [
+        0,
+        0.065,
+        -0.025
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 33,
+      "near_clip": 0.02,
+      "far_clip": 1000,
+      "aperture_radius": 0,
+      "focus_distance": 10,
+      "exposure": 0,
+      "profile": "neutral",
+      "distortion": 0,
+      "chromatic_aberration": 0,
+      "grain": 0,
+      "shutter": 0
+    },
+    "image_path": "/workspace/scratch/fd1dccedd6db/oral_region_native/attempt_d_continuation_a/portable-project/renders/render_88cf122454dc/frame.png",
+    "source_hash": "c8bf727b3a8a42f372d11034a8a2f22b9fb8e7cff1aa0d86f3cb481db69ea1c4",
+    "hit_semantics": "primary camera ray, not reflected object or shadow-light attribution"
+  },
+  "settings": {
+    "width": 480,
+    "height": 480,
+    "spp": 32,
+    "batch_spp": 8,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "threads": 2,
+    "seed": 183,
+    "max_depth": 5,
+    "denoise": false,
+    "aov": false
+  },
+  "camera": {
+    "position": [
+      0.035,
+      -0.63,
+      0.055
+    ],
+    "target": [
+      0,
+      0.065,
+      -0.025
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 33
+  }
+}
