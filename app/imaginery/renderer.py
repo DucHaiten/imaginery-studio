@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import atexit
 import copy
+from contextvars import ContextVar
 import functools
 import gc
 import hashlib
@@ -47,8 +48,11 @@ _TEXTURE_GAIN_TYPE = None
 _METRIC_NORMAL_TYPE = None
 _CURVE_BACKEND = None
 _CURVE_PLUGIN_TYPE = "imaginery_bsplinecurve"
+_NULL_SURFACE_BACKEND = None
+_NULL_SURFACE_PLUGIN_TYPE = "imaginery_null_volpath"
 _RENDER_CACHE = {}
 _RENDER_LOCK = threading.RLock()
+_RENDER_THREAD_CONFIGURATION = ContextVar('imaginery_native_threads', default=None)
 _NATIVE_SHUTDOWN_REGISTERED = False
 AOV_CHANNELS = ["radiance.R", "radiance.G", "radiance.B", "depth.T",
                 "normal.X", "normal.Y", "normal.Z", "shape.I", "primitive.I",
@@ -102,9 +106,45 @@ def _release_native_resources_at_exit():
     _trace_native_lifecycle("atexit.complete")
 
 
+def _thread_configuration(snapshot=None, settings=None):
+    """Keep explicit native requests within an existing worker's CPU limit.
+
+    Managed still workers receive their admitted count in the environment.
+    Direct/video callers carry the request in source or call settings instead.
+    Neither route changes the process environment or treats requested metadata
+    as evidence of the native pool's actual size.
+    """
+    source_settings = (snapshot or {}).get('render', {})
+    supplied = settings or {}
+    request_source = ('settings' if 'threads' in supplied else
+                      'source' if 'threads' in source_settings else None)
+    requested = (supplied['threads'] if request_source == 'settings' else
+                 source_settings['threads'] if request_source == 'source' else None)
+    if request_source is not None:
+        if (isinstance(requested, bool) or not isinstance(requested, (int, float))
+                or not math.isfinite(requested) or int(requested) != requested or requested < 1):
+            raise RendererError('threads must be a finite integer of at least 1')
+        requested = int(requested)
+    raw_limit = os.environ.get('IMAGINERY_RENDER_THREADS')
+    limit = None
+    if raw_limit is not None:
+        try:
+            limit = int(raw_limit)
+        except (ValueError, TypeError) as exc:
+            raise RendererError('IMAGINERY_RENDER_THREADS must be a positive integer') from exc
+        if limit < 1:
+            raise RendererError('IMAGINERY_RENDER_THREADS must be a positive integer')
+    configured = requested if requested is not None else limit or min(8, os.cpu_count() or 1)
+    if limit is not None:
+        configured = min(configured, limit)
+    return {'requested': requested, 'request_source': request_source,
+            'environment_limit': limit, 'configured': configured,
+            'scope': 'Dr.Jit CPU worker pool'}
+
+
 def _runtime(selection=None):
     global _MI, _DR, _RUNTIME_KEY, _ACTIVE_SELECTION
-    global _TILE_SENSOR_TYPE, _TEXTURE_GAIN_TYPE, _METRIC_NORMAL_TYPE, _CURVE_BACKEND
+    global _TILE_SENSOR_TYPE, _TEXTURE_GAIN_TYPE, _METRIC_NORMAL_TYPE, _CURVE_BACKEND, _NULL_SURFACE_BACKEND
     global _NATIVE_SHUTDOWN_REGISTERED
     if _MI is None:
         try:
@@ -124,13 +164,16 @@ def _runtime(selection=None):
             gc.collect()
             _DR.flush_malloc_cache()
         _MI.set_variant(selected["variant"])
-        _TILE_SENSOR_TYPE = _TEXTURE_GAIN_TYPE = _METRIC_NORMAL_TYPE = _CURVE_BACKEND = None
+        _TILE_SENSOR_TYPE = _TEXTURE_GAIN_TYPE = _METRIC_NORMAL_TYPE = _CURVE_BACKEND = _NULL_SURFACE_BACKEND = None
         _RUNTIME_KEY = key
     if selected["device_type"] == "cuda":
         from .devices import select_mitsuba_device
         selected = select_mitsuba_device(selected)
-    else:
-        _DR.set_thread_count(max(1, int(os.environ.get("IMAGINERY_RENDER_THREADS", min(8, os.cpu_count() or 1)))))
+    configuration = _RENDER_THREAD_CONFIGURATION.get() or _thread_configuration()
+    if _DR.thread_count() != configuration['configured']:
+        _DR.set_thread_count(configuration['configured'])
+    if _DR.thread_count() != configuration['configured']:
+        raise RendererError('Native CPU worker pool did not apply the configured thread count')
     _ACTIVE_SELECTION = copy.deepcopy(selected)
     if runtime_changed or not _NATIVE_SHUTDOWN_REGISTERED:
         # Register after importing/initializing native dependencies so LIFO
@@ -186,6 +229,51 @@ def _native_curve_backend():
             "source_manifest": "runtime/sources/imaginery-bsplinecurve/SOURCES.json",
         }
     return copy.deepcopy(_CURVE_BACKEND)
+
+
+def _native_null_surface_backend():
+    """Load the separately named native volpath surface-offset correction.
+
+    The upstream 1500-unit-roundoff ray origin skips genuine layers separated
+    by tens of micrometres. The retained native plugin uses 16 steps for
+    surface-ray spawn copies, without changing source geometry, normals,
+    BSDFs, MIS, depth, medium sampling or the upstream runtime installation.
+    """
+    global _NULL_SURFACE_BACKEND
+    if _NULL_SURFACE_BACKEND is None:
+        folder = Path(__file__).resolve().parent / 'native/null_surface_transport'
+        manifest_path = folder / 'PLUGIN.json'
+        binary = folder / 'plugins' / (_NULL_SURFACE_PLUGIN_TYPE + ('.dll' if os.name == 'nt' else '.so'))
+        if not manifest_path.is_file() or not binary.is_file():
+            raise RendererError('The native null-surface transport plugin is missing. '
+                                'Build it with tools/build_null_surface_plugin.py --install.')
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+        with binary.open('rb') as stream:
+            digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+        if digest != manifest.get('sha256') or binary.stat().st_size != manifest.get('bytes'):
+            raise RendererError('Native null-surface transport plugin differs from its build manifest')
+        with (folder / 'SOURCES.json').open('rb') as stream:
+            source_digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+        if source_digest != manifest.get('source_manifest_sha256'):
+            raise RendererError('Native null-surface source manifest differs from the compiled build')
+        mi, dr = _runtime()
+        if (mi.__version__ != '3.9.1' or dr.__version__ != '1.5.0'
+                or manifest.get('platform') != platform.system()
+                or manifest.get('architecture', '').lower() != platform.machine().lower()
+                or mi.variant() not in manifest.get('variants', [])):
+            raise UnsupportedFeature('Native null-surface plugin ABI, platform or variant does not match; '
+                                     'rebuild using tools/build_null_surface_plugin.py --install')
+        mi.file_resolver().prepend(str(folder))
+        _NULL_SURFACE_BACKEND = {
+            'plugin': _NULL_SURFACE_PLUGIN_TYPE, 'sha256': digest,
+            'binary': 'native/null_surface_transport/plugins/' + binary.name,
+            'source_manifest_sha256': source_digest,
+            'upstream': 'Mitsuba 3.9.1 volpath', 'variant': mi.variant(),
+            'surface_offset_unit_roundoffs': 16, 'upstream_surface_offset_unit_roundoffs': 1500,
+            'offset_policy': '(1 + max(abs(surface_position_m))) * Float32 unit roundoff * 16 along the geometric normal',
+            'scope': 'Surface ray origin copies only; native geometry, shading normals, MIS, BSDF and medium transport retained',
+        }
+    return copy.deepcopy(_NULL_SURFACE_BACKEND)
 
 
 def _json_write(path: Path, value: dict):
@@ -838,17 +926,35 @@ def _build(snapshot, project_dir, settings=None):
         audit["materials"][mid] = report
     default = mi.load_dict({"type": "diffuse", "reflectance": _rgb([.5, .5, .5])})
     has_media = any(m is not None for m, _ in material_extra.values())
+    null_materials = sorted(mid for mid, material in material_objects.items()
+                            if mi.has_flag(material.flags(), mi.BSDFFlags.Null))
+    has_null_surfaces = bool(null_materials)
     if has_media and settings["integrator"] != "volpath":
         raise RendererError("Scene contains participating media; select the volpath integrator")
     requested_integrator = settings["integrator"]
-    if not has_media and requested_integrator == "volpath":
+    if not has_media and not has_null_surfaces and requested_integrator == "volpath":
         settings["integrator"] = "path"
         settings["requested_integrator"] = requested_integrator
+    if has_media:
+        selection_reason = "physical interior medium requires volumetric transport"
+    elif has_null_surfaces:
+        selection_reason = ("retain volumetric visibility sampling through null-transmitting surfaces"
+                            if requested_integrator == "volpath" else
+                            "explicit surface path request with null-transmitting surfaces")
+    else:
+        selection_reason = "opaque surface path transport is equivalent without media or null transmission"
     audit["integrator_selection"] = {"requested": requested_integrator, "native": settings["integrator"],
                                      "has_participating_media": has_media,
-                                     "reason": "surface path transport is physically equivalent when no participating medium exists" if not has_media else "physical interior medium requires volumetric transport"}
+                                     "has_null_surfaces": has_null_surfaces,
+                                     "null_surface_material_ids": null_materials,
+                                     "reason": selection_reason}
     audit["unused_source_materials_not_loaded"] = sorted(set(materials) - set(material_objects))
-    integrator = {"type": settings["integrator"], "max_depth": settings["max_depth"], "rr_depth": 5}
+    native_integrator = settings["integrator"]
+    if has_null_surfaces and native_integrator == 'volpath':
+        audit['native_null_surface_backend'] = _native_null_surface_backend()
+        native_integrator = _NULL_SURFACE_PLUGIN_TYPE
+    audit['integrator_selection']['native_plugin'] = native_integrator
+    integrator = {"type": native_integrator, "max_depth": settings["max_depth"], "rr_depth": 5}
     if settings.get("transparent_background"):
         integrator["hide_emitters"] = True
     if settings.get("aov", True) or settings.get("denoise"):
@@ -1273,7 +1379,11 @@ def _serialized_native_render(function):
     @functools.wraps(function)
     def call(*args, **kwargs):
         with _RENDER_LOCK:
-            return function(*args, **kwargs)
+            token = _RENDER_THREAD_CONFIGURATION.set(None)
+            try:
+                return function(*args, **kwargs)
+            finally:
+                _RENDER_THREAD_CONFIGURATION.reset(token)
     return call
 
 
@@ -1294,6 +1404,7 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
         _json_write(folder / "frame.json", result)
         return result
     s = _settings(snapshot, settings)
+    _RENDER_THREAD_CONFIGURATION.set(_thread_configuration(snapshot, settings))
     from .devices import select_backend
     selection = select_backend(s, source=snapshot)
     if selection["backend"] == "luxcore":
@@ -1314,6 +1425,11 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
     camera = source.get("camera", {})
     profile = _profile(camera)
     scene, audit, s = _render_scene(source, project_dir, s)
+    actual_threads = int(dr.thread_count())
+    thread_configuration = dict(_RENDER_THREAD_CONFIGURATION.get(), observed=actual_threads,
+                                native_api='drjit.thread_count')
+    thread_configuration['request_honored'] = (thread_configuration['requested'] is None
+                                               or actual_threads == thread_configuration['requested'])
     build_seconds = time.perf_counter() - start
     channels = len(AOV_CHANNELS) if s.get("aov", True) or s.get("denoise") else 3
     image = np.zeros((s["height"], s["width"], channels), dtype=np.float32)
@@ -1337,7 +1453,9 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
               "backend": "mitsuba", "device_type": selection["device_type"],
               "device_selection": selection,
               "native_curve_backend": audit.get("native_curve_backend"),
-              "platform": platform.platform(), "thread_count": int(os.environ.get("IMAGINERY_RENDER_THREADS", min(8, os.cpu_count() or 1)))},
+              "native_null_surface_backend": audit.get("native_null_surface_backend"),
+              "platform": platform.platform(), "thread_count": actual_threads,
+              "thread_configuration": thread_configuration},
               "scene_audit": audit, "color": {"raw_exr": "linear RGB scene radiance, no exposure or lens effects",
               "png": "fixed camera exposure + ACES fitted + sRGB + selected display profile"},
               "motion_blur": {"applied": False, "shutter_seconds_requested": camera.get("shutter", 0),

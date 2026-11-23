@@ -1,0 +1,145 @@
+{
+  "schema": "imaginery.progress11-stable-retention-workflow.v1",
+  "passed": true,
+  "steps": [
+    {
+      "id": "R2-roundtrip",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/b20a889985af/progress11-stable-evidence/retention-support/tools/retain_surface_domain_evidence.py",
+        "roundtrip",
+        "--root",
+        "/workspace/scratch/b20a889985af/progress11-stable-evidence",
+        "--destination",
+        "/workspace/scratch/b20a889985af/progress11-stable-evidence-restored",
+        "--proof",
+        "/workspace/scratch/b20a889985af/progress11-stable-retention-b/roundtrip-full.json"
+      ],
+      "returncode": 0,
+      "seconds": 65.35708624600011,
+      "log": {
+        "path": "/workspace/scratch/b20a889985af/progress11-stable-retention-b/R2-roundtrip.log",
+        "bytes": 944,
+        "sha256": "736aeacf7e8791e4a716eca12cd9b0a1f6675ddbabc4ff520b59aa63113ff341"
+      }
+    },
+    {
+      "id": "R3-transport",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/b20a889985af/progress11-stable-evidence/retention-support/tools/transport_retained_evidence.py",
+        "pack",
+        "/workspace/scratch/b20a889985af/progress11-stable-evidence/retained-data-manifest.json",
+        "/workspace/scratch/b20a889985af/imaginery-studio/evidence/character-refinement-v051/retained-development",
+        "--payload-limit",
+        "9000000"
+      ],
+      "returncode": 0,
+      "seconds": 2.1057469100014714,
+      "log": {
+        "path": "/workspace/scratch/b20a889985af/progress11-stable-retention-b/R3-transport.log",
+        "bytes": 7949,
+        "sha256": "7286c39d4d3a7d97b2d2cd574a127ac27fce83b1d923a962c9663516a9594cc2"
+      }
+    },
+    {
+      "id": "R4-assembly",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/b20a889985af/progress11-stable-evidence/retention-support/tools/transport_retained_evidence.py",
+        "assemble",
+        "/workspace/scratch/b20a889985af/imaginery-studio/evidence/character-refinement-v051/retained-development/transport-manifest.json",
+        "/workspace/scratch/b20a889985af/progress11-stable-evidence-assembled",
+        "--expected-archive-sha256",
+        "f817b13702c2d223cd2fe34c327924cbef332eb709b74abb5b80ae6a3bedec2f",
+        "--proof",
+        "/workspace/scratch/b20a889985af/progress11-stable-retention-b/transport-assembly-proof.json"
+      ],
+      "returncode": 0,
+      "seconds": 1.826841116999276,
+      "log": {
+        "path": "/workspace/scratch/b20a889985af/progress11-stable-retention-b/R4-assembly.log",
+        "bytes": 1380,
+        "sha256": "621820e33b96906ace9ead58270bdacce772275b11f07e113a261f7231fdec5c"
+      }
+    },
+    {
+      "id": "R5-assembled-restore",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/b20a889985af/progress11-stable-evidence/retention-support/tools/retain_native_diagnosis_evidence.py",
+        "restore",
+        "--manifest",
+        "/workspace/scratch/b20a889985af/progress11-stable-evidence-assembled/retained-data-manifest.json",
+        "--destination",
+        "/workspace/scratch/b20a889985af/progress11-stable-evidence-restored"
+      ],
+      "returncode": 0,
+      "seconds": 8.266564115001529,
+      "log": {
+        "path": "/workspace/scratch/b20a889985af/progress11-stable-retention-b/R5-assembled-restore.log",
+        "bytes": 370,
+        "sha256": "cad8b13c05c7d5eb3f9c06948a79ae39b2eb1353172f1bf466d18327e8475526"
+      }
+    }
+  ],
+  "archive": {
+    "bytes": 301876409,
+    "sha256": "f817b13702c2d223cd2fe34c327924cbef332eb709b74abb5b80ae6a3bedec2f"
+  },
+  "source_checks": [
+    {
+      "name": "render_reliability",
+      "regular_files": 628,
+      "aliases": 9,
+      "bytes": 174511595,
+      "source_inventory_and_aliases_unchanged_after_all_steps": true
+    },
+    {
+      "name": "lid_appearance",
+      "regular_files": 886,
+      "aliases": 0,
+      "bytes": 553520535,
+      "source_inventory_and_aliases_unchanged_after_all_steps": true
+    },
+    {
+      "name": "hair",
+      "regular_files": 2130,
+      "aliases": 26,
+      "bytes": 393376487,
+      "source_inventory_and_aliases_unchanged_after_all_steps": true
+    },
+    {
+      "name": "speech",
+      "regular_files": 1176,
+      "aliases": 0,
+      "bytes": 490914420,
+      "source_inventory_and_aliases_unchanged_after_all_steps": true
+    }
+  ],
+  "manifest": {
+    "path": "/workspace/scratch/b20a889985af/progress11-stable-evidence/retained-data-manifest.json",
+    "bytes": 77397,
+    "sha256": "108334834de4eaaabfa803514997497582f64658edaa29b609998a29bd46d471"
+  },
+  "transport_manifest": {
+    "path": "/workspace/scratch/b20a889985af/imaginery-studio/evidence/character-refinement-v051/retained-development/transport-manifest.json",
+    "bytes": 100511,
+    "sha256": "2bdb42b5386412a97604276028772a38d271398639bc5ec7bdec55aadaa99274"
+  },
+  "restored_file_proof": {
+    "path": "/workspace/scratch/b20a889985af/progress11-stable-retention-b/restored-files-proof.json",
+    "bytes": 51426,
+    "sha256": "57fd11643923697050c375f76748b3dc2ac3cabf3f2c10a1008325d161363083"
+  },
+  "projection_policy": "Only verified pytest current directory aliases were projected as explicit metadata; every regular numbered-target byte remains unchanged.",
+  "initial_failure_preserved": true,
+  "qualification_reexecuted": false,
+  "publication_performed": false,
+  "original_source_written": false,
+  "all_selected_errors_and_raw_outputs_preserved": true
+}

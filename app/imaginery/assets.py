@@ -1746,6 +1746,8 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
     from .meshes import active_geometry_parts, effective_material_id, validate_mesh_arrays
     project = Path(project_dir).resolve()
     authored = source_snapshot if source_snapshot is not None else compiled_snapshot
+    if source_snapshot is None and authored.get('actor_attachments'):
+        raise AssetError('Native actor attachments require their authoritative source_snapshot for export')
     if source_snapshot is None and any(actor.get('surface_binding') for actor in authored.get('actors', {}).values()):
         raise AssetError('Native actor surfaces require their authoritative source_snapshot for export')
     timeline = authored.get("timeline", {})
@@ -1756,6 +1758,9 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
         raise AssetError("preserve_animation=False requires static_snapshot mode")
     if mode == "source" and timeline.get("tracks"):
         raise AssetError("Source GLB mode cannot discard native timeline tracks; choose animated or static_snapshot")
+    if mode != 'static_snapshot' and authored.get('actor_attachments'):
+        from .appearance_hair import resolve_attachments
+        authored = resolve_attachments(authored, project, for_export=True)
     entities = copy.deepcopy(compiled_snapshot.get("entities", []))
     authored_ids = {e["id"]: e for e in authored.get("entities", [])}
     if mode == "animated":
@@ -1974,6 +1979,9 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
         if actor:
             from .actors import export_binding
             native_actor_reports.append(export_binding(builder, actor, node_indices[entity['id']], Z_TO_Y, project_dir=project))
+    if mode != 'static_snapshot' and authored.get('actor_attachments'):
+        from .appearance_hair import export_attachment_channels
+        export_attachment_channels(builder, authored, native_actor_reports)
     attached=set()
     for eid, index in node_indices.items():
         if index in attached:continue

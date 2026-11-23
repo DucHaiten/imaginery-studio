@@ -165,6 +165,36 @@ def _compress(displacements,*,max_targets=32,max_error_m=.001):
     return basis,weights,{'rank':len(basis),'max_vertex_error_m':float(error.max()),'rms_vertex_error_m':float(np.sqrt(np.mean(error**2)))}
 
 
+def _retain_other_face_channels(source,rig,times,basis,weights,names,root,receipt,args):
+    """Replace only named oral controls on an existing native facial clock."""
+    if not args.get('preserve_other_channels',True):
+        return rig,times,basis,weights,names,receipt
+    actors=[actor for key,actor in source.get('actors',{}).items()
+            if actor['entity_id']==rig['entity_id'] and (not args.get('actor_id') or key==args['actor_id'])]
+    if len(actors)!=1 or not actors[0].get('facial_composition'):
+        return rig,times,basis,weights,names,receipt
+    from .face_body_composition import _read
+    from .ocular_region import _merge_clock
+    actor=actors[0];binding,arrays=_read(actor,root)
+    old=source['face_performances'][binding['performance_id']]
+    retained=[(i,name) for i,name in enumerate(old['names']) if name not in names]
+    if not retained:return rig,times,basis,weights,names,receipt
+    if float(arrays['times'][0])!=float(times[0]) or float(arrays['times'][-1])!=float(times[-1]):
+        raise ValueError('Retaining other facial controls requires the existing audio clock extent')
+    clock=_merge_clock(arrays['times'],times,[])
+    fresh=np.stack([np.interp(clock,times,weights[:,i]) for i in range(len(names))],axis=1)
+    kept=np.stack([np.interp(clock,arrays['times'],arrays['weights'][:,i]) for i,_ in retained],axis=1)
+    old_rows=np.searchsorted(clock,arrays['times'])
+    if not np.array_equal(kept[old_rows],arrays['weights'][:,[i for i,_ in retained]]):
+        raise ValueError('Speech edit failed to preserve retained facial control keys exactly')
+    rig={**rig,'active':np.asarray(rig['active']) | arrays['active']}
+    receipt={**receipt,'retained_other_channels':{
+        'origin_performance_id':binding['performance_id'],'names':[name for _,name in retained],
+        'original_key_values_exact':True,'interpolation':'Original piecewise linear channels on the union clock'}}
+    return (rig,clock,np.concatenate([basis,arrays['basis'][[i for i,_ in retained]]]),
+            np.concatenate([fresh,kept],axis=1),list(names)+[name for _,name in retained],receipt)
+
+
 def _author_clip(source,rig,times,basis,weights,names,root,receipt,args):
     from .assets import export_glb,_read_gltf,_GLB,_accessor,_vertex_normals,Z_TO_Y,import_model,register_imported_clip_binding
     from .reference import _asset,_sha
@@ -175,7 +205,43 @@ def _author_clip(source,rig,times,basis,weights,names,root,receipt,args):
     if np.any(basis[:,~rig['active']]!=0):raise ValueError('Facial morph changes protected neck or nonfacial geometry')
     if args.get('actor_id') or any(actor['entity_id']==rig['entity_id'] for actor in source.get('actors',{}).values()):
         from .face_body_composition import author_actor_face_clip
-        return author_actor_face_clip(source,rig,times,basis,weights,names,root,receipt,args)
+        matches=[(key,actor) for key,actor in source.get('actors',{}).items() if actor['entity_id']==rig['entity_id']]
+        selected=args.get('actor_id') or (matches[0][0] if len(matches)==1 else None)
+        actor=source.get('actors',{}).get(selected,{})
+        prior=actor.get('facial_composition',{})
+        args={**{key:prior[key] for key in ('body_motion_id','normal_policy','start_seconds','loop') if key in prior},**args}
+        old_correction=actor.get('normal_correction')
+        if old_correction:
+            from .actor_normal_correction import read as read_correction
+            read_correction(actor,root)
+            source=copy.deepcopy(source)
+            source['actors'][selected].pop('normal_correction')
+        result=author_actor_face_clip(source,rig,times,basis,weights,names,root,receipt,args)
+        if prior and args.get('preserve_other_channels',True) and 'evaluate' in source.get('timeline',{}):
+            # Replacing controls on an existing clip does not change the
+            # editor's current timeline evaluation state.
+            result['source']['timeline']['evaluate']=source['timeline']['evaluate']
+        if old_correction:
+            from .actor_normal_correction import bake
+            from .reference import _asset
+            proposal=result['source'];updated=proposal['actors'][selected]
+            binding,report=bake(updated,proposal,root,{'part_ids':old_correction['part_ids'],
+                'max_angle_error_degrees':old_correction['max_angle_error_degrees'],
+                'max_samples':args.get('normal_correction_max_samples',512)})
+            updated['normal_correction']=binding
+            report_path=Path(root)/binding['deformation']['path']
+            report_path=report_path.parent/('face-rebind-'+old_correction['identity'][:24]+'.json')
+            report={**report,'prior_binding_identity':old_correction['identity'],
+                    'reason':'Facial controls changed; rebuild the same owned correction with its retained angular bound.'}
+            if report_path.exists():
+                if json.loads(report_path.read_text())!=report:
+                    raise ValueError('Immutable facial normal-rebind receipt already has different contents')
+            else:atomic_json(report_path,report)
+            result['result']['normal_correction_rebuild']={
+                'prior_identity':old_correction['identity'],'identity':binding['identity'],
+                'part_ids':binding['part_ids'],'max_angle_error_degrees':binding['max_angle_error_degrees'],
+                'sample_count':binding['sample_count'],'report':_asset(report_path,root)}
+        return result
     identity=digest({'entity':rig['entity_id'],'rest':rig['vertices'].tolist(),'basis':hashlib.sha256(basis.tobytes()).hexdigest(),
                      'weights':weights.tolist(),'times':times.tolist(),'receipt':receipt,'implementation':_sha(__file__)})
     folder=root/'geometry'/'face_performance'/identity[:24];folder.mkdir(parents=True,exist_ok=True)
@@ -347,27 +413,23 @@ def dispatch_face_performance(name,args,source,root):
         if not audio:raise ValueError('Speech-driven face needs the audio path or a registered matching audio_id')
         audio_path=_resolve(audio,root);info=sf.info(audio_path);audio_hash=_sha(audio_path)
         if alignment.get('audio_sha256',audio_hash)!=audio_hash:raise ValueError('Facial alignment is bound to different audio bytes')
-        rate=int(alignment.get('sample_rate',args.get('sample_rate',0)))
-        if rate<=0:raise ValueError('Speech alignment requires the actual audio sample_rate')
-        basis_map=viseme_basis(rig);names=list(basis_map);sample_count=int(alignment.get('sample_count',max(v['end_sample'] for v in visemes)));duration=sample_count/rate
+        rate=alignment.get('sample_rate',args.get('sample_rate',0))
+        if isinstance(rate,bool) or not isinstance(rate,(int,np.integer)) or rate<=0:
+            raise ValueError('Speech alignment requires the actual integer audio sample_rate')
+        basis_map=viseme_basis(rig);names=list(basis_map);sample_count=alignment.get('sample_count',max(v['end_sample'] for v in visemes))
         if rate!=info.samplerate or sample_count!=info.frames:raise ValueError('Facial alignment sample clock or extent differs from actual decoded audio')
-        times={0.,duration};rows=[]
-        for item in visemes:
-            start=int(item['start_sample'])/rate;end=int(item['end_sample'])/rate
-            if not 0<=start<end<=duration+1e-8:raise ValueError('Viseme interval lies outside the supplied audio sample extent')
-            centre=(start+end)/2;times.update([start,centre,end]);rows.append((start,centre,end,item['viseme']))
-        times=np.array(sorted(times));weights=np.zeros((len(times),len(names)))
-        for start,centre,end,viseme in rows:
-            if viseme=='neutral':continue
-            if viseme not in names:raise ValueError('Unsupported aligned viseme: '+str(viseme))
-            envelope=np.maximum(0,np.minimum((times-start)/max(centre-start,1e-12),(end-times)/max(end-centre,1e-12)))
-            weights[:,names.index(viseme)]=np.maximum(weights[:,names.index(viseme)],envelope)
+        from .speech_articulation import articulate
+        times,weights,articulation=articulate(visemes,rate,sample_count,names,
+            mode=args.get('articulation_mode','continuous_v1'),transition_seconds=args.get('transition_seconds',.06))
         receipt={'method':'generated target visemes from sample-aligned speech intervals','motion_status':'generated_from_audio_alignment',
             'alignment_method':alignment.get('method'),'sample_rate':rate,'sample_count':sample_count,'visemes':copy.deepcopy(visemes),
             'audio':_asset(audio_path,root),'audio_sha256':audio_hash,
+            'alignment_identity':digest(alignment),'articulation':articulation,
             'target_identity':'rest geometry retained; only semantic mouth controls deform active skin'}
         if rig.get('oral_region'):
             receipt.update(oral_binding_id=rig['oral_region'][0]['id'],
                 target_identity='retained lip-rim soft fields and a native rigid jaw consume the stored oral binding')
-        return _author_clip(source,rig,times,np.stack(list(basis_map.values())),weights,names,root,receipt,args)
+        rig,times,basis,weights,names,receipt=_retain_other_face_channels(source,rig,times,
+            np.stack(list(basis_map.values())),weights,names,root,receipt,args)
+        return _author_clip(source,rig,times,basis,weights,names,root,receipt,args)
     raise KeyError('Unknown facial performance command: '+name)

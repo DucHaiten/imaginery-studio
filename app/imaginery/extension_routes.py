@@ -127,6 +127,7 @@ TOOLS={
  'world.navigate':'Plan and traverse collision-checked routes in the current world',
  'world.interact':'Execute a declared reachable game interaction with inventory and physical door effects',
  'world.connect':'Bind an authenticated TCP peer to one world actor with ordered authoritative input',
+ 'actor.attach_surface':'Bind editable surface cards to explicit live parent vertex skin, facial controls and joint clocks, retaining the separate parent source',
  'actor.rig':'Generate a skeleton from mesh geometry and declared anatomical/generic requirements',
  'actor.skin':'Compute and normalize skinning weights for an actual mesh and skeleton',
  'actor.pose':'Evaluate forward kinematics and deform mesh in the declared rest frame',
@@ -180,6 +181,9 @@ TOOLS={
 }
 
 def dispatch(service,name,args):
+    if name=='actor.attach_surface':
+        from .appearance_hair import dispatch_attachment
+        return dispatch_attachment(service,args)
     if name in {'authoring.produce','authoring.resume'}:
         from .authoring_production import dispatch_production
         return dispatch_production(service,name,args)

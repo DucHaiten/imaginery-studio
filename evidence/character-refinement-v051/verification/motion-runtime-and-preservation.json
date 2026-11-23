@@ -1,0 +1,890 @@
+{
+  "schema": "imaginery.character-motion-runtime-and-preservation.v1",
+  "passed": true,
+  "checks": {
+    "all88_consumed_renderer_metadata_identical": true,
+    "original50_sequence_records_exact": true,
+    "original50_png_exr_snapshot_closure_metadata_exact": true,
+    "original50_additional_native_files_preserved_since_supplement": true,
+    "ffmpeg_ffprobe_binaries_exact_original_invocation": true,
+    "render_identity_exact_original": true,
+    "original_frame_count50": true
+  },
+  "reference_renderer": {
+    "name": "Mitsuba",
+    "version": "3.9.1",
+    "drjit_version": "1.5.0",
+    "implementation_sha256": "1f0a874c1dae37b1dce79166b2f39b3e307d6cd36e2dc3ecea4586b42caa417b",
+    "native_core_identity": null,
+    "variant": "llvm_ad_rgb",
+    "device": "CPU \u00b7 Mitsuba LLVM/Embree",
+    "backend": "mitsuba",
+    "device_type": "cpu",
+    "device_selection": {
+      "id": "mitsuba:cpu",
+      "backend": "mitsuba",
+      "device": "cpu",
+      "device_type": "cpu",
+      "device_index": null,
+      "variant": "llvm_ad_rgb",
+      "label": "CPU \u00b7 Mitsuba LLVM/Embree",
+      "name": "x86_64",
+      "vendor": "CPU",
+      "available": true,
+      "hardware_render_verified": true,
+      "requested_backend": "mitsuba",
+      "requested_device": "cpu",
+      "automatic_cpu_selection": false,
+      "required_features": [],
+      "feature_rejections": []
+    },
+    "native_curve_backend": null,
+    "native_null_surface_backend": {
+      "plugin": "imaginery_null_volpath",
+      "sha256": "bf064cffceaa6d33ad72eafabaf5aa3efd8c3d14ab81963aeaa35cef87f460f8",
+      "binary": "native/null_surface_transport/plugins/imaginery_null_volpath.so",
+      "source_manifest_sha256": "317f802d6b1587208dcddcc11be8e8e3c1c04488d6db2c6b41aeb1f6d9975a0c",
+      "upstream": "Mitsuba 3.9.1 volpath",
+      "variant": "llvm_ad_rgb",
+      "surface_offset_unit_roundoffs": 16,
+      "upstream_surface_offset_unit_roundoffs": 1500,
+      "offset_policy": "(1 + max(abs(surface_position_m))) * Float32 unit roundoff * 16 along the geometric normal",
+      "scope": "Surface ray origin copies only; native geometry, shading normals, MIS, BSDF and medium transport retained"
+    },
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "thread_count": 2,
+    "thread_configuration": {
+      "requested": 2,
+      "request_source": "settings",
+      "environment_limit": 2,
+      "configured": 2,
+      "scope": "Dr.Jit CPU worker pool",
+      "observed": 2,
+      "native_api": "drjit.thread_count",
+      "request_honored": true
+    }
+  },
+  "reference_media_executables": {
+    "ffmpeg": {
+      "path": "/usr/bin/ffmpeg",
+      "bytes": 366984,
+      "sha256": "e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a"
+    },
+    "ffprobe": {
+      "path": "/usr/bin/ffprobe",
+      "bytes": 206504,
+      "sha256": "cefc5f81c0b18429cdbf8fa5a89e1e9c759235e10f93f9b329ff1b2fdff26f46"
+    }
+  },
+  "frame_metadata_comparisons": [
+    {
+      "index": 0,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000000/frame.json",
+        "bytes": 24458,
+        "sha256": "4d74ab42fe437a6c079ea4791c76982c6839985d1c47d89ba1956ee6347088fa"
+      }
+    },
+    {
+      "index": 1,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000001/frame.json",
+        "bytes": 24458,
+        "sha256": "4df17463d7e7255a40650cbfcadd64ddcb95ce59a3c72616f52117209aad9067"
+      }
+    },
+    {
+      "index": 2,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000002/frame.json",
+        "bytes": 24460,
+        "sha256": "b4d737600b8ab696fc3034eaf8873afab451ff75406937fcee125b4e5c9ef69f"
+      }
+    },
+    {
+      "index": 3,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000003/frame.json",
+        "bytes": 24457,
+        "sha256": "888a38105e58da0bcea8ce2b20db2cd6b3ca5ba439764de04292badf3522e711"
+      }
+    },
+    {
+      "index": 4,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000004/frame.json",
+        "bytes": 24459,
+        "sha256": "f7cbab121e6a4c81121390efff79e52cb831288497f72a7f0f4001d2cf63dcde"
+      }
+    },
+    {
+      "index": 5,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000005/frame.json",
+        "bytes": 24459,
+        "sha256": "e7ace7192ef897d23a5ebe10c85e93908cb8666152624c3fa358bd5f005c0175"
+      }
+    },
+    {
+      "index": 6,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000006/frame.json",
+        "bytes": 24460,
+        "sha256": "3d92e33085ad68507256ef51b5b2e259aa0512bfb291a81c0657345566d72559"
+      }
+    },
+    {
+      "index": 7,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000007/frame.json",
+        "bytes": 24461,
+        "sha256": "c0ec8987defa040b266c907b8f30ebed5734bcb41b75685a481e2fbad7efe279"
+      }
+    },
+    {
+      "index": 8,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000008/frame.json",
+        "bytes": 24461,
+        "sha256": "e7bbf01e6dd286800e2d139ff64e281c0e5976aaa2bc0e864be9cfa9b19fbf65"
+      }
+    },
+    {
+      "index": 9,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000009/frame.json",
+        "bytes": 24454,
+        "sha256": "e39819b7d72b1112701214fa08309e43e95f262148e4a5f636948799fc4b38c2"
+      }
+    },
+    {
+      "index": 10,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000010/frame.json",
+        "bytes": 24461,
+        "sha256": "f154d47dbbeb33a586bbd23d0b9c84ab5be5bb91fe3655dcb3f2b2b31c1c6e2f"
+      }
+    },
+    {
+      "index": 11,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000011/frame.json",
+        "bytes": 24461,
+        "sha256": "1b6c7a6d72ba95754539fa79f224c881397f9321a81bf8d16910156d050aacd5"
+      }
+    },
+    {
+      "index": 12,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000012/frame.json",
+        "bytes": 24462,
+        "sha256": "7bfa83ec2d879a5bf88bc3d35d23407aea3c24ccc84cf431e3cb17dc387a0521"
+      }
+    },
+    {
+      "index": 13,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000013/frame.json",
+        "bytes": 24460,
+        "sha256": "50a2bf2d08aa204a2546f790e4a95b6f7279d500641a9ce75b697d7f1e8f1f72"
+      }
+    },
+    {
+      "index": 14,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000014/frame.json",
+        "bytes": 24461,
+        "sha256": "bc9b651f93720438e13c3c209dacb6484a08a26288c0accb5185b6f31b13792b"
+      }
+    },
+    {
+      "index": 15,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000015/frame.json",
+        "bytes": 24456,
+        "sha256": "1089269ae301272fda845e3c06b36c655ece135280fa0ee3d78f3e93d4e255c6"
+      }
+    },
+    {
+      "index": 16,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000016/frame.json",
+        "bytes": 24460,
+        "sha256": "2b9d1da7d7aa3ccea11a91636b212a0d2df76591e1c7b14b4a8f86866885cfe5"
+      }
+    },
+    {
+      "index": 17,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000017/frame.json",
+        "bytes": 24462,
+        "sha256": "cb5878a171b0fbd0e9842064ad81274f550276822e81bd80d0fac355669524de"
+      }
+    },
+    {
+      "index": 18,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000018/frame.json",
+        "bytes": 24459,
+        "sha256": "087dbcef1c05680e1cba50f83efb488c23ebd8df5bb33678c80e33f459a2d1b8"
+      }
+    },
+    {
+      "index": 19,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000019/frame.json",
+        "bytes": 24461,
+        "sha256": "15e13136432ac2a0203714e69c9c8c15456429f50f70df6a028a06118aae6f97"
+      }
+    },
+    {
+      "index": 20,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000020/frame.json",
+        "bytes": 24461,
+        "sha256": "6fd5447e97d8bb8b0e5c983040eea121c7bb875a81980a03d92350cd915928e8"
+      }
+    },
+    {
+      "index": 21,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000021/frame.json",
+        "bytes": 24461,
+        "sha256": "52fa3ea58c4fcae7bb7e204d2253fd89f5df1863a5b551f3c29d2246328125c1"
+      }
+    },
+    {
+      "index": 22,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000022/frame.json",
+        "bytes": 24459,
+        "sha256": "70df6c59ebed2f57531243f905f575f7fec75b135a8d5cd8fc7208964c04699f"
+      }
+    },
+    {
+      "index": 23,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000023/frame.json",
+        "bytes": 24461,
+        "sha256": "d32a4f92b2360ef82e22d2e0bd7abaf99c464a508e18c8b98c5b82e8b3b3b399"
+      }
+    },
+    {
+      "index": 24,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000024/frame.json",
+        "bytes": 24458,
+        "sha256": "ed66a7be98e1a1ef989ca12bf002aaef936b0e430724e30d784d65fdac6234bf"
+      }
+    },
+    {
+      "index": 25,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000025/frame.json",
+        "bytes": 24461,
+        "sha256": "a176ecadc9993834f5277ce8a43b5297b4bfcc1b3ddb31bc96e9732ed2445557"
+      }
+    },
+    {
+      "index": 26,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000026/frame.json",
+        "bytes": 24459,
+        "sha256": "c6bafd60df9c57f7a34d610bbf894ff0a374d4cdfc7f6ba65e2d019c6b18edca"
+      }
+    },
+    {
+      "index": 27,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000027/frame.json",
+        "bytes": 24460,
+        "sha256": "745d72a4766e7fd7038c03e8ead260ac0524d99d00f7dd2d2f74cddd4a39ebd7"
+      }
+    },
+    {
+      "index": 28,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000028/frame.json",
+        "bytes": 24462,
+        "sha256": "6983c26ed004cb7aef787d7a3976f5ccc924fc8d2770e33dc18c5e6780c26f98"
+      }
+    },
+    {
+      "index": 29,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000029/frame.json",
+        "bytes": 24462,
+        "sha256": "0c9d48b9ddc6bc0fed766b40fbf22d9611a75deabb2e2f7919aaa884be9d2b8a"
+      }
+    },
+    {
+      "index": 30,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000030/frame.json",
+        "bytes": 24461,
+        "sha256": "b378d2721cbb2ee932f34caf6a1e8de0859ce391e568a1f732013167ba4d5e6e"
+      }
+    },
+    {
+      "index": 31,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000031/frame.json",
+        "bytes": 24460,
+        "sha256": "08203d456b555ad3fd04ae606c3e2f738c9f71fdbbbbf7f74d810471c3941ef6"
+      }
+    },
+    {
+      "index": 32,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000032/frame.json",
+        "bytes": 24462,
+        "sha256": "9237c9f8c94f1fe6610498c7754f88280c4f0c3be61d551b6f3a5fd022a15bb1"
+      }
+    },
+    {
+      "index": 33,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000033/frame.json",
+        "bytes": 24460,
+        "sha256": "626dcedd8191cd2ec7eefcccbf43d8ce7f4a03dc5676f836a0c6e914f07e6a83"
+      }
+    },
+    {
+      "index": 34,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000034/frame.json",
+        "bytes": 24462,
+        "sha256": "f5665ec0c97be7ed71c75e65d8b4fdd3d31bea09811378dd6352c22bbe588cc9"
+      }
+    },
+    {
+      "index": 35,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000035/frame.json",
+        "bytes": 24458,
+        "sha256": "3486ac7b6873b94a9d1ea41ca7706d89f6f42a778fdfec9619b865639b0bdc26"
+      }
+    },
+    {
+      "index": 36,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000036/frame.json",
+        "bytes": 24461,
+        "sha256": "4c12ae342c5f8a3a32fb6fa42cffb9b0a4a7dfc6ba1c528b4619650cdee64bcf"
+      }
+    },
+    {
+      "index": 37,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000037/frame.json",
+        "bytes": 24461,
+        "sha256": "124c750c2d8048fcbbf9a08148d8cf217c2d182ece9f9f801ea1f3becd8633d6"
+      }
+    },
+    {
+      "index": 38,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000038/frame.json",
+        "bytes": 24459,
+        "sha256": "7a21f0456474c3bc00bb04f145e7bd2a4b2e845eb6eecbf272cd063e68879b1e"
+      }
+    },
+    {
+      "index": 39,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000039/frame.json",
+        "bytes": 24455,
+        "sha256": "bad2406996b6ca821b9f323206d74948953e389e6b6894a37570fca1461be8d0"
+      }
+    },
+    {
+      "index": 40,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000040/frame.json",
+        "bytes": 24460,
+        "sha256": "ebc9ba3f21f2482a732bd6dc21c45dd07e1a9a5a84e0a5fcd72c668de1a24b62"
+      }
+    },
+    {
+      "index": 41,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000041/frame.json",
+        "bytes": 24462,
+        "sha256": "08e668144aa7bf53876c0fb95902168ab5f5a80f4874d384dc5a6c065fb9efe0"
+      }
+    },
+    {
+      "index": 42,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000042/frame.json",
+        "bytes": 24461,
+        "sha256": "4ed11c0fa570e774c25c97b1176c2d30797dd3c6abcb045347606557ab13c814"
+      }
+    },
+    {
+      "index": 43,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000043/frame.json",
+        "bytes": 24461,
+        "sha256": "70365bdfbdd2df742eb57d14bfd6b244008c2733e4e08f8170bbe9c126ccecb8"
+      }
+    },
+    {
+      "index": 44,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000044/frame.json",
+        "bytes": 24462,
+        "sha256": "22690fe398a87f6bd8a825ce932bae8c0c9a019ab138126f5f34e58b4fe454ce"
+      }
+    },
+    {
+      "index": 45,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000045/frame.json",
+        "bytes": 24461,
+        "sha256": "7fefcac88d2d1a709e8a8ec4aaef622099d8c82e165ce53fe79fd329f73aead4"
+      }
+    },
+    {
+      "index": 46,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000046/frame.json",
+        "bytes": 24460,
+        "sha256": "5a164f4521c3d89b07d68ebbf2b510402bdd95164aa732c10ab56b5a5718c26d"
+      }
+    },
+    {
+      "index": 47,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000047/frame.json",
+        "bytes": 24461,
+        "sha256": "e1a525f055811f02dab9fe75ce2cb3bd2b0a8207b1426ca499d188629cae5106"
+      }
+    },
+    {
+      "index": 48,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000048/frame.json",
+        "bytes": 24460,
+        "sha256": "81e1f9540a8f68732444746724a679f251f61829f7f19754a3555495224d27c9"
+      }
+    },
+    {
+      "index": 49,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000049/frame.json",
+        "bytes": 24461,
+        "sha256": "814852628c385cbe10c07b509a4d501d7c10bb88def08dcf0396e79840bc70fd"
+      }
+    },
+    {
+      "index": 50,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000050/frame.json",
+        "bytes": 24460,
+        "sha256": "c7060fdcee7ae8fdf3baceab708d8d5b2757fc526689abfbb05e299ea262a877"
+      }
+    },
+    {
+      "index": 51,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000051/frame.json",
+        "bytes": 24458,
+        "sha256": "859636ef27d2b9ceaf1740c0504e354d8a6eb9867403d52e279a6214804cc916"
+      }
+    },
+    {
+      "index": 52,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000052/frame.json",
+        "bytes": 24459,
+        "sha256": "6f34bf107e88aae10998e2722a22bf9b739ee19a7d76b0d4461cad8e0970139b"
+      }
+    },
+    {
+      "index": 53,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000053/frame.json",
+        "bytes": 24460,
+        "sha256": "00d1698ae430b4fa382eb7efaff35d006476cb78d70d491817307e823fceb6b0"
+      }
+    },
+    {
+      "index": 54,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000054/frame.json",
+        "bytes": 24460,
+        "sha256": "9adfd6f939be3b52f631f58dfc8a5cfce129c61f64f813087ebc45c9e33323a6"
+      }
+    },
+    {
+      "index": 55,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000055/frame.json",
+        "bytes": 24456,
+        "sha256": "db636541f7fb0950d5aa6e306a746b97697a4832b7f0f773b087abffd42618ac"
+      }
+    },
+    {
+      "index": 56,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000056/frame.json",
+        "bytes": 24459,
+        "sha256": "4958f91da74f17c21a80a3fc285eecfd65a021cf6f3295ab543138cbfbdaa2ce"
+      }
+    },
+    {
+      "index": 57,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000057/frame.json",
+        "bytes": 24460,
+        "sha256": "492909cb5309d00ce42e0f7cd1553720dfe9e2d7a9652d3176ca3447947ec80d"
+      }
+    },
+    {
+      "index": 58,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000058/frame.json",
+        "bytes": 24461,
+        "sha256": "91e89eb95c9e9b07cfbca286966187c4ae57515f9f9bc13a17a4fc89ec522a60"
+      }
+    },
+    {
+      "index": 59,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000059/frame.json",
+        "bytes": 24457,
+        "sha256": "cb18fa1e406bf514295d7d7ea43821504b8234bdb05d63a80398e64fc9dcfe44"
+      }
+    },
+    {
+      "index": 60,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000060/frame.json",
+        "bytes": 24461,
+        "sha256": "c7fcf98764648a3e676bbfb1d0828e389962cae0fb676f6be2255132623430f4"
+      }
+    },
+    {
+      "index": 61,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000061/frame.json",
+        "bytes": 24459,
+        "sha256": "4dd1ab7cf09254158b9f42ff333ba6abe6a0eb6318bd62673e2a5792e0484b17"
+      }
+    },
+    {
+      "index": 62,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000062/frame.json",
+        "bytes": 24460,
+        "sha256": "545eeaff7f0a84366aac0d335846173407ab4948e3c172f2d8268f363937f4c4"
+      }
+    },
+    {
+      "index": 63,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000063/frame.json",
+        "bytes": 24459,
+        "sha256": "8b138e4e8f0bd105a39c89745ab98261a5dfcb6c427321ce40812b43bccd421d"
+      }
+    },
+    {
+      "index": 64,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000064/frame.json",
+        "bytes": 24459,
+        "sha256": "daf43978333a178911dab250b0e12bd0f7aa6e3aa2afd70b025631128ce1b271"
+      }
+    },
+    {
+      "index": 65,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000065/frame.json",
+        "bytes": 24459,
+        "sha256": "07c812f0836e6ee84ae6a5bbead191678bd113f66ff25364cc7887258a4ff626"
+      }
+    },
+    {
+      "index": 66,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000066/frame.json",
+        "bytes": 24460,
+        "sha256": "6a721b1307fea1adde3ea06d64d9a81f51126ed428ff30a3a133adf454980ee8"
+      }
+    },
+    {
+      "index": 67,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000067/frame.json",
+        "bytes": 24460,
+        "sha256": "c22a2bab859b34f471ea78b5988f5d9c228faf2eebc46b3f9c598890b872c373"
+      }
+    },
+    {
+      "index": 68,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000068/frame.json",
+        "bytes": 24458,
+        "sha256": "52058edf2eb4c9aa16050c369611376d434510d1994a48507f46e694b429f6f8"
+      }
+    },
+    {
+      "index": 69,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000069/frame.json",
+        "bytes": 24460,
+        "sha256": "aed5f2880f7e23a918a9c7087f1d56891d7dc1efd0510929d32fd30d767e6bf5"
+      }
+    },
+    {
+      "index": 70,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000070/frame.json",
+        "bytes": 24459,
+        "sha256": "7863e2dfe9e915272486ec03d01da7ef71c640d901eab990d19356d8db70512d"
+      }
+    },
+    {
+      "index": 71,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000071/frame.json",
+        "bytes": 24460,
+        "sha256": "e3e4bd6a616eecf9ca9b83889de935056d6ee943306a9a224d9b161cfcbacb2a"
+      }
+    },
+    {
+      "index": 72,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000072/frame.json",
+        "bytes": 24460,
+        "sha256": "2b1bcb5a9ce45fb9a82d1e68763edaaa22b2dbbda2891a1987514e4550e94e9d"
+      }
+    },
+    {
+      "index": 73,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000073/frame.json",
+        "bytes": 24461,
+        "sha256": "6615f75006467e35bbdb8f536e24c507d3e5908109fade4e4b87f0f1c8dad976"
+      }
+    },
+    {
+      "index": 74,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000074/frame.json",
+        "bytes": 24458,
+        "sha256": "1bad880330a142d67346f761d963717c6dcda74cd9cf76d53b7742dc5b7f0ad4"
+      }
+    },
+    {
+      "index": 75,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000075/frame.json",
+        "bytes": 24460,
+        "sha256": "4f05e73dcae7fb79b0c2de2792ae906ff650a331c0bf97f46fc2b6bc83356ee5"
+      }
+    },
+    {
+      "index": 76,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000076/frame.json",
+        "bytes": 24461,
+        "sha256": "40b6221530d42e3194de133867a76f05dfde1453d2450c9f7df53a9debf983fb"
+      }
+    },
+    {
+      "index": 77,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000077/frame.json",
+        "bytes": 24459,
+        "sha256": "a084ce64a8fa17adf4ab102ac3efac4ea83ea67391c0a526716ef646032c827a"
+      }
+    },
+    {
+      "index": 78,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000078/frame.json",
+        "bytes": 24460,
+        "sha256": "14c7d3d0ebcd9d598672cfb676c33bc4f10d9cf564d5df43c212749b8d01f89c"
+      }
+    },
+    {
+      "index": 79,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000079/frame.json",
+        "bytes": 24459,
+        "sha256": "8975204eb71f4d1cd4fd086c7afab38a32c2ab6c00ce97e5842023bd2fd639c4"
+      }
+    },
+    {
+      "index": 80,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000080/frame.json",
+        "bytes": 24459,
+        "sha256": "bdf95dfa1b0c7674f50c862b3b189057171d769c4832521969884c6b5792ac75"
+      }
+    },
+    {
+      "index": 81,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000081/frame.json",
+        "bytes": 24460,
+        "sha256": "90eda1cb5892a79742e8f04a90c0900eccce7befa3421ca74b293a98f367abef"
+      }
+    },
+    {
+      "index": 82,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000082/frame.json",
+        "bytes": 24459,
+        "sha256": "26cc15dcbd96fd9140e754da3e28f21bd1cafb6aa2d71e3d82fffbc45833295e"
+      }
+    },
+    {
+      "index": 83,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000083/frame.json",
+        "bytes": 24458,
+        "sha256": "ff230cca0238c1728ec988c6b2d9a39ddb9ca31fa6b0a8a4e0467dced46ca38a"
+      }
+    },
+    {
+      "index": 84,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000084/frame.json",
+        "bytes": 24461,
+        "sha256": "1dce220ccb39bd93d729fe4ab26750c1daa280a2bc07eb6ca5224ed8d67d3412"
+      }
+    },
+    {
+      "index": 85,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000085/frame.json",
+        "bytes": 24459,
+        "sha256": "711e6d790cec42be71b52ecda14bfdb7e249449a31c93f94d14d62c4194d228a"
+      }
+    },
+    {
+      "index": 86,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000086/frame.json",
+        "bytes": 24460,
+        "sha256": "b82ace640844b79bc7d5938189f086497da5979fc02a18cb170fe861568a33c6"
+      }
+    },
+    {
+      "index": 87,
+      "renderer_metadata_exact": true,
+      "frame_metadata": {
+        "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/render_000087/frame.json",
+        "bytes": 24460,
+        "sha256": "4810da79e6e802273f850b526521c63f31c9e962a81c4f805546875e600e0eea"
+      }
+    }
+  ],
+  "continuation_contract": {
+    "path": "/workspace/scratch/7fb3092c2d7f/video_completion/contract.json",
+    "bytes": 69176,
+    "sha256": "fd3a3ab26a2910eb9667f76571a0ef9d4b30cef8207d5af52593a4c96cd9b16c"
+  },
+  "original_native_supplement": {
+    "path": "/workspace/scratch/7fb3092c2d7f/video_completion/original-native-supplement.json",
+    "bytes": 35627,
+    "sha256": "0a7004c57f6a1092c3dc6331267b76ecaab1f9a127f62204984000adbfcaf487"
+  },
+  "native_sequence": {
+    "path": "/workspace/scratch/97c8792e2441/character_final/motion/native-front-frames/sequence.json",
+    "bytes": 381865,
+    "sha256": "b38cccb2d4a155dccca25f8641aed7b5d9a04e85e5f355ffcfa9daab9930c456"
+  },
+  "scope": "Exact retained renderer metadata including native/plugin binary identities and thread settings across all88; original50 completed frame evidence and decoder binaries. No broader hardware qualification.",
+  "product_accepted": false
+}

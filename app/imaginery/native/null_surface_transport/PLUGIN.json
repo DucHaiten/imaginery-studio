@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "plugin": "imaginery_null_volpath",
+  "source_inputs": [
+    {
+      "path": "MITSUBA-LICENSE.txt",
+      "bytes": 2190,
+      "sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c"
+    },
+    {
+      "path": "imaginery_null_volpath.cpp",
+      "bytes": 28396,
+      "sha256": "5c92580cf66f7f88efd90104ffcf3a0d67f5c8c2de5ec93829e3c4b0a69a49cb"
+    },
+    {
+      "path": "null-surface-offset.patch",
+      "bytes": 4658,
+      "sha256": "5cf7896754e7253951bb6187a5d86ed987636ef059d453657b256deca5c2b9d0"
+    },
+    {
+      "path": "upstream_volpath.cpp",
+      "bytes": 26696,
+      "sha256": "658588c6f8691a06edb2b7e06dc140a5598c9492735279080b6ed9238b9f7aff"
+    }
+  ],
+  "upstream": "Mitsuba 3.9.1",
+  "drjit": "1.5.0",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "variants": [
+    "llvm_ad_rgb",
+    "cuda_ad_rgb"
+  ],
+  "surface_offset_unit_roundoffs": 16,
+  "upstream_surface_offset_unit_roundoffs": 1500,
+  "cpu_baseline": "Haswell AVX2/FMA3",
+  "build_command": [
+    "/usr/bin/g++",
+    "-std=c++17",
+    "-O2",
+    "-march=haswell",
+    "-fno-strict-aliasing",
+    "-fPIC",
+    "-shared",
+    "-DMI_ENABLE_EMBREE=1",
+    "-DMI_ENABLE_LLVM=1",
+    "-DMI_ENABLE_CUDA=1",
+    "-DMI_ENABLE_AUTODIFF=1",
+    "-I/workspace/scratch/b20a889985af/imaginery-studio/runtime/python/mitsuba/include",
+    "-I/workspace/scratch/b20a889985af/imaginery-studio/runtime/python/drjit/include",
+    "-I/workspace/scratch/b20a889985af/imaginery-studio/runtime/sources/imaginery-bsplinecurve/nanobind/include",
+    "-I/workspace/scratch/b20a889985af/imaginery-studio/runtime/sources/imaginery-bsplinecurve/robin-map/include",
+    "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/native/null_surface_transport/imaginery_null_volpath.cpp",
+    "-L/workspace/scratch/b20a889985af/imaginery-studio/runtime/python/mitsuba",
+    "-L/workspace/scratch/b20a889985af/imaginery-studio/runtime/python/drjit",
+    "-lmitsuba",
+    "-ldrjit-extra",
+    "-ldrjit-core",
+    "-o",
+    "/workspace/scratch/97c8792e2441/renderer_continuation/native-build-c/imaginery_null_volpath.so"
+  ],
+  "built_at_utc": "2026-11-23T12:33:09.595482+00:00",
+  "source_manifest_sha256": "317f802d6b1587208dcddcc11be8e8e3c1c04488d6db2c6b41aeb1f6d9975a0c",
+  "build_tool_sha256": "1d395032323ca20e45d177c0b2954b61cd7e9a13f335083d227b8cc0666ae4a0",
+  "installed": true,
+  "execution_qualification": "Not established by compiling; see actual consumer records",
+  "compiler_exit_code": 0,
+  "binary": "plugins/imaginery_null_volpath.so",
+  "sha256": "bf064cffceaa6d33ad72eafabaf5aa3efd8c3d14ab81963aeaa35cef87f460f8",
+  "bytes": 662056
+}

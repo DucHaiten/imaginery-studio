@@ -291,12 +291,14 @@ def align(store,args):
         declared=json.loads(_input(store,args['alignment']).read_text())
         if declared['sha256']!=file_sha256(path) or declared['sample_rate']!=rate:raise ValueError('Alignment is bound to different audio bytes or clock')
         phonemes=declared.get('phonemes',[]);method=declared.get('alignment_method',method)
-    visemes=[]
-    classes={'closed':set('pbm'),'round':set('ouʊɔw'),'wide':set('ieɪɛæ'),'open':set('aɑʌɐ'),'teeth':set('fvθð')}
-    for p in phonemes:
-        label=next((name for name,symbols in classes.items() if any(c in symbols for c in p['phoneme'])),'neutral')
-        visemes.append({**p,'viseme':label,'start_seconds':p['start_sample']/rate,'end_seconds':min(p['end_sample'],len(pcm))/rate})
+    visemes=[];classification=None
+    if phonemes:
+        from .speech_articulation import classify_intervals
+        if declared.get('sample_count',len(pcm))!=len(pcm):
+            raise ValueError('Alignment sample extent differs from actual decoded audio')
+        visemes,classification=classify_intervals(phonemes,rate,len(pcm))
     result={'audio_sha256':file_sha256(path),'sample_rate':rate,'sample_count':len(pcm),'duration_seconds':len(pcm)/rate,'energy_hop_samples':hop,'energy_window_samples':window,'speech_intervals':segments,'phonemes':phonemes,'visemes':visemes,'method':method,'viseme_semantics':'phoneme-class animation targets; not inferred facial identity'}
+    if classification is not None:result['viseme_classification']=classification
     folder=_root(store,'alignment')
     output,output_hash=_immutable_speech_bytes(folder,(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+'\n').encode(),'.json')
     return {**result,'path':str(output),'sha256':output_hash}

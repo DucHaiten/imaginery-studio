@@ -1,0 +1,118 @@
+{
+  "schema": "imaginery.null-surface-transport-fix-evidence.v1",
+  "written_utc": "2026-11-23T12:36:04.614379+00:00",
+  "status": "native_regression_passed_pending_integrated_character_review",
+  "application_sha256": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8",
+  "implementation_record": {
+    "path": "/workspace/scratch/97c8792e2441/renderer_continuation/final-implementation.json",
+    "bytes": 3002,
+    "sha256": "ff0d00bea5ee36876645ad0bad44846d996d11088d199c1104958303a8403e1b"
+  },
+  "changes": [
+    "Preserve requested volumetric transport for actually used null-transmitting materials. Explicit surface-path requests remain explicit.",
+    "Select separately named pinned Mitsuba volpath plugin for requested volpath with null surfaces.",
+    "Reduce native surface origin offset from 1500 to 16 Float32 unit-roundoff steps using an isolated interaction copy. Source positions, mesh topology, material inputs, geometric/shading normals, medium sampling, BSDFs, MIS, and depth behavior remain unchanged.",
+    "Include every new native transport source, license, patch, manifest and binary in implementation identity.",
+    "Record actual loaded plugin and offset policy in both native renderer metadata and scene audit."
+  ],
+  "native_binary_sha256": "bf064cffceaa6d33ad72eafabaf5aa3efd8c3d14ab81963aeaa35cef87f460f8",
+  "final_build": {
+    "path": "/workspace/scratch/97c8792e2441/renderer_continuation/native-build-c/build.json",
+    "bytes": 2660,
+    "sha256": "474e2ea4e72071739ca237bb52c219c2668e54330e55449a99abd3bf1bffb86b"
+  },
+  "tests": {
+    "command": "PYTHONPATH=app:runtime/python $CODEX_PRIMARY_RUNTIME_PYTHON -m pytest -q tests/test_null_surface_transport_v051.py tests/test_render_thread_contract_v051.py",
+    "passed": 24,
+    "failed": 0,
+    "log": {
+      "path": "/workspace/scratch/97c8792e2441/renderer_continuation/final-tests.log",
+      "bytes": 805,
+      "sha256": "e148a68b310c722a2a56fce5fbd2811f385eacd69b5deab2d42ce50c8a1bad14"
+    },
+    "elapsed_seconds": 25.83
+  },
+  "contact_samples": [
+    {
+      "gap_m": 2.6e-05,
+      "receiver": "rectangle",
+      "clear_mean": 0.30000004172325134,
+      "masked_mean": 0.30000004172325134,
+      "maximum_absolute_error": 0.0
+    },
+    {
+      "gap_m": 5e-05,
+      "receiver": "rectangle",
+      "clear_mean": 0.30000004172325134,
+      "masked_mean": 0.30000004172325134,
+      "maximum_absolute_error": 0.0
+    },
+    {
+      "gap_m": 7.5e-05,
+      "receiver": "rectangle",
+      "clear_mean": 0.30000004172325134,
+      "masked_mean": 0.30000004172325134,
+      "maximum_absolute_error": 0.0
+    },
+    {
+      "gap_m": 2.6e-05,
+      "receiver": "triangle_mesh",
+      "clear_mean": 0.30000004172325134,
+      "masked_mean": 0.30000004172325134,
+      "maximum_absolute_error": 0.0
+    },
+    {
+      "gap_m": 5e-05,
+      "receiver": "triangle_mesh",
+      "clear_mean": 0.30000004172325134,
+      "masked_mean": 0.30000004172325134,
+      "maximum_absolute_error": 0.0
+    },
+    {
+      "gap_m": 7.5e-05,
+      "receiver": "triangle_mesh",
+      "clear_mean": 0.30000004172325134,
+      "masked_mean": 0.30000004172325134,
+      "maximum_absolute_error": 0.0
+    }
+  ],
+  "two_leg_half_opacity": {
+    "expected_ratio": 0.25,
+    "observed_ratio": 0.25283971428871155,
+    "record": {
+      "path": "/workspace/scratch/97c8792e2441/renderer_continuation/final-fixtures/test_near_contact_shadow_mask_0/contact-shadow-measurement.json",
+      "bytes": 818,
+      "sha256": "28703787ac7db2007970441929cfe115139ed9338854d3a889b41432fc1e8fe5"
+    }
+  },
+  "independent_controlled_native_comparison": {
+    "producer": {
+      "path": "/workspace/scratch/97c8792e2441/renderer_continuation/native_controlled_comparison.py",
+      "bytes": 2099,
+      "sha256": "f17ce9cc9c67433b585b36bda6fc5b60f4f4e66c980ddf4354ddd13562432087"
+    },
+    "record": {
+      "path": "/workspace/scratch/97c8792e2441/renderer_continuation/native-controlled-reproduction.json",
+      "bytes": 2436,
+      "sha256": "eb7070ea45b4d37da2bdab2461dd6d5fe29cdbd7daf32ec887624eba50313e35"
+    },
+    "observation": "Unmodified upstream volpath renders all-zero RGB through each 26/50/75 micrometre contact layer; patched plugin returns the declared .4/.3/.2 emitting receiver signal."
+  },
+  "retained_failed_attempts": [
+    {
+      "path": "/workspace/scratch/97c8792e2441/renderer_continuation/native-build-a",
+      "reason": "First compiler invocation lacked the existing retained nanobind include path. Build helper fixed, later exact builds succeeded."
+    },
+    {
+      "path": "/workspace/scratch/97c8792e2441/renderer_continuation/contact-tests.log",
+      "reason": "Initial camera-layer oracle compared individual low-sample diffuse pixels whose emitter-selection random streams differ after null traversal. Constant emitting receivers now isolate exact camera intersections; separate 1024-sample quarter-transmission check verifies lighting through both legs."
+    }
+  ],
+  "limits": [
+    "Linux x86_64 LLVM CPU executed. CUDA registration compiled but no GPU execution; Windows build path unexecuted.",
+    "Surface offset remains scale dependent; only declared contact cases and retained character consumers are evidence, not universal numerical correctness.",
+    "No integrated character appearance or motion acceptance by this report.",
+    "Replacing an already loaded native binary requires a fresh renderer worker; current qualified consumers freeze bytes before loading.",
+    "Builder verifies retained source hashes and dependency ABI versions; installed runtime header/library byte identities are not independently certified by this helper."
+  ]
+}

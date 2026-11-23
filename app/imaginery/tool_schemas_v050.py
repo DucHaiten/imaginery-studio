@@ -271,6 +271,11 @@ def schemas():
     add('world.interact',{'world_id':text,'entity_id':text,'target_id':text,'action':{'enum':['pickup','drop','toggle','use']},'event_id':text,'expected_sequence':integer},['world_id','entity_id','target_id','action'])
     add('world.connect',{'world_id':text,'entity_id':text},['world_id','entity_id'])
     add('ncl.project_outcome',{'world_id':text,'event_id':text},['world_id','event_id'])
+    add('actor.attach_surface',{'actor_id':text,'parent_part_id':text,'entity_id':text,'attachment_id':text,
+        'profile':{'enum':['explicit','makehuman_hm08_cards']},'sources':obj,'material_id':text,'name':text,
+        'roughness':{'type':'number','minimum':0,'maximum':1},'exclude_joint_ids':strings,
+        'anchor_vertex_indices':{'type':'array','items':integer,'minItems':1},
+        'replace_identity':text,'expected_revision':integer},['actor_id','parent_part_id','entity_id'])
     add('actor.rig',{'entity_id':text,'actor_id':text,'body_plan':text,'joint_count':integer,'height_m':positive,'radius_m':positive,'proportions':obj,'limits':obj,'skin_method':text})
     add('actor.skin',{'actor_id':text,'influences':integer,'method':text,'smoothing':num,'rebind_current':boolean},['actor_id'])
     add('actor.pose',{'actor_id':text,'pose':obj,'root_translation':vec,'motion_id':text,'time':num,'loop':boolean},['actor_id'])
@@ -293,7 +298,10 @@ def schemas():
         'rebind_existing_performance':boolean,'expected_revision':integer},['actor_id'])
     add('face.animate_ocular',{'actor_id':text,'frames':objects,'expected_revision':integer},['actor_id','frames'])
     add('face.from_video',{**face,**native_face,'video':text,'frames':array,'frame_count':integer,'max_frames':integer,'portrait_package':text,'face_index':integer,'allow_missing_observations':boolean,'max_expression_m':positive,'temporal_smoothing_seconds':num,'max_targets':integer,'max_vertex_error_m':positive},['video'])
-    add('face.from_audio',{**face,**native_face,'audio':text,'path':text,'audio_id':text,'alignment':{},'sample_rate':integer})
+    add('face.from_audio',{**face,**native_face,'audio':text,'path':text,'audio_id':text,'alignment':{},'sample_rate':integer,
+        'articulation_mode':{'enum':['continuous_v1','isolated_v1'],'default':'continuous_v1'},
+        'transition_seconds':positive,'preserve_other_channels':boolean,
+        'normal_correction_max_samples':{'type':'integer','minimum':2,'maximum':512}})
     add('face.evaluate',{'performance_id':text,'sample_fractions':array,'max_roundtrip_error_m':positive})
     add('media.vector',{'width':integer,'height':integer,'shapes':objects,'path':text})
     add('media.atlas',{'frames':objects,'padding':integer,'max_size':integer,'width':integer,'duration':positive},['frames'])

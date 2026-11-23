@@ -395,7 +395,91 @@ def _lid_coordinates(actor, root, context):
     return outputs, reports, receipts, canthi_error
 
 
-def makehuman_coordinates(actor, root, part_ids=None):
+def _rectangular_lid_layout(source_dimensions, reports):
+    """A source pixel block and separate, adequately sampled tissue strips."""
+    dimensions = np.asarray(source_dimensions)
+    if (dimensions.shape != (2,) or dimensions.dtype.kind not in 'iu'
+            or np.any(dimensions < 2) or np.any(dimensions > 3072)):
+        raise ValueError('Rectangular lid charts require integer source image dimensions between 2 and 3072')
+    width, height = map(int, dimensions)
+    gutter, arc_span, radial_span = 16, 1024, 256
+    origin_x = width + 4 * gutter
+    charts = []
+    for index, part in enumerate(reports):
+        origin_y = gutter + index * (radial_span + 1 + 2 * gutter)
+        charts.append({'part_id': part['part_id'], 'eye_id': part['eye_id'],
+                       'lid_kind': part['lid_kind'], 'origin_pixels': [origin_x, origin_y],
+                       'span_pixels': [arc_span, radial_span], 'gutter_pixels': gutter})
+    required = max(origin_x + arc_span + 1 + gutter, height + 2 * gutter,
+                   len(charts) * (radial_span + 1 + 2 * gutter))
+    size = 1 << (int(required) - 1).bit_length()
+    if not charts or size > 4096:
+        raise ValueError('Rectangular lid source block and padded charts exceed the 4096 atlas limit')
+    return {'schema': 'imaginery.periocular-rectangular-layout.v2',
+            'source_dimensions': [width, height], 'atlas_dimensions': [size, size],
+            'source_block_origin_pixels': [gutter, gutter], 'source_block_gutter_pixels': gutter,
+            'source_block_rescaled': False, 'charts': charts,
+            'chart_mapping': 'pixel centres at origin + 0.5 + [arc_parameter, radial_fraction] * span',
+            'donor_minimum_distance_pixels': 8., 'donor_radial_depth_pixels': 4.,
+            'boundary_transition_radial_fraction': .25, 'contact_blend_start_radial_fraction': .25}
+
+
+def _rectangular_lid_coordinates(actor, values, reports, layout):
+    """Split only shader coordinates; the retained actor is never rewritten."""
+    result, output_reports = {}, []
+    sizes = np.asarray(layout['source_dimensions'], float)
+    atlas = np.asarray(layout['atlas_dimensions'], float)
+    source_origin = np.asarray(layout['source_block_origin_pixels'], float)
+    parts = {part['id']: part for part in actor['rest_mesh']['parts']}
+    owners = {lid['part_id']: lid for eye in actor['ocular_region']['eyes'] for lid in eye['lids']}
+    charts = {chart['part_id']: chart for chart in layout['charts']}
+    for report in reports:
+        identifier = report['part_id']
+        part, lid, chart = parts[identifier], owners[identifier], charts[identifier]
+        faces = np.asarray(actor['rest_mesh']['faces'][part['face_start']:part['face_start'] + part['face_count']], np.int64)
+        faces = faces - part['vertex_start']
+        collar_count = report['fixed_collar_triangles']
+        fixed = lid['fixed_collar_vertex_count']
+        count = len(lid['attachment_vertices'])
+        radial = np.asarray(report['texture_recipe']['radial_rows'], float)
+        sleeve = faces[collar_count:] - fixed
+        if (np.any(sleeve < 0) or np.any(sleeve >= len(radial) * count)
+                or part['vertex_count'] != fixed + len(radial) * count):
+            raise ValueError('Rectangular tissue charts require the retained complete radial grid')
+        coordinates = np.column_stack((np.tile(np.arange(count) / (count - 1), len(radial)),
+                                       np.repeat(radial, count)))
+        pixel_coordinates = (np.asarray(chart['origin_pixels']) + .5
+                             + coordinates * np.asarray(chart['span_pixels']))
+        corners = np.empty_like(values[identifier])
+        corners[:collar_count] = ((values[identifier][:collar_count].astype(float) * sizes
+                                   + source_origin) / atlas).astype('<f4')
+        corners[collar_count:] = (pixel_coordinates[sleeve] / atlas).astype('<f4')
+        areas = _signed_double_area(corners)
+        moving_areas = areas[collar_count:]
+        if (not np.isfinite(corners).all() or np.any(corners < 0) or np.any(corners > 1)
+                or np.any(areas == 0) or not (np.all(moving_areas > 0) or np.all(moving_areas < 0))):
+            raise ValueError('Rectangular tissue chart folds, collapses or leaves its atlas')
+        # These UV seams are intentional: source collar pixels and authored
+        # tissue are distinct charts, with a measured colour seam obligation.
+        entry = dict(report)
+        entry.pop('attachment_uv_max_error_float32', None)
+        entry.update(method='exact source collar pixel coordinates plus independent rectangular radial tissue chart',
+                     minimum_abs_double_uv_area=float(np.min(np.abs(areas))),
+                     attachment_source_uv_retained=True,
+                     collar_pixel_correspondence_max_error=float(np.max(np.abs(
+                         corners[:collar_count].astype(float) * atlas - source_origin
+                         - values[identifier][:collar_count].astype(float) * sizes))))
+        recipe = dict(report['texture_recipe'])
+        recipe.update(coordinate_packing=chart,
+                      new_sleeve='authored linear-RGB blend of supported exterior skin donors; coupled canthus and contact boundaries',
+                      source_socket_uv_is_not_used_by_moving_tissue=True)
+        entry['texture_recipe'] = recipe
+        result[identifier], output_reports = corners, output_reports + [entry]
+    return result, output_reports
+
+
+def makehuman_coordinates(actor, root, part_ids=None, *, lid_chart_layout='source_socket_v1',
+                          source_image_dimensions=None):
     """Return {part_id: Float32[F,3,2]} plus dependency and authorship evidence.
 
     Anatomy/collar corners come from exact template topology and source corner
@@ -403,6 +487,10 @@ def makehuman_coordinates(actor, root, part_ids=None):
     The caller owns immutable payload storage, material assignment and texture
     authorship. This adapter makes no source or filesystem writes.
     """
+    if lid_chart_layout not in {'source_socket_v1', 'rectangular_v2'}:
+        raise ValueError('Unknown authored lid chart layout')
+    if lid_chart_layout == 'rectangular_v2' and source_image_dimensions is None:
+        raise ValueError('Rectangular lid charts require their retained source image dimensions')
     context = _source_context(actor, root)
     lids = [lid['part_id'] for eye in actor.get('ocular_region', {}).get('eyes', []) for lid in eye['lids']]
     allowed = [context['skin_id']] + lids
@@ -412,6 +500,8 @@ def makehuman_coordinates(actor, root, part_ids=None):
     if (not selected or any(not isinstance(value, str) for value in selected)
             or len(set(selected)) != len(selected) or not set(selected) <= set(allowed)):
         raise ValueError('MakeHuman appearance part selection is absent, repeated or unsupported')
+    if lid_chart_layout == 'rectangular_v2' and (not lids or not set(lids) <= set(selected)):
+        raise ValueError('Rectangular lid texture ownership requires every retained upper and lower lid')
     outputs, part_reports = {}, []
     if context['skin_id'] in selected:
         value = context['current_uv'].astype('<f4')
@@ -423,13 +513,31 @@ def makehuman_coordinates(actor, root, part_ids=None):
             'source_body_triangle_indices': context['current_source_ids'].tolist(),
             'source_corner_uv_exact_float32': True, 'nearest_lookup_used': False})
     dependencies = list(context['dependencies'])
-    canthi_error = None
+    canthi_error, layout, support = None, None, None
     if any(part in lids for part in selected):
         lid_values, reports, references, canthi_error = _lid_coordinates(actor, root, context)
+        if lid_chart_layout == 'rectangular_v2':
+            layout = _rectangular_lid_layout(source_image_dimensions, reports)
+            lid_values, reports = _rectangular_lid_coordinates(actor, lid_values, reports, layout)
+            # Retain the exact local OBJ triangles that can support the donor
+            # footprints. The texture producer verifies actual sampled texels
+            # against these triangles and excludes both source socket holes.
+            local = np.zeros(len(context['old_uv']), dtype=bool)
+            source_size = np.asarray(layout['source_dimensions'], float)
+            margin = (layout['donor_minimum_distance_pixels'] + layout['donor_radial_depth_pixels'] + 2) / source_size
+            for row in reports:
+                boundary = np.asarray(row['extension']['source_boundary_uv'])
+                low, high = boundary.min(0) - margin, boundary.max(0) + margin
+                local |= ((context['old_uv'].min(1) <= high).all(1)
+                          & (context['old_uv'].max(1) >= low).all(1))
+            support = {'source_body_triangle_indices': context['old_source_ids'][local].tolist(),
+                       'uv_corners': context['old_uv'][local].tolist(),
+                       'role': 'Exact source skin UV support for exterior donor filter footprints; socket interiors are excluded separately'}
+            canthi_error = None
         outputs.update({key: value for key, value in lid_values.items() if key in selected})
         part_reports.extend(row for row in reports if row['part_id'] in selected)
         dependencies.extend(references)
-    return outputs, {'schema': 'imaginery.makehuman-appearance-coordinates.v1',
+    result = {'schema': 'imaginery.makehuman-appearance-coordinates.v2' if layout else 'imaginery.makehuman-appearance-coordinates.v1',
         'profile': 'makehuman_hm08', 'uv_convention': 'top-origin image coordinates; v=1-original_OBJ_v',
         'source_references': dependencies, 'part_ids': selected, 'parts': part_reports,
         'canonical_affine_max_component_error_m': context['affine_max_component_error_m'],
@@ -437,3 +545,7 @@ def makehuman_coordinates(actor, root, part_ids=None):
         'original_actor_rest_mesh_metric_domain_rig_skin_controls_preserved': True,
         'source_modified': False, 'files_written': False,
         'appearance_scope': 'Original anatomy/collar source coordinates; explicit authored extension for newly created eyelid tissue. No texture, visual or final product acceptance.'}
+    if layout:
+        result.update(lid_atlas_layout=layout, donor_skin_support=support,
+                      shared_canthi_sampling='Separate charts require coupled source sampling and a measured texture seam receipt')
+    return outputs, result

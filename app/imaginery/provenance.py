@@ -21,6 +21,9 @@ PATH_KEYS = frozenset({'path', 'source_path', 'original_path', 'import_record',
                        'manifest','alignment_path','recipe_path','preview','input_manifest'})
 PATH_COLLECTIONS = frozenset({'textures', 'input_files', 'dependencies'})
 OPTIONAL_PROVENANCE_KEYS = frozenset({'working_path', 'source_file', 'original_source_file'})
+# These are declared reference pairs, not a suffix-based inference. JSON
+# dependencies may change bytes when their own paths are relocated.
+PATH_HASH_FIELDS = {'path': 'sha256', 'alignment_path': 'alignment_sha256'}
 
 
 def file_sha256(path):
@@ -65,6 +68,11 @@ def _native_implementation_files(module):
             for path in (library, library.with_suffix('.json'), module / 'r2_filter_native.cpp'):
                 if path.is_file():
                     files.append(('native/r2/' + path.name, path))
+    null_transport = module / 'native/null_surface_transport'
+    if null_transport.is_dir():
+        for path in sorted(null_transport.rglob('*')):
+            if path.is_file() and path.suffix in {'.cpp', '.json', '.patch', '.txt', '.so', '.dll'}:
+                files.append(('native/null_surface_transport/' + path.relative_to(null_transport).as_posix(), path))
     return files
 
 
@@ -158,7 +166,8 @@ def _path_items(value, parent_key=None, strict_hashes=False):
                 continue
             if key in PATH_KEYS and isinstance(item, str):
                 pinned = strict_hashes or value.get('hash_policy') == 'required' or value.get('immutable') is True or value.get('retained') is True
-                yield item, key == 'original_path', value.get('sha256') if key == 'path' and pinned else None
+                hash_field = PATH_HASH_FIELDS.get(key)
+                yield item, key == 'original_path', value.get(hash_field) if hash_field and pinned else None
             elif parent_key in PATH_COLLECTIONS and isinstance(item, str):
                 yield item, False, None
             else:
@@ -351,13 +360,14 @@ class RelocationPlan:
                     out[key] = self.label(self.mapping[str(resolved)]) if resolved is not None else item
                 else:
                     out[key] = self.rewrite(item, key)
-            if isinstance(value.get('path'), str) and 'sha256' in value:
-                resolved = _resolve(value['path'], self.closure.root)
-                if resolved is not None:
-                    payload = self.payload(str(resolved))
-                    out['sha256'] = hashlib.sha256(payload).hexdigest()
-                    if 'bytes' in value:
-                        out['bytes'] = len(payload)
+            for path_field, hash_field in PATH_HASH_FIELDS.items():
+                if isinstance(value.get(path_field), str) and hash_field in value:
+                    resolved = _resolve(value[path_field], self.closure.root)
+                    if resolved is not None:
+                        payload = self.payload(str(resolved))
+                        out[hash_field] = hashlib.sha256(payload).hexdigest()
+                        if path_field == 'path' and 'bytes' in value:
+                            out['bytes'] = len(payload)
             return out
         if isinstance(value, list):
             return [self.rewrite(item, parent_key) for item in value]

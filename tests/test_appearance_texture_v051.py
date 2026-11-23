@@ -138,3 +138,114 @@ def test_malformed_socket_bounds_fail_without_creating_or_changing_images(tmp_pa
     with pytest.raises(ValueError, match='bounds|socket|polygon|fan|kernel|simple'):
         extend_periocular_texture(path, _sha(path), report, destination)
     assert path.read_bytes() == before and not destination.exists()
+
+
+def _rectangular_input(root):
+    y, x = np.mgrid[:128, :128]
+    pixels = np.stack((120+x//2, 80+y//3, 60+(x+y)//6), axis=-1).astype(np.uint8)
+    inside_eye = (((x+.5)/128-.5)/.12)**2 + (((y+.5)/128-.5)/.06)**2 < .7**2
+    pixels[inside_eye] = [4, 8, 12]
+    path = root/'retained-photo.png'
+    Image.fromarray(pixels).save(path)
+    parameter = np.linspace(0, 1, 17)
+    upper = np.column_stack((.38+.24*parameter, .5-.06*np.sin(parameter*np.pi)))
+    lower = np.column_stack((.38+.24*parameter, .5+.06*np.sin(parameter*np.pi)))
+    upper[[0, -1], 1] = lower[[0, -1], 1] = .5
+    polygon = np.vstack((upper, lower[-2:0:-1]))
+    charts, parts = [], []
+    for number, (kind, curve) in enumerate((('upper', upper), ('lower', lower))):
+        chart = {'part_id': kind, 'eye_id': 'left', 'lid_kind': kind,
+                 'origin_pixels': [176, 16+number*65], 'span_pixels': [256, 32], 'gutter_pixels': 4}
+        charts.append(chart)
+        parts.append({'part_id': kind, 'eye_id': 'left', 'lid_kind': kind,
+                      'extension': {'kernel_centre_uv': [.5, .5], 'source_boundary_uv': polygon.tolist()},
+                      'texture_recipe': {'attachment_uv': curve.tolist(), 'coordinate_packing': copy.deepcopy(chart),
+                                         'source_collar': {'retained_collar_uv_corners_float32': [[[.125, .125], [.25, .125], [.125, .25]]]}}})
+    report = {'schema': 'imaginery.makehuman-appearance-coordinates.v2', 'parts': parts,
+              'lid_atlas_layout': {'schema': 'imaginery.periocular-rectangular-layout.v2',
+                  'source_dimensions': [128, 128], 'atlas_dimensions': [512, 512],
+                  'source_block_origin_pixels': [16, 16], 'source_block_gutter_pixels': 4,
+                  'source_block_rescaled': False, 'charts': charts,
+                  'donor_minimum_distance_pixels': 8., 'donor_radial_depth_pixels': 4.,
+                  'boundary_transition_radial_fraction': .25, 'contact_blend_start_radial_fraction': .25},
+              'donor_skin_support': {'uv_corners': [[[0., 0.], [1., 0.], [0., 1.]], [[1., 0.], [1., 1.], [0., 1.]]]}}
+    return path, pixels, report
+
+
+def test_rectangular_atlas_keeps_source_pixels_and_gutters_and_samples_exterior_skin(tmp_path):
+    path, original, report = _rectangular_input(tmp_path)
+    before = path.read_bytes(); recipe_before = copy.deepcopy(report)
+    target = tmp_path/'authored.png'
+    receipt = extend_periocular_texture(path, _sha(path), report, target)
+    actual = np.asarray(Image.open(target))
+    np.testing.assert_array_equal(actual[16:144, 16:144], original)
+    np.testing.assert_array_equal(actual[12:148, 12:148], np.pad(original, ((4, 4), (4, 4), (0, 0)), mode='edge'))
+    for chart in report['lid_atlas_layout']['charts']:
+        x, y = chart['origin_pixels']; sx, sy = chart['span_pixels']; g = chart['gutter_pixels']
+        core = actual[y:y+sy+1, x:x+sx+1]
+        np.testing.assert_array_equal(actual[y-g:y+sy+g+1, x-g:x+sx+g+1],
+                                      np.pad(core, ((g, g), (g, g), (0, 0)), mode='edge'))
+    # At the middle of the inner contact both charts use the same average of
+    # exterior source skin, twelve source texels beyond their own attachment.
+    uv = np.array([[.5, .44-12/128], [.5, .56+12/128]])
+    expected = _encode(_sample(original, uv).mean(0))
+    for chart in report['lid_atlas_layout']['charts']:
+        x, y = chart['origin_pixels']
+        np.testing.assert_array_equal(actual[y+32, x+128], expected)
+    assert not np.array_equal(expected, original[64, 64])
+    assert receipt['source_block_texels_exact'] and receipt['source_block_rescaled'] is False
+    assert receipt['donor_filter_texels_inside_socket'] == 0
+    assert receipt['donor_filter_texels_supported_by_source_skin']
+    assert receipt['source_sha256'] == _sha(path) and receipt['output_sha256'] == _sha(target)
+    assert before == path.read_bytes() and report == recipe_before
+
+
+def test_rectangular_boundary_filter_samples_and_shared_contacts_are_measured(tmp_path):
+    path, original, report = _rectangular_input(tmp_path)
+    target = tmp_path/'authored.png'
+    receipt = extend_periocular_texture(path, _sha(path), report, target)
+    actual = np.asarray(Image.open(target))
+    q = np.linspace(0, 1, 2003)
+    samples = {}
+    for part, chart in zip(report['parts'], report['lid_atlas_layout']['charts']):
+        points = np.asarray(part['texture_recipe']['attachment_uv'])
+        u = q*(len(points)-1)
+        low = np.minimum(np.floor(u).astype(int), len(points)-2)
+        t = (u-low)[:, None]
+        source_uv = points[low]*(1-t)+points[low+1]*t
+        origin = np.asarray(chart['origin_pixels'])+.5
+        boundary_uv = (origin+np.column_stack((q*256, np.zeros(len(q)))))/512
+        error = np.max(np.abs(_sample(actual, boundary_uv)-_sample(original, source_uv)))
+        assert error < .012
+        samples[part['lid_kind']] = {
+            'contact': _sample(actual, (origin+np.column_stack((q*256, np.full(len(q), 32))))/512),
+            'left': _sample(actual, (origin+np.column_stack((np.zeros(len(q)), q*32)))/512),
+            'right': _sample(actual, (origin+np.column_stack((np.full(len(q), 256), q*32)))/512)}
+    for side in ('contact', 'left', 'right'):
+        np.testing.assert_allclose(samples['upper'][side], samples['lower'][side], rtol=0, atol=.00000000000001)
+    assert all(row['collar_corner_max_linear_rgb_error'] == 0 for row in receipt['attachment_and_collar_samples'])
+    assert receipt['coupled_boundary_samples'][0]['contact_max_linear_rgb_error'] == 0
+    assert receipt['coupled_boundary_samples'][0]['canthi_max_linear_rgb_error'] == 0
+
+
+@pytest.mark.parametrize('change', ['source_dimensions', 'chart_overlap', 'unsupported_donor', 'socket_donor', 'unpaired_chart'])
+def test_rectangular_bad_ownership_or_filter_support_rejected_without_output(tmp_path, change):
+    path, _, report = _rectangular_input(tmp_path)
+    layout = report['lid_atlas_layout']
+    if change == 'source_dimensions':
+        layout['source_dimensions'] = [64, 64]
+    elif change == 'chart_overlap':
+        layout['charts'][1]['origin_pixels'] = layout['charts'][0]['origin_pixels'][:]
+        report['parts'][1]['texture_recipe']['coordinate_packing'] = copy.deepcopy(layout['charts'][1])
+    elif change == 'unsupported_donor':
+        report['donor_skin_support']['uv_corners'] = [[[0., 0.], [.1, 0.], [0., .1]]]
+    elif change == 'socket_donor':
+        for part in report['parts']:
+            part['extension']['source_boundary_uv'] = [[0., 0.], [1., 0.], [1., 1.], [0., 1.]]
+    else:
+        report['parts'].pop()
+        layout['charts'].pop()
+    before = path.read_bytes(); destination = tmp_path/'rejected.png'
+    with pytest.raises(ValueError, match='dimensions|overlap|outside retained|socket polygon|matched upper'):
+        extend_periocular_texture(path, _sha(path), report, destination)
+    assert path.read_bytes() == before and not destination.exists()

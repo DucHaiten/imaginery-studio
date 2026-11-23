@@ -2,9 +2,10 @@
 
 The extra allowlist is a JSON array of exact repository-relative paths, or an
 object containing only ``paths`` with that array. It may select README.md,
-REPOSITORY_VERSION.json, the exact character-appearance qualification decision,
-and files below docs/, tests/ or tools/. App changes are discovered separately;
-evidence is confined to the chosen evidence/ root.
+REPOSITORY_VERSION.json, the explicitly declared qualification decision, and
+files below docs/, tests/ or tools/. App changes are discovered separately;
+evidence is confined to the chosen evidence/ root. A decision may be one exact
+JSON file in qualification-receipts/ or inside that chosen evidence root.
 
 No repository content, Git object, branch or remote is modified. Only the
 requested new output file is written. The expected parent commit is supplied
@@ -24,6 +25,7 @@ import sys
 
 
 SCHEMA = 'imaginery.character-appearance-publication-plan.v051'
+DEFAULT_DECISION_PATH = 'qualification-receipts/character-appearance-qualification-decision-v051.json'
 IGNORED_DIRS = frozenset({'__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache', '.git'})
 IGNORED_SUFFIXES = frozenset({'.pyc', '.pyo'})
 MODES = {'040000': 'tree', '100644': 'blob', '100755': 'blob',
@@ -151,7 +153,13 @@ def _fingerprint(path):
     return {'bytes': size, 'sha256': sha256.hexdigest(), 'git_blob_sha': git.hexdigest()}, initial
 
 
-def _allowlist(document):
+def _allowlist(document, *, decision_path=DEFAULT_DECISION_PATH, evidence_root=None):
+    decision_path = _relative(decision_path)
+    decision_parts = PurePosixPath(decision_path).parts
+    receipt = len(decision_parts) == 2 and decision_parts[0] == 'qualification-receipts'
+    evidence = evidence_root is not None and decision_path.startswith(evidence_root + '/')
+    if not (decision_path.endswith('.json') and (receipt or evidence)) or _ignored(decision_path):
+        raise ValueError('Decision must be one JSON file in qualification-receipts or the selected evidence root')
     if isinstance(document, dict) and set(document) == {'paths'}:
         document = document['paths']
     if not isinstance(document, list):
@@ -160,15 +168,14 @@ def _allowlist(document):
     if len(set(paths)) != len(paths):
         raise ValueError('Extra allowlist repeats a path')
     for path in paths:
-        if not (path in {'README.md', 'REPOSITORY_VERSION.json',
-                        'qualification-receipts/character-appearance-qualification-decision-v051.json'} or
+        if not (path in {'README.md', 'REPOSITORY_VERSION.json', decision_path} or
                 path.startswith(('docs/', 'tests/', 'tools/'))) or _ignored(path):
-            raise ValueError('Extra allowlist is limited to docs, version, tests, tools and the character-appearance decision: ' + path)
+            raise ValueError('Extra allowlist is limited to docs, version, tests, tools and the declared decision: ' + path)
     return paths
 
 
 def build_plan(repo, parent_document, expected_parent_commit, extra_paths, evidence_root, *,
-               expected_parent_tree=None):
+               expected_parent_tree=None, decision_path=DEFAULT_DECISION_PATH):
     repo = Path(repo).resolve(strict=True)
     if not repo.is_dir():
         raise ValueError('Repository root must be a directory')
@@ -189,7 +196,6 @@ def build_plan(repo, parent_document, expected_parent_commit, extra_paths, evide
     current_app = set(_files_under(repo, app))
     if not known_app <= current_app:
         raise ValueError('Current app inventory omits known parent files: ' + ', '.join(sorted(known_app - current_app)))
-    extra_paths = _allowlist(extra_paths)
     evidence = Path(evidence_root)
     evidence = evidence if evidence.is_absolute() else repo / evidence
     try:
@@ -206,6 +212,7 @@ def build_plan(repo, parent_document, expected_parent_commit, extra_paths, evide
             raise ValueError('Evidence root cannot follow a symlink')
     if not evidence.is_dir():
         raise ValueError('Evidence root must exist as a directory')
+    extra_paths = _allowlist(extra_paths, decision_path=decision_path, evidence_root=evidence_relative)
     evidence_files = set(_files_under(repo, evidence))
     selected = current_app | set(extra_paths) | evidence_files
     changed, unchanged, stamps, app_inventory = [], [], {}, []
@@ -240,6 +247,7 @@ def build_plan(repo, parent_document, expected_parent_commit, extra_paths, evide
         'complete_parent_leaf_count': len(leaves), 'recursive_parent_tree_hashes_verified': True,
         'infer_deletions_from_missing_local_files': False, 'deletions': [], 'publication_performed': False,
         'scope': {'app': 'app/', 'extra_allowlist': sorted(extra_paths), 'evidence_root': evidence_relative,
+                  'decision_path': decision_path,
                   'known_parent_app_files': len(known_app), 'current_app_files': len(current_app)},
         'application_inventory_sha256': hashlib.sha256(json.dumps(app_inventory, sort_keys=True,
             separators=(',', ':')).encode()).hexdigest(),
@@ -262,6 +270,8 @@ def main(argv=None):
     parser.add_argument('--expected-parent-tree', help='Optional independent pin for the full parent tree SHA')
     parser.add_argument('--extra-allowlist', required=True, type=Path)
     parser.add_argument('--evidence-root', required=True, type=Path)
+    parser.add_argument('--decision-path', default=DEFAULT_DECISION_PATH,
+                        help='Exact decision JSON in qualification-receipts/ or the selected evidence root')
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args(argv)
     try:
@@ -274,7 +284,7 @@ def main(argv=None):
             raise ValueError('Output plan must be outside the automatically scanned app/evidence roots')
         plan = build_plan(repo, _read_json(args.parent_tree), args.expected_parent_commit,
             _read_json(args.extra_allowlist), args.evidence_root,
-            expected_parent_tree=args.expected_parent_tree)
+            expected_parent_tree=args.expected_parent_tree, decision_path=args.decision_path)
         with args.output.open('x', encoding='utf-8') as stream:
             stream.write(json.dumps(plan, indent=2, ensure_ascii=False, allow_nan=False) + '\n')
     except (ValueError, OSError, TypeError, KeyError) as exc:

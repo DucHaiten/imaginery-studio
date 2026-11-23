@@ -12,6 +12,7 @@ deformation or exporter function is used to produce expected delivery arrays.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import importlib.util
 import io
@@ -228,11 +229,98 @@ def _delivery_mapping(extra, positions, faces, uv, rest_part, rest, coordinates)
     return mapping
 
 
-def compare_glb(source, samples, root, glb_path):
+def _admit_attachment_nodes(source, project, gltf, actor_id, actor_node, dependencies):
+    """Admit only source-pinned child owners, without claiming their geometry."""
+    references = source.get('actor_attachments')
+    if not isinstance(references, dict) or not references:
+        raise ValueError('Attachment parent scope requires declared source attachment bindings')
+    entities = {entity['id']: entity for entity in source['entities']}
+    if len(entities) != len(source['entities']):
+        raise ValueError('Source repeats an entity owner')
+    actor = source['actors'][actor_id]; parent_id = actor['entity_id']
+    _worlds(gltf, gltf.nodes)
+    parents = {child: index for index, node in enumerate(gltf.nodes) for child in node.children or []}
+    admitted, child_ids, skin_ids = [], set(), {gltf.nodes[actor_node].skin}
+    for attachment_id, reference in sorted(references.items()):
+        # Portable JSON references carry their exact current byte hash and a
+        # relocation identity, rather than the binary-reference immutable flag.
+        document_path, payload = _pinned(project, reference, dependencies)
+        document = json.loads(payload)
+        entity_id = document.get('entity_id')
+        if (document.get('schema') != 'imaginery.actor-vertex-attachment.v1'
+                or document.get('profile') != 'vertex_lbs'
+                or document.get('attachment_id') != attachment_id
+                or document.get('parent_actor_id') != actor_id
+                or document.get('parent_entity_id') != parent_id
+                or sum(part['id'] == document.get('parent_part_id') for part in actor['rest_mesh']['parts']) != 1
+                or entity_id not in entities or entity_id == parent_id or entity_id in child_ids):
+            raise ValueError('Pinned attachment changed its unique parent or child ownership')
+        child = entities[entity_id]
+        if (child.get('parent') != parent_id or any(child.get(key) != expected for key, expected in
+                [('position', [0, 0, 0]), ('rotation', [0, 0, 0]), ('scale', [1, 1, 1])])):
+            raise ValueError('Source attachment child changed its declared parent or identity transform')
+        coordinate_path, _ = _pinned(project, document['coordinates'], dependencies)
+        matches = [index for index, node in enumerate(gltf.nodes)
+                   if (node.extras or {}).get('imaginery_entity_id') == entity_id]
+        if len(matches) != 1:
+            raise ValueError('Declared attachment has missing or duplicate GLB node ownership')
+        index = matches[0]; node = gltf.nodes[index]
+        if (type(node.mesh) is not int or not 0 <= node.mesh < len(gltf.meshes)
+                or type(node.skin) is not int or not 0 <= node.skin < len(gltf.skins)
+                or node.skin in skin_ids or parents.get(index) != actor_node):
+            raise ValueError('Declared attachment lost its own mesh, skin or direct parent node')
+        if any(other != index and candidate.mesh == node.mesh for other, candidate in enumerate(gltf.nodes)):
+            raise ValueError('Another GLB node shares a declared attachment mesh')
+        expected_parts = [part.get('id') for part in _parts(child)]
+        primitives = gltf.meshes[node.mesh].primitives
+        actual_parts = [(primitive.extras or {}).get('source_part_id') for primitive in primitives]
+        if (len(set(expected_parts)) != len(expected_parts) or len(actual_parts) != len(expected_parts)
+                or set(actual_parts) != set(expected_parts)
+                or any((primitive.extras or {}).get('source_entity_id') != entity_id
+                       or primitive.mode not in (None, 4) for primitive in primitives)):
+            raise ValueError('Declared attachment GLB primitive ownership differs from source')
+        child_ids.add(entity_id); skin_ids.add(node.skin)
+        admitted.append({'attachment_id': attachment_id, 'entity_id': entity_id,
+                         'node_index': index, 'skin_index': node.skin,
+                         'binding_path': str(document_path), 'binding_sha256': reference['sha256'],
+                         'coordinate_path': str(coordinate_path),
+                         'coordinate_sha256': document['coordinates']['sha256'],
+                         'geometry_checked_here': False})
+    expected_nodes = {actor_node, *(row['node_index'] for row in admitted)}
+    if {index for index, node in enumerate(gltf.nodes) if node.skin is not None} != expected_nodes:
+        raise ValueError('GLB contains an undeclared extra skinned node or lost a declared owner')
+    if skin_ids != set(range(len(gltf.skins))):
+        raise ValueError('GLB contains an undeclared extra skin or shared skin ownership')
+    entity_nodes, joint_nodes = {}, set()
+    for skin in gltf.skins:
+        if (len(skin.joints) != len(actor['rig']['joints']) or len(set(skin.joints)) != len(skin.joints)
+                or any(type(index) is not int or not 0 <= index < len(gltf.nodes) for index in skin.joints)
+                or joint_nodes.intersection(skin.joints)):
+            raise ValueError('Declared skin has invalid or shared joint-node ownership')
+        joint_nodes.update(skin.joints)
+    for index, node in enumerate(gltf.nodes):
+        identity = (node.extras or {}).get('imaginery_entity_id')
+        if identity is not None:
+            if identity not in entities or identity in entity_nodes or index in joint_nodes:
+                raise ValueError('GLB has an unknown or duplicate source entity node')
+            entity_nodes[identity] = index
+        elif index not in joint_nodes:
+            raise ValueError('GLB contains an undeclared extra node')
+        if node.mesh is not None and identity not in entities:
+            raise ValueError('GLB mesh has no declared source entity owner')
+    return admitted
+
+
+def compare_glb(source, samples, root, glb_path, *, scope='complete_single_actor'):
     """Compare actual native samples and the current original actor with a GLB.
 
     Sampling coverage is reported explicitly. Both clip endpoints and at least
     one off-key sample are required for this continuous-animation profile.
+    The opt-in parent_geometry_with_attachments scope validates the parent and
+    source-pinned child ownership only. Callers must separately require the
+    attachment geometry and strict material consumers; both omissions are
+    explicit in its report. The existing complete single-actor default stays
+    unchanged.
     """
     from pygltflib import GLTF2
     path = Path(glb_path).resolve(); project = Path(root).resolve()
@@ -242,6 +330,15 @@ def compare_glb(source, samples, root, glb_path):
               'scope': 'Pinned original triangle corners, skin and morph bytes; evaluated native PLY corners; decoded compiled material pixels'}
     dependencies = {}; original_source = _digest(source)
     try:
+        if scope not in {'complete_single_actor', 'parent_geometry_with_attachments'}:
+            raise ValueError('Unknown independent actor consumer scope')
+        report['consumer_scope'] = scope
+        parent_only = scope == 'parent_geometry_with_attachments'
+        if parent_only:
+            report.update(scope='Original parent actor geometry and declared attachment ownership only',
+                child_geometry_checked=False, material_pixels_checked=False,
+                required_companion_consumers=['qualify_character_hair_v051.compare_attachments',
+                                             'qualify_character_hair_v051.compare_card_materials'])
         report['artifact'].update(sha256=_sha(path), bytes=path.stat().st_size)
         if source.get('units') != 'm' or source.get('up_axis') != 'Z' or len(source.get('actors', {})) != 1:
             raise ValueError('Consumer requires one native actor in the metre, Z-up source profile')
@@ -278,16 +375,21 @@ def compare_glb(source, samples, root, glb_path):
         correction_count = 0 if correction is None else len(correction['times'])
         target_count = facial_target_count + correction_count
         gltf = GLTF2().load(str(path))
-        if (gltf.extras or {}).get('export_mode') not in ('source', 'animated') or len(gltf.skins) != 1:
+        if ((gltf.extras or {}).get('export_mode') not in ('source', 'animated')
+                or (not parent_only and len(gltf.skins) != 1)):
             raise ValueError('Consumer requires a source/animated GLB with one native skin')
         actor_nodes = [i for i, node in enumerate(gltf.nodes)
                        if (node.extras or {}).get('imaginery_entity_id') == entity_id]
         if len(actor_nodes) != 1:
             raise ValueError('GLB does not retain exactly one native actor mesh node')
         actor_node = actor_nodes[0]; node = gltf.nodes[actor_node]
-        if node.mesh is None or node.skin != 0:
+        if (type(node.mesh) is not int or not 0 <= node.mesh < len(gltf.meshes)
+                or type(node.skin) is not int or not 0 <= node.skin < len(gltf.skins)
+                or (not parent_only and node.skin != 0)):
             raise ValueError('Native actor node lost its mesh or skin ownership')
-        if any(n.skin is not None and i != actor_node for i, n in enumerate(gltf.nodes)):
+        admitted = (_admit_attachment_nodes(source, project, gltf, actor_id, actor_node, dependencies)
+                    if parent_only else [])
+        if not parent_only and any(n.skin is not None and i != actor_node for i, n in enumerate(gltf.nodes)):
             raise ValueError('Another node shares the native actor skin')
         if any(i != actor_node and n.mesh == node.mesh for i, n in enumerate(gltf.nodes)):
             raise ValueError('Another node duplicates the owned native actor mesh')
@@ -296,7 +398,7 @@ def compare_glb(source, samples, root, glb_path):
                        for p in gltf.meshes[n.mesh].primitives)
                for i, n in enumerate(gltf.nodes)):
             raise ValueError('Another mesh claims an owned native actor primitive')
-        skin = gltf.skins[0]
+        skin = gltf.skins[node.skin]
         if (len(skin.joints) != len(set(skin.joints))
                 or len(skin.joints) != len(actor['rig']['joints'])
                 or any(type(index) is not int or not 0 <= index < len(gltf.nodes) for index in skin.joints)):
@@ -311,7 +413,23 @@ def compare_glb(source, samples, root, glb_path):
         if (len(inverse) != len(skin.joints) or not np.all(inverse[:, 3] == [0, 0, 0, 1])
                 or not _f32_exact(inverse, wanted_inverse)):
             raise ValueError('Inverse bind bytes differ from the unchanged original rig')
-        channels = _channels(gltf, actor_node, target_count)
+        selected = gltf
+        if parent_only:
+            child_nodes = {row['node_index'] for row in admitted}
+            if len(gltf.animations) != 1:
+                raise ValueError('Consumer requires exactly one composed animation clip')
+            targets = [(channel.target.node, channel.target.path) for channel in gltf.animations[0].channels]
+            if len(targets) != len(set(targets)):
+                raise ValueError('Multiple animation channels write the same node property')
+            selected = copy.copy(gltf)
+            animation = copy.copy(gltf.animations[0])
+            animation.channels = [channel for channel in gltf.animations[0].channels
+                if channel.target.path != 'weights' or channel.target.node not in child_nodes]
+            selected.animations = [animation]
+            report['attachment_ownership'] = admitted
+            report['delegated_child_weight_channels'] = len(targets) - len(animation.channels)
+            report['checks']['declared_attachment_ownership'] = True
+        channels = _channels(selected, actor_node, target_count)
         _, _, weight_times, exported_weights = next(row for row in channels if row[1] == 'weights')
         times = np.asarray([row['time_seconds'] for row in samples], dtype=float)
         clock_times = times.astype(np.float32).astype(np.float64)
@@ -496,10 +614,15 @@ def compare_glb(source, samples, root, glb_path):
                         'reason': 'Actual native and GLB triangle corners differ from each other or pinned UV corners',
                         'checks': part_checks})
         checks['all_sampled_corners'] = not report['failures']
-        report['materials'] = compare_materials(source, samples[0]['snapshot'], project, path)
-        checks['decoded_compiled_materials'] = report['materials']['passed']
-        if not checks['decoded_compiled_materials']:
-            report['failures'].append({'scope': 'materials', 'reason': 'Decoded GLB material channels differ from native compiled snapshot'})
+        if parent_only:
+            report['materials'] = {'status': 'requires_separate_consumer', 'checked_here': False,
+                'consumer': 'qualify_character_hair_v051.compare_card_materials',
+                'reason': 'Native attachment part aliases require the source-pinned strict alias adapter'}
+        else:
+            report['materials'] = compare_materials(source, samples[0]['snapshot'], project, path)
+            checks['decoded_compiled_materials'] = report['materials']['passed']
+            if not checks['decoded_compiled_materials']:
+                report['failures'].append({'scope': 'materials', 'reason': 'Decoded GLB material channels differ from native compiled snapshot'})
         checks['source_input_unchanged'] = original_source == _digest(source)
         checks['pinned_and_observed_dependencies_unchanged'] = all(_sha(Path(p)) == sha for p, sha in dependencies.items())
         checks['glb_unchanged_during_consumption'] = _sha(path) == report['artifact']['sha256']

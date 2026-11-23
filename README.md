@@ -1,6 +1,26 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.10](REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.11](REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Tóc, mí mắt và khẩu hình trên cùng nguồn nhân vật
+
+Đã tích hợp tóc và lông mày có mesh, vật liệu, skin và xuất GLB động; atlas mí và màu mắt giữ quyền chỉnh sửa ở nguồn. Khẩu hình dùng đường điều khiển liên tục theo ngữ cảnh âm, giữ âm thanh gốc, các kênh khuôn mặt còn lại và timeline. Nét sơn đỏ trên má vẫn là chỉnh sửa thủ công được bảo toàn.
+
+![Ảnh trình bày khử nhiễu từ raw native ở progress.11](evidence/character-refinement-v051/presentation/front.png)
+
+[Video có tiếng, khử nhiễu riêng](evidence/character-refinement-v051/video/presentation-speech-review.mp4?raw=true) · [Video native thô](evidence/character-refinement-v051/video/native-front-speech-review.mp4?raw=true) · [Ảnh native](evidence/character-refinement-v051/native/front.png) · [API](docs/api/character_refinement_v051.md) · [Bằng chứng](evidence/character-refinement-v051/README.md)
+
+Renderer thực dùng đúng hai luồng CPU đã yêu cầu. Đường truyền qua lớp tóc có alpha giữ integrator volpath; một plugin native riêng sửa trường hợp ray bỏ qua bề mặt nằm sát phía sau lớp trong suốt. Sáu phép thử khoảng hở 26, 50 và 75 µm trên hai loại bề mặt xác nhận tín hiệu thu được; các phép thử gốc bị lỗi vẫn được giữ.
+
+260 ca hồi quy liên quan và tám ca của consumer tiếp tục đạt. GLB được đọc độc lập tại 19 thời điểm; sai khác vị trí lớn nhất của nhân vật là 23,96 nm, của tóc và lông mày là 20,20 nm. Ba trạng thái mở lại giữ đúng dữ liệu 19 bộ phận. Một cặp render ở tiến trình mới cho PNG và EXR thô trùng từng byte.
+
+Lượt tiếp tục giữ đúng 50 khung cũ và dựng nốt 38 khung sau khi lượt đầu bị ngắt. Clip có 88 khung hình native ở 48 fps, 480 × 600, dài 1,833333 giây. Ghép tiếng giữ nguyên pixel và mốc hình; độ lệch âm thanh đo được là 0 mẫu. Bản xem dùng OIDN không gian ở đúng độ phân giải gốc, giữ riêng toàn bộ raw. Đã kiểm tra đủ ảnh của chuỗi, nhưng chưa ghi nhận nghiệm thu cảm nhận diễn xuất của người dùng.
+
+Mép tóc khi chuyển động, nếp mí lõm và phần vai/cổ bị cắt còn hiện rõ. Màu mắt chưa phải mô hình giác mạc và màng lệ. Mẫu hiện tại chưa đạt nghiệm thu nhân vật hoàn chỉnh; sáu kết quả nhân vật, game thị trấn và hai chế độ phim giữ nguyên mục tiêu trong [chỉ mục triển khai](docs/development/execution_index.json).
+
+## Da đã công bố ở progress.10
+
+Phiên bản repo: [v0.5.1-progress.10](https://github.com/DucHaiten/imaginery-studio/blob/2d93f170e8221b570d6be6d29bfd990b04edb4c9/REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Da và tọa độ vật liệu trên nhân vật chỉnh sửa được
 

@@ -1,0 +1,46 @@
+{
+  "assembly": {
+    "archive_bytes": 224086575,
+    "archive_sha256": "afbcfd159a73b67fd6ecd88eea869bf5278ad740f7094099f6ce9d8cc59b06db",
+    "checks": {
+      "all_original_part_sizes_and_sha256_match": true,
+      "every_container_size_and_sha256_matches": true,
+      "every_member_is_declared_safe_and_regular": true,
+      "exact_original_manifest_bytes_restored": true,
+      "exact_original_member_set_restored": true,
+      "ordered_archive_size_and_sha256_match": true,
+      "transport_inputs_unchanged": true
+    },
+    "container_count": 26,
+    "destination": "/workspace/scratch/97c8792e2441/integration_development_assembled",
+    "full_raw_restore_reexecuted": false,
+    "full_restore_authority": "tools/retain_native_diagnosis_evidence.py",
+    "original_manifest": {
+      "bytes": 57840,
+      "path": "/workspace/scratch/97c8792e2441/integration_development_assembled/retained-data-manifest.json",
+      "sha256": "0e0cbf766d367a8e121ffebeb137feb50e06e13442ee4afcfc9e28cfe4b09b87"
+    },
+    "part_count": 225,
+    "passed": true,
+    "restored_file_count": 226,
+    "schema": "imaginery.retained-evidence-transport-assembly.v1",
+    "scope": "Byte-exact reconstruction of existing full-restore inputs only.",
+    "transport_manifest": "/workspace/scratch/b20a889985af/imaginery-studio/evidence/character-refinement-v051/retained-integration-development/transport-manifest.json",
+    "transport_manifest_identity": {
+      "bytes": 75309,
+      "sha256": "476e3ca5be9d83ac07b1320e7fdc5b7355f577dafedf2994c27dbf296f8f784f"
+    }
+  },
+  "full_content_verification_from_assembled_archive": {
+    "archive_bytes": 224086575,
+    "archive_sha256": "afbcfd159a73b67fd6ecd88eea869bf5278ad740f7094099f6ce9d8cc59b06db",
+    "destination": "/workspace/scratch/97c8792e2441/integration_development_restored",
+    "live_session_relocation_qualified": false,
+    "omitted_paths": 516,
+    "raw_exr_files": 104,
+    "retained_files": 14604,
+    "status": "restored_and_verified",
+    "unique_objects": 3938
+  },
+  "restoration_note": "An initial fresh full restore produced the complete content tree. The reconstructed transport archive was then verified against that identical restored tree by the authoritative full-restore helper; no second independent copy was needed."
+}

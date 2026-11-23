@@ -1,0 +1,109 @@
+--- upstream_volpath.cpp
++++ imaginery_null_volpath.cpp
+@@ -68,14 +68,35 @@
+ 
+ */
+ template <typename Float, typename Spectrum>
+-class VolumetricPathIntegrator : public MonteCarloIntegrator<Float, Spectrum> {
++class ImagineryNullSurfaceVolpathIntegrator : public MonteCarloIntegrator<Float, Spectrum> {
+ 
+ public:
+     MI_IMPORT_BASE(MonteCarloIntegrator, m_max_depth, m_rr_depth, m_hide_emitters)
+     MI_IMPORT_TYPES(Scene, Sampler, Emitter, EmitterPtr, BSDF, BSDFPtr,
+                      Medium, MediumPtr, PhaseFunctionContext)
+ 
+-    VolumetricPathIntegrator(const Properties &props) : Base(props) {
++    ImagineryNullSurfaceVolpathIntegrator(const Properties &props) : Base(props) {
++    }
++
++    // Only surface ray origins change. BSDFs, geometric/shading normals,
++    // geometry, sampling, MIS, depth, roulette and medium transport are intact.
++    // Native Interaction::offset_p uses 1500 Float32 unit-roundoff steps.
++    // 16 steps retain a representable offset without skipping micrometre gaps.
++    // The scaled normal exists only in this private ray-spawn copy.
++    template <typename Interaction>
++    Ray3f spawn_precise_ray(const Interaction &interaction,
++                           const Vector3f &direction) const {
++        Interaction copy = interaction;
++        copy.n *= ScalarFloat(16.0 / 1500.0);
++        return copy.spawn_ray(direction);
++    }
++
++    template <typename Interaction>
++    Ray3f spawn_precise_ray_to(const Interaction &interaction,
++                              const Point3f &target) const {
++        Interaction copy = interaction;
++        copy.n *= ScalarFloat(16.0 / 1500.0);
++        return copy.spawn_ray_to(target);
+     }
+ 
+     MI_INLINE
+@@ -313,7 +334,7 @@
+                                          intersect;
+ 
+                     if (dr::any_or<true>(skip_emitters)) {
+-                        Ray3f ray = si.spawn_ray(ls.ray.d);
++                        Ray3f ray = spawn_precise_ray(si, ls.ray.d);
+                         PreliminaryIntersection3f pi =
+                             Base::skip_area_emitters(scene, ray, true, skip_emitters);
+                         SurfaceInteraction3f si_after_skip =
+@@ -370,7 +391,7 @@
+                 dr::masked(throughput, active_surface) *= bsdf_val;
+                 dr::masked(eta, active_surface) *= bs.eta;
+ 
+-                Ray3f bsdf_ray                  = si.spawn_ray(si.to_world(bs.wo));
++                Ray3f bsdf_ray                  = spawn_precise_ray(si, si.to_world(bs.wo));
+                 dr::masked(ray, active_surface) = bsdf_ray;
+                 needs_intersection |= active_surface;
+ 
+@@ -412,7 +433,7 @@
+             return { emitter_val, ds };
+         }
+ 
+-        Ray3f ray = ref_interaction.spawn_ray_to(ds.p);
++        Ray3f ray = spawn_precise_ray_to(ref_interaction, ds.p);
+         Float max_dist = ray.maxt;
+ 
+         // Potentially escaping the medium if this is the current medium's boundary
+@@ -534,7 +555,7 @@
+             }
+ 
+             // Update the ray with new origin & t parameter
+-            dr::masked(ray, active_surface) = si.spawn_ray(ray.d);
++            dr::masked(ray, active_surface) = spawn_precise_ray(si, ray.d);
+             ray.maxt = remaining_dist;
+             needs_intersection |= active_surface;
+ 
+@@ -557,7 +578,7 @@
+     // =============================================================
+ 
+     std::string to_string() const override {
+-        return tfm::format("VolumetricSimplePathIntegrator[\n"
++        return tfm::format("ImagineryNullSurfaceVolpathIntegrator[\n"
+                            "  max_depth = %i,\n"
+                            "  rr_depth = %i\n"
+                            "]",
+@@ -571,8 +592,21 @@
+         return dr::select(dr::isfinite(w), w, 0.f);
+     };
+ 
+-    MI_DECLARE_CLASS(VolumetricPathIntegrator)
++    MI_DECLARE_CLASS(ImagineryNullSurfaceVolpathIntegrator)
+ };
+ 
+-MI_EXPORT_PLUGIN(VolumetricPathIntegrator)
++extern "C" MI_EXPORT void init_plugin(std::string_view name, PluginRegisterFn fn) {
++    using LF = dr::DiffArray<JitBackend::LLVM, float>;
++    using LS = Color<LF, 3>;
++    fn(name, "llvm_ad_rgb", ImagineryNullSurfaceVolpathIntegrator<LF, LS>::Type,
++       [](void *, const Properties &p) -> ref<Object> {
++           return new ImagineryNullSurfaceVolpathIntegrator<LF, LS>(p);
++       });
++    using CF = dr::DiffArray<JitBackend::CUDA, float>;
++    using CS = Color<CF, 3>;
++    fn(name, "cuda_ad_rgb", ImagineryNullSurfaceVolpathIntegrator<CF, CS>::Type,
++       [](void *, const Properties &p) -> ref<Object> {
++           return new ImagineryNullSurfaceVolpathIntegrator<CF, CS>(p);
++       });
++}
+ NAMESPACE_END(mitsuba)

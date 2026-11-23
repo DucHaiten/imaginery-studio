@@ -281,7 +281,7 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
           'keep_linear':False,'temporal_samples':output.get('video_temporal_samples',4),
           'reconstruction':output.get('video_reconstruction','r2'),
           'warmup_frames':output.get('video_warmup_frames',4)}
-    opts.update({key:source.get('render',{})[key] for key in ('backend','device','integrator','max_depth','batch_spp','tile_size') if key in source.get('render',{})})
+    opts.update({key:source.get('render',{})[key] for key in ('backend','device','integrator','max_depth','batch_spp','tile_size','threads') if key in source.get('render',{})})
     supplied = settings or {}
     opts.update(supplied)
     # Existing callers requesting an explicitly raw export retain that meaning.

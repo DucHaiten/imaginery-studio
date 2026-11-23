@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "upstream": "Mitsuba 3.9.1",
+  "source_url": "https://raw.githubusercontent.com/mitsuba-renderer/mitsuba3/v3.9.1/src/integrators/volpath.cpp",
+  "license": "MITSUBA-LICENSE.txt",
+  "files": [
+    {
+      "path": "MITSUBA-LICENSE.txt",
+      "bytes": 2190,
+      "sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c"
+    },
+    {
+      "path": "imaginery_null_volpath.cpp",
+      "bytes": 28396,
+      "sha256": "5c92580cf66f7f88efd90104ffcf3a0d67f5c8c2de5ec93829e3c4b0a69a49cb"
+    },
+    {
+      "path": "null-surface-offset.patch",
+      "bytes": 4658,
+      "sha256": "5cf7896754e7253951bb6187a5d86ed987636ef059d453657b256deca5c2b9d0"
+    },
+    {
+      "path": "upstream_volpath.cpp",
+      "bytes": 26696,
+      "sha256": "658588c6f8691a06edb2b7e06dc140a5598c9492735279080b6ed9238b9f7aff"
+    }
+  ],
+  "change": "Preserve upstream volumetric transport, with surface ray spawn offsets of 16 Float32 unit-roundoff steps instead of 1500; register a separately named plugin. Medium scattering is unchanged."
+}

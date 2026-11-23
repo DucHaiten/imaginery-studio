@@ -159,3 +159,64 @@ def test_no_kernel_or_incompatible_shared_boundary_rejected():
     lower = np.array([[.21, .5], [.5, .7], [.8, .5]])
     with pytest.raises(ValueError, match='Invalid source socket arcs'):
         appearance._lens_rows(upper, lower, [0, .5, 1], .8)
+
+
+def _rectangular_fixture():
+    rows, columns, fixed = 3, 5, 3
+    faces, parts, owners, reports, values = [], [], [], [], {}
+    for number, kind in enumerate(('upper', 'lower')):
+        identifier = 'left-' + kind
+        start = number * (fixed + rows * columns)
+        local = [[0, 1, fixed]]
+        for row in range(rows - 1):
+            for column in range(columns - 1):
+                a = fixed + row * columns + column
+                local.extend([[a, a+1, a+columns], [a+1, a+columns+1, a+columns]])
+        parts.append({'id': identifier, 'vertex_start': start, 'vertex_count': fixed+rows*columns,
+                      'face_start': len(faces), 'face_count': len(local)})
+        faces.extend((np.asarray(local)+start).tolist())
+        owners.append({'part_id': identifier, 'kind': kind, 'fixed_collar_vertex_count': fixed,
+                       'attachment_vertices': list(range(start+fixed, start+fixed+columns))})
+        values[identifier] = np.tile(np.array([[[.1, .1], [.2, .1], [.1, .2]]], '<f4'), (len(local), 1, 1))
+        reports.append({'part_id': identifier, 'eye_id': 'left', 'lid_kind': kind,
+                        'fixed_collar_triangles': 1, 'attachment_uv_max_error_float32': 0.,
+                        'texture_recipe': {'radial_rows': [0., .5, 1.]}})
+    actor = {'rest_mesh': {'faces': faces, 'parts': parts}, 'ocular_region': {'eyes': [{'id': 'left', 'lids': owners}]}}
+    return actor, values, reports
+
+
+def test_rectangular_tissue_corners_preserve_source_pixel_coordinates_and_noncollapsed_canthi():
+    actor, old, reports = _rectangular_fixture()
+    before = copy.deepcopy((actor, reports))
+    original = {key: value.copy() for key, value in old.items()}
+    layout = appearance._rectangular_lid_layout([2048, 2048], reports)
+    values, output = appearance._rectangular_lid_coordinates(actor, old, reports, layout)
+    assert layout['atlas_dimensions'] == [4096, 4096]
+    for row, chart in zip(output, layout['charts']):
+        identifier = row['part_id']
+        # Source texel coordinates, rather than normalized UV equality, are
+        # the independent condition for unchanged collar filtering.
+        old_pixels = original[identifier][:1].astype(float) * [2048, 2048]
+        new_pixels = values[identifier][:1].astype(float) * [4096, 4096] - [16, 16]
+        np.testing.assert_allclose(new_pixels, old_pixels, rtol=0, atol=.000031)
+        moving = values[identifier][1:].astype(float) * [4096, 4096] - np.array(chart['origin_pixels']) - .5
+        np.testing.assert_array_equal(moving.reshape(-1, 2).min(0), [0, 0])
+        np.testing.assert_array_equal(moving.reshape(-1, 2).max(0), [1024, 256])
+        independent_area = np.linalg.det(moving[:, 1:] - moving[:, :1])
+        assert np.all(independent_area > 0)
+        assert row['attachment_source_uv_retained']
+        assert 'attachment_uv_max_error_float32' not in row
+        np.testing.assert_array_equal(old[identifier], original[identifier])
+    assert (actor, reports) == before
+
+
+def test_rectangular_chart_rejects_non_grid_faces_and_oversized_source():
+    actor, values, reports = _rectangular_fixture()
+    layout = appearance._rectangular_lid_layout([128, 128], reports)
+    actor['rest_mesh']['faces'][1][0] = 0
+    with pytest.raises(ValueError, match='complete radial grid'):
+        appearance._rectangular_lid_coordinates(actor, values, reports, layout)
+    with pytest.raises(ValueError, match='4096 atlas limit'):
+        appearance._rectangular_lid_layout([3072, 2048], reports)
+    with pytest.raises(ValueError, match='integer source image dimensions'):
+        appearance._rectangular_lid_layout([2048., 2048.], reports)
