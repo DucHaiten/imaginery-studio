@@ -1,0 +1,49 @@
+{
+  "schema": "imaginery.progress9-retention-workflow.v1",
+  "executed": true,
+  "application_reexecuted": false,
+  "publication_performed": false,
+  "cwd": "/workspace/scratch/b20a889985af/imaginery-studio",
+  "steps": [
+    {
+      "id": "R1",
+      "tool": "tools/stage_ocular_retention_v051.py",
+      "base": "/workspace/scratch/b20a889985af/progress9-publication-preparation/support",
+      "sources": {
+        "normal_admission": "/workspace/scratch/b20a889985af/normal-admission-reuse-qualification",
+        "normal_performance": "/workspace/scratch/b20a889985af/normal_performance"
+      },
+      "destination": "/workspace/scratch/b20a889985af/progress9-publication-preparation/retention-stage",
+      "receipt": "/workspace/scratch/b20a889985af/progress9-publication-preparation/stage-result.json",
+      "status": "passed"
+    },
+    {
+      "id": "R2",
+      "tool": "tools/retain_surface_domain_evidence.py roundtrip",
+      "root": "/workspace/scratch/b20a889985af/progress9-publication-preparation/retention-stage",
+      "destination": "/workspace/scratch/b20a889985af/progress9-publication-preparation/retention-restored",
+      "proof": "/workspace/scratch/b20a889985af/progress9-publication-preparation/roundtrip-full.json",
+      "status": "passed"
+    },
+    {
+      "id": "R3",
+      "tool": "tools/transport_retained_evidence.py pack",
+      "manifest": "/workspace/scratch/b20a889985af/progress9-publication-preparation/retention-stage/retained-data-manifest.json",
+      "destination": "/workspace/scratch/b20a889985af/progress9-publication-preparation/retained-transport",
+      "payload_limit": 9000000,
+      "status": "passed"
+    },
+    {
+      "id": "R4",
+      "tool": "tools/transport_retained_evidence.py assemble",
+      "manifest": "/workspace/scratch/b20a889985af/progress9-publication-preparation/retained-transport/transport-manifest.json",
+      "destination": "/workspace/scratch/b20a889985af/progress9-publication-preparation/transport-assembled",
+      "proof": "/workspace/scratch/b20a889985af/progress9-publication-preparation/transport-assembly-proof.json",
+      "status": "passed"
+    }
+  ],
+  "archive_sha256": "cb96347d3e16d443dde76e233d324a9863e8be83cb62e4769ac88f535051748f",
+  "source_roots_written": false,
+  "current_and_fast_app_files_written": false,
+  "helper_scope": "The unchanged stage_ocular_retention_v051 helper is the existing generic named-source stager. Its historical schema and generated guide retain their original wording; the explicit scope identifies this performance selection."
+}

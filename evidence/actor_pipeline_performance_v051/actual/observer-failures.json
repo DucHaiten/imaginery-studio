@@ -1,0 +1,24 @@
+{
+  "scope": "Post-measurement observer only; all five actual application phases and render completed before these failures. No measured phase was repeated.",
+  "errors": [
+    {
+      "stage": "initial inventory",
+      "type": "AuthoringMeshError",
+      "message": "Editable geometry must be a retained PLY inside the project",
+      "cause": "Retained compiled files are in a sibling compiled-input directory; inventory passed the narrower project root."
+    },
+    {
+      "stage": "first inventory-only completion",
+      "type": "FileNotFoundError",
+      "message": "compiled-input/files/98c05139fafc76a93e9c/part-65901005cb96e1d40d2e.ply",
+      "cause": "Mesh reader returned a path relative to the corrected enclosing root; sha reader had not joined that root."
+    },
+    {
+      "stage": "premature orchestrator resume",
+      "type": "FileExistsError",
+      "message": "01-original already exists",
+      "effect": "No application phase ran. The stdout log was replaced by this resume failure; initial phase timing remains in 01-original/phases.json and initial observer traceback was visible in tool output."
+    }
+  ],
+  "repair": "Resolve inventory within enclosing trial root and join reader-returned relative path. Finish existing output inventory only; refuse a timed restart of any existing trial without result.json."
+}

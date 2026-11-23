@@ -1,0 +1,212 @@
+{
+  "schema": "imaginery.actor-pipeline-performance-qualification-decision.v1",
+  "passed": true,
+  "status": "qualified_recorded_same_output_performance_change",
+  "repository_version": "v0.5.1-progress.9",
+  "application_version": "0.5.1",
+  "application_implementation_hash": "5c882d14cbc204ea1fe8e6954cec03fe38e72d821be9259e70c5de59b000744a",
+  "previous_published_commit": "77c8fcfc4f344e802df4f32b3966392534937b55",
+  "previous_qualified_implementation": "faf14ff214216f6256beb40745c539924d7127c2a6e028644bc7297116617483",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "scope": "Two fresh processes per implementation in alternating AB/BA order; ordinary capture, prepare, compiled capture, native renderer and retained verification. Queue/service/UI overhead is excluded.",
+  "actual_character": {
+    "report": "actual/comparison.json",
+    "passed": true,
+    "trial_order": [
+      "01-original",
+      "02-fast",
+      "03-fast",
+      "04-original"
+    ],
+    "checks": {
+      "geometry": true,
+      "materials": true,
+      "textures": true,
+      "png": true,
+      "exr": true,
+      "original_basis_stable": true,
+      "fast_basis_stable": true,
+      "distinct_implementation_bases": true,
+      "source_identity_preserved": true
+    },
+    "timing": {
+      "source_capture": {
+        "original_seconds": [
+          8.176136757998393,
+          6.713980509000976
+        ],
+        "fast_seconds": [
+          3.220018322001124,
+          3.3514515299975756
+        ],
+        "original_mean_seconds": 7.445058633499684,
+        "fast_mean_seconds": 3.28573492599935,
+        "saved_mean_seconds": 4.159323707500334,
+        "speed_ratio": 2.2658731763747753,
+        "reduction_percent": 55.86690330127285
+      },
+      "prepare_snapshot": {
+        "original_seconds": [
+          27.55906872199921,
+          26.827022143999784
+        ],
+        "fast_seconds": [
+          17.91982220600039,
+          18.845650700000988
+        ],
+        "original_mean_seconds": 27.193045432999497,
+        "fast_mean_seconds": 18.38273645300069,
+        "saved_mean_seconds": 8.810308979998808,
+        "speed_ratio": 1.4792708094643148,
+        "reduction_percent": 32.39912573126973
+      },
+      "compiled_capture": {
+        "original_seconds": [
+          7.638417434998701,
+          7.673703320000641
+        ],
+        "fast_seconds": [
+          4.0951659090023895,
+          4.093784249998862
+        ],
+        "original_mean_seconds": 7.656060377499671,
+        "fast_mean_seconds": 4.094475079500626,
+        "saved_mean_seconds": 3.561585297999045,
+        "speed_ratio": 1.8698515020473458,
+        "reduction_percent": 46.51981727398803
+      },
+      "native_render": {
+        "original_seconds": [
+          6.584031394999329,
+          6.34350231499775
+        ],
+        "fast_seconds": [
+          6.9804629030004435,
+          6.51610425599938
+        ],
+        "original_mean_seconds": 6.463766854998539,
+        "fast_mean_seconds": 6.748283579499912,
+        "saved_mean_seconds": -0.28451672450137266,
+        "speed_ratio": 0.9578386531701655,
+        "reduction_percent": -4.401717000070185
+      },
+      "post_frame_verify": {
+        "original_seconds": [
+          0.06010460600009537,
+          0.0676189539990446
+        ],
+        "fast_seconds": [
+          0.058377106997795636,
+          0.05510482200043043
+        ],
+        "original_mean_seconds": 0.06386177999956999,
+        "fast_mean_seconds": 0.056740964499113034,
+        "saved_mean_seconds": 0.007120815500456956,
+        "speed_ratio": 1.1254969062178748,
+        "reduction_percent": 11.150355502939167
+      },
+      "total": {
+        "original_seconds": [
+          50.01775891599573,
+          47.625827241998195
+        ],
+        "fast_seconds": [
+          32.27384644700214,
+          32.862095557997236
+        ],
+        "original_mean_seconds": 48.82179307899696,
+        "fast_mean_seconds": 32.56797100249969,
+        "saved_mean_seconds": 16.253822076497272,
+        "speed_ratio": 1.4990738316258554,
+        "reduction_percent": 33.2921448628433
+      }
+    },
+    "geometry_parts": 17,
+    "material_definitions": 11,
+    "material_texture_references": 11,
+    "png_sha256": "de038092922ba474aeed185af0fe40be748daf3fc6a83414ec240bc8d9267be1",
+    "raw_exr_sha256": "66f71cd61809014f7fb4ff850ac0ee7e1e0af9edfd9a9b804c648710aa713bad"
+  },
+  "evidence": [
+    {
+      "path": "evidence/actor_pipeline_performance_v051/actual/comparison.json",
+      "bytes": 4856,
+      "sha256": "e39a25828f0a32abbd82c147a6f1f99e79dd8d2b7cce5645b5f6dd5b2f1b00fe"
+    },
+    {
+      "path": "evidence/actor_pipeline_performance_v051/actual/verification.json",
+      "bytes": 4430,
+      "sha256": "3e8ea08009c1b293855ed33bcdbc3f70ad4d00f18741e777c07269e889bb9bf9"
+    },
+    {
+      "path": "evidence/actor_pipeline_performance_v051/actual/observer-failures.json",
+      "bytes": 1343,
+      "sha256": "9a2d9e21756b3dd1e067b911b5461663d4a90468ef42f9e759dd6ffdbf65859a"
+    },
+    {
+      "path": "evidence/actor_pipeline_performance_v051/normal-admission/comparison.json",
+      "bytes": 1894,
+      "sha256": "df5fb282dc9a91071688524698836ffa57262ee4a8da3b108de36df813fae719"
+    },
+    {
+      "path": "evidence/actor_pipeline_performance_v051/wavefront/result.json",
+      "bytes": 2746,
+      "sha256": "5f201e921f484cd3d0d1d4fb838b6f8ef0e3fb2f078601ae7e5d137b53f9580e"
+    },
+    {
+      "path": "evidence/actor_pipeline_performance_v051/wavefront/test-receipt.json",
+      "bytes": 1574,
+      "sha256": "bb90f4f8090f22c3364218fe800bc6bd8826de2a3c6ec097d2b99dcb7ed46836"
+    },
+    {
+      "path": "evidence/actor_pipeline_performance_v051/retention/summary.json",
+      "bytes": 5533,
+      "sha256": "dc492d35819f6d9b276ec0c56a956344f6225231b0890a0d8a9b5a3c5d9d7bc1"
+    },
+    {
+      "path": "evidence/actor_pipeline_performance_v051/retention/transport-assembly-proof.json",
+      "bytes": 1481,
+      "sha256": "01b6c71fb4a7e307903540552ea517e5794062d05354966bfc1f1ca547f2eff4"
+    },
+    {
+      "path": "evidence/actor_pipeline_performance_v051/retained-data-manifest.json",
+      "bytes": 16687,
+      "sha256": "c8101034a51fe419f2d00e908a34465c4e552282363ce7e8d8d8369a262a835d"
+    },
+    {
+      "path": "evidence/actor_pipeline_performance_v051/retained-transport/transport-manifest.json",
+      "bytes": 21993,
+      "sha256": "c6c1e9d065f8f2c51b9c8248775a4abe2cc35a22a7008821b6991439894ec6be"
+    },
+    {
+      "path": "evidence/actor_pipeline_performance_v051/qualification.json",
+      "bytes": 5777,
+      "sha256": "e3dd9ef1c16c60aa114c193d27f5e51dcc75f69e8cf39827b4bcef670bad8638"
+    },
+    {
+      "path": "evidence/actor_pipeline_performance_v051/integration.json",
+      "bytes": 1492,
+      "sha256": "cc826f4f452b078628d1971c3a00382fa5fb640d257735989fa1182bbdc729a8"
+    },
+    {
+      "path": "evidence/actor_pipeline_performance_v051/progress8-publication-receipt.json",
+      "bytes": 1106,
+      "sha256": "b167c2d137b3eebb3da794963c37f1d1d3924d417e5ddb59e0adfa719e8a53b6"
+    }
+  ],
+  "test_scope": {
+    "normal_admission": "normal-admission/comparison.json records 18 focused cases and an affected-suite run of 68 passes; original stdout was only in the tool result.",
+    "wavefront": "wavefront/test-receipt.json records 45 focused cases and a related-suite run of 71 passes. Suite counts are not combined into a unique total."
+  },
+  "timing_limit": "Four observations on this host; OS caches are not flushed. This bounded frame does not establish whole-video throughput.",
+  "concurrency": "Parent reported frozen numeric survey session71204 active, mostly single-thread actor evaluation, and a brief read-only retention size estimate at trial start. No attempt was made to stop those independent tasks.",
+  "observer_recovery": "The first trial completed all measured phases. Inventory-only root/path errors were repaired against existing outputs; no measured phase was repeated. Exact failures and recovery are retained.",
+  "source_or_binding_rebaked": false,
+  "source_inputs_preserved": true,
+  "historical_progress8_evidence_rewritten": false,
+  "historical_evidence_rewritten": false,
+  "whole_video_throughput_qualified": false,
+  "product_accepted": false,
+  "publication_performed": false,
+  "publication_record": "Actual commit and additive tree verification are recorded separately after publication."
+}

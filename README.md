@@ -1,6 +1,18 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.8](REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.9](REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Giảm thời gian chuẩn bị khung hình
+
+Đã đưa vào hai thay đổi: dùng lại kết quả kiểm tra khuôn mặt vừa hoàn tất trong cùng lượt xử lý và đọc nhanh các dòng OBJ/MTL đơn giản. Các consumer độc lập tiếp tục kiểm tra nguồn của mình.
+
+Bốn lượt đối chiếu trên cùng nhân vật cho thời gian trung bình từ 48,82 xuống 32,57 giây, giảm 33,29%. Phần giảm nằm ở khâu chuẩn bị và lưu dữ liệu phụ thuộc. Cả 17 bộ phận PLY, 11 định nghĩa vật liệu, 11 tham chiếu texture, PNG và EXR thô đều giữ nguyên theo phép đối chiếu đã ghi. Đây là số đo cho khung hình 480 × 480, 24 spp trên máy thực hiện; thời gian service/giao diện nằm ngoài phép đo.
+
+[Ghi chú hiệu năng](docs/development/actor_pipeline_performance_v051.vi.md), [bằng chứng](evidence/actor_pipeline_performance_v051/README.md) và [quyết định phạm vi](qualification-receipts/actor-pipeline-performance-qualification-decision-v051.json) ghi đầy đủ điều kiện và số đo. Bản sửa pháp tuyến progress.8 và các bằng chứng trước đó giữ nguyên định danh nguồn.
+
+## Hiệu chỉnh pháp tuyến đã công bố ở progress.8
+
+Phiên bản repo: [v0.5.1-progress.8](https://github.com/DucHaiten/imaginery-studio/blob/77c8fcfc4f344e802df4f32b3966392534937b55/REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Hiệu chỉnh pháp tuyến khi nhân vật chuyển động
 

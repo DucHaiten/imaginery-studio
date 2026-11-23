@@ -97,7 +97,12 @@ def _local_uri(uri, directory):
 def _wavefront_dependency_tokens(line):
     """Return token indices containing filenames, keeping map options intact."""
     try:
-        words = shlex.split(line, comments=True)
+        # Plain ASCII has the same tokens under split and POSIX shlex when it
+        # contains no quoting, escaping, comments or extra split whitespace.
+        # Keep ambiguous input on shlex, including its original syntax errors.
+        # U+001C..U+001F, like VT/FF, are split whitespace but not shlex whitespace.
+        plain = line.isascii() and not any(char in line for char in "'\"\\#\v\f\x1c\x1d\x1e\x1f")
+        words = line.split() if plain else shlex.split(line, comments=True)
     except ValueError as exc:
         raise ValueError('Invalid OBJ/MTL dependency line: ' + line) from exc
     if not words:

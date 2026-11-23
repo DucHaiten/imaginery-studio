@@ -1,0 +1,1668 @@
+{
+  "schema": "imaginery.normal-frame-read-only-profile.v1",
+  "scope": "One fresh source capture, actual compiled frame at 0.6 seconds, compiled dependency retention and final verification; no native render repeated.",
+  "profiled_application_sha256": "faf14ff214216f6256beb40745c539924d7127c2a6e028644bc7297116617483",
+  "source_project_json_sha256": "71552118ba4898451caa0a3dc7025f918c9f0fdce1dd334cdf1013e5d97d2893",
+  "source_project_json_bytes": 11214650,
+  "source_project_unchanged": true,
+  "application_unchanged": true,
+  "frame_time_seconds": 0.6,
+  "phases": [
+    {
+      "phase": "source_capture",
+      "wall_seconds_with_cprofile": 13.352572667001368,
+      "total_calls": 49045428,
+      "primitive_calls": 43156168,
+      "top_cumulative": [
+        {
+          "file": "/workspace/scratch/b20a889985af/normal_performance/profile_frame.py",
+          "line": 77,
+          "function": "<lambda>",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.005284953,
+          "cumulative_seconds": 13.352483886000002
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 471,
+          "function": "freeze_source",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.011143303,
+          "cumulative_seconds": 13.347165062
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 97,
+          "function": "_wavefront_dependency_tokens",
+          "primitive_calls": 262440,
+          "total_calls": 262440,
+          "self_seconds": 0.21715339400000003,
+          "cumulative_seconds": 6.672321536
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shlex.py",
+          "line": 305,
+          "function": "split",
+          "primitive_calls": 262440,
+          "total_calls": 262440,
+          "self_seconds": 0.38747198000000005,
+          "cumulative_seconds": 6.3851744130000005
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shlex.py",
+          "line": 299,
+          "function": "__next__",
+          "primitive_calls": 1296528,
+          "total_calls": 1296528,
+          "self_seconds": 0.336740505,
+          "cumulative_seconds": 5.7296481770000005
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 427,
+          "function": "materialize",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.004208738,
+          "cumulative_seconds": 5.492602710000001
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shlex.py",
+          "line": 101,
+          "function": "get_token",
+          "primitive_calls": 1296528,
+          "total_calls": 1296528,
+          "self_seconds": 0.348892978,
+          "cumulative_seconds": 5.392907672000001
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 364,
+          "function": "payload",
+          "primitive_calls": 190,
+          "total_calls": 257,
+          "self_seconds": 0.069978077,
+          "cumulative_seconds": 5.316502594
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shlex.py",
+          "line": 133,
+          "function": "read_token",
+          "primitive_calls": 1296528,
+          "total_calls": 1296528,
+          "self_seconds": 3.811283973,
+          "cumulative_seconds": 5.044014694
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 170,
+          "function": "__init__",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.0025700690000000003,
+          "cumulative_seconds": 4.812419820000001
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 204,
+          "function": "walk",
+          "primitive_calls": 1,
+          "total_calls": 11,
+          "self_seconds": 0.000689248,
+          "cumulative_seconds": 4.119215226000001
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 210,
+          "function": "add",
+          "primitive_calls": 137,
+          "total_calls": 204,
+          "self_seconds": 0.039351573,
+          "cumulative_seconds": 3.757495194
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+          "line": 118,
+          "function": "deepcopy",
+          "primitive_calls": 705068,
+          "total_calls": 1651698,
+          "self_seconds": 1.231160123,
+          "cumulative_seconds": 2.3450812070000002
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 440,
+          "function": "_basis",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.006198091,
+          "cumulative_seconds": 2.2090571160000003
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 328,
+          "function": "rewrite",
+          "primitive_calls": 9,
+          "total_calls": 916491,
+          "self_seconds": 0.614806772,
+          "cumulative_seconds": 1.6885847100000002
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+          "line": 217,
+          "function": "_deepcopy_dict",
+          "primitive_calls": 2,
+          "total_calls": 2438,
+          "self_seconds": 0.007147273000000001,
+          "cumulative_seconds": 1.6268460470000001
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+          "line": 191,
+          "function": "_deepcopy_list",
+          "primitive_calls": 270,
+          "total_calls": 221376,
+          "self_seconds": 0.33506882000000004,
+          "cumulative_seconds": 1.620405109
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 142,
+          "function": "_path_items",
+          "primitive_calls": 430,
+          "total_calls": 1835304,
+          "self_seconds": 0.921669731,
+          "cumulative_seconds": 1.3239676100000002
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+          "line": 183,
+          "function": "dumps",
+          "primitive_calls": 80,
+          "total_calls": 80,
+          "self_seconds": 0.0037007600000000004,
+          "cumulative_seconds": 1.0292263000000001
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+          "line": 183,
+          "function": "encode",
+          "primitive_calls": 80,
+          "total_calls": 80,
+          "self_seconds": 0.055512318000000005,
+          "cumulative_seconds": 1.025491548
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 287,
+          "function": "_json_bytes",
+          "primitive_calls": 5,
+          "total_calls": 5,
+          "self_seconds": 5.0006e-05,
+          "cumulative_seconds": 0.8483047450000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.isinstance>",
+          "primitive_calls": 9825631,
+          "total_calls": 9825631,
+          "self_seconds": 0.7912418360000001,
+          "cumulative_seconds": 0.7912670730000001
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+          "line": 414,
+          "function": "_iterencode",
+          "primitive_calls": 503370,
+          "total_calls": 503370,
+          "self_seconds": 0.07735795100000001,
+          "cumulative_seconds": 0.770601771
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'read' of '_io.StringIO' objects>",
+          "primitive_calls": 7915958,
+          "total_calls": 7915958,
+          "self_seconds": 0.741794829,
+          "cumulative_seconds": 0.741794829
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+          "line": 334,
+          "function": "_iterencode_dict",
+          "primitive_calls": 503370,
+          "total_calls": 952202,
+          "self_seconds": 0.151328436,
+          "cumulative_seconds": 0.693239354
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 185,
+          "function": "_discover_roles",
+          "primitive_calls": 1,
+          "total_calls": 11,
+          "self_seconds": 0.0015257600000000001,
+          "cumulative_seconds": 0.690575617
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+          "line": 278,
+          "function": "_iterencode_list",
+          "primitive_calls": 502420,
+          "total_calls": 971806,
+          "self_seconds": 0.372248044,
+          "cumulative_seconds": 0.544212452
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shlex.py",
+          "line": 68,
+          "function": "punctuation_chars",
+          "primitive_calls": 8765964,
+          "total_calls": 8765964,
+          "self_seconds": 0.490900494,
+          "cumulative_seconds": 0.490900494
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 445,
+          "function": "has_procedural",
+          "primitive_calls": 1,
+          "total_calls": 467879,
+          "self_seconds": 0.140967006,
+          "cumulative_seconds": 0.37711551000000004
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.any>",
+          "primitive_calls": 2,
+          "total_calls": 113126,
+          "self_seconds": 0.062236694,
+          "cumulative_seconds": 0.37710871
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 450,
+          "function": "<genexpr>",
+          "primitive_calls": 23,
+          "total_calls": 6656,
+          "self_seconds": 0.0016422460000000002,
+          "cumulative_seconds": 0.37710033600000004
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'get' of 'dict' objects>",
+          "primitive_calls": 3315368,
+          "total_calls": 3315368,
+          "self_seconds": 0.37367160600000005,
+          "cumulative_seconds": 0.37367160600000005
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 452,
+          "function": "<genexpr>",
+          "primitive_calls": 112892,
+          "total_calls": 573129,
+          "self_seconds": 0.09782125100000001,
+          "cumulative_seconds": 0.366211088
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shlex.py",
+          "line": 21,
+          "function": "__init__",
+          "primitive_calls": 262440,
+          "total_calls": 262440,
+          "self_seconds": 0.229050356,
+          "cumulative_seconds": 0.24985493900000003
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/store.py",
+          "line": 15,
+          "function": "digest",
+          "primitive_calls": 75,
+          "total_calls": 75,
+          "self_seconds": 0.00014087300000000002,
+          "cumulative_seconds": 0.18854947000000002
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+          "line": 205,
+          "function": "iterencode",
+          "primitive_calls": 10,
+          "total_calls": 10,
+          "self_seconds": 0.182561841,
+          "cumulative_seconds": 0.18258332400000002
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.id>",
+          "primitive_calls": 2177821,
+          "total_calls": 2177821,
+          "self_seconds": 0.16329579800000002,
+          "cumulative_seconds": 0.16329579800000002
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+          "line": 299,
+          "function": "loads",
+          "primitive_calls": 21,
+          "total_calls": 21,
+          "self_seconds": 9.8418e-05,
+          "cumulative_seconds": 0.15620057
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+          "line": 333,
+          "function": "decode",
+          "primitive_calls": 21,
+          "total_calls": 21,
+          "self_seconds": 0.000120624,
+          "cumulative_seconds": 0.149417227
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+          "line": 344,
+          "function": "raw_decode",
+          "primitive_calls": 21,
+          "total_calls": 21,
+          "self_seconds": 0.149185444,
+          "cumulative_seconds": 0.149185444
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 1228,
+          "function": "resolve",
+          "primitive_calls": 1405,
+          "total_calls": 1405,
+          "self_seconds": 0.001996546,
+          "cumulative_seconds": 0.126204975
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 291,
+          "function": "write_immutable",
+          "primitive_calls": 71,
+          "total_calls": 71,
+          "self_seconds": 0.000718112,
+          "cumulative_seconds": 0.11561597100000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'append' of 'list' objects>",
+          "primitive_calls": 1283543,
+          "total_calls": 1283543,
+          "self_seconds": 0.11231373,
+          "cumulative_seconds": 0.11231373
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+          "line": 231,
+          "function": "_keep_alive",
+          "primitive_calls": 223814,
+          "total_calls": 223814,
+          "self_seconds": 0.068199648,
+          "cumulative_seconds": 0.10545776100000001
+        },
+        {
+          "file": "<frozen posixpath>",
+          "line": 420,
+          "function": "realpath",
+          "primitive_calls": 1405,
+          "total_calls": 1405,
+          "self_seconds": 0.0015153150000000002,
+          "cumulative_seconds": 0.099912899
+        }
+      ]
+    },
+    {
+      "phase": "prepare_snapshot",
+      "wall_seconds_with_cprofile": 27.0886646630006,
+      "total_calls": 51804774,
+      "primitive_calls": 38058981,
+      "top_cumulative": [
+        {
+          "file": "/workspace/scratch/b20a889985af/normal_performance/profile_frame.py",
+          "line": 80,
+          "function": "<lambda>",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 2.0691000000000002e-05,
+          "cumulative_seconds": 27.08859513
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/snapshot.py",
+          "line": 11,
+          "function": "prepare_snapshot",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.022114177000000002,
+          "cumulative_seconds": 27.088574439000002
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/face_body_composition.py",
+          "line": 181,
+          "function": "compose_actor_rest",
+          "primitive_calls": 2,
+          "total_calls": 2,
+          "self_seconds": 0.026391945,
+          "cumulative_seconds": 20.256336216
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/face_body_composition.py",
+          "line": 98,
+          "function": "_read",
+          "primitive_calls": 4,
+          "total_calls": 4,
+          "self_seconds": 0.040695961,
+          "cumulative_seconds": 16.803650264
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/actors.py",
+          "line": 726,
+          "function": "prepare_actor_geometry",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.128936305,
+          "cumulative_seconds": 12.955279574
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/oral_region.py",
+          "line": 119,
+          "function": "_checked_reference",
+          "primitive_calls": 468,
+          "total_calls": 468,
+          "self_seconds": 0.0009053240000000001,
+          "cumulative_seconds": 12.121743989
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/oral_region.py",
+          "line": 66,
+          "function": "_json_content_identity",
+          "primitive_calls": 36,
+          "total_calls": 135,
+          "self_seconds": 0.253934528,
+          "cumulative_seconds": 11.814305492
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/authoring_surface_domain.py",
+          "line": 104,
+          "function": "compile_surface_domains",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.007277067000000001,
+          "cumulative_seconds": 11.317790131
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/actor_surface.py",
+          "line": 208,
+          "function": "compile_surface",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.010229048000000001,
+          "cumulative_seconds": 11.310425362
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/ocular_region.py",
+          "line": 362,
+          "function": "validate_ocular_binding",
+          "primitive_calls": 9,
+          "total_calls": 9,
+          "self_seconds": 0.060499242,
+          "cumulative_seconds": 10.833887233
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/actor_normal_correction.py",
+          "line": 368,
+          "function": "apply",
+          "primitive_calls": 2,
+          "total_calls": 2,
+          "self_seconds": 0.008375520000000001,
+          "cumulative_seconds": 10.713762588
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/actor_surface.py",
+          "line": 187,
+          "function": "evaluate_actor",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.001084226,
+          "cumulative_seconds": 10.56756638
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/actor_normal_correction.py",
+          "line": 332,
+          "function": "read",
+          "primitive_calls": 2,
+          "total_calls": 2,
+          "self_seconds": 0.067799338,
+          "cumulative_seconds": 9.616908944
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/oral_region.py",
+          "line": 82,
+          "function": "normalize",
+          "primitive_calls": 36,
+          "total_calls": 10261791,
+          "self_seconds": 6.141882208,
+          "cumulative_seconds": 9.033402333
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/actor_normal_correction.py",
+          "line": 58,
+          "function": "_admit",
+          "primitive_calls": 2,
+          "total_calls": 2,
+          "self_seconds": 9.6909e-05,
+          "cumulative_seconds": 8.436119434
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/oral_region.py",
+          "line": 451,
+          "function": "validate_oral_binding",
+          "primitive_calls": 9,
+          "total_calls": 9,
+          "self_seconds": 0.001614177,
+          "cumulative_seconds": 5.231117547
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/ocular_region.py",
+          "line": 491,
+          "function": "validate_control",
+          "primitive_calls": 4,
+          "total_calls": 4,
+          "self_seconds": 0.005229588,
+          "cumulative_seconds": 4.7608573860000005
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/ocular_region.py",
+          "line": 473,
+          "function": "control_binding",
+          "primitive_calls": 4,
+          "total_calls": 4,
+          "self_seconds": 0.024976132,
+          "cumulative_seconds": 4.74242407
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+          "line": 183,
+          "function": "dumps",
+          "primitive_calls": 27860,
+          "total_calls": 27860,
+          "self_seconds": 0.02844916,
+          "cumulative_seconds": 4.479007534
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+          "line": 183,
+          "function": "encode",
+          "primitive_calls": 27860,
+          "total_calls": 27860,
+          "self_seconds": 0.022913394,
+          "cumulative_seconds": 4.446465627
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/ocular_region.py",
+          "line": 372,
+          "function": "check",
+          "primitive_calls": 9,
+          "total_calls": 24615,
+          "self_seconds": 0.00935628,
+          "cumulative_seconds": 4.417051121
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+          "line": 205,
+          "function": "iterencode",
+          "primitive_calls": 27813,
+          "total_calls": 27813,
+          "self_seconds": 4.412741544,
+          "cumulative_seconds": 4.41274532
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/store.py",
+          "line": 15,
+          "function": "digest",
+          "primitive_calls": 225,
+          "total_calls": 225,
+          "self_seconds": 0.0029677650000000002,
+          "cumulative_seconds": 4.355268144
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/oral_region.py",
+          "line": 466,
+          "function": "dependencies",
+          "primitive_calls": 9,
+          "total_calls": 10746,
+          "self_seconds": 0.005213947,
+          "cumulative_seconds": 3.951797876
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+          "line": 118,
+          "function": "deepcopy",
+          "primitive_calls": 27835,
+          "total_calls": 2005566,
+          "self_seconds": 1.7289971810000002,
+          "cumulative_seconds": 3.5592358010000003
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+          "line": 217,
+          "function": "_deepcopy_dict",
+          "primitive_calls": 27829,
+          "total_calls": 29975,
+          "self_seconds": 0.044370456,
+          "cumulative_seconds": 3.4016230980000004
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+          "line": 191,
+          "function": "_deepcopy_list",
+          "primitive_calls": 4858,
+          "total_calls": 459631,
+          "self_seconds": 0.672709389,
+          "cumulative_seconds": 3.3152650070000003
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/oral_region.py",
+          "line": 602,
+          "function": "validate_control",
+          "primitive_calls": 4,
+          "total_calls": 4,
+          "self_seconds": 0.00038144400000000004,
+          "cumulative_seconds": 2.302379424
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/oral_region.py",
+          "line": 541,
+          "function": "control_binding",
+          "primitive_calls": 4,
+          "total_calls": 4,
+          "self_seconds": 0.010496068,
+          "cumulative_seconds": 2.2984563600000003
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/face_body_composition.py",
+          "line": 56,
+          "function": "target_normal_basis",
+          "primitive_calls": 4,
+          "total_calls": 4,
+          "self_seconds": 0.049178301,
+          "cumulative_seconds": 2.120046238
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+          "line": 299,
+          "function": "loads",
+          "primitive_calls": 172,
+          "total_calls": 172,
+          "self_seconds": 0.000921886,
+          "cumulative_seconds": 1.769837193
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+          "line": 333,
+          "function": "decode",
+          "primitive_calls": 172,
+          "total_calls": 172,
+          "self_seconds": 0.0013319380000000002,
+          "cumulative_seconds": 1.7685202770000001
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+          "line": 344,
+          "function": "raw_decode",
+          "primitive_calls": 172,
+          "total_calls": 172,
+          "self_seconds": 1.766096263,
+          "cumulative_seconds": 1.766097475
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.isinstance>",
+          "primitive_calls": 22916492,
+          "total_calls": 22916492,
+          "self_seconds": 1.690599154,
+          "cumulative_seconds": 1.691009344
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method numpy.asarray>",
+          "primitive_calls": 9872,
+          "total_calls": 9872,
+          "self_seconds": 1.432136386,
+          "cumulative_seconds": 1.4408601970000001
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/actor_surface.py",
+          "line": 156,
+          "function": "validate_binding",
+          "primitive_calls": 3,
+          "total_calls": 3,
+          "self_seconds": 0.0025510280000000003,
+          "cumulative_seconds": 1.406782541
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/actor_surface.py",
+          "line": 84,
+          "function": "_capture",
+          "primitive_calls": 3,
+          "total_calls": 3,
+          "self_seconds": 0.018305711000000002,
+          "cumulative_seconds": 1.391155884
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1349,
+          "function": "_find_and_load",
+          "primitive_calls": 21,
+          "total_calls": 1603,
+          "self_seconds": 0.005666568,
+          "cumulative_seconds": 1.1705767930000002
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1304,
+          "function": "_find_and_load_unlocked",
+          "primitive_calls": 21,
+          "total_calls": 1110,
+          "self_seconds": 0.004073539,
+          "cumulative_seconds": 1.169453067
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 911,
+          "function": "_load_unlocked",
+          "primitive_calls": 21,
+          "total_calls": 1071,
+          "self_seconds": 0.00335285,
+          "cumulative_seconds": 1.167328651
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 993,
+          "function": "exec_module",
+          "primitive_calls": 21,
+          "total_calls": 962,
+          "self_seconds": 0.001949902,
+          "cumulative_seconds": 1.1666131320000002
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 480,
+          "function": "_call_with_frames_removed",
+          "primitive_calls": 41,
+          "total_calls": 2567,
+          "self_seconds": 0.06948264700000001,
+          "cumulative_seconds": 1.1560982800000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.exec>",
+          "primitive_calls": 21,
+          "total_calls": 1039,
+          "self_seconds": 0.010743164000000001,
+          "cumulative_seconds": 1.1553019150000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.__import__>",
+          "primitive_calls": 16,
+          "total_calls": 670,
+          "self_seconds": 0.00092796,
+          "cumulative_seconds": 1.148307122
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1390,
+          "function": "_handle_fromlist",
+          "primitive_calls": 91,
+          "total_calls": 1066,
+          "self_seconds": 0.0016818310000000002,
+          "cumulative_seconds": 1.144720157
+        }
+      ]
+    },
+    {
+      "phase": "compiled_capture",
+      "wall_seconds_with_cprofile": 15.03270202099884,
+      "total_calls": 52717499,
+      "primitive_calls": 46054015,
+      "top_cumulative": [
+        {
+          "file": "/workspace/scratch/b20a889985af/normal_performance/profile_frame.py",
+          "line": 81,
+          "function": "<lambda>",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.000126238,
+          "cumulative_seconds": 15.032634821
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/video.py",
+          "line": 13,
+          "function": "_retain_compiled",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.012828063,
+          "cumulative_seconds": 15.032467663
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 471,
+          "function": "freeze_source",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.014919553,
+          "cumulative_seconds": 14.985764685000001
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 97,
+          "function": "_wavefront_dependency_tokens",
+          "primitive_calls": 262440,
+          "total_calls": 262440,
+          "self_seconds": 0.22875267400000002,
+          "cumulative_seconds": 6.828088137000001
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shlex.py",
+          "line": 305,
+          "function": "split",
+          "primitive_calls": 262440,
+          "total_calls": 262440,
+          "self_seconds": 0.395179369,
+          "cumulative_seconds": 6.525457703000001
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shlex.py",
+          "line": 299,
+          "function": "__next__",
+          "primitive_calls": 1296528,
+          "total_calls": 1296528,
+          "self_seconds": 0.334982396,
+          "cumulative_seconds": 5.847191067000001
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shlex.py",
+          "line": 101,
+          "function": "get_token",
+          "primitive_calls": 1296528,
+          "total_calls": 1296528,
+          "self_seconds": 0.364415666,
+          "cumulative_seconds": 5.512208671000001
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 427,
+          "function": "materialize",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.0065973920000000005,
+          "cumulative_seconds": 5.313074183
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 170,
+          "function": "__init__",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.010170169000000001,
+          "cumulative_seconds": 5.2763773050000005
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 364,
+          "function": "payload",
+          "primitive_calls": 214,
+          "total_calls": 294,
+          "self_seconds": 0.078381197,
+          "cumulative_seconds": 5.1510900280000005
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shlex.py",
+          "line": 133,
+          "function": "read_token",
+          "primitive_calls": 1296528,
+          "total_calls": 1296528,
+          "self_seconds": 3.8868550280000003,
+          "cumulative_seconds": 5.1477930050000005
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 204,
+          "function": "walk",
+          "primitive_calls": 1,
+          "total_calls": 12,
+          "self_seconds": 0.0005777950000000001,
+          "cumulative_seconds": 4.376419641
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 210,
+          "function": "add",
+          "primitive_calls": 142,
+          "total_calls": 222,
+          "self_seconds": 0.044930995,
+          "cumulative_seconds": 3.936558841
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+          "line": 118,
+          "function": "deepcopy",
+          "primitive_calls": 815149,
+          "total_calls": 1978573,
+          "self_seconds": 1.825550451,
+          "cumulative_seconds": 3.267181485
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 440,
+          "function": "_basis",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.005973653000000001,
+          "cumulative_seconds": 3.013780944
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+          "line": 217,
+          "function": "_deepcopy_dict",
+          "primitive_calls": 2,
+          "total_calls": 1684,
+          "self_seconds": 0.006937245000000001,
+          "cumulative_seconds": 2.301560636
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+          "line": 191,
+          "function": "_deepcopy_list",
+          "primitive_calls": 294,
+          "total_calls": 221562,
+          "self_seconds": 0.454298641,
+          "cumulative_seconds": 2.293323472
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 328,
+          "function": "rewrite",
+          "primitive_calls": 10,
+          "total_calls": 1026440,
+          "self_seconds": 0.7753629910000001,
+          "cumulative_seconds": 2.157975923
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 142,
+          "function": "_path_items",
+          "primitive_calls": 468,
+          "total_calls": 2055336,
+          "self_seconds": 1.129378124,
+          "cumulative_seconds": 1.600964422
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+          "line": 183,
+          "function": "dumps",
+          "primitive_calls": 101,
+          "total_calls": 101,
+          "self_seconds": 0.004030437,
+          "cumulative_seconds": 0.9898743350000001
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+          "line": 183,
+          "function": "encode",
+          "primitive_calls": 101,
+          "total_calls": 101,
+          "self_seconds": 0.046099301,
+          "cumulative_seconds": 0.985807827
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.isinstance>",
+          "primitive_calls": 11042599,
+          "total_calls": 11042599,
+          "self_seconds": 0.9050547390000001,
+          "cumulative_seconds": 0.9050664070000001
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 185,
+          "function": "_discover_roles",
+          "primitive_calls": 1,
+          "total_calls": 12,
+          "self_seconds": 0.007414802000000001,
+          "cumulative_seconds": 0.889732904
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'read' of '_io.StringIO' objects>",
+          "primitive_calls": 7915958,
+          "total_calls": 7915958,
+          "self_seconds": 0.755296745,
+          "cumulative_seconds": 0.755296745
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 287,
+          "function": "_json_bytes",
+          "primitive_calls": 6,
+          "total_calls": 6,
+          "self_seconds": 5.1947e-05,
+          "cumulative_seconds": 0.744900691
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+          "line": 414,
+          "function": "_iterencode",
+          "primitive_calls": 509182,
+          "total_calls": 509182,
+          "self_seconds": 0.07273355100000001,
+          "cumulative_seconds": 0.694147547
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+          "line": 334,
+          "function": "_iterencode_dict",
+          "primitive_calls": 509182,
+          "total_calls": 967277,
+          "self_seconds": 0.141779127,
+          "cumulative_seconds": 0.621407263
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shlex.py",
+          "line": 68,
+          "function": "punctuation_chars",
+          "primitive_calls": 8765964,
+          "total_calls": 8765964,
+          "self_seconds": 0.5056081330000001,
+          "cumulative_seconds": 0.5056081330000001
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+          "line": 278,
+          "function": "_iterencode_list",
+          "primitive_calls": 507490,
+          "total_calls": 977005,
+          "self_seconds": 0.327220964,
+          "cumulative_seconds": 0.48373237700000005
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'get' of 'dict' objects>",
+          "primitive_calls": 3967054,
+          "total_calls": 3967054,
+          "self_seconds": 0.47160229400000003,
+          "cumulative_seconds": 0.47160229400000003
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 445,
+          "function": "has_procedural",
+          "primitive_calls": 1,
+          "total_calls": 577516,
+          "self_seconds": 0.157080992,
+          "cumulative_seconds": 0.44172380400000005
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.any>",
+          "primitive_calls": 2,
+          "total_calls": 112541,
+          "self_seconds": 0.066135814,
+          "cumulative_seconds": 0.44171341900000005
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 450,
+          "function": "<genexpr>",
+          "primitive_calls": 34,
+          "total_calls": 5828,
+          "self_seconds": 0.001727646,
+          "cumulative_seconds": 0.44170080700000003
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 452,
+          "function": "<genexpr>",
+          "primitive_calls": 112937,
+          "total_calls": 683362,
+          "self_seconds": 0.128760638,
+          "cumulative_seconds": 0.432224651
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shlex.py",
+          "line": 21,
+          "function": "__init__",
+          "primitive_calls": 262440,
+          "total_calls": 262440,
+          "self_seconds": 0.24473208200000002,
+          "cumulative_seconds": 0.26512629000000004
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/store.py",
+          "line": 15,
+          "function": "digest",
+          "primitive_calls": 95,
+          "total_calls": 95,
+          "self_seconds": 0.00017482900000000002,
+          "cumulative_seconds": 0.25342864200000004
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+          "line": 205,
+          "function": "iterencode",
+          "primitive_calls": 12,
+          "total_calls": 12,
+          "self_seconds": 0.24634824000000002,
+          "cumulative_seconds": 0.24638008800000002
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.id>",
+          "primitive_calls": 2503923,
+          "total_calls": 2503923,
+          "self_seconds": 0.21019657400000002,
+          "cumulative_seconds": 0.21019657400000002
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+          "line": 299,
+          "function": "loads",
+          "primitive_calls": 25,
+          "total_calls": 25,
+          "self_seconds": 0.000124534,
+          "cumulative_seconds": 0.168790715
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+          "line": 333,
+          "function": "decode",
+          "primitive_calls": 25,
+          "total_calls": 25,
+          "self_seconds": 0.00013521100000000002,
+          "cumulative_seconds": 0.167026577
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+          "line": 344,
+          "function": "raw_decode",
+          "primitive_calls": 25,
+          "total_calls": 25,
+          "self_seconds": 0.16672345800000002,
+          "cumulative_seconds": 0.16672345800000002
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'append' of 'list' objects>",
+          "primitive_calls": 1503071,
+          "total_calls": 1503071,
+          "self_seconds": 0.139299117,
+          "cumulative_seconds": 0.139299117
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 1228,
+          "function": "resolve",
+          "primitive_calls": 1571,
+          "total_calls": 1571,
+          "self_seconds": 0.0023132680000000003,
+          "cumulative_seconds": 0.13123637100000002
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+          "line": 231,
+          "function": "_keep_alive",
+          "primitive_calls": 223246,
+          "total_calls": 223246,
+          "self_seconds": 0.077290041,
+          "cumulative_seconds": 0.12281557500000001
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 26,
+          "function": "file_sha256",
+          "primitive_calls": 504,
+          "total_calls": 504,
+          "self_seconds": 0.0014309840000000002,
+          "cumulative_seconds": 0.110092432
+        }
+      ]
+    },
+    {
+      "phase": "post_frame_verify",
+      "wall_seconds_with_cprofile": 0.02711133100092411,
+      "total_calls": 8012,
+      "primitive_calls": 8012,
+      "top_cumulative": [
+        {
+          "file": "/workspace/scratch/b20a889985af/normal_performance/profile_frame.py",
+          "line": 83,
+          "function": "<lambda>",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 3.2798e-05,
+          "cumulative_seconds": 0.027042258000000003
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 497,
+          "function": "verify_retained",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.00026172,
+          "cumulative_seconds": 0.026968099000000002
+        },
+        {
+          "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+          "line": 26,
+          "function": "file_sha256",
+          "primitive_calls": 91,
+          "total_calls": 91,
+          "self_seconds": 0.00019810700000000002,
+          "cumulative_seconds": 0.024474662
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/hashlib.py",
+          "line": 195,
+          "function": "file_digest",
+          "primitive_calls": 91,
+          "total_calls": 91,
+          "self_seconds": 0.000539988,
+          "cumulative_seconds": 0.022789418000000002
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'update' of '_hashlib.HASH' objects>",
+          "primitive_calls": 195,
+          "total_calls": 195,
+          "self_seconds": 0.019645942,
+          "cumulative_seconds": 0.019645942
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'readinto' of '_io.BufferedReader' objects>",
+          "primitive_calls": 286,
+          "total_calls": 286,
+          "self_seconds": 0.0024584850000000003,
+          "cumulative_seconds": 0.0024584850000000003
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 447,
+          "function": "__fspath__",
+          "primitive_calls": 274,
+          "total_calls": 274,
+          "self_seconds": 9.7781e-05,
+          "cumulative_seconds": 0.001734698
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 437,
+          "function": "__str__",
+          "primitive_calls": 274,
+          "total_calls": 274,
+          "self_seconds": 0.00026604600000000003,
+          "cumulative_seconds": 0.001636917
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 835,
+          "function": "stat",
+          "primitive_calls": 182,
+          "total_calls": 182,
+          "self_seconds": 4.397e-05,
+          "cumulative_seconds": 0.00149532
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method posix.stat>",
+          "primitive_calls": 182,
+          "total_calls": 182,
+          "self_seconds": 0.0005013600000000001,
+          "cumulative_seconds": 0.0014513500000000001
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 886,
+          "function": "is_file",
+          "primitive_calls": 91,
+          "total_calls": 91,
+          "self_seconds": 6.1948e-05,
+          "cumulative_seconds": 0.001382381
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 1005,
+          "function": "open",
+          "primitive_calls": 92,
+          "total_calls": 92,
+          "self_seconds": 3.3366000000000005e-05,
+          "cumulative_seconds": 0.0012547860000000001
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 551,
+          "function": "drive",
+          "primitive_calls": 183,
+          "total_calls": 183,
+          "self_seconds": 0.00012733200000000002,
+          "cumulative_seconds": 0.001239597
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method _io.open>",
+          "primitive_calls": 92,
+          "total_calls": 92,
+          "self_seconds": 0.000433638,
+          "cumulative_seconds": 0.00122133
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 407,
+          "function": "_load_parts",
+          "primitive_calls": 183,
+          "total_calls": 183,
+          "self_seconds": 0.000126732,
+          "cumulative_seconds": 0.001112265
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 387,
+          "function": "_parse_path",
+          "primitive_calls": 183,
+          "total_calls": 183,
+          "self_seconds": 0.000428862,
+          "cumulative_seconds": 0.0009447450000000001
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 1157,
+          "function": "__init__",
+          "primitive_calls": 184,
+          "total_calls": 184,
+          "self_seconds": 0.000113005,
+          "cumulative_seconds": 0.00033969100000000004
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method sys.intern>",
+          "primitive_calls": 1461,
+          "total_calls": 1461,
+          "self_seconds": 0.00031712600000000004,
+          "cumulative_seconds": 0.00031712600000000004
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+          "line": 299,
+          "function": "loads",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 2.7550000000000003e-06,
+          "cumulative_seconds": 0.000238974
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+          "line": 333,
+          "function": "decode",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 7.481000000000001e-06,
+          "cumulative_seconds": 0.000235879
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 358,
+          "function": "__init__",
+          "primitive_calls": 184,
+          "total_calls": 184,
+          "self_seconds": 0.000156178,
+          "cumulative_seconds": 0.000226686
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+          "line": 344,
+          "function": "raw_decode",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 0.00022522400000000002,
+          "cumulative_seconds": 0.00022522400000000002
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 1022,
+          "function": "read_text",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 9.733e-06,
+          "cumulative_seconds": 0.000179025
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method '__exit__' of '_io._IOBase' objects>",
+          "primitive_calls": 92,
+          "total_calls": 92,
+          "self_seconds": 0.00013995000000000001,
+          "cumulative_seconds": 0.00013995000000000001
+        },
+        {
+          "file": "<frozen posixpath>",
+          "line": 138,
+          "function": "splitroot",
+          "primitive_calls": 183,
+          "total_calls": 183,
+          "self_seconds": 0.000101667,
+          "cumulative_seconds": 0.000137253
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 429,
+          "function": "_format_parsed_parts",
+          "primitive_calls": 183,
+          "total_calls": 183,
+          "self_seconds": 6.0796000000000005e-05,
+          "cumulative_seconds": 9.9202e-05
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 1164,
+          "function": "__new__",
+          "primitive_calls": 184,
+          "total_calls": 184,
+          "self_seconds": 6.287e-05,
+          "cumulative_seconds": 9.0864e-05
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/hashlib.py",
+          "line": 152,
+          "function": "__hash_new",
+          "primitive_calls": 91,
+          "total_calls": 91,
+          "self_seconds": 5.3016e-05,
+          "cumulative_seconds": 8.3115e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'split' of 'str' objects>",
+          "primitive_calls": 183,
+          "total_calls": 183,
+          "self_seconds": 6.1504e-05,
+          "cumulative_seconds": 6.1504e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.isinstance>",
+          "primitive_calls": 553,
+          "total_calls": 553,
+          "self_seconds": 5.8874000000000006e-05,
+          "cumulative_seconds": 5.8874000000000006e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'hexdigest' of '_hashlib.HASH' objects>",
+          "primitive_calls": 91,
+          "total_calls": 91,
+          "self_seconds": 5.0892e-05,
+          "cumulative_seconds": 5.0892e-05
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 719,
+          "function": "__truediv__",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 1.732e-06,
+          "cumulative_seconds": 4.1361e-05
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 711,
+          "function": "joinpath",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 2.944e-06,
+          "cumulative_seconds": 3.9629e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'join' of 'str' objects>",
+          "primitive_calls": 183,
+          "total_calls": 183,
+          "self_seconds": 3.8406000000000005e-05,
+          "cumulative_seconds": 3.8406000000000005e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.hasattr>",
+          "primitive_calls": 273,
+          "total_calls": 273,
+          "self_seconds": 3.7435e-05,
+          "cumulative_seconds": 3.7435e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'read' of '_io.TextIOWrapper' objects>",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 2.6920000000000003e-05,
+          "cumulative_seconds": 3.7205e-05
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 380,
+          "function": "with_segments",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 6.200000000000001e-06,
+          "cumulative_seconds": 3.6685000000000005e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.len>",
+          "primitive_calls": 367,
+          "total_calls": 367,
+          "self_seconds": 3.3016000000000004e-05,
+          "cumulative_seconds": 3.3016000000000004e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method _hashlib.new>",
+          "primitive_calls": 91,
+          "total_calls": 91,
+          "self_seconds": 3.0099e-05,
+          "cumulative_seconds": 3.0099e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method __new__ of type object at 0x144d380>",
+          "primitive_calls": 184,
+          "total_calls": 184,
+          "self_seconds": 2.7994000000000003e-05,
+          "cumulative_seconds": 2.7994000000000003e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method posix.fspath>",
+          "primitive_calls": 276,
+          "total_calls": 276,
+          "self_seconds": 2.6558000000000002e-05,
+          "cumulative_seconds": 2.6558000000000002e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+          "primitive_calls": 1,
+          "total_calls": 1,
+          "self_seconds": 2.5568000000000003e-05,
+          "cumulative_seconds": 2.5568000000000003e-05
+        },
+        {
+          "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+          "line": 560,
+          "function": "root",
+          "primitive_calls": 183,
+          "total_calls": 183,
+          "self_seconds": 1.7052000000000002e-05,
+          "cumulative_seconds": 1.7052000000000002e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'extend' of 'list' objects>",
+          "primitive_calls": 93,
+          "total_calls": 93,
+          "self_seconds": 1.6962e-05,
+          "cumulative_seconds": 1.6962e-05
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'get' of 'dict' objects>",
+          "primitive_calls": 91,
+          "total_calls": 91,
+          "self_seconds": 1.575e-05,
+          "cumulative_seconds": 1.575e-05
+        }
+      ]
+    }
+  ],
+  "path_read_bytes_scope": "Only pathlib.Path.read_bytes calls are counted here; streaming file_digest, numpy ZIP and other file reads are separately visible in cProfile.",
+  "path_read_bytes_total_calls": 2576,
+  "path_read_bytes_total_bytes": 894193354,
+  "native_render_run": false
+}

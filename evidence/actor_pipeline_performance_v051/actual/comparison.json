@@ -1,0 +1,128 @@
+{
+  "schema": "imaginery.actual-character-combined-speed-qualification.v1",
+  "passed": true,
+  "trial_order": [
+    "01-original",
+    "02-fast",
+    "03-fast",
+    "04-original"
+  ],
+  "checks": {
+    "geometry": true,
+    "materials": true,
+    "textures": true,
+    "png": true,
+    "exr": true,
+    "original_basis_stable": true,
+    "fast_basis_stable": true,
+    "distinct_implementation_bases": true,
+    "source_identity_preserved": true
+  },
+  "timing": {
+    "source_capture": {
+      "original_seconds": [
+        8.176136757998393,
+        6.713980509000976
+      ],
+      "fast_seconds": [
+        3.220018322001124,
+        3.3514515299975756
+      ],
+      "original_mean_seconds": 7.445058633499684,
+      "fast_mean_seconds": 3.28573492599935,
+      "saved_mean_seconds": 4.159323707500334,
+      "speed_ratio": 2.2658731763747753,
+      "reduction_percent": 55.86690330127285
+    },
+    "prepare_snapshot": {
+      "original_seconds": [
+        27.55906872199921,
+        26.827022143999784
+      ],
+      "fast_seconds": [
+        17.91982220600039,
+        18.845650700000988
+      ],
+      "original_mean_seconds": 27.193045432999497,
+      "fast_mean_seconds": 18.38273645300069,
+      "saved_mean_seconds": 8.810308979998808,
+      "speed_ratio": 1.4792708094643148,
+      "reduction_percent": 32.39912573126973
+    },
+    "compiled_capture": {
+      "original_seconds": [
+        7.638417434998701,
+        7.673703320000641
+      ],
+      "fast_seconds": [
+        4.0951659090023895,
+        4.093784249998862
+      ],
+      "original_mean_seconds": 7.656060377499671,
+      "fast_mean_seconds": 4.094475079500626,
+      "saved_mean_seconds": 3.561585297999045,
+      "speed_ratio": 1.8698515020473458,
+      "reduction_percent": 46.51981727398803
+    },
+    "native_render": {
+      "original_seconds": [
+        6.584031394999329,
+        6.34350231499775
+      ],
+      "fast_seconds": [
+        6.9804629030004435,
+        6.51610425599938
+      ],
+      "original_mean_seconds": 6.463766854998539,
+      "fast_mean_seconds": 6.748283579499912,
+      "saved_mean_seconds": -0.28451672450137266,
+      "speed_ratio": 0.9578386531701655,
+      "reduction_percent": -4.401717000070185
+    },
+    "post_frame_verify": {
+      "original_seconds": [
+        0.06010460600009537,
+        0.0676189539990446
+      ],
+      "fast_seconds": [
+        0.058377106997795636,
+        0.05510482200043043
+      ],
+      "original_mean_seconds": 0.06386177999956999,
+      "fast_mean_seconds": 0.056740964499113034,
+      "saved_mean_seconds": 0.007120815500456956,
+      "speed_ratio": 1.1254969062178748,
+      "reduction_percent": 11.150355502939167
+    },
+    "total": {
+      "original_seconds": [
+        50.01775891599573,
+        47.625827241998195
+      ],
+      "fast_seconds": [
+        32.27384644700214,
+        32.862095557997236
+      ],
+      "original_mean_seconds": 48.82179307899696,
+      "fast_mean_seconds": 32.56797100249969,
+      "saved_mean_seconds": 16.253822076497272,
+      "speed_ratio": 1.4990738316258554,
+      "reduction_percent": 33.2921448628433
+    }
+  },
+  "original_implementation_sha256": "faf14ff214216f6256beb40745c539924d7127c2a6e028644bc7297116617483",
+  "fast_implementation_sha256": "5c882d14cbc204ea1fe8e6954cec03fe38e72d821be9259e70c5de59b000744a",
+  "source_project_sha256": "fdc21965ed00627b7c4ea88b002a827caeb7b819ba584317fab9d7898678f88e",
+  "source_input_identity": "6f94eb34abbe6a42912609ba41f21fac630a370431ba7cc7a712dfeaa7c65fc4",
+  "normal_correction_binding_identity": "494dbe5e6c4e383116dbb8a2c77dfa50d67cdbc9966c39e43d25489a9c096324",
+  "normal_correction_payload_sha256": "e762e722a06a7d2fbae3ee9a9547eff86fe62a2818c9afca715546afb607df95",
+  "geometry_count": 17,
+  "material_count": 11,
+  "material_texture_references": 11,
+  "png_sha256": "de038092922ba474aeed185af0fe40be748daf3fc6a83414ec240bc8d9267be1",
+  "exr_sha256": "66f71cd61809014f7fb4ff850ac0ee7e1e0af9edfd9a9b804c648710aa713bad",
+  "scope": "Two fresh processes per implementation in alternating AB/BA order; ordinary capture, prepare, compiled capture, native renderer and retained verification. Queue/service/UI overhead is excluded.",
+  "comparison": "Exact prepared PLY and decoded array bytes, all shader properties and texture bytes, PNG and raw EXR. Relocated paths and derived material names are normalized by their verified source/domain identities; retained provenance JSON and helper/cache identities may differ by design.",
+  "concurrent_work": "Parent reported frozen numeric survey session71204 active, mostly single-thread actor evaluation, and a brief read-only retention size estimate at trial start. No attempt was made to stop those independent tasks.",
+  "timing_limit": "Four observations on this host; OS caches are not flushed. This bounded frame does not establish whole-video throughput."
+}

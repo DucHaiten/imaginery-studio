@@ -55,8 +55,7 @@ def _input_identity(actor):
     return digest(_semantic({key: actor.get(key) for key in keys}))
 
 
-def _admit(actor, root):
-    from .face_body_composition import _read as read_face
+def _admit_profile(actor):
     from .gpu_actor_adapter import deformation_options
     binding = actor.get('facial_composition')
     if not isinstance(binding, dict) or binding.get('normal_policy') != 'target_linear':
@@ -71,6 +70,11 @@ def _admit(actor, root):
     motion = actor.get('motions', {}).get(binding.get('body_motion_id'))
     if motion and motion.get('loop'):
         raise ValueError('Normal correction v1 does not support looping body motion')
+
+
+def _admit(actor, root):
+    from .face_body_composition import _read as read_face
+    _admit_profile(actor)
     # This validates the actual face NPZ and any retained oral/ocular control
     # dependencies, in addition to matching the current source normal basis.
     return read_face(actor, root)
@@ -329,13 +333,19 @@ def bake(actor, snapshot, root, args):
     return binding, report
 
 
-def read(actor, root):
+def _read_checked(actor, root, admitted_face=None):
     binding = actor.get('normal_correction')
     if not isinstance(binding, dict) or binding.get('schema') != SCHEMA or binding.get('method') != METHOD:
         raise ValueError('Actor has no supported normal correction binding')
     if binding.get('identity') != _binding_identity(binding):
         raise ValueError('Normal correction binding identity changed')
-    _admit(actor, root)
+    if admitted_face is None:
+        _admit(actor, root)
+    else:
+        from .face_body_composition import _consume_face_admission
+        _admit_profile(actor)
+        face_binding, face_arrays, admission = admitted_face
+        _consume_face_admission(admission, actor, face_binding, face_arrays, root)
     if binding.get('source_input_identity') != _input_identity(actor):
         raise ValueError('Normal correction source inputs changed; explicitly bake a new correction')
     names, owned = _ownership(actor, binding.get('part_ids'))
@@ -365,9 +375,24 @@ def read(actor, root):
     return binding, arrays
 
 
+def read(actor, root):
+    """Standalone reading always performs full facial and regional admission."""
+    return _read_checked(actor, root)
+
+
 def apply(actor, rest, snapshot, root):
     """Change only composed pre-skin normals; original source arrays stay intact."""
     binding, arrays = read(actor, root)
+    return _apply_arrays(rest, snapshot, binding, arrays)
+
+
+def _apply_admitted(actor, rest, snapshot, root, face_binding, face_arrays, admission):
+    """Reuse only the validated face read from this same compose invocation."""
+    binding, arrays = _read_checked(actor, root, (face_binding, face_arrays, admission))
+    return _apply_arrays(rest, snapshot, binding, arrays)
+
+
+def _apply_arrays(rest, snapshot, binding, arrays):
     seconds = snapshot.get('timeline', {}).get('time', 0.)
     if isinstance(seconds, bool) or not isinstance(seconds, (int, float)) or not math.isfinite(seconds) or seconds < 0:
         raise ValueError('Normal correction requires a finite nonnegative scene time')

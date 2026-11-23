@@ -17,6 +17,53 @@ NORMAL_POLICIES = {'geometry', 'target_linear'}
 # including its interval interiors, and is independent of a specimen.
 MIN_TARGET_NORMAL_LENGTH = .000001
 NORMAL_SCHEMA = 'imaginery.face-target-normals.v1'
+_FACE_ADMISSION_KEY = object()
+
+
+def _admission_arrays(value):
+    """Fingerprint validated in-memory arrays without rerunning producers."""
+    if isinstance(value, np.ndarray):
+        return {'array_sha256': hashlib.sha256(np.ascontiguousarray(value).tobytes()).hexdigest(),
+                'dtype': value.dtype.str, 'shape': list(value.shape), 'object': id(value)}
+    if isinstance(value, dict):
+        return {'object': id(value), 'values': {key: _admission_arrays(item) for key, item in value.items()}}
+    if isinstance(value, (list, tuple)):
+        return [_admission_arrays(item) for item in value]
+    return value
+
+
+class _FaceReadAdmission:
+    """One synchronous compose call may reuse its exact completed face read."""
+    __slots__ = ('actor', 'binding', 'arrays', 'root', 'actor_identity', 'array_identity', 'used')
+
+    def __init__(self, key, actor, binding, arrays, root):
+        if key is not _FACE_ADMISSION_KEY:
+            raise ValueError('Facial admission can only be issued by the validated face reader')
+        self.actor, self.binding, self.arrays = actor, binding, arrays
+        self.root = Path(root).resolve()
+        self.actor_identity = digest(actor)
+        self.array_identity = digest(_admission_arrays(arrays))
+        self.used = False
+
+
+def _consume_face_admission(admission, actor, binding, arrays, root):
+    """Reject reused, foreign or changed data; this is not a cross-call cache."""
+    if type(admission) is not _FaceReadAdmission or admission.used:
+        raise ValueError('Facial admission is absent, invalid or already consumed')
+    admission.used = True
+    if (admission.actor is not actor or admission.binding is not binding
+            or admission.arrays is not arrays or actor.get('facial_composition') is not binding
+            or admission.root != Path(root).resolve()
+            or admission.actor_identity != digest(actor)
+            or admission.array_identity != digest(_admission_arrays(arrays))):
+        raise ValueError('Facial admission differs from the current actor, composition or validated arrays')
+    # The original face read verified this dependency before exposing arrays.
+    # Check its exact bytes again, without reconstructing regional ownership or
+    # normal bases, before reusing that one synchronous admission.
+    from .reference import _resolve, _sha
+    dependency = binding['deformation']
+    if _sha(_resolve(dependency['path'], root)) != dependency['sha256']:
+        raise ValueError('Facial admission deformation bytes changed')
 
 
 def normal_policy(value=None):
@@ -95,7 +142,7 @@ def target_normal_basis(actor, arrays):
             'minimum_blend_length': minimum}
 
 
-def _read(actor, root):
+def _read(actor, root, *, _capture_admission=False):
     from .reference import _resolve, _sha
     from .actors import mesh_identity
     binding = actor['facial_composition']; rest = actor['rest_mesh']
@@ -166,6 +213,8 @@ def _read(actor, root):
         if binding.get('normal_basis') != normals['identity']:
             raise ValueError('Facial target normal basis is absent, stale or altered')
         arrays['target_normals'] = normals
+    if _capture_admission:
+        return binding, arrays, _FaceReadAdmission(_FACE_ADMISSION_KEY, actor, binding, arrays, root)
     return binding, arrays
 
 
@@ -184,7 +233,11 @@ def compose_actor_rest(actor, snapshot, project_dir):
         raise ValueError('Composed facial target requires exactly one native actor owner')
     from .actors import sample_motion
     from .geometry_v050 import _normals
-    binding, arrays = _read(actor, project_dir)
+    admission = None
+    if actor.get('normal_correction'):
+        binding, arrays, admission = _read(actor, project_dir, _capture_admission=True)
+    else:
+        binding, arrays = _read(actor, project_dir)
     record = snapshot.get('face_performances', {}).get(binding['performance_id'])
     if record is None or record.get('owner') != 'native_actor' or any(record.get(k) != v for k, v in binding.items()):
         raise ValueError('Facial composition lost its source performance record')
@@ -233,8 +286,8 @@ def compose_actor_rest(actor, snapshot, project_dir):
                                                              receipt.get('body_sample'))
         receipt['ocular_control'] = {**copy.deepcopy(binding['ocular_control']), 'angles_deg': angles}
     if actor.get('normal_correction'):
-        from .actor_normal_correction import apply as apply_normal_correction
-        rest, correction = apply_normal_correction(actor, rest, snapshot, project_dir)
+        from .actor_normal_correction import _apply_admitted
+        rest, correction = _apply_admitted(actor, rest, snapshot, project_dir, binding, arrays, admission)
         receipt['normal_correction'] = correction
         receipt['normal_semantics'] = 'retained facial normal targets plus owned correction, then skin and normalization'
     return rest, receipt

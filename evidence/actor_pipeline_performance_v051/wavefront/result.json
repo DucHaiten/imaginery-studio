@@ -1,0 +1,52 @@
+{
+  "schema": "imaginery.wavefront-tokenizer-fast-capture-measurement.v1",
+  "scope": "One unprofiled original capture followed by one unprofiled fast-tokenizer capture, both fresh at the same scratch path. Only the selected tokenizer is replaced in memory in the second run; original application files are read-only. Timing includes ordinary complete capture checks.",
+  "passed": true,
+  "checks": {
+    "rewritten_source_exact": true,
+    "basis_exact": true,
+    "all_retained_bytes_and_file_names_exact": true,
+    "source_project_json_unchanged": true,
+    "original_provenance_unchanged": true,
+    "fast_provenance_unchanged_during_benchmark": true,
+    "original_application_unchanged": true,
+    "all_actual_wavefront_line_tokens_exact": true
+  },
+  "original_application_sha256": "faf14ff214216f6256beb40745c539924d7127c2a6e028644bc7297116617483",
+  "source_project_json_sha256": "71552118ba4898451caa0a3dc7025f918c9f0fdce1dd334cdf1013e5d97d2893",
+  "original_provenance_sha256": "de5220d525e1123612fe5e7147ccaf52b5314f413965b90465749a0049a88275",
+  "fast_provenance_sha256": "73048a325bd93de767b6ab63a3bff5d5d9da77a017ddfe30c71bb6f8b786e347",
+  "original_wall_seconds": 5.584530646,
+  "fast_wall_seconds": 2.677772165,
+  "observed_capture_time_ratio": 2.0855137412334708,
+  "saved_wall_seconds": 2.9067584810000002,
+  "actual_obj_mtl_files": 4,
+  "actual_obj_mtl_lines": 131220,
+  "plain_ascii_lines": 131156,
+  "fallback_lines": 64,
+  "wavefront_files": [
+    {
+      "path": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/project/input/files/354b9aa8111d00de2997/makehuman_base.obj",
+      "lines": 59167,
+      "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+    },
+    {
+      "path": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/project/input/files/4bd8e0e96f80e4f1614a/teeth_base.obj",
+      "lines": 12156,
+      "sha256": "f55198069e55d360c4b4cc7ecb1cc292b2c7665753ab8b65eabf46a8783f2875"
+    },
+    {
+      "path": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/project/input/files/8752f6d55581f353a0bf/tongue01.obj",
+      "lines": 730,
+      "sha256": "12f4a6a9f85abae2ce3b4aa42d8119e1f679a437e0e89cb928ec68b29a7a1587"
+    },
+    {
+      "path": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/project/input/files/8b8062d5d3323d1303da/makehuman_base.obj",
+      "lines": 59167,
+      "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+    }
+  ],
+  "retained_file_count": 72,
+  "retained_bytes": 28256484,
+  "timing_limit": "Single same-process comparison in original-then-fast order; operating-system caches may be warmer on the second run. This measures source capture only, not complete render throughput."
+}

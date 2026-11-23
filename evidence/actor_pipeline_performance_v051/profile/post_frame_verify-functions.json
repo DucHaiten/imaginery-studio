@@ -1,0 +1,1485 @@
+[
+  {
+    "file": "/workspace/scratch/b20a889985af/normal_performance/profile_frame.py",
+    "line": 83,
+    "function": "<lambda>",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 3.2798e-05,
+    "cumulative_seconds": 0.027042258000000003,
+    "callers": []
+  },
+  {
+    "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+    "line": 497,
+    "function": "verify_retained",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 0.00026172,
+    "cumulative_seconds": 0.026968099000000002,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/normal_performance/profile_frame.py",
+        "line": 83,
+        "function": "<lambda>",
+        "values": [
+          1,
+          1,
+          0.00026172,
+          0.026968099000000002
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+    "line": 26,
+    "function": "file_sha256",
+    "primitive_calls": 91,
+    "total_calls": 91,
+    "self_seconds": 0.00019810700000000002,
+    "cumulative_seconds": 0.024474662,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 497,
+        "function": "verify_retained",
+        "values": [
+          91,
+          91,
+          0.00019810700000000002,
+          0.024474662
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/hashlib.py",
+    "line": 195,
+    "function": "file_digest",
+    "primitive_calls": 91,
+    "total_calls": 91,
+    "self_seconds": 0.000539988,
+    "cumulative_seconds": 0.022789418000000002,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 26,
+        "function": "file_sha256",
+        "values": [
+          91,
+          91,
+          0.000539988,
+          0.022789418000000002
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'update' of '_hashlib.HASH' objects>",
+    "primitive_calls": 195,
+    "total_calls": 195,
+    "self_seconds": 0.019645942,
+    "cumulative_seconds": 0.019645942,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/hashlib.py",
+        "line": 195,
+        "function": "file_digest",
+        "values": [
+          195,
+          195,
+          0.019645942,
+          0.019645942
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'readinto' of '_io.BufferedReader' objects>",
+    "primitive_calls": 286,
+    "total_calls": 286,
+    "self_seconds": 0.0024584850000000003,
+    "cumulative_seconds": 0.0024584850000000003,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/hashlib.py",
+        "line": 195,
+        "function": "file_digest",
+        "values": [
+          286,
+          286,
+          0.0024584850000000003,
+          0.0024584850000000003
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 447,
+    "function": "__fspath__",
+    "primitive_calls": 274,
+    "total_calls": 274,
+    "self_seconds": 9.7781e-05,
+    "cumulative_seconds": 0.001734698,
+    "callers": [
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method posix.stat>",
+        "values": [
+          182,
+          182,
+          6.7876e-05,
+          0.0009499900000000001
+        ]
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method _io.open>",
+        "values": [
+          92,
+          92,
+          2.9905000000000003e-05,
+          0.0007847080000000001
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 437,
+    "function": "__str__",
+    "primitive_calls": 274,
+    "total_calls": 274,
+    "self_seconds": 0.00026604600000000003,
+    "cumulative_seconds": 0.001636917,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 447,
+        "function": "__fspath__",
+        "values": [
+          274,
+          274,
+          0.00026604600000000003,
+          0.001636917
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 835,
+    "function": "stat",
+    "primitive_calls": 182,
+    "total_calls": 182,
+    "self_seconds": 4.397e-05,
+    "cumulative_seconds": 0.00149532,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 497,
+        "function": "verify_retained",
+        "values": [
+          91,
+          91,
+          2.0836000000000002e-05,
+          0.00018879200000000002
+        ]
+      },
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 886,
+        "function": "is_file",
+        "values": [
+          91,
+          91,
+          2.3134000000000002e-05,
+          0.0013065280000000002
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method posix.stat>",
+    "primitive_calls": 182,
+    "total_calls": 182,
+    "self_seconds": 0.0005013600000000001,
+    "cumulative_seconds": 0.0014513500000000001,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 835,
+        "function": "stat",
+        "values": [
+          182,
+          182,
+          0.0005013600000000001,
+          0.0014513500000000001
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 886,
+    "function": "is_file",
+    "primitive_calls": 91,
+    "total_calls": 91,
+    "self_seconds": 6.1948e-05,
+    "cumulative_seconds": 0.001382381,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 497,
+        "function": "verify_retained",
+        "values": [
+          91,
+          91,
+          6.1948e-05,
+          0.001382381
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 1005,
+    "function": "open",
+    "primitive_calls": 92,
+    "total_calls": 92,
+    "self_seconds": 3.3366000000000005e-05,
+    "cumulative_seconds": 0.0012547860000000001,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 26,
+        "function": "file_sha256",
+        "values": [
+          91,
+          91,
+          3.1352e-05,
+          0.0011304910000000002
+        ]
+      },
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 1022,
+        "function": "read_text",
+        "values": [
+          1,
+          1,
+          2.014e-06,
+          0.00012429500000000002
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 551,
+    "function": "drive",
+    "primitive_calls": 183,
+    "total_calls": 183,
+    "self_seconds": 0.00012733200000000002,
+    "cumulative_seconds": 0.001239597,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 437,
+        "function": "__str__",
+        "values": [
+          183,
+          183,
+          0.00012733200000000002,
+          0.001239597
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method _io.open>",
+    "primitive_calls": 92,
+    "total_calls": 92,
+    "self_seconds": 0.000433638,
+    "cumulative_seconds": 0.00122133,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 1005,
+        "function": "open",
+        "values": [
+          92,
+          92,
+          0.000433638,
+          0.00122133
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 407,
+    "function": "_load_parts",
+    "primitive_calls": 183,
+    "total_calls": 183,
+    "self_seconds": 0.000126732,
+    "cumulative_seconds": 0.001112265,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 551,
+        "function": "drive",
+        "values": [
+          183,
+          183,
+          0.000126732,
+          0.001112265
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 387,
+    "function": "_parse_path",
+    "primitive_calls": 183,
+    "total_calls": 183,
+    "self_seconds": 0.000428862,
+    "cumulative_seconds": 0.0009447450000000001,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 407,
+        "function": "_load_parts",
+        "values": [
+          183,
+          183,
+          0.000428862,
+          0.0009447450000000001
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 1157,
+    "function": "__init__",
+    "primitive_calls": 184,
+    "total_calls": 184,
+    "self_seconds": 0.000113005,
+    "cumulative_seconds": 0.00033969100000000004,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 497,
+        "function": "verify_retained",
+        "values": [
+          92,
+          92,
+          6.7416e-05,
+          0.00018281000000000002
+        ]
+      },
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 380,
+        "function": "with_segments",
+        "values": [
+          1,
+          1,
+          4.296e-06,
+          2.0430000000000003e-05
+        ]
+      },
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 26,
+        "function": "file_sha256",
+        "values": [
+          91,
+          91,
+          4.1293e-05,
+          0.000136451
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method sys.intern>",
+    "primitive_calls": 1461,
+    "total_calls": 1461,
+    "self_seconds": 0.00031712600000000004,
+    "cumulative_seconds": 0.00031712600000000004,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 387,
+        "function": "_parse_path",
+        "values": [
+          1461,
+          1461,
+          0.00031712600000000004,
+          0.00031712600000000004
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+    "line": 299,
+    "function": "loads",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 2.7550000000000003e-06,
+    "cumulative_seconds": 0.000238974,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 497,
+        "function": "verify_retained",
+        "values": [
+          1,
+          1,
+          2.7550000000000003e-06,
+          0.000238974
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+    "line": 333,
+    "function": "decode",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 7.481000000000001e-06,
+    "cumulative_seconds": 0.000235879,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+        "line": 299,
+        "function": "loads",
+        "values": [
+          1,
+          1,
+          7.481000000000001e-06,
+          0.000235879
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 358,
+    "function": "__init__",
+    "primitive_calls": 184,
+    "total_calls": 184,
+    "self_seconds": 0.000156178,
+    "cumulative_seconds": 0.000226686,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 1157,
+        "function": "__init__",
+        "values": [
+          184,
+          184,
+          0.000156178,
+          0.000226686
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+    "line": 344,
+    "function": "raw_decode",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 0.00022522400000000002,
+    "cumulative_seconds": 0.00022522400000000002,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+        "line": 333,
+        "function": "decode",
+        "values": [
+          1,
+          1,
+          0.00022522400000000002,
+          0.00022522400000000002
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 1022,
+    "function": "read_text",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 9.733e-06,
+    "cumulative_seconds": 0.000179025,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 497,
+        "function": "verify_retained",
+        "values": [
+          1,
+          1,
+          9.733e-06,
+          0.000179025
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method '__exit__' of '_io._IOBase' objects>",
+    "primitive_calls": 92,
+    "total_calls": 92,
+    "self_seconds": 0.00013995000000000001,
+    "cumulative_seconds": 0.00013995000000000001,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 26,
+        "function": "file_sha256",
+        "values": [
+          91,
+          91,
+          0.00013247900000000002,
+          0.00013247900000000002
+        ]
+      },
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 1022,
+        "function": "read_text",
+        "values": [
+          1,
+          1,
+          7.471e-06,
+          7.471e-06
+        ]
+      }
+    ]
+  },
+  {
+    "file": "<frozen posixpath>",
+    "line": 138,
+    "function": "splitroot",
+    "primitive_calls": 183,
+    "total_calls": 183,
+    "self_seconds": 0.000101667,
+    "cumulative_seconds": 0.000137253,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 387,
+        "function": "_parse_path",
+        "values": [
+          183,
+          183,
+          0.000101667,
+          0.000137253
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 429,
+    "function": "_format_parsed_parts",
+    "primitive_calls": 183,
+    "total_calls": 183,
+    "self_seconds": 6.0796000000000005e-05,
+    "cumulative_seconds": 9.9202e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 437,
+        "function": "__str__",
+        "values": [
+          183,
+          183,
+          6.0796000000000005e-05,
+          9.9202e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 1164,
+    "function": "__new__",
+    "primitive_calls": 184,
+    "total_calls": 184,
+    "self_seconds": 6.287e-05,
+    "cumulative_seconds": 9.0864e-05,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 497,
+        "function": "verify_retained",
+        "values": [
+          92,
+          92,
+          2.9060000000000003e-05,
+          4.3985e-05
+        ]
+      },
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 380,
+        "function": "with_segments",
+        "values": [
+          1,
+          1,
+          9.094000000000001e-06,
+          1.0055000000000001e-05
+        ]
+      },
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 26,
+        "function": "file_sha256",
+        "values": [
+          91,
+          91,
+          2.4716000000000002e-05,
+          3.6824000000000005e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/hashlib.py",
+    "line": 152,
+    "function": "__hash_new",
+    "primitive_calls": 91,
+    "total_calls": 91,
+    "self_seconds": 5.3016e-05,
+    "cumulative_seconds": 8.3115e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/hashlib.py",
+        "line": 195,
+        "function": "file_digest",
+        "values": [
+          91,
+          91,
+          5.3016e-05,
+          8.3115e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'split' of 'str' objects>",
+    "primitive_calls": 183,
+    "total_calls": 183,
+    "self_seconds": 6.1504e-05,
+    "cumulative_seconds": 6.1504e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 387,
+        "function": "_parse_path",
+        "values": [
+          183,
+          183,
+          6.1504e-05,
+          6.1504e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.isinstance>",
+    "primitive_calls": 553,
+    "total_calls": 553,
+    "self_seconds": 5.8874000000000006e-05,
+    "cumulative_seconds": 5.8874000000000006e-05,
+    "callers": [
+      {
+        "file": "<frozen posixpath>",
+        "line": 41,
+        "function": "_get_sep",
+        "values": [
+          1,
+          1,
+          1.5100000000000002e-07,
+          1.5100000000000002e-07
+        ]
+      },
+      {
+        "file": "<frozen posixpath>",
+        "line": 138,
+        "function": "splitroot",
+        "values": [
+          183,
+          183,
+          1.88e-05,
+          1.88e-05
+        ]
+      },
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 358,
+        "function": "__init__",
+        "values": [
+          277,
+          277,
+          3.0826e-05,
+          3.0826e-05
+        ]
+      },
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/hashlib.py",
+        "line": 195,
+        "function": "file_digest",
+        "values": [
+          91,
+          91,
+          9.017e-06,
+          9.017e-06
+        ]
+      },
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+        "line": 299,
+        "function": "loads",
+        "values": [
+          1,
+          1,
+          8e-08,
+          8e-08
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'hexdigest' of '_hashlib.HASH' objects>",
+    "primitive_calls": 91,
+    "total_calls": 91,
+    "self_seconds": 5.0892e-05,
+    "cumulative_seconds": 5.0892e-05,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 26,
+        "function": "file_sha256",
+        "values": [
+          91,
+          91,
+          5.0892e-05,
+          5.0892e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 719,
+    "function": "__truediv__",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 1.732e-06,
+    "cumulative_seconds": 4.1361e-05,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/normal_performance/profile_frame.py",
+        "line": 83,
+        "function": "<lambda>",
+        "values": [
+          1,
+          1,
+          1.732e-06,
+          4.1361e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 711,
+    "function": "joinpath",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 2.944e-06,
+    "cumulative_seconds": 3.9629e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 719,
+        "function": "__truediv__",
+        "values": [
+          1,
+          1,
+          2.944e-06,
+          3.9629e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'join' of 'str' objects>",
+    "primitive_calls": 183,
+    "total_calls": 183,
+    "self_seconds": 3.8406000000000005e-05,
+    "cumulative_seconds": 3.8406000000000005e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 429,
+        "function": "_format_parsed_parts",
+        "values": [
+          183,
+          183,
+          3.8406000000000005e-05,
+          3.8406000000000005e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.hasattr>",
+    "primitive_calls": 273,
+    "total_calls": 273,
+    "self_seconds": 3.7435e-05,
+    "cumulative_seconds": 3.7435e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/hashlib.py",
+        "line": 195,
+        "function": "file_digest",
+        "values": [
+          273,
+          273,
+          3.7435e-05,
+          3.7435e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'read' of '_io.TextIOWrapper' objects>",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 2.6920000000000003e-05,
+    "cumulative_seconds": 3.7205e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 1022,
+        "function": "read_text",
+        "values": [
+          1,
+          1,
+          2.6920000000000003e-05,
+          3.7205e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 380,
+    "function": "with_segments",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 6.200000000000001e-06,
+    "cumulative_seconds": 3.6685000000000005e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 711,
+        "function": "joinpath",
+        "values": [
+          1,
+          1,
+          6.200000000000001e-06,
+          3.6685000000000005e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.len>",
+    "primitive_calls": 367,
+    "total_calls": 367,
+    "self_seconds": 3.3016000000000004e-05,
+    "cumulative_seconds": 3.3016000000000004e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+        "line": 333,
+        "function": "decode",
+        "values": [
+          1,
+          1,
+          2.3000000000000002e-07,
+          2.3000000000000002e-07
+        ]
+      },
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 407,
+        "function": "_load_parts",
+        "values": [
+          366,
+          366,
+          3.2786e-05,
+          3.2786e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method _hashlib.new>",
+    "primitive_calls": 91,
+    "total_calls": 91,
+    "self_seconds": 3.0099e-05,
+    "cumulative_seconds": 3.0099e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/hashlib.py",
+        "line": 152,
+        "function": "__hash_new",
+        "values": [
+          91,
+          91,
+          3.0099e-05,
+          3.0099e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method __new__ of type object at 0x144d380>",
+    "primitive_calls": 184,
+    "total_calls": 184,
+    "self_seconds": 2.7994000000000003e-05,
+    "cumulative_seconds": 2.7994000000000003e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 1164,
+        "function": "__new__",
+        "values": [
+          184,
+          184,
+          2.7994000000000003e-05,
+          2.7994000000000003e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method posix.fspath>",
+    "primitive_calls": 276,
+    "total_calls": 276,
+    "self_seconds": 2.6558000000000002e-05,
+    "cumulative_seconds": 2.6558000000000002e-05,
+    "callers": [
+      {
+        "file": "<frozen posixpath>",
+        "line": 71,
+        "function": "join",
+        "values": [
+          1,
+          1,
+          9.000000000000001e-08,
+          9.000000000000001e-08
+        ]
+      },
+      {
+        "file": "<frozen posixpath>",
+        "line": 138,
+        "function": "splitroot",
+        "values": [
+          183,
+          183,
+          1.6786e-05,
+          1.6786e-05
+        ]
+      },
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 358,
+        "function": "__init__",
+        "values": [
+          92,
+          92,
+          9.682e-06,
+          9.682e-06
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 2.5568000000000003e-05,
+    "cumulative_seconds": 2.5568000000000003e-05,
+    "callers": []
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 560,
+    "function": "root",
+    "primitive_calls": 183,
+    "total_calls": 183,
+    "self_seconds": 1.7052000000000002e-05,
+    "cumulative_seconds": 1.7052000000000002e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 437,
+        "function": "__str__",
+        "values": [
+          183,
+          183,
+          1.7052000000000002e-05,
+          1.7052000000000002e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'extend' of 'list' objects>",
+    "primitive_calls": 93,
+    "total_calls": 93,
+    "self_seconds": 1.6962e-05,
+    "cumulative_seconds": 1.6962e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 358,
+        "function": "__init__",
+        "values": [
+          93,
+          93,
+          1.6962e-05,
+          1.6962e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'get' of 'dict' objects>",
+    "primitive_calls": 91,
+    "total_calls": 91,
+    "self_seconds": 1.575e-05,
+    "cumulative_seconds": 1.575e-05,
+    "callers": [
+      {
+        "file": "/workspace/scratch/b20a889985af/imaginery-studio/app/imaginery/provenance.py",
+        "line": 497,
+        "function": "verify_retained",
+        "values": [
+          91,
+          91,
+          1.575e-05,
+          1.575e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'readable' of '_io.BufferedReader' objects>",
+    "primitive_calls": 91,
+    "total_calls": 91,
+    "self_seconds": 1.5436000000000003e-05,
+    "cumulative_seconds": 1.5436000000000003e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/hashlib.py",
+        "line": 195,
+        "function": "file_digest",
+        "values": [
+          91,
+          91,
+          1.5436000000000003e-05,
+          1.5436000000000003e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+    "line": 569,
+    "function": "_tail",
+    "primitive_calls": 183,
+    "total_calls": 183,
+    "self_seconds": 1.502e-05,
+    "cumulative_seconds": 1.502e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 437,
+        "function": "__str__",
+        "values": [
+          183,
+          183,
+          1.502e-05,
+          1.502e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method _stat.S_ISREG>",
+    "primitive_calls": 91,
+    "total_calls": 91,
+    "self_seconds": 1.3905000000000002e-05,
+    "cumulative_seconds": 1.3905000000000002e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 886,
+        "function": "is_file",
+        "values": [
+          91,
+          91,
+          1.3905000000000002e-05,
+          1.3905000000000002e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'append' of 'list' objects>",
+    "primitive_calls": 92,
+    "total_calls": 92,
+    "self_seconds": 1.3038000000000001e-05,
+    "cumulative_seconds": 1.3038000000000001e-05,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 358,
+        "function": "__init__",
+        "values": [
+          92,
+          92,
+          1.3038000000000001e-05,
+          1.3038000000000001e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "<frozen codecs>",
+    "line": 319,
+    "function": "decode",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 2.984e-06,
+    "cumulative_seconds": 1.0285e-05,
+    "callers": [
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<method 'read' of '_io.TextIOWrapper' objects>",
+        "values": [
+          1,
+          1,
+          2.984e-06,
+          1.0285e-05
+        ]
+      }
+    ]
+  },
+  {
+    "file": "<frozen posixpath>",
+    "line": 71,
+    "function": "join",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 6.309e-06,
+    "cumulative_seconds": 8.002e-06,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 407,
+        "function": "_load_parts",
+        "values": [
+          1,
+          1,
+          6.309e-06,
+          8.002e-06
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method _codecs.utf_8_decode>",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 7.301e-06,
+    "cumulative_seconds": 7.301e-06,
+    "callers": [
+      {
+        "file": "<frozen codecs>",
+        "line": 319,
+        "function": "decode",
+        "values": [
+          1,
+          1,
+          7.301e-06,
+          7.301e-06
+        ]
+      }
+    ]
+  },
+  {
+    "file": "<frozen codecs>",
+    "line": 309,
+    "function": "__init__",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 2.764e-06,
+    "cumulative_seconds": 2.984e-06,
+    "callers": [
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method _io.open>",
+        "values": [
+          1,
+          1,
+          2.764e-06,
+          2.984e-06
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'match' of 're.Pattern' objects>",
+    "primitive_calls": 2,
+    "total_calls": 2,
+    "self_seconds": 2.543e-06,
+    "cumulative_seconds": 2.543e-06,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+        "line": 333,
+        "function": "decode",
+        "values": [
+          2,
+          2,
+          2.543e-06,
+          2.543e-06
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'startswith' of 'str' objects>",
+    "primitive_calls": 2,
+    "total_calls": 2,
+    "self_seconds": 1.0110000000000001e-06,
+    "cumulative_seconds": 1.0110000000000001e-06,
+    "callers": [
+      {
+        "file": "<frozen posixpath>",
+        "line": 71,
+        "function": "join",
+        "values": [
+          1,
+          1,
+          7.510000000000001e-07,
+          7.510000000000001e-07
+        ]
+      },
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+        "line": 299,
+        "function": "loads",
+        "values": [
+          1,
+          1,
+          2.6e-07,
+          2.6e-07
+        ]
+      }
+    ]
+  },
+  {
+    "file": "<frozen posixpath>",
+    "line": 41,
+    "function": "_get_sep",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 4.1000000000000004e-07,
+    "cumulative_seconds": 5.61e-07,
+    "callers": [
+      {
+        "file": "<frozen posixpath>",
+        "line": 71,
+        "function": "join",
+        "values": [
+          1,
+          1,
+          4.1000000000000004e-07,
+          5.61e-07
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method _io.text_encoding>",
+    "primitive_calls": 2,
+    "total_calls": 2,
+    "self_seconds": 4.11e-07,
+    "cumulative_seconds": 4.11e-07,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 1022,
+        "function": "read_text",
+        "values": [
+          1,
+          1,
+          3.2100000000000003e-07,
+          3.2100000000000003e-07
+        ]
+      },
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+        "line": 1005,
+        "function": "open",
+        "values": [
+          1,
+          1,
+          9.000000000000001e-08,
+          9.000000000000001e-08
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'end' of 're.Match' objects>",
+    "primitive_calls": 2,
+    "total_calls": 2,
+    "self_seconds": 4.01e-07,
+    "cumulative_seconds": 4.01e-07,
+    "callers": [
+      {
+        "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+        "line": 333,
+        "function": "decode",
+        "values": [
+          2,
+          2,
+          4.01e-07,
+          4.01e-07
+        ]
+      }
+    ]
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'endswith' of 'str' objects>",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 2.91e-07,
+    "cumulative_seconds": 2.91e-07,
+    "callers": [
+      {
+        "file": "<frozen posixpath>",
+        "line": 71,
+        "function": "join",
+        "values": [
+          1,
+          1,
+          2.91e-07,
+          2.91e-07
+        ]
+      }
+    ]
+  },
+  {
+    "file": "<frozen codecs>",
+    "line": 260,
+    "function": "__init__",
+    "primitive_calls": 1,
+    "total_calls": 1,
+    "self_seconds": 2.2e-07,
+    "cumulative_seconds": 2.2e-07,
+    "callers": [
+      {
+        "file": "<frozen codecs>",
+        "line": 309,
+        "function": "__init__",
+        "values": [
+          1,
+          1,
+          2.2e-07,
+          2.2e-07
+        ]
+      }
+    ]
+  }
+]

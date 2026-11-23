@@ -1,0 +1,15 @@
+# Actor pipeline performance evidence
+
+This is the published progress.9 evidence scope, following progress.8 commit 77c8fcfc4f344e802df4f32b3966392534937b55. qualification.json retains the original local prepublication observation unchanged. The final release decision is ../../qualification-receipts/actor-pipeline-performance-qualification-decision-v051.json. Complete-product acceptance remains open.
+
+The combined change reuses the completed face admission within one compose invocation and uses a conservative fast tokenization path for ordinary Wavefront lines. Standalone correction reads and applies keep full validation; the independent surface consumer keeps its own face admission. Escaped, quoted, comment-bearing and other non-simple Wavefront lines retain the existing parser.
+
+Four fresh-process trials ran original, fast, fast, original on the same retained portable character. The exact time was 0.5161795918367347 seconds, with the retained oblique camera, 480 by 480 pixels, 24 spp, seed 183 and two CPU threads. The measured capture/prepare/compiled-capture/native-render/final-verification mean was 48.822 to 32.568 seconds, saving 16.254 seconds (33.292%). Preparation alone was 27.193 to 18.383 seconds. Capture phases supplied the remaining gain. Native rendering itself averaged 6.464 to 6.748 seconds.
+
+All 17 prepared PLY files and decoded position, triangle, normal and UV bytes match. All 11 material definitions match after normalizing relocated paths and generated material names, and all 11 material texture references retain identical file bytes. The PNG and raw EXR match every trial and the original corrected progress.8 frame. actual/oblique-closed.png is one of those byte-identical observations.
+
+The concurrent frozen numeric survey and brief retention scan are recorded. Two observations per implementation bound this frame on this host; queue/service/UI overhead and whole-video throughput are outside this measurement. The first trial's observer-only inventory failures occurred after all timed phases and were completed by reading the existing outputs. Those errors remain in actual/observer-failures.json.
+
+selection.json records every readable source-to-destination byte identity. profile/ retains the profiler reports and diagnosis; wavefront/ retains its exact tests, diff and capture comparison; normal-admission/ retains the ribbon replay and focused regression record; actual/ retains all four trial reports and errors. Complete captures, projects, raw EXR and profiler binary data remain in the lossless retained archive. The original progress.8 portable parent is not archived again.
+
+The archive uses the existing public retention wrapper. Local workflow signing keys are omitted with path, size and SHA256 records. Generated archive shards are represented once by 9 MB transport payload containers, with verified exact assembly and full restoration proofs. Historical paths and witness metadata are preserved; archival byte restoration is not a claim of automatic active-session relocation.

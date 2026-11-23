@@ -1,0 +1,118 @@
+{
+  "schema": "imaginery.actor-pipeline-performance-retention-summary.v1",
+  "status": "verified_preparation",
+  "published": false,
+  "product_accepted": false,
+  "target_version": "v0.5.1-progress.9",
+  "previous_progress8_commit": null,
+  "previous_progress8_commit_status": "pending_parent_publication",
+  "selection": {
+    "selected_files": 1196,
+    "selected_logical_bytes": 674745783,
+    "unique_objects_including_tools": 332,
+    "unique_bytes_including_tools": 325467709,
+    "original_sources_unchanged": true,
+    "omissions": [
+      {
+        "bytes": 0,
+        "group": "normal_admission",
+        "kind": "file",
+        "original_path": "/workspace/scratch/b20a889985af/normal-admission-reuse-qualification/project/history/authoring/36e1a885a28b45068c688d710495cf94/session.lock",
+        "path": "project/history/authoring/36e1a885a28b45068c688d710495cf94/session.lock",
+        "reason": "transient process coordination lock; contents are not evidence",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_root": "/workspace/scratch/b20a889985af/normal-admission-reuse-qualification"
+      },
+      {
+        "bytes": 0,
+        "group": "normal_admission",
+        "kind": "file",
+        "original_path": "/workspace/scratch/b20a889985af/normal-admission-reuse-qualification/project/history/authoring/create.lock",
+        "path": "project/history/authoring/create.lock",
+        "reason": "transient process coordination lock; contents are not evidence",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_root": "/workspace/scratch/b20a889985af/normal-admission-reuse-qualification"
+      },
+      {
+        "bytes": 0,
+        "group": "normal_admission",
+        "kind": "file",
+        "original_path": "/workspace/scratch/b20a889985af/normal-admission-reuse-qualification/project/history/transaction.lock",
+        "path": "project/history/transaction.lock",
+        "reason": "transient process coordination lock; contents are not evidence",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_root": "/workspace/scratch/b20a889985af/normal-admission-reuse-qualification"
+      },
+      {
+        "bytes": 0,
+        "group": "normal_admission",
+        "kind": "file",
+        "original_path": "/workspace/scratch/b20a889985af/normal-admission-reuse-qualification/project/history/workflow/receipt-key.lock",
+        "path": "project/history/workflow/receipt-key.lock",
+        "reason": "transient process coordination lock; contents are not evidence",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_root": "/workspace/scratch/b20a889985af/normal-admission-reuse-qualification"
+      },
+      {
+        "bytes": 32,
+        "group": "normal_admission",
+        "kind": "file",
+        "original_path": "/workspace/scratch/b20a889985af/normal-admission-reuse-qualification/project/history/workflow/receipt.key",
+        "path": "project/history/workflow/receipt.key",
+        "reason": "local workflow HMAC signing material; only path, size and SHA256 are public; original key remains untouched outside the public archive",
+        "sha256": "151d138d55d47ae1ae0e15d245ffdf26ee0215a0808fe8795a66c8145dbaccce",
+        "source_root": "/workspace/scratch/b20a889985af/normal-admission-reuse-qualification"
+      }
+    ]
+  },
+  "archive": {
+    "bytes": 62881185,
+    "sha256": "cb96347d3e16d443dde76e233d324a9863e8be83cb62e4769ac88f535051748f",
+    "parts": 63,
+    "retained_files": 1202,
+    "unique_objects": 335,
+    "retained_logical_bytes": 675605593,
+    "raw_exr_paths_restored": 4
+  },
+  "roundtrip": {
+    "passed": true,
+    "checks": {
+      "all_raw_exr_files_restored": true,
+      "every_retained_file_size_and_hash_matches": true,
+      "exact_restored_file_set": true,
+      "manifest_file_count_matches": true,
+      "retention_core_unchanged": true,
+      "retention_helper_unchanged": true,
+      "signing_keys_excluded_from_restore": true,
+      "source_inventory_unchanged": true
+    },
+    "full_proof": "retention/roundtrip-full.json",
+    "full_proof_sha256": "ec5c8b6458d9a6faaf525def3511d046f74ee711a658ba3378977cc474bf3ad0"
+  },
+  "transport": {
+    "container_count": 8,
+    "container_bytes": 62917582,
+    "largest_container_bytes": 9002794,
+    "largest_base64_payload_bytes": 12003728,
+    "transport_manifest_identity": {
+      "bytes": 21993,
+      "sha256": "c6c1e9d065f8f2c51b9c8248775a4abe2cc35a22a7008821b6991439894ec6be"
+    }
+  },
+  "assembly": {
+    "passed": true,
+    "checks": {
+      "all_original_part_sizes_and_sha256_match": true,
+      "every_container_size_and_sha256_matches": true,
+      "every_member_is_declared_safe_and_regular": true,
+      "exact_original_manifest_bytes_restored": true,
+      "exact_original_member_set_restored": true,
+      "ordered_archive_size_and_sha256_match": true,
+      "transport_inputs_unchanged": true
+    },
+    "proof": "retention/transport-assembly-proof.json",
+    "proof_sha256": "01b6c71fb4a7e307903540552ea517e5794062d05354966bfc1f1ca547f2eff4"
+  },
+  "publication_storage": "Publish the unchanged retained-data manifest and complete retained-transport directory once; do not also upload the 63 raw archive shards or restored trees.",
+  "scope": "Exact-byte archival preservation and reconstruction. No source rebake, native render repeat, branch publication or active-session relocation is claimed."
+}

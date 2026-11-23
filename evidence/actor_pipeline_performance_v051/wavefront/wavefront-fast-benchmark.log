@@ -1,0 +1,32 @@
+{"mode": "original", "wall_seconds": 5.584530646, "retained_file_count": 72, "retained_total_bytes": 28256484}
+{"mode": "fast", "wall_seconds": 2.677772165, "retained_file_count": 72, "retained_total_bytes": 28256484}
+{
+  "schema": "imaginery.wavefront-tokenizer-fast-capture-measurement.v1",
+  "scope": "One unprofiled original capture followed by one unprofiled fast-tokenizer capture, both fresh at the same scratch path. Only the selected tokenizer is replaced in memory in the second run; original application files are read-only. Timing includes ordinary complete capture checks.",
+  "passed": true,
+  "checks": {
+    "rewritten_source_exact": true,
+    "basis_exact": true,
+    "all_retained_bytes_and_file_names_exact": true,
+    "source_project_json_unchanged": true,
+    "original_provenance_unchanged": true,
+    "fast_provenance_unchanged_during_benchmark": true,
+    "original_application_unchanged": true,
+    "all_actual_wavefront_line_tokens_exact": true
+  },
+  "original_application_sha256": "faf14ff214216f6256beb40745c539924d7127c2a6e028644bc7297116617483",
+  "source_project_json_sha256": "71552118ba4898451caa0a3dc7025f918c9f0fdce1dd334cdf1013e5d97d2893",
+  "original_provenance_sha256": "de5220d525e1123612fe5e7147ccaf52b5314f413965b90465749a0049a88275",
+  "fast_provenance_sha256": "73048a325bd93de767b6ab63a3bff5d5d9da77a017ddfe30c71bb6f8b786e347",
+  "original_wall_seconds": 5.584530646,
+  "fast_wall_seconds": 2.677772165,
+  "observed_capture_time_ratio": 2.0855137412334708,
+  "saved_wall_seconds": 2.9067584810000002,
+  "actual_obj_mtl_files": 4,
+  "actual_obj_mtl_lines": 131220,
+  "plain_ascii_lines": 131156,
+  "fallback_lines": 64,
+  "retained_file_count": 72,
+  "retained_bytes": 28256484,
+  "timing_limit": "Single same-process comparison in original-then-fast order; operating-system caches may be warmer on the second run. This measures source capture only, not complete render throughput."
+}

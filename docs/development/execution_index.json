@@ -46,7 +46,7 @@
   },
   "baseline_commit": "4535cd9520ec06cc2edb669423f3aa37633c26b0",
   "active_phase": "P1",
-  "active_slice": "owned_actor_normal_correction_qualified_pipeline_performance_ready",
+  "active_slice": "actor_capture_and_normal_admission_performance_qualified",
   "full_P1_complete": false,
   "product_accepted": false,
   "source_owner": "ProjectStore through StudioService and existing AuthoringSession",
@@ -107,35 +107,124 @@
     "Per-actor two-sided lid material clone assigned only to new thin lid parts; original material records remain unchanged.",
     "Public actor.bake_normal_correction with explicit complete-part normal ownership and immutable source-bound track.",
     "Optional native pre-skin normal correction and standard animated GLB NORMAL-only correction targets.",
-    "Independent corrected-normal consumer and explicit fresh-process project bundle/reopen tooling."
+    "Independent corrected-normal consumer and explicit fresh-process project bundle/reopen tooling.",
+    "One-call validated facial admission reuse without cross-call cache or removal of independent consumers.",
+    "Equivalent plain-ASCII Wavefront tokenization fast path retaining full fallback syntax behavior."
   ],
   "verification": {
-    "state": "bounded_normal_correction_qualified",
-    "application_implementation_hash": "faf14ff214216f6256beb40745c539924d7127c2a6e028644bc7297116617483",
-    "current_regression": "evidence/actor_normal_correction_v051/regression/receipt.json",
-    "current_regression_tests": 91,
-    "regression_scope": "28 new cases and 63 affected existing cases; original import failure and targeted environment retry retained, each case counted once.",
-    "decision": "qualification-receipts/actor-normal-correction-qualification-decision-v051.json",
-    "decision_sha256": "cc139f976d040c18575d12a74e446a084cf24634906f9b7a8eac37e0284410bc",
+    "state": "bounded_same_output_actor_pipeline_performance_qualified",
+    "application_implementation_hash": "5c882d14cbc204ea1fe8e6954cec03fe38e72d821be9259e70c5de59b000744a",
+    "actual_frame_trials": 4,
     "measurements": {
-      "owned_vertices": 3804,
-      "correction_samples": 196,
-      "declared_sampled_bound_degrees": 0.5,
-      "bake_max_degrees": 0.4932881189864007,
-      "independent_geometric_times": 212,
-      "independent_max_degrees": 0.4838848714899087,
-      "native_glb_times": 26,
-      "native_glb_position_max_nm": 74.36310671205072,
-      "native_glb_normal_component_max": 7.911531045845521e-07,
-      "unchanged_posed_geometry_times": 17,
-      "native_video_frames": 45,
-      "native_video_fps": 24,
-      "native_video_duration_seconds": 1.875,
-      "audio_offset_samples": 0,
-      "portable_critical_pose_png_and_raw_exr_exact": true,
-      "unique_regression_cases": 91
+      "source_capture": {
+        "original_seconds": [
+          8.176136757998393,
+          6.713980509000976
+        ],
+        "fast_seconds": [
+          3.220018322001124,
+          3.3514515299975756
+        ],
+        "original_mean_seconds": 7.445058633499684,
+        "fast_mean_seconds": 3.28573492599935,
+        "saved_mean_seconds": 4.159323707500334,
+        "speed_ratio": 2.2658731763747753,
+        "reduction_percent": 55.86690330127285
+      },
+      "prepare_snapshot": {
+        "original_seconds": [
+          27.55906872199921,
+          26.827022143999784
+        ],
+        "fast_seconds": [
+          17.91982220600039,
+          18.845650700000988
+        ],
+        "original_mean_seconds": 27.193045432999497,
+        "fast_mean_seconds": 18.38273645300069,
+        "saved_mean_seconds": 8.810308979998808,
+        "speed_ratio": 1.4792708094643148,
+        "reduction_percent": 32.39912573126973
+      },
+      "compiled_capture": {
+        "original_seconds": [
+          7.638417434998701,
+          7.673703320000641
+        ],
+        "fast_seconds": [
+          4.0951659090023895,
+          4.093784249998862
+        ],
+        "original_mean_seconds": 7.656060377499671,
+        "fast_mean_seconds": 4.094475079500626,
+        "saved_mean_seconds": 3.561585297999045,
+        "speed_ratio": 1.8698515020473458,
+        "reduction_percent": 46.51981727398803
+      },
+      "native_render": {
+        "original_seconds": [
+          6.584031394999329,
+          6.34350231499775
+        ],
+        "fast_seconds": [
+          6.9804629030004435,
+          6.51610425599938
+        ],
+        "original_mean_seconds": 6.463766854998539,
+        "fast_mean_seconds": 6.748283579499912,
+        "saved_mean_seconds": -0.28451672450137266,
+        "speed_ratio": 0.9578386531701655,
+        "reduction_percent": -4.401717000070185
+      },
+      "post_frame_verify": {
+        "original_seconds": [
+          0.06010460600009537,
+          0.0676189539990446
+        ],
+        "fast_seconds": [
+          0.058377106997795636,
+          0.05510482200043043
+        ],
+        "original_mean_seconds": 0.06386177999956999,
+        "fast_mean_seconds": 0.056740964499113034,
+        "saved_mean_seconds": 0.007120815500456956,
+        "speed_ratio": 1.1254969062178748,
+        "reduction_percent": 11.150355502939167
+      },
+      "total": {
+        "original_seconds": [
+          50.01775891599573,
+          47.625827241998195
+        ],
+        "fast_seconds": [
+          32.27384644700214,
+          32.862095557997236
+        ],
+        "original_mean_seconds": 48.82179307899696,
+        "fast_mean_seconds": 32.56797100249969,
+        "saved_mean_seconds": 16.253822076497272,
+        "speed_ratio": 1.4990738316258554,
+        "reduction_percent": 33.2921448628433
+      }
     },
-    "historical_progress_7_verification": "verification_history.v0.5.1-progress.7"
+    "checks": {
+      "geometry": true,
+      "materials": true,
+      "textures": true,
+      "png": true,
+      "exr": true,
+      "original_basis_stable": true,
+      "fast_basis_stable": true,
+      "distinct_implementation_bases": true,
+      "source_identity_preserved": true
+    },
+    "tests": {
+      "normal_admission": "normal-admission/comparison.json records 18 focused cases and an affected-suite run of 68 passes; original stdout was only in the tool result.",
+      "wavefront": "wavefront/test-receipt.json records 45 focused cases and a related-suite run of 71 passes. Suite counts are not combined into a unique total."
+    },
+    "decision": "qualification-receipts/actor-pipeline-performance-qualification-decision-v051.json",
+    "decision_sha256": "c5a0a48e1a0c613835db60a8e569df39cf0895e45a6b03fc3c316f0222fd7f06",
+    "historical_progress8_normal_correction": "verification_history.v0.5.1-progress.8"
   },
   "preserve": [
     "Historical portrait quality remains unaccepted",
@@ -308,12 +397,13 @@
     "Independent actual visual review observes all thirteen E stills, all eighty-eight decoded video frames and both portable stills; jaw/neck boundary, calibration appearance and grain remain explicit open character findings.",
     "Later canonical recovery helper passes twelve integration cases after B finishes, preserving B producer and evidence identities; original E finalization and refused A continuation are not relabelled.",
     "Exact retained-data roundtrip and separately recorded bounded ocular qualification pass before progress.7 publication.",
-    "Explicit selected-part normal correction preserves original source and matches independent native/GLB consumers, all reviewed 45-frame samples and exact portable PNG/raw EXR."
+    "Explicit selected-part normal correction preserves original source and matches independent native/GLB consumers, all reviewed 45-frame samples and exact portable PNG/raw EXR.",
+    "Combined optimized implementation produces byte-identical actual native PNG/raw EXR and prepared geometry in four alternating original/fast trials; capture/prepare mean improves on the recorded host."
   ],
   "next_dependency_ready_work": {
-    "goal": "Integrate the separately measured capture and face-admission optimizations, preserving exact existing output, then continue the unchanged complete-character frontier.",
-    "status": "isolated_performance_candidate_measured_not_part_of_progress8_basis",
-    "starts_from": "Qualified progress8 correction and original six-character, town-game and two-film goal.",
+    "goal": "Continue complete character anatomy, appearance and natural expression on the current editable source under the unchanged representative outcomes.",
+    "status": "dependency_ready_character_quality_frontier",
+    "starts_from": "Qualified original ocular/oral/body ownership, explicit normal correction and output-equivalent optimized pipeline.",
     "preserve": [
       "Historical portrait quality remains unaccepted",
       "Historical 165/242 test receipts remain historical evidence",
@@ -325,8 +415,12 @@
       "Ocular failed attempts and earlier regression bases remain individually retained; later application bytes do not retroactively qualify them.",
       "Source carrier migration preserves old body key times, original pose entries, root motion, retained oral coefficients, source skin outside eye ownership and original material records."
     ],
-    "work_index": "docs/development/jaw_neck_normal_work_index.json",
-    "subsequent_frontier": "Complete character anatomy, expression, materials and rendering within the unchanged representative set."
+    "goal_file": "docs/development/MASTER_GOAL.md",
+    "evidence": [
+      "qualification-receipts/actor-pipeline-performance-qualification-decision-v051.json",
+      "qualification-receipts/actor-normal-correction-qualification-decision-v051.json"
+    ],
+    "subsequent_frontier": "Six representative characters, the detailed small-town game and both accepted film modes."
   },
   "current_diagnosis_checkpoint": {
     "attempt": "evidence/asset_production_v051/vise_attempt_f",
@@ -339,38 +433,30 @@
     "stage": "owned repair, original final checks and independent exported consumers completed",
     "basis": "419b2063a7bbe8f1946ba084ef658decff8b4b67aef781434ed099287a5994ef"
   },
-  "active_work_index": "docs/development/jaw_neck_normal_work_index.json",
+  "active_work_index": "docs/development/actor_pipeline_performance_v051.vi.md",
   "full_P2_complete": false,
   "current_qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
-  "repository_progress_version": "REPOSITORY_VERSION.json",
+  "repository_progress_version": "v0.5.1-progress.9",
   "current_update": {
-    "version": "v0.5.1-progress.8",
+    "version": "v0.5.1-progress.9",
     "publication_state": "published_with_this_version",
-    "previous_published_commit": "9342a35e90d60ec1a38caac16849c50acfef9484",
+    "previous_published_commit": "77c8fcfc4f344e802df4f32b3966392534937b55",
     "application_changed": true,
     "application_version": "0.5.1",
-    "implementation_hash": "faf14ff214216f6256beb40745c539924d7127c2a6e028644bc7297116617483",
-    "scope": "owned_actor_normal_correction_shared_native_and_animated_glb",
-    "work_index": "docs/development/jaw_neck_normal_work_index.json",
-    "source_capture": "evidence/actor_normal_correction_v051/implementation.json",
-    "new_visual_qualification": true,
-    "new_visual_qualification_status": "bounded_jaw_neck_normal_correction_observed",
-    "native_proof_status": "45_native_frames_verified_all_decoded_frames_observed",
-    "consumer_proof_status": "passed_independent_geometric_native_glb_and_preservation_samples",
-    "portable_reopen_status": "four_time_independent_consumer_and_exact_critical_pose_png_exr_passed",
-    "native_proof": "evidence/actor_normal_correction_v051/video/native-frame-verification.json",
-    "visual_review": "evidence/actor_normal_correction_v051/video/visual-review.json",
-    "media_proof": "evidence/actor_normal_correction_v051/video/media-consumer.json",
-    "portable_proof": "evidence/actor_normal_correction_v051/portable/portable-native-comparison.json",
-    "decision": "qualification-receipts/actor-normal-correction-qualification-decision-v051.json",
-    "decision_sha256": "cc139f976d040c18575d12a74e446a084cf24634906f9b7a8eac37e0284410bc",
+    "implementation_hash": "5c882d14cbc204ea1fe8e6954cec03fe38e72d821be9259e70c5de59b000744a",
+    "scope": "same_output_face_admission_and_wavefront_capture_performance",
+    "new_visual_qualification": false,
+    "native_proof": "evidence/actor_pipeline_performance_v051/actual/verification.json",
+    "consumer_proof": "evidence/actor_pipeline_performance_v051/actual/comparison.json",
+    "decision": "qualification-receipts/actor-pipeline-performance-qualification-decision-v051.json",
+    "decision_sha256": "c5a0a48e1a0c613835db60a8e569df39cf0895e45a6b03fc3c316f0222fd7f06",
+    "retention_roundtrip": "evidence/actor_pipeline_performance_v051/retention/summary.json",
     "publication_retention_pending": false,
     "repository_version_and_readme_update_pending": false,
     "historical_evidence_rewritten": false,
     "product_accepted": false,
     "published_commit_sha": null,
-    "consumer_proof": "evidence/actor_normal_correction_v051/numeric/independent-normal-consumer.json",
-    "retention_roundtrip": "evidence/actor_normal_correction_v051/retention/summary.json"
+    "publication_record": "Actual publication is recorded separately after the atomic ref update."
   },
   "bounded_qualification": {
     "character_outcomes": 6,
@@ -394,7 +480,7 @@
     "progress_publication": "Publish bounded, verified advances before final target quality; increment the repository version on every publication.",
     "scope_rule": "Do not add old benchmark populations, areas or matrices to this representative set. Apply the dated user policy when older qualification scope differs."
   },
-  "upstream_checked": "9342a35e90d60ec1a38caac16849c50acfef9484",
+  "upstream_checked": "77c8fcfc4f344e802df4f32b3966392534937b55",
   "published_update_history": {
     "v0.5.1-progress.6": {
       "version": "v0.5.1-progress.6",
@@ -447,6 +533,35 @@
       "publication_performed_at_decision": false,
       "published_commit_sha": null,
       "remote_publication_verification": "Publisher records actual commit and blob verification separately after atomic branch update."
+    },
+    "v0.5.1-progress.8": {
+      "version": "v0.5.1-progress.8",
+      "publication_state": "published_with_this_version",
+      "previous_published_commit": "9342a35e90d60ec1a38caac16849c50acfef9484",
+      "application_changed": true,
+      "application_version": "0.5.1",
+      "implementation_hash": "faf14ff214216f6256beb40745c539924d7127c2a6e028644bc7297116617483",
+      "scope": "owned_actor_normal_correction_shared_native_and_animated_glb",
+      "work_index": "docs/development/jaw_neck_normal_work_index.json",
+      "source_capture": "evidence/actor_normal_correction_v051/implementation.json",
+      "new_visual_qualification": true,
+      "new_visual_qualification_status": "bounded_jaw_neck_normal_correction_observed",
+      "native_proof_status": "45_native_frames_verified_all_decoded_frames_observed",
+      "consumer_proof_status": "passed_independent_geometric_native_glb_and_preservation_samples",
+      "portable_reopen_status": "four_time_independent_consumer_and_exact_critical_pose_png_exr_passed",
+      "native_proof": "evidence/actor_normal_correction_v051/video/native-frame-verification.json",
+      "visual_review": "evidence/actor_normal_correction_v051/video/visual-review.json",
+      "media_proof": "evidence/actor_normal_correction_v051/video/media-consumer.json",
+      "portable_proof": "evidence/actor_normal_correction_v051/portable/portable-native-comparison.json",
+      "decision": "qualification-receipts/actor-normal-correction-qualification-decision-v051.json",
+      "decision_sha256": "cc139f976d040c18575d12a74e446a084cf24634906f9b7a8eac37e0284410bc",
+      "publication_retention_pending": false,
+      "repository_version_and_readme_update_pending": false,
+      "historical_evidence_rewritten": false,
+      "product_accepted": false,
+      "published_commit_sha": null,
+      "consumer_proof": "evidence/actor_normal_correction_v051/numeric/independent-normal-consumer.json",
+      "retention_roundtrip": "evidence/actor_normal_correction_v051/retention/summary.json"
     }
   },
   "verification_history": {
@@ -903,12 +1018,40 @@
       },
       "historical_progress_6_verification": "verification_history.v0.5.1-progress.6",
       "historical_oral_and_public_speech_basis": "6793af9a6be4af9ef3e643f6b6c60ec283a574f534254f5ff0b5d35dea65a6de"
+    },
+    "v0.5.1-progress.8": {
+      "state": "bounded_normal_correction_qualified",
+      "application_implementation_hash": "faf14ff214216f6256beb40745c539924d7127c2a6e028644bc7297116617483",
+      "current_regression": "evidence/actor_normal_correction_v051/regression/receipt.json",
+      "current_regression_tests": 91,
+      "regression_scope": "28 new cases and 63 affected existing cases; original import failure and targeted environment retry retained, each case counted once.",
+      "decision": "qualification-receipts/actor-normal-correction-qualification-decision-v051.json",
+      "decision_sha256": "cc139f976d040c18575d12a74e446a084cf24634906f9b7a8eac37e0284410bc",
+      "measurements": {
+        "owned_vertices": 3804,
+        "correction_samples": 196,
+        "declared_sampled_bound_degrees": 0.5,
+        "bake_max_degrees": 0.4932881189864007,
+        "independent_geometric_times": 212,
+        "independent_max_degrees": 0.4838848714899087,
+        "native_glb_times": 26,
+        "native_glb_position_max_nm": 74.36310671205072,
+        "native_glb_normal_component_max": 7.911531045845521e-07,
+        "unchanged_posed_geometry_times": 17,
+        "native_video_frames": 45,
+        "native_video_fps": 24,
+        "native_video_duration_seconds": 1.875,
+        "audio_offset_samples": 0,
+        "portable_critical_pose_png_and_raw_exr_exact": true,
+        "unique_regression_cases": 91
+      },
+      "historical_progress_7_verification": "verification_history.v0.5.1-progress.7"
     }
   },
   "previous_published_update": {
-    "version": "v0.5.1-progress.7",
-    "commit_sha": "9342a35e90d60ec1a38caac16849c50acfef9484",
-    "tree_sha": "928817a3ac82868b2ba8840dc147f5ec7f441f0f",
-    "publication_record_scope": "Remote Git commit read during draft preparation; historical sealed decisions remain unchanged."
+    "version": "v0.5.1-progress.8",
+    "commit_sha": "77c8fcfc4f344e802df4f32b3966392534937b55",
+    "tree_sha": "d8f1bc501f206bbffc50daeadf6c9ef4bcabc41e",
+    "publication_receipt": "evidence/actor_pipeline_performance_v051/progress8-publication-receipt.json"
   }
 }
