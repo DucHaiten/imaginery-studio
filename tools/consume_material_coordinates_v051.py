@@ -247,8 +247,9 @@ def _admit_attachment_nodes(source, project, gltf, actor_id, actor_node, depende
         document_path, payload = _pinned(project, reference, dependencies)
         document = json.loads(payload)
         entity_id = document.get('entity_id')
-        if (document.get('schema') != 'imaginery.actor-vertex-attachment.v1'
-                or document.get('profile') != 'vertex_lbs'
+        if ((document.get('schema'), document.get('profile')) not in {
+                ('imaginery.actor-vertex-attachment.v1', 'vertex_lbs'),
+                ('imaginery.actor-surface-weight-attachment.v1', 'surface_weight_lbs')}
                 or document.get('attachment_id') != attachment_id
                 or document.get('parent_actor_id') != actor_id
                 or document.get('parent_entity_id') != parent_id

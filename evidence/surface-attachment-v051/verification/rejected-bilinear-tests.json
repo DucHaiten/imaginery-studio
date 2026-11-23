@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "application_sha256": "5356578e51293a493065f26af16af25c242d8a08e25eff9d4e791a1128ad1ab0",
+  "command": "PYTHONPATH=app:/workspace/scratch/637f13332ed1/recovery/runtime/python IMAGINERY_ROOT=/workspace/scratch/47c37268c3bc/hair_refinement_candidate QT_QPA_PLATFORM=offscreen PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest tests/test_card_bilinear_refinement_v051.py tests/test_surface_weight_attachment_v051.py tests/test_appearance_hair_v051.py -q",
+  "observed_terminal_output": "36 passed in 9.08s",
+  "checks": [
+    "translated parent rest retained exactly after rebind for legacy and surface profiles",
+    "source refusal retains revision for unsupported owned part metadata and invalid quad topology",
+    "planar bow-tie fails bilinear regularity",
+    "valid source triangle that collapses only after Float32 subdivision is rejected",
+    "old source corners, normals, UV and shared seam topology retained",
+    "legacy and surface attachment native/GLB and relocated consumers"
+  ],
+  "source_files": [
+    {
+      "path": "app/imaginery/appearance_hair.py",
+      "sha256": "cd6411b0a8234427022e7274d2d8655371a4fb71747e7348b20c8f302cb65eaf"
+    },
+    {
+      "path": "app/imaginery/appearance_surface_attachment.py",
+      "sha256": "d584f3b80c846154cc5a54ccd4425e1ea6f311189c326c17f94bfc2439143acb"
+    },
+    {
+      "path": "app/imaginery/appearance_card_refinement.py",
+      "sha256": "3b84be5435fe87e3ef31258207cb833d982d3be54e78b5ffc16c612611730a00"
+    },
+    {
+      "path": "app/imaginery/extension_routes.py",
+      "sha256": "be5b27102790bfd74d233c12673818b33fa52c7317bccbf02df31ca27091f7ec"
+    },
+    {
+      "path": "app/imaginery/tool_schemas_v050.py",
+      "sha256": "43cbe18c8949851e7fe85b783e3aafa44cd358b622ee1dd12b8e85fc1ba5a9aa"
+    },
+    {
+      "path": "app/imaginery/snapshot.py",
+      "sha256": "e62e0ba5528ae0176a8ea6a886c058824c3ea7eb79499dcc958a69413ae8af72"
+    },
+    {
+      "path": "tests/test_card_bilinear_refinement_v051.py",
+      "sha256": "cc54d574f9f5a73d7ab07a9a515d6eea5c9ccf98dccb35d8f1b82df44a7921b1"
+    },
+    {
+      "path": "tests/test_surface_weight_attachment_v051.py",
+      "sha256": "655b73996e2239f84909c3432e9553c6bc18df47114a2ff5622aae72933d5ecd"
+    },
+    {
+      "path": "tests/test_appearance_hair_v051.py",
+      "sha256": "95617527bbdd0ca213def1d0ead7116d652beb460c9eee695d3c712b854c1a62"
+    }
+  ],
+  "scope": "Synthetic and public-route checks. Actual character render and independent consumer evidence are separate."
+}

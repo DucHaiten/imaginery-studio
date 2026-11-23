@@ -1,6 +1,18 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.12](REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.13](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Truyền biến dạng liên tục cho bề mặt gắn trên actor
+
+actor.attach_surface có lựa chọn surface_weight_lbs. Từng đỉnh con lấy trọng số khớp và biểu cảm từ một điểm trên tam giác cha, tiếp tục dùng cùng rig và đồng hồ. Binding cũ giữ hành vi đã có. Bộ đọc GLB độc lập dựng lại các trường này từ dữ liệu nguồn; bộ đọc vật liệu giữ kiểm tra đúng chủ sở hữu.
+
+Ở tư thế 25/48 giây, tam giác tóc co nhiều nhất tăng từ 4,63% lên 78,43% diện tích nghỉ. Nguồn chỉ đổi binding tóc và revision; rig, skin, biểu cảm, mắt, miệng, timeline, vật liệu, nét sơn và hình học con được giữ. Có 52 phép kiểm tích hợp, GLB động với sáu thời điểm attachment và sáu thời điểm phần cha gồm các mốc kết thúc biểu cảm và hiệu chỉnh pháp tuyến, nguồn mở lại trong tiến trình mới và một cặp native PNG/EXR được đối chiếu.
+
+Vệt tối dọc trên tóc vẫn còn trong ảnh thực. Lần chia nhỏ bilinear tăng số mặt nhưng không xử lý được vệt này; mã và nguồn thử được giữ riêng trong bằng chứng, không ghép vào ứng dụng hiện hành. Đo tư thế nghỉ và đối chứng xoay cứng cho thấy nếp gập cục bộ có sẵn trước chuyển động. Phần tiếp tục là chỉnh hình học nguồn cùng vùng cổ/vai, mí và diện mạo.
+
+[API](docs/api/surface_weight_attachment_v051.md), [chỉ mục](docs/development/surface_attachment_work_index.json), [bằng chứng và quyết định](evidence/surface-attachment-v051/qualification-decision.json). Sáu kết quả nhân vật, game thị trấn và hai chế độ phim giữ nguyên mục tiêu.
+
+Phiên bản repo: [v0.5.1-progress.12](https://github.com/DucHaiten/imaginery-studio/blob/b7a6e0adbc7d2e3c197d3efc45b4f512e292b4d2/REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Chuẩn bị dữ liệu, dựng chuỗi và giữ lịch sử chuyển động
 

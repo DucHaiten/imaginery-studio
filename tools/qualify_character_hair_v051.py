@@ -88,6 +88,65 @@ def _node(gltf, entity_id):
     return matches[0]
 
 
+def _source_fields(doc, data, actor, part, count):
+    """Reconstruct the declared attachment fields independently from source bytes."""
+    anchors = data['anchor_vertex_indices'].copy()
+    old_anchor = data['anchor_rest_positions'].copy()
+    offsets, old_child = data['rest_offsets'], data['child_rest_positions']
+    if (anchors.dtype.kind not in 'iu' or np.any(anchors < 0)
+            or np.any(anchors >= part['vertex_count'])
+            or old_anchor.shape != (count, 3) or old_child.shape != (count, 3)
+            or offsets.shape != (count, 3)
+            or not all(np.isfinite(v).all() for v in (old_anchor, old_child, offsets))
+            or not np.array_equal(offsets, old_child - old_anchor)):
+        raise ValueError('Independent original anchor/offset proof failed')
+    profile = (doc['schema'], doc['profile'])
+    bary = None
+    if profile == ('imaginery.actor-vertex-attachment.v1', 'vertex_lbs'):
+        if anchors.shape != (count,):
+            raise ValueError('Independent vertex attachment dimensions changed')
+    elif profile == ('imaginery.actor-surface-weight-attachment.v1', 'surface_weight_lbs'):
+        bary = data['anchor_barycentric_weights'].copy()
+        face_ids = data['anchor_face_indices']
+        old_triangle = data['anchor_triangle_rest_positions']
+        first, end = part['face_start'], part['face_start'] + part['face_count']
+        faces = np.asarray(actor['rest_mesh']['faces'], np.int64)[first:end] - part['vertex_start']
+        eligible = data['eligible_parent_vertices']
+        if (anchors.shape != (count, 3) or bary.shape != (count, 3)
+                or face_ids.dtype.kind not in 'iu' or face_ids.shape != (count,)
+                or np.any(face_ids < 0) or np.any(face_ids >= len(faces))
+                or not np.array_equal(anchors, faces[face_ids])
+                or not np.isfinite(bary).all() or np.any(bary < 0) or np.any(bary > 1)
+                or not np.allclose(bary.sum(axis=1), 1., rtol=0, atol=.000000000001)
+                or old_triangle.shape != (count, 3, 3) or not np.isfinite(old_triangle).all()
+                or eligible.dtype != bool or eligible.shape != (part['vertex_count'],)
+                or not eligible[anchors].all()
+                or not np.array_equal(old_anchor, np.einsum('ni,nij->nj', bary, old_triangle))):
+            raise ValueError('Independent surface attachment coordinates failed')
+    else:
+        raise ValueError('Unsupported independent attachment source profile')
+    anchors += part['vertex_start']
+    parent_points = np.asarray(actor['rest_mesh']['vertices'])[anchors]
+    indices = np.asarray(actor['skin']['joint_indices'])[anchors]
+    weights = np.asarray(actor['skin']['weights'], float)[anchors]
+    if bary is not None:
+        parent_points = np.einsum('ni,nij->nj', bary, parent_points)
+        # Accumulate each current joint's complete 3x4 support. Zero padding is
+        # assigned to joint zero; a fifth nonzero joint cannot be omitted.
+        accumulated = np.stack([np.sum(np.where(indices == joint,
+            weights * bary[:, :, None], 0.), axis=(1, 2))
+            for joint in range(len(actor['rig']['joints']))], axis=1)
+        if np.any(np.count_nonzero(accumulated, axis=1) > 4):
+            raise ValueError('Independent surface attachment exceeds four exact influences')
+        ranked = np.argsort(-accumulated, axis=1, kind='stable')[:, :4]
+        shares = np.take_along_axis(accumulated, ranked, axis=1)
+        indices = np.zeros((count, 4), np.int64)
+        weights = np.zeros((count, 4), float)
+        indices[:, :ranked.shape[1]], weights[:, :ranked.shape[1]] = ranked, shares
+        indices[weights == 0] = 0
+    return anchors, bary, old_anchor, parent_points, indices, weights
+
+
 def compare_attachments(source, samples, root, glb_path):
     """Read actual source/NPZ/PLY/GLB bytes without the attachment producer."""
     from pygltflib import GLTF2
@@ -106,21 +165,13 @@ def compare_attachments(source, samples, root, glb_path):
             raise ValueError('Multiple GLB channels write one property')
         for attachment_id, ref in source['actor_attachments'].items():
             doc = json.loads(_checked(ref, root).read_text())
-            if doc['schema'] != 'imaginery.actor-vertex-attachment.v1' or doc['profile'] != 'vertex_lbs':
-                raise ValueError('Unsupported independent attachment source profile')
             actor = source['actors'][doc['parent_actor_id']]; parent_rest = actor['rest_mesh']
             part = next(p for p in parent_rest['parts'] if p['id'] == doc['parent_part_id'])
-            with np.load(_checked(doc['coordinates'], root), allow_pickle=False) as data:
-                anchors = data['anchor_vertex_indices'].copy(); old_anchor = data['anchor_rest_positions'].copy()
-                offsets = data['rest_offsets'].copy(); old_child = data['child_rest_positions'].copy()
-            if (anchors.dtype.kind not in 'iu' or np.any(anchors < 0) or np.any(anchors >= part['vertex_count'])
-                    or not np.array_equal(offsets, old_child - old_anchor)):
-                raise ValueError('Independent original anchor/offset proof failed')
-            anchors += part['vertex_start']
             child_entity = entities[doc['entity_id']]; rest = _rest(decoder, child_entity, root)
-            if len(anchors) != len(rest['vertices']):
-                raise ValueError('Independent attachment vertex count changed')
-            rest['vertices'] = np.asarray(rest['vertices'] + np.asarray(parent_rest['vertices'])[anchors] - old_anchor, '<f4').astype(float)
+            with np.load(_checked(doc['coordinates'], root), allow_pickle=False) as data:
+                anchors, bary, old_anchor, parent_points, child_joints, child_weights = _source_fields(
+                    doc, data, actor, part, len(rest['vertices']))
+            rest['vertices'] = np.asarray(rest['vertices'] + parent_points - old_anchor, '<f4').astype(float)
             child_node = _node(gltf, doc['entity_id']); parent_node = _node(gltf, actor['entity_id'])
             mesh = gltf.meshes[gltf.nodes[child_node].mesh]; skin = gltf.skins[gltf.nodes[child_node].skin]
             parent_skin = gltf.skins[gltf.nodes[parent_node].skin]
@@ -152,6 +203,8 @@ def compare_attachments(source, samples, root, glb_path):
             with np.load(_checked(face['deformation'], root), allow_pickle=False) as arrays:
                 basis = arrays['basis'][:, anchors].copy(); times = arrays['times'].copy() + face['start_seconds']
                 weights = arrays['weights'].copy()
+            if bary is not None:
+                basis = np.einsum('ni,knij->knj', bary, basis)
             if times[0] > 0:
                 previous = float(np.nextafter(np.float32(times[0]), np.float32(-np.inf)))
                 head = [0., previous] if previous > 0 else [0.]
@@ -179,8 +232,8 @@ def compare_attachments(source, samples, root, glb_path):
                 wanted = {'POSITION': np.asarray(rest['vertices'][first:end] @ CONVERSION.T, '<f4'),
                     'NORMAL': np.asarray(base[first:end] @ CONVERSION.T, '<f4'),
                     'TEXCOORD_0': np.asarray(rest['uv'][first:end], '<f4'),
-                    'JOINTS_0': np.asarray(actor['skin']['joint_indices'])[anchors[first:end]],
-                    'WEIGHTS_0': np.asarray(actor['skin']['weights'], '<f4')[anchors[first:end]]}
+                    'JOINTS_0': child_joints[first:end],
+                    'WEIGHTS_0': np.asarray(child_weights[first:end], '<f4')}
                 if not np.array_equal(faces, p['faces']) or any(not np.array_equal(arrays[k], v) for k, v in wanted.items()):
                     raise ValueError('Attachment raw geometry, UV, skin or base normal bytes differ from source')
                 if len(primitive.targets) != len(basis):
@@ -198,7 +251,7 @@ def compare_attachments(source, samples, root, glb_path):
                 raise ValueError('Attachment export omitted a source part')
             ready.append((doc, child_node, mesh, skin, inverse, channels, primitives))
             report['attachments'].append({'attachment_id': attachment_id, 'entity_id': doc['entity_id'],
-                'vertices': len(anchors), 'targets': len(basis), 'parts': len(parts),
+                'profile': doc['profile'], 'vertices': len(anchors), 'targets': len(basis), 'parts': len(parts),
                 'raw_source_geometry_uv_skin_and_morphs_exact': True,
                 'parent_joint_channels_exact': True, 'parent_face_clock_exact': True,
                 'rest_offset_distance_m': doc['rest_offset_distance_m'], 'ownership_policy': doc['ownership_policy']})

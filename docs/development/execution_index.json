@@ -46,7 +46,7 @@
   },
   "baseline_commit": "4535cd9520ec06cc2edb669423f3aa37633c26b0",
   "active_phase": "P1",
-  "active_slice": "qualified_cpu_execution_and_deforming_r2",
+  "active_slice": "continuous_surface_weight_attachment",
   "full_P1_complete": false,
   "product_accepted": false,
   "source_owner": "ProjectStore through StudioService and existing AuthoringSession",
@@ -126,53 +126,126 @@
     "Add bounded opt-in CPU raw frame workers with ordered prefix commit, cancellation and resume.",
     "Repair one-thread OpenEXR task dispatch without adding workers or changing codec/pixel values.",
     "Track previous posed triangles for18 deforming actor/hair parts, with measured native mesh identity and existing temporal rejection guards.",
-    "Honor guide thread requests and bind native EXR source/binary/build identities to the application and installed provider."
+    "Honor guide thread requests and bind native EXR source/binary/build identities to the application and installed provider.",
+    "Add explicit continuous closest-triangle skin and morph field transfer to the existing actor.attach_surface route.",
+    "Retain legacy vertex_lbs behavior and reject a fifth positive joint influence without dropping support.",
+    "Reconstruct the new source fields in independent GLB attachment and parent/material consumers.",
+    "Preserve parent rig, skin, facial control, timeline, materials and all child geometry while changing only scalp attachment ownership."
   ],
   "verification": {
-    "state": "bounded_cpu_execution_and_deforming_r2_passed",
-    "application_implementation_hash": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741",
+    "state": "bounded_attachment_source_and_consumers_passed",
+    "application_implementation_hash": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
     "measured": {
-      "final_native_and_provenance_regression_cases": 51,
-      "preceding_integrated_unique_cases": 274,
-      "preceding_integrated_implementation_sha256": "ebff25fd2ecd0c9496beeee733d2c81137c04e1e833a7f3a2f42db1f96a38973",
-      "preparation_before_seconds": 31.302365914998518,
-      "preparation_after_seconds": 20.192764799001452,
-      "preparation_native_png_and_exr_byte_exact": true,
-      "preparation_native_float32_channels": 384000,
-      "preparation_native_changed_channels": 0,
-      "actual_character_sequential_seconds": 145.0867232439996,
-      "actual_character_parallel_seconds": 115.94429859599768,
-      "actual_character_parallel_workers": 2,
-      "actual_character_raw_frames_per_route": 4,
-      "actual_character_raw_png_and_exr_byte_exact": true,
-      "final_public_r2_frames": 3,
-      "final_public_r2_checks": 16,
-      "final_public_r2_native_and_guide_threads": 1,
-      "final_public_r2_dimensions": [
-        240,
-        300
+      "integrated_regression_cases": 52,
+      "actual_character_sample_times_seconds": [
+        0.0,
+        0.37,
+        0.5208333333333334,
+        1.2,
+        1.3583673469387756,
+        1.8125
       ],
-      "final_public_r2_spp": 16,
-      "final_public_r2_deforming_parts": 18,
-      "final_public_r2_beauty_aov_channels": 12,
-      "native_exr_codec_fixture_channels": [
-        3,
-        4,
-        17
+      "parent_sample_times_seconds": [
+        0.0,
+        0.37,
+        0.5208333333333334,
+        1.2,
+        1.3583673469387756,
+        1.7999999523162842
       ],
-      "native_exr_one_and_two_thread_bytes_exact": true
+      "attachment_sample_times_seconds": [
+        0.0,
+        0.37,
+        0.5208333333333334,
+        1.2,
+        1.3583673469387756,
+        1.8125
+      ],
+      "actual_character_glb": {
+        "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/original/candidates/surface-character-b9d04854d72f.glb",
+        "sha256": "3788e7b4dae6483e67651ac03a02b7e154ba274c68c161987fc315d0f38afc18",
+        "bytes": 72394504
+      },
+      "actual_character_source_dependencies": 129,
+      "actual_character_consumers": {
+        "original": {
+          "parent_composed_clock_consumer": true,
+          "six_time_attachment_consumer": true,
+          "source_owned_material_consumer": true,
+          "source_and_dependencies_unchanged": true
+        },
+        "relocated": {
+          "parent_composed_clock_consumer": true,
+          "six_time_attachment_consumer": true,
+          "source_owned_material_consumer": true,
+          "source_and_dependencies_unchanged": true
+        }
+      },
+      "fresh_process_reopen_passed": true,
+      "native_geometry_sample_times_seconds": [
+        0.0,
+        0.37,
+        0.5208333333333334,
+        1.2,
+        1.3583673469387756,
+        1.7999999523162842,
+        1.8125
+      ],
+      "native_reopen_pair": {
+        "path": "evidence/surface-attachment-v051/verification/native-reopen.json",
+        "bytes": 5363,
+        "sha256": "8437586a7d4c0bf53094eed76c03014ed45f4bd29d372288d1a8da6098a84c14"
+      },
+      "triangle_count": 3344,
+      "measured_time_seconds": 0.5208333333333334,
+      "minimum_posed_area_to_rest_before": 0.04633684083819389,
+      "minimum_posed_area_to_rest_after": 0.7842683792114258,
+      "maximum_posed_area_to_rest_before": 2.0497894287109375,
+      "maximum_posed_area_to_rest_after": 1.5065585374832153,
+      "only_scalp_compiled_part_changed": true,
+      "actual_consumer_measurements": {
+        "original": {
+          "attachment_position_max_nm": 19.30836266917039,
+          "attachment_normal_component_max_ppm": 0.053278130129896795,
+          "parent_position_max_nm": 35.971840042234156,
+          "parent_normal_component_max_ppm": 0.4021142938626099,
+          "all_attachment_uv_exact": true,
+          "all_parent_sample_checks": true,
+          "visible_material_assignment_count": 19,
+          "material_count": 10,
+          "maximum_any_material_channel_error": 0.001960718631744407,
+          "parent_part_count": 16,
+          "attachment_part_count": 2
+        },
+        "relocated": {
+          "attachment_position_max_nm": 19.30836266917039,
+          "attachment_normal_component_max_ppm": 0.053278130129896795,
+          "parent_position_max_nm": 35.971840042234156,
+          "parent_normal_component_max_ppm": 0.4021142938626099,
+          "all_attachment_uv_exact": true,
+          "all_parent_sample_checks": true,
+          "visible_material_assignment_count": 19,
+          "material_count": 10,
+          "maximum_any_material_channel_error": 0.001960718631744407,
+          "parent_part_count": 16,
+          "attachment_part_count": 2
+        }
+      },
+      "parent_rig_skin_face_timeline_materials_source_exact": true,
+      "visible_upright_hair_strips_resolved": false
     },
     "quality_limits": [
-      "Actual native execution is Linux x86_64 LLVM CPU; this milestone does not qualify Windows or GPU execution.",
-      "Preparation and sequential/parallel timing are observations from retained bounded invocations with concurrent work, not isolated-machine throughput guarantees.",
-      "The four-frame equivalence and preparation pair retain their own earlier candidate identities; the final application has its own 51-case native/provenance gate and actual three-frame public R2 consumer.",
-      "The existing 88-frame review clip was produced by progress.11. It has not been rerendered or relabeled as final progress.12 R2 output.",
-      "Parallel frames are opt-in for the declared CPU raw route. Temporal history remains ordered in the R2 route.",
-      "The retained source still shows hair/scalp-card boundaries, faceted cut shoulders and uneven skin appearance; final anatomy, acting and character quality remain open.",
-      "Three inspected output stills and decoded media establish bounded operation; human perceptual playback and speech acceptance are unrecorded."
+      "Continuous surface-weight transfer improves the measured attachment deformation. Upright dark hair strips remain in the actual native images.",
+      "The bilinear refinement experiment has its own implementation and source identities. Its 36 tests and denser mesh do not establish a visible repair; its code and source are retained as a rejected visual experiment, outside the integrated application.",
+      "The exact rest-pose probe shows the target card bends predate posing. Rigid controls reproduce the same light blockers; a broader nonrigid scalp deformation remains measurable.",
+      "The public surface profile retains at most four exact positive joint influences. A fifth support is rejected without truncation or implicit renormalization.",
+      "Current exact PNG/EXR portability is scoped to the retained CPU pose pair and fixed render settings.",
+      "Attachments cover six times. The parent consumer covers six times including the distinct facial and normal-correction endpoints. Original out-of-clock and missing-union-endpoint invocations remain separate failed scope attempts.",
+      "Full-body anatomy, cropped neck/shoulder geometry, recessed lids, eye optics and perceptual acting remain open.",
+      "The existing 88-frame motion clip retains its progress.11 identity. This milestone does not relabel it as an output of the new attachment profile."
     ],
-    "decision": "evidence/render-execution-v051/qualification-decision.json",
-    "decision_sha256": "3874bccf93fe1d845f7d2a347bc283176a665ccc9b262311f9469be82d4b02b1"
+    "decision": "evidence/surface-attachment-v051/qualification-decision.json",
+    "decision_sha256": "7d3e4d7a3d8827bed7db29bfc520f70f92ed138ef8c257258e0985ccedca1377"
   },
   "preserve": [
     "Historical portrait quality remains unaccepted",
@@ -201,10 +274,9 @@
   ],
   "continuation_rule": "Read retained evidence, the current user qualification policy and the exact checkpoint first; recheck upstream HEAD, preserve accepted edits and the complete Studio goal, then execute dependency-ready work from easy to hard and publish versioned progress at its demonstrated scope.",
   "findings_in_current_attempt": [
-    "Per-operation reuse keeps exact rendered bytes while reducing repeated preparation work in a retained comparison.",
-    "Nanothread counts the caller in pool_size. With a single thread, upstream EXR dispatch queued work that no background worker could execute; caller execution resolves the observed deadlock.",
-    "R2 previously rejected every deforming actor/hair shape. Measured stable topology and native primitive/barycentric correspondence now admit the prior posed surface while retaining disocclusion and beauty-footprint guards.",
-    "Guide capture needed the same explicit thread configuration as beauty rendering; actual one-thread final public rendering and guide capture now agree."
+    "Nearest-vertex field transfer produced discontinuous child weights; continuous triangle fields improved the measured worst area ratio from0.04634to0.78427.",
+    "The target self-shadowing folds already exist at rest and remain under bilinear tessellation; source smoothing is the next isolated geometry probe.",
+    "The material consumer needed explicit admission of the exact new attachment schema/profile pair while retaining ownership checks."
   ],
   "native_checkpoint": {
     "source": "retained-final-static: character_final/source_profile/project",
@@ -221,7 +293,10 @@
     ],
     "implementation_of_existing_88_frame_clip": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8",
     "latest_execution_excerpt": "evidence/render-execution-v051/video/r2-deformed-three-frames.mp4",
-    "latest_execution_excerpt_implementation": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741"
+    "latest_execution_excerpt_implementation": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741",
+    "latest_attachment_source_sha256": "d6942fd9f3b9f2b5b4f51f88e8be001da169c1b68c398a4ec25b64f641b98932",
+    "latest_attachment_comparison": "evidence/surface-attachment-v051/verification/deformation-comparison.json",
+    "latest_attachment_implementation": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49"
   },
   "completed_in_slice": [
     "Actual blockout, structure and detail on one editable room source",
@@ -304,12 +379,16 @@
     "Add bounded opt-in CPU raw frame workers with ordered prefix commit, cancellation and resume.",
     "Repair one-thread OpenEXR task dispatch without adding workers or changing codec/pixel values.",
     "Track previous posed triangles for18 deforming actor/hair parts, with measured native mesh identity and existing temporal rejection guards.",
-    "Honor guide thread requests and bind native EXR source/binary/build identities to the application and installed provider."
+    "Honor guide thread requests and bind native EXR source/binary/build identities to the application and installed provider.",
+    "Add explicit continuous closest-triangle skin and morph field transfer to the existing actor.attach_surface route.",
+    "Retain legacy vertex_lbs behavior and reject a fifth positive joint influence without dropping support.",
+    "Reconstruct the new source fields in independent GLB attachment and parent/material consumers.",
+    "Preserve parent rig, skin, facial control, timeline, materials and all child geometry while changing only scalp attachment ownership."
   ],
   "next_dependency_ready_work": [
-    "Repair the observed moving hair/scalp boundaries, recessed lid shape and cut neck/shoulder geometry through source-owned operations while preserving manual paint and facial controls.",
-    "Continue complete anatomy, appearance and actual acting review on the retained editable character.",
-    "Continue the unchanged six representative character outcomes, detailed small-town game and both film modes."
+    "Evaluate a source-owned Catmull-Clark smoothing probe using the existing polygon subdivision implementation; compare the same visible scalp defect before adopting it.",
+    "Repair cropped neck/shoulder geometry, recessed lid shape and eye optics while preserving retained manual source and facial control.",
+    "Continue complete anatomy and perceptual acting review, then the unchanged six character outcomes, detailed small-town game and both film modes."
   ],
   "current_diagnosis_checkpoint": {
     "state": "source_quality_followup",
@@ -326,20 +405,20 @@
     "source_sha256": "5aa2d7c9fb1149867373deb8c26909bf81c769343ae88e43a9596699ec9bbed7",
     "original_source_and_prior_normal_correction_preserved": true
   },
-  "active_work_index": "docs/development/render_execution_work_index.json",
+  "active_work_index": "docs/development/surface_attachment_work_index.json",
   "full_P2_complete": false,
   "current_qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
-  "repository_progress_version": "v0.5.1-progress.12",
+  "repository_progress_version": "v0.5.1-progress.13",
   "current_update": {
-    "version": "v0.5.1-progress.12",
+    "version": "v0.5.1-progress.13",
     "publication_state": "published_with_this_version",
-    "previous_published_commit": "de5add46534d60fcf0cc2a98344bb5fc20b7966a",
+    "previous_published_commit": "b7a6e0adbc7d2e3c197d3efc45b4f512e292b4d2",
     "application_changed": true,
     "application_version": "0.5.1",
-    "implementation_hash": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741",
-    "scope": "qualified_cpu_execution_and_deforming_r2",
-    "decision": "evidence/render-execution-v051/qualification-decision.json",
-    "decision_sha256": "3874bccf93fe1d845f7d2a347bc283176a665ccc9b262311f9469be82d4b02b1",
+    "implementation_hash": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
+    "scope": "continuous_surface_weight_attachment",
+    "decision": "evidence/surface-attachment-v051/qualification-decision.json",
+    "decision_sha256": "7d3e4d7a3d8827bed7db29bfc520f70f92ed138ef8c257258e0985ccedca1377",
     "historical_evidence_rewritten": false,
     "product_accepted": false,
     "published_commit_sha": null,
@@ -367,7 +446,7 @@
     "progress_publication": "Publish bounded, verified advances before final target quality; increment the repository version on every publication.",
     "scope_rule": "Do not add old benchmark populations, areas or matrices to this representative set. Apply the dated user policy when older qualification scope differs."
   },
-  "upstream_checked": "de5add46534d60fcf0cc2a98344bb5fc20b7966a",
+  "upstream_checked": "b7a6e0adbc7d2e3c197d3efc45b4f512e292b4d2",
   "published_update_history": {
     "v0.5.1-progress.6": {
       "version": "v0.5.1-progress.6",
@@ -506,6 +585,21 @@
       "product_accepted": false,
       "published_commit_sha": null,
       "publication_record": "Actual commit and remote tree are recorded after atomic ref update; this file cannot include its own future commit hash."
+    },
+    "v0.5.1-progress.12": {
+      "version": "v0.5.1-progress.12",
+      "publication_state": "published_with_this_version",
+      "previous_published_commit": "de5add46534d60fcf0cc2a98344bb5fc20b7966a",
+      "application_changed": true,
+      "application_version": "0.5.1",
+      "implementation_hash": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741",
+      "scope": "qualified_cpu_execution_and_deforming_r2",
+      "decision": "evidence/render-execution-v051/qualification-decision.json",
+      "decision_sha256": "3874bccf93fe1d845f7d2a347bc283176a665ccc9b262311f9469be82d4b02b1",
+      "historical_evidence_rewritten": false,
+      "product_accepted": false,
+      "published_commit_sha": null,
+      "publication_record": "Actual commit and tree are checked after the atomic ref update; this file cannot include its own future commit hash."
     }
   },
   "verification_history": {
@@ -1187,12 +1281,58 @@
         "Bit-identical portable output covers the declared fresh-process pose pair and settings; it is not a claim across devices or arbitrary render settings."
       ],
       "retention": "evidence/character-refinement-v051/retention"
+    },
+    "v0.5.1-progress.12": {
+      "state": "bounded_cpu_execution_and_deforming_r2_passed",
+      "application_implementation_hash": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741",
+      "measured": {
+        "final_native_and_provenance_regression_cases": 51,
+        "preceding_integrated_unique_cases": 274,
+        "preceding_integrated_implementation_sha256": "ebff25fd2ecd0c9496beeee733d2c81137c04e1e833a7f3a2f42db1f96a38973",
+        "preparation_before_seconds": 31.302365914998518,
+        "preparation_after_seconds": 20.192764799001452,
+        "preparation_native_png_and_exr_byte_exact": true,
+        "preparation_native_float32_channels": 384000,
+        "preparation_native_changed_channels": 0,
+        "actual_character_sequential_seconds": 145.0867232439996,
+        "actual_character_parallel_seconds": 115.94429859599768,
+        "actual_character_parallel_workers": 2,
+        "actual_character_raw_frames_per_route": 4,
+        "actual_character_raw_png_and_exr_byte_exact": true,
+        "final_public_r2_frames": 3,
+        "final_public_r2_checks": 16,
+        "final_public_r2_native_and_guide_threads": 1,
+        "final_public_r2_dimensions": [
+          240,
+          300
+        ],
+        "final_public_r2_spp": 16,
+        "final_public_r2_deforming_parts": 18,
+        "final_public_r2_beauty_aov_channels": 12,
+        "native_exr_codec_fixture_channels": [
+          3,
+          4,
+          17
+        ],
+        "native_exr_one_and_two_thread_bytes_exact": true
+      },
+      "quality_limits": [
+        "Actual native execution is Linux x86_64 LLVM CPU; this milestone does not qualify Windows or GPU execution.",
+        "Preparation and sequential/parallel timing are observations from retained bounded invocations with concurrent work, not isolated-machine throughput guarantees.",
+        "The four-frame equivalence and preparation pair retain their own earlier candidate identities; the final application has its own 51-case native/provenance gate and actual three-frame public R2 consumer.",
+        "The existing 88-frame review clip was produced by progress.11. It has not been rerendered or relabeled as final progress.12 R2 output.",
+        "Parallel frames are opt-in for the declared CPU raw route. Temporal history remains ordered in the R2 route.",
+        "The retained source still shows hair/scalp-card boundaries, faceted cut shoulders and uneven skin appearance; final anatomy, acting and character quality remain open.",
+        "Three inspected output stills and decoded media establish bounded operation; human perceptual playback and speech acceptance are unrecorded."
+      ],
+      "decision": "evidence/render-execution-v051/qualification-decision.json",
+      "decision_sha256": "3874bccf93fe1d845f7d2a347bc283176a665ccc9b262311f9469be82d4b02b1"
     }
   },
   "previous_published_update": {
-    "version": "v0.5.1-progress.11",
-    "commit": "de5add46534d60fcf0cc2a98344bb5fc20b7966a",
-    "tree": "5ef765792eae6353f3706f08c18a93f9e71cf575",
-    "application_implementation_hash": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8"
+    "version": "v0.5.1-progress.12",
+    "commit": "b7a6e0adbc7d2e3c197d3efc45b4f512e292b4d2",
+    "tree": "142e623dbe8f9c9efb692e8f85be7ccbd4f48929",
+    "application_implementation_hash": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741"
   }
 }

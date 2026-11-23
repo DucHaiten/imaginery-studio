@@ -273,6 +273,7 @@ def schemas():
     add('ncl.project_outcome',{'world_id':text,'event_id':text},['world_id','event_id'])
     add('actor.attach_surface',{'actor_id':text,'parent_part_id':text,'entity_id':text,'attachment_id':text,
         'profile':{'enum':['explicit','makehuman_hm08_cards']},'sources':obj,'material_id':text,'name':text,
+        'deformation_profile':{'enum':['vertex_lbs','surface_weight_lbs']},
         'roughness':{'type':'number','minimum':0,'maximum':1},'exclude_joint_ids':strings,
         'anchor_vertex_indices':{'type':'array','items':integer,'minItems':1},
         'replace_identity':text,'expected_revision':integer},['actor_id','parent_part_id','entity_id'])

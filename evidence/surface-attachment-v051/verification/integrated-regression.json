@@ -1,0 +1,46 @@
+{
+  "schema": "imaginery.surface-weight-integrated-checks.v1",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "tests/test_appearance_hair_v051.py",
+    "tests/test_surface_weight_attachment_v051.py",
+    "tests/test_surface_attachment_consumer_v051.py",
+    "tests/test_surface_attachment_non_head_v051.py",
+    "tests/test_attachment_parent_consumer_v051.py",
+    "tests/test_surface_companion_admission_v051.py",
+    "-q",
+    "--basetemp=/workspace/scratch/47c37268c3bc/progress13_integration_checks/tmp",
+    "--junitxml=/workspace/scratch/47c37268c3bc/progress13_integration_checks/junit.xml"
+  ],
+  "cwd": "/workspace/scratch/b20a889985af/imaginery-studio",
+  "returncode": 0,
+  "elapsed_seconds": 13.96405306399538,
+  "counts": {
+    "tests": 52,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "before_application_sha256": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
+  "after_application_sha256": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
+  "files_sha256": {
+    "tests/test_appearance_hair_v051.py": "95617527bbdd0ca213def1d0ead7116d652beb460c9eee695d3c712b854c1a62",
+    "tests/test_surface_weight_attachment_v051.py": "655b73996e2239f84909c3432e9553c6bc18df47114a2ff5622aae72933d5ecd",
+    "tests/test_surface_attachment_consumer_v051.py": "f8410dbd94c6b881ee197f535181bd678d2fab69a3f1a48cb23aacc36d822e20",
+    "tests/test_surface_attachment_non_head_v051.py": "65d6d32d8da666fc3aa941321731b5682ea178d9e8d7ef74f1e84cc2d1be87db",
+    "tests/test_attachment_parent_consumer_v051.py": "06ea5348c4547998c3450646cf5634615ddc7c66bca61fcb5f5185c9b5884935",
+    "tests/test_surface_companion_admission_v051.py": "9b2f5d79136a03fd912abb387aa771b12977289288a7ff848f4978cbfc656239",
+    "app/imaginery/appearance_hair.py": "f9c0e917d45b606fa8421e28655cf4a4cdeb805df147ad30785a4e5603a196a6",
+    "app/imaginery/appearance_surface_attachment.py": "d584f3b80c846154cc5a54ccd4425e1ea6f311189c326c17f94bfc2439143acb",
+    "app/imaginery/snapshot.py": "42e937d4316fb32808dab43a6622ea886c03a085c003f9706722f42dd717f509",
+    "app/imaginery/tool_schemas_v050.py": "4bfa470a9d36c595643ded4fd6dc483104965be8c7478f3d22b71b9368a02855",
+    "tools/author_surface_weight_attachment_v051.py": "c6bfc11c8ff5c9d197fb8a2516a0ba0ef17875ae38706fa1a1acc1b8f5b52b62",
+    "tools/consume_material_coordinates_v051.py": "87ce76e0beda3b4f647168a07d29be5a4ab7792aae8d769db0e655d87b3e51a5",
+    "tools/qualify_character_hair_v051.py": "7e58ebfb3241c7ac3331ccbb71b8f8785adfd80848bed78daaebbe6ee84ba3c9"
+  },
+  "files_exact": true,
+  "passed": true
+}

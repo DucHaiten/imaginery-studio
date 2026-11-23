@@ -55,3 +55,7 @@ Progress.8 đã xử lý đường tối hàm/cổ bằng track normal có ngu�
 ## Điểm tiếp tục sau progress.12
 
 Progress.12 bổ sung tái sử dụng dữ liệu trong thao tác, tiến trình dựng raw có giới hạn, sửa ghi EXR một luồng và đưa bề mặt đang biến dạng vào lịch sử R2. Các cặp đối chiếu, lần chạy thất bại và đoạn chạy công khai trên bản mã cuối được giữ riêng theo danh tính implementation. Điểm tiếp tục về nguồn vẫn là tóc, mí, cổ/vai, giải phẫu và diễn xuất; sáu kết quả nhân vật, game thị trấn và hai chế độ phim giữ nguyên mục tiêu.
+
+## Điểm tiếp tục sau progress.13
+
+Progress.13 bổ sung truyền trường skin và biểu cảm liên tục qua tam giác cha cho attachment. Bộ 52 phép kiểm, GLB với sáu thời điểm attachment và sáu thời điểm phần cha, bảy trạng thái hình học mở lại và cặp ảnh native có danh tính riêng. Độ co tam giác đo được giảm, còn vệt tối tóc vẫn hiện trong ảnh. Lần chia nhỏ bilinear được giữ như thử nghiệm chưa đạt mục tiêu hình ảnh. Đối chứng tư thế nghỉ và xoay cứng xác định nếp gập nguồn là phần cần xử lý tiếp; phép làm mượt hình học có thể dùng bộ chia bề mặt đã tồn tại. [Chỉ mục attachment](surface_attachment_work_index.json) ghi phạm vi và chứng cứ. Cổ/vai, mí, giải phẫu, diễn xuất và bộ sản phẩm đại diện tiếp tục mở.

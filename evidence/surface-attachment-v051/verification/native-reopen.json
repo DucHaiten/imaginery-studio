@@ -1,0 +1,128 @@
+{
+  "schema": "imaginery.surface-weight-native-relocated-pair.v1",
+  "passed": true,
+  "checks": {
+    "original_native_completed_with_original_inputs_preserved": true,
+    "relocated_native_completed_with_original_inputs_preserved": true,
+    "exact_source_ownership_meshes_and_shaders": true,
+    "exact_png_bytes": true,
+    "exact_raw_exr_values": true,
+    "all_source_dependency_app_and_consumer_hashes_unchanged": true,
+    "original_application_identity": true,
+    "original_source_identity": true
+  },
+  "application_sha256": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
+  "source_sha256": "d6942fd9f3b9f2b5b4f51f88e8be001da169c1b68c398a4ec25b64f641b98932",
+  "relocated_source_sha256": "ee54930b2887d2b43ccf37129e508b85fc4ae5b413ea76daeabc57251fc4b7f8",
+  "source_dependency_files": 129,
+  "time_seconds": 0.5208333333333334,
+  "camera": {
+    "position": [
+      0.00035,
+      -0.56,
+      0.02
+    ],
+    "target": [
+      0.00035,
+      0.065,
+      -0.025
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 31
+  },
+  "settings": {
+    "width": 480,
+    "height": 600,
+    "spp": 32,
+    "batch_spp": 1,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "threads": 2,
+    "seed": 183,
+    "max_depth": 5,
+    "denoise": false,
+    "aov": false
+  },
+  "settings_sha256": "95d27b5547958789dfc6b15411148b7f1b7d90bfda81d5665492083d7c0470ad",
+  "comparison": {
+    "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/native-pair/comparison.json",
+    "sha256": "03ab9658d0a82bfae04585040c728201bc10fca85a879e16f259c18060d43112",
+    "bytes": 4726
+  },
+  "artifacts": {
+    "original": {
+      "png": {
+        "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/native_original/frame.png",
+        "sha256": "1cb0529ad79ee04945b1c454bd1fe2c0ac98ad0bf2254041bad4354ad578db58",
+        "bytes": 422057
+      },
+      "linear_exr": {
+        "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/native_original/linear.exr",
+        "sha256": "32953770fd5490eeeb368c96d508df8862152e0ad481cf5a68804ba4f43be5aa",
+        "bytes": 2620808
+      },
+      "native_receipt": {
+        "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/native_original/native.json",
+        "sha256": "16206c88b22897cec056f84d6b5eac2c0e73556305edb83f94e166d6db2ade97",
+        "bytes": 160863
+      }
+    },
+    "relocated": {
+      "png": {
+        "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/native_relocated/frame.png",
+        "sha256": "1cb0529ad79ee04945b1c454bd1fe2c0ac98ad0bf2254041bad4354ad578db58",
+        "bytes": 422057
+      },
+      "linear_exr": {
+        "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/native_relocated/linear.exr",
+        "sha256": "32953770fd5490eeeb368c96d508df8862152e0ad481cf5a68804ba4f43be5aa",
+        "bytes": 2620808
+      },
+      "native_receipt": {
+        "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/native_relocated/native.json",
+        "sha256": "a35a44a83cf610354c25f6b0dd307ea80b78541ee621dcdb3371a8e5825ea5d1",
+        "bytes": 161306
+      }
+    }
+  },
+  "input_manifest_verification": [
+    {
+      "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/relocated/project/input/closure.json",
+      "sha256": "baa24c8cc14ab02ce5e5edf99428b8e3e6cb8db18a84c9743f25bf46cb5d4312",
+      "bytes": 92446
+    },
+    {
+      "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/native_original/observation-project/renders/render_0123bba69c6a/input/closure.json",
+      "sha256": "f445ce82e17cd051cd4e5174b2d6d5b0400c65f6b9b528d6679e92d913e1c111",
+      "bytes": 108992
+    },
+    {
+      "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/native_original/observation-project/renders/render_0123bba69c6a/compiled-input/closure.json",
+      "sha256": "9b529fabd62d50df34312e99d899796f503799c38d10374672fdab700bdfc047",
+      "bytes": 139513
+    },
+    {
+      "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/native_relocated/observation-project/renders/render_784573f7392d/input/closure.json",
+      "sha256": "69e3020adf13797f602fb0eaea9da5a3829dca0bccc2d2c9279e177b904360f7",
+      "bytes": 109379
+    },
+    {
+      "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/native_relocated/observation-project/renders/render_784573f7392d/compiled-input/closure.json",
+      "sha256": "7633130a0ca25a1ea8f1995b1fee74ceb3f585ebfd09f873f5ee0b13957f8028",
+      "bytes": 139972
+    }
+  ],
+  "png_byte_exact": true,
+  "exr_file_byte_exact": true,
+  "exr_values_exact": true,
+  "exr_different_channel_values": 0,
+  "exr_max_absolute_difference": 0.0,
+  "exr_max_ulp_distance": 0,
+  "comparison_exception": null,
+  "visual_quality_accepted": false,
+  "scope": "One ordinary public native render at 25/48 s in each freshly captured observation project, original source versus source reopened in a new directory. Exact consumed mesh/material/texture inputs, matched settings and threads, PNG bytes and Float32 EXR values checked without tolerances or selected rerenders. No artistic or final-character acceptance."
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "imaginery.surface-attachment-work-index.v051",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "repository_version": "v0.5.1-progress.13",
+  "application_implementation_hash": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
+  "status": "bounded_progress_published_continuing_goal",
+  "source_sha256": "d6942fd9f3b9f2b5b4f51f88e8be001da169c1b68c398a4ec25b64f641b98932",
+  "source_retained_path": "current-turn/hair_surface_work/attempt_a/project",
+  "steps": [
+    {
+      "id": "SA01",
+      "depends": [],
+      "status": "verified",
+      "objective": "Continuous parent fields through existing attachment ownership",
+      "evidence": "verification/source-preservation.json"
+    },
+    {
+      "id": "SA02",
+      "depends": [
+        "SA01"
+      ],
+      "status": "verified",
+      "objective": "Legacy and non-head public sources with independent tamper rejection",
+      "evidence": "verification/integrated-regression.json"
+    },
+    {
+      "id": "SA03",
+      "depends": [
+        "SA02"
+      ],
+      "status": "verified",
+      "objective": "Actual animated GLB and fresh-process source reopening",
+      "evidence": "verification/actual-character.json"
+    },
+    {
+      "id": "SA04",
+      "depends": [
+        "SA03"
+      ],
+      "status": "verified",
+      "objective": "Raw native PNG/EXR reopen pair",
+      "evidence": "verification/native-reopen.json"
+    },
+    {
+      "id": "SA05",
+      "depends": [
+        "SA01"
+      ],
+      "status": "measured_visible_defect_open",
+      "objective": "Separate deformation from actual hair self-shadowing",
+      "evidence": "verification/deformation-comparison.json"
+    },
+    {
+      "id": "SA06",
+      "depends": [
+        "SA05"
+      ],
+      "status": "rejected_visual_experiment",
+      "objective": "Test original-quad bilinear refinement",
+      "evidence": "verification/rejected-bilinear-comparison.json"
+    },
+    {
+      "id": "SA07",
+      "depends": [
+        "SA05",
+        "SA06"
+      ],
+      "status": "diagnosed",
+      "objective": "Compare source rest, fitting and posed warp with rigid controls",
+      "evidence": "verification/rest-shape-diagnosis.json"
+    },
+    {
+      "id": "SA08",
+      "depends": [
+        "SA03",
+        "SA04",
+        "SA07"
+      ],
+      "status": "published_with_this_version",
+      "objective": "Retain attempts and publish over the complete parent tree"
+    }
+  ],
+  "evidence_root": "evidence/surface-attachment-v051",
+  "limits": [
+    "Continuous surface-weight transfer improves the measured attachment deformation. Upright dark hair strips remain in the actual native images.",
+    "The bilinear refinement experiment has its own implementation and source identities. Its 36 tests and denser mesh do not establish a visible repair; its code and source are retained as a rejected visual experiment, outside the integrated application.",
+    "The exact rest-pose probe shows the target card bends predate posing. Rigid controls reproduce the same light blockers; a broader nonrigid scalp deformation remains measurable.",
+    "The public surface profile retains at most four exact positive joint influences. A fifth support is rejected without truncation or implicit renormalization.",
+    "Current exact PNG/EXR portability is scoped to the retained CPU pose pair and fixed render settings.",
+    "Attachments cover six times. The parent consumer covers six times including the distinct facial and normal-correction endpoints. Original out-of-clock and missing-union-endpoint invocations remain separate failed scope attempts.",
+    "Full-body anatomy, cropped neck/shoulder geometry, recessed lids, eye optics and perceptual acting remain open.",
+    "The existing 88-frame motion clip retains its progress.11 identity. This milestone does not relabel it as an output of the new attachment profile."
+  ],
+  "next_dependency_ready_work": [
+    "Evaluate a source-owned Catmull-Clark smoothing probe using the existing polygon subdivision implementation; compare the same visible scalp defect before adopting it.",
+    "Repair cropped neck/shoulder geometry, recessed lid shape and eye optics while preserving retained manual source and facial control.",
+    "Continue complete anatomy and perceptual acting review, then the unchanged six character outcomes, detailed small-town game and both film modes."
+  ],
+  "character_quality_accepted": false,
+  "product_accepted": false
+}

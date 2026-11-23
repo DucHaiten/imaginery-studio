@@ -1,0 +1,143 @@
+{
+  "application_sha256": "5356578e51293a493065f26af16af25c242d8a08e25eff9d4e791a1128ad1ab0",
+  "source_before": {
+    "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/attempt_a/project/project.json",
+    "sha256": "d6942fd9f3b9f2b5b4f51f88e8be001da169c1b68c398a4ec25b64f641b98932"
+  },
+  "source_after": {
+    "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/attempt_b_checked/project/project.json",
+    "sha256": "214e6f8553d1b4d0f7bad5b0b5d090bfdcc9b017dccb3bd42ddd1bda37b0ba27"
+  },
+  "time_seconds": 0.5208333333333334,
+  "camera_settings_match": true,
+  "native_checks_passed": true,
+  "source_preservation": {
+    "passed": true,
+    "checks": {
+      "only_selected_attachment_owned_fields_and_revision_changed": true,
+      "original_source_bytes_unchanged": true,
+      "original_dependencies_unchanged": true,
+      "application_bytes_unchanged": true
+    },
+    "owned_writes": [
+      "actor_attachments.face-actor-scalp-hair",
+      "revision",
+      "entities.face-actor-scalp-hair.geometry"
+    ],
+    "protected": "Parent rig, skin, rest mesh, facial/ocular/oral controls, normal correction, paint, materials and complete timeline; child geometry changes only for explicit refinement"
+  },
+  "refinement": {
+    "method": "bilinear source quad subdivision, linear shared edges, normalized interpolated authored normals",
+    "subdivisions_per_quad_edge": 2,
+    "original_vertices": 2061,
+    "original_triangles": 3344,
+    "source_quads": 1672,
+    "result_vertices": 7684,
+    "result_triangles": 13376,
+    "all_input_corner_positions_normals_uv_retained": true,
+    "geometry_validation": "Float32 source/output triangles have nonzero area; bilinear Jacobian has no singularity within 64 Float64 eps of its corner scale; output winding follows each patch",
+    "maximum_change_from_original_diagonal_at_sampled_parameters_m": 0.0034498819868272585,
+    "geometry_scope": "new samples of the same explicit four-corner source patches; original corners and straight shared edges stay fixed",
+    "corner_rest_rule": "current raw child plus current parent anchor minus retained anchor, quantized through the ordinary Float32 rest writer",
+    "maximum_carried_parent_rest_displacement_m": 0.0
+  },
+  "compiled_changed_parts": [
+    {
+      "entity_id": "face-actor-scalp-hair",
+      "part_id": "face-actor-scalp-hair/cards",
+      "equal_position_topology_normal_uv": [
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "compiled_unchanged_parts": [
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "anatomy"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "collar"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "eye-0"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "eye-1"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "oral-upper-teeth"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "oral-lower-teeth"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "oral-lining"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "oral-tongue"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "ocular-left-upper-lid"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "ocular-left-lower-lid"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "ocular-left-iris"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "ocular-left-pupil"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "ocular-right-upper-lid"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "ocular-right-lower-lid"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "ocular-right-iris"
+    },
+    {
+      "entity_id": "anatomical-specimen",
+      "part_id": "ocular-right-pupil"
+    },
+    {
+      "entity_id": "face-actor-eyebrows",
+      "part_id": "face-actor-eyebrows/cards"
+    }
+  ],
+  "old_compiled_corners_retained": {
+    "positions": true,
+    "normals": true,
+    "uv": true
+  },
+  "corner_comparison_method": "Original source vertex indices mapped through first incident raw face corner into each native flattened packet; all old source vertices are used.",
+  "before_png_sha256": "1cb0529ad79ee04945b1c454bd1fe2c0ac98ad0bf2254041bad4354ad578db58",
+  "after_png_sha256": "e79a891d1b89a76eeb75651555dc3e5ecb0d1dee731a512de15b03ac3fbe9bc6",
+  "baseline_png_equals_original_surface_weight_attempt_a": true,
+  "direct_view_observation": "Viewed the same 480x600 native front frame at 25/48 seconds. The two upright dark hair strips remain visibly present. No convincing strip-removal benefit is accepted from the bilinear refinement. The angular outer cap boundary, cropped shoulder openings, collar, and ocular appearance remain.",
+  "ray_probe": {
+    "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/b-shadow-probe.json",
+    "sha256": "5abafa72db4c8d9a40e2116f3602850c1755f1051a76c671a5d20e2007373925"
+  },
+  "interpretation": "Existing four-corner card patches and neighboring card overlap continue to occlude the point rim. The probe rejects the hypothesis that subdividing the existing quad diagonals alone resolves the visible upright strips.",
+  "visual_quality_accepted": false,
+  "recommended_disposition": "Retain B as an unaccepted visual/source probe; continuous surface-weight transfer in A has independent numeric improvement but no accepted visual strip fix."
+}

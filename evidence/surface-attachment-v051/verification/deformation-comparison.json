@@ -1,0 +1,49 @@
+{
+  "schema": "imaginery.surface-weight-attachment-native-comparison.v1",
+  "source_sha256": "5aa2d7c9fb1149867373deb8c26909bf81c769343ae88e43a9596699ec9bbed7",
+  "original_child_mesh_sha256": "b6c53590064568ac756d3c35d5016ecb57808c116ff18b9dd8c08d2c577d5b59",
+  "time_seconds": 0.5208333333333334,
+  "triangles": 3344,
+  "samples": {
+    "native_before": {
+      "png": "/workspace/scratch/47c37268c3bc/hair_surface_work/native_before/frame.png",
+      "png_sha256": "c988bc2097c774acb2a4f016961bae58deedf0f1366dcf2966f4fb729fc47230",
+      "native_receipt_sha256": "61e2410aa8da4d5da0351bae0367ca26609aca84032c802a410c1926c90fe252",
+      "area_ratio_minimum": 0.04633684083819389,
+      "area_ratio_median": 0.9987722039222717,
+      "area_ratio_maximum": 2.0497894287109375,
+      "triangles_below_half_rest_area": 2,
+      "triangles_above_double_rest_area": 2
+    },
+    "native_after": {
+      "png": "/workspace/scratch/47c37268c3bc/hair_surface_work/native_after/frame.png",
+      "png_sha256": "1cb0529ad79ee04945b1c454bd1fe2c0ac98ad0bf2254041bad4354ad578db58",
+      "native_receipt_sha256": "2c33fb31ae1c2288062a2ffda241c08e1fe74e37383480344860aa596df4ca5e",
+      "area_ratio_minimum": 0.7842683792114258,
+      "area_ratio_median": 1.0067896842956543,
+      "area_ratio_maximum": 1.5065585374832153,
+      "triangles_below_half_rest_area": 0,
+      "triangles_above_double_rest_area": 0
+    }
+  },
+  "changed_compiled_parts": [
+    [
+      "face-actor-scalp-hair",
+      "face-actor-scalp-hair/cards"
+    ]
+  ],
+  "scalp_corner_displacement_m": {
+    "maximum": 0.0016359072178602219,
+    "median": 7.987715798662975e-05
+  },
+  "visual_observation": {
+    "reviewer": "assistant /root/inspect_visual_frontier",
+    "viewed": [
+      "native_before/frame.png",
+      "native_after/frame.png"
+    ],
+    "measured_scope": "Exact same native settings and pose on same application; source changes only scalp binding and revision",
+    "observed": "Prominent dark upright strips on image-right hair remain visible in both frames; no claim that visible defect is fixed. Shoulder cutouts and collar remain unchanged.",
+    "final_character_quality_accepted": false
+  }
+}

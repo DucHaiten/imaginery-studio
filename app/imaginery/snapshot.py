@@ -6,7 +6,7 @@ from .store import atomic_json, digest, evaluate_timeline
 
 PROCEDURAL_KINDS={'wall','terrain','stairs','frame','arch','rock','boolean'}
 MODULE=Path(__file__).resolve().parent
-COMPILER_HASH=hashlib.sha256(b''.join((MODULE/name).read_bytes() for name in ['snapshot.py','meshes.py','geometry.py','fields.py','bindings.py','physics.py','geometry_v050.py','actors.py','actor_surface.py','authoring_geometry.py','gpu_actor_adapter.py','gpu_deform.py','face_body_composition.py','surface_domain.py','authoring_surface_domain.py','surface_paint.py','authoring_surface_paint.py','material_coordinates.py','appearance_hair.py','oral_region.py','operation_reads.py'])).hexdigest()
+COMPILER_HASH=hashlib.sha256(b''.join((MODULE/name).read_bytes() for name in ['snapshot.py','meshes.py','geometry.py','fields.py','bindings.py','physics.py','geometry_v050.py','actors.py','actor_surface.py','authoring_geometry.py','gpu_actor_adapter.py','gpu_deform.py','face_body_composition.py','surface_domain.py','authoring_surface_domain.py','surface_paint.py','authoring_surface_paint.py','material_coordinates.py','appearance_hair.py','appearance_surface_attachment.py','oral_region.py','operation_reads.py'])).hexdigest()
 
 def prepare_snapshot(source, project_dir, time=None, progress=None):
     from .operation_reads import validation_read_scope

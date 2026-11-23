@@ -1,0 +1,74 @@
+{
+  "schema": "imaginery.independent-surface-weight-review.v1",
+  "reviewer": "assistant /root/audit_next_implementation",
+  "date": "2026-11-23T16:49:45.798856+00:00",
+  "candidate": "/workspace/scratch/47c37268c3bc/hair_surface_candidate",
+  "source_frozen": false,
+  "reviewed_file_sha256": {
+    "app/imaginery/appearance_surface_attachment.py": "d584f3b80c846154cc5a54ccd4425e1ea6f311189c326c17f94bfc2439143acb",
+    "app/imaginery/appearance_hair.py": "f9c0e917d45b606fa8421e28655cf4a4cdeb805df147ad30785a4e5603a196a6",
+    "app/imaginery/snapshot.py": "42e937d4316fb32808dab43a6622ea886c03a085c003f9706722f42dd717f509",
+    "app/imaginery/tool_schemas_v050.py": "4bfa470a9d36c595643ded4fd6dc483104965be8c7478f3d22b71b9368a02855"
+  },
+  "blockers": [],
+  "fixed_in_review": [
+    {
+      "issue": "New surface helper omitted from compiler identity",
+      "resolution": "Producer added appearance_surface_attachment.py to snapshot.COMPILER_HASH",
+      "verified": true
+    }
+  ],
+  "nearest_triangle_oracle": {
+    "independent_consumer": "trimesh.triangles.closest_point",
+    "random_seed": 876,
+    "points": 129,
+    "parent_triangles": 60,
+    "max_position_error_m": 1.8077916148247564e-15,
+    "max_distance_error_m": 4.440892098500626e-16
+  },
+  "public_non_head_fixture": {
+    "input": "Articulated rectangular fin with a separate membrane covering both triangles",
+    "test_file": "test_non_head_surface_attachment.py",
+    "test_sha256": "acca608509b87ca953761a6f5a63e8e60e01cccbe23eb9f236eef1959fc8dcd2",
+    "junit": "attempt_b_junit.xml",
+    "junit_sha256": "e57814d8bf076bfa39c35ae39672bc57709bcd33a69276f36ad0245473d1cf58",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "sample_times_seconds": [
+      0,
+      0.37,
+      1,
+      1.63,
+      2
+    ],
+    "checks": [
+      "Public actor.rig and actor.attach_surface plus export.glb routes executed",
+      "Barycentric coordinates checked by analytical planar formulas",
+      "Decoded GLB skin checked against independent convex sums of known parent fields",
+      "Decoded POSITION morph arrays checked against analytical convex parent target fields",
+      "Decoded animated GLB positions/normals match native at keys and two off-key times",
+      "Source UV retained and source authoring/revision preserved during compile/export",
+      "Five positive joint influences rejected by public bind without source mutation"
+    ]
+  },
+  "prior_fixture_failure": {
+    "junit": "attempt_a_junit.xml",
+    "source": "attempt_a_fixture.py",
+    "cause": "Original square fixture correctly rejected by inherited generic-chain principal-axis ambiguity rule before any attachment code ran",
+    "repair": "Use a 1m by 2m planar fin; no producer change or assertion weakening"
+  },
+  "live_validation_review": [
+    "Schema/profile pair must match vertex or surface version",
+    "Binding/coordinate reference bytes and identities checked before use",
+    "Parent and child ordered topology checked, child single owner and identity local transform required",
+    "Convex finite barycentric rows and retained rest interpolation identities validated",
+    "Current parent skin/exclusions rechecked at resolve and more than four aggregate positive influences rejected",
+    "Current rig, skin and parent morph/control clock remain live; derived child is private snapshot data"
+  ],
+  "limits": [
+    "Review/test was on the development candidate; no claim of final frozen build verification",
+    "This test does not evaluate rendered hair appearance or full character quality",
+    "No producer file or root independent hair consumer edited by this reviewer"
+  ]
+}

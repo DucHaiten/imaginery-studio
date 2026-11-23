@@ -1,0 +1,98 @@
+{
+  "schema": "imaginery.surface-weight-actual-supported-consumer.v1",
+  "passed": false,
+  "application_sha256": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
+  "source_sha256": "d6942fd9f3b9f2b5b4f51f88e8be001da169c1b68c398a4ec25b64f641b98932",
+  "source_dependency_files": 129,
+  "glb": {
+    "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/original/candidates/surface-character-b9d04854d72f.glb",
+    "sha256": "3788e7b4dae6483e67651ac03a02b7e154ba274c68c161987fc315d0f38afc18",
+    "bytes": 72394504
+  },
+  "sample_times_seconds": [
+    0.0,
+    0.37,
+    0.5208333333333334,
+    1.2,
+    1.3583673469387756,
+    1.8125
+  ],
+  "parent_facial_clip_sample_times_seconds": {
+    "original": [
+      0.0,
+      0.37,
+      0.5208333333333334,
+      1.2,
+      1.3583673469387756
+    ],
+    "relocated": [
+      0.0,
+      0.37,
+      0.5208333333333334,
+      1.2,
+      1.3583673469387756
+    ]
+  },
+  "parent_sample_times_seconds": [
+    0.0,
+    0.37,
+    0.5208333333333334,
+    1.2,
+    1.3583673469387756
+  ],
+  "attachment_sample_times_seconds": [
+    0.0,
+    0.37,
+    0.5208333333333334,
+    1.2,
+    1.3583673469387756,
+    1.8125
+  ],
+  "checks": {
+    "original": {
+      "parent_original_facial_clip_consumer": false,
+      "six_time_attachments": true,
+      "source_owned_materials": true,
+      "source_and_dependencies_unchanged": true,
+      "initial_out_of_clip_parent_rejection_preserved": true
+    },
+    "relocated": {
+      "parent_original_facial_clip_consumer": false,
+      "six_time_attachments": true,
+      "source_owned_materials": true,
+      "source_and_dependencies_unchanged": true,
+      "initial_out_of_clip_parent_rejection_preserved": true
+    }
+  },
+  "reports": {
+    "original": {
+      "parent_supported_clip": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/original/parent-supported-clip.json",
+      "parent_supported_clip_sha256": "43239279c5a40faa7a32e8a2fca257bc434424a74bed7a617f3ddc40563b193e",
+      "initial_parent_rejection": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/original/parent.json",
+      "initial_parent_rejection_sha256": "efabb92806dfa830e3755321ac81397f8aca92bfa8942c7bf3e27a9fb2a3c5dc"
+    },
+    "relocated": {
+      "parent_supported_clip": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/relocated/parent-supported-clip.json",
+      "parent_supported_clip_sha256": "f63b561e94251ecee02126250ead6b785bde8da053c68f19c63521dd2d9a0122",
+      "initial_parent_rejection": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/relocated/parent.json",
+      "initial_parent_rejection_sha256": "7c17ba26befca17e5482e29a40105f6a03ffe1a5bfa43bf11d928922fadaf65d"
+    }
+  },
+  "all_original_relocated_native_mesh_bytes_exact": true,
+  "fresh_process_reopen_passed": false,
+  "original_parent_source_preserved": true,
+  "original_source_and_dependencies_unchanged": true,
+  "fresh_snapshot_process_pid": 18,
+  "original_export_process_pid": 6,
+  "supported_scope_consumer_pid": 5,
+  "runner_sha256": "a172f58058da5c3b7a78e565f00a9bc587eb0b87d0799f6f54ff7428c5fb3cc3",
+  "initial_summary": {
+    "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/summary.json",
+    "sha256": "0536980ea789886f6a82c73d8c00ce6690d4592c1d9903014d44921f88a5e793",
+    "passed": false,
+    "reason": "The six-time parent invocation includes 1.8125 s outside its declared original facial clip."
+  },
+  "rendered": false,
+  "visual_quality_accepted": false,
+  "scope": "The same public animated GLB: attachments and native relocated meshes at six times; parent geometry/normal/material-coordinate consumer at all five declared samples inside the original facial clip, including both endpoints and off-key time 0.37 s; source-owned card materials. Existing consumer thresholds and application bytes unchanged. PNG/EXR pair has a separate receipt."
+}

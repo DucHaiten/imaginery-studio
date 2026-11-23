@@ -303,6 +303,10 @@ def bind_attachment(source, root, args):
     from .actors import _rest_from_entity
     root = Path(root).resolve(); proposal = copy.deepcopy(source)
     actor_id = args['actor_id']; part_id = args['parent_part_id']
+    from . import appearance_surface_attachment as surface
+    deformation_profile = args.get('deformation_profile', PROFILE)
+    if deformation_profile not in (PROFILE, surface.PROFILE):
+        raise ValueError('Unknown surface attachment deformation profile')
     parent, part, parent_vertices, parent_faces = _parent(source, actor_id, part_id)
     attachment_id = _id(args.get('attachment_id', args['entity_id']), 'Attachment')
     eid = _id(args['entity_id'], 'Attachment entity')
@@ -325,7 +329,7 @@ def bind_attachment(source, root, args):
         entity, material, recipe = _makehuman_cards(proposal, root, args)
         proposal['entities'].append(entity); proposal['materials'][material['id']] = material
     elif profile == 'explicit':
-        recipe = {'profile': 'explicit', 'deformation': PROFILE}
+        recipe = {'profile': 'explicit', 'deformation': deformation_profile}
     else:
         raise ValueError('Unknown attachment input profile')
     entity = next((e for e in proposal['entities'] if e['id'] == eid), None)
@@ -338,7 +342,15 @@ def bind_attachment(source, root, args):
     vertices = np.asarray(current['vertices'], dtype=float)
     excluded = args.get('exclude_joint_ids', [])
     eligible, excluded = _eligible(parent, part, parent_faces, excluded)
-    if 'anchor_vertex_indices' in args:
+    if deformation_profile == surface.PROFILE:
+        if 'anchor_vertex_indices' in args:
+            raise ValueError('Surface weight transfer uses triangle coordinates, not vertex anchors')
+        arrays, distances = surface.bind_coordinates(vertices, parent_vertices, parent_faces, eligible)
+        anchors = arrays['anchor_vertex_indices']
+        surface.skin_rows(parent, anchors + part['vertex_start'], arrays['anchor_barycentric_weights'])
+        selection = 'closest fully eligible parent triangle; exact convex barycentric coordinates; lowest-face tie break'
+        recipe['deformation'] = 'surface_weight_lbs; current convex parent skin and morph field transfer, then child LBS'
+    elif 'anchor_vertex_indices' in args:
         anchors = np.asarray(args['anchor_vertex_indices'])
         if (anchors.dtype.kind not in 'iu' or anchors.shape != (len(vertices),)
                 or np.any(anchors < 0) or np.any(anchors >= len(parent_vertices))):
@@ -351,11 +363,13 @@ def bind_attachment(source, root, args):
     else:
         anchors, distances = _nearest(vertices, parent_vertices, eligible)
         selection = 'nearest eligible original anatomy vertex; deterministic lowest-index tie break'
-    arrays = {'anchor_vertex_indices': anchors, 'anchor_rest_positions': parent_vertices[anchors].copy(),
-              'child_rest_positions': vertices.copy(), 'rest_offsets': vertices - parent_vertices[anchors],
-              'eligible_parent_vertices': eligible}
+    if deformation_profile == PROFILE:
+        arrays = {'anchor_vertex_indices': anchors, 'anchor_rest_positions': parent_vertices[anchors].copy(),
+                  'child_rest_positions': vertices.copy(), 'rest_offsets': vertices - parent_vertices[anchors],
+                  'eligible_parent_vertices': eligible}
     reference = _arrays(root, 'vertex-attachment', arrays)
-    document = {'schema': SCHEMA, 'profile': PROFILE, 'attachment_id': attachment_id,
+    document = {'schema': SCHEMA if deformation_profile == PROFILE else surface.SCHEMA,
+        'profile': deformation_profile, 'attachment_id': attachment_id,
         'entity_id': eid, 'parent_actor_id': actor_id, 'parent_entity_id': parent['entity_id'],
         'parent_part_id': part_id, 'parent_topology': _topology(parent_vertices, parent_faces),
         'child_topology': _topology(vertices, current['faces']), 'coordinates': reference,
@@ -368,6 +382,11 @@ def bind_attachment(source, root, args):
         'source_edit_rule': 'same vertex/triangle correspondence retains anchors; child vertex edits change offsets; parent rest edits translate the anchored rest position; current skin, rig, morphs and clocks are read live',
         'runtime_rule': 'parent-anchor morph displacement followed by that anchor exact four-influence LBS; the rest offset receives the same weighted linear transform',
         'export_rule': 'standard skin and morph arrays plus parent joint channels; no animation frame bake'}
+    if deformation_profile == surface.PROFILE:
+        document['source_edit_rule'] = 'same parent/child topology retains triangle coordinates; child edits change offsets; parent rest edits shift the barycentric rest point; current rig, skin, morphs and clocks are read live'
+        document['runtime_rule'] = 'convex interpolation of parent morph and skin fields, then ordinary four-influence child LBS; this is not interpolation of already-skinned parent triangle positions'
+        document['ownership_policy']['candidate_scope'] = 'parent-part triangles whose three vertices satisfy the excluded-joint policy'
+        document['ownership_policy']['skin_support'] = 'at most four distinct positive joint influences after convex aggregation; reject rather than truncate'
     if existing:
         document['previous_binding'] = copy.deepcopy(existing)
     # All identity-bearing references above point to immutable binary arrays or
@@ -376,7 +395,7 @@ def bind_attachment(source, root, args):
     proposal.setdefault('actor_attachments', {})[attachment_id] = _document(root, 'binding', document)
     return proposal, {'attachment_id': attachment_id, 'entity_id': eid, 'parent_actor_id': actor_id,
         'binding': copy.deepcopy(proposal['actor_attachments'][attachment_id]),
-        'identity': document['identity'], 'profile': PROFILE, 'vertices': len(vertices),
+        'identity': document['identity'], 'profile': deformation_profile, 'vertices': len(vertices),
         'rest_offset_distance_m': document['rest_offset_distance_m'], 'ownership_policy': document['ownership_policy'],
         'parent_source_unchanged': proposal['actors'][actor_id] == source['actors'][actor_id],
         'visual_quality_accepted': False}
@@ -384,8 +403,10 @@ def bind_attachment(source, root, args):
 
 def _read_binding(source, root, reference):
     from .actors import _rest_from_entity
+    from . import appearance_surface_attachment as surface
     document = json.loads(_checked(reference, root).read_text())
-    if document.get('schema') != SCHEMA or document.get('profile') != PROFILE:
+    if (document.get('schema'), document.get('profile')) not in (
+            (SCHEMA, PROFILE), (surface.SCHEMA, surface.PROFILE)):
         raise ValueError('Unsupported actor attachment binding')
     if document.get('identity') != _binding_identity(document):
         raise ValueError('Attachment binding identity changed')
@@ -406,13 +427,16 @@ def _read_binding(source, root, reference):
     if _topology(current['vertices'], current['faces']) != document['child_topology']:
         raise ValueError('Attachment child vertex correspondence changed; explicitly rebind')
     with np.load(_checked(document['coordinates'], root), allow_pickle=False) as archive:
-        expected = {'anchor_vertex_indices', 'anchor_rest_positions', 'child_rest_positions',
-                    'rest_offsets', 'eligible_parent_vertices'}
+        expected = (surface.FIELDS if document['profile'] == surface.PROFILE else
+            {'anchor_vertex_indices', 'anchor_rest_positions', 'child_rest_positions',
+             'rest_offsets', 'eligible_parent_vertices'})
         if set(archive.files) != expected:
             raise ValueError('Attachment coordinate fields differ from their schema')
         arrays = {name: archive[name].copy() for name in archive.files}
     anchors = arrays['anchor_vertex_indices']; count = len(current['vertices'])
-    if (anchors.dtype.kind not in 'iu' or anchors.shape != (count,)
+    if document['profile'] == surface.PROFILE:
+        surface.validate_coordinates(arrays, count, parent_vertices, parent_faces)
+    elif (anchors.dtype.kind not in 'iu' or anchors.shape != (count,)
             or np.any(anchors < 0) or np.any(anchors >= len(parent_vertices))
             or any(arrays[name].shape != (count, 3) or not np.isfinite(arrays[name]).all()
                    for name in ('anchor_rest_positions', 'child_rest_positions', 'rest_offsets'))
@@ -425,6 +449,8 @@ def _read_binding(source, root, reference):
             or excluded != document['ownership_policy']['excluded_joint_ids']):
         raise ValueError('Attachment current skin violates its declared anatomy ownership policy')
     global_indices = anchors.astype(np.int64) + part['vertex_start']
+    if document['profile'] == surface.PROFILE:
+        surface.skin_rows(parent, global_indices, arrays['anchor_barycentric_weights'])
     return document, parent, entity, current, arrays, global_indices
 
 
@@ -462,6 +488,7 @@ dependencies of the resulting snapshot.
         return source
     from .actors import _rest_from_entity, mesh_identity
     from .face_body_composition import target_normal_basis
+    from . import appearance_surface_attachment as surface
     result = copy.deepcopy(source); root = Path(root).resolve(); clocks = {}; reports = []; owned_entities = set()
     for attachment_id, reference in source['actor_attachments'].items():
         doc, parent, original_entity, current, data, anchors = _read_binding(source, root, reference)
@@ -477,7 +504,11 @@ dependencies of the resulting snapshot.
         if parent_id not in clocks:
             clocks[parent_id] = _parent_clock(parent, root, source.get('timeline', {}).get('time', 0))
         parent_face, parent_arrays, effective = clocks[parent_id]
-        vertices = (np.asarray(current['vertices']) + np.asarray(parent['rest_mesh']['vertices'])[anchors]
+        parent_points = np.asarray(parent['rest_mesh']['vertices'])[anchors]
+        surface_weights = data.get('anchor_barycentric_weights')
+        if surface_weights is not None:
+            parent_points = np.einsum('ni,nij->nj', surface_weights, parent_points)
+        vertices = (np.asarray(current['vertices']) + parent_points
                     - data['anchor_rest_positions'])
         entity = next(e for e in result['entities'] if e['id'] == doc['entity_id'])
         # Preserve authored normals and UV while quantizing the new rest PLY
@@ -493,21 +524,27 @@ dependencies of the resulting snapshot.
             mesh['material'] = part['material']; parts.append(mesh)
         entity['geometry'] = {'parts': parts}; entity['params'] = {}
         rest = _rest_from_entity(result, root, doc['entity_id'])
-        indices, weights = _skin_rows(parent, anchors)
+        indices, weights = (_skin_rows(parent, anchors) if surface_weights is None else
+            surface.skin_rows(parent, anchors, surface_weights))
         skin = {'schema': 'imaginery.skin.v1', 'joint_indices': indices.tolist(), 'weights': weights.tolist(),
             'joint_order': copy.deepcopy(parent['skin']['joint_order']), 'rig_identity': parent['rig']['identity'],
-            'mesh_identity': mesh_identity(rest['vertices'], rest['faces']), 'method': 'exact_single_parent_vertex',
+            'mesh_identity': mesh_identity(rest['vertices'], rest['faces']),
+            'method': 'exact_single_parent_vertex' if surface_weights is None else 'convex_parent_surface_field',
             'influences': 4, 'normalization_max_error': float(np.abs(weights.sum(axis=1) - 1).max())}
         actor = {'schema': 'imaginery.actor.v1', 'entity_id': doc['entity_id'],
             'rest_mesh': rest, 'rig': copy.deepcopy(parent['rig']), 'skin': skin,
             'pose': copy.deepcopy(parent.get('pose', {}) if for_export else effective.get('pose', {})),
             'root_translation': copy.deepcopy(parent.get('root_translation', [0, 0, 0]) if for_export else effective.get('root_translation', [0, 0, 0])),
-            'motions': {}, 'attachment_derived': {'schema': SCHEMA, 'binding': copy.deepcopy(reference),
+            'motions': {}, 'attachment_derived': {'schema': doc['schema'], 'binding': copy.deepcopy(reference),
                 'binding_identity': doc['identity'], 'parent_actor_id': parent_id,
                 'parent_entity_id': parent['entity_id'], 'anchor_global_indices': anchors.tolist(),
                 'parent_skin_sha256': digest(parent['skin']), 'parent_rig_identity': parent['rig']['identity']}}
+        if surface_weights is not None:
+            actor['attachment_derived']['anchor_barycentric_weights'] = surface_weights.tolist()
         if parent_face:
             basis = parent_arrays['basis'][:, anchors].copy()
+            if surface_weights is not None:
+                basis = np.einsum('ni,knij->knj', surface_weights, basis)
             active = np.any(basis != 0, axis=(0, 2))
             arrays = {'rest': np.asarray(rest['vertices']), 'faces': np.asarray(rest['faces'], dtype=np.int64),
                 'basis': basis, 'times': parent_arrays['times'].copy(),
@@ -532,7 +569,7 @@ dependencies of the resulting snapshot.
             actor['attachment_derived']['parent_facial_deformation'] = copy.deepcopy(parent_face['deformation'])
         result.setdefault('actors', {})[aid] = actor
         reports.append({'attachment_id': attachment_id, 'entity_id': actor['entity_id'],
-            'parent_actor_id': parent_id, 'profile': PROFILE, 'vertices': len(rest['vertices']),
+            'parent_actor_id': parent_id, 'profile': doc['profile'], 'vertices': len(rest['vertices']),
             'binding_identity': doc['identity'], 'parent_skin_sha256': digest(parent['skin']),
             'parent_rig_identity': parent['rig']['identity'],
             'source_clock_seconds': float(source.get('timeline', {}).get('time', 0)),
