@@ -1,0 +1,889 @@
+{
+  "passed": true,
+  "checks": {
+    "actor_implementation_identities_reconstructed": true,
+    "forged_actor_identity_rejected": true,
+    "snapshot_exact_after_only_verified_implementation_identity_correspondence": true,
+    "native_corner_arrays_and_shaders_exact": true,
+    "every_artifact_exact_or_manifest_differs_only_by_reconstructed_identity": true,
+    "source_hash_exact": true,
+    "materials_exact": true,
+    "inputs_and_applications_unchanged": true,
+    "original_source_unchanged": true
+  },
+  "producer_sha256": "49b65e8e4e81c4dfbf956d42c600c5c63968fcc102f3d3d5ed080f5fb4712ebd",
+  "original_raw_comparison_sha256": "bb4e4f03c880210bf59aed9a0858f0cbdb1d4928395551d4a35c8d73b702777b",
+  "original_raw_comparison_preserved": true,
+  "runs": {
+    "baseline": {
+      "implementation_root": "/workspace/scratch/97c8792e2441/character_final/implementation",
+      "implementation_sha256": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8",
+      "implementation_unchanged": true,
+      "source_sha256": "649e3a74e636039fc77733edb3882c369f9811a86ae09d2da8773bb269586592",
+      "source_bytes_unchanged": true,
+      "source_object_unchanged": true,
+      "time_seconds": 0.25,
+      "prepare_wall_seconds": 31.302365914998518,
+      "prepare_cpu_seconds": 31.574305779,
+      "host_load_before": [
+        4.087890625,
+        3.49462890625,
+        3.28759765625
+      ],
+      "host_load_after": [
+        4.05126953125,
+        3.54443359375,
+        3.31103515625
+      ],
+      "max_rss_kib": 415840,
+      "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+      "threads_requested": 2,
+      "execution_note": "Fresh Python process, empty derived outputs, retained input files in page cache. Root v11 native video and other numeric work may run concurrently; the executor exposes only this invocation process namespace.",
+      "snapshot_sha256": "8f904539074f6f25ebddabd03cdb00d80e41c59784c244a552689f5ac056f923",
+      "fingerprints_sha256": "1a971d8a9f22a65491f18a7a0bf3013e7325caae8c157f4fb573a78c1b200b2f",
+      "artifact_count": 49,
+      "artifact_bytes": 16567215
+    },
+    "candidate": {
+      "implementation_root": "/workspace/scratch/97c8792e2441/performance_candidate/implementation",
+      "implementation_sha256": "58ee069557c2c784bcf9a26c7df8d0ac953624ba43113d999a012b8010b26785",
+      "implementation_unchanged": true,
+      "source_sha256": "649e3a74e636039fc77733edb3882c369f9811a86ae09d2da8773bb269586592",
+      "source_bytes_unchanged": true,
+      "source_object_unchanged": true,
+      "time_seconds": 0.25,
+      "prepare_wall_seconds": 20.192764799001452,
+      "prepare_cpu_seconds": 20.407190425,
+      "host_load_before": [
+        4.046875,
+        3.55224609375,
+        3.31494140625
+      ],
+      "host_load_after": [
+        4.3125,
+        3.646484375,
+        3.35205078125
+      ],
+      "max_rss_kib": 421600,
+      "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+      "threads_requested": 2,
+      "execution_note": "Fresh Python process, empty derived outputs, retained input files in page cache. Root v11 native video and other numeric work may run concurrently; the executor exposes only this invocation process namespace.",
+      "snapshot_sha256": "badfc2f43a53a40dda6b7d17e9acd4fb869ee06007bb07bf593bf5894075c15c",
+      "fingerprints_sha256": "1a971d8a9f22a65491f18a7a0bf3013e7325caae8c157f4fb573a78c1b200b2f",
+      "artifact_count": 49,
+      "artifact_bytes": 16567215
+    }
+  },
+  "actors": {
+    "baseline": {
+      "face-actor": {
+        "identity": "bfe23acfd023679f483eca0d452df19fabf7d379f09ea5996d944518bc3a6709",
+        "directory": "geometry/actor-bfe23acfd023679f483eca0d/",
+        "implementation_inputs": {
+          "adapter": "86f63ecf9cba17ddeb0495ebe60dc48dc69e2b359ff10e4a53da5b23dfa115c9",
+          "surface_adapter": "d5682e4e551ab5023f1a44837064a9873911ad50e597e8b7e572fea68f8b0d1a"
+        }
+      },
+      "attachment:face-actor-scalp-hair": {
+        "identity": "b9ed4c6cc46fabb7dd8b060ee223c72bc26250602971a634b152558e5e73c410",
+        "directory": "geometry/actor-b9ed4c6cc46fabb7dd8b060e/",
+        "implementation_inputs": {
+          "adapter": "86f63ecf9cba17ddeb0495ebe60dc48dc69e2b359ff10e4a53da5b23dfa115c9"
+        }
+      },
+      "attachment:face-actor-eyebrows": {
+        "identity": "4783b032807b68252353a6b75e55dc63c863fbeb444938d5f759f71c36373455",
+        "directory": "geometry/actor-4783b032807b68252353a6b7/",
+        "implementation_inputs": {
+          "adapter": "86f63ecf9cba17ddeb0495ebe60dc48dc69e2b359ff10e4a53da5b23dfa115c9"
+        }
+      }
+    },
+    "candidate": {
+      "face-actor": {
+        "identity": "2929788a34fb28b5c8047153f511b3b10810559120f132ddf6be0b05288d6be6",
+        "directory": "geometry/actor-2929788a34fb28b5c8047153/",
+        "implementation_inputs": {
+          "adapter": "86f63ecf9cba17ddeb0495ebe60dc48dc69e2b359ff10e4a53da5b23dfa115c9",
+          "surface_adapter": "e91ff76d826d31d1ee31e3e01397f26051284636332ef7a7818745eb5bd12888"
+        }
+      },
+      "attachment:face-actor-scalp-hair": {
+        "identity": "b9ed4c6cc46fabb7dd8b060ee223c72bc26250602971a634b152558e5e73c410",
+        "directory": "geometry/actor-b9ed4c6cc46fabb7dd8b060e/",
+        "implementation_inputs": {
+          "adapter": "86f63ecf9cba17ddeb0495ebe60dc48dc69e2b359ff10e4a53da5b23dfa115c9"
+        }
+      },
+      "attachment:face-actor-eyebrows": {
+        "identity": "4783b032807b68252353a6b75e55dc63c863fbeb444938d5f759f71c36373455",
+        "directory": "geometry/actor-4783b032807b68252353a6b7/",
+        "implementation_inputs": {
+          "adapter": "86f63ecf9cba17ddeb0495ebe60dc48dc69e2b359ff10e4a53da5b23dfa115c9"
+        }
+      }
+    }
+  },
+  "compiler_metadata": {
+    "baseline": {
+      "compiler_hash": "7971d979a30134dfa95be269c724f12037fcb69a4a4e8ce8178b03777ed55500",
+      "compiler_identity": {
+        "schema_version": 1,
+        "scope": "python-native-only",
+        "sha256": "7971d979a30134dfa95be269c724f12037fcb69a4a4e8ce8178b03777ed55500"
+      }
+    },
+    "candidate": {
+      "compiler_hash": "42ada781b9ead57438d60cfabe636fb1ce40284d5d621353eb3cd9c04b760e94",
+      "compiler_identity": {
+        "schema_version": 1,
+        "scope": "python-native-only",
+        "sha256": "42ada781b9ead57438d60cfabe636fb1ce40284d5d621353eb3cd9c04b760e94"
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "correspondence": "geometry/actor_attachments/300ca0d7b582b31570c62b9e49b5b6fb6c1e58e0f2eb17bfbbc259ced921edce/derived-facial-deformation.lock",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor_attachments/300ca0d7b582b31570c62b9e49b5b6fb6c1e58e0f2eb17bfbbc259ced921edce/derived-facial-deformation.lock",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor_attachments/300ca0d7b582b31570c62b9e49b5b6fb6c1e58e0f2eb17bfbbc259ced921edce/derived-facial-deformation.lock",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "correspondence": "geometry/actor_attachments/300ca0d7b582b31570c62b9e49b5b6fb6c1e58e0f2eb17bfbbc259ced921edce/derived-facial-deformation.npz",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor_attachments/300ca0d7b582b31570c62b9e49b5b6fb6c1e58e0f2eb17bfbbc259ced921edce/derived-facial-deformation.npz",
+        "sha256": "ca3b4978a6a6a98932cf74d0a7edcb8055d5ca3c9cb9f34613861cffc7c5bee0",
+        "bytes": 47962
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor_attachments/300ca0d7b582b31570c62b9e49b5b6fb6c1e58e0f2eb17bfbbc259ced921edce/derived-facial-deformation.npz",
+        "sha256": "ca3b4978a6a6a98932cf74d0a7edcb8055d5ca3c9cb9f34613861cffc7c5bee0",
+        "bytes": 47962
+      }
+    },
+    {
+      "correspondence": "geometry/actor_attachments/86ca0c8ed91110e46c3c487ff2eeffc758c34d579b6164e6232b62a234a69f69/derived-facial-deformation.lock",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor_attachments/86ca0c8ed91110e46c3c487ff2eeffc758c34d579b6164e6232b62a234a69f69/derived-facial-deformation.lock",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor_attachments/86ca0c8ed91110e46c3c487ff2eeffc758c34d579b6164e6232b62a234a69f69/derived-facial-deformation.lock",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "correspondence": "geometry/actor_attachments/86ca0c8ed91110e46c3c487ff2eeffc758c34d579b6164e6232b62a234a69f69/derived-facial-deformation.npz",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor_attachments/86ca0c8ed91110e46c3c487ff2eeffc758c34d579b6164e6232b62a234a69f69/derived-facial-deformation.npz",
+        "sha256": "b8eff336b152e7966f1cf92c7ee5e610f2b625cbe292addf85e2b06f2c5698ac",
+        "bytes": 6446
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor_attachments/86ca0c8ed91110e46c3c487ff2eeffc758c34d579b6164e6232b62a234a69f69/derived-facial-deformation.npz",
+        "sha256": "b8eff336b152e7966f1cf92c7ee5e610f2b625cbe292addf85e2b06f2c5698ac",
+        "bytes": 6446
+      }
+    },
+    {
+      "correspondence": "geometry/actor_attachments/b3d3c36ab09318ccfa71269518ae146964bc96e0dfdf998b40435d788dc58b60/cards.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor_attachments/b3d3c36ab09318ccfa71269518ae146964bc96e0dfdf998b40435d788dc58b60/cards.ply",
+        "sha256": "1f27cc9f486048c9f959ae4f3d6da344c41866201a7e463386b68f625324994b",
+        "bytes": 6830
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor_attachments/b3d3c36ab09318ccfa71269518ae146964bc96e0dfdf998b40435d788dc58b60/cards.ply",
+        "sha256": "1f27cc9f486048c9f959ae4f3d6da344c41866201a7e463386b68f625324994b",
+        "bytes": 6830
+      }
+    },
+    {
+      "correspondence": "geometry/actor_attachments/d35329d875be258b6996ffbe0df3ac919a38d99a1d152200f48a73ed7224fcd7/cards.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor_attachments/d35329d875be258b6996ffbe0df3ac919a38d99a1d152200f48a73ed7224fcd7/cards.ply",
+        "sha256": "b6c53590064568ac756d3c35d5016ecb57808c116ff18b9dd8c08d2c577d5b59",
+        "bytes": 109728
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor_attachments/d35329d875be258b6996ffbe0df3ac919a38d99a1d152200f48a73ed7224fcd7/cards.ply",
+        "sha256": "b6c53590064568ac756d3c35d5016ecb57808c116ff18b9dd8c08d2c577d5b59",
+        "bytes": 109728
+      }
+    },
+    {
+      "correspondence": "geometry/material_coordinates/08100ae06b03307e505d816315fef784f3d587cbaec9cc15a8585e32e88a474d.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/material_coordinates/08100ae06b03307e505d816315fef784f3d587cbaec9cc15a8585e32e88a474d.ply",
+        "sha256": "977bb76ab167ad922fc49f74ecede4d1555b11bde461afd656f42b3ec97d9993",
+        "bytes": 178192
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/material_coordinates/08100ae06b03307e505d816315fef784f3d587cbaec9cc15a8585e32e88a474d.ply",
+        "sha256": "977bb76ab167ad922fc49f74ecede4d1555b11bde461afd656f42b3ec97d9993",
+        "bytes": 178192
+      }
+    },
+    {
+      "correspondence": "geometry/material_coordinates/13f332632bbd9cc7c3620b3ebc8e0dc2a36e57e6470ce3aab659ab082d258983.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/material_coordinates/13f332632bbd9cc7c3620b3ebc8e0dc2a36e57e6470ce3aab659ab082d258983.ply",
+        "sha256": "758dab1b4a2261e1c2578e5f27f30010fd2fa112fcb4db2c5d1b0ef003b60cbb",
+        "bytes": 57855
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/material_coordinates/13f332632bbd9cc7c3620b3ebc8e0dc2a36e57e6470ce3aab659ab082d258983.ply",
+        "sha256": "758dab1b4a2261e1c2578e5f27f30010fd2fa112fcb4db2c5d1b0ef003b60cbb",
+        "bytes": 57855
+      }
+    },
+    {
+      "correspondence": "geometry/material_coordinates/3a14b914ca69773fbcf2fe485d3352f36f30dbc2393c17de3039fe6c3ffd81e3.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/material_coordinates/3a14b914ca69773fbcf2fe485d3352f36f30dbc2393c17de3039fe6c3ffd81e3.ply",
+        "sha256": "7f67e3a4e467dedabdcebb1695bcf8a0c99472ec0ddf1370a21e73046320ba31",
+        "bytes": 186149
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/material_coordinates/3a14b914ca69773fbcf2fe485d3352f36f30dbc2393c17de3039fe6c3ffd81e3.ply",
+        "sha256": "7f67e3a4e467dedabdcebb1695bcf8a0c99472ec0ddf1370a21e73046320ba31",
+        "bytes": 186149
+      }
+    },
+    {
+      "correspondence": "geometry/material_coordinates/58b1dead46f3bfd7ba9b2cae2a6bfbb5ebc786ad827d8a09b37f1a248e137ff9.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/material_coordinates/58b1dead46f3bfd7ba9b2cae2a6bfbb5ebc786ad827d8a09b37f1a248e137ff9.ply",
+        "sha256": "aebb2617070da15431705360559f983c6651c9e8d68793ce12e5b94a844cc00b",
+        "bytes": 186040
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/material_coordinates/58b1dead46f3bfd7ba9b2cae2a6bfbb5ebc786ad827d8a09b37f1a248e137ff9.ply",
+        "sha256": "aebb2617070da15431705360559f983c6651c9e8d68793ce12e5b94a844cc00b",
+        "bytes": 186040
+      }
+    },
+    {
+      "correspondence": "geometry/material_coordinates/6546148dfa6c6ab3e84591d65bb6f27ce13380be20aa2948eb00eeccb4b575f3.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/material_coordinates/6546148dfa6c6ab3e84591d65bb6f27ce13380be20aa2948eb00eeccb4b575f3.ply",
+        "sha256": "afc2f7ccd54c654e75c2de889319cfd015e969e0fc7fb893a401fb9d3751f2fa",
+        "bytes": 178192
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/material_coordinates/6546148dfa6c6ab3e84591d65bb6f27ce13380be20aa2948eb00eeccb4b575f3.ply",
+        "sha256": "afc2f7ccd54c654e75c2de889319cfd015e969e0fc7fb893a401fb9d3751f2fa",
+        "bytes": 178192
+      }
+    },
+    {
+      "correspondence": "geometry/material_coordinates/95c90171f34bb559d5cbf38e9eb15a405777587b9873e1a623d8d328fac7b0c9.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/material_coordinates/95c90171f34bb559d5cbf38e9eb15a405777587b9873e1a623d8d328fac7b0c9.ply",
+        "sha256": "e8ce948a2201c9e285c02ae0e00052fa1d745413ba8120ac4dfca5e34e5c347f",
+        "bytes": 186040
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/material_coordinates/95c90171f34bb559d5cbf38e9eb15a405777587b9873e1a623d8d328fac7b0c9.ply",
+        "sha256": "e8ce948a2201c9e285c02ae0e00052fa1d745413ba8120ac4dfca5e34e5c347f",
+        "bytes": 186040
+      }
+    },
+    {
+      "correspondence": "geometry/material_coordinates/c709fb62e3593616ce869d2dffb4cf5e1cb538346dcbde55b1410b40408b07d9.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/material_coordinates/c709fb62e3593616ce869d2dffb4cf5e1cb538346dcbde55b1410b40408b07d9.ply",
+        "sha256": "de8d4f6ecfb782b59616a0d71af16b0014bbef80318794683def237a2f43adaf",
+        "bytes": 57855
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/material_coordinates/c709fb62e3593616ce869d2dffb4cf5e1cb538346dcbde55b1410b40408b07d9.ply",
+        "sha256": "de8d4f6ecfb782b59616a0d71af16b0014bbef80318794683def237a2f43adaf",
+        "bytes": 57855
+      }
+    },
+    {
+      "correspondence": "geometry/material_coordinates/df08213f2c23943126bed429dcd45a9f757fbbd0f459946a75e6cea37298449c.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/material_coordinates/df08213f2c23943126bed429dcd45a9f757fbbd0f459946a75e6cea37298449c.ply",
+        "sha256": "70169f5eae452713e423e17f51eae351c4b8c0327ee710c4cf55f7191c97b55c",
+        "bytes": 809957
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/material_coordinates/df08213f2c23943126bed429dcd45a9f757fbbd0f459946a75e6cea37298449c.ply",
+        "sha256": "70169f5eae452713e423e17f51eae351c4b8c0327ee710c4cf55f7191c97b55c",
+        "bytes": 809957
+      }
+    },
+    {
+      "correspondence": "geometry/material_coordinates/f60a5f9dbf7a3edaa5046548732591d63b6afbe2de855c7c3ce536a509c236d6.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/material_coordinates/f60a5f9dbf7a3edaa5046548732591d63b6afbe2de855c7c3ce536a509c236d6.ply",
+        "sha256": "1a7ced4eb6781692ceb6197c3c40c3d984df550030649350b920f5bac77e6ba1",
+        "bytes": 185931
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/material_coordinates/f60a5f9dbf7a3edaa5046548732591d63b6afbe2de855c7c3ce536a509c236d6.ply",
+        "sha256": "1a7ced4eb6781692ceb6197c3c40c3d984df550030649350b920f5bac77e6ba1",
+        "bytes": 185931
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/attachment:face-actor-eyebrows/manifest.json",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-4783b032807b68252353a6b7/manifest.json",
+        "sha256": "e24419cffd915f3ffe62ca83c37b4290e49447229db86dd5a6ef3ad2ce38711c",
+        "bytes": 4837
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-4783b032807b68252353a6b7/manifest.json",
+        "sha256": "e24419cffd915f3ffe62ca83c37b4290e49447229db86dd5a6ef3ad2ce38711c",
+        "bytes": 4837
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/attachment:face-actor-eyebrows/mesh.bin",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-4783b032807b68252353a6b7/mesh.bin",
+        "sha256": "86a2d48790c07b4e357d7b2f47cca97af812213068d2a8ddeb5513162e9f6a0c",
+        "bytes": 20736
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-4783b032807b68252353a6b7/mesh.bin",
+        "sha256": "86a2d48790c07b4e357d7b2f47cca97af812213068d2a8ddeb5513162e9f6a0c",
+        "bytes": 20736
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/attachment:face-actor-eyebrows/mesh.glb",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-4783b032807b68252353a6b7/mesh.glb",
+        "sha256": "d6467f8fa9dd6c8fc1de4e6b914bf500b432b6e7a1ecab903b4df21a7e5fb1d3",
+        "bytes": 14968
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-4783b032807b68252353a6b7/mesh.glb",
+        "sha256": "d6467f8fa9dd6c8fc1de4e6b914bf500b432b6e7a1ecab903b4df21a7e5fb1d3",
+        "bytes": 14968
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/attachment:face-actor-eyebrows/mesh.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-4783b032807b68252353a6b7/mesh.ply",
+        "sha256": "07207542e01d5b19c8fc0d6a777b28a346a5c27ce3efc76968ee1a6f6b53c07d",
+        "bytes": 21230
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-4783b032807b68252353a6b7/mesh.ply",
+        "sha256": "07207542e01d5b19c8fc0d6a777b28a346a5c27ce3efc76968ee1a6f6b53c07d",
+        "bytes": 21230
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/attachment:face-actor-eyebrows/part-755fce5a88e8cc1fec1f.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-4783b032807b68252353a6b7/part-755fce5a88e8cc1fec1f.ply",
+        "sha256": "07207542e01d5b19c8fc0d6a777b28a346a5c27ce3efc76968ee1a6f6b53c07d",
+        "bytes": 21230
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-4783b032807b68252353a6b7/part-755fce5a88e8cc1fec1f.ply",
+        "sha256": "07207542e01d5b19c8fc0d6a777b28a346a5c27ce3efc76968ee1a6f6b53c07d",
+        "bytes": 21230
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/attachment:face-actor-scalp-hair/manifest.json",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-b9ed4c6cc46fabb7dd8b060e/manifest.json",
+        "sha256": "948efc775a33efaba33b1791499b81bee693958c28c14a4cc3273bbd40ff1ef6",
+        "bytes": 4868
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-b9ed4c6cc46fabb7dd8b060e/manifest.json",
+        "sha256": "948efc775a33efaba33b1791499b81bee693958c28c14a4cc3273bbd40ff1ef6",
+        "bytes": 4868
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/attachment:face-actor-scalp-hair/mesh.bin",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-b9ed4c6cc46fabb7dd8b060e/mesh.bin",
+        "sha256": "29659630f6f750f533955ce0133724589b682a7db594b8d9581f085040af0121",
+        "bytes": 361152
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-b9ed4c6cc46fabb7dd8b060e/mesh.bin",
+        "sha256": "29659630f6f750f533955ce0133724589b682a7db594b8d9581f085040af0121",
+        "bytes": 361152
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/attachment:face-actor-scalp-hair/mesh.glb",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-b9ed4c6cc46fabb7dd8b060e/mesh.glb",
+        "sha256": "5a2ec9dff67149af3b7328b60245b3a2ae4f4ef331527745b022fa000d786d8b",
+        "bytes": 241932
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-b9ed4c6cc46fabb7dd8b060e/mesh.glb",
+        "sha256": "5a2ec9dff67149af3b7328b60245b3a2ae4f4ef331527745b022fa000d786d8b",
+        "bytes": 241932
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/attachment:face-actor-scalp-hair/mesh.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-b9ed4c6cc46fabb7dd8b060e/mesh.ply",
+        "sha256": "b08546a6b11d7b1ec2db06c3f0245ea310f24dde3901345fb5b8c045f9f6b62c",
+        "bytes": 364801
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-b9ed4c6cc46fabb7dd8b060e/mesh.ply",
+        "sha256": "b08546a6b11d7b1ec2db06c3f0245ea310f24dde3901345fb5b8c045f9f6b62c",
+        "bytes": 364801
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/attachment:face-actor-scalp-hair/part-dab7d57b60f954199f96.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-b9ed4c6cc46fabb7dd8b060e/part-dab7d57b60f954199f96.ply",
+        "sha256": "b08546a6b11d7b1ec2db06c3f0245ea310f24dde3901345fb5b8c045f9f6b62c",
+        "bytes": 364801
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-b9ed4c6cc46fabb7dd8b060e/part-dab7d57b60f954199f96.ply",
+        "sha256": "b08546a6b11d7b1ec2db06c3f0245ea310f24dde3901345fb5b8c045f9f6b62c",
+        "bytes": 364801
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/manifest.json",
+      "byte_exact": false,
+      "only_verified_actor_identity_metadata_differs": true,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/manifest.json",
+        "sha256": "affe4317a619c33294b4f594ab7aefa899bcc5f2da367a82c23f8369ace05df1",
+        "bytes": 26047
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/manifest.json",
+        "sha256": "124ea6a4dbbda55a5ef654cdf45dd01c3d03410b0680456f582c368932ee4ef6",
+        "bytes": 26047
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/mesh.bin",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/mesh.bin",
+        "sha256": "e145c211a5613c34bb0de2851fffe5e61ac6386ae7cb9fdb57b7d8ddb73fc776",
+        "bytes": 2950128
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/mesh.bin",
+        "sha256": "e145c211a5613c34bb0de2851fffe5e61ac6386ae7cb9fdb57b7d8ddb73fc776",
+        "bytes": 2950128
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/mesh.glb",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/mesh.glb",
+        "sha256": "0b97b0f9ac47ab93be8c423b09bdb718ead6035fad1380bf3f4c809129803eb5",
+        "bytes": 1834020
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/mesh.glb",
+        "sha256": "0b97b0f9ac47ab93be8c423b09bdb718ead6035fad1380bf3f4c809129803eb5",
+        "bytes": 1834020
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/mesh.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/mesh.ply",
+        "sha256": "965c154d6ac168bb110a68ae5e1c39dd4cd3168d65cefd21109b5143147acf7f",
+        "bytes": 2977750
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/mesh.ply",
+        "sha256": "965c154d6ac168bb110a68ae5e1c39dd4cd3168d65cefd21109b5143147acf7f",
+        "bytes": 2977750
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-0b317a7fac09cf4e44c5.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-0b317a7fac09cf4e44c5.ply",
+        "sha256": "da50b3fc0cfee81db0ef489f4f14bb6d5ee92d5f9dc13bc5c2c8744896cdbd0b",
+        "bytes": 186040
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-0b317a7fac09cf4e44c5.ply",
+        "sha256": "da50b3fc0cfee81db0ef489f4f14bb6d5ee92d5f9dc13bc5c2c8744896cdbd0b",
+        "bytes": 186040
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-29a4e700cee234e0b263.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-29a4e700cee234e0b263.ply",
+        "sha256": "daf6dce259393b498638e82b150d15e4627bae22824c6ff68140f0c462d2dc4d",
+        "bytes": 14254
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-29a4e700cee234e0b263.ply",
+        "sha256": "daf6dce259393b498638e82b150d15e4627bae22824c6ff68140f0c462d2dc4d",
+        "bytes": 14254
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-2d9d38a4ee4e8ea66f54.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-2d9d38a4ee4e8ea66f54.ply",
+        "sha256": "5348f8b4bb6d407cba26bda3705fd5d10949565716addd93d1b4ce0c71990c5d",
+        "bytes": 178192
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-2d9d38a4ee4e8ea66f54.ply",
+        "sha256": "5348f8b4bb6d407cba26bda3705fd5d10949565716addd93d1b4ce0c71990c5d",
+        "bytes": 178192
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-517706ae5bea98d0bbd8.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-517706ae5bea98d0bbd8.ply",
+        "sha256": "a43587c3132e915c988e2706fc02589b38e7df1d6dd933f83d4dfc2d33732a40",
+        "bytes": 57855
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-517706ae5bea98d0bbd8.ply",
+        "sha256": "a43587c3132e915c988e2706fc02589b38e7df1d6dd933f83d4dfc2d33732a40",
+        "bytes": 57855
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-65901005cb96e1d40d2e.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-65901005cb96e1d40d2e.ply",
+        "sha256": "1b35b2a06f8d7372f9537bdc0782e24e3cf331b09b3619d3dc0eca8f5028e5e8",
+        "bytes": 809957
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-65901005cb96e1d40d2e.ply",
+        "sha256": "1b35b2a06f8d7372f9537bdc0782e24e3cf331b09b3619d3dc0eca8f5028e5e8",
+        "bytes": 809957
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-6d9a840c11d8c5d351c7.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-6d9a840c11d8c5d351c7.ply",
+        "sha256": "08813f08c8ca7e54a0267f1a3f26d0d0f515735d4e6f866b34b526d13277bd63",
+        "bytes": 195632
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-6d9a840c11d8c5d351c7.ply",
+        "sha256": "08813f08c8ca7e54a0267f1a3f26d0d0f515735d4e6f866b34b526d13277bd63",
+        "bytes": 195632
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-71fb3bed5f21a0f48fb8.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-71fb3bed5f21a0f48fb8.ply",
+        "sha256": "cde91901b9fd92fe616c2acf1ef65e2cbc885365b278341d435172d095c3060f",
+        "bytes": 49135
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-71fb3bed5f21a0f48fb8.ply",
+        "sha256": "cde91901b9fd92fe616c2acf1ef65e2cbc885365b278341d435172d095c3060f",
+        "bytes": 49135
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-7851964f2abb8bbe478e.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-7851964f2abb8bbe478e.ply",
+        "sha256": "e3cde5aaa3b80dd097e2198c02a8896370db3fa95f634a63f094f7407788b66d",
+        "bytes": 57855
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-7851964f2abb8bbe478e.ply",
+        "sha256": "e3cde5aaa3b80dd097e2198c02a8896370db3fa95f634a63f094f7407788b66d",
+        "bytes": 57855
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-8bf45b309a74bdf79d1f.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-8bf45b309a74bdf79d1f.ply",
+        "sha256": "3448fb8cc17ad318e0ce3b12af62ae655b4bc830216127026a10895651e62ed1",
+        "bytes": 57855
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-8bf45b309a74bdf79d1f.ply",
+        "sha256": "3448fb8cc17ad318e0ce3b12af62ae655b4bc830216127026a10895651e62ed1",
+        "bytes": 57855
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-95f9bc5a7e04e8dad8ff.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-95f9bc5a7e04e8dad8ff.ply",
+        "sha256": "f5d93a11e358d12e08b75911fac3e75532ac359f177b8ea73d1dcb352e60dc3d",
+        "bytes": 57855
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-95f9bc5a7e04e8dad8ff.ply",
+        "sha256": "f5d93a11e358d12e08b75911fac3e75532ac359f177b8ea73d1dcb352e60dc3d",
+        "bytes": 57855
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-acbfd7da7079610076ac.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-acbfd7da7079610076ac.ply",
+        "sha256": "7b3018a13f21174963b117fcd83774edfbe2f08f443e899657f24a9de0385519",
+        "bytes": 385729
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-acbfd7da7079610076ac.ply",
+        "sha256": "7b3018a13f21174963b117fcd83774edfbe2f08f443e899657f24a9de0385519",
+        "bytes": 385729
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-b7fb3ad018f86751204d.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-b7fb3ad018f86751204d.ply",
+        "sha256": "463fc9d6cd78b5a8895f6cc200da70d866b2648c653e4855e84a7e5169057b68",
+        "bytes": 186040
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-b7fb3ad018f86751204d.ply",
+        "sha256": "463fc9d6cd78b5a8895f6cc200da70d866b2648c653e4855e84a7e5169057b68",
+        "bytes": 186040
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-cb88b0980479e78de8da.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-cb88b0980479e78de8da.ply",
+        "sha256": "2f47e8f919789b5a5aa42c4844eadfee7e16cecbfda022f7d0ae0fe13cd5ce9b",
+        "bytes": 186149
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-cb88b0980479e78de8da.ply",
+        "sha256": "2f47e8f919789b5a5aa42c4844eadfee7e16cecbfda022f7d0ae0fe13cd5ce9b",
+        "bytes": 186149
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-e5fcf13a3ddc6518bc11.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-e5fcf13a3ddc6518bc11.ply",
+        "sha256": "d4581ad7c70c700367e4454c46c415cce57f1ef855b1571a0e1e021067b5d344",
+        "bytes": 178192
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-e5fcf13a3ddc6518bc11.ply",
+        "sha256": "d4581ad7c70c700367e4454c46c415cce57f1ef855b1571a0e1e021067b5d344",
+        "bytes": 178192
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-eae64b38963a29600166.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-eae64b38963a29600166.ply",
+        "sha256": "7b9d02ae20d2e00f782676781710b24188b84a37a46a8db2e407c7e24ec06c54",
+        "bytes": 195632
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-eae64b38963a29600166.ply",
+        "sha256": "7b9d02ae20d2e00f782676781710b24188b84a37a46a8db2e407c7e24ec06c54",
+        "bytes": 195632
+      }
+    },
+    {
+      "correspondence": "geometry/verified-actor/face-actor/part-f953d1f3740c3ac8683e.ply",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/geometry/actor-bfe23acfd023679f483eca0d/part-f953d1f3740c3ac8683e.ply",
+        "sha256": "af8db3649671dfc2544fc52fdd99b514d8f8bd0fd2fe85c1311a6b911d19df73",
+        "bytes": 185931
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/geometry/actor-2929788a34fb28b5c8047153/part-f953d1f3740c3ac8683e.ply",
+        "sha256": "af8db3649671dfc2544fc52fdd99b514d8f8bd0fd2fe85c1311a6b911d19df73",
+        "bytes": 185931
+      }
+    },
+    {
+      "correspondence": "textures/surface_paint/45b3abf58789d15dacb8ab02033aaa34c01687a33deb33fa19ed050e69710f19/base_color.png",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/textures/surface_paint/45b3abf58789d15dacb8ab02033aaa34c01687a33deb33fa19ed050e69710f19/base_color.png",
+        "sha256": "dcbf39a8ef5fca012379c5f048252396489e2fd302afebe2a78d984c2d1725c8",
+        "bytes": 1994340
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/textures/surface_paint/45b3abf58789d15dacb8ab02033aaa34c01687a33deb33fa19ed050e69710f19/base_color.png",
+        "sha256": "dcbf39a8ef5fca012379c5f048252396489e2fd302afebe2a78d984c2d1725c8",
+        "bytes": 1994340
+      }
+    },
+    {
+      "correspondence": "textures/surface_paint/45b3abf58789d15dacb8ab02033aaa34c01687a33deb33fa19ed050e69710f19/manifest.json",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/textures/surface_paint/45b3abf58789d15dacb8ab02033aaa34c01687a33deb33fa19ed050e69710f19/manifest.json",
+        "sha256": "a90b7452b4e9cb07c696dbba44b318852bdbb1d1000277cce61405a7af469a75",
+        "bytes": 6791
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/textures/surface_paint/45b3abf58789d15dacb8ab02033aaa34c01687a33deb33fa19ed050e69710f19/manifest.json",
+        "sha256": "a90b7452b4e9cb07c696dbba44b318852bdbb1d1000277cce61405a7af469a75",
+        "bytes": 6791
+      }
+    },
+    {
+      "correspondence": "textures/surface_paint/45b3abf58789d15dacb8ab02033aaa34c01687a33deb33fa19ed050e69710f19/material.json",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/textures/surface_paint/45b3abf58789d15dacb8ab02033aaa34c01687a33deb33fa19ed050e69710f19/material.json",
+        "sha256": "62131f5b330418e40e1c5ebb9fe05ad315f060c629e1853691783d58db594861",
+        "bytes": 1055
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/textures/surface_paint/45b3abf58789d15dacb8ab02033aaa34c01687a33deb33fa19ed050e69710f19/material.json",
+        "sha256": "62131f5b330418e40e1c5ebb9fe05ad315f060c629e1853691783d58db594861",
+        "bytes": 1055
+      }
+    },
+    {
+      "correspondence": "textures/surface_paint/45b3abf58789d15dacb8ab02033aaa34c01687a33deb33fa19ed050e69710f19/roughness.exr",
+      "byte_exact": true,
+      "only_verified_actor_identity_metadata_differs": false,
+      "baseline": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/baseline/artifacts/textures/surface_paint/45b3abf58789d15dacb8ab02033aaa34c01687a33deb33fa19ed050e69710f19/roughness.exr",
+        "sha256": "39ff874d21fa883809091daba1c69debe0f0bdd516343f8b9851a66bcfd2eb1c",
+        "bytes": 177049
+      },
+      "candidate": {
+        "path": "/workspace/scratch/97c8792e2441/performance_candidate/benchmark-b1/candidate/artifacts/textures/surface_paint/45b3abf58789d15dacb8ab02033aaa34c01687a33deb33fa19ed050e69710f19/roughness.exr",
+        "sha256": "39ff874d21fa883809091daba1c69debe0f0bdd516343f8b9851a66bcfd2eb1c",
+        "bytes": 177049
+      }
+    }
+  ],
+  "byte_exact_artifact_count": 48,
+  "verified_identity_only_manifest_count": 1,
+  "wall_seconds_saved": 11.109601115997066,
+  "cpu_seconds_saved": 11.167115354,
+  "wall_speed_ratio": 1.5501773148244882,
+  "cpu_speed_ratio": 1.5472147376210903,
+  "scope": "Cache names are computed from source values and implementation bytes by the existing actor formula. Only those proved identities and their directory prefixes are corresponded. All mesh, binary, GLB, texture and other non-identity payload bytes remain exact. No numeric tolerance."
+}

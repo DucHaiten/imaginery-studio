@@ -145,7 +145,7 @@ def _thread_configuration(snapshot=None, settings=None):
 def _runtime(selection=None):
     global _MI, _DR, _RUNTIME_KEY, _ACTIVE_SELECTION
     global _TILE_SENSOR_TYPE, _TEXTURE_GAIN_TYPE, _METRIC_NORMAL_TYPE, _CURVE_BACKEND, _NULL_SURFACE_BACKEND
-    global _NATIVE_SHUTDOWN_REGISTERED
+    global _NATIVE_SHUTDOWN_REGISTERED, _EXR_THREADPOOL_BACKEND
     if _MI is None:
         try:
             import mitsuba as mi
@@ -174,6 +174,8 @@ def _runtime(selection=None):
         _DR.set_thread_count(configuration['configured'])
     if _DR.thread_count() != configuration['configured']:
         raise RendererError('Native CPU worker pool did not apply the configured thread count')
+    from .native_exr import ensure_exr_threadpool
+    _EXR_THREADPOOL_BACKEND = ensure_exr_threadpool(_MI, _DR)
     _ACTIVE_SELECTION = copy.deepcopy(selected)
     if runtime_changed or not _NATIVE_SHUTDOWN_REGISTERED:
         # Register after importing/initializing native dependencies so LIFO
@@ -1449,6 +1451,7 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
               "settings": s, "paths": paths, "renderer": {"name": "Mitsuba", "version": mi.__version__,
               "drjit_version": dr.__version__, "implementation_sha256": _IMPLEMENTATION_SHA256,
               "native_core_identity": core_identity,
+              "exr_threadpool_backend": copy.deepcopy(_EXR_THREADPOOL_BACKEND),
               "variant": mi.variant(), "device": selection["label"],
               "backend": "mitsuba", "device_type": selection["device_type"],
               "device_selection": selection,

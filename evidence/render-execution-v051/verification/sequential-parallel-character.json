@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "checks": {
+    "all_four_frames_exact": true,
+    "four_actual_distinct_frames": true,
+    "both_decoded_media_count": true,
+    "bounded_two_live_workers": true,
+    "all_children_successful": true,
+    "original_source_exact": true,
+    "original_dependencies_exact": true,
+    "captured_source_exact": true,
+    "implementation_exact": true
+  },
+  "frames": [
+    {
+      "index": 0,
+      "time_seconds": 0.46,
+      "checks": {
+        "index": true,
+        "source_time": true,
+        "camera": true,
+        "png": true,
+        "raw_exr": true,
+        "render_settings": true,
+        "one_native_thread_each": true,
+        "corrected_exr_dispatch": true
+      },
+      "passed": true,
+      "png_sha256": "d55b15ebd89c913033840539ee499c8ae48cf6eb131caa9c2a98bc2172b24753",
+      "exr_sha256": "d88b0d558f66c0cb376f9d33d5e5e3380ca651a74988b58c8a90ec85fa57ad65"
+    },
+    {
+      "index": 1,
+      "time_seconds": 0.48083333333333333,
+      "checks": {
+        "index": true,
+        "source_time": true,
+        "camera": true,
+        "png": true,
+        "raw_exr": true,
+        "render_settings": true,
+        "one_native_thread_each": true,
+        "corrected_exr_dispatch": true
+      },
+      "passed": true,
+      "png_sha256": "750a58c71dc5c4e8505767dcb08a7e39eaa3a3f3559519aa4139b05e9832ca87",
+      "exr_sha256": "ec0c84f82e2b16ef6d9b9944b51827f28719f9cd886e33454fc36774bd5b3725"
+    },
+    {
+      "index": 2,
+      "time_seconds": 0.5016666666666667,
+      "checks": {
+        "index": true,
+        "source_time": true,
+        "camera": true,
+        "png": true,
+        "raw_exr": true,
+        "render_settings": true,
+        "one_native_thread_each": true,
+        "corrected_exr_dispatch": true
+      },
+      "passed": true,
+      "png_sha256": "65300809e1fdfd1b63e7744ccccbfede7b5a1bc4e1c1c5d20450b41e2fd9770f",
+      "exr_sha256": "2ef91cd4f990691007145ab1379b40da27094632b42426f9fd1ddedfbc1d8e99"
+    },
+    {
+      "index": 3,
+      "time_seconds": 0.5225,
+      "checks": {
+        "index": true,
+        "source_time": true,
+        "camera": true,
+        "png": true,
+        "raw_exr": true,
+        "render_settings": true,
+        "one_native_thread_each": true,
+        "corrected_exr_dispatch": true
+      },
+      "passed": true,
+      "png_sha256": "861ce035d29ed547d33987c843522c4b6b6bcb51e51fc3fe3f401583a554cb06",
+      "exr_sha256": "d0fb8c6ed2fa1b8431e7566391068aebaedaa4a1040a94091d5cf977d1850a70"
+    }
+  ],
+  "application_sha256": "f9d148032d6d039f83752d8d34caa28e0b3ab84573dcca7233f53c8bb8328653",
+  "original_source_sha256": "5aa2d7c9fb1149867373deb8c26909bf81c769343ae88e43a9596699ec9bbed7",
+  "settings": {
+    "width": 160,
+    "height": 200,
+    "spp": 8,
+    "batch_spp": 1,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "threads": 1,
+    "seed": 183,
+    "max_depth": 5,
+    "denoise": false,
+    "aov": false,
+    "duration": 0.08333333333333333,
+    "fps": 48,
+    "start": 0.46,
+    "keep_linear": true,
+    "reconstruction": "off",
+    "temporal_samples": 1,
+    "shutter": 0,
+    "warmup_frames": 0
+  },
+  "elapsed_seconds": {
+    "sequential": 145.0867232439996,
+    "parallel": 115.94429859599768
+  },
+  "scope": "Actual four-frame public exports with exact PNG/EXR equality and media decode. No full88 rerender, quality upgrade or device-wide throughput claim."
+}

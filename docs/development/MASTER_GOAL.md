@@ -51,3 +51,7 @@ Các mốc normal biểu cảm, bề mặt actor, sơn trên lưới cứng, tà
 Progress.8 đã xử lý đường tối hàm/cổ bằng track normal có nguồn; progress.9 giảm khâu chuẩn bị; progress.10 thêm da và tọa độ shader riêng. Progress.11 tích hợp tóc, lông mày, atlas mí và mắt, khẩu hình liên tục, sửa luồng render cùng đường truyền qua lớp alpha. Bốn ảnh tĩnh, 88 khung native, 19 trạng thái GLB độc lập và dự án mở lại có bằng chứng riêng; một cặp PNG/EXR portable trùng byte. Mỗi kết quả giữ đúng implementation của mốc tạo ra nó.
 
 Điểm hiện hành là hoàn thiện hình học tóc khi chuyển động, vùng cổ/vai và diện mạo, đồng thời giảm chi phí chuẩn bị và xuất chuỗi bằng các ứng viên được đối chiếu đầu ra. [Chỉ mục nhân vật](character_refinement_work_index.json) ghi bước đã kiểm, giới hạn và phụ thuộc. Kiểm cảm nhận diễn xuất bằng clip thực là một nghĩa vụ riêng. Việc phát hành progress.11 không đóng mục tiêu nhân vật, game, phim hay P1/P2.
+
+## Điểm tiếp tục sau progress.12
+
+Progress.12 bổ sung tái sử dụng dữ liệu trong thao tác, tiến trình dựng raw có giới hạn, sửa ghi EXR một luồng và đưa bề mặt đang biến dạng vào lịch sử R2. Các cặp đối chiếu, lần chạy thất bại và đoạn chạy công khai trên bản mã cuối được giữ riêng theo danh tính implementation. Điểm tiếp tục về nguồn vẫn là tóc, mí, cổ/vai, giải phẫu và diễn xuất; sáu kết quả nhân vật, game thị trấn và hai chế độ phim giữ nguyên mục tiêu.

@@ -68,11 +68,12 @@ def _native_implementation_files(module):
             for path in (library, library.with_suffix('.json'), module / 'r2_filter_native.cpp'):
                 if path.is_file():
                     files.append(('native/r2/' + path.name, path))
-    null_transport = module / 'native/null_surface_transport'
-    if null_transport.is_dir():
-        for path in sorted(null_transport.rglob('*')):
-            if path.is_file() and path.suffix in {'.cpp', '.json', '.patch', '.txt', '.so', '.dll'}:
-                files.append(('native/null_surface_transport/' + path.relative_to(null_transport).as_posix(), path))
+    for component in ('null_surface_transport', 'exr_threadpool'):
+        native_directory = module / 'native' / component
+        if native_directory.is_dir():
+            for path in sorted(native_directory.rglob('*')):
+                if path.is_file() and path.suffix in {'.cpp', '.json', '.patch', '.txt', '.so', '.dll'}:
+                    files.append(('native/' + component + '/' + path.relative_to(native_directory).as_posix(), path))
     return files
 
 

@@ -63,13 +63,56 @@ def _checked_byte_reference(reference, root):
     return path
 
 
-def _json_content_identity(path, root, active=None, cache=None):
+def _json_identity_reads_current(reads, root):
+    """Recheck exact bytes and resolution of the complete admitted read graph."""
+    for reference in reads['references'].values():
+        resolved = _checked_byte_reference(reference, root)
+        if str(resolved) != reference['resolved_path']:
+            return False
+    for path, expected in reads['json_bytes'].items():
+        if hashlib.sha256(Path(path).read_bytes()).hexdigest() != expected:
+            return False
+    return True
+
+
+def _scoped_json_content_identity(path, root, scope):
+    """Reuse normalization only after every original read is still exact.
+
+    The source bytes and all transitive dependency bytes are read again on
+    every hit. No timestamp, caller assertion or retained actor identity can
+    admit changed dependencies. A changed symlink resolution forces the full
+    traversal so its graph and cycle rules are checked on the new paths.
+    """
+    root = Path(root).resolve(); path = Path(path).resolve()
+    key = ('oral_json_content_identity', str(root), str(path))
+    previous = scope.get(key)
+    if previous is not None:
+        # A changed JSON root may legitimately declare a different graph.
+        # Recompute it before checking the old graph's dependency declarations.
+        root_bytes = hashlib.sha256(path.read_bytes()).hexdigest()
+        if (root_bytes == previous['reads']['json_bytes'][str(path)] and
+                _json_identity_reads_current(previous['reads'], root)):
+            return dict(previous['identity'])
+    reads = {'references': {}, 'json_bytes': {}}
+    value = _json_content_identity(path, root, active=set(), cache={}, _dependency_reads=reads)
+    if not _json_identity_reads_current(reads, root):
+        raise ValueError('Portable oral JSON dependencies changed during identity validation')
+    scope[key] = {'identity': dict(value), 'reads': reads}
+    return dict(value)
+
+
+def _json_content_identity(path, root, active=None, cache=None, _dependency_reads=None):
     """Hash JSON content and its typed dependencies independently of paths.
 
     A JSON dependency is represented by the same recursive content identity;
     every other dependency retains its exact byte hash. Byte verification is
     performed before normalization, including for nested JSON dependencies.
     """
+    if active is None and cache is None and _dependency_reads is None:
+        from .operation_reads import current_validation_reads
+        scope = current_validation_reads()
+        if scope is not None:
+            return _scoped_json_content_identity(path, root, scope)
     active = set() if active is None else active
     cache = {} if cache is None else cache
     path = Path(path).resolve()
@@ -83,8 +126,12 @@ def _json_content_identity(path, root, active=None, cache=None):
             if isinstance(value, dict):
                 if 'path' in value and 'sha256' in value:
                     child = _checked_byte_reference(value, root)
+                    if _dependency_reads is not None:
+                        record = {'path': value['path'], 'sha256': value['sha256'],
+                                  'resolved_path': str(child)}
+                        _dependency_reads['references'][(value['path'], value['sha256'])] = record
                     if child.suffix.lower() == '.json':
-                        identity = _json_content_identity(child, root, active, cache)
+                        identity = _json_content_identity(child, root, active, cache, _dependency_reads)
                         if 'content_identity' in value and value['content_identity'] != identity:
                             raise ValueError('Retained JSON dependency semantic identity changed')
                         result = {key: normalize(item) for key, item in value.items()
@@ -98,8 +145,11 @@ def _json_content_identity(path, root, active=None, cache=None):
             if isinstance(value, list):
                 return [normalize(item) for item in value]
             return value
+        payload = path.read_bytes()
+        if _dependency_reads is not None:
+            _dependency_reads['json_bytes'][str(path)] = hashlib.sha256(payload).hexdigest()
         result = {'schema': JSON_REFERENCE_SCHEMA,
-                  'sha256': digest(normalize(json.loads(path.read_text(encoding='utf-8'))))}
+                  'sha256': digest(normalize(json.loads(payload.decode('utf-8'))))}
         cache[path] = result
         return result
     finally:

@@ -138,6 +138,8 @@ class _Reader:
         observed, _ = self.payloads[path]
         if observed != sha:
             raise SurfaceDomainError('Retained surface dependency bytes differ from their SHA256')
+        from .operation_reads import note_validation_read
+        note_validation_read(self.root, reference['path'], path, observed)
         return {'path': path.relative_to(self.root).as_posix(), 'sha256': sha, 'immutable': True}
 
     def document(self, reference):

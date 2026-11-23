@@ -1,0 +1,9 @@
+{
+  "schema": "imaginery.native-exr-upstream.v1",
+  "source_url": "https://raw.githubusercontent.com/mitsuba-renderer/mitsuba3/v3.9.1/src/core/bitmap.cpp",
+  "upstream_version": "Mitsuba 3.9.1",
+  "copied_scope": "EXRThreadPool dispatch provider",
+  "change": "The no-background-worker condition is pool_size() <= 1, because nanothread counts the caller. Original codec, tasks and larger-pool dispatch are preserved.",
+  "observed_original": "A fresh process with drjit.thread_count()=1 blocks in Bitmap.write; with two threads it completes.",
+  "qualification_scope": "Linux x86_64 pinned Mitsuba 3.9.1 and Dr.Jit 1.5.0; other platform execution not established."
+}

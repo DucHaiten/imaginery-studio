@@ -81,7 +81,52 @@ def rest_for_rig(source, root, entity_id):
     return rest
 
 
+def _capture_inputs(source, entity_id):
+    """All in-memory inputs read by the retained rest reconstruction below."""
+    return {
+        'actors': [(key, actor) for key, actor in source.get('actors', {}).items()
+                   if actor.get('entity_id') == entity_id],
+        'entities': [row for row in source.get('entities', []) if row.get('id') == entity_id],
+        'clips': source.get('timeline', {}).get('clips', []),
+        'material_ids': list(source['materials']),
+    }
+
+
 def _capture(source, root, entity_id):
+    from .operation_reads import (current_validation_reads, capture_validation_reads,
+                                  validation_reads_current, replay_validation_reads)
+    scope = current_validation_reads()
+    if scope is None:
+        return _capture_full(source, root, entity_id)
+    root = Path(root).resolve()
+    key = ('native_actor_surface_capture', str(root), entity_id)
+    inputs = _capture_inputs(source, entity_id)
+    previous = scope.get(key)
+    if (previous is not None and inputs == previous['inputs'] and
+            validation_reads_current(previous['reads'])):
+        # File reads may release execution to another source owner. Recheck
+        # the in-memory inputs after those reads and use their current objects.
+        inputs = _capture_inputs(source, entity_id)
+        if inputs == previous['inputs']:
+            replay_validation_reads(previous['reads'])
+            # Copies prevent a consumer from altering another consumer's arrays.
+            return (inputs['actors'][0][1], inputs['entities'][0],
+                    copy.deepcopy(previous['arrays']), copy.deepcopy(previous['uv']),
+                    copy.deepcopy(previous['binding']))
+    retained_inputs = copy.deepcopy(_capture_inputs(source, entity_id))
+    with capture_validation_reads() as reads:
+        actor, entity, arrays, uv, binding = _capture_full(source, root, entity_id)
+    files_current = validation_reads_current(reads)
+    inputs = _capture_inputs(source, entity_id)
+    if not files_current or inputs != retained_inputs:
+        raise AuthoringMeshError('Native actor rest inputs changed during surface reconstruction')
+    scope[key] = {'inputs': retained_inputs, 'reads': reads,
+                  'arrays': copy.deepcopy(arrays), 'uv': copy.deepcopy(uv),
+                  'binding': copy.deepcopy(binding)}
+    return inputs['actors'][0][1], inputs['entities'][0], arrays, uv, binding
+
+
+def _capture_full(source, root, entity_id):
     from .actors import mesh_identity, validate_rig, deform_mesh
     from .surface_domain import read_surface_domain
     owner = native_owner(source, entity_id)

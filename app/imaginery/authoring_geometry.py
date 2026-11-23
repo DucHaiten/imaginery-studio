@@ -67,6 +67,8 @@ def _read(part, root):
     declared = part.get('artifact_sha256') or part.get('sha256')
     if declared is not None and declared != sha:
         raise AuthoringMeshError('Retained geometry bytes differ from their declared identity')
+    from .operation_reads import note_validation_read
+    note_validation_read(root, str(part.get('path', '')), path, sha)
     raw = load_ply(io.BytesIO(payload), fix_texture=False, skip_materials=True)
     elements = raw.get('metadata', {}).get('_ply_raw', {})
     vertex = elements.get('vertex', {})

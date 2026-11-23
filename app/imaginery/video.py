@@ -1,6 +1,6 @@
 """Native timeline export, exposure integration and R2 temporal reconstruction."""
 from __future__ import annotations
-import copy, hashlib, json, math, os, re, shutil, subprocess, threading, time, uuid
+import contextlib, copy, hashlib, json, math, os, re, shutil, subprocess, threading, time, uuid
 from pathlib import Path
 from fractions import Fraction
 from .store import atomic_json, digest, EXPORT_DEFAULTS
@@ -313,6 +313,15 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
     fps=float(opts.pop('fps'));duration=float(opts.pop('duration'));start=float(opts.pop('start'))
     keep_linear=opts.pop('keep_linear');temporal_samples=int(opts.pop('temporal_samples'));count=round(duration*fps)
     shutter=float(opts.pop('shutter',source.get('camera',{}).get('shutter',0)))
+    frame_workers=opts.pop('frame_workers',1)
+    from .parallel_video import validate_frame_workers
+    validate_frame_workers(frame_workers,opts,reconstruction,temporal_samples,shutter)
+    parallel_timeout=300
+    if frame_workers>1:
+        opts.setdefault('threads',1)
+        parallel_timeout=float(opts.pop('resource_timeout_seconds',300))
+        if not math.isfinite(parallel_timeout) or parallel_timeout<0:
+            raise ValueError('Parallel resource timeout must be finite and nonnegative')
     if not all(math.isfinite(v) for v in (fps,duration,start)) or fps<=0 or duration<=0 or count<1:raise ValueError('Video needs finite positive duration and FPS')
     if not math.isfinite(shutter) or shutter<0:raise ValueError('Shutter duration must be finite and nonnegative')
     if shutter and (temporal_samples<2 or int(opts['spp'])<temporal_samples):
@@ -340,11 +349,14 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
     retained_source_hash = input_basis['source_hash'] if input_basis else digest(source)
     identity = digest({'source':retained_source_hash,'assets':assets,'settings':opts,'reconstruction':reconstruction,
                        'r2':r2_settings,'fps':fps,'duration':duration,'start':start,'shutter':shutter,
-                       'temporal_samples':temporal_samples,'warmup_frames':warmup_frames,'implementation':implementation})
+                       'temporal_samples':temporal_samples,'warmup_frames':warmup_frames,'implementation':implementation,
+                       'frame_workers':frame_workers})
     report={'status':'rendering','source_revision':source['revision'],'source_hash':retained_source_hash,'fps':fps,
             'duration_seconds':duration,'frame_count':count,'completed_frames':0,
             'dimensions':[opts['width'],opts['height']],'settings':opts,'output_path':str(output_path),'frames':records,
             'render_identity':identity,'implementation':implementation,'source_start_seconds':start,
+            'frame_execution':{'mode':'parallel_cpu_raw' if frame_workers>1 else 'sequential',
+                               'requested_frame_workers':frame_workers,'attempts':[]},
             'reconstruction':{'mode':reconstruction,'settings':r2_settings if reconstruction=='r2' else {},
                               'warmup_frames':warmup_frames,'warmup_completed':0,
                               'native_resolution':True,'upscale':False},
@@ -468,6 +480,20 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
             value=frame.get('paths',{}).get(key)
             if value:Path(value).unlink(missing_ok=True)
 
+    def frame_results():
+        if frame_workers>1:
+            from .parallel_video import raw_frames
+            yield from raw_frames(source,project_dir,frames,first,count,start,fps,opts,
+                                  frame_workers,cancel_path,report['frame_execution'],
+                                  resource_timeout_seconds=parallel_timeout)
+        else:
+            for index in range(first,count):
+                if stopped():
+                    yield index,start+index/fps,None,{'status':'cancelled'}
+                    return
+                seconds=start+index/fps;directory=frames/('render_'+str(index).zfill(6))
+                yield index,seconds,directory,render_frame(index,seconds,directory)
+
     try:
         if first == 0 and temporal is not None:
             # Warm-up is repeated real sampling of the first source state, not
@@ -481,27 +507,26 @@ def export_video(source, project_dir, output_path=None, settings=None, cancel_pa
                 report['reconstruction']['warmup_completed']=j+1
                 atomic_json(frames/'sequence.json',report)
                 if progress:progress({'phase':'video_warmup','completed':j+1,'total':warmup_frames,'time':start})
-        for i in range(first,count):
-            if report['status']=='cancelled' or stopped():report['status']='cancelled';break
-            t=start+i/fps;out=frames/('render_'+str(i).zfill(6))
-            frame=render_frame(i,t,out)
-            if frame.get('status')=='cancelled' or stopped():report['status']='cancelled';break
-            target=frames/('frame_'+str(i).zfill(6)+'.png');shutil.copy2(frame['paths']['png'],target)
-            records.append({'index':i,'time':t,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),
-                            'metadata':str(out/'frame.json'),'camera':frame.get('camera'),
-                            'retained_compiled_manifest':frame.get('retained_compiled_manifest'),
-                            'renderer':frame.get('renderer'),'reconstruction':frame.get('reconstruction')})
-            if temporal is not None and checkpoint:
-                # Alternating slots preserve the last committed checkpoint if
-                # interrupted after a new state is written but before its report.
-                state=frames/('temporal-state-'+str(i%2)+'.npz')
-                temporal.save_state(state)
-                report['temporal_checkpoint']={'path':state.name,'frame_index':i,
-                    'sha256':hashlib.sha256(state.read_bytes()).hexdigest()}
-            discard_intermediates(frame,i)
-            report['completed_frames']=i+1;report['elapsed_seconds']=time.monotonic()-began
-            atomic_json(frames/'sequence.json',report)
-            if progress:progress({'phase':'video','completed':i+1,'total':count,'time':t})
+        with contextlib.closing(frame_results()) as pending_frames:
+            for i,t,out,frame in pending_frames:
+                if report['status']=='cancelled' or frame.get('status')=='cancelled' or stopped():
+                    report['status']='cancelled';break
+                target=frames/('frame_'+str(i).zfill(6)+'.png');shutil.copy2(frame['paths']['png'],target)
+                records.append({'index':i,'time':t,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),
+                                'metadata':str(out/'frame.json'),'camera':frame.get('camera'),
+                                'retained_compiled_manifest':frame.get('retained_compiled_manifest'),
+                                'renderer':frame.get('renderer'),'reconstruction':frame.get('reconstruction')})
+                if temporal is not None and checkpoint:
+                    # Alternating slots preserve the last committed checkpoint if
+                    # interrupted after a new state is written but before its report.
+                    state=frames/('temporal-state-'+str(i%2)+'.npz')
+                    temporal.save_state(state)
+                    report['temporal_checkpoint']={'path':state.name,'frame_index':i,
+                        'sha256':hashlib.sha256(state.read_bytes()).hexdigest()}
+                discard_intermediates(frame,i)
+                report['completed_frames']=i+1;report['elapsed_seconds']=time.monotonic()-began
+                atomic_json(frames/'sequence.json',report)
+                if progress:progress({'phase':'video','completed':i+1,'total':count,'time':t})
     except Exception as exc:
         report['status']='cancelled' if stopped() else 'failed'
         report['error']=str(exc)

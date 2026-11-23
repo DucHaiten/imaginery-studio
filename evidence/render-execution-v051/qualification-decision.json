@@ -1,0 +1,125 @@
+{
+  "schema": "imaginery.render-execution-qualification.v051",
+  "repository_version": "v0.5.1-progress.12",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "date": "2026-11-23",
+  "timezone": "Asia/Saigon",
+  "qualification": "bounded_cpu_execution_and_deforming_r2_progress",
+  "progress_scope_passed": true,
+  "application_implementation_sha256": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741",
+  "previous_published_commit": "de5add46534d60fcf0cc2a98344bb5fc20b7966a",
+  "previous_published_tree": "5ef765792eae6353f3706f08c18a93f9e71cf575",
+  "measured": {
+    "final_native_and_provenance_regression_cases": 51,
+    "preceding_integrated_unique_cases": 274,
+    "preceding_integrated_implementation_sha256": "ebff25fd2ecd0c9496beeee733d2c81137c04e1e833a7f3a2f42db1f96a38973",
+    "preparation_before_seconds": 31.302365914998518,
+    "preparation_after_seconds": 20.192764799001452,
+    "preparation_native_png_and_exr_byte_exact": true,
+    "preparation_native_float32_channels": 384000,
+    "preparation_native_changed_channels": 0,
+    "actual_character_sequential_seconds": 145.0867232439996,
+    "actual_character_parallel_seconds": 115.94429859599768,
+    "actual_character_parallel_workers": 2,
+    "actual_character_raw_frames_per_route": 4,
+    "actual_character_raw_png_and_exr_byte_exact": true,
+    "final_public_r2_frames": 3,
+    "final_public_r2_checks": 16,
+    "final_public_r2_native_and_guide_threads": 1,
+    "final_public_r2_dimensions": [
+      240,
+      300
+    ],
+    "final_public_r2_spp": 16,
+    "final_public_r2_deforming_parts": 18,
+    "final_public_r2_beauty_aov_channels": 12,
+    "native_exr_codec_fixture_channels": [
+      3,
+      4,
+      17
+    ],
+    "native_exr_one_and_two_thread_bytes_exact": true
+  },
+  "limits": [
+    "Actual native execution is Linux x86_64 LLVM CPU; this milestone does not qualify Windows or GPU execution.",
+    "Preparation and sequential/parallel timing are observations from retained bounded invocations with concurrent work, not isolated-machine throughput guarantees.",
+    "The four-frame equivalence and preparation pair retain their own earlier candidate identities; the final application has its own 51-case native/provenance gate and actual three-frame public R2 consumer.",
+    "The existing 88-frame review clip was produced by progress.11. It has not been rerendered or relabeled as final progress.12 R2 output.",
+    "Parallel frames are opt-in for the declared CPU raw route. Temporal history remains ordered in the R2 route.",
+    "The retained source still shows hair/scalp-card boundaries, faceted cut shoulders and uneven skin appearance; final anatomy, acting and character quality remain open.",
+    "Three inspected output stills and decoded media establish bounded operation; human perceptual playback and speech acceptance are unrecorded."
+  ],
+  "evidence": [
+    {
+      "path": "evidence/render-execution-v051/verification/corrected-one-thread-exr-probe.json",
+      "bytes": 996,
+      "sha256": "8ce24e17de2e21e6c783aafe7f6f319a06cb811093d90393ae2b6fe4cd2393f3"
+    },
+    {
+      "path": "evidence/render-execution-v051/verification/final-public-r2-observation.json",
+      "bytes": 3989,
+      "sha256": "8df186b512bd470a846d5331b31b0e6edce070f989bff0bfe1a4ea1a68a8c923"
+    },
+    {
+      "path": "evidence/render-execution-v051/verification/final-public-r2.json",
+      "bytes": 34272,
+      "sha256": "80a822684853b7fcaf793801749023a782ab5dbc30d341063bb903b50231d7b0"
+    },
+    {
+      "path": "evidence/render-execution-v051/verification/final-regression.json",
+      "bytes": 84083,
+      "sha256": "2bed53707f4a3c6edf979eae49f3e02e92debc516292b0649de6064ce571191e"
+    },
+    {
+      "path": "evidence/render-execution-v051/verification/inherited-evidence.json",
+      "bytes": 895,
+      "sha256": "7d53f0b884fa8b2ddc996cb11852a4dd8e35b10678b7dfe9775efa4174db6a30"
+    },
+    {
+      "path": "evidence/render-execution-v051/verification/original-one-thread-exr-probe.json",
+      "bytes": 1843,
+      "sha256": "8f4a098ad12f4bb64372a7b10a8c8b3cb9e5e5e273e256a4cf51e19263500f34"
+    },
+    {
+      "path": "evidence/render-execution-v051/verification/preceding-integrated-regression.json",
+      "bytes": 83376,
+      "sha256": "f474972c25c40cebc52e006cb370029457860e428fd7b92a9727b5d4e2d73c76"
+    },
+    {
+      "path": "evidence/render-execution-v051/verification/preparation-identity-comparison.json",
+      "bytes": 48770,
+      "sha256": "84f369117e257ace17563a911ca710950b525673738e47d33c686d8361824d06"
+    },
+    {
+      "path": "evidence/render-execution-v051/verification/preparation-native-pair.json",
+      "bytes": 1392,
+      "sha256": "ea593fbad7488a2653fe6f2d8493f389f6f0e5918bbf3b1f04e5dea398b37aa8"
+    },
+    {
+      "path": "evidence/render-execution-v051/verification/sequential-parallel-character.json",
+      "bytes": 3366,
+      "sha256": "c87294d339276abe5bc00b774598771c5a117ae54efdae4b97c99cbf7ebb9603"
+    }
+  ],
+  "retention": {
+    "path": "evidence/render-execution-v051/retention/development.json",
+    "bytes": 1356,
+    "sha256": "0704a96e788fa02cfe4db4edc8088ff1f1c24e19d8647a6698ad5e14389c217a"
+  },
+  "retained_original_failures": [
+    "Initial preparation reuse missed an in-memory source change during dependency reads; its negative failure and corrected source checks remain separate.",
+    "Original snapshot comparison rejected implementation-addressed identities; the original failed result remains, with a separate reconstructed-identity comparison and byte-exact native consumer.",
+    "Original one-thread EXR subprocesses timed out and the earlier one-thread R2 excerpt was interrupted; neither is relabeled as success.",
+    "An unprovisioned decoder path caused one initial combined test failure. Its retained rerun supplies the declared runtime path without changing application or test source.",
+    "Missing test-selector and initial temporary-directory harness invocations remain retained separately from the executed test gates."
+  ],
+  "historical_evidence_rewritten": false,
+  "full_P1_complete": false,
+  "full_P2_complete": false,
+  "character_quality_accepted": false,
+  "character_set_accepted": false,
+  "town_game_accepted": false,
+  "film_modes_accepted": false,
+  "product_accepted": false,
+  "publication_state": "published_with_this_version_after_atomic_ref_update"
+}

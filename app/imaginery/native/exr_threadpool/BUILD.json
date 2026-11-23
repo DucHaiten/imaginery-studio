@@ -1,0 +1,56 @@
+{
+  "schema": "imaginery.native-exr-threadpool.v1",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "mitsuba": "3.9.1",
+  "drjit": "1.5.0",
+  "command": [
+    "/usr/bin/g++",
+    "-std=c++17",
+    "-O2",
+    "-fPIC",
+    "-shared",
+    "-I/workspace/scratch/637f13332ed1/recovery/runtime/python/mitsuba/include/OpenEXR",
+    "-I/workspace/scratch/637f13332ed1/recovery/runtime/python/drjit/include",
+    "/workspace/scratch/7fb3092c2d7f/execution_candidate/app/imaginery/native/exr_threadpool/imaginery_exr_threadpool.cpp",
+    "-L/workspace/scratch/637f13332ed1/recovery/runtime/python/mitsuba",
+    "-L/workspace/scratch/637f13332ed1/recovery/runtime/python/drjit",
+    "-lIlmThread-mitsuba",
+    "-lnanothread",
+    "-o",
+    "/workspace/scratch/7fb3092c2d7f/execution_candidate/app/imaginery/native/exr_threadpool/imaginery_exr_threadpool.so"
+  ],
+  "sources": [
+    {
+      "name": "imaginery_exr_threadpool.cpp",
+      "bytes": 1650,
+      "sha256": "158279bc6558db64f3ec7b9b4c8b4e3328962aa83089e18e39a20ca17728fdad"
+    },
+    {
+      "name": "MITSUBA-LICENSE.txt",
+      "bytes": 2190,
+      "sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c"
+    }
+  ],
+  "dependencies": [
+    {
+      "module": "mitsuba",
+      "name": "libIlmThread-mitsuba.so",
+      "bytes": 49416,
+      "sha256": "828e50afb3b54fea030f01ed038f8100d06437a3e1412093f08c9b23f6d1a281"
+    },
+    {
+      "module": "drjit",
+      "name": "libnanothread.so",
+      "bytes": 38176,
+      "sha256": "01d3f46abc8da50e86e736174c18ee45dd8e3f77c260093602144f383273ff2b"
+    }
+  ],
+  "binary": {
+    "name": "imaginery_exr_threadpool.so",
+    "bytes": 18800,
+    "sha256": "3f78d2a5ed8421ca96016954bf6c36552ca39528e3b51a89df611736b2c59c9c"
+  },
+  "producer_sha256": "71b27e5e6e63b604fd184d3973d6ba3b1da84d716d691506528fb9a324e265b3",
+  "runtime_qualification": "Build only; actual tests and render consumers establish runtime behavior."
+}

@@ -1,6 +1,24 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.11](REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.12](REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Chuẩn bị dữ liệu, dựng chuỗi và giữ lịch sử chuyển động
+
+Khâu chuẩn bị tái sử dụng dữ liệu trong từng thao tác, vẫn đọc lại byte phụ thuộc và kiểm tra nguồn khi kết thúc. Trong cặp thử đã lưu, thời gian chuẩn bị giảm từ 31,30 xuống 20,19 giây; PNG và EXR render từ hai kết quả trùng từng byte.
+
+Xuất video có lựa chọn từ một đến bốn tiến trình dựng khung CPU, dành cho đường raw đã khai báo. Điều phối giữ thứ tự khung hoàn tất, ngân sách CPU/RAM, hủy tác vụ và tiếp tục phần đã ghi. Trên đoạn nhân vật bốn khung, hai tiến trình cho PNG và EXR giống cách tuần tự; thời gian toàn thao tác đo được là 145,09 và 115,94 giây. Đây là số đo của các lượt thử có công việc khác chạy cùng máy.
+
+Đã sửa chỗ ghi EXR bị treo khi native pool chỉ có một luồng. Bản sửa cho luồng gọi xử lý tác vụ đang chờ, giữ codec PIZ, số luồng và giá trị pixel. Mã nguồn, binary, build và thư viện phụ thuộc đều được đối chiếu; phiên bản native đã nạp được kiểm tra lại khi dùng tiếp.
+
+R2 theo dõi tam giác ở tư thế trước của nhân vật và tóc. Đoạn chạy công khai ba khung trên bản mã cuối nhận đủ 18 bộ phận biến dạng, có tái sử dụng lịch sử, các kiểm tra loại bỏ mẫu sai và OIDN. Cả render hình lẫn thu dữ liệu chuyển động thực dùng đúng một luồng đã yêu cầu. Đoạn này đạt 16 kiểm tra; nhóm kiểm tra native và nguồn gốc mã trên bản cuối đạt 51 ca. Nhóm 274 ca trước đó giữ nguyên danh tính bản tích hợp đã chạy.
+
+[API và phạm vi](docs/api/render_execution_v051.md) · [Bằng chứng](evidence/render-execution-v051/README.md) · [Chỉ mục triển khai](docs/development/render_execution_work_index.json)
+
+Clip nhân vật 88 khung phía dưới giữ nguyên kết quả của progress.11. Các mép tóc, nếp mí và hình học cổ/vai còn được theo dõi ở nguồn; mốc này hoàn thiện đường thực thi, chưa nghiệm thu nhân vật, game hay phim.
+
+## Nhân vật đã công bố ở progress.11
+
+Phiên bản repo: [v0.5.1-progress.11](https://github.com/DucHaiten/imaginery-studio/blob/de5add46534d60fcf0cc2a98344bb5fc20b7966a/REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Tóc, mí mắt và khẩu hình trên cùng nguồn nhân vật
 

@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "checks": {
+    "both_controls_passed": true,
+    "camera_exact": true,
+    "settings_exact": true,
+    "renderer_implementation_exact": true,
+    "exr_values_exact": true,
+    "exr_bytes_exact": true,
+    "png_bytes_exact": true,
+    "original_raw_receipt_unchanged": true
+  },
+  "settings": {
+    "width": 320,
+    "height": 400,
+    "spp": 32,
+    "batch_spp": 1,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "threads": 2,
+    "seed": 183,
+    "max_depth": 5,
+    "integrator": "volpath",
+    "denoise": false,
+    "aov": false
+  },
+  "baseline_sha256": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8",
+  "candidate_sha256": "58ee069557c2c784bcf9a26c7df8d0ac953624ba43113d999a012b8010b26785",
+  "source_time_seconds": 0.25,
+  "exr_channels": 384000,
+  "exr_changed_channels": 0,
+  "exr_max_absolute_difference": 0.0,
+  "png_sha256": {
+    "baseline": "5ec76b0aee757b3c4cade6faa48662c7d700984340b6483c225dbf6d56cc9bed",
+    "candidate": "5ec76b0aee757b3c4cade6faa48662c7d700984340b6483c225dbf6d56cc9bed"
+  },
+  "exr_sha256": {
+    "baseline": "34f025da86614aaf4426d27ab29e1afe46d8ef48286f011ce4d7b26968c40961",
+    "candidate": "34f025da86614aaf4426d27ab29e1afe46d8ef48286f011ce4d7b26968c40961"
+  },
+  "scope": "Single retained native pair; compilation metadata is separately verified, all rendered values and image bytes compared exactly."
+}

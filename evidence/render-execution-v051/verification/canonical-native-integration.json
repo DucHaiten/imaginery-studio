@@ -1,0 +1,27 @@
+{
+  "schema": "imaginery.canonical-native-integration.v1",
+  "passed": true,
+  "application_implementation_sha256": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741",
+  "scope": "fresh-process native EXR provider load from integrated canonical application path",
+  "cases": 3,
+  "test": {
+    "path": "tests/test_native_exr_single_thread_v051.py",
+    "sha256": "836621ff0a1b404621656b538c35c23afcd53959428a54a677e1f140edf83749"
+  },
+  "checks": [
+    "one-thread and two-thread pixel values and file bytes identical for 3,4,17 channels",
+    "requested native pool counts unchanged",
+    "integrated application identity equals frozen candidate"
+  ],
+  "history": "attempt_a failed before executing codec tests because the parent temporary directory was absent; attempt_b supplies that directory without changing implementation or tests",
+  "receipts": [
+    {
+      "path": "evidence/render-execution-v051/verification/canonical-native-attempt_a_junit.xml",
+      "sha256": "a0f9bdb68c30d6e0dabc018b90e247a2bf92ad3435c1f395f02385b90e88b21d"
+    },
+    {
+      "path": "evidence/render-execution-v051/verification/canonical-native-attempt_b_junit.xml",
+      "sha256": "f778e4a5442fd3395da46099338dc22e9109db2b4e5c64193cc4204c23be7c28"
+    }
+  ]
+}

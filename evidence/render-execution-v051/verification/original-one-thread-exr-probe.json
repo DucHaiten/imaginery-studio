@@ -1,0 +1,30 @@
+{
+  "producer_sha256": "8a7634c25cd37aa2af1a0adb3c5da21e0529b24cdf30b54b535182a58526d034",
+  "runs": [
+    {
+      "threads": 1,
+      "mode": "main",
+      "timeout": true,
+      "stdout": "b'begin\\n'",
+      "stderr": "b'Timeout (0:00:05)!\\nThread 0x00007f480b508740 (most recent call first):\\n  File \"/workspace/scratch/7fb3092c2d7f/single_thread_exr_probe/probe.py\", line 8 in write\\n  File \"/workspace/scratch/7fb3092c2d7f/single_thread_exr_probe/probe.py\", line 12 in <module>\\n'",
+      "output_bytes": 0
+    },
+    {
+      "threads": 1,
+      "mode": "thread",
+      "timeout": true,
+      "stdout": "b'begin\\n'",
+      "stderr": "b'Timeout (0:00:05)!\\nThread 0x00007fae9d0586c0 (most recent call first):\\n  File \"/workspace/scratch/7fb3092c2d7f/single_thread_exr_probe/probe.py\", line 8 in write\\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py\", line 1012 in run\\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py\", line 1075 in _bootstrap_inner\\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py\", line 1032 in _bootstrap\\n\\nThread 0x00007fae9ea69740 (most recent call first):\\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py\", line 1169 in _wait_for_tstate_lock\\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py\", line 1149 in join\\n  File \"/workspace/scratch/7fb3092c2d7f/single_thread_exr_probe/probe.py\", line 11 in <module>\\n'",
+      "output_bytes": 0
+    },
+    {
+      "threads": 2,
+      "mode": "thread",
+      "exit_code": 0,
+      "stdout": "begin\ndone\n",
+      "stderr": "",
+      "timeout": false,
+      "output_bytes": 539
+    }
+  ]
+}

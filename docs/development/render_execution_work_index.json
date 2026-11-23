@@ -1,0 +1,85 @@
+{
+  "schema": "imaginery.render-execution-work-index.v051",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "repository_version": "v0.5.1-progress.12",
+  "application_implementation_hash": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741",
+  "status": "bounded_progress_published_continuing_goal",
+  "steps": [
+    {
+      "id": "RE01",
+      "depends": [],
+      "status": "verified",
+      "objective": "Operation-local preparation reuse with source/dependency preservation",
+      "evidence": "evidence/render-execution-v051/verification/preparation-native-pair.json"
+    },
+    {
+      "id": "RE02",
+      "depends": [
+        "RE01"
+      ],
+      "status": "verified",
+      "objective": "Bounded optional raw frame workers and exact sequential equivalence",
+      "evidence": "evidence/render-execution-v051/verification/sequential-parallel-character.json"
+    },
+    {
+      "id": "RE03",
+      "depends": [],
+      "status": "verified",
+      "objective": "One-thread native EXR dispatch, loaded build identity and unchanged codec",
+      "evidence": "evidence/render-execution-v051/verification/final-regression.json"
+    },
+    {
+      "id": "RE04",
+      "depends": [
+        "RE01",
+        "RE03"
+      ],
+      "status": "verified",
+      "objective": "Deforming previous-surface correspondence and guide thread contract",
+      "evidence": "evidence/render-execution-v051/verification/final-public-r2.json"
+    },
+    {
+      "id": "RE05",
+      "depends": [
+        "RE01",
+        "RE02",
+        "RE03",
+        "RE04"
+      ],
+      "status": "verified",
+      "objective": "Retain original failures and exact producer/output identities",
+      "evidence": "evidence/render-execution-v051/retention/development.json"
+    },
+    {
+      "id": "RE06",
+      "depends": [
+        "RE05"
+      ],
+      "status": "published_with_this_version",
+      "objective": "Preserve full parent tree and publish with an expected-parent ref update"
+    },
+    {
+      "id": "RE07",
+      "depends": [
+        "RE04"
+      ],
+      "status": "open",
+      "objective": "Continue observed source geometry/appearance and actual acting review"
+    }
+  ],
+  "limits": [
+    "Actual native execution is Linux x86_64 LLVM CPU; this milestone does not qualify Windows or GPU execution.",
+    "Preparation and sequential/parallel timing are observations from retained bounded invocations with concurrent work, not isolated-machine throughput guarantees.",
+    "The four-frame equivalence and preparation pair retain their own earlier candidate identities; the final application has its own 51-case native/provenance gate and actual three-frame public R2 consumer.",
+    "The existing 88-frame review clip was produced by progress.11. It has not been rerendered or relabeled as final progress.12 R2 output.",
+    "Parallel frames are opt-in for the declared CPU raw route. Temporal history remains ordered in the R2 route.",
+    "The retained source still shows hair/scalp-card boundaries, faceted cut shoulders and uneven skin appearance; final anatomy, acting and character quality remain open.",
+    "Three inspected output stills and decoded media establish bounded operation; human perceptual playback and speech acceptance are unrecorded."
+  ],
+  "product_accepted": false,
+  "next_dependency_ready_work": [
+    "Repair the observed moving hair/scalp boundaries, recessed lid shape and cut neck/shoulder geometry through source-owned operations while preserving manual paint and facial controls.",
+    "Continue complete anatomy, appearance and actual acting review on the retained editable character.",
+    "Continue the unchanged six representative character outcomes, detailed small-town game and both film modes."
+  ]
+}

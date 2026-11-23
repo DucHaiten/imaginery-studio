@@ -46,7 +46,7 @@
   },
   "baseline_commit": "4535cd9520ec06cc2edb669423f3aa37633c26b0",
   "active_phase": "P1",
-  "active_slice": "character_refinement_null_transport_and_verified_motion",
+  "active_slice": "qualified_cpu_execution_and_deforming_r2",
   "full_P1_complete": false,
   "product_accepted": false,
   "source_owner": "ProjectStore through StudioService and existing AuthoringSession",
@@ -121,55 +121,58 @@
     "Requested Mitsuba thread counts reach actual workers; requested volpath preserves null-transmitting surfaces and uses pinned thin-contact native transport.",
     "Corrected portable JSON alignment alias hashing and explicit project-root resolution in the independent material consumer.",
     "Four actual stills, 88 raw video frames, 19 independently consumed animated GLB states, three portable input states and one byte-identical portable native pose pair.",
-    "Separately pinned native-resolution spatial OIDN presentation preserves raw evidence, actual frame count, picture clock and original audio correspondence."
+    "Separately pinned native-resolution spatial OIDN presentation preserves raw evidence, actual frame count, picture clock and original audio correspondence.",
+    "Reuse source reads and actor rest evaluation within one operation with dependency and source revalidation.",
+    "Add bounded opt-in CPU raw frame workers with ordered prefix commit, cancellation and resume.",
+    "Repair one-thread OpenEXR task dispatch without adding workers or changing codec/pixel values.",
+    "Track previous posed triangles for18 deforming actor/hair parts, with measured native mesh identity and existing temporal rejection guards.",
+    "Honor guide thread requests and bind native EXR source/binary/build identities to the application and installed provider."
   ],
   "verification": {
-    "state": "bounded_source_transport_and_consumer_scope_passed",
-    "application_implementation_hash": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8",
+    "state": "bounded_cpu_execution_and_deforming_r2_passed",
+    "application_implementation_hash": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741",
     "measured": {
-      "affected_regression_cases": 260,
-      "consumer_continuation_cases": 8,
-      "animated_glb_samples": 19,
-      "parent_parts_per_sample": 16,
-      "attachment_parts_per_sample": 2,
-      "maximum_parent_position_error_nm": 23.961897627486,
-      "maximum_attachment_position_error_nm": 20.198145093627172,
-      "portable_fingerprint_states": 3,
-      "portable_parts_per_state": 19,
-      "native_stills": 4,
-      "portable_native_pairs": 1,
-      "portable_png_byte_exact": true,
-      "portable_exr_byte_exact": true,
-      "native_video_frames": 88,
-      "native_video_fps": 48,
-      "native_video_dimensions": [
-        480,
-        600
+      "final_native_and_provenance_regression_cases": 51,
+      "preceding_integrated_unique_cases": 274,
+      "preceding_integrated_implementation_sha256": "ebff25fd2ecd0c9496beeee733d2c81137c04e1e833a7f3a2f42db1f96a38973",
+      "preparation_before_seconds": 31.302365914998518,
+      "preparation_after_seconds": 20.192764799001452,
+      "preparation_native_png_and_exr_byte_exact": true,
+      "preparation_native_float32_channels": 384000,
+      "preparation_native_changed_channels": 0,
+      "actual_character_sequential_seconds": 145.0867232439996,
+      "actual_character_parallel_seconds": 115.94429859599768,
+      "actual_character_parallel_workers": 2,
+      "actual_character_raw_frames_per_route": 4,
+      "actual_character_raw_png_and_exr_byte_exact": true,
+      "final_public_r2_frames": 3,
+      "final_public_r2_checks": 16,
+      "final_public_r2_native_and_guide_threads": 1,
+      "final_public_r2_dimensions": [
+        240,
+        300
       ],
-      "native_video_spp": 48,
-      "native_video_batch_spp": 1,
-      "native_video_duration_rational": "11/6",
-      "native_video_requested_threads": 2,
-      "native_video_actual_threads": 2,
-      "audio_sample_offset": 0,
-      "native_raw_denoise": false,
-      "presentation_spatial_oidn": true,
-      "presentation_temporal_history": false,
-      "presentation_upscale": false
+      "final_public_r2_spp": 16,
+      "final_public_r2_deforming_parts": 18,
+      "final_public_r2_beauty_aov_channels": 12,
+      "native_exr_codec_fixture_channels": [
+        3,
+        4,
+        17
+      ],
+      "native_exr_one_and_two_thread_bytes_exact": true
     },
-    "decision": "evidence/character-refinement-v051/qualification-decision.json",
-    "decision_sha256": "26e7124b6696a2d2ea2b7ece2b47d6d279ac69a0228d70b653302c29fa4f7462",
-    "historical_failures_preserved": true,
     "quality_limits": [
-      "The retained character is an editable cropped head/upper-shoulder diagnostic source; complete body anatomy and final character quality are open.",
-      "Angular moving hair-card boundaries, recessed lid folds and the cut shoulder/neck geometry remain visible in the inspected frames.",
-      "Eye RGB detail is an owned source atlas on the existing eye; physical cornea, tear film and multilayer skin optics are not qualified.",
-      "Spatial color-only OIDN is a separate native-resolution presentation. It does not add temporal history, upscaling or new geometry.",
-      "Measured native execution is Linux x86_64 LLVM CPU. CUDA registration is compiled but unexecuted, and Windows native build is unexecuted.",
-      "Continuous control curves, decoded frame clock and audio correspondence are measured. Human perceptual acting/lip-sync acceptance is not recorded.",
-      "Bit-identical portable output covers the declared fresh-process pose pair and settings; it is not a claim across devices or arbitrary render settings."
+      "Actual native execution is Linux x86_64 LLVM CPU; this milestone does not qualify Windows or GPU execution.",
+      "Preparation and sequential/parallel timing are observations from retained bounded invocations with concurrent work, not isolated-machine throughput guarantees.",
+      "The four-frame equivalence and preparation pair retain their own earlier candidate identities; the final application has its own 51-case native/provenance gate and actual three-frame public R2 consumer.",
+      "The existing 88-frame review clip was produced by progress.11. It has not been rerendered or relabeled as final progress.12 R2 output.",
+      "Parallel frames are opt-in for the declared CPU raw route. Temporal history remains ordered in the R2 route.",
+      "The retained source still shows hair/scalp-card boundaries, faceted cut shoulders and uneven skin appearance; final anatomy, acting and character quality remain open.",
+      "Three inspected output stills and decoded media establish bounded operation; human perceptual playback and speech acceptance are unrecorded."
     ],
-    "retention": "evidence/character-refinement-v051/retention"
+    "decision": "evidence/render-execution-v051/qualification-decision.json",
+    "decision_sha256": "3874bccf93fe1d845f7d2a347bc283176a665ccc9b262311f9469be82d4b02b1"
   },
   "preserve": [
     "Historical portrait quality remains unaccepted",
@@ -198,11 +201,10 @@
   ],
   "continuation_rule": "Read retained evidence, the current user qualification policy and the exact checkpoint first; recheck upstream HEAD, preserve accepted edits and the complete Studio goal, then execute dependency-ready work from easy to hard and publish versioned progress at its demonstrated scope.",
   "findings_in_current_attempt": [
-    "A volumetric-to-surface integrator substitution discarded null-material transport. Native surface origin offsets also skipped receivers26to75micrometres behind cards; controlled cases isolate both causes.",
-    "The integrated source retained an explicit path setting. A public render.set continuation changes only that setting and revision to opt into measured volpath.",
-    "Native foreground transport defects are repaired at the measured settings; moving hair-card boundaries and source shoulder cutouts remain visible.",
-    "Portable source and both independent export consumers preserve geometry/material ownership; the original helper-only relative-texture failure is retained separately.",
-    "One fresh-process original/portable pair has byte-identical PNG and EXR; the original progress.10 mismatch remains in historical evidence."
+    "Per-operation reuse keeps exact rendered bytes while reducing repeated preparation work in a retained comparison.",
+    "Nanothread counts the caller in pool_size. With a single thread, upstream EXR dispatch queued work that no background worker could execute; caller execution resolves the observed deadlock.",
+    "R2 previously rejected every deforming actor/hair shape. Measured stable topology and native primitive/barycentric correspondence now admit the prior posed surface while retaining disocclusion and beauty-footprint guards.",
+    "Guide capture needed the same explicit thread configuration as beauty rendering; actual one-thread final public rendering and guide capture now agree."
   ],
   "native_checkpoint": {
     "source": "retained-final-static: character_final/source_profile/project",
@@ -216,7 +218,10 @@
       "evidence/character-refinement-v051/retained-integration-development/transport-manifest.json",
       "evidence/character-refinement-v051/retained-final-static/transport-manifest.json",
       "evidence/character-refinement-v051/retained-final-motion/transport-manifest.json"
-    ]
+    ],
+    "implementation_of_existing_88_frame_clip": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8",
+    "latest_execution_excerpt": "evidence/render-execution-v051/video/r2-deformed-three-frames.mp4",
+    "latest_execution_excerpt_implementation": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741"
   },
   "completed_in_slice": [
     "Actual blockout, structure and detail on one editable room source",
@@ -294,13 +299,17 @@
     "Requested Mitsuba thread counts reach actual workers; requested volpath preserves null-transmitting surfaces and uses pinned thin-contact native transport.",
     "Corrected portable JSON alignment alias hashing and explicit project-root resolution in the independent material consumer.",
     "Four actual stills, 88 raw video frames, 19 independently consumed animated GLB states, three portable input states and one byte-identical portable native pose pair.",
-    "Separately pinned native-resolution spatial OIDN presentation preserves raw evidence, actual frame count, picture clock and original audio correspondence."
+    "Separately pinned native-resolution spatial OIDN presentation preserves raw evidence, actual frame count, picture clock and original audio correspondence.",
+    "Reuse source reads and actor rest evaluation within one operation with dependency and source revalidation.",
+    "Add bounded opt-in CPU raw frame workers with ordered prefix commit, cancellation and resume.",
+    "Repair one-thread OpenEXR task dispatch without adding workers or changing codec/pixel values.",
+    "Track previous posed triangles for18 deforming actor/hair parts, with measured native mesh identity and existing temporal rejection guards.",
+    "Honor guide thread requests and bind native EXR source/binary/build identities to the application and installed provider."
   ],
   "next_dependency_ready_work": [
-    "Qualify isolated per-operation dependency/actor-rest reuse and optional CPU parallel raw video without changing qualified source or render pixels.",
-    "Diagnose and repair moving hair-card normals/shape and cropped neck/shoulder geometry through source-owned operations, preserving facial controls and manual paint.",
-    "Continue lid shape, eye optics and acting on the same editable source; actual perceptual review remains distinct from numerical/media checks.",
-    "Continue the six representative character outcomes, detailed small-town game and both film modes under the unchanged master goal."
+    "Repair the observed moving hair/scalp boundaries, recessed lid shape and cut neck/shoulder geometry through source-owned operations while preserving manual paint and facial controls.",
+    "Continue complete anatomy, appearance and actual acting review on the retained editable character.",
+    "Continue the unchanged six representative character outcomes, detailed small-town game and both film modes."
   ],
   "current_diagnosis_checkpoint": {
     "state": "source_quality_followup",
@@ -317,24 +326,24 @@
     "source_sha256": "5aa2d7c9fb1149867373deb8c26909bf81c769343ae88e43a9596699ec9bbed7",
     "original_source_and_prior_normal_correction_preserved": true
   },
-  "active_work_index": "docs/development/character_refinement_work_index.json",
+  "active_work_index": "docs/development/render_execution_work_index.json",
   "full_P2_complete": false,
   "current_qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
-  "repository_progress_version": "v0.5.1-progress.11",
+  "repository_progress_version": "v0.5.1-progress.12",
   "current_update": {
-    "version": "v0.5.1-progress.11",
+    "version": "v0.5.1-progress.12",
     "publication_state": "published_with_this_version",
-    "previous_published_commit": "2d93f170e8221b570d6be6d29bfd990b04edb4c9",
+    "previous_published_commit": "de5add46534d60fcf0cc2a98344bb5fc20b7966a",
     "application_changed": true,
     "application_version": "0.5.1",
-    "implementation_hash": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8",
-    "scope": "character_refinement_null_transport_and_verified_motion",
-    "decision": "evidence/character-refinement-v051/qualification-decision.json",
-    "decision_sha256": "26e7124b6696a2d2ea2b7ece2b47d6d279ac69a0228d70b653302c29fa4f7462",
+    "implementation_hash": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741",
+    "scope": "qualified_cpu_execution_and_deforming_r2",
+    "decision": "evidence/render-execution-v051/qualification-decision.json",
+    "decision_sha256": "3874bccf93fe1d845f7d2a347bc283176a665ccc9b262311f9469be82d4b02b1",
     "historical_evidence_rewritten": false,
     "product_accepted": false,
     "published_commit_sha": null,
-    "publication_record": "Actual commit and remote tree are recorded after atomic ref update; this file cannot include its own future commit hash."
+    "publication_record": "Actual commit and tree are checked after the atomic ref update; this file cannot include its own future commit hash."
   },
   "bounded_qualification": {
     "character_outcomes": 6,
@@ -358,7 +367,7 @@
     "progress_publication": "Publish bounded, verified advances before final target quality; increment the repository version on every publication.",
     "scope_rule": "Do not add old benchmark populations, areas or matrices to this representative set. Apply the dated user policy when older qualification scope differs."
   },
-  "upstream_checked": "2d93f170e8221b570d6be6d29bfd990b04edb4c9",
+  "upstream_checked": "de5add46534d60fcf0cc2a98344bb5fc20b7966a",
   "published_update_history": {
     "v0.5.1-progress.6": {
       "version": "v0.5.1-progress.6",
@@ -482,6 +491,21 @@
       "product_accepted": false,
       "published_commit_sha": null,
       "publication_record": "Actual publication is recorded separately after the atomic ref update."
+    },
+    "v0.5.1-progress.11": {
+      "version": "v0.5.1-progress.11",
+      "publication_state": "published_with_this_version",
+      "previous_published_commit": "2d93f170e8221b570d6be6d29bfd990b04edb4c9",
+      "application_changed": true,
+      "application_version": "0.5.1",
+      "implementation_hash": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8",
+      "scope": "character_refinement_null_transport_and_verified_motion",
+      "decision": "evidence/character-refinement-v051/qualification-decision.json",
+      "decision_sha256": "26e7124b6696a2d2ea2b7ece2b47d6d279ac69a0228d70b653302c29fa4f7462",
+      "historical_evidence_rewritten": false,
+      "product_accepted": false,
+      "published_commit_sha": null,
+      "publication_record": "Actual commit and remote tree are recorded after atomic ref update; this file cannot include its own future commit hash."
     }
   },
   "verification_history": {
@@ -1115,12 +1139,60 @@
         "explanation": "The original failed reports remain unchanged. No selected rerender or relaxed numerical threshold replaces them."
       },
       "retention": "evidence/character_appearance_v051/retention/summary.json"
+    },
+    "v0.5.1-progress.11": {
+      "state": "bounded_source_transport_and_consumer_scope_passed",
+      "application_implementation_hash": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8",
+      "measured": {
+        "affected_regression_cases": 260,
+        "consumer_continuation_cases": 8,
+        "animated_glb_samples": 19,
+        "parent_parts_per_sample": 16,
+        "attachment_parts_per_sample": 2,
+        "maximum_parent_position_error_nm": 23.961897627486,
+        "maximum_attachment_position_error_nm": 20.198145093627172,
+        "portable_fingerprint_states": 3,
+        "portable_parts_per_state": 19,
+        "native_stills": 4,
+        "portable_native_pairs": 1,
+        "portable_png_byte_exact": true,
+        "portable_exr_byte_exact": true,
+        "native_video_frames": 88,
+        "native_video_fps": 48,
+        "native_video_dimensions": [
+          480,
+          600
+        ],
+        "native_video_spp": 48,
+        "native_video_batch_spp": 1,
+        "native_video_duration_rational": "11/6",
+        "native_video_requested_threads": 2,
+        "native_video_actual_threads": 2,
+        "audio_sample_offset": 0,
+        "native_raw_denoise": false,
+        "presentation_spatial_oidn": true,
+        "presentation_temporal_history": false,
+        "presentation_upscale": false
+      },
+      "decision": "evidence/character-refinement-v051/qualification-decision.json",
+      "decision_sha256": "26e7124b6696a2d2ea2b7ece2b47d6d279ac69a0228d70b653302c29fa4f7462",
+      "historical_failures_preserved": true,
+      "quality_limits": [
+        "The retained character is an editable cropped head/upper-shoulder diagnostic source; complete body anatomy and final character quality are open.",
+        "Angular moving hair-card boundaries, recessed lid folds and the cut shoulder/neck geometry remain visible in the inspected frames.",
+        "Eye RGB detail is an owned source atlas on the existing eye; physical cornea, tear film and multilayer skin optics are not qualified.",
+        "Spatial color-only OIDN is a separate native-resolution presentation. It does not add temporal history, upscaling or new geometry.",
+        "Measured native execution is Linux x86_64 LLVM CPU. CUDA registration is compiled but unexecuted, and Windows native build is unexecuted.",
+        "Continuous control curves, decoded frame clock and audio correspondence are measured. Human perceptual acting/lip-sync acceptance is not recorded.",
+        "Bit-identical portable output covers the declared fresh-process pose pair and settings; it is not a claim across devices or arbitrary render settings."
+      ],
+      "retention": "evidence/character-refinement-v051/retention"
     }
   },
   "previous_published_update": {
-    "version": "v0.5.1-progress.10",
-    "commit": "2d93f170e8221b570d6be6d29bfd990b04edb4c9",
-    "tree": "d76f4d0607736212711fabfd56d76d40ce2d6e6a",
-    "application_implementation_hash": "bfc3acd45dab56eea1f33cbb56a9e1c74c09e7b12480616b4f1f7717d0ef7358"
+    "version": "v0.5.1-progress.11",
+    "commit": "de5add46534d60fcf0cc2a98344bb5fc20b7966a",
+    "tree": "5ef765792eae6353f3706f08c18a93f9e71cf575",
+    "application_implementation_hash": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8"
   }
 }

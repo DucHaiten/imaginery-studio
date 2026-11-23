@@ -106,12 +106,21 @@ def _records(snapshot, project_dir):
                                     "params": entity.get("params", {}),
                                     "geometry": part or geometry,
                                     "source_file": _file_signature(project_dir, path)})
+            deformed = None
+            if identity_ok and deformation:
+                from .deformed_motion import evaluated_actor_part
+                deformed = evaluated_actor_part(entity, geometry, part, project_dir, transforms[eid])
+                if deformed is not None:
+                    signature = _canonical({"source_signature": signature,
+                                            "evaluated_file_sha256": deformed["file_sha256"]})
             record = {"token": token, "object_id": _stable_id(token), "entity_id": eid,
                       "part_id": pid if explicit_id else None, "material_id": mid,
                       "world": transforms[eid], "signature": signature,
-                      "correspondence_supported": identity_ok and not deformation,
+                      "correspondence_supported": identity_ok and (not deformation or deformed is not None),
                       "identity_source": "source ID" if explicit_id else "unique source path",
-                      "deformation_unsupported": deformation}
+                      "deformation_unsupported": deformation and deformed is None}
+            if deformed is not None:
+                record["deformed_mesh"] = deformed
             if native_id in records:
                 raise R.RendererError("Duplicate native part identity in motion guides: " + native_id)
             records[native_id] = record
@@ -176,7 +185,7 @@ def _normalise(normals):
 
 @R._serialized_native_render
 def capture_guides(snapshot, previous_snapshot, project_dir, width, height, settings=None):
-    """Capture native geometry and affine correspondence, without rendering light.
+    """Capture native geometry and posed correspondence, without rendering light.
 
     Input snapshots must already have timeline/geometry/fields evaluated.  The
     current scene uses the beauty settings and cache; no guide-only integrator,
@@ -184,6 +193,7 @@ def capture_guides(snapshot, previous_snapshot, project_dir, width, height, sett
     recorded Mitsuba CPU guide query; Mitsuba beauty retains its selected device.
     """
     started = time.perf_counter()
+    R._RENDER_THREAD_CONFIGURATION.set(R._thread_configuration(snapshot, settings))
     s = R._settings(snapshot, dict(settings or {}, width=int(width), height=int(height)))
     width, height = s["width"], s["height"]
     from .devices import select_backend
@@ -210,6 +220,7 @@ def capture_guides(snapshot, previous_snapshot, project_dir, width, height, sett
     materials = snapshot.get("materials", {})
     registry = []
     rejected = {}
+    deformed_admission = {}
     for shape in scene.shapes():
         native_id = shape.id()
         record = records.get(native_id)
@@ -217,18 +228,44 @@ def capture_guides(snapshot, previous_snapshot, project_dir, width, height, sett
             raise R.RendererError("Native shape is missing source identity: " + native_id)
         prev = previous_by_token.get(record["token"])
         prior_signature = prior_signatures.get(record["token"], prev["signature"] if prev else None)
+        if "deformed_mesh" in record:
+            from .deformed_motion import native_geometry_matches
+            record["native_geometry_verified"] = native_geometry_matches(shape, record["deformed_mesh"], mi)
         reason = None
-        if prev is None:
+        if record.get("native_geometry_verified") is False:
+            reason = "evaluated triangle witness differs from native geometry"
+        elif prev is None:
             reason = "no previous source part"
         elif not record["correspondence_supported"] or not prev["correspondence_supported"]:
             reason = "unsupported deformation, ambiguous part or emitter"
+        elif "deformed_mesh" in record or "deformed_mesh" in prev:
+            now_mesh, old_mesh = record.get("deformed_mesh"), prev.get("deformed_mesh")
+            if now_mesh is None or old_mesh is None:
+                reason = "changed deformation owner or unsupported evaluated source"
+            elif now_mesh["correspondence_signature"] != old_mesh["correspondence_signature"]:
+                reason = "changed deformation owner, rest mesh or triangle correspondence"
+            elif prev["signature"] != prior_signature:
+                reason = "changed previously captured evaluated mesh bytes"
+            elif record["material_id"] != prev["material_id"]:
+                reason = "changed material assignment"
+            else:
+                record["previous_deformed_mesh"] = old_mesh
+                deformed_admission[record["token"]] = {
+                    "owner_identity": now_mesh["owner_identity"],
+                    "correspondence_signature": now_mesh["correspondence_signature"],
+                    "triangle_indices_sha256": now_mesh["triangle_indices_sha256"],
+                    "current_file_sha256": now_mesh["file_sha256"],
+                    "previous_file_sha256": old_mesh["file_sha256"],
+                    "triangle_count": now_mesh["triangle_count"],
+                    "native_geometry_verified": True,
+                }
         elif record["signature"] != prior_signature:
             reason = "changed source geometry or file fingerprint"
         elif record["material_id"] != prev["material_id"]:
             reason = "changed material assignment"
         if reason:
             rejected[record["token"]] = reason
-        else:
+        elif "previous_deformed_mesh" not in record:
             record["to_previous"] = prev["world"] @ np.linalg.inv(record["world"])
             record["normal_to_previous"] = np.linalg.inv(record["to_previous"][:3, :3]).T
         mid = record["material_id"]
@@ -293,13 +330,14 @@ def capture_guides(snapshot, previous_snapshot, project_dir, width, height, sett
         roughness_known = bsdf.has_attribute("roughness") & hit
         guide_sampler.seed(0, end - start)
         _, _, native_shading = shading_aov.sample(scene, guide_sampler, ray, None, True)
-        dr.eval(si.p, si.n, si.shape, hit, native_albedo, native_null, native_roughness, roughness_known,
+        dr.eval(si.p, si.n, si.shape, si.prim_index, hit, native_albedo, native_null, native_roughness, roughness_known,
                 *native_shading)
         points = np.asarray(si.p, dtype=np.float32).T.copy()
         normals = _normalise(np.asarray(si.n, dtype=np.float32).T)
         shading_normals = _normalise(np.asarray(native_shading, dtype=np.float32).T)
         valid = np.asarray(hit, dtype=bool).copy()
         native_ids = np.asarray(dr.reinterpret_array(mi.UInt32, si.shape), dtype=np.uint32)
+        native_primitives = np.asarray(si.prim_index, dtype=np.int64)
         valid &= np.isfinite(points).all(axis=1) & np.isfinite(normals).all(axis=1)
         points[~valid] = 0
         normals[~valid] = 0
@@ -334,12 +372,20 @@ def capture_guides(snapshot, previous_snapshot, project_dir, width, height, sett
             arrays["roughness"][absolute] = np.clip(np.where(known_r[local], native_r[local],
                                                             record["roughness_fallback"]), 0, 1)
             arrays["reflectivity"][absolute] = record["reflectivity"]
-            if "to_previous" not in record:
+            if "previous_deformed_mesh" in record:
+                from .deformed_motion import previous_surface
+                previous_points, previous_normals, correspondence_valid = previous_surface(
+                    points[local].astype(np.float64), normals[local].astype(np.float64),
+                    native_primitives[local], record["deformed_mesh"], record["previous_deformed_mesh"])
+            elif "to_previous" in record:
+                matrix = record["to_previous"]
+                previous_points = points[local].astype(np.float64) @ matrix[:3, :3].T + matrix[:3, 3]
+                previous_normals = _normalise(normals[local].astype(np.float64) @ record["normal_to_previous"].T)
+                correspondence_valid = np.ones(len(local), dtype=bool)
+            else:
                 continue
-            matrix = record["to_previous"]
-            previous_points = points[local].astype(np.float64) @ matrix[:3, :3].T + matrix[:3, 3]
-            previous_normals = _normalise(normals[local].astype(np.float64) @ record["normal_to_previous"].T)
             uv, depth, _, in_view = _project(previous_points, previous_snapshot.get("camera", {}), width, height)
+            in_view &= correspondence_valid
             # Small native-float projection error on the outer pixel centre
             # cannot establish visibility outside the previous image.
             arrays["prev_uv"][absolute] = np.where(in_view[:, None], uv, 0)
@@ -350,7 +396,10 @@ def capture_guides(snapshot, previous_snapshot, project_dir, width, height, sett
             arrays["motion_length"][absolute] = np.where(in_view, np.linalg.norm(uv - current_uv, axis=1), 0)
     dr.sync_thread()
     key = _snapshot_key(snapshot, project_dir)
-    _PREVIOUS_SIGNATURES[key] = {r["token"]: r["signature"] for r in records.values()}
+    _PREVIOUS_SIGNATURES[key] = {
+        r["token"]: ("invalid-native-geometry:" + r["signature"]
+                     if r.get("native_geometry_verified") is False else r["signature"])
+        for r in records.values()}
     _PREVIOUS_SIGNATURES.move_to_end(key)
     while len(_PREVIOUS_SIGNATURES) > 4:
         _PREVIOUS_SIGNATURES.popitem(last=False)
@@ -362,9 +411,14 @@ def capture_guides(snapshot, previous_snapshot, project_dir, width, height, sett
         "pixel_coordinates": "pixel centres x+0.5,y+0.5; subtract 0.5 for array interpolation",
         "depth_metric": "Euclidean distance from camera origin, metres; misses are zero",
         "near_clip_policy": "native perspective sensor axial near/far clipping; previous projection uses axial clipping",
-        "normal_source": "native geometric world normal; affine inverse-transpose previous normal",
+        "normal_source": "native geometric world normal; affine inverse-transpose or measured previous triangle geometric normal",
         "shading_normal_source": "native AOV-only sh_normal query: exact BSDF.sh_frame(si).n including bump/normal wrappers; native BSDF-frame semantics, not assumed si.sh_frame.n; no light transport",
         "primary_intersections_per_pixel": 2,
+        "native_threads": int(dr.thread_count()),
+        "thread_configuration": dict(R._RENDER_THREAD_CONFIGURATION.get(),
+            observed=int(dr.thread_count()),
+            request_honored=(R._RENDER_THREAD_CONFIGURATION.get()['requested'] is None or
+                             R._RENDER_THREAD_CONFIGURATION.get()['requested'] == int(dr.thread_count()))),
         "albedo_source": "native per-hit BSDF eval_diffuse_reflectance, including source textures",
         "roughness_source": "native roughness attribute where exposed; scalar source fallback; mapped unknown uses zero",
         "reflectivity_meaning": "0..1 conservative reflection/transmission risk, max of metallic, transmission, clearcoat and dielectric F0; glass/water/skin/hair=1; diffuse=0; not measured specular radiance fraction",
@@ -373,11 +427,12 @@ def capture_guides(snapshot, previous_snapshot, project_dir, width, height, sett
         "coc_radius": "central-depth thin-lens circle radius in output pixels",
         "background_policy": "world position zero; geometry_valid and motion_valid false; no sky history reuse",
         "visibility_policy": "motion_valid proves correspondence and in-frame projection only; consumer must reject occlusion with previous guides",
-        "source_geometry_validation": "evaluated geometry/params plus resolved file size and modification timestamp; prior captured signatures retained",
+        "source_geometry_validation": "Rigid: evaluated geometry/params and file stats. Supported CPU actor: immutable file-byte SHA256, exact ordered triangles/rest owner, current native vertex/face check, retained prior capture signature.",
         "scene_cache": audit.get("scene_cache", {}),
         "objects": {str(r["object_id"]): {k: r[k] for k in
                     ("token", "entity_id", "part_id", "material_id", "identity_source")} for r in records.values()},
         "rejected_correspondences": rejected,
+        "deforming_correspondences": deformed_admission,
         "valid_geometry_pixels": int(np.count_nonzero(result["geometry_valid"])),
         "valid_motion_pixels": int(np.count_nonzero(result["motion_valid"])),
         "array_bytes": sum(a.nbytes for a in arrays.values()),
