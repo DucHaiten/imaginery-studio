@@ -299,7 +299,7 @@ def _mapping(material, spec, bounds, *, strokes, dimensions):
     return result
 
 
-def _prepare(material, root, strokes, domain_id, domain_bounds_m, resolution, *, fields_allowed):
+def _prepare(material, root, strokes, domain_id, domain_bounds_m, resolution, *, fields_allowed, coordinate_map=None):
     if not isinstance(material, dict):
         raise SurfacePaintError('A source material object is required')
     try:
@@ -309,6 +309,12 @@ def _prepare(material, root, strokes, domain_id, domain_bounds_m, resolution, *,
     strokes = validate_strokes(strokes)
     domain_id = _identifier(domain_id, 'domain_id', 256)
     bounds, dimensions = _bounds(domain_bounds_m), _dimensions(resolution)
+    mapping_bounds = bounds
+    if coordinate_map is not None:
+        if coordinate_map.get('domain_id') != domain_id:
+            raise SurfacePaintError('Material-coordinate paint belongs to a different retained domain')
+        coordinates = np.asarray(coordinate_map['uv_corners'], dtype=float).reshape(-1, 2)
+        mapping_bounds = _bounds([coordinates.min(0).tolist(), coordinates.max(0).tolist()])
     root = Path(root).resolve()
     fields = bool(material.get('fields'))
     if fields and not isinstance(material['fields'], dict):
@@ -371,12 +377,23 @@ def _prepare(material, root, strokes, domain_id, domain_bounds_m, resolution, *,
             data = decoded.get(channel)
             dims = dimensions if fields else data['dimensions']
             plan = {'spec': spec, 'dimensions': dims,
-                    'mapping': _mapping(effective, spec, bounds, strokes=channel_strokes, dimensions=dims),
+                    'mapping': _mapping(effective, spec, mapping_bounds,
+                        strokes=channel_strokes if coordinate_map is None else [], dimensions=dims),
                     'existing': channel in inputs, 'generated_field': fields}
         else:
-            span = np.subtract(bounds[1], bounds[0])
-            spec = {'uv_scale': (1 / span).tolist(), 'uv_offset': (-np.asarray(bounds[0]) / span).tolist(),
+            span = np.subtract(mapping_bounds[1], mapping_bounds[0])
+            spec = {'uv_scale': (1 / span).tolist(), 'uv_offset': (-np.asarray(mapping_bounds[0]) / span).tolist(),
                     'wrap': 'clamp', 'filter': 'bilinear'}
+            if coordinate_map is not None:
+                # A new channel follows the same material chart as the base
+                # image, not the old metric domain's rectangular bounds.
+                base_spec = _texture_spec(textures['base_color']) if textures.get('base_color') else {}
+                spec = {key: copy.deepcopy(value) for key, value in base_spec.items()
+                        if key in {'uv_scale', 'uv_offset', 'uv_rotation', 'wrap', 'filter'}}
+                spec.setdefault('uv_scale', [1., 1.])
+                spec.setdefault('uv_offset', [0., 0.])
+                spec.setdefault('wrap', 'clamp')
+                spec.setdefault('filter', 'bilinear')
             # Match the existing channel that ordinary GLB export packs into
             # the same image. Creating a colour or roughness map must preserve
             # the source opacity/metallic grid and its native sampling contract.
@@ -388,7 +405,8 @@ def _prepare(material, root, strokes, domain_id, domain_bounds_m, resolution, *,
             else:
                 dims = dimensions
             plan = {'spec': spec, 'dimensions': dims,
-                    'mapping': _mapping(material, spec, bounds, strokes=channel_strokes, dimensions=dims),
+                    'mapping': _mapping(material, spec, mapping_bounds,
+                        strokes=channel_strokes if coordinate_map is None else [], dimensions=dims),
                     'existing': False, 'generated_field': False}
             fallback = material.get(channel, [.5, .5, .5] if channel == 'base_color' else .4)
             plan['fallback'] = (_vector(fallback, channel, 3, lower=0, upper=1) if channel == 'base_color'
@@ -412,16 +430,21 @@ def _prepare(material, root, strokes, domain_id, domain_bounds_m, resolution, *,
         parents['field_manifest'] = {'path': name, 'sha256': _hash(path), 'immutable': True}
     return {'material': copy.deepcopy(material), 'root': root, 'strokes': strokes, 'domain_id': domain_id,
             'bounds': bounds, 'inputs': inputs, 'decoded': decoded, 'plans': plans,
-            'pending_field_compilation': fields, 'parents': parents}
+            'pending_field_compilation': fields, 'parents': parents, 'coordinate_map': coordinate_map}
 
 
-def preflight_surface_paint_material(material, root, strokes, domain_id, domain_bounds_m, *, resolution=1024):
+def preflight_surface_paint_material(material, root, strokes, domain_id, domain_bounds_m, *, resolution=1024, coordinate_map=None):
     """Inspect complete input/mapping admissibility without creating any files.
 
     Uncompiled fields are allowed here. Their effective mapping and dimensions
     are predicted from the existing field compiler's declared input contract.
     """
-    prepared = _prepare(material, root, strokes, domain_id, domain_bounds_m, resolution, fields_allowed=True)
+    prepared = _prepare(material, root, strokes, domain_id, domain_bounds_m, resolution, fields_allowed=True, coordinate_map=coordinate_map)
+    if coordinate_map is not None:
+        from .material_coordinates import raster_stroke_masks
+        for channel, plan in prepared['plans'].items():
+            raster_stroke_masks(coordinate_map, plan['mapping'], plan['dimensions'],
+                               [stroke for stroke in prepared['strokes'] if channel in stroke])
     return {'domain_id': prepared['domain_id'], 'stroke_count': len(prepared['strokes']),
             'domain_bounds_m': prepared['bounds'], 'channels': copy.deepcopy(prepared['plans']),
             'pending_field_compilation': prepared['pending_field_compilation'],
@@ -469,6 +492,11 @@ def _write_channel(prepared, channel, directory):
         pixels = original.copy()
     changed = 0
     mask_positive = 0
+    mapped = None
+    if prepared.get('coordinate_map') is not None:
+        from .material_coordinates import raster_stroke_masks
+        mapped = raster_stroke_masks(prepared['coordinate_map'], plan['mapping'], plan['dimensions'],
+                                     [stroke for stroke in prepared['strokes'] if channel in stroke])
     for start in range(0, height, 64):
         end = min(height, start + 64)
         u, v = _sample_coordinates(plan, start, end)
@@ -482,7 +510,8 @@ def _write_channel(prepared, channel, directory):
         for stroke in prepared['strokes']:
             if channel not in stroke:
                 continue
-            alpha = stroke_mask(stroke, u, v) * inside_domain
+            alpha = (stroke_mask(stroke, u, v) * inside_domain if mapped is None
+                     else mapped['masks'][stroke['stroke_id']][start:end])
             any_mask |= alpha > 0
             weight = alpha[..., None] if channels.ndim == 3 else alpha
             target = np.asarray(stroke[channel])
@@ -527,10 +556,16 @@ def _write_channel(prepared, channel, directory):
             'mapping': copy.deepcopy(plan['mapping'])}
     if border_exact is not None:
         report['clamped_exterior_border_texels_exact'] = border_exact
+    if mapped is not None:
+        report['material_coordinate_mapping'] = {key: value for key, value in mapped.items() if key != 'masks'}
     return report
 
 
 def _stable(prepared):
+    if prepared.get('coordinate_map') is not None:
+        from .material_coordinates import _checked_reference
+        for reference in prepared['coordinate_map']['provenance']['dependencies'].values():
+            _checked_reference(prepared['root'], reference)
     for item in [*prepared['inputs'].values(), *prepared['parents'].values()]:
         path = (prepared['root'] / item['path']).resolve()
         if not path.is_file() or _hash(path) != item['sha256']:
@@ -551,7 +586,10 @@ def validate_baked_surface_paint_material(material, root):
     if manifest.get('schema') != SCHEMA or manifest.get('version') != VERSION or manifest.get('implementation_sha256') != _SOURCE_HASH:
         raise SurfacePaintError('Paint cache uses a different implementation')
     try:
-        cache_key = _digest({key: manifest[key] for key in _KEY_FIELDS})
+        key_data = {key: manifest[key] for key in _KEY_FIELDS}
+        if 'material_coordinate_map' in manifest:
+            key_data['material_coordinate_map'] = manifest['material_coordinate_map']
+        cache_key = _digest(key_data)
     except (KeyError, TypeError, ValueError) as exc:
         raise SurfacePaintError('Paint cache has incomplete input witnesses') from exc
     if manifest.get('cache_key') != cache_key or path.parent.name != cache_key:
@@ -560,6 +598,13 @@ def validate_baked_surface_paint_material(material, root):
         raise SurfacePaintError('Paint material differs from its manifest association')
     if not manifest.get('outputs'):
         raise SurfacePaintError('Paint cache has no output witnesses')
+    if 'material_coordinate_map' in manifest:
+        from .material_coordinates import _checked_reference, _SOURCE_HASH as coordinate_implementation
+        mapped = manifest['material_coordinate_map']
+        if mapped.get('implementation_sha256') != coordinate_implementation:
+            raise SurfacePaintError('Mapped paint uses a different coordinate implementation')
+        for reference in mapped['dependencies'].values():
+            _checked_reference(root, reference)
     for source in [*manifest.get('source_images', {}).values(), *manifest.get('parents', {}).values()]:
         dependency = (root / source['path']).resolve()
         if not dependency.is_file() or _hash(dependency) != source.get('sha256'):
@@ -574,14 +619,14 @@ def validate_baked_surface_paint_material(material, root):
     return manifest
 
 
-def bake_surface_paint_material(material, root, strokes, domain_id, domain_bounds_m, *, resolution=1024):
+def bake_surface_paint_material(material, root, strokes, domain_id, domain_bounds_m, *, resolution=1024, coordinate_map=None):
     """Return material, manifest, manifest_ref and cache_hit for a derived layer.
 
     Call after procedural field compilation. The returned material already has
     its content-derived ID. Callers should assign that ID to the compiled part
     without modifying the returned material, preserving its manifest witness.
     """
-    prepared = _prepare(material, root, strokes, domain_id, domain_bounds_m, resolution, fields_allowed=False)
+    prepared = _prepare(material, root, strokes, domain_id, domain_bounds_m, resolution, fields_allowed=False, coordinate_map=coordinate_map)
     if not prepared['strokes']:
         raise SurfacePaintError('A surface paint bake requires at least one stroke')
     root = prepared['root']
@@ -589,6 +634,8 @@ def bake_surface_paint_material(material, root, strokes, domain_id, domain_bound
                 'source_material': material, 'strokes': prepared['strokes'], 'domain_id': domain_id,
                 'domain_bounds_m': prepared['bounds'], 'source_images': prepared['inputs'],
                 'plans': prepared['plans'], 'parents': prepared['parents']}
+    if coordinate_map is not None:
+        key_data['material_coordinate_map'] = copy.deepcopy(coordinate_map['provenance'])
     key = _digest(key_data)
     directory = root / 'textures' / 'surface_paint' / key
     cached = directory / 'material.json'

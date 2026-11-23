@@ -1,0 +1,150 @@
+{
+  "schema": "imaginery.character-appearance-progress-decision.v051",
+  "date": "2026-11-23",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "repository_version": "v0.5.1-progress.10",
+  "application_implementation_hash": "bfc3acd45dab56eea1f33cbb56a9e1c74c09e7b12480616b4f1f7717d0ef7358",
+  "parent_commit": "2e4681f76dcf576d6f88f1402aafe8a7aed416f0",
+  "status": "bounded_source_and_visible_appearance_progress_with_explicit_open_checks",
+  "admitted_for_progress_publication": true,
+  "product_accepted": false,
+  "character_quality_accepted": false,
+  "full_P1_complete": false,
+  "full_P2_complete": false,
+  "measured": {
+    "regression_cases": 160,
+    "animated_glb_samples": 17,
+    "animated_glb_parts": 16,
+    "part_time_comparisons": 272,
+    "maximum_position_error_nm": 23.961897627486,
+    "compiled_materials": 8,
+    "facial_targets": 41,
+    "normal_correction_targets": 196,
+    "native_video_frames": 23,
+    "native_video_fps": 12,
+    "native_video_duration_rational": "23/12",
+    "audio_sample_offset": 0,
+    "native_video_requested_threads": 2,
+    "native_video_actual_threads": 8,
+    "portable_native_part_inputs_exact": 17,
+    "portable_png_byte_exact": true,
+    "portable_exr_values_exact": false,
+    "portable_exr_different_channel_values": 3,
+    "portable_exr_total_channel_values": 1536000,
+    "portable_exr_max_ulp_distance": 1
+  },
+  "qualified_scope": [
+    "Ordinary owned per-corner material coordinates and preserved original actor/paint ownership.",
+    "Padded integer-copied source atlas retaining a real cylindrical metric-paint discontinuity.",
+    "Actual grid-to-skin appearance change on the retained character, with current native and independent animated GLB consumers.",
+    "Portable native input and PNG identity; raw EXR discrepancy remains separately measured.",
+    "All 23 native frames and source/media correspondence under the observed eight-thread execution condition.",
+    "Complete exact-byte retention and restoration of settled evidence, including failed attempts and their producers."
+  ],
+  "unmet_checks": {
+    "original_video_two_thread_request_honored": false,
+    "raw_exr_bitwise_reopen_identity": false,
+    "explanation": "The original failed reports remain unchanged. No selected rerender or relaxed numerical threshold replaces them."
+  },
+  "visible_limits": [
+    "Closed lids retain a dark eye-shaped appearance despite full closure and verified lid hits; albedo contrast and inherited shape/shading remain unresolved.",
+    "Short mouth openings return to near-closed at the next sampled frame; acting quality remains open.",
+    "Simple eye optics, absent hair geometry, sampling grain and the faceted bust remain visible."
+  ],
+  "observation_limits": "All 23 native images were viewed individually; no encoded playback or audio listening is claimed. Audio correspondence is a decoded-data measurement.",
+  "historical_evidence_rewritten": false,
+  "proofs": [
+    {
+      "path": "evidence/character_appearance_v051/verification/source-preservation.json",
+      "sha256": "d1dbde3cddc74fdfc318e87a8264dc3059901c064967c0e403c4632fa49f5ce9",
+      "bytes": 346
+    },
+    {
+      "path": "evidence/character_appearance_v051/verification/independent-coordinate-consumer.json",
+      "sha256": "bf1e1232ffcf632c27b96bd9e00141013cff6dcdce8ca5e83af1fc8a0f0754ab",
+      "bytes": 282450
+    },
+    {
+      "path": "evidence/character_appearance_v051/verification/native-geometric-control.json",
+      "sha256": "785a10c36789e57c462e8303745e239174a7e0cb8bb9654209276e3b1d1d88a2",
+      "bytes": 5588
+    },
+    {
+      "path": "evidence/character_appearance_v051/verification/portable-native-consumer.json",
+      "sha256": "0ed7cff7645c4a4dd59c7e7d93cbc5e899c979d4df62f01c04b2651df0d9812e",
+      "bytes": 4910
+    },
+    {
+      "path": "evidence/character_appearance_v051/verification/portable-raw-exact-comparison.json",
+      "sha256": "fc43321e85c15b3f8f7060f9f49537746ee97c76924b2fb4d850405b839a01f0",
+      "bytes": 957
+    },
+    {
+      "path": "evidence/character_appearance_v051/verification/regressions.json",
+      "sha256": "585236bfad7eb29241fbffbd5ab943c63b3827d4ea3b10242c214d02b9800acc",
+      "bytes": 35596
+    },
+    {
+      "path": "evidence/character_appearance_v051/verification/atlas-source-review.json",
+      "sha256": "3d1502566a3e6db12c7373417d64b0c78de35fac4a1946dbd0a5e7f2875b0096",
+      "bytes": 3798
+    },
+    {
+      "path": "evidence/character_appearance_v051/verification/still-review.json",
+      "sha256": "54fa7e61ed0e6766fd816393e8149290ee0503fc9181b29e459054173b7dfe85",
+      "bytes": 8396
+    },
+    {
+      "path": "evidence/character_appearance_v051/verification/motion-review.json",
+      "sha256": "4f223f86e70070299888c837a7587b992c53d50e57fc63a9a28df243e5b511e6",
+      "bytes": 16789
+    },
+    {
+      "path": "evidence/character_appearance_v051/verification/motion-postcheck.json",
+      "sha256": "949238037240068edc732eabdae331dac4c0db152413fe0389f0f88a544a867c",
+      "bytes": 5585
+    },
+    {
+      "path": "evidence/character_appearance_v051/verification/motion-thread-request-obligation.json",
+      "sha256": "2d28a681323e293d60e1a0bfabe5aa6b56536a9292c9db2ab62f15e94b8ed295",
+      "bytes": 1454
+    },
+    {
+      "path": "evidence/character_appearance_v051/verification/original-motion-verification.json",
+      "sha256": "a8c5121df0822be0f1825e7ed750a5270de80cdacf6effb68626e35b68d6251f",
+      "bytes": 62263
+    },
+    {
+      "path": "evidence/character_appearance_v051/verification/media-consumer.json",
+      "sha256": "22c1476ca6add5c49948e51511d09cba45a7c83a5f2f5d89b1d0cbb18f422dff",
+      "bytes": 25189
+    },
+    {
+      "path": "evidence/character_appearance_v051/retention/summary.json",
+      "sha256": "15292cbfc485807a75616d429376aa9121d60dfa0594c650fa5c072b22dda02c",
+      "bytes": 1829
+    },
+    {
+      "path": "evidence/character_appearance_v051/retention/roundtrip-full.json",
+      "sha256": "9c1e596c749ca074933c8fce61e6b3f5076aeeff85d99db63a292e6e5542b121",
+      "bytes": 3743186
+    },
+    {
+      "path": "evidence/character_appearance_v051/retention/transport-assembly.json",
+      "sha256": "bae3979549866ebb1320e6a74b8a76967adc91888620d2187cc2d29f00a6cc45",
+      "bytes": 1457
+    }
+  ],
+  "master_goal_unchanged": "Six character outcomes, one detailed small-town game, and both film modes under the dated user policy.",
+  "portable_shader_comparison": {
+    "texture_paths": "replaced by exact content SHA256",
+    "omitted_non_shader_fields": [
+      "id",
+      "name",
+      "surface_paint"
+    ],
+    "remaining_shader_values_equal": true,
+    "raw_shader_record_byte_identity_claimed": false
+  }
+}

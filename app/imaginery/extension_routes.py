@@ -8,7 +8,7 @@ TOOLS={
  'authoring.create':'Create an owned editable production session with retained stage checkpoints',
  'authoring.read':'Read the current editable checkpoint, native observation handles and bounded geometry pages',
  'authoring.inspect':'Measure producer completion, current source identity and declared spatial relations without accepting final visual quality',
- 'authoring.edit':'Apply a revision-bound mesh, UV, metric surface-domain, persistent surface-stroke or source edit while retaining protected scene fields',
+ 'authoring.edit':'Apply a revision-bound mesh, UV, metric surface-domain, independent material-coordinate, persistent surface-stroke or source edit while retaining protected scene fields',
  'authoring.step':'Edit the same scene, check retained spatial relations, and return its native image for host review',
  'authoring.observe':'Render and retain a native image of the current intermediate scene for host inspection',
  'authoring.read_image':'Read exact bounded image bytes from an owned intermediate observation',

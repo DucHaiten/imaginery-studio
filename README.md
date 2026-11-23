@@ -1,6 +1,22 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.9](REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.10](REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Da và tọa độ vật liệu trên nhân vật chỉnh sửa được
+
+Ảnh native đã thay lưới hiệu chuẩn bằng texture da, giữ nguyên nét đỏ trên má, mesh nguồn, rig, trọng số, biểu cảm và timeline. Lớp tọa độ shader riêng dùng chung cho native và GLB động. Sáu vùng atlas được tách có khoảng đệm để giữ đúng nét sơn tại đường ráp của miền theo mét; ảnh nguồn giữ nguyên và các mảng được chép bằng số pixel nguyên.
+
+![Nhân vật với texture da ở progress.10](evidence/character_appearance_v051/native/front-skin.png)
+
+[Ảnh trước ở cùng góc và thời điểm](evidence/character_appearance_v051/native/front-before.png) · [Video kiểm tra có tiếng](evidence/character_appearance_v051/video/native-front-speech-review.mp4?raw=true) · [API](docs/api/material_coordinates_v051.md) · [Bằng chứng](evidence/character_appearance_v051/README.md)
+
+160 ca hồi quy đạt. Bộ đọc độc lập kiểm GLB tại 17 thời điểm; sai khác vị trí lớn nhất là 23,96 nm. Đã xem đủ 23 ảnh native của đoạn chuyển động. Dự án mở lại giữ chính xác 17 file PLY, byte texture và PNG; các tham số shader trùng sau khi chuẩn hóa đường dẫn theo SHA và bỏ metadata định danh, nguồn gốc. EXR có ba giá trị kênh màu khác nhau một mức Float32, nên phép kiểm trùng bit của EXR vẫn ghi false. Video thực dùng tám luồng sau yêu cầu hai luồng; hồ sơ giữ lỗi yêu cầu này riêng với hậu kiểm ảnh và nguồn dưới điều kiện thực tế.
+
+Mí khép còn có vùng tối, khẩu hình còn các lần mở ngắn; tóc hình học, quang học mắt và chất lượng nhân vật hoàn chỉnh chưa được nghiệm thu. [Ghi chú phát triển](docs/development/character_appearance_v051.vi.md) và [quyết định phạm vi](qualification-receipts/character-appearance-qualification-decision-v051.json) ghi rõ các giới hạn. Mục tiêu nhân vật, game và phim giữ nguyên.
+
+## Hiệu năng đã công bố ở progress.9
+
+Phiên bản repo: [v0.5.1-progress.9](https://github.com/DucHaiten/imaginery-studio/blob/2e4681f76dcf576d6f88f1402aafe8a7aed416f0/REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Giảm thời gian chuẩn bị khung hình
 

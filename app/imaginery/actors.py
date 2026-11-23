@@ -618,6 +618,43 @@ def generate_actor(*, body_plan='chain', height_m=1.8, radius_m=.15, joint_count
             'parameters': {'body_plan': body_plan, 'height_m': height_m, 'radius_m': radius_m, 'joint_count': joint_count, 'proportions': proportions or {}}}
 
 
+def _export_vertex_indices(builder, actor, primitive):
+    """Resolve delivered vertices to the unchanged native rest owner.
+
+    An explicit material seam mapping must reconstruct the original part's
+    triangle corners. The legacy contiguous representation stays unchanged.
+    """
+    rest = actor['rest_mesh']; count = len(rest['vertices'])
+    local_count = builder.doc['accessors'][primitive['attributes']['POSITION']]['count']
+    extras = primitive.get('extras', {})
+    start = extras.get('imaginery_actor_vertex_start', 0)
+    mapped = extras.get('imaginery_actor_vertex_indices')
+    if mapped is None:
+        if (type(start) is not int or start < 0 or start + local_count > count or
+                local_count != count and 'imaginery_actor_vertex_start' not in extras):
+            raise ValueError('Actor export changed vertex correspondence; skin must be rebound before export')
+        return np.arange(start, start + local_count, dtype=np.int64)
+    if (not isinstance(mapped, list) or len(mapped) != local_count or
+            any(type(index) is not int for index in mapped)):
+        raise ValueError('Actor material coordinates require one original index per delivered vertex')
+    parts = [part for part in rest.get('parts', []) if part['id'] == extras.get('source_part_id')]
+    if len(parts) != 1 or type(start) is not int or start != parts[0]['vertex_start']:
+        raise ValueError('Actor material coordinate mapping lost its original part range')
+    part = parts[0]; indices = np.asarray(mapped, dtype=np.int64)
+    if np.any(indices < start) or np.any(indices >= start + part['vertex_count']):
+        raise ValueError('Actor material coordinate mapping exceeds its original part ownership')
+    from .assets import _accessor
+    delivered_faces = _accessor(builder.doc, [bytes(builder.binary)], primitive['indices']).reshape(-1)
+    if (delivered_faces.dtype.kind not in 'ui' or np.any(delivered_faces < 0) or
+            np.any(delivered_faces >= local_count)):
+        raise ValueError('Actor material coordinate mapping has invalid delivered triangle indices')
+    first, end = part['face_start'], part['face_start'] + part['face_count']
+    original_corners = np.asarray(rest['faces'], dtype=np.int64)[first:end].reshape(-1)
+    if not np.array_equal(indices[delivered_faces], original_corners):
+        raise ValueError('Actor material coordinate mapping changed original triangle-corner correspondence')
+    return indices
+
+
 def export_binding(builder, actor, mesh_node_index, conversion_matrix, *, project_dir=None):
     """Attach native authored skin, proper rest frames and clips to normal GLB."""
     rig, skin, rest = actor['rig'], actor['skin'], actor['rest_mesh']; validate_rig(rig)
@@ -636,12 +673,15 @@ def export_binding(builder, actor, mesh_node_index, conversion_matrix, *, projec
     if len(rig['joints']) > 65535:
         raise ValueError('Actor joint count exceeds the unsigned-short glTF binding')
     for primitive in primitives:
-        position = builder.doc['accessors'][primitive['attributes']['POSITION']]; local_count = position['count']
-        start = primitive.get('extras', {}).get('imaginery_actor_vertex_start', 0)
-        if type(start) is not int or start < 0 or start + local_count > count or local_count != count and 'imaginery_actor_vertex_start' not in primitive.get('extras', {}):
-            raise ValueError('Actor export changed vertex correspondence; skin must be rebound before export')
-        indices = builder.accessor(skin['joint_indices'][start:start + local_count], 'VEC4', component=5123, target=34962)
-        weights = builder.accessor(skin['weights'][start:start + local_count], 'VEC4', target=34962)
+        original_indices = _export_vertex_indices(builder, actor, primitive)
+        if 'imaginery_actor_vertex_indices' in primitive.get('extras', {}):
+            from .assets import _accessor
+            positions = _accessor(builder.doc, [bytes(builder.binary)], primitive['attributes']['POSITION'])
+            expected = np.asarray(rest['vertices'], dtype=np.float32)[original_indices] @ conversion[:3, :3].T + conversion[:3, 3]
+            if not np.array_equal(positions, np.asarray(expected, dtype=np.float32)):
+                raise ValueError('Actor material coordinate mapping changed source rest positions')
+        indices = builder.accessor(np.asarray(skin['joint_indices'])[original_indices], 'VEC4', component=5123, target=34962)
+        weights = builder.accessor(np.asarray(skin['weights'])[original_indices], 'VEC4', target=34962)
         primitive['attributes']['JOINTS_0'] = indices; primitive['attributes']['WEIGHTS_0'] = weights
     def local_transform(joint, pose, root_translation):
         delta, translation = _delta_pose((pose or {}).get(joint['id']))

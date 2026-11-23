@@ -1708,6 +1708,30 @@ def _export_tracks(source, entity_ids):
     return result
 
 
+def _actor_material_seam_mesh(rest, part):
+    """Split delivered material seams without changing the authored rest owner."""
+    first, end = part['face_start'], part['face_start'] + part['face_count']
+    source_faces = np.asarray(rest['faces'], dtype=np.int64)[first:end]
+    corners = np.asarray(part['material_uv_corners'], dtype='<f4')
+    if corners.shape != (*source_faces.shape, 2) or not np.isfinite(corners).all():
+        raise AssetError('Actor material coordinate export lost its finite triangle-corner coordinates')
+    start, stop = part['vertex_start'], part['vertex_start'] + part['vertex_count']
+    if np.any(source_faces < start) or np.any(source_faces >= stop):
+        raise AssetError('Actor material coordinate export exceeds its retained part')
+    mapping, coordinates, lookup, delivered = [], [], {}, []
+    for source_index, uv in zip(source_faces.reshape(-1), corners.reshape(-1, 2)):
+        key = (int(source_index), uv.tobytes())
+        if key not in lookup:
+            lookup[key] = len(mapping)
+            mapping.append(int(source_index)); coordinates.append(uv.copy())
+        delivered.append(lookup[key])
+    indices = np.asarray(mapping, dtype=np.int64)
+    vertices = np.asarray(rest['vertices'])[indices]
+    normals = np.asarray(rest['normals'])[indices] if rest.get('normals') is not None else None
+    return (vertices, np.asarray(delivered, dtype=np.int64).reshape(-1, 3), normals,
+            np.asarray(coordinates, dtype='<f4').reshape(-1, 2), mapping)
+
+
 def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=True, *, export_mode=None,
                source_snapshot=None, require_material_fidelity=False):
     """Export a preflighted candidate with explicit source/animated/static intent.
@@ -1827,10 +1851,11 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
         if mode == "static_snapshot":
             limits.append({"asset": meta["asset_id"], "feature": "source_deformation", "status": "explicit static_snapshot flatten", "skins": len(doc.get("skins", [])), "animations": len(doc.get("animations", []))})
             continue
-        if any(part.get('surface_domain') is not None for entity in imported
+        if any(part.get('surface_domain') is not None or part.get('material_coordinates') is not None
+               for entity in imported
                for candidate in (entity, authored_ids.get(entity['id'], entity))
                for part in active_geometry_parts(candidate)):
-            raise AssetError('Deformation preservation cannot replace retained surface-domain material coordinates; '
+            raise AssetError('Deformation preservation cannot replace retained surface-domain or material coordinates; '
                              'use an explicit rigid source or static_snapshot')
         for asset in record.get("assets", []):
             if asset.get("kind") == "model-source":
@@ -1901,13 +1926,17 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
         actor = actor_by_entity.get(entity['id'])
         for part in parts_by_entity[entity["id"]]:
             source = part.get("path")
+            actor_vertex_indices = None
             if actor:
                 rest = actor_surface_rests.get(entity['id'], actor['rest_mesh']); start = part['vertex_start']; end = start+part['vertex_count']
                 face_start = part['face_start']; face_end = face_start+part['face_count']
-                vertices = np.asarray(rest['vertices'])[start:end]
-                faces = np.asarray(rest['faces'], dtype=int)[face_start:face_end]-start
-                normals = np.asarray(rest['normals'])[start:end] if rest.get('normals') is not None else None
-                uv = np.asarray(rest['uv'])[start:end] if rest.get('uv') is not None else None
+                if 'material_uv_corners' in part:
+                    vertices, faces, normals, uv, actor_vertex_indices = _actor_material_seam_mesh(rest, part)
+                else:
+                    vertices = np.asarray(rest['vertices'])[start:end]
+                    faces = np.asarray(rest['faces'], dtype=int)[face_start:face_end]-start
+                    normals = np.asarray(rest['normals'])[start:end] if rest.get('normals') is not None else None
+                    uv = np.asarray(rest['uv'])[start:end] if rest.get('uv') is not None else None
             elif entity.get("kind") == "curves" or source and Path(source).suffix.lower() in {".curves", ".hair"}:
                 vertices, faces, normals, uv = _curve_tubes(project / source)
                 limits.append({"entity": entity["id"], "feature": "native_hair_curves", "status": "cubic B-spline tessellated to 8-sided tubes, 8 samples per span"})
@@ -1932,6 +1961,9 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
             primitives.append({"attributes": attributes, "indices": builder.accessor(faces.ravel(), "SCALAR", 5125, target=34963), "mode": 4, "material": material_indices[mid], "extras": {"source_entity_id": entity["id"], "source_part_id": part.get("id")}})
             if actor:
                 primitives[-1]['extras']['imaginery_actor_vertex_start'] = part['vertex_start']
+                if actor_vertex_indices is not None:
+                    primitives[-1]['extras']['imaginery_actor_vertex_indices'] = actor_vertex_indices
+                    primitives[-1]['extras']['imaginery_material_coordinates_identity'] = part['material_coordinates_identity']
             triangles += len(faces)
         builder.doc["meshes"].append({"name": entity.get("name", entity["id"]), "primitives": primitives})
         node = {"name": entity.get("name", entity["id"]), "mesh": len(builder.doc["meshes"])-1, "extras": {"imaginery_entity_id": entity["id"]}}

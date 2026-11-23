@@ -1,0 +1,31 @@
+{
+  "schema": "imaginery.character-appearance-thread-request-obligation.v051",
+  "status": "failed",
+  "request_honored": false,
+  "requested_threads": 2,
+  "observed_native_thread_counts": [
+    8
+  ],
+  "affected_frames": 23,
+  "native_settings_threads_present": false,
+  "original_producer_report": {
+    "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_review/native-frame-verification.json",
+    "bytes": 62263,
+    "sha256": "a8c5121df0822be0f1825e7ed750a5270de80cdacf6effb68626e35b68d6251f"
+  },
+  "original_failure": {
+    "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_review/failure.json",
+    "bytes": 284,
+    "sha256": "ef461c7e8719c30aa76edf48259028a2629a0fbd963580f9b6f51e5695bfbc55"
+  },
+  "retained_original_producer": {
+    "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_review/producer/render_character_appearance_motion_v051.py",
+    "bytes": 20466,
+    "sha256": "34a452abb865475b2e70cb1e77255a614835dc798f95c93aa4c0db2f23a0dded"
+  },
+  "known_defect": "The export request and sequence declare two threads, but native settings omit threads and the renderer reports eight.",
+  "disposition": "Retained as a failed request-honoring obligation. This post-consumer qualifies only source/media integrity under the observed condition.",
+  "thread_routing_qualified": false,
+  "performance_qualified": false,
+  "original_report_changed": false
+}

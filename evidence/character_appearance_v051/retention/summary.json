@@ -1,0 +1,46 @@
+{
+  "schema": "imaginery.surface-domain-retention-roundtrip.v1",
+  "passed": true,
+  "status": "passed",
+  "policy": {
+    "excluded_signing_key_suffix": "history/workflow/receipt.key",
+    "id": "imaginery.surface-domain-public-retention.v1",
+    "live_session_relocation_qualified": false,
+    "original_keys_modified": false,
+    "public_archive_can_reverify_workflow_hmac": false,
+    "receipt_json_rewritten": false,
+    "scope": "Exact stable public evidence bytes; local signing keys and ordinary transient exclusions are enumerated."
+  },
+  "checks": {
+    "all_raw_exr_files_restored": true,
+    "every_retained_file_size_and_hash_matches": true,
+    "exact_restored_file_set": true,
+    "manifest_file_count_matches": true,
+    "retention_core_unchanged": true,
+    "retention_helper_unchanged": true,
+    "signing_keys_excluded_from_restore": true,
+    "source_inventory_unchanged": true
+  },
+  "restore": {
+    "archive_bytes": 511479036,
+    "archive_sha256": "d214facd4a77d4f7b5028a1e4704b233f8ec9e4b293cc135806dbc7e6cbe993a",
+    "destination": "/workspace/scratch/b20a889985af/progress10-retention-restored",
+    "live_session_relocation_qualified": false,
+    "omitted_paths": 62,
+    "raw_exr_files": 44,
+    "retained_files": 6188,
+    "status": "restored_and_verified",
+    "unique_objects": 2230
+  },
+  "manifest": {
+    "path": "evidence/character_appearance_v051/retained-data-manifest.json",
+    "sha256": "8a142a229933f59b90ac590ef66d35aa36b350443e21f2bb7ddef12c3d106fca",
+    "bytes": 130737
+  },
+  "archive_sha256": "d214facd4a77d4f7b5028a1e4704b233f8ec9e4b293cc135806dbc7e6cbe993a",
+  "transport": {
+    "path": "evidence/character_appearance_v051/retained-transport/transport-manifest.json",
+    "sha256": "ffc60e08aafc52edece40882721cd2a9ede7be7cd92be830bfeabf417b34648b",
+    "bytes": 169540
+  }
+}

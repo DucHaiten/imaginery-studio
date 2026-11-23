@@ -327,8 +327,13 @@ class ProjectStore:
                         mat=clone(args.get('material',args));mat['id']=mid;self.source['materials'][mid]=mat
                     else:
                         if mid not in self.source['materials']:raise KeyError(mid)
+                        if args.get('patch',{}).get('id',mid)!=mid:raise ValueError('Stable material ID cannot be changed')
                         merge_dict(self.source['materials'][mid],args.get('patch',{}))
-                    changed=[e['id'] for e in self.source['entities'] if e['material']==mid];result={'material_id':mid}
+                    from .meshes import active_geometry_parts,effective_material_id
+                    changed=[e['id'] for e in self.source['entities']
+                             if any((effective_material_id(e,part) or 'default')==mid
+                                    for part in active_geometry_parts(e))]
+                    result={'material_id':mid}
                 elif name=='light.add':
                     light=clone(args.get('light',args));light.setdefault('id',new_id('light'));light.setdefault('name','Area light');light.setdefault('enabled',True);light.setdefault('type','area');light.setdefault('position',[0,0,4]);light.setdefault('rotation',[180,0,0]);light.setdefault('color',[1,1,1]);light.setdefault('intensity',10);light.setdefault('size',[2,2]);self.source['lights'].append(light);changed=[light['id']]
                 elif name=='light.update':

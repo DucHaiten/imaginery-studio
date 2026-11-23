@@ -84,12 +84,19 @@ def schemas():
             'metre_scale':{'type':'array','items':positive,'minItems':2,'maxItems':2}},
             'required':['entity_id','expected_mesh_sha256','uv_units','metre_scale'],'additionalProperties':False}},
         'surface_strokes':{'type':'array','items':surface_stroke,'minItems':1,'maxItems':128},
+        'material_coordinates':{'type':'array','minItems':1,'maxItems':128,'items':{
+            'type':'object','properties':{'entity_id':text,'part_id':text,
+                'expected_mesh_sha256':{'type':'string','pattern':'^[0-9a-f]{64}$'},
+                'coordinate_file':{'type':'object','properties':{'path':text,
+                    'sha256':{'type':'string','pattern':'^[0-9a-f]{64}$'},'immutable':boolean},
+                    'required':['path','sha256'],'additionalProperties':False}},
+            'required':['entity_id','expected_mesh_sha256','coordinate_file'],'additionalProperties':False}},
         'adopt_current':boolean,'protect_fields':strings},authoring_required)
     authoring_observation={'settings':obj,'camera':obj,'timeout_seconds':{'type':'number','minimum':1,'maximum':7200},
         'pick':boolean,'x':num,'y':num,'roi':{'type':'array','items':{'type':'integer'},'minItems':4,'maxItems':4}}
     add('authoring.observe',{**authoring_basis,**authoring_observation},authoring_required)
     add('authoring.step',{**authoring_basis,**{key:result['authoring.edit'][0][key] for key in
-        ('patches','geometry_edits','geometry_brushes','uv_edits','uv_atlas','topology_refinements','surface_domains','surface_strokes')},'observation':{
+        ('patches','geometry_edits','geometry_brushes','uv_edits','uv_atlas','topology_refinements','surface_domains','surface_strokes','material_coordinates')},'observation':{
             'type':'object','properties':authoring_observation,'additionalProperties':False}},authoring_required)
     add('authoring.review',{**authoring_basis,'observation_ids':{'type':'array','items':text,'minItems':1},
         'decision':{'enum':['advance','revise']},'reviewer':text,'notes':text},

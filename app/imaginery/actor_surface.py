@@ -225,6 +225,7 @@ def compile_surface(snapshot, source, root, entity_id, *, validate_only=False):
         raise AuthoringMeshError('Native actor compilation changed its retained part partition')
     reports = []
     used = set()
+    from .material_coordinates import part_coordinates
     for record in binding['parts']:
         matches = [p for p in parts if p.get('name') == record['id']]
         if len(matches) != 1 or id(matches[0]) in used:
@@ -234,15 +235,32 @@ def compile_surface(snapshot, source, root, entity_id, *, validate_only=False):
         start, end = record['face_start'], record['face_start'] + record['face_count']
         corners = rest['faces'][start:end].reshape(-1)
         faces = np.arange(len(corners), dtype=np.int32).reshape(-1, 3)
+        coordinates = part_coordinates(source, root, entity_id, record['part_id']) if validate_only else None
+        expected_uv = (np.asarray(coordinates['uv_corners'], dtype=np.float32).reshape(-1, 2)
+                       if coordinates is not None else data['material_uv'][corners])
         expected = {'vertices': np.asarray(deformed['vertices'], dtype=np.float32)[corners],
                     'normals': np.asarray(deformed['normals'], dtype=np.float32)[corners],
-                    'faces': faces, 'uv': data['material_uv'][corners]}
+                    'faces': faces, 'uv': expected_uv}
         if any(not np.array_equal(arrays[key], value) for key, value in expected.items()):
             raise AuthoringMeshError('Native actor posed packet does not reconstruct its pinned rest-corner correspondence')
         transport = {'schema': SCHEMA, 'actor_id': binding['actor_id'], 'binding_identity': binding['identity'],
                      'rest_part_id': record['part_id'], 'rest_vertex_indices': corners.tolist(),
                      'rest_face_indices': list(range(start, end)), 'posed_mesh_sha256': arrays['sha256'],
                      'domain_id': record.get('domain_id'), 'source_material_id': record['material_id']}
+        if coordinates is not None:
+            transport['material_coordinates_identity'] = coordinates['identity']
+            coordinate_transport = {
+                'schema': 'imaginery.material-coordinate-transport.v051',
+                'binding_identity': coordinates['identity'],
+                'source_mesh_sha256': coordinates['mesh']['sha256'],
+                'source_triangle_count': len(coordinates['mesh']['faces']),
+                'compiled_mesh_sha256': arrays['sha256']}
+            if (part.get('material_coordinate_transport') != coordinate_transport or
+                    _without_paths(part.get('material_coordinates')) != _without_paths(coordinates['reference'])):
+                raise AuthoringMeshError('Compiled native actor material coordinates differ from their current source binding')
+        elif validate_only and (part.get('material_coordinate_transport') is not None or
+                                part.get('material_coordinates') is not None):
+            raise AuthoringMeshError('Compiled native actor retained stale material coordinates')
         if validate_only:
             if part.get('actor_surface') != transport or part.get('id') != record['part_id']:
                 raise AuthoringMeshError('Compiled native actor surface transport was changed')
@@ -252,7 +270,9 @@ def compile_surface(snapshot, source, root, entity_id, *, validate_only=False):
         reports.append({'type': 'native_actor_surface', 'status': 'pass', 'entity_id': entity_id,
                         'part_id': record['part_id'], 'domain_id': record.get('domain_id'),
                         'binding_identity': binding['identity'], 'posed_mesh_sha256': arrays['sha256'],
-                        'corners': len(corners), 'geometry_and_metric_uv_exact': True})
+                        'corners': len(corners), 'geometry_and_metric_uv_exact': coordinates is None,
+                        **({'material_coordinates_identity': coordinates['identity'],
+                            'geometry_and_material_uv_exact': True} if coordinates is not None else {})})
     return reports
 
 
@@ -299,6 +319,7 @@ def export_rest(snapshot, source, root, entity_id, *, export_mode='animated'):
     entity = next(row for row in snapshot['entities'] if row['id'] == entity_id)
     parts = active_geometry_parts(entity)
     from .authoring_surface_paint import _bindings
+    from .material_coordinates import part_coordinates, paint_coordinate_map
     strokes = {row['part_id']: row for row in _bindings(data['entity'])}
     originals = {}
     for rest_part, record in zip(result['parts'], data['binding']['parts']):
@@ -328,7 +349,8 @@ def export_rest(snapshot, source, root, entity_id, *, export_mode='animated'):
             coordinates = data['material_uv'][start:end]
             expected = bake_surface_paint_material(originals[original_id], root,
                 strokes[record['part_id']]['strokes'], record['domain_id'],
-                [coordinates.min(axis=0).tolist(), coordinates.max(axis=0).tolist()])['material']
+                [coordinates.min(axis=0).tolist(), coordinates.max(axis=0).tolist()],
+                coordinate_map=paint_coordinate_map(source, root, entity_id, record['part_id']))['material']
             if (_material_content(material, root) != _material_content(expected, root) or
                     material.get('surface_paint', {}).get('domain_id') != record['domain_id']):
                 raise AuthoringMeshError('Native actor exported paint differs from its authoritative rest strokes')
@@ -337,6 +359,10 @@ def export_rest(snapshot, source, root, entity_id, *, export_mode='animated'):
             raise AuthoringMeshError('Native actor export changed an authoritative unpainted part material')
         rest_part['material'] = material_id
         rest_part['id'] = record['part_id']
+        coordinates = part_coordinates(source, root, entity_id, record['part_id'])
+        if coordinates is not None:
+            rest_part['material_uv_corners'] = np.asarray(coordinates['uv_corners'], dtype=np.float32).tolist()
+            rest_part['material_coordinates_identity'] = coordinates['identity']
     return result
 
 

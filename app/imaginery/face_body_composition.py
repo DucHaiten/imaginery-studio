@@ -510,18 +510,18 @@ def export_actor_face_binding(builder, actor, mesh_node_index, conversion_matrix
         correction, correction_arrays = read_normal_correction(actor, project_dir)
         if policy != 'target_linear' or binding.get('loop') or binding['start_seconds'] != 0:
             raise ValueError('Normal correction export requires an undelayed nonlooping target_linear clip')
+    from .actors import _export_vertex_indices
     for primitive in mesh['primitives']:
-        start = primitive['extras']['imaginery_actor_vertex_start']; count = builder.doc['accessors'][primitive['attributes']['POSITION']]['count']
-        if start < 0 or start + count > len(rest): raise ValueError('Composed export vertex range changed')
+        source_indices = _export_vertex_indices(builder, actor, primitive)
         if policy == 'target_linear':
-            primitive['attributes']['NORMAL'] = builder.accessor(original_normals[start:start + count] @ conversion.T, 'VEC3', target=34962)
-        primitive['targets'] = [{'POSITION': builder.accessor(delta[start:start + count] @ conversion.T, 'VEC3', target=34962),
-                                 'NORMAL': builder.accessor(nd[start:start + count] @ conversion.T, 'VEC3', target=34962)} for delta, nd in zip(basis, normal_deltas)]
+            primitive['attributes']['NORMAL'] = builder.accessor(original_normals[source_indices] @ conversion.T, 'VEC3', target=34962)
+        primitive['targets'] = [{'POSITION': builder.accessor(delta[source_indices] @ conversion.T, 'VEC3', target=34962),
+                                 'NORMAL': builder.accessor(nd[source_indices] @ conversion.T, 'VEC3', target=34962)} for delta, nd in zip(basis, normal_deltas)]
         if correction_arrays is not None:
             # Retain the original position/normal target values and append a
             # separately owned, standard glTF NORMAL-only correction basis.
             primitive['targets'].extend({'NORMAL': builder.accessor(
-                delta[start:start + count] @ conversion.T, 'VEC3', target=34962)}
+                delta[source_indices] @ conversion.T, 'VEC3', target=34962)}
                 for delta in correction_arrays['deltas'])
     correction_count = 0 if correction_arrays is None else len(correction_arrays['times'])
     mesh['weights'] = [0.] * (len(basis) + correction_count)

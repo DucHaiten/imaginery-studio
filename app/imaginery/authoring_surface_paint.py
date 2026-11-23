@@ -142,8 +142,10 @@ def apply_surface_strokes(source, root, requests):
         material = proposal.get('materials', {}).get(material_id)
         if material is None:
             raise AuthoringMeshError('Surface paint refers to a missing effective material')
+        from .material_coordinates import paint_coordinate_map
+        coordinate_map = paint_coordinate_map(proposal, root, entity_id, part_id)
         preflight = (preflight_surface_paint_material(material, root, group['strokes'],
-                         group['domain']['domain_id'], group['bounds']) if group['strokes'] else None)
+                         group['domain']['domain_id'], group['bounds'], coordinate_map=coordinate_map) if group['strokes'] else None)
         _stable_input(root, group['original'])
         measurements.append({'operation': 'surface_strokes', 'entity_id': entity_id, 'part_id': part_id,
             'domain_id': group['domain']['domain_id'], 'surface_domain': copy.deepcopy(group['part']['surface_domain']),
@@ -204,12 +206,16 @@ def compile_surface_paint(snapshot, source, root):
             material = snapshot.get('materials', {}).get(material_id)
             if material is None:
                 raise AuthoringMeshError('Compiled surface paint refers to a missing effective material')
-            preflight_surface_paint_material(material, root, binding['strokes'], document['domain_id'], bounds)
+            from .material_coordinates import paint_coordinate_map
+            coordinate_map = paint_coordinate_map(source, root, authored['id'], binding['part_id'])
+            preflight_surface_paint_material(material, root, binding['strokes'], document['domain_id'], bounds,
+                                             coordinate_map=coordinate_map)
             _stable_input(root, original)
-            jobs.append((entity, part, binding, document, bounds, material_id, copy.deepcopy(material)))
+            jobs.append((entity, part, binding, document, bounds, material_id, copy.deepcopy(material), coordinate_map))
     reports = []
-    for entity, part, binding, document, bounds, material_id, material in jobs:
-        outcome = bake_surface_paint_material(material, root, binding['strokes'], document['domain_id'], bounds)
+    for entity, part, binding, document, bounds, material_id, material, coordinate_map in jobs:
+        outcome = bake_surface_paint_material(material, root, binding['strokes'], document['domain_id'], bounds,
+                                              coordinate_map=coordinate_map)
         # The core owns the derived ID and its manifest association. The
         # finished material and its field-backed input are never renamed.
         derived_id = outcome['material']['id']

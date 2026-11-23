@@ -602,11 +602,12 @@ class AuthoringSession:
             topology_refinements = request.get('topology_refinements', [])
             surface_domains = request.get('surface_domains', [])
             surface_strokes = request.get('surface_strokes', [])
-            if any(not isinstance(value, list) for value in (patches, edits, brushes, uv_edits, uv_atlas, topology_refinements, surface_domains, surface_strokes)):
+            material_coordinates = request.get('material_coordinates', [])
+            if any(not isinstance(value, list) for value in (patches, edits, brushes, uv_edits, uv_atlas, topology_refinements, surface_domains, surface_strokes, material_coordinates)):
                 raise ValueError('Authoring edits must be explicit lists')
-            if sum(bool(value) for value in (edits, brushes, uv_edits, uv_atlas, topology_refinements, surface_domains, surface_strokes)) > 1:
+            if sum(bool(value) for value in (edits, brushes, uv_edits, uv_atlas, topology_refinements, surface_domains, surface_strokes, material_coordinates)) > 1:
                 raise ValueError('Choose one geometry edit, brush, UV edit, UV atlas, topology refinement, surface binding or surface stroke transaction')
-            if adopt and (patches or edits or brushes or uv_edits or uv_atlas or topology_refinements or surface_domains or surface_strokes):
+            if adopt and (patches or edits or brushes or uv_edits or uv_atlas or topology_refinements or surface_domains or surface_strokes or material_coordinates):
                 raise ValueError('Adopting current source cannot also submit a new mutation')
             proposal = copy.deepcopy(source)
             measurements = []
@@ -615,6 +616,7 @@ class AuthoringSession:
             topology_measurements = []
             surface_measurements = []
             surface_paint_measurements = []
+            material_coordinate_measurements = []
             for item in patches:
                 if not isinstance(item, dict) or set(item) != {'target', 'patch'} or not isinstance(item['patch'], dict):
                     raise ValueError('Authoring patch needs one target and object patch')
@@ -695,12 +697,19 @@ class AuthoringSession:
                 outcome = apply_surface_strokes(proposal, self.root, surface_strokes)
                 proposal = outcome['source']
                 surface_paint_measurements = outcome['measurements']
+            if material_coordinates:
+                if any(edit.get('entity_id') not in state['owned_entity_ids'] for edit in material_coordinates):
+                    raise ValueError('Material coordinates target an unrelated entity')
+                from .material_coordinates import apply_material_coordinates
+                outcome = apply_material_coordinates(proposal, self.root, material_coordinates)
+                proposal = outcome['source']
+                material_coordinate_measurements = outcome['measurements']
             before = self._head_source(state) if adopt else source
             self._guard(state, before, proposal)
             protected = copy.deepcopy(state['protected_fields'])
             for pointer in _strings(request.get('protect_fields', []), 'protect_fields'):
                 protected[pointer] = digest(_field(proposal, pointer))
-            if not adopt and not patches and not edits and not uv_edits and not uv_atlas and not topology_refinements and not surface_domains and not surface_strokes and protected == state['protected_fields']:
+            if not adopt and not patches and not edits and not uv_edits and not uv_atlas and not topology_refinements and not surface_domains and not surface_strokes and not material_coordinates and protected == state['protected_fields']:
                 raise ValueError('Authoring edit needs a change or explicit protected field')
             # Adoption accepts the live source as-is after comparing it with the old checkpoint.
             producer = state['producer']
@@ -715,7 +724,8 @@ class AuthoringSession:
                                                  **({'uv_measurements': uv_measurements} if uv_edits or uv_atlas else {}),
                                                  **({'topology_measurements': topology_measurements} if topology_refinements else {}),
                                                  **({'surface_measurements': surface_measurements} if surface_domains else {}),
-                                                 **({'surface_paint_measurements': surface_paint_measurements} if surface_strokes else {})))
+                                                 **({'surface_paint_measurements': surface_paint_measurements} if surface_strokes else {}),
+                                                 **({'material_coordinate_measurements': material_coordinate_measurements} if material_coordinates else {})))
 
     def observe(self, request):
         with exclusive_file_lock(self._folder(request['session_id']) / 'session.lock'):

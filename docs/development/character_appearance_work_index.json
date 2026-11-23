@@ -1,0 +1,208 @@
+{
+  "schema": "imaginery.development-work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "goal_file": "docs/development/MASTER_GOAL.md",
+  "qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
+  "parent_repository_version": "v0.5.1-progress.9",
+  "parent_commit": "2e4681f76dcf576d6f88f1402aafe8a7aed416f0",
+  "status": "bounded_progress_published_with_this_version",
+  "objective": "Continue the existing editable character from calibration presentation toward authored appearance while retaining the validated source geometry, ocular/oral/body motion, manual paint and normal correction.",
+  "source": "normal_correction/attempt_a/project",
+  "observed_start": [
+    "The retained native frontal and oblique frames show the calibration grid across the head and lids.",
+    "The visible retained head has no scalp hair or eyebrow fibres.",
+    "The red cheek stroke and sampled motion remain part of the authored source, not disposable render decoration."
+  ],
+  "requirements": [
+    {
+      "id": "CA-SOURCE",
+      "steps": [
+        "CA01",
+        "CA03",
+        "CA04",
+        "CA06"
+      ],
+      "check": "Use normal Studio authoring paths; preserve unrelated source and validate current actual consumers."
+    },
+    {
+      "id": "CA-APPEARANCE",
+      "steps": [
+        "CA01",
+        "CA02",
+        "CA04",
+        "CA05"
+      ],
+      "check": "Inspect rendered output at meaningful views and facial/body times; record remaining visible defects without assigning final character acceptance."
+    },
+    {
+      "id": "CA-REUSE",
+      "steps": [
+        "CA03",
+        "CA04",
+        "CA06"
+      ],
+      "check": "New repeated operations belong to production APIs or reusable recipes, with actual input/output ownership and replay evidence."
+    },
+    {
+      "id": "CA-PUBLISH",
+      "steps": [
+        "CA06",
+        "CA07"
+      ],
+      "check": "Publish verified work with retained outputs, accurate implementation identity and one incremented repository progress version."
+    }
+  ],
+  "steps": [
+    {
+      "id": "CA01",
+      "objective": "Recover current source and diagnose visible omissions",
+      "inputs": [
+        "progress.9 source",
+        "progress.8 native observations"
+      ],
+      "action": "Inspect current head, actor ownership and material/geometry consumers",
+      "output": "Source inventory and causal appearance diagnosis",
+      "depends": [],
+      "check": "Current upstream HEAD and actual images inspected",
+      "status": "complete"
+    },
+    {
+      "id": "CA02",
+      "objective": "Select reusable appearance inputs",
+      "inputs": [
+        "CA01",
+        "retained licensed anatomy and material capabilities"
+      ],
+      "action": "Inspect licensed source textures and supported material/groom mechanisms; document accepted assumptions",
+      "output": "Content-pinned appearance inputs and selected implementation path",
+      "depends": [
+        "CA01"
+      ],
+      "check": "Actual source data and licenses verified, no substituted baked output",
+      "status": "complete"
+    },
+    {
+      "id": "CA03",
+      "objective": "Repair material consumer dependency tracking",
+      "inputs": [
+        "CA01",
+        "ProjectStore material.update"
+      ],
+      "action": "Include multipart material users in normal material edit invalidation",
+      "output": "Production change and focused regression",
+      "depends": [
+        "CA01"
+      ],
+      "check": "Public route identifies affected part-only material users and retains unrelated source",
+      "status": "complete"
+    },
+    {
+      "id": "CA04",
+      "objective": "Author current appearance through existing source owners",
+      "inputs": [
+        "CA02",
+        "CA03",
+        "normal-corrected actor"
+      ],
+      "action": "Apply selected appearance operation with retained editable controls",
+      "output": "New source checkpoint, operation receipts and explicit write scope",
+      "depends": [
+        "CA02",
+        "CA03"
+      ],
+      "check": "No unintended geometry, rig, oral/ocular clock, paint or correction changes",
+      "status": "complete"
+    },
+    {
+      "id": "CA05",
+      "objective": "Observe resulting character",
+      "inputs": [
+        "CA04"
+      ],
+      "action": "Render meaningful views and moving states using the normal native path, then inspect them",
+      "output": "Native PNG/EXR and observed motion with actual review",
+      "depends": [
+        "CA04"
+      ],
+      "check": "Visible intended improvement and source-aligned appearance across inspected states",
+      "status": "observed_progress_final_character_quality_open"
+    },
+    {
+      "id": "CA06",
+      "objective": "Verify continuation and delivery consumers",
+      "inputs": [
+        "CA04",
+        "CA05"
+      ],
+      "action": "Compare preserved ownership, consume exported data, reopen and render retained source in a fresh process",
+      "output": "Measured consumer and reopen evidence plus affected regression results",
+      "depends": [
+        "CA04",
+        "CA05"
+      ],
+      "check": "Actual output matches the authored basis and carries the new appearance with retained edits",
+      "status": "complete_with_explicit_raw_exr_and_thread_request_limits"
+    },
+    {
+      "id": "CA07",
+      "objective": "Record and publish verified progress",
+      "inputs": [
+        "CA06"
+      ],
+      "action": "Retain full relevant evidence; update version and execution index; compare current upstream and publish the exact additive source tree",
+      "output": "Versioned public progress commit with continuation state",
+      "depends": [
+        "CA06"
+      ],
+      "check": "Remote tree and branch readback match published files, historical evidence remains unchanged",
+      "status": "published_with_this_version"
+    }
+  ],
+  "product_accepted": false,
+  "character_set_accepted": false,
+  "unchanged_final_scope": "Six representative character outcomes, one detailed small-town game and both film modes under the dated user policy.",
+  "diagnosis": {
+    "source_texture_mapping": "Retained anatomy metric UV has distinct-surface overlaps; direct texture assignment or winner-based baking is not faithful.",
+    "lid_mapping": "Current lids mix normalized sleeve and metric collar coordinates under one material transform.",
+    "selected_mechanism": "Independent pinned per-triangle-corner material coordinates, with metric strokes pulled into the material atlas and exported skin/morph seam correspondence preserved.",
+    "assets": "Official CC0 MakeHuman system assets, selected exact members retained under character_appearance/source_assets.",
+    "actual_metric_seam": "Same-world source edge has retained paint alpha 0 versus 1; six exact components are packed separately without changing the source domain or stroke."
+  },
+  "repository_version": "v0.5.1-progress.10",
+  "application_implementation_hash": "bfc3acd45dab56eea1f33cbb56a9e1c74c09e7b12480616b4f1f7717d0ef7358",
+  "current_source": "retained archive: attempt_d/project",
+  "evidence": "evidence/character_appearance_v051/README.md",
+  "qualification_decision": "qualification-receipts/character-appearance-qualification-decision-v051.json",
+  "measured": {
+    "regression_cases": 160,
+    "animated_glb_samples": 17,
+    "animated_glb_parts": 16,
+    "part_time_comparisons": 272,
+    "maximum_position_error_nm": 23.961897627486,
+    "compiled_materials": 8,
+    "facial_targets": 41,
+    "normal_correction_targets": 196,
+    "native_video_frames": 23,
+    "native_video_fps": 12,
+    "native_video_duration_rational": "23/12",
+    "audio_sample_offset": 0,
+    "native_video_requested_threads": 2,
+    "native_video_actual_threads": 8,
+    "portable_native_part_inputs_exact": 17,
+    "portable_png_byte_exact": true,
+    "portable_exr_values_exact": false,
+    "portable_exr_different_channel_values": 3,
+    "portable_exr_total_channel_values": 1536000,
+    "portable_exr_max_ulp_distance": 1
+  },
+  "open_checks": {
+    "original_video_two_thread_request_honored": false,
+    "raw_exr_bitwise_reopen_identity": false,
+    "explanation": "The original failed reports remain unchanged. No selected rerender or relaxed numerical threshold replaces them."
+  },
+  "visible_limits": [
+    "Closed lids retain a dark eye-shaped appearance despite full closure and verified lid hits; albedo contrast and inherited shape/shading remain unresolved.",
+    "Short mouth openings return to near-closed at the next sampled frame; acting quality remains open.",
+    "Simple eye optics, absent hair geometry, sampling grain and the faceted bust remain visible."
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "imaginery.character-appearance-motion-post-consumer.v051",
+  "passed": true,
+  "scope": "Source, raw native images, rational clocks and audio under the observed eight-thread condition",
+  "original_requested_configuration_passed": false,
+  "original_producer_status": "failed_preserved",
+  "performance_qualified": false,
+  "thread_routing_qualified": false,
+  "visual_acceptance_claimed": false,
+  "product_accepted": false,
+  "checks": {
+    "source_project_and_all_assets_exact": true,
+    "pinned_producer_helpers_exact": true,
+    "historical_failure_and_reports_unchanged": true,
+    "all_raw_png_and_exr_verified": true,
+    "all_compiled_closures_verified": true,
+    "rational_source_and_presentation_clocks_exact": true,
+    "actual_native_mp4_and_raw_png_correspondence": true,
+    "original_wav_exact": true,
+    "fresh_decoded_mux_pixels_pts_and_audio_passed": true,
+    "observed_eight_threads_reported": true,
+    "two_thread_request_obligation_remains_failed": true,
+    "all_read_inputs_unchanged": true,
+    "application_identity_unchanged": true
+  },
+  "failures": [],
+  "observation": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_review",
+  "output": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_postcheck_3",
+  "observed_conditions_verified": true,
+  "consumer": {
+    "path": "/workspace/scratch/b20a889985af/imaginery-studio/tools/consume_character_appearance_motion_v051.py",
+    "bytes": 38430,
+    "sha256": "8b9617b0ba99185f51069a61fce193f64e418a27262c763f96fc520551d7cec8"
+  },
+  "implementation_sha256": "bfc3acd45dab56eea1f33cbb56a9e1c74c09e7b12480616b4f1f7717d0ef7358",
+  "requested_threads": 2,
+  "observed_native_threads": 8,
+  "frame_count": 23,
+  "fps": 12,
+  "source_asset_count": 86,
+  "compiled_closures_verified": 23,
+  "verified_input_files": 1047,
+  "original_request_obligation": {
+    "schema": "imaginery.character-appearance-thread-request-obligation.v051",
+    "status": "failed",
+    "request_honored": false,
+    "requested_threads": 2,
+    "observed_native_thread_counts": [
+      8
+    ],
+    "affected_frames": 23,
+    "native_settings_threads_present": false,
+    "original_producer_report": {
+      "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_review/native-frame-verification.json",
+      "bytes": 62263,
+      "sha256": "a8c5121df0822be0f1825e7ed750a5270de80cdacf6effb68626e35b68d6251f"
+    },
+    "original_failure": {
+      "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_review/failure.json",
+      "bytes": 284,
+      "sha256": "ef461c7e8719c30aa76edf48259028a2629a0fbd963580f9b6f51e5695bfbc55"
+    },
+    "retained_original_producer": {
+      "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_review/producer/render_character_appearance_motion_v051.py",
+      "bytes": 20466,
+      "sha256": "34a452abb865475b2e70cb1e77255a614835dc798f95c93aa4c0db2f23a0dded"
+    },
+    "known_defect": "The export request and sequence declare two threads, but native settings omit threads and the renderer reports eight.",
+    "disposition": "Retained as a failed request-honoring obligation. This post-consumer qualifies only source/media integrity under the observed condition.",
+    "thread_routing_qualified": false,
+    "performance_qualified": false,
+    "original_report_changed": false
+  },
+  "native_video": {
+    "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_review/native-front.mp4",
+    "bytes": 817345,
+    "sha256": "6035b614ae10dcd824158ff35a9ab596ddf3483ab757556f86746c9ca5e5e342"
+  },
+  "speech_review_video": {
+    "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_review/native-front-speech-review.mp4",
+    "bytes": 837342,
+    "sha256": "3c540703712a0d06440bdfd886cc411463e1f5d3e2e11621b0dab7b6e257a7ba"
+  },
+  "original_speech": {
+    "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_review/original-speech.wav",
+    "bytes": 59948,
+    "sha256": "222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8"
+  },
+  "maximum_encoded_png_mean_absolute_error_8bit": 2.3270634403935184,
+  "audio_sample_offset": 0,
+  "reports": {
+    "source-preservation.json": {
+      "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_postcheck_3/source-preservation.json",
+      "bytes": 1236,
+      "sha256": "3a6f2464616721aa9f2cfbc70719ab32cba2353b769bd28044de89477bbedbd6"
+    },
+    "native-frames.json": {
+      "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_postcheck_3/native-frames.json",
+      "bytes": 64379,
+      "sha256": "e45656445dbe70bdd8727ea89a7276757f4386fd9d9ad0648b91dba76ddff33a"
+    },
+    "media-consumer.json": {
+      "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_postcheck_3/media-consumer.json",
+      "bytes": 20338,
+      "sha256": "9bd575428a5742e9d623e2ec568fae20e25568dd4f636ad06d14a32bd9857d52"
+    },
+    "thread-request-obligation.json": {
+      "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_postcheck_3/thread-request-obligation.json",
+      "bytes": 1454,
+      "sha256": "2d28a681323e293d60e1a0bfabe5aa6b56536a9292c9db2ab62f15e94b8ed295"
+    },
+    "input-manifest.json": {
+      "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/motion_postcheck_3/input-manifest.json",
+      "bytes": 299500,
+      "sha256": "a872376e98951de79e918faeab2678713535dca64dfdb9429de1b092165608a9"
+    }
+  }
+}

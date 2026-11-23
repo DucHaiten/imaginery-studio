@@ -1,0 +1,261 @@
+{
+  "schema": "imaginery.character-appearance-still-review.v1",
+  "reviewer": "ChatGPT /root/jaw_diagnosis",
+  "reviewed_at_utc": "2026-11-23T10:16:22.748387+00:00",
+  "scope": "Independent direct review of two actual native appearance stills against the retained prior oblique still; no final character acceptance.",
+  "images": [
+    {
+      "id": "front_skin",
+      "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/front-skin.png",
+      "sha256": "bb447412b69782673f4949f60e1960d60483388903ee2a5d9adcd4e5c7ab15c6",
+      "dimensions": [
+        640,
+        800
+      ],
+      "directly_viewed": true
+    },
+    {
+      "id": "oblique_closed_skin",
+      "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/oblique-closed-skin.png",
+      "sha256": "1370fea7734918c805ed1a6d14a34ef2165fd8b12d992fb1c58c5d4e8076b814",
+      "dimensions": [
+        640,
+        800
+      ],
+      "directly_viewed": true
+    },
+    {
+      "id": "prior_oblique_closed",
+      "path": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/oblique-closed.png",
+      "sha256": "de038092922ba474aeed185af0fe40be748daf3fc6a83414ec240bc8d9267be1",
+      "dimensions": [
+        480,
+        480
+      ],
+      "directly_viewed": true
+    }
+  ],
+  "comparison_limit": "New views are 640 by 800 and the prior view is 480 by 480 with different framing. These are qualitative visual comparisons, not matched-pixel image differences.",
+  "observations": [
+    "The visible calibration grid is replaced by skin color and skin texture on the face, scalp, ears and neck.",
+    "The angular red paint stroke remains visible from the nose across the cheek in both new views.",
+    "No obvious rectangular packed-atlas borders or unfilled texture regions were observed on the visible skin in these two views. This is a view-specific observation, not a complete seam inspection.",
+    "The closed-time oblique image still presents dark narrow eye-shaped regions with a lighter lower strip. It does not yet read as a natural closed eyelid.",
+    "The exposed cut bust, faceted shoulders and thin dark collar remain visible. The raw stills also retain sampling grain."
+  ],
+  "ocular_source_evidence": {
+    "source_project": {
+      "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/observations/oblique-closed-skin/project.json",
+      "sha256": "fdc939ab76e0030302dbbff71971d5616a8df8d932e5f6785badc670d922f863"
+    },
+    "captured_snapshot": {
+      "path": "/workspace/scratch/b20a889985af/character_appearance/attempt_d/observations/oblique-closed-skin/renders/render_24a5be06e0bc/snapshot.json",
+      "sha256": "50a8792512b454f864712b5a5fdd5d176462cf62c6dbaa1f1655d1594005180b"
+    },
+    "prior_source_project": {
+      "path": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/project/project.json",
+      "sha256": "71552118ba4898451caa0a3dc7025f918c9f0fdce1dd334cdf1013e5d97d2893"
+    },
+    "time_seconds": 0.5161795918367347,
+    "nonzero_facial_weights": {
+      "blink_left_16": 1.0,
+      "blink_right_16": 1.0
+    },
+    "gaze_joint_angles_degrees": {
+      "left_yaw": 0.0,
+      "left_pitch": 0.0,
+      "right_yaw": 0.0,
+      "right_pitch": 0.0
+    },
+    "original_rest_geometry_exact": true,
+    "original_rig_exact": true,
+    "original_skin_exact": true,
+    "ocular_binding_id_unchanged": "bc3369cde66ccc082365b06dddc7cb1c0eb9e9d986ec4417e01caa058c7dd4fe",
+    "facial_deformation_sha256_unchanged": "d4590bbc88b288355729757d3f2da7caa16036ecf570326cd7dc8d5d6a40f6bf",
+    "contact_measurement": "Reconstructed the 102 retained inner-rim vertices per lid from actual expanded native PLY triangle corners. Repeated-corner position difference was zero for all four lid parts.",
+    "left_max_corresponding_inner_rim_distance_m": 6.984919309616089e-10,
+    "right_max_corresponding_inner_rim_distance_m": 6.998548433423886e-10,
+    "ray_method": "First native geometric surface from the captured camera, one central-aperture ray per listed pixel. Selection scene uses the captured geometry with neutral materials. Actual retained base-color textures were evaluated separately at those surface interactions. No new image was rendered.",
+    "inspected_eye_rays": 8,
+    "lid_hits": 8,
+    "eyeball_or_cavity_hits": 0,
+    "ray_samples": [
+      {
+        "pixel": [
+          141,
+          338
+        ],
+        "part_id": "ocular-right-upper-lid",
+        "shader_uv": [
+          0.8376887440681458,
+          0.5530818700790405
+        ],
+        "actual_linear_base_color": [
+          0.12016545236110687,
+          0.05037062242627144,
+          0.033496275544166565
+        ],
+        "observed_render_srgb8": [
+          32,
+          21,
+          21
+        ]
+      },
+      {
+        "pixel": [
+          147,
+          344
+        ],
+        "part_id": "ocular-right-upper-lid",
+        "shader_uv": [
+          0.837665855884552,
+          0.5509297847747803
+        ],
+        "actual_linear_base_color": [
+          0.10179043561220169,
+          0.046026650816202164,
+          0.027894463390111923
+        ],
+        "observed_render_srgb8": [
+          54,
+          27,
+          19
+        ]
+      },
+      {
+        "pixel": [
+          128,
+          336
+        ],
+        "part_id": "ocular-right-upper-lid",
+        "shader_uv": [
+          0.8388606309890747,
+          0.557536780834198
+        ],
+        "actual_linear_base_color": [
+          0.3371976613998413,
+          0.15641114115715027,
+          0.1076105535030365
+        ],
+        "observed_render_srgb8": [
+          39,
+          15,
+          10
+        ]
+      },
+      {
+        "pixel": [
+          281,
+          346
+        ],
+        "part_id": "ocular-left-upper-lid",
+        "shader_uv": [
+          0.8377842903137207,
+          0.48389771580696106
+        ],
+        "actual_linear_base_color": [
+          0.12091463804244995,
+          0.06303416192531586,
+          0.03874063864350319
+        ],
+        "observed_render_srgb8": [
+          37,
+          22,
+          18
+        ]
+      },
+      {
+        "pixel": [
+          274,
+          352
+        ],
+        "part_id": "ocular-left-lower-lid",
+        "shader_uv": [
+          0.8407936096191406,
+          0.4853420555591583
+        ],
+        "actual_linear_base_color": [
+          0.6550216674804688,
+          0.45155254006385803,
+          0.3417971134185791
+        ],
+        "observed_render_srgb8": [
+          172,
+          138,
+          117
+        ]
+      },
+      {
+        "pixel": [
+          300,
+          347
+        ],
+        "part_id": "ocular-left-upper-lid",
+        "shader_uv": [
+          0.8381696939468384,
+          0.4783364236354828
+        ],
+        "actual_linear_base_color": [
+          0.11078284680843353,
+          0.05396647751331329,
+          0.03607802838087082
+        ],
+        "observed_render_srgb8": [
+          26,
+          13,
+          11
+        ]
+      },
+      {
+        "pixel": [
+          282,
+          356
+        ],
+        "part_id": "ocular-left-lower-lid",
+        "shader_uv": [
+          0.8407493233680725,
+          0.4828836917877197
+        ],
+        "actual_linear_base_color": [
+          0.5568684935569763,
+          0.36943086981773376,
+          0.30126720666885376
+        ],
+        "observed_render_srgb8": [
+          161,
+          130,
+          117
+        ]
+      },
+      {
+        "pixel": [
+          273,
+          342
+        ],
+        "part_id": "ocular-left-upper-lid",
+        "shader_uv": [
+          0.838555634021759,
+          0.4867226481437683
+        ],
+        "actual_linear_base_color": [
+          0.35940027236938477,
+          0.18958744406700134,
+          0.12224604189395905
+        ],
+        "observed_render_srgb8": [
+          63,
+          28,
+          19
+        ]
+      }
+    ],
+    "attribution": "The inspected dark eye regions lie on closed lid surfaces. There is strong upper/lower base-color contrast, together with inherited socket/lid shape and shading. These observations do not establish a texture-only cause or a failure of the inner lid rims to close.",
+    "unresolved_quality": "Natural closed-lid appearance remains unresolved."
+  },
+  "source_mutations": false,
+  "app_mutations": false,
+  "new_render_requested": false,
+  "motion_reviewed": false,
+  "audio_listened": false,
+  "final_character_acceptance": false
+}
