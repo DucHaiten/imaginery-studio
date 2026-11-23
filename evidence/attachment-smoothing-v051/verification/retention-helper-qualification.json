@@ -1,0 +1,63 @@
+{
+  "schema": "imaginery.incremental-retention-helper-qualification.v3",
+  "passed": true,
+  "recorded_at_utc": "2026-11-23T18:16:28.300331+00:00",
+  "producer": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/incremental_retention_v051.py",
+    "bytes": 33199,
+    "sha256": "e34f17f5c1d7e330a061cf24061ab6aae13b766b8706a481f4823eb9c98f85ac"
+  },
+  "previous_producer": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/incremental_retention_v051_v2.py",
+    "bytes": 33140,
+    "sha256": "6a44007056efd2b74c1fd42ebfb758131fae18118ce04495225207e7628cb860"
+  },
+  "previous_qualification": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/retention-helper-qualification-v2.json",
+    "bytes": 3343,
+    "sha256": "4b694ecc699a8257166ddbce0fe63dc8f04a887e7ec7ad009851ad32e9bfa94d"
+  },
+  "tests": [
+    {
+      "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/test_incremental_retention_v051.py",
+      "bytes": 8343,
+      "sha256": "1cc9fc2e267072c2157f8802a2f19ab01c46f81c6a3da0170e1f39ed933f44f1"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/test_incremental_retention_batched_v051.py",
+      "bytes": 6668,
+      "sha256": "47a8ee568ae11c7a881a899a9483ba3dbbfafcc60edfac75d600c4dd333e19fb"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/test_incremental_retention_cli_contract_v051.py",
+      "bytes": 1297,
+      "sha256": "4b3794c2209816e1fbbb7542e83c450031e2e2fd55a5b88de9094778ce28e8e9"
+    }
+  ],
+  "junit": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/retention-tests-v3.xml",
+    "bytes": 6610,
+    "sha256": "1f6cfeced47a22c53064f9e2d0b583b4be0d341b6b402b572b5f08cefd9a0c6c"
+  },
+  "counts": {
+    "tests": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "change": "Align completed bounded receipt operation with actual CLI subcommand verify-batched; preserve prior descriptive operation as materialization_method. All materialization, verification and cleanup behavior unchanged.",
+  "actual_cli_contract_test_passed": true,
+  "required_public_summary_copy_fields": {
+    "passed": true,
+    "operation": "verify-batched",
+    "every_file_materialized_and_verified": true,
+    "simultaneous_full_tree": false,
+    "historical_source_files_read": false
+  },
+  "independent_review": {
+    "reviewer": "/root/audit_smoothing",
+    "conclusion": "Prior bounded-source review has no further blocker; exact operation alignment closes finalizer schema mismatch."
+  },
+  "active_outputs_frozen_or_staged": false,
+  "actual_progress14_retention_executed": false
+}

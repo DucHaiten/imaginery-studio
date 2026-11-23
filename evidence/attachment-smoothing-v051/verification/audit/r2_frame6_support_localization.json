@@ -1,0 +1,2837 @@
+{
+  "schema": "imaginery.r2-frame6-support-localization.v1",
+  "recorded_at_utc": "2026-11-23T18:03:37.538651+00:00",
+  "scope": "Read-only exact retained-frame replay and pixel support inspection; no output image or source changes.",
+  "helper": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_audit/analyze_r2_frame6_support.py",
+    "bytes": 7851,
+    "sha256": "9748b44a9f1a00d548a1a3dba38bd6a0b5b8fc2090bc5dfced9044dfb7051afa"
+  },
+  "inputs": [
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000000/frame.json",
+      "bytes": 55733,
+      "sha256": "12e6bacdeb36b11055019a903699a4853123a5bb12e50b823d41c55d8307b653"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000000/linear.exr",
+      "bytes": 1447860,
+      "sha256": "ff4d556ef60e6876acd9b52302022c33cbabc3ad1885c1826e22840ca80eb428"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000000/aovs.exr",
+      "bytes": 4184978,
+      "sha256": "12cf2f5f80ab4639862b0d3545b9c1dbdeab06df5ace48e06addb40bd0a19e48"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000000/motion-guides.npz",
+      "bytes": 5074536,
+      "sha256": "48b5118523964cce2fd88d8c032d99a833f5113a4ffc304c0e054b4e8fd91959"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000001/frame.json",
+      "bytes": 66189,
+      "sha256": "a16fe7ebdf0c85000f9a75c7ac8a8628ad00cce82724b56472a7e88560136293"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000001/linear.exr",
+      "bytes": 1448447,
+      "sha256": "f8799817c49179371606fab0e959bc2e21cc8ba493808e75708e5fad9b3db89b"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000001/aovs.exr",
+      "bytes": 4190891,
+      "sha256": "6f4b4ee1db955274e2b9bcf8f3b95b12a1962cb663e743bfa56b195ac960ca41"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000001/motion-guides.npz",
+      "bytes": 6624900,
+      "sha256": "a2c1946dc3e5eac2019b7fd9e273251722316b507edb2aa0c82e4d00ed1feee8"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000002/frame.json",
+      "bytes": 66205,
+      "sha256": "92de2b0e6b4e09582cee8f0b98e5310edcc70b32d80c4771207b46ae2d8a16b0"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000002/linear.exr",
+      "bytes": 1450134,
+      "sha256": "82340887a7d6a4cb9345f0d90ffbae0adb465eefb55c7622da28c156ebba962e"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000002/aovs.exr",
+      "bytes": 4197568,
+      "sha256": "7c6046985740fefe3217d6adb3e16f54e7dfc0a99585bf503f54ba6f91cc2158"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000002/motion-guides.npz",
+      "bytes": 6650531,
+      "sha256": "e85bb891e537642ba779655c0201c3d899d8182cb603ffc1dad9dc21d7a6be7a"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000003/frame.json",
+      "bytes": 66188,
+      "sha256": "e8adc22e91847096207e9bb13b4a4597934c2b47779a7e64b6c40c0262e3c2e4"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000003/linear.exr",
+      "bytes": 1452270,
+      "sha256": "56b83f6708962ddd8a07fcd8c2f3d5e7d44b038ba97b63fffb26fc543bdf2b21"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000003/aovs.exr",
+      "bytes": 4209488,
+      "sha256": "6555944742b4bfbf53bbfe9afb8fc51497b4110a98854439aa636760f316fa7f"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000003/motion-guides.npz",
+      "bytes": 6676871,
+      "sha256": "582e2156d3905da8c2dd801a277320b57a1b30887b2b31eebf1fef10f5eafce8"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000004/frame.json",
+      "bytes": 66218,
+      "sha256": "f46b5e99ae55eb5f3e372f8d5a2c112d9cfff8bd6ae7c011767c203160cf466c"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000004/linear.exr",
+      "bytes": 1453807,
+      "sha256": "788c00385e0923df02de0a8cb760c0ec895fe509b6b9512e371df79813f5a329"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000004/aovs.exr",
+      "bytes": 4218767,
+      "sha256": "0863a2788cc313c063e2998b0a013b7bc46141e8a0cba6032b70a432dc63cb64"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000004/motion-guides.npz",
+      "bytes": 6684573,
+      "sha256": "58d36dc297e190bf2bf0d904fd0a956c16cdceed455db5fb9655cbfa56d94d0c"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000005/frame.json",
+      "bytes": 66218,
+      "sha256": "8d9eb703301fc78c6def2146382791c164d2e2ffb00db030cff53ad1bb589cab"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000005/linear.exr",
+      "bytes": 1455269,
+      "sha256": "d8771bbf850bd4a38316a5b33301474134f2f347493439b02171b756aec5fd14"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000005/aovs.exr",
+      "bytes": 4225131,
+      "sha256": "3666f830bca632ffd9a4ee4287d2c8fe162f946bfa015b5b38e38ef5ff429669"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000005/motion-guides.npz",
+      "bytes": 6698712,
+      "sha256": "0a109dab438c0a19bae46430ba5736034beab68d9027b3426e150beed1805f48"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000006/frame.json",
+      "bytes": 66206,
+      "sha256": "65e8fc07b2bc508d426e7b7fb0ebac1ccaa746160c9faa3c7fb955db781dce6e"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000006/linear.exr",
+      "bytes": 1456604,
+      "sha256": "0155e3b683335a5daf8673662bb174b6be573f637e4d94fbe5362e2b9b74a8fe"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000006/aovs.exr",
+      "bytes": 4234095,
+      "sha256": "2d9a4bc444c1bef21817fe84eee6d47523048c2fefbce42fceb2b1a1656e0b69"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000006/motion-guides.npz",
+      "bytes": 6713300,
+      "sha256": "54102c44f4c3230d7228ec7fa686f7bc0d2bccc18c604fc4f66dc15fc482a82f"
+    }
+  ],
+  "all_original_temporal_counters_exact": true,
+  "all_inputs_unchanged": true,
+  "frame_index": 6,
+  "regions": {
+    "scalp": {
+      "box": [
+        210,
+        32,
+        273,
+        110
+      ],
+      "part_id": 1411165980556296882,
+      "partitions": {
+        "owned": {
+          "pixels": 4144,
+          "different_rgb_pixels": 4059,
+          "mean_abs_rgb_8bit": 3.414655727155727,
+          "max_abs_rgb_8bit": 25,
+          "mean_history_weight": 0.8314664959907532,
+          "mean_abs_luma_8bit": 3.3592532818532814
+        },
+        "owned_footprint_guarded": {
+          "pixels": 100,
+          "different_rgb_pixels": 98,
+          "mean_abs_rgb_8bit": 6.956666666666667,
+          "max_abs_rgb_8bit": 24,
+          "mean_history_weight": 0.16449716687202454,
+          "mean_abs_luma_8bit": 6.952506
+        },
+        "owned_interior": {
+          "pixels": 4044,
+          "different_rgb_pixels": 3961,
+          "mean_abs_rgb_8bit": 3.3270689086712824,
+          "max_abs_rgb_8bit": 25,
+          "mean_history_weight": 0.8479593396186829,
+          "mean_abs_luma_8bit": 3.2703993570722054
+        },
+        "other_primary_object_or_background": {
+          "pixels": 770,
+          "different_rgb_pixels": 181,
+          "mean_abs_rgb_8bit": 0.2917748917748918,
+          "max_abs_rgb_8bit": 19,
+          "mean_history_weight": 0.0,
+          "mean_abs_luma_8bit": 0.3166033766233766
+        }
+      },
+      "largest_absolute_rgb_difference_pixels": [
+        {
+          "pixel": [
+            249,
+            56
+          ],
+          "part": "face-actor-scalp-hair/cards",
+          "r2_rgb": [
+            127,
+            135,
+            147
+          ],
+          "oidn_control_rgb": [
+            107,
+            111,
+            122
+          ],
+          "difference_rgb": [
+            20,
+            24,
+            25
+          ],
+          "raw_linear_rgb": [
+            0.07508904486894608,
+            0.07994816452264786,
+            0.09140922874212265
+          ],
+          "accumulated_linear_rgb": [
+            0.1483113020658493,
+            0.16560037434101105,
+            0.1958068162202835
+          ],
+          "clipped_history_rgb": [
+            0.16077125072479248,
+            0.18017548322677612,
+            0.21357174217700958
+          ],
+          "history_weight": 0.8545795679092407,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            250.68711853027344,
+            56.505126953125
+          ],
+          "primary_geometric_normal": [
+            0.6658903360366821,
+            -0.6071965098381042,
+            0.43347713351249695
+          ],
+          "previous_surface_geometric_normal": [
+            0.6650468111038208,
+            -0.605313777923584,
+            0.4373876750469208
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                250,
+                56
+              ],
+              "bilinear_weight": 0.8087138645350933,
+              "identity_matches": true,
+              "depth_error_mm": 0.19109249114990234,
+              "depth_tolerance_mm": 2.779739908874035,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                251,
+                56
+              ],
+              "bilinear_weight": 0.1861591823399067,
+              "identity_matches": true,
+              "depth_error_mm": 0.8512735366821289,
+              "depth_tolerance_mm": 2.779739908874035,
+              "normal_dot": 0.9999998211860657,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                250,
+                57
+              ],
+              "bilinear_weight": 0.0041676051914691925,
+              "identity_matches": true,
+              "depth_error_mm": 0.9136199951171875,
+              "depth_tolerance_mm": 2.779739908874035,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                251,
+                57
+              ],
+              "bilinear_weight": 0.0009593479335308075,
+              "identity_matches": true,
+              "depth_error_mm": 0.12385845184326172,
+              "depth_tolerance_mm": 2.779739908874035,
+              "normal_dot": 0.9989974498748779,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            240,
+            36
+          ],
+          "part": "face-actor-scalp-hair/cards",
+          "r2_rgb": [
+            151,
+            158,
+            168
+          ],
+          "oidn_control_rgb": [
+            130,
+            134,
+            145
+          ],
+          "difference_rgb": [
+            21,
+            24,
+            23
+          ],
+          "raw_linear_rgb": [
+            0.21413171291351318,
+            0.2348971962928772,
+            0.2717835605144501
+          ],
+          "accumulated_linear_rgb": [
+            0.20858122408390045,
+            0.2285618782043457,
+            0.26430782675743103
+          ],
+          "clipped_history_rgb": [
+            0.17283788323402405,
+            0.18776457011699677,
+            0.21616655588150024
+          ],
+          "history_weight": 0.13441450893878937,
+          "coverage": 0.7102658748626709,
+          "edge_guard": true,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            241.6844482421875,
+            36.66682815551758
+          ],
+          "primary_geometric_normal": [
+            0.603881299495697,
+            -0.22583265602588654,
+            0.7644128799438477
+          ],
+          "previous_surface_geometric_normal": [
+            0.6033828854560852,
+            -0.22189432382583618,
+            0.7659581899642944
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                241,
+                36
+              ],
+              "bilinear_weight": 0.679494762327522,
+              "identity_matches": true,
+              "depth_error_mm": 0.1957416534423828,
+              "depth_tolerance_mm": 2.82240379601717,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                242,
+                36
+              ],
+              "bilinear_weight": 0.15367708215489984,
+              "identity_matches": true,
+              "depth_error_mm": 18.99510622024536,
+              "depth_tolerance_mm": 2.82240379601717,
+              "normal_dot": 0.9843961000442505,
+              "accepted": false
+            },
+            {
+              "previous_pixel": [
+                241,
+                37
+              ],
+              "bilinear_weight": 0.13605699548497796,
+              "identity_matches": true,
+              "depth_error_mm": 5.026578903198242,
+              "depth_tolerance_mm": 2.82240379601717,
+              "normal_dot": 0.9851828813552856,
+              "accepted": false
+            },
+            {
+              "previous_pixel": [
+                242,
+                37
+              ],
+              "bilinear_weight": 0.030771160032600164,
+              "identity_matches": true,
+              "depth_error_mm": 2.239525318145752,
+              "depth_tolerance_mm": 2.82240379601717,
+              "normal_dot": 0.997572660446167,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            238,
+            33
+          ],
+          "part": "face-actor-scalp-hair/cards",
+          "r2_rgb": [
+            105,
+            106,
+            113
+          ],
+          "oidn_control_rgb": [
+            124,
+            126,
+            136
+          ],
+          "difference_rgb": [
+            -19,
+            -20,
+            -23
+          ],
+          "raw_linear_rgb": [
+            0.0944533571600914,
+            0.09411701560020447,
+            0.10155481100082397
+          ],
+          "accumulated_linear_rgb": [
+            0.10427378118038177,
+            0.10585711896419525,
+            0.11608284711837769
+          ],
+          "clipped_history_rgb": [
+            0.16117234528064728,
+            0.17387819290161133,
+            0.20025688409805298
+          ],
+          "history_weight": 0.14719079434871674,
+          "coverage": 0.6324373483657837,
+          "edge_guard": true,
+          "mismatch": 0.1348743438720703,
+          "reactivity": 0.0,
+          "previous_uv": [
+            239.68048095703125,
+            33.792755126953125
+          ],
+          "primary_geometric_normal": [
+            0.7135210037231445,
+            -0.24399663507938385,
+            0.6567750573158264
+          ],
+          "previous_surface_geometric_normal": [
+            0.7130461931228638,
+            -0.2408207654953003,
+            0.6584606766700745
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                239,
+                33
+              ],
+              "bilinear_weight": 0.5796006415039301,
+              "identity_matches": true,
+              "depth_error_mm": 0.5728006362915039,
+              "depth_tolerance_mm": 2.866123802959919,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                240,
+                33
+              ],
+              "bilinear_weight": 0.1276442315429449,
+              "identity_matches": false,
+              "depth_error_mm": 622.0412254333496,
+              "depth_tolerance_mm": 2.866123802959919,
+              "normal_dot": 0.0,
+              "accepted": false
+            },
+            {
+              "previous_pixel": [
+                239,
+                34
+              ],
+              "bilinear_weight": 0.2399184014648199,
+              "identity_matches": true,
+              "depth_error_mm": 5.068421363830566,
+              "depth_tolerance_mm": 2.866123802959919,
+              "normal_dot": 0.9992961287498474,
+              "accepted": false
+            },
+            {
+              "previous_pixel": [
+                240,
+                34
+              ],
+              "bilinear_weight": 0.05283672548830509,
+              "identity_matches": true,
+              "depth_error_mm": 1.1268854141235352,
+              "depth_tolerance_mm": 2.866123802959919,
+              "normal_dot": 1.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            250,
+            55
+          ],
+          "part": "face-actor-scalp-hair/cards",
+          "r2_rgb": [
+            146,
+            153,
+            163
+          ],
+          "oidn_control_rgb": [
+            128,
+            132,
+            143
+          ],
+          "difference_rgb": [
+            18,
+            21,
+            20
+          ],
+          "raw_linear_rgb": [
+            0.12418666481971741,
+            0.1279350072145462,
+            0.1434224396944046
+          ],
+          "accumulated_linear_rgb": [
+            0.1932423710823059,
+            0.21170249581336975,
+            0.2437748908996582
+          ],
+          "clipped_history_rgb": [
+            0.2049928605556488,
+            0.22595632076263428,
+            0.26085081696510315
+          ],
+          "history_weight": 0.8545843362808228,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            251.68472290039062,
+            55.52173614501953
+          ],
+          "primary_geometric_normal": [
+            0.6963602900505066,
+            -0.5690652132034302,
+            0.43731823563575745
+          ],
+          "previous_surface_geometric_normal": [
+            0.6955121755599976,
+            -0.5672340393066406,
+            0.44103100895881653
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                251,
+                55
+              ],
+              "bilinear_weight": 0.7975561183411628,
+              "identity_matches": true,
+              "depth_error_mm": 0.2022385597229004,
+              "depth_tolerance_mm": 2.7852458879351616,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                252,
+                55
+              ],
+              "bilinear_weight": 0.18070773663930595,
+              "identity_matches": true,
+              "depth_error_mm": 1.0284781455993652,
+              "depth_tolerance_mm": 2.7852458879351616,
+              "normal_dot": 0.9994810819625854,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                251,
+                56
+              ],
+              "bilinear_weight": 0.0177209812682122,
+              "identity_matches": true,
+              "depth_error_mm": 0.9840130805969238,
+              "depth_tolerance_mm": 2.7852458879351616,
+              "normal_dot": 0.9987788200378418,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                252,
+                56
+              ],
+              "bilinear_weight": 0.004015163751319051,
+              "identity_matches": true,
+              "depth_error_mm": 0.22429227828979492,
+              "depth_tolerance_mm": 2.7852458879351616,
+              "normal_dot": 0.999610424041748,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            251,
+            54
+          ],
+          "part": "face-actor-scalp-hair/cards",
+          "r2_rgb": [
+            148,
+            155,
+            167
+          ],
+          "oidn_control_rgb": [
+            131,
+            138,
+            147
+          ],
+          "difference_rgb": [
+            17,
+            17,
+            20
+          ],
+          "raw_linear_rgb": [
+            0.10950452089309692,
+            0.12012929469347,
+            0.1389589160680771
+          ],
+          "accumulated_linear_rgb": [
+            0.19697897136211395,
+            0.21909606456756592,
+            0.25751957297325134
+          ],
+          "clipped_history_rgb": [
+            0.21186310052871704,
+            0.23593565821647644,
+            0.27769315242767334
+          ],
+          "history_weight": 0.8545883297920227,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            252.68238830566406,
+            54.540382385253906
+          ],
+          "primary_geometric_normal": [
+            0.749255359172821,
+            -0.5007460713386536,
+            0.4334394931793213
+          ],
+          "previous_surface_geometric_normal": [
+            0.7486376166343689,
+            -0.4989059567451477,
+            0.4366171360015869
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                252,
+                54
+              ],
+              "bilinear_weight": 0.7845945839071646,
+              "identity_matches": true,
+              "depth_error_mm": 0.22041797637939453,
+              "depth_tolerance_mm": 2.7914680540561676,
+              "normal_dot": 0.9984744787216187,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                253,
+                54
+              ],
+              "bilinear_weight": 0.17502303083892912,
+              "identity_matches": true,
+              "depth_error_mm": 1.3316869735717773,
+              "depth_tolerance_mm": 2.7914680540561676,
+              "normal_dot": 0.9998047947883606,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                252,
+                55
+              ],
+              "bilinear_weight": 0.03301711042877287,
+              "identity_matches": true,
+              "depth_error_mm": 1.0455846786499023,
+              "depth_tolerance_mm": 2.7914680540561676,
+              "normal_dot": 0.9984744787216187,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                253,
+                55
+              ],
+              "bilinear_weight": 0.007365274825133383,
+              "identity_matches": true,
+              "depth_error_mm": 0.35625696182250977,
+              "depth_tolerance_mm": 2.7914680540561676,
+              "normal_dot": 1.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            244,
+            41
+          ],
+          "part": "face-actor-scalp-hair/cards",
+          "r2_rgb": [
+            161,
+            166,
+            175
+          ],
+          "oidn_control_rgb": [
+            145,
+            148,
+            156
+          ],
+          "difference_rgb": [
+            16,
+            18,
+            19
+          ],
+          "raw_linear_rgb": [
+            0.2609342038631439,
+            0.28122439980506897,
+            0.32043471932411194
+          ],
+          "accumulated_linear_rgb": [
+            0.24002599716186523,
+            0.2576252222061157,
+            0.29264113306999207
+          ],
+          "clipped_history_rgb": [
+            0.1630699634552002,
+            0.17076456546783447,
+            0.1903422623872757
+          ],
+          "history_weight": 0.21364493668079376,
+          "coverage": 0.9999999403953552,
+          "edge_guard": true,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            245.68267822265625,
+            41.60184097290039
+          ],
+          "primary_geometric_normal": [
+            0.6254779100418091,
+            -0.4358043670654297,
+            0.6471877694129944
+          ],
+          "previous_surface_geometric_normal": [
+            0.6246998310089111,
+            -0.43257176876068115,
+            0.650101363658905
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                245,
+                41
+              ],
+              "bilinear_weight": 0.7340849323663861,
+              "identity_matches": true,
+              "depth_error_mm": 0.12600421905517578,
+              "depth_tolerance_mm": 2.8037610463798046,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                246,
+                41
+              ],
+              "bilinear_weight": 0.16407409473322332,
+              "identity_matches": true,
+              "depth_error_mm": 1.7957091331481934,
+              "depth_tolerance_mm": 2.8037610463798046,
+              "normal_dot": 0.9952989816665649,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                245,
+                42
+              ],
+              "bilinear_weight": 0.08323684497736394,
+              "identity_matches": true,
+              "depth_error_mm": 1.704394817352295,
+              "depth_tolerance_mm": 2.8037610463798046,
+              "normal_dot": 0.9964142441749573,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                246,
+                42
+              ],
+              "bilinear_weight": 0.01860412792302668,
+              "identity_matches": true,
+              "depth_error_mm": 0.20706653594970703,
+              "depth_tolerance_mm": 2.8037610463798046,
+              "normal_dot": 0.9999986290931702,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            249,
+            55
+          ],
+          "part": "face-actor-scalp-hair/cards",
+          "r2_rgb": [
+            141,
+            145,
+            154
+          ],
+          "oidn_control_rgb": [
+            125,
+            127,
+            135
+          ],
+          "difference_rgb": [
+            16,
+            18,
+            19
+          ],
+          "raw_linear_rgb": [
+            0.11404898762702942,
+            0.10884064435958862,
+            0.11860101670026779
+          ],
+          "accumulated_linear_rgb": [
+            0.17893917858600616,
+            0.18941852450370789,
+            0.21562029421329498
+          ],
+          "clipped_history_rgb": [
+            0.18998116254806519,
+            0.20312999188899994,
+            0.23212948441505432
+          ],
+          "history_weight": 0.8545809984207153,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            250.6864013671875,
+            55.512916564941406
+          ],
+          "primary_geometric_normal": [
+            0.6657542586326599,
+            -0.6077611446380615,
+            0.43289458751678467
+          ],
+          "previous_surface_geometric_normal": [
+            0.6649233102798462,
+            -0.6058272123336792,
+            0.43686431646347046
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                250,
+                55
+              ],
+              "bilinear_weight": 0.803089733235538,
+              "identity_matches": true,
+              "depth_error_mm": 0.18489360809326172,
+              "depth_tolerance_mm": 2.781892893835902,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                251,
+                55
+              ],
+              "bilinear_weight": 0.18399370182305574,
+              "identity_matches": true,
+              "depth_error_mm": 0.9154081344604492,
+              "depth_tolerance_mm": 2.781892893835902,
+              "normal_dot": 0.998778760433197,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                250,
+                56
+              ],
+              "bilinear_weight": 0.010508899576961994,
+              "identity_matches": true,
+              "depth_error_mm": 0.9087324142456055,
+              "depth_tolerance_mm": 2.781892893835902,
+              "normal_dot": 0.9999997615814209,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                251,
+                56
+              ],
+              "bilinear_weight": 0.002407665364444256,
+              "identity_matches": true,
+              "depth_error_mm": 0.13363361358642578,
+              "depth_tolerance_mm": 2.781892893835902,
+              "normal_dot": 1.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            252,
+            55
+          ],
+          "part": "face-actor-scalp-hair/cards",
+          "r2_rgb": [
+            159,
+            165,
+            176
+          ],
+          "oidn_control_rgb": [
+            140,
+            147,
+            158
+          ],
+          "difference_rgb": [
+            19,
+            18,
+            18
+          ],
+          "raw_linear_rgb": [
+            0.14728736877441406,
+            0.14989842474460602,
+            0.16955803334712982
+          ],
+          "accumulated_linear_rgb": [
+            0.2324325293302536,
+            0.2527889609336853,
+            0.2949312627315521
+          ],
+          "clipped_history_rgb": [
+            0.24691998958587646,
+            0.27029579877853394,
+            0.31626349687576294
+          ],
+          "history_weight": 0.8545913100242615,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            253.68092346191406,
+            55.54275894165039
+          ],
+          "primary_geometric_normal": [
+            0.749255359172821,
+            -0.5007460713386536,
+            0.4334394931793213
+          ],
+          "previous_surface_geometric_normal": [
+            0.7486376166343689,
+            -0.4989059567451477,
+            0.4366171360015869
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                253,
+                55
+              ],
+              "bilinear_weight": 0.7840536921867169,
+              "identity_matches": true,
+              "depth_error_mm": 0.23615360260009766,
+              "depth_tolerance_mm": 2.7932452503591776,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                254,
+                55
+              ],
+              "bilinear_weight": 0.17318736616289243,
+              "identity_matches": true,
+              "depth_error_mm": 1.3933777809143066,
+              "depth_tolerance_mm": 2.7932452503591776,
+              "normal_dot": 0.9993477463722229,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                253,
+                56
+              ],
+              "bilinear_weight": 0.035022845899220556,
+              "identity_matches": true,
+              "depth_error_mm": 1.1601448059082031,
+              "depth_tolerance_mm": 2.7932452503591776,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                254,
+                56
+              ],
+              "bilinear_weight": 0.007736095751170069,
+              "identity_matches": true,
+              "depth_error_mm": 0.4119277000427246,
+              "depth_tolerance_mm": 2.7932452503591776,
+              "normal_dot": 0.9995564222335815,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            267,
+            72
+          ],
+          "part": "face-actor-scalp-hair/cards",
+          "r2_rgb": [
+            114,
+            117,
+            127
+          ],
+          "oidn_control_rgb": [
+            130,
+            133,
+            145
+          ],
+          "difference_rgb": [
+            -16,
+            -16,
+            -18
+          ],
+          "raw_linear_rgb": [
+            0.11171112209558487,
+            0.11571145802736282,
+            0.13199499249458313
+          ],
+          "accumulated_linear_rgb": [
+            0.12328407913446426,
+            0.12845344841480255,
+            0.14698846638202667
+          ],
+          "clipped_history_rgb": [
+            0.1658896803855896,
+            0.17536281049251556,
+            0.20218658447265625
+          ],
+          "history_weight": 0.21360774338245392,
+          "coverage": 0.8708300590515137,
+          "edge_guard": true,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            268.6521301269531,
+            72.65092468261719
+          ],
+          "primary_geometric_normal": [
+            0.7942216396331787,
+            -0.2562501132488251,
+            0.5509518384933472
+          ],
+          "previous_surface_geometric_normal": [
+            0.794212281703949,
+            -0.2534521520137787,
+            0.5522580146789551
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                268,
+                72
+              ],
+              "bilinear_weight": 0.7199053815566003,
+              "identity_matches": true,
+              "depth_error_mm": 0.24300813674926758,
+              "depth_tolerance_mm": 2.8491136617958546,
+              "normal_dot": 0.9989759922027588,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                269,
+                72
+              ],
+              "bilinear_weight": 0.12916993582621217,
+              "identity_matches": false,
+              "depth_error_mm": 616.371214389801,
+              "depth_tolerance_mm": 2.8491136617958546,
+              "normal_dot": 0.0,
+              "accepted": false
+            },
+            {
+              "previous_pixel": [
+                268,
+                73
+              ],
+              "bilinear_weight": 0.12796449149027467,
+              "identity_matches": true,
+              "depth_error_mm": 2.8213858604431152,
+              "depth_tolerance_mm": 2.8491136617958546,
+              "normal_dot": 0.9975171089172363,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                269,
+                73
+              ],
+              "bilinear_weight": 0.022960191126912832,
+              "identity_matches": true,
+              "depth_error_mm": 1.518845558166504,
+              "depth_tolerance_mm": 2.8491136617958546,
+              "normal_dot": 0.9999476671218872,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            269,
+            76
+          ],
+          "part": "face-actor-scalp-hair/cards",
+          "r2_rgb": [
+            169,
+            174,
+            183
+          ],
+          "oidn_control_rgb": [
+            152,
+            156,
+            167
+          ],
+          "difference_rgb": [
+            17,
+            18,
+            16
+          ],
+          "raw_linear_rgb": [
+            0.29140594601631165,
+            0.31568071246147156,
+            0.3687419891357422
+          ],
+          "accumulated_linear_rgb": [
+            0.2707420885562897,
+            0.2922552525997162,
+            0.3406051993370056
+          ],
+          "clipped_history_rgb": [
+            0.1944693922996521,
+            0.20578907430171967,
+            0.23674893379211426
+          ],
+          "history_weight": 0.21316871047019958,
+          "coverage": 0.8670143485069275,
+          "edge_guard": true,
+          "mismatch": 0.0023034089244902134,
+          "reactivity": 0.0,
+          "previous_uv": [
+            270.6512451171875,
+            76.6207275390625
+          ],
+          "primary_geometric_normal": [
+            0.7783892750740051,
+            -0.32479777932167053,
+            0.5372304916381836
+          ],
+          "previous_surface_geometric_normal": [
+            0.7783390879631042,
+            -0.3220682144165039,
+            0.5389437079429626
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                270,
+                76
+              ],
+              "bilinear_weight": 0.7462867945432663,
+              "identity_matches": true,
+              "depth_error_mm": 0.23120641708374023,
+              "depth_tolerance_mm": 2.8411480598151684,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                271,
+                76
+              ],
+              "bilinear_weight": 0.1329856663942337,
+              "identity_matches": true,
+              "depth_error_mm": 3.6296844482421875,
+              "depth_tolerance_mm": 2.8411480598151684,
+              "normal_dot": 0.9956561326980591,
+              "accepted": false
+            },
+            {
+              "previous_pixel": [
+                270,
+                77
+              ],
+              "bilinear_weight": 0.1024680882692337,
+              "identity_matches": true,
+              "depth_error_mm": 2.4956464767456055,
+              "depth_tolerance_mm": 2.8411480598151684,
+              "normal_dot": 0.9999686479568481,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                271,
+                77
+              ],
+              "bilinear_weight": 0.018259450793266296,
+              "identity_matches": true,
+              "depth_error_mm": 0.8321404457092285,
+              "depth_tolerance_mm": 2.8411480598151684,
+              "normal_dot": 0.9999793767929077,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            272,
+            82
+          ],
+          "part": "face-actor-scalp-hair/cards",
+          "r2_rgb": [
+            134,
+            139,
+            149
+          ],
+          "oidn_control_rgb": [
+            149,
+            156,
+            167
+          ],
+          "difference_rgb": [
+            -15,
+            -17,
+            -18
+          ],
+          "raw_linear_rgb": [
+            0.23626147210597992,
+            0.2559267580509186,
+            0.2990879416465759
+          ],
+          "accumulated_linear_rgb": [
+            0.1634610891342163,
+            0.17271463572978973,
+            0.19890378415584564
+          ],
+          "clipped_history_rgb": [
+            0.15108005702495575,
+            0.15856288373470306,
+            0.1818656325340271
+          ],
+          "history_weight": 0.8546509146690369,
+          "coverage": 0.7947001457214355,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            273.6515197753906,
+            82.57716369628906
+          ],
+          "primary_geometric_normal": [
+            0.7797116637229919,
+            -0.313376784324646,
+            0.5420745611190796
+          ],
+          "previous_surface_geometric_normal": [
+            0.7796122431755066,
+            -0.3104681670665741,
+            0.5438881516456604
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                273,
+                82
+              ],
+              "bilinear_weight": 0.7830083542503417,
+              "identity_matches": true,
+              "depth_error_mm": 0.3527998924255371,
+              "depth_tolerance_mm": 2.8295412193983793,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                274,
+                82
+              ],
+              "bilinear_weight": 0.13982794946059585,
+              "identity_matches": true,
+              "depth_error_mm": 3.07387113571167,
+              "depth_tolerance_mm": 2.8295412193983793,
+              "normal_dot": 0.999760627746582,
+              "accepted": false
+            },
+            {
+              "previous_pixel": [
+                273,
+                83
+              ],
+              "bilinear_weight": 0.06547187035903335,
+              "identity_matches": true,
+              "depth_error_mm": 3.194570541381836,
+              "depth_tolerance_mm": 2.8295412193983793,
+              "normal_dot": 0.999587893486023,
+              "accepted": false
+            },
+            {
+              "previous_pixel": [
+                274,
+                83
+              ],
+              "bilinear_weight": 0.011691825930029154,
+              "identity_matches": true,
+              "depth_error_mm": 0.7702112197875977,
+              "depth_tolerance_mm": 2.8295412193983793,
+              "normal_dot": 1.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            246,
+            43
+          ],
+          "part": "face-actor-scalp-hair/cards",
+          "r2_rgb": [
+            153,
+            159,
+            168
+          ],
+          "oidn_control_rgb": [
+            138,
+            142,
+            151
+          ],
+          "difference_rgb": [
+            15,
+            17,
+            17
+          ],
+          "raw_linear_rgb": [
+            0.13638480007648468,
+            0.1433960646390915,
+            0.16028867661952972
+          ],
+          "accumulated_linear_rgb": [
+            0.21263743937015533,
+            0.23039555549621582,
+            0.2644539773464203
+          ],
+          "clipped_history_rgb": [
+            0.2256125658750534,
+            0.24519935250282288,
+            0.28217869997024536
+          ],
+          "history_weight": 0.8545842170715332,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            247.68104553222656,
+            43.59684371948242
+          ],
+          "primary_geometric_normal": [
+            0.672577977180481,
+            -0.4184311032295227,
+            0.6103722453117371
+          ],
+          "previous_surface_geometric_normal": [
+            0.6718425750732422,
+            -0.4154922068119049,
+            0.6131834387779236
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                247,
+                43
+              ],
+              "bilinear_weight": 0.7396438710275106,
+              "identity_matches": true,
+              "depth_error_mm": 0.1729726791381836,
+              "depth_tolerance_mm": 2.803758718073368,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                248,
+                43
+              ],
+              "bilinear_weight": 0.1635124094900675,
+              "identity_matches": true,
+              "depth_error_mm": 1.7222166061401367,
+              "depth_tolerance_mm": 2.803758718073368,
+              "normal_dot": 0.9999974966049194,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                247,
+                44
+              ],
+              "bilinear_weight": 0.07931059674592689,
+              "identity_matches": true,
+              "depth_error_mm": 1.5496015548706055,
+              "depth_tolerance_mm": 2.803758718073368,
+              "normal_dot": 0.9963686466217041,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                248,
+                44
+              ],
+              "bilinear_weight": 0.017533122736494988,
+              "identity_matches": true,
+              "depth_error_mm": 0.025570392608642578,
+              "depth_tolerance_mm": 2.803758718073368,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            }
+          ]
+        }
+      ],
+      "bilinear_row_mixing": [
+        {
+          "rows": [
+            32,
+            48
+          ],
+          "pixels": 561,
+          "mean_minor_horizontal_bilinear_weight": 0.20466605609751,
+          "mean_minor_vertical_bilinear_weight": 0.06861221939059715,
+          "mean_history_weight": 0.8065528869628906
+        },
+        {
+          "rows": [
+            48,
+            110
+          ],
+          "pixels": 3583,
+          "mean_minor_horizontal_bilinear_weight": 0.2103238607497645,
+          "mean_minor_vertical_bilinear_weight": 0.2514481221102417,
+          "mean_history_weight": 0.8353673219680786
+        }
+      ]
+    },
+    "neck": {
+      "box": [
+        115,
+        328,
+        238,
+        373
+      ],
+      "part_id": 310292392607183076,
+      "partitions": {
+        "owned": {
+          "pixels": 5400,
+          "different_rgb_pixels": 5135,
+          "mean_abs_rgb_8bit": 2.8454938271604937,
+          "max_abs_rgb_8bit": 47,
+          "mean_history_weight": 0.7617117166519165,
+          "mean_abs_luma_8bit": 2.904910074074074
+        },
+        "owned_footprint_guarded": {
+          "pixels": 717,
+          "different_rgb_pixels": 699,
+          "mean_abs_rgb_8bit": 2.418874941887494,
+          "max_abs_rgb_8bit": 25,
+          "mean_history_weight": 0.17407965660095215,
+          "mean_abs_luma_8bit": 2.4810850767085073
+        },
+        "owned_interior": {
+          "pixels": 4683,
+          "different_rgb_pixels": 4436,
+          "mean_abs_rgb_8bit": 2.910812157448929,
+          "max_abs_rgb_8bit": 47,
+          "mean_history_weight": 0.8516822457313538,
+          "mean_abs_luma_8bit": 2.96980064061499
+        },
+        "other_primary_object_or_background": {
+          "pixels": 135,
+          "different_rgb_pixels": 133,
+          "mean_abs_rgb_8bit": 1.362962962962963,
+          "max_abs_rgb_8bit": 13,
+          "mean_history_weight": 0.41066986322402954,
+          "mean_abs_luma_8bit": 1.1972859259259259
+        }
+      },
+      "largest_absolute_rgb_difference_pixels": [
+        {
+          "pixel": [
+            154,
+            364
+          ],
+          "part": "anatomy",
+          "r2_rgb": [
+            136,
+            105,
+            82
+          ],
+          "oidn_control_rgb": [
+            89,
+            68,
+            54
+          ],
+          "difference_rgb": [
+            47,
+            37,
+            28
+          ],
+          "raw_linear_rgb": [
+            0.04660793021321297,
+            0.035505957901477814,
+            0.03016551397740841
+          ],
+          "accumulated_linear_rgb": [
+            0.16686123609542847,
+            0.1092369332909584,
+            0.07586432993412018
+          ],
+          "clipped_history_rgb": [
+            0.18714924156665802,
+            0.12167613208293915,
+            0.08357419818639755
+          ],
+          "history_weight": 0.8556438088417053,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            155.0587921142578,
+            364.2292785644531
+          ],
+          "primary_geometric_normal": [
+            -0.5047237873077393,
+            -0.8557427525520325,
+            0.11383369565010071
+          ],
+          "previous_surface_geometric_normal": [
+            -0.5014420747756958,
+            -0.8574046492576599,
+            0.11581508070230484
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                154,
+                363
+              ],
+              "bilinear_weight": 0.1194444322027266,
+              "identity_matches": true,
+              "depth_error_mm": 0.2117156982421875,
+              "depth_tolerance_mm": 2.9518199153244495,
+              "normal_dot": 0.9878464341163635,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                155,
+                363
+              ],
+              "bilinear_weight": 0.1512770033441484,
+              "identity_matches": true,
+              "depth_error_mm": 0.27763843536376953,
+              "depth_tolerance_mm": 2.9518199153244495,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                154,
+                364
+              ],
+              "bilinear_weight": 0.3217634535394609,
+              "identity_matches": true,
+              "depth_error_mm": 0.2982616424560547,
+              "depth_tolerance_mm": 2.9518199153244495,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                155,
+                364
+              ],
+              "bilinear_weight": 0.4075151109136641,
+              "identity_matches": true,
+              "depth_error_mm": 0.19478797912597656,
+              "depth_tolerance_mm": 2.9518199153244495,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            156,
+            366
+          ],
+          "part": "anatomy",
+          "r2_rgb": [
+            128,
+            99,
+            80
+          ],
+          "oidn_control_rgb": [
+            85,
+            66,
+            54
+          ],
+          "difference_rgb": [
+            43,
+            33,
+            26
+          ],
+          "raw_linear_rgb": [
+            0.07051802426576614,
+            0.05245688185095787,
+            0.04399570822715759
+          ],
+          "accumulated_linear_rgb": [
+            0.1546405553817749,
+            0.10305305570363998,
+            0.07440463453531265
+          ],
+          "clipped_history_rgb": [
+            0.16883453726768494,
+            0.11159014701843262,
+            0.07953553646802902
+          ],
+          "history_weight": 0.8556296825408936,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            157.06268310546875,
+            366.22393798828125
+          ],
+          "primary_geometric_normal": [
+            -0.19092194736003876,
+            -0.9773678183555603,
+            -0.09110929071903229
+          ],
+          "previous_surface_geometric_normal": [
+            -0.18694384396076202,
+            -0.9783045649528503,
+            -0.0892869234085083
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                156,
+                365
+              ],
+              "bilinear_weight": 0.1207265816628933,
+              "identity_matches": true,
+              "depth_error_mm": 0.09387731552124023,
+              "depth_tolerance_mm": 2.9506701976060867,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                157,
+                365
+              ],
+              "bilinear_weight": 0.1553354300558567,
+              "identity_matches": true,
+              "depth_error_mm": 0.2758502960205078,
+              "depth_tolerance_mm": 2.9506701976060867,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                156,
+                366
+              ],
+              "bilinear_weight": 0.3165903128683567,
+              "identity_matches": true,
+              "depth_error_mm": 0.17762184143066406,
+              "depth_tolerance_mm": 2.9506701976060867,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                157,
+                366
+              ],
+              "bilinear_weight": 0.4073476754128933,
+              "identity_matches": true,
+              "depth_error_mm": 0.004470348358154297,
+              "depth_tolerance_mm": 2.9506701976060867,
+              "normal_dot": 1.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            158,
+            368
+          ],
+          "part": "anatomy",
+          "r2_rgb": [
+            125,
+            98,
+            79
+          ],
+          "oidn_control_rgb": [
+            82,
+            65,
+            53
+          ],
+          "difference_rgb": [
+            43,
+            33,
+            26
+          ],
+          "raw_linear_rgb": [
+            0.05812394618988037,
+            0.0443030446767807,
+            0.03642072156071663
+          ],
+          "accumulated_linear_rgb": [
+            0.14755642414093018,
+            0.1003153994679451,
+            0.07212589681148529
+          ],
+          "clipped_history_rgb": [
+            0.16264688968658447,
+            0.10976669192314148,
+            0.07815064489841461
+          ],
+          "history_weight": 0.8556252717971802,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            159.0629119873047,
+            368.2202453613281
+          ],
+          "primary_geometric_normal": [
+            -0.19092194736003876,
+            -0.9773678183555603,
+            -0.09110929071903229
+          ],
+          "previous_surface_geometric_normal": [
+            -0.18694384396076202,
+            -0.9783045649528503,
+            -0.0892869234085083
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                158,
+                367
+              ],
+              "bilinear_weight": 0.12227739905938506,
+              "identity_matches": true,
+              "depth_error_mm": 0.09524822235107422,
+              "depth_tolerance_mm": 2.9512164182960987,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                159,
+                367
+              ],
+              "bilinear_weight": 0.15747723961248994,
+              "identity_matches": true,
+              "depth_error_mm": 0.2753138542175293,
+              "depth_tolerance_mm": 2.9512164182960987,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                158,
+                368
+              ],
+              "bilinear_weight": 0.31481061363592744,
+              "identity_matches": true,
+              "depth_error_mm": 0.17815828323364258,
+              "depth_tolerance_mm": 2.9512164182960987,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                159,
+                368
+              ],
+              "bilinear_weight": 0.40543474769219756,
+              "identity_matches": true,
+              "depth_error_mm": 0.0020265579223632812,
+              "depth_tolerance_mm": 2.9512164182960987,
+              "normal_dot": 1.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            157,
+            367
+          ],
+          "part": "anatomy",
+          "r2_rgb": [
+            125,
+            99,
+            78
+          ],
+          "oidn_control_rgb": [
+            83,
+            66,
+            54
+          ],
+          "difference_rgb": [
+            42,
+            33,
+            24
+          ],
+          "raw_linear_rgb": [
+            0.05966823920607567,
+            0.04606799781322479,
+            0.03727852553129196
+          ],
+          "accumulated_linear_rgb": [
+            0.14049935340881348,
+            0.09542027115821838,
+            0.06817030161619186
+          ],
+          "clipped_history_rgb": [
+            0.1541382223367691,
+            0.10374762117862701,
+            0.07338276505470276
+          ],
+          "history_weight": 0.8556274771690369,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            158.06280517578125,
+            367.22210693359375
+          ],
+          "primary_geometric_normal": [
+            -0.19092194736003876,
+            -0.9773678183555603,
+            -0.09110929071903229
+          ],
+          "previous_surface_geometric_normal": [
+            -0.18694384396076202,
+            -0.9783045649528503,
+            -0.0892869234085083
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                157,
+                366
+              ],
+              "bilinear_weight": 0.12149341031908989,
+              "identity_matches": true,
+              "depth_error_mm": 0.09453296661376953,
+              "depth_tolerance_mm": 2.950940513983369,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                158,
+                366
+              ],
+              "bilinear_weight": 0.1563996560871601,
+              "identity_matches": true,
+              "depth_error_mm": 0.27555227279663086,
+              "depth_tolerance_mm": 2.950940513983369,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                157,
+                367
+              ],
+              "bilinear_weight": 0.3157014138996601,
+              "identity_matches": true,
+              "depth_error_mm": 0.17786026000976562,
+              "depth_tolerance_mm": 2.950940513983369,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                158,
+                367
+              ],
+              "bilinear_weight": 0.4064055196940899,
+              "identity_matches": true,
+              "depth_error_mm": 0.0032782554626464844,
+              "depth_tolerance_mm": 2.950940513983369,
+              "normal_dot": 1.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            141,
+            348
+          ],
+          "part": "anatomy",
+          "r2_rgb": [
+            131,
+            98,
+            76
+          ],
+          "oidn_control_rgb": [
+            90,
+            67,
+            54
+          ],
+          "difference_rgb": [
+            41,
+            31,
+            22
+          ],
+          "raw_linear_rgb": [
+            0.06664285063743591,
+            0.045368555933237076,
+            0.03636236861348152
+          ],
+          "accumulated_linear_rgb": [
+            0.15923865139484406,
+            0.09840204566717148,
+            0.06829953193664551
+          ],
+          "clipped_history_rgb": [
+            0.17484673857688904,
+            0.10734143853187561,
+            0.07368290424346924
+          ],
+          "history_weight": 0.8557530641555786,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            142.0255584716797,
+            348.2651062011719
+          ],
+          "primary_geometric_normal": [
+            -0.3692975342273712,
+            -0.9236239790916443,
+            0.10265518724918365
+          ],
+          "previous_surface_geometric_normal": [
+            -0.3657492995262146,
+            -0.9247921705245972,
+            0.10481885820627213
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                141,
+                347
+              ],
+              "bilinear_weight": 0.11144337290897965,
+              "identity_matches": true,
+              "depth_error_mm": 0.12260675430297852,
+              "depth_tolerance_mm": 2.96156108379364,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                142,
+                347
+              ],
+              "bilinear_weight": 0.12345042591914535,
+              "identity_matches": true,
+              "depth_error_mm": 0.23508071899414062,
+              "depth_tolerance_mm": 2.96156108379364,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                141,
+                348
+              ],
+              "bilinear_weight": 0.36299815541133285,
+              "identity_matches": true,
+              "depth_error_mm": 0.20837783813476562,
+              "depth_tolerance_mm": 2.96156108379364,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                142,
+                348
+              ],
+              "bilinear_weight": 0.40210804576054215,
+              "identity_matches": true,
+              "depth_error_mm": 0.1493692398071289,
+              "depth_tolerance_mm": 2.96156108379364,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            142,
+            349
+          ],
+          "part": "anatomy",
+          "r2_rgb": [
+            127,
+            96,
+            74
+          ],
+          "oidn_control_rgb": [
+            86,
+            66,
+            52
+          ],
+          "difference_rgb": [
+            41,
+            30,
+            22
+          ],
+          "raw_linear_rgb": [
+            0.07174582779407501,
+            0.050657182931900024,
+            0.03983985260128975
+          ],
+          "accumulated_linear_rgb": [
+            0.15578386187553406,
+            0.09696774184703827,
+            0.06656729429960251
+          ],
+          "clipped_history_rgb": [
+            0.16995033621788025,
+            0.10477441549301147,
+            0.07107280194759369
+          ],
+          "history_weight": 0.8557450771331787,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            143.0279998779297,
+            349.26251220703125
+          ],
+          "primary_geometric_normal": [
+            -0.3692975342273712,
+            -0.9236239790916443,
+            0.10265518724918365
+          ],
+          "previous_surface_geometric_normal": [
+            -0.3657492995262146,
+            -0.9247921705245972,
+            0.10481885820627213
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                142,
+                348
+              ],
+              "bilinear_weight": 0.1120942672714591,
+              "identity_matches": true,
+              "depth_error_mm": 0.12236833572387695,
+              "depth_tolerance_mm": 2.9607457108795643,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                143,
+                348
+              ],
+              "bilinear_weight": 0.1253935256972909,
+              "identity_matches": true,
+              "depth_error_mm": 0.2340078353881836,
+              "depth_tolerance_mm": 2.9607457108795643,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                142,
+                349
+              ],
+              "bilinear_weight": 0.3599058547988534,
+              "identity_matches": true,
+              "depth_error_mm": 0.20903348922729492,
+              "depth_tolerance_mm": 2.9607457108795643,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                143,
+                349
+              ],
+              "bilinear_weight": 0.4026063522323966,
+              "identity_matches": true,
+              "depth_error_mm": 0.14740228652954102,
+              "depth_tolerance_mm": 2.9607457108795643,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            153,
+            363
+          ],
+          "part": "anatomy",
+          "r2_rgb": [
+            132,
+            104,
+            80
+          ],
+          "oidn_control_rgb": [
+            91,
+            70,
+            55
+          ],
+          "difference_rgb": [
+            41,
+            34,
+            25
+          ],
+          "raw_linear_rgb": [
+            0.0468536913394928,
+            0.035537198185920715,
+            0.02846796251833439
+          ],
+          "accumulated_linear_rgb": [
+            0.15943603217601776,
+            0.10527274757623672,
+            0.07301561534404755
+          ],
+          "clipped_history_rgb": [
+            0.17842838168144226,
+            0.11703696101903915,
+            0.08053068816661835
+          ],
+          "history_weight": 0.8556534051895142,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            154.0558319091797,
+            363.2322692871094
+          ],
+          "primary_geometric_normal": [
+            -0.36864936351776123,
+            -0.9257742762565613,
+            0.08390283584594727
+          ],
+          "previous_surface_geometric_normal": [
+            -0.3651479184627533,
+            -0.926972508430481,
+            0.08595891296863556
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                153,
+                362
+              ],
+              "bilinear_weight": 0.11891743959859014,
+              "identity_matches": true,
+              "depth_error_mm": 0.10585784912109375,
+              "depth_tolerance_mm": 2.95281782746315,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                154,
+                362
+              ],
+              "bilinear_weight": 0.14881327329203486,
+              "identity_matches": true,
+              "depth_error_mm": 0.23669004440307617,
+              "depth_tolerance_mm": 2.95281782746315,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                153,
+                363
+              ],
+              "bilinear_weight": 0.32525065122172236,
+              "identity_matches": true,
+              "depth_error_mm": 0.22172927856445312,
+              "depth_tolerance_mm": 2.95281782746315,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                154,
+                363
+              ],
+              "bilinear_weight": 0.40701863588765264,
+              "identity_matches": true,
+              "depth_error_mm": 0.12093782424926758,
+              "depth_tolerance_mm": 2.95281782746315,
+              "normal_dot": 1.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            155,
+            365
+          ],
+          "part": "anatomy",
+          "r2_rgb": [
+            130,
+            102,
+            81
+          ],
+          "oidn_control_rgb": [
+            90,
+            68,
+            57
+          ],
+          "difference_rgb": [
+            40,
+            34,
+            24
+          ],
+          "raw_linear_rgb": [
+            0.08235587924718857,
+            0.05613255500793457,
+            0.04503621533513069
+          ],
+          "accumulated_linear_rgb": [
+            0.15749822556972504,
+            0.1038961336016655,
+            0.07450222223997116
+          ],
+          "clipped_history_rgb": [
+            0.1701766550540924,
+            0.11195506155490875,
+            0.07947389036417007
+          ],
+          "history_weight": 0.8556329607963562,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            156.0621795654297,
+            365.2259826660156
+          ],
+          "primary_geometric_normal": [
+            -0.5047237873077393,
+            -0.8557427525520325,
+            0.11383369565010071
+          ],
+          "previous_surface_geometric_normal": [
+            -0.5014420747756958,
+            -0.8574046492576599,
+            0.11581508070230484
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                155,
+                364
+              ],
+              "bilinear_weight": 0.11997038824483752,
+              "identity_matches": true,
+              "depth_error_mm": 0.21570920944213867,
+              "depth_tolerance_mm": 2.9505882412195206,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                156,
+                364
+              ],
+              "bilinear_weight": 0.15404694573953748,
+              "identity_matches": true,
+              "depth_error_mm": 0.27561187744140625,
+              "depth_tolerance_mm": 2.9505882412195206,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                155,
+                365
+              ],
+              "bilinear_weight": 0.317850046325475,
+              "identity_matches": true,
+              "depth_error_mm": 0.2995133399963379,
+              "depth_tolerance_mm": 2.9505882412195206,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                156,
+                365
+              ],
+              "bilinear_weight": 0.40813261969015,
+              "identity_matches": true,
+              "depth_error_mm": 0.06651878356933594,
+              "depth_tolerance_mm": 2.9505882412195206,
+              "normal_dot": 0.9222037196159363,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            147,
+            356
+          ],
+          "part": "anatomy",
+          "r2_rgb": [
+            138,
+            106,
+            84
+          ],
+          "oidn_control_rgb": [
+            99,
+            75,
+            60
+          ],
+          "difference_rgb": [
+            39,
+            31,
+            24
+          ],
+          "raw_linear_rgb": [
+            0.1010470911860466,
+            0.07247548550367355,
+            0.059354018419981
+          ],
+          "accumulated_linear_rgb": [
+            0.17741073668003082,
+            0.11333891749382019,
+            0.07938128709793091
+          ],
+          "clipped_history_rgb": [
+            0.19028815627098083,
+            0.12022984027862549,
+            0.08275854587554932
+          ],
+          "history_weight": 0.8557007312774658,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            148.04161071777344,
+            356.2480773925781
+          ],
+          "primary_geometric_normal": [
+            -0.4174931049346924,
+            -0.9017987251281738,
+            0.1116185337305069
+          ],
+          "previous_surface_geometric_normal": [
+            -0.4140411615371704,
+            -0.9031276106834412,
+            0.11371202766895294
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                147,
+                355
+              ],
+              "bilinear_weight": 0.11547862319275737,
+              "identity_matches": true,
+              "depth_error_mm": 0.1551508903503418,
+              "depth_tolerance_mm": 2.956730779260397,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                148,
+                355
+              ],
+              "bilinear_weight": 0.13644398422911763,
+              "identity_matches": true,
+              "depth_error_mm": 0.2453327178955078,
+              "depth_tolerance_mm": 2.956730779260397,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                147,
+                356
+              ],
+              "bilinear_weight": 0.34291065903380513,
+              "identity_matches": true,
+              "depth_error_mm": 0.23812055587768555,
+              "depth_tolerance_mm": 2.956730779260397,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                148,
+                356
+              ],
+              "bilinear_weight": 0.40516673354431987,
+              "identity_matches": true,
+              "depth_error_mm": 0.16242265701293945,
+              "depth_tolerance_mm": 2.956730779260397,
+              "normal_dot": 1.0000001192092896,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            159,
+            369
+          ],
+          "part": "anatomy",
+          "r2_rgb": [
+            121,
+            97,
+            79
+          ],
+          "oidn_control_rgb": [
+            82,
+            65,
+            54
+          ],
+          "difference_rgb": [
+            39,
+            32,
+            25
+          ],
+          "raw_linear_rgb": [
+            0.08103106915950775,
+            0.05944971740245819,
+            0.04867254197597504
+          ],
+          "accumulated_linear_rgb": [
+            0.13359007239341736,
+            0.09239136427640915,
+            0.06947821378707886
+          ],
+          "clipped_history_rgb": [
+            0.14245882630348206,
+            0.09794990718364716,
+            0.07298894226551056
+          ],
+          "history_weight": 0.8556230068206787,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            160.06301879882812,
+            369.2183532714844
+          ],
+          "primary_geometric_normal": [
+            -0.19092194736003876,
+            -0.9773678183555603,
+            -0.09110929071903229
+          ],
+          "previous_surface_geometric_normal": [
+            -0.18694384396076202,
+            -0.9783045649528503,
+            -0.0892869234085083
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                159,
+                368
+              ],
+              "bilinear_weight": 0.12307432573288679,
+              "identity_matches": true,
+              "depth_error_mm": 0.09590387344360352,
+              "depth_tolerance_mm": 2.95149814337492,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                160,
+                368
+              ],
+              "bilinear_weight": 0.1585724027827382,
+              "identity_matches": true,
+              "depth_error_mm": 0.3091096878051758,
+              "depth_tolerance_mm": 2.95149814337492,
+              "normal_dot": 0.9686330556869507,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                159,
+                369
+              ],
+              "bilinear_weight": 0.3139068754389882,
+              "identity_matches": true,
+              "depth_error_mm": 0.17839670181274414,
+              "depth_tolerance_mm": 2.95149814337492,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                160,
+                369
+              ],
+              "bilinear_weight": 0.4044463960453868,
+              "identity_matches": true,
+              "depth_error_mm": 0.07212162017822266,
+              "depth_tolerance_mm": 2.95149814337492,
+              "normal_dot": 0.9686330556869507,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            352
+          ],
+          "part": "anatomy",
+          "r2_rgb": [
+            131,
+            99,
+            78
+          ],
+          "oidn_control_rgb": [
+            93,
+            71,
+            57
+          ],
+          "difference_rgb": [
+            38,
+            28,
+            21
+          ],
+          "raw_linear_rgb": [
+            0.06335332244634628,
+            0.04402903839945793,
+            0.034974005073308945
+          ],
+          "accumulated_linear_rgb": [
+            0.15643781423568726,
+            0.09923696517944336,
+            0.06915880739688873
+          ],
+          "clipped_history_rgb": [
+            0.17213141918182373,
+            0.10854475200176239,
+            0.07492220401763916
+          ],
+          "history_weight": 0.855728268623352,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            145.03306579589844,
+            352.2568359375
+          ],
+          "primary_geometric_normal": [
+            -0.3991977572441101,
+            -0.9098917841911316,
+            0.11286347359418869
+          ],
+          "previous_surface_geometric_normal": [
+            -0.39558807015419006,
+            -0.911202609539032,
+            0.11497775465250015
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                144,
+                351
+              ],
+              "bilinear_weight": 0.1135416179895401,
+              "identity_matches": true,
+              "depth_error_mm": 0.1424551010131836,
+              "depth_tolerance_mm": 2.9593389481306076,
+              "normal_dot": 0.9994109272956848,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                145,
+                351
+              ],
+              "bilinear_weight": 0.1296224445104599,
+              "identity_matches": true,
+              "depth_error_mm": 0.23925304412841797,
+              "depth_tolerance_mm": 2.9593389481306076,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                144,
+                352
+              ],
+              "bilinear_weight": 0.3533925861120224,
+              "identity_matches": true,
+              "depth_error_mm": 0.22453069686889648,
+              "depth_tolerance_mm": 2.9593389481306076,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                145,
+                352
+              ],
+              "bilinear_weight": 0.4034433513879776,
+              "identity_matches": true,
+              "depth_error_mm": 0.1601576805114746,
+              "depth_tolerance_mm": 2.9593389481306076,
+              "normal_dot": 1.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "pixel": [
+            152,
+            362
+          ],
+          "part": "anatomy",
+          "r2_rgb": [
+            131,
+            101,
+            79
+          ],
+          "oidn_control_rgb": [
+            93,
+            72,
+            56
+          ],
+          "difference_rgb": [
+            38,
+            29,
+            23
+          ],
+          "raw_linear_rgb": [
+            0.05545787885785103,
+            0.04262973740696907,
+            0.035596370697021484
+          ],
+          "accumulated_linear_rgb": [
+            0.15461096167564392,
+            0.10086411982774734,
+            0.07060698419809341
+          ],
+          "clipped_history_rgb": [
+            0.17133678495883942,
+            0.1106874942779541,
+            0.07651281356811523
+          ],
+          "history_weight": 0.8556612133979797,
+          "coverage": 1.0,
+          "edge_guard": false,
+          "mismatch": 0.0,
+          "reactivity": 0.0,
+          "previous_uv": [
+            153.05345153808594,
+            362.2348327636719
+          ],
+          "primary_geometric_normal": [
+            -0.36864936351776123,
+            -0.9257742762565613,
+            0.08390283584594727
+          ],
+          "previous_surface_geometric_normal": [
+            -0.3651479184627533,
+            -0.926972508430481,
+            0.08595891296863556
+          ],
+          "taps": [
+            {
+              "previous_pixel": [
+                152,
+                361
+              ],
+              "bilinear_weight": 0.11841002153232694,
+              "identity_matches": true,
+              "depth_error_mm": 0.10609626770019531,
+              "depth_tolerance_mm": 2.9535037465393543,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                153,
+                361
+              ],
+              "bilinear_weight": 0.14675721479579806,
+              "identity_matches": true,
+              "depth_error_mm": 0.2377629280090332,
+              "depth_tolerance_mm": 2.9535037465393543,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                152,
+                362
+              ],
+              "bilinear_weight": 0.32813844038173556,
+              "identity_matches": true,
+              "depth_error_mm": 0.22101402282714844,
+              "depth_tolerance_mm": 2.9535037465393543,
+              "normal_dot": 1.0,
+              "accepted": true
+            },
+            {
+              "previous_pixel": [
+                153,
+                362
+              ],
+              "bilinear_weight": 0.40669432329013944,
+              "identity_matches": true,
+              "depth_error_mm": 0.12284517288208008,
+              "depth_tolerance_mm": 2.9535037465393543,
+              "normal_dot": 1.0,
+              "accepted": true
+            }
+          ]
+        }
+      ],
+      "bilinear_row_mixing": [
+        {
+          "rows": [
+            328,
+            344
+          ],
+          "pixels": 1948,
+          "mean_minor_horizontal_bilinear_weight": 0.43783900674118886,
+          "mean_minor_vertical_bilinear_weight": 0.1563788224049907,
+          "mean_history_weight": 0.7605249881744385
+        },
+        {
+          "rows": [
+            344,
+            373
+          ],
+          "pixels": 3452,
+          "mean_minor_horizontal_bilinear_weight": 0.42980682974204265,
+          "mean_minor_vertical_bilinear_weight": 0.28024829497619136,
+          "mean_history_weight": 0.7623814344406128
+        }
+      ]
+    }
+  },
+  "selection": "Within each previously declared rectangle and actual primary object mask, select 12 pixels with largest absolute R2-versus-OIDN RGB channel difference; stable image order resolves ties. No acceptance threshold.",
+  "interpretation_limit": "Tap support and temporal contributions are measured facts. Their correlation with displayed bands does not uniquely distinguish accumulated signal/noise from the final OIDN response."
+}

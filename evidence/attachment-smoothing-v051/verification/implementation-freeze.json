@@ -1,0 +1,62 @@
+{
+  "status": "frozen_for_actual_source_consumer",
+  "candidate_root": "/workspace/scratch/198e010cbf7a/smoothing_candidate",
+  "recorded_at_utc": "2026-11-23T17:37:48.099399+00:00",
+  "application_sha256": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+  "base_application_sha256": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
+  "changed_files": [
+    {
+      "path": "app/imaginery/appearance_smoothing.py",
+      "sha256": "0293bff2c32b2e0dbf0b0f725ad57348872a589bd8cc234aa716ef70d4fcbc27",
+      "previous_sha256": null
+    },
+    {
+      "path": "app/imaginery/extension_routes.py",
+      "sha256": "bbda37bed5026ad62f8a4edc3c2847ac1ce689e8a0d55d00f846ce53c76d73e7",
+      "previous_sha256": "0911107f8c5bb4af4ca4ec04a50dc8876bc044eccf7b17fe622f65b9b5a6a571"
+    },
+    {
+      "path": "app/imaginery/tool_schemas_v050.py",
+      "sha256": "352928c7921a5bc0350cf8feda10094a5db4c90ffca608c6eb72ce8447ae5f9e",
+      "previous_sha256": "4bfa470a9d36c595643ded4fd6dc483104965be8c7478f3d22b71b9368a02855"
+    },
+    {
+      "path": "tests/test_attachment_smoothing_v051.py",
+      "sha256": "605f4319111ec4fa9721081e7a4b52fd0597884e63bb1636cb454315c4fcb30f",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/api/attachment_smoothing_v051.md",
+      "sha256": "ab7d399371b187a85ffc464c39ee5afee5dc95e4ea79dd05918c9205deadee4b",
+      "previous_sha256": null
+    }
+  ],
+  "tests": {
+    "counts": {
+      "tests": 78,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit": "/workspace/scratch/198e010cbf7a/smoothing_tests_final.xml",
+    "junit_sha256": "63ff7e3fecadb6046ca8956a87ed420a07ce2116a0fbeb68d4d72a31f17b333f",
+    "elapsed_seconds": 12.78,
+    "new_cases": 26,
+    "affected_existing_cases": 52
+  },
+  "retained_prior_test_attempts": [
+    {
+      "junit": "/workspace/scratch/198e010cbf7a/smoothing_tests_a.xml",
+      "counts": "18 passed,4 failed in test expectations/fixture setup; no application failure",
+      "sha256": "f72006c2b023fa52113e99405ae06d06d0dce31a08d70a3f6b6a34a9874878db"
+    },
+    {
+      "junit": "/workspace/scratch/198e010cbf7a/smoothing_tests_b.xml",
+      "counts": "25 passed,1 failed in unnecessary diagonal-count expectation; removed the unsupported expectation, retained signed-coverage/orientation checks",
+      "sha256": "ba60b7e08118e6c1e79de2f846eaa947f582355b60b7c8c4c2ec64d0c419c1fb"
+    }
+  ],
+  "scope": "One explicit Catmull-Clark smoothing operation on an eligible current single-part quad attachment. Additional authoring/paint/material-coordinate metadata, including prior smoothing output, is rejected pending explicit migration; no silent ancestry loss.",
+  "actual_character_consumers_run_by_this_agent": false,
+  "visual_quality_accepted": false
+}

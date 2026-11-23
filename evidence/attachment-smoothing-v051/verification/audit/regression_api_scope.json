@@ -1,0 +1,308 @@
+{
+  "schema": "imaginery.surface-smoothing-regression-api-scope.v1",
+  "recorded_at_utc": "2026-11-23T17:50:53.592608+00:00",
+  "scope": "Read existing frozen test outputs, API documentation and actual author records; no tests rerun and no application/source edits.",
+  "application_sha256": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+  "base_application_sha256": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
+  "freeze": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_implementation_freeze.json",
+    "bytes": 2790,
+    "sha256": "d4e4ee9fa36c7a563a0e502856ab558a4eb806c7a0921ecd75fbdb658e068ea0"
+  },
+  "source_before": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/before-source.json",
+    "bytes": 11293889,
+    "sha256": "0e217c140df1bff528a75da63484db44e18b346a31a7b91a9a63b1c364445349"
+  },
+  "source_after": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/observation-project/project.json",
+    "bytes": 11294408,
+    "sha256": "1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a"
+  },
+  "api_document": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/docs/api/attachment_smoothing_v051.md",
+    "bytes": 5152,
+    "sha256": "ab7d399371b187a85ffc464c39ee5afee5dc95e4ea79dd05918c9205deadee4b"
+  },
+  "changed_files": [
+    {
+      "path": "app/imaginery/appearance_smoothing.py",
+      "sha256": "0293bff2c32b2e0dbf0b0f725ad57348872a589bd8cc234aa716ef70d4fcbc27",
+      "previous_sha256": null,
+      "current": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/appearance_smoothing.py",
+        "bytes": 24900,
+        "sha256": "0293bff2c32b2e0dbf0b0f725ad57348872a589bd8cc234aa716ef70d4fcbc27"
+      }
+    },
+    {
+      "path": "app/imaginery/extension_routes.py",
+      "sha256": "bbda37bed5026ad62f8a4edc3c2847ac1ce689e8a0d55d00f846ce53c76d73e7",
+      "previous_sha256": "0911107f8c5bb4af4ca4ec04a50dc8876bc044eccf7b17fe622f65b9b5a6a571",
+      "current": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/extension_routes.py",
+        "bytes": 34876,
+        "sha256": "bbda37bed5026ad62f8a4edc3c2847ac1ce689e8a0d55d00f846ce53c76d73e7"
+      }
+    },
+    {
+      "path": "app/imaginery/tool_schemas_v050.py",
+      "sha256": "352928c7921a5bc0350cf8feda10094a5db4c90ffca608c6eb72ce8447ae5f9e",
+      "previous_sha256": "4bfa470a9d36c595643ded4fd6dc483104965be8c7478f3d22b71b9368a02855",
+      "current": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/tool_schemas_v050.py",
+        "bytes": 37796,
+        "sha256": "352928c7921a5bc0350cf8feda10094a5db4c90ffca608c6eb72ce8447ae5f9e"
+      }
+    },
+    {
+      "path": "tests/test_attachment_smoothing_v051.py",
+      "sha256": "605f4319111ec4fa9721081e7a4b52fd0597884e63bb1636cb454315c4fcb30f",
+      "previous_sha256": null,
+      "current": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/tests/test_attachment_smoothing_v051.py",
+        "bytes": 17118,
+        "sha256": "605f4319111ec4fa9721081e7a4b52fd0597884e63bb1636cb454315c4fcb30f"
+      }
+    },
+    {
+      "path": "docs/api/attachment_smoothing_v051.md",
+      "sha256": "ab7d399371b187a85ffc464c39ee5afee5dc95e4ea79dd05918c9205deadee4b",
+      "previous_sha256": null,
+      "current": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/docs/api/attachment_smoothing_v051.md",
+        "bytes": 5152,
+        "sha256": "ab7d399371b187a85ffc464c39ee5afee5dc95e4ea79dd05918c9205deadee4b"
+      }
+    }
+  ],
+  "regression": {
+    "final": {
+      "record": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_tests_final.xml",
+        "bytes": 11928,
+        "sha256": "63ff7e3fecadb6046ca8956a87ed420a07ce2116a0fbeb68d4d72a31f17b333f"
+      },
+      "tests": 78,
+      "passed": 78,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds_from_xml": 12.786,
+      "by_module": {
+        "tests.test_attachment_smoothing_v051": 26,
+        "tests.test_appearance_hair_v051": 17,
+        "tests.test_surface_weight_attachment_v051": 8,
+        "tests.test_surface_attachment_consumer_v051": 11,
+        "tests.test_surface_attachment_non_head_v051": 2,
+        "tests.test_attachment_parent_consumer_v051": 10,
+        "tests.test_surface_companion_admission_v051": 4
+      },
+      "retained_failures": []
+    },
+    "new_test_cases": 26,
+    "related_test_cases": 52,
+    "prior_attempts_retained": [
+      {
+        "record": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_tests_a.xml",
+          "bytes": 56108,
+          "sha256": "f72006c2b023fa52113e99405ae06d06d0dce31a08d70a3f6b6a34a9874878db"
+        },
+        "tests": 22,
+        "passed": 18,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0,
+        "duration_seconds_from_xml": 2.706,
+        "by_module": {
+          "tests.test_attachment_smoothing_v051": 22
+        },
+        "retained_failures": [
+          {
+            "case": "tests.test_attachment_smoothing_v051.test_face_varying_uv_keeps_original_reversed_triangle_and_coverage",
+            "kind": "failure",
+            "message": "ValueError: Both input arrays must be (arrays of) 3-dimensional vectors, but they are 2 and 2 dimensional instead."
+          },
+          {
+            "case": "tests.test_attachment_smoothing_v051.test_disconnected_vertex_fan_is_rejected_before_subdivision",
+            "kind": "failure",
+            "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'connected face fan'\n  Actual message: 'Current UV duplicates have different geometry; welding would erase an authored edit'"
+          },
+          {
+            "case": "tests.test_attachment_smoothing_v051.test_public_operation_preserves_other_source_and_original_deformation_policy[vertex_lbs]",
+            "kind": "failure",
+            "message": "KeyError: 'history.undo'"
+          },
+          {
+            "case": "tests.test_attachment_smoothing_v051.test_public_operation_preserves_other_source_and_original_deformation_policy[surface_weight_lbs]",
+            "kind": "failure",
+            "message": "KeyError: 'history.undo'"
+          }
+        ],
+        "resolution": "Corrected test-only calls and fixture: scalar 2D determinant in place of unsupported NumPy 2D cross; coincident shared-vertex fixture; existing project.undo API in place of nonexistent history.undo. Added retained-ancestry coverage before attempt B."
+      },
+      {
+        "record": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_tests_b.xml",
+          "bytes": 5270,
+          "sha256": "ba60b7e08118e6c1e79de2f846eaa947f582355b60b7c8c4c2ec64d0c419c1fb"
+        },
+        "tests": 26,
+        "passed": 25,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "duration_seconds_from_xml": 2.67,
+        "by_module": {
+          "tests.test_attachment_smoothing_v051": 26
+        },
+        "retained_failures": [
+          {
+            "case": "tests.test_attachment_smoothing_v051.test_face_varying_uv_keeps_original_reversed_triangle_and_coverage",
+            "kind": "failure",
+            "message": "assert 0 > 0"
+          }
+        ],
+        "resolution": "Removed the unsupported assertion that a nonzero number of parameter-cell diagonal changes was necessary. Signed chart area, source ownership and original reversed-triangle checks remain in the final passing test."
+      }
+    ],
+    "coverage": [
+      "Analytical Catmull-Clark square with cubic boundary rule.",
+      "Original signed triangle UV coverage and UV seam ownership, including numerically equal seam coordinates.",
+      "Current manual geometry/UV and nonzero parent-rest edit preservation; sub-Float32 conflicting weld edits rejected.",
+      "Strict levels, whole-topology correspondence, oriented edges and connected face fans.",
+      "Retained ancestry corner/owner/identity tampering rejected after rehashing.",
+      "Both existing deformation profiles, stale binding/revision, public undo and failed preflight input preservation.",
+      "Articulated non-head fin with live morph/body motion: native and independently consumed animated GLB plus relocated-source agreement."
+    ]
+  },
+  "api_scope": {
+    "operation": "actor.smooth_surface",
+    "required": [
+      "attachment_id",
+      "expected_binding_identity"
+    ],
+    "revision_guard": "expected_revision",
+    "levels": {
+      "default": 1,
+      "minimum": 1,
+      "maximum": 3,
+      "integer_required": true,
+      "booleans_and_fractions_rejected": true
+    },
+    "profiles": {
+      "explicit_quads": "Complete current source cage.quads and cage.welded_vertex_indices. Quads map to ordered triangles 012,023; weld IDs are contiguous from zero and every cage vertex is used.",
+      "retained_makehuman_quads": "Exact retained makehuman_hm08_cards polygon/corner ancestry with owner, binding, topology and importer-corner reconstruction checks. Current authored positions/UVs are consumed."
+    },
+    "admission": "One part with ordinary geometry/material metadata; exact effective-position agreement for weld duplicates; consistently oriented shared edges and connected vertex face fans.",
+    "ownership": "One undoable source revision replacing the selected geometry and attachment binding. Existing parent owns rig, skin, facial/oral/ocular control and clocks.",
+    "retention": "Immutable authoring.quad_smoothing witness retains original mesh/binding, consumed source references and sparse position/UV correspondence through ordinary dependency capture and relocation.",
+    "preserved_policies": [
+      "Original vertex_lbs or surface_weight_lbs deformation profile",
+      "Original excluded-joint policy",
+      "Existing four-positive-influence limit",
+      "Current effective parent-rest carry",
+      "Original piecewise-linear UV charts and distinct authored seam stencils"
+    ],
+    "limitations": [
+      "One declared smoothing operation on an eligible current quad cage. Prior smoothing output is not admitted without an explicit ancestry and changed-triangulation migration.",
+      "Additional owned part metadata, paint and independent material-coordinate ownership are rejected rather than discarded.",
+      "The required current source triangulation is 012 then 023 in complete quad order; no arbitrary triangle or inferred polygon reconstruction route is claimed.",
+      "A post-preflight revision conflict can leave unreferenced content-addressed outputs. Referenced source commits atomically or remains unchanged.",
+      "The producer does not accept visual quality. Native, animation, GLB and reopening consumers supply separate evidence."
+    ],
+    "preflight": "Rejected preflight retains authored revision and consumed inputs unchanged."
+  },
+  "actual_public_operation": {
+    "operation_record": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/operation.json",
+      "bytes": 5925,
+      "sha256": "8b358a42044e971ccd36b1794efebe30b50a8ad0c8e436a2782260d38ac8c775"
+    },
+    "summary_record": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/summary.json",
+      "bytes": 892,
+      "sha256": "e560fc667a8a6c6b0710cea48850138313e971e3887c0832fd821bdd4987c7ff"
+    },
+    "arguments": {
+      "attachment_id": "face-actor-scalp-hair",
+      "levels": 2,
+      "profile": "retained_makehuman_quads",
+      "expected_binding_identity": "f3424aec8ea6766d7bbcc9eef955892a43a08bb646e482dd87fdfaa54e18f96a",
+      "expected_revision": 64
+    },
+    "result_binding_identity": "f4ea6b6538e1e99a6be6436d070deaad4ca0fdea90cb4b2d201ffcbdbacb0714",
+    "source_revision_before": 64,
+    "source_revision_after": 65,
+    "actual_owned_writes": [
+      "entities.face-actor-scalp-hair.geometry",
+      "actor_attachments.face-actor-scalp-hair",
+      "revision"
+    ],
+    "preserved_top_level_fields": [
+      "schema_version",
+      "id",
+      "name",
+      "seed",
+      "units",
+      "up_axis",
+      "materials",
+      "lights",
+      "environment",
+      "camera",
+      "render",
+      "timeline",
+      "assets",
+      "references",
+      "selection",
+      "exports",
+      "annotations",
+      "actors",
+      "face_performances",
+      "media_assets"
+    ],
+    "selected_entity_non_geometry_fields_preserved": true,
+    "other_entities_and_bindings_preserved": true,
+    "effective_source_profile": "retained_makehuman_quads",
+    "retained_deformation_profile": "surface_weight_lbs",
+    "vertices": 28962,
+    "triangles": 53504,
+    "uv_preexisting_opposite_sign_pairs_retained": 2,
+    "visual_quality_accepted_by_producer": false,
+    "effects": {
+      "changed_domains": [
+        "geometry"
+      ],
+      "invalidated_domains": [
+        "collider",
+        "export",
+        "geometry",
+        "lod",
+        "observation",
+        "render",
+        "skin_binding",
+        "uv"
+      ],
+      "basis": "actual source-field comparison; disk dependency bytes are checked at compute/publication"
+    }
+  },
+  "checks": {
+    "final_has_exact_78_tests": true,
+    "new_tests_exactly_26": true,
+    "related_tests_exactly_52": true,
+    "final_all_passed": true,
+    "final_xml_matches_frozen_record": true,
+    "failed_attempts_preserved": true,
+    "frozen_files_unchanged": true,
+    "author_uses_frozen_application": true,
+    "current_source_matches_frozen_author_record": true,
+    "actual_changed_fields_exactly_declared": true,
+    "actual_revision_increment_one": true,
+    "selected_entity_non_geometry_fields_preserved": true,
+    "all_other_source_top_level_fields_equal": true,
+    "other_entities_preserved": true,
+    "other_attachment_bindings_preserved": true
+  },
+  "passed": true
+}

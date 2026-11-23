@@ -1,7 +1,7 @@
 {
   "schema": "imaginery.development-execution-index.v1",
   "goal_id": "IS-MASTER-2026-11-22-R1",
-  "date": "2026-11-23",
+  "date": "2026-11-24",
   "goal_file": "docs/development/MASTER_GOAL.md",
   "accepted_plan": {
     "path": "docs/development/master_plan_contract.json",
@@ -46,7 +46,7 @@
   },
   "baseline_commit": "4535cd9520ec06cc2edb669423f3aa37633c26b0",
   "active_phase": "P1",
-  "active_slice": "continuous_surface_weight_attachment",
+  "active_slice": "source_owned_quad_surface_smoothing",
   "full_P1_complete": false,
   "product_accepted": false,
   "source_owner": "ProjectStore through StudioService and existing AuthoringSession",
@@ -130,122 +130,96 @@
     "Add explicit continuous closest-triangle skin and morph field transfer to the existing actor.attach_surface route.",
     "Retain legacy vertex_lbs behavior and reject a fifth positive joint influence without dropping support.",
     "Reconstruct the new source fields in independent GLB attachment and parent/material consumers.",
-    "Preserve parent rig, skin, facial control, timeline, materials and all child geometry while changing only scalp attachment ownership."
+    "Preserve parent rig, skin, facial control, timeline, materials and all child geometry while changing only scalp attachment ownership.",
+    "Add actor.smooth_surface through ordinary source ownership and undo, with retained geometry and UV correspondence.",
+    "Preserve protected actor, facial, timeline, material and manual-edit source while repairing the observed upright front hair strips."
   ],
   "verification": {
-    "state": "bounded_attachment_source_and_consumers_passed",
-    "application_implementation_hash": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
+    "state": "bounded_smoothing_source_and_delivery_passed_quality_open",
+    "application_implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
     "measured": {
-      "integrated_regression_cases": 52,
-      "actual_character_sample_times_seconds": [
-        0.0,
-        0.37,
-        0.5208333333333334,
-        1.2,
-        1.3583673469387756,
-        1.8125
-      ],
-      "parent_sample_times_seconds": [
-        0.0,
-        0.37,
-        0.5208333333333334,
-        1.2,
-        1.3583673469387756,
-        1.7999999523162842
-      ],
-      "attachment_sample_times_seconds": [
-        0.0,
-        0.37,
-        0.5208333333333334,
-        1.2,
-        1.3583673469387756,
-        1.8125
-      ],
-      "actual_character_glb": {
-        "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/original/candidates/surface-character-b9d04854d72f.glb",
-        "sha256": "3788e7b4dae6483e67651ac03a02b7e154ba274c68c161987fc315d0f38afc18",
-        "bytes": 72394504
-      },
-      "actual_character_source_dependencies": 129,
-      "actual_character_consumers": {
-        "original": {
-          "parent_composed_clock_consumer": true,
-          "six_time_attachment_consumer": true,
-          "source_owned_material_consumer": true,
-          "source_and_dependencies_unchanged": true
+      "regression_cases": 78,
+      "independent_source_checks": 22,
+      "actual_consumers": {
+        "schema": "imaginery.smoothing-actual-consumer-measurements.v1",
+        "passed": true,
+        "summary": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/actual_consumer_b/summary.json",
+          "sha256": "4afada8243beab29e68a8340ef6026ec8e23128fae7a2cacf0e2ae178d58673e",
+          "bytes": 2777
         },
-        "relocated": {
-          "parent_composed_clock_consumer": true,
-          "six_time_attachment_consumer": true,
-          "source_owned_material_consumer": true,
-          "source_and_dependencies_unchanged": true
-        }
-      },
-      "fresh_process_reopen_passed": true,
-      "native_geometry_sample_times_seconds": [
-        0.0,
-        0.37,
-        0.5208333333333334,
-        1.2,
-        1.3583673469387756,
-        1.7999999523162842,
-        1.8125
-      ],
-      "native_reopen_pair": {
-        "path": "evidence/surface-attachment-v051/verification/native-reopen.json",
-        "bytes": 5363,
-        "sha256": "8437586a7d4c0bf53094eed76c03014ed45f4bd29d372288d1a8da6098a84c14"
-      },
-      "triangle_count": 3344,
-      "measured_time_seconds": 0.5208333333333334,
-      "minimum_posed_area_to_rest_before": 0.04633684083819389,
-      "minimum_posed_area_to_rest_after": 0.7842683792114258,
-      "maximum_posed_area_to_rest_before": 2.0497894287109375,
-      "maximum_posed_area_to_rest_after": 1.5065585374832153,
-      "only_scalp_compiled_part_changed": true,
-      "actual_consumer_measurements": {
-        "original": {
-          "attachment_position_max_nm": 19.30836266917039,
-          "attachment_normal_component_max_ppm": 0.053278130129896795,
-          "parent_position_max_nm": 35.971840042234156,
-          "parent_normal_component_max_ppm": 0.4021142938626099,
-          "all_attachment_uv_exact": true,
-          "all_parent_sample_checks": true,
-          "visible_material_assignment_count": 19,
-          "material_count": 10,
-          "maximum_any_material_channel_error": 0.001960718631744407,
-          "parent_part_count": 16,
-          "attachment_part_count": 2
+        "application_sha256": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+        "original_source_sha256": "1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a",
+        "relocated_source_sha256": "6d710787482a53fce2f3079d7c07bf258d0d2717a747bddb8fc534d3982fef54",
+        "sides": {
+          "original": {
+            "attachment_times": 6,
+            "attachment_parts_per_time": 2,
+            "attachment_position_max_nm": 19.659072513635774,
+            "attachment_normal_component_max_ppm": 0.05946631276287917,
+            "all_attachment_uv_exact": true,
+            "parent_times": 6,
+            "parent_parts_per_time": 16,
+            "parent_position_max_nm": 35.971840042234156,
+            "parent_normal_component_max_ppm": 0.4021142938626099,
+            "visible_material_assignments": 19,
+            "materials": 10,
+            "material_max_recorded_error": 0.001960718631744407,
+            "source_union_clock_exact": true,
+            "all_groups_passed": true
+          },
+          "relocated": {
+            "attachment_times": 6,
+            "attachment_parts_per_time": 2,
+            "attachment_position_max_nm": 19.659072513635774,
+            "attachment_normal_component_max_ppm": 0.05946631276287917,
+            "all_attachment_uv_exact": true,
+            "parent_times": 6,
+            "parent_parts_per_time": 16,
+            "parent_position_max_nm": 35.971840042234156,
+            "parent_normal_component_max_ppm": 0.4021142938626099,
+            "visible_material_assignments": 19,
+            "materials": 10,
+            "material_max_recorded_error": 0.001960718631744407,
+            "source_union_clock_exact": true,
+            "all_groups_passed": true
+          }
         },
-        "relocated": {
-          "attachment_position_max_nm": 19.30836266917039,
-          "attachment_normal_component_max_ppm": 0.053278130129896795,
-          "parent_position_max_nm": 35.971840042234156,
-          "parent_normal_component_max_ppm": 0.4021142938626099,
-          "all_attachment_uv_exact": true,
-          "all_parent_sample_checks": true,
-          "visible_material_assignment_count": 19,
-          "material_count": 10,
-          "maximum_any_material_channel_error": 0.001960718631744407,
-          "parent_part_count": 16,
-          "attachment_part_count": 2
-        }
+        "native_relocation_times": 7,
+        "native_parts_per_time": 19,
+        "native_mesh_comparisons": 133,
+        "every_native_mesh_byte_exact": true,
+        "restored_project": "/workspace/scratch/198e010cbf7a/smoothing_work/actual_consumer_b/relocated/project",
+        "archive_members_checked": 137,
+        "earlier_environment_failure_retained": "../actual_consumer_a/failure.json",
+        "visual_quality_accepted": false
       },
-      "parent_rig_skin_face_timeline_materials_source_exact": true,
-      "visible_upright_hair_strips_resolved": false
+      "native_motion": {
+        "frames": 45,
+        "fps": 24,
+        "duration_seconds": 1.875,
+        "width": 360,
+        "height": 450,
+        "spp": 24,
+        "threads": 2,
+        "r2_execution_verified": true,
+        "native_and_guide_thread_requests_honored": true,
+        "oidn_only_control_from_same_native_frames": true,
+        "r2_perceptual_quality_accepted": false
+      },
+      "portable_png_exr_byte_exact": true,
+      "targeted_front_hair_strip_repair_observed": true
     },
     "quality_limits": [
-      "Continuous surface-weight transfer improves the measured attachment deformation. Upright dark hair strips remain in the actual native images.",
-      "The bilinear refinement experiment has its own implementation and source identities. Its 36 tests and denser mesh do not establish a visible repair; its code and source are retained as a rejected visual experiment, outside the integrated application.",
-      "The exact rest-pose probe shows the target card bends predate posing. Rigid controls reproduce the same light blockers; a broader nonrigid scalp deformation remains measurable.",
-      "The public surface profile retains at most four exact positive joint influences. A fifth support is rejected without truncation or implicit renormalization.",
-      "Current exact PNG/EXR portability is scoped to the retained CPU pose pair and fixed render settings.",
-      "Attachments cover six times. The parent consumer covers six times including the distinct facial and normal-correction endpoints. Original out-of-clock and missing-union-endpoint invocations remain separate failed scope attempts.",
-      "Full-body anatomy, cropped neck/shoulder geometry, recessed lids, eye optics and perceptual acting remain open.",
-      "The existing 88-frame motion clip retains its progress.11 identity. This milestone does not relabel it as an output of the new attachment profile."
+      "One operation on one eligible oriented quad cage is qualified. A prior smoothing witness, owned paint or independent material-coordinate metadata requires a separate migration implementation.",
+      "The targeted upright front hair strips are absent in the inspected matched raw images; all hair poses and finished character quality are not accepted.",
+      "R2 execution, retained history and picture/audio clocks are verified separately from perceptual quality. The observed same-frame R2/OIDN differences and finite-sample reference remain explicit diagnostics.",
+      "The lower neck/shoulder source is cropped, closed lids are recessed, and eye optics, full anatomy and acting remain open.",
+      "Byte-identical portable PNG/EXR covers the fixed declared CPU pose/camera/settings. Different devices or arbitrary settings are outside this comparison.",
+      "Original diagnostic C and the progress.11 88-frame clip keep their original source and application identities."
     ],
-    "decision": "evidence/surface-attachment-v051/qualification-decision.json",
-    "decision_sha256": "7d3e4d7a3d8827bed7db29bfc520f70f92ed138ef8c257258e0985ccedca1377"
+    "decision": "evidence/attachment-smoothing-v051/qualification-decision.json",
+    "decision_sha256": "29eb819df2190632fbb909baff714d907f7e58df1f090d87b5797fb08bc4a0e3"
   },
   "preserve": [
     "Historical portrait quality remains unaccepted",
@@ -274,29 +248,22 @@
   ],
   "continuation_rule": "Read retained evidence, the current user qualification policy and the exact checkpoint first; recheck upstream HEAD, preserve accepted edits and the complete Studio goal, then execute dependency-ready work from easy to hard and publish versioned progress at its demonstrated scope.",
   "findings_in_current_attempt": [
-    "Nearest-vertex field transfer produced discontinuous child weights; continuous triangle fields improved the measured worst area ratio from0.04634to0.78427.",
-    "The target self-shadowing folds already exist at rest and remain under bilinear tessellation; source smoothing is the next isolated geometry probe.",
-    "The material consumer needed explicit admission of the exact new attachment schema/profile pair while retaining ownership checks."
+    "Original source folds survive continuous attachment transfer and bilinear refinement; a source-owned Catmull-Clark operation repairs the inspected upright front strips.",
+    "Independent source/UV consumers and final GLB/portable consumers agree on the exact new application and source.",
+    "R2/OIDN differences are inspected separately from raw geometry and preserved with a same-frame finite-sample reference."
   ],
   "native_checkpoint": {
-    "source": "retained-final-static: character_final/source_profile/project",
-    "source_sha256": "5aa2d7c9fb1149867373deb8c26909bf81c769343ae88e43a9596699ec9bbed7",
-    "application_implementation_hash": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8",
-    "images": "evidence/character-refinement-v051/native/index.json",
-    "video": "evidence/character-refinement-v051/video/native-front-speech-review.mp4",
-    "spatial_presentation": "evidence/character-refinement-v051/video/presentation-speech-review.mp4",
-    "raw_evidence": [
-      "evidence/character-refinement-v051/retained-development/transport-manifest.json",
-      "evidence/character-refinement-v051/retained-integration-development/transport-manifest.json",
-      "evidence/character-refinement-v051/retained-final-static/transport-manifest.json",
-      "evidence/character-refinement-v051/retained-final-motion/transport-manifest.json"
-    ],
-    "implementation_of_existing_88_frame_clip": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8",
-    "latest_execution_excerpt": "evidence/render-execution-v051/video/r2-deformed-three-frames.mp4",
-    "latest_execution_excerpt_implementation": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741",
-    "latest_attachment_source_sha256": "d6942fd9f3b9f2b5b4f51f88e8be001da169c1b68c398a4ec25b64f641b98932",
-    "latest_attachment_comparison": "evidence/surface-attachment-v051/verification/deformation-comparison.json",
-    "latest_attachment_implementation": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49"
+    "source": "retained-development: public-operation/author_a/observation-project",
+    "source_sha256": "1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a",
+    "application_implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+    "images": "evidence/attachment-smoothing-v051/native",
+    "video": "evidence/attachment-smoothing-v051/video/r2-native-motion-speech.mp4",
+    "spatial_presentation": "evidence/attachment-smoothing-v051/video/oidn-only-motion-speech.mp4",
+    "raw_evidence": "evidence/attachment-smoothing-v051/retained-development/transport-manifest.json",
+    "frame_count": 45,
+    "fps": 24,
+    "duration_seconds": 1.875,
+    "prior_88_frame_clip": "evidence/character-refinement-v051/video/native-front-speech-review.mp4"
   },
   "completed_in_slice": [
     "Actual blockout, structure and detail on one editable room source",
@@ -383,46 +350,49 @@
     "Add explicit continuous closest-triangle skin and morph field transfer to the existing actor.attach_surface route.",
     "Retain legacy vertex_lbs behavior and reject a fifth positive joint influence without dropping support.",
     "Reconstruct the new source fields in independent GLB attachment and parent/material consumers.",
-    "Preserve parent rig, skin, facial control, timeline, materials and all child geometry while changing only scalp attachment ownership."
+    "Preserve parent rig, skin, facial control, timeline, materials and all child geometry while changing only scalp attachment ownership.",
+    "Verify78 regression cases,22 independent source checks, actual GLB, portable ZIP,133 native mesh pairs and exact raw PNG/EXR reopening.",
+    "Retain45 native R2 frames and same-frame OIDN-only companion with independent metadata, visual and picture/audio consumers.",
+    "Preserve observed R2 quality differences and all failed attempts separately from mechanism and delivery qualification."
   ],
   "next_dependency_ready_work": [
-    "Evaluate a source-owned Catmull-Clark smoothing probe using the existing polygon subdivision implementation; compare the same visible scalp defect before adopting it.",
-    "Repair cropped neck/shoulder geometry, recessed lid shape and eye optics while preserving retained manual source and facial control.",
-    "Continue complete anatomy and perceptual acting review, then the unchanged six character outcomes, detailed small-town game and both film modes."
+    "Use the retained exact R2 replay and same-frame reference to resolve the observed temporal-presentation difference.",
+    "Extend the cropped neck/shoulder source while preserving current facial vertices, controls and manual edits.",
+    "Continue lids, eye optics, full anatomy and acting before qualifying the unchanged representative character, town and film outcomes."
   ],
   "current_diagnosis_checkpoint": {
-    "state": "source_quality_followup",
-    "evidence": "evidence/character-refinement-v051/verification/motion-review.json",
+    "state": "source_and_temporal_quality_followup",
+    "source_sha256": "1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a",
+    "application_implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+    "evidence": "evidence/attachment-smoothing-v051/verification/motion-visual-review.json",
     "current_limits": [
-      "The retained character is an editable cropped head/upper-shoulder diagnostic source; complete body anatomy and final character quality are open.",
-      "Angular moving hair-card boundaries, recessed lid folds and the cut shoulder/neck geometry remain visible in the inspected frames.",
-      "Eye RGB detail is an owned source atlas on the existing eye; physical cornea, tear film and multilayer skin optics are not qualified.",
-      "Spatial color-only OIDN is a separate native-resolution presentation. It does not add temporal history, upscaling or new geometry.",
-      "Measured native execution is Linux x86_64 LLVM CPU. CUDA registration is compiled but unexecuted, and Windows native build is unexecuted.",
-      "Continuous control curves, decoded frame clock and audio correspondence are measured. Human perceptual acting/lip-sync acceptance is not recorded.",
-      "Bit-identical portable output covers the declared fresh-process pose pair and settings; it is not a claim across devices or arbitrary render settings."
+      "One operation on one eligible oriented quad cage is qualified. A prior smoothing witness, owned paint or independent material-coordinate metadata requires a separate migration implementation.",
+      "The targeted upright front hair strips are absent in the inspected matched raw images; all hair poses and finished character quality are not accepted.",
+      "R2 execution, retained history and picture/audio clocks are verified separately from perceptual quality. The observed same-frame R2/OIDN differences and finite-sample reference remain explicit diagnostics.",
+      "The lower neck/shoulder source is cropped, closed lids are recessed, and eye optics, full anatomy and acting remain open.",
+      "Byte-identical portable PNG/EXR covers the fixed declared CPU pose/camera/settings. Different devices or arbitrary settings are outside this comparison.",
+      "Original diagnostic C and the progress.11 88-frame clip keep their original source and application identities."
     ],
-    "source_sha256": "5aa2d7c9fb1149867373deb8c26909bf81c769343ae88e43a9596699ec9bbed7",
-    "original_source_and_prior_normal_correction_preserved": true
+    "shoulder_source_diagnosis": "evidence/attachment-smoothing-v051/verification/shoulder-source-diagnosis.json"
   },
-  "active_work_index": "docs/development/surface_attachment_work_index.json",
+  "active_work_index": "docs/development/attachment_smoothing_work_index.json",
   "full_P2_complete": false,
   "current_qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
-  "repository_progress_version": "v0.5.1-progress.13",
+  "repository_progress_version": "v0.5.1-progress.14",
   "current_update": {
-    "version": "v0.5.1-progress.13",
+    "version": "v0.5.1-progress.14",
     "publication_state": "published_with_this_version",
-    "previous_published_commit": "b7a6e0adbc7d2e3c197d3efc45b4f512e292b4d2",
+    "previous_published_commit": "3a54b3e6df71eec392360c0b1d6d97c9cc5698e6",
     "application_changed": true,
     "application_version": "0.5.1",
-    "implementation_hash": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
-    "scope": "continuous_surface_weight_attachment",
-    "decision": "evidence/surface-attachment-v051/qualification-decision.json",
-    "decision_sha256": "7d3e4d7a3d8827bed7db29bfc520f70f92ed138ef8c257258e0985ccedca1377",
+    "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+    "scope": "source_owned_quad_surface_smoothing",
+    "decision": "evidence/attachment-smoothing-v051/qualification-decision.json",
+    "decision_sha256": "29eb819df2190632fbb909baff714d907f7e58df1f090d87b5797fb08bc4a0e3",
     "historical_evidence_rewritten": false,
     "product_accepted": false,
     "published_commit_sha": null,
-    "publication_record": "Actual commit and tree are checked after the atomic ref update; this file cannot include its own future commit hash."
+    "publication_record": "Exact commit/tree/ref readback follows this commit; the file cannot contain its own future commit hash."
   },
   "bounded_qualification": {
     "character_outcomes": 6,
@@ -446,7 +416,7 @@
     "progress_publication": "Publish bounded, verified advances before final target quality; increment the repository version on every publication.",
     "scope_rule": "Do not add old benchmark populations, areas or matrices to this representative set. Apply the dated user policy when older qualification scope differs."
   },
-  "upstream_checked": "b7a6e0adbc7d2e3c197d3efc45b4f512e292b4d2",
+  "upstream_checked": "3a54b3e6df71eec392360c0b1d6d97c9cc5698e6",
   "published_update_history": {
     "v0.5.1-progress.6": {
       "version": "v0.5.1-progress.6",
@@ -596,6 +566,21 @@
       "scope": "qualified_cpu_execution_and_deforming_r2",
       "decision": "evidence/render-execution-v051/qualification-decision.json",
       "decision_sha256": "3874bccf93fe1d845f7d2a347bc283176a665ccc9b262311f9469be82d4b02b1",
+      "historical_evidence_rewritten": false,
+      "product_accepted": false,
+      "published_commit_sha": null,
+      "publication_record": "Actual commit and tree are checked after the atomic ref update; this file cannot include its own future commit hash."
+    },
+    "v0.5.1-progress.13": {
+      "version": "v0.5.1-progress.13",
+      "publication_state": "published_with_this_version",
+      "previous_published_commit": "b7a6e0adbc7d2e3c197d3efc45b4f512e292b4d2",
+      "application_changed": true,
+      "application_version": "0.5.1",
+      "implementation_hash": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
+      "scope": "continuous_surface_weight_attachment",
+      "decision": "evidence/surface-attachment-v051/qualification-decision.json",
+      "decision_sha256": "7d3e4d7a3d8827bed7db29bfc520f70f92ed138ef8c257258e0985ccedca1377",
       "historical_evidence_rewritten": false,
       "product_accepted": false,
       "published_commit_sha": null,
@@ -1327,12 +1312,166 @@
       ],
       "decision": "evidence/render-execution-v051/qualification-decision.json",
       "decision_sha256": "3874bccf93fe1d845f7d2a347bc283176a665ccc9b262311f9469be82d4b02b1"
+    },
+    "v0.5.1-progress.13": {
+      "state": "bounded_attachment_source_and_consumers_passed",
+      "application_implementation_hash": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
+      "measured": {
+        "integrated_regression_cases": 52,
+        "actual_character_sample_times_seconds": [
+          0.0,
+          0.37,
+          0.5208333333333334,
+          1.2,
+          1.3583673469387756,
+          1.8125
+        ],
+        "parent_sample_times_seconds": [
+          0.0,
+          0.37,
+          0.5208333333333334,
+          1.2,
+          1.3583673469387756,
+          1.7999999523162842
+        ],
+        "attachment_sample_times_seconds": [
+          0.0,
+          0.37,
+          0.5208333333333334,
+          1.2,
+          1.3583673469387756,
+          1.8125
+        ],
+        "actual_character_glb": {
+          "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/actual_consumer_a_final/original/candidates/surface-character-b9d04854d72f.glb",
+          "sha256": "3788e7b4dae6483e67651ac03a02b7e154ba274c68c161987fc315d0f38afc18",
+          "bytes": 72394504
+        },
+        "actual_character_source_dependencies": 129,
+        "actual_character_consumers": {
+          "original": {
+            "parent_composed_clock_consumer": true,
+            "six_time_attachment_consumer": true,
+            "source_owned_material_consumer": true,
+            "source_and_dependencies_unchanged": true
+          },
+          "relocated": {
+            "parent_composed_clock_consumer": true,
+            "six_time_attachment_consumer": true,
+            "source_owned_material_consumer": true,
+            "source_and_dependencies_unchanged": true
+          }
+        },
+        "fresh_process_reopen_passed": true,
+        "native_geometry_sample_times_seconds": [
+          0.0,
+          0.37,
+          0.5208333333333334,
+          1.2,
+          1.3583673469387756,
+          1.7999999523162842,
+          1.8125
+        ],
+        "native_reopen_pair": {
+          "path": "evidence/surface-attachment-v051/verification/native-reopen.json",
+          "bytes": 5363,
+          "sha256": "8437586a7d4c0bf53094eed76c03014ed45f4bd29d372288d1a8da6098a84c14"
+        },
+        "triangle_count": 3344,
+        "measured_time_seconds": 0.5208333333333334,
+        "minimum_posed_area_to_rest_before": 0.04633684083819389,
+        "minimum_posed_area_to_rest_after": 0.7842683792114258,
+        "maximum_posed_area_to_rest_before": 2.0497894287109375,
+        "maximum_posed_area_to_rest_after": 1.5065585374832153,
+        "only_scalp_compiled_part_changed": true,
+        "actual_consumer_measurements": {
+          "original": {
+            "attachment_position_max_nm": 19.30836266917039,
+            "attachment_normal_component_max_ppm": 0.053278130129896795,
+            "parent_position_max_nm": 35.971840042234156,
+            "parent_normal_component_max_ppm": 0.4021142938626099,
+            "all_attachment_uv_exact": true,
+            "all_parent_sample_checks": true,
+            "visible_material_assignment_count": 19,
+            "material_count": 10,
+            "maximum_any_material_channel_error": 0.001960718631744407,
+            "parent_part_count": 16,
+            "attachment_part_count": 2
+          },
+          "relocated": {
+            "attachment_position_max_nm": 19.30836266917039,
+            "attachment_normal_component_max_ppm": 0.053278130129896795,
+            "parent_position_max_nm": 35.971840042234156,
+            "parent_normal_component_max_ppm": 0.4021142938626099,
+            "all_attachment_uv_exact": true,
+            "all_parent_sample_checks": true,
+            "visible_material_assignment_count": 19,
+            "material_count": 10,
+            "maximum_any_material_channel_error": 0.001960718631744407,
+            "parent_part_count": 16,
+            "attachment_part_count": 2
+          }
+        },
+        "parent_rig_skin_face_timeline_materials_source_exact": true,
+        "visible_upright_hair_strips_resolved": false
+      },
+      "quality_limits": [
+        "Continuous surface-weight transfer improves the measured attachment deformation. Upright dark hair strips remain in the actual native images.",
+        "The bilinear refinement experiment has its own implementation and source identities. Its 36 tests and denser mesh do not establish a visible repair; its code and source are retained as a rejected visual experiment, outside the integrated application.",
+        "The exact rest-pose probe shows the target card bends predate posing. Rigid controls reproduce the same light blockers; a broader nonrigid scalp deformation remains measurable.",
+        "The public surface profile retains at most four exact positive joint influences. A fifth support is rejected without truncation or implicit renormalization.",
+        "Current exact PNG/EXR portability is scoped to the retained CPU pose pair and fixed render settings.",
+        "Attachments cover six times. The parent consumer covers six times including the distinct facial and normal-correction endpoints. Original out-of-clock and missing-union-endpoint invocations remain separate failed scope attempts.",
+        "Full-body anatomy, cropped neck/shoulder geometry, recessed lids, eye optics and perceptual acting remain open.",
+        "The existing 88-frame motion clip retains its progress.11 identity. This milestone does not relabel it as an output of the new attachment profile."
+      ],
+      "decision": "evidence/surface-attachment-v051/qualification-decision.json",
+      "decision_sha256": "7d3e4d7a3d8827bed7db29bfc520f70f92ed138ef8c257258e0985ccedca1377"
     }
   },
   "previous_published_update": {
-    "version": "v0.5.1-progress.12",
-    "commit": "b7a6e0adbc7d2e3c197d3efc45b4f512e292b4d2",
-    "tree": "142e623dbe8f9c9efb692e8f85be7ccbd4f48929",
-    "application_implementation_hash": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741"
+    "version": "v0.5.1-progress.13",
+    "commit": "3a54b3e6df71eec392360c0b1d6d97c9cc5698e6",
+    "tree": "4a36d67fa0b27fbf875d4dc84f5fe3a6dbc4b44a",
+    "application_implementation_hash": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49"
+  },
+  "native_checkpoint_history": {
+    "v0.5.1-progress.13": {
+      "source": "retained-final-static: character_final/source_profile/project",
+      "source_sha256": "5aa2d7c9fb1149867373deb8c26909bf81c769343ae88e43a9596699ec9bbed7",
+      "application_implementation_hash": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8",
+      "images": "evidence/character-refinement-v051/native/index.json",
+      "video": "evidence/character-refinement-v051/video/native-front-speech-review.mp4",
+      "spatial_presentation": "evidence/character-refinement-v051/video/presentation-speech-review.mp4",
+      "raw_evidence": [
+        "evidence/character-refinement-v051/retained-development/transport-manifest.json",
+        "evidence/character-refinement-v051/retained-integration-development/transport-manifest.json",
+        "evidence/character-refinement-v051/retained-final-static/transport-manifest.json",
+        "evidence/character-refinement-v051/retained-final-motion/transport-manifest.json"
+      ],
+      "implementation_of_existing_88_frame_clip": "79e9ad9b382d0f1830998f8603b3d8dbb70b76551ff547aed5e2547021ca9fd8",
+      "latest_execution_excerpt": "evidence/render-execution-v051/video/r2-deformed-three-frames.mp4",
+      "latest_execution_excerpt_implementation": "931e2baa4eaa4675f5521f423e2fc674ba0b3a6c93e710da7b214793bf8a8741",
+      "latest_attachment_source_sha256": "d6942fd9f3b9f2b5b4f51f88e8be001da169c1b68c398a4ec25b64f641b98932",
+      "latest_attachment_comparison": "evidence/surface-attachment-v051/verification/deformation-comparison.json",
+      "latest_attachment_implementation": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49"
+    }
+  },
+  "diagnosis_checkpoint_history": {
+    "v0.5.1-progress.13": {
+      "state": "source_quality_followup",
+      "evidence": "evidence/character-refinement-v051/verification/motion-review.json",
+      "current_limits": [
+        "The retained character is an editable cropped head/upper-shoulder diagnostic source; complete body anatomy and final character quality are open.",
+        "Angular moving hair-card boundaries, recessed lid folds and the cut shoulder/neck geometry remain visible in the inspected frames.",
+        "Eye RGB detail is an owned source atlas on the existing eye; physical cornea, tear film and multilayer skin optics are not qualified.",
+        "Spatial color-only OIDN is a separate native-resolution presentation. It does not add temporal history, upscaling or new geometry.",
+        "Measured native execution is Linux x86_64 LLVM CPU. CUDA registration is compiled but unexecuted, and Windows native build is unexecuted.",
+        "Continuous control curves, decoded frame clock and audio correspondence are measured. Human perceptual acting/lip-sync acceptance is not recorded.",
+        "Bit-identical portable output covers the declared fresh-process pose pair and settings; it is not a claim across devices or arbitrary render settings."
+      ],
+      "source_sha256": "5aa2d7c9fb1149867373deb8c26909bf81c769343ae88e43a9596699ec9bbed7",
+      "original_source_and_prior_normal_correction_preserved": true
+    }
   }
 }

@@ -1,0 +1,60 @@
+{
+  "schema": "imaginery.incremental-retention-helper-qualification.v1",
+  "passed": true,
+  "recorded_at_utc": "2026-11-23T17:59:52.998625+00:00",
+  "producer": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/incremental_retention_v051.py",
+    "bytes": 24716,
+    "sha256": "34e51c7f7a414805d5b9fe632e89c33f090326469a16a82bc176cc8f555b6d0e"
+  },
+  "tests": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/test_incremental_retention_v051.py",
+    "bytes": 8343,
+    "sha256": "1cc9fc2e267072c2157f8802a2f19ab01c46f81c6a3da0170e1f39ed933f44f1"
+  },
+  "junit": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/retention-tests-final.xml",
+    "bytes": 3955,
+    "sha256": "d352820857754bd3ee25d427b114bcbe56ca4a143e9cff163da52c68797e25bf"
+  },
+  "counts": {
+    "tests": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "exact_replay_test": "Both archive manifests/parts retained; all original source files, predecessor source files and delta staging objects removed before restoring. Every selected output byte and declared mode compared.",
+  "tested_failures": [
+    "active-writer gate false",
+    "unresolved declared input",
+    "nested signing-key-like member",
+    "nested file traversal",
+    "nested directory traversal",
+    "replay relative dot path",
+    "replay parent traversal",
+    "duplicate destination",
+    "file ancestor conflict",
+    "declared size mismatch",
+    "unknown resolver origin",
+    "missing object",
+    "wrong object mapping",
+    "different valid predecessor",
+    "corrupt predecessor part",
+    "corrupt delta part",
+    "existing destination",
+    "symlink destination ancestor",
+    "source changed during pack"
+  ],
+  "independent_review": {
+    "reviewer": "/root/audit_smoothing",
+    "findings_repaired": [
+      "relative dot path accepted before destination creation",
+      "historical-only external mode basis now explicit and separated from selected-file original mode",
+      "nested directory names now validated before skipping directory members"
+    ],
+    "final_review": "No further blocker reported for archive identity/count/object verification, exact predecessor binding, destination conflicts or byte/mode verification."
+  },
+  "initial_environment_failure": "Plain python had no pytest installed; repeated through existing Studio runtime Python path. No dependency installation or app change.",
+  "active_outputs_frozen_or_staged": false,
+  "actual_progress14_retention_executed": false
+}

@@ -1,0 +1,612 @@
+{
+  "schema": "imaginery.r2-frame6-causal-findings.v1",
+  "recorded_at_utc": "2026-11-23T18:10:09.866399+00:00",
+  "application_sha256": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+  "source": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/observation-project/project.json",
+    "bytes": 11294408,
+    "sha256": "1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a"
+  },
+  "scope": "Read-only diagnosis of a measured presentation defect using exact retained-input reconstruction replay and a separately rendered same-frame 256-spp finite-sample reference. No frozen application/source edits or replacement presentation published by this analysis.",
+  "evidence": {
+    "motion_quality_frames_000_006_012.json": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_audit/motion_quality_frames_000_006_012.json",
+      "bytes": 21320,
+      "sha256": "457a94c6c334986b61f5fab0b3b1c46bfe5a4d7c6327c2072c0b4b6c550b3f3c"
+    },
+    "motion_quality_rgb_difference_counts.json": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_audit/motion_quality_rgb_difference_counts.json",
+      "bytes": 6696,
+      "sha256": "37aacacecc3af2d85369bb275de913fe47c1303bc02fb177a1b40fcc1f289aa6"
+    },
+    "r2_frame6_replay_analysis.json": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_audit/r2_frame6_replay_analysis.json",
+      "bytes": 147577,
+      "sha256": "4f6120f1908d3245430a4b1681a6e424f8e78c81484855d8735edc7548b8eeca"
+    },
+    "r2_frame6_support_localization.json": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_audit/r2_frame6_support_localization.json",
+      "bytes": 84101,
+      "sha256": "29f1f940d19320bb2c4347153214104b2f84b196bc49e7f774256919cc409e29"
+    },
+    "frame6_reference256_comparison.json": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_audit/frame6_reference256_comparison.json",
+      "bytes": 49590,
+      "sha256": "dd678c3db60db92983f842c3d782292f0140bee9457fb43d53882e87753b5a32"
+    },
+    "frame6_reference256_verified_comparison.json": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_audit/frame6_reference256_verified_comparison.json",
+      "bytes": 51609,
+      "sha256": "52f99e89051b010c02b6d227631017e5432a825e553f7758d9b69beca44bf4d5"
+    }
+  },
+  "reference_summary": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/summary.json",
+    "bytes": 2416,
+    "sha256": "97706f5949ac3f61aa7f58b816f17bec4188f19a2f1aae9b4eac5a9f4817598d"
+  },
+  "reproducible_findings": [
+    "Frames0 through6 reconstructed from retained raw radiance and guides reproduce every original temporal counter exactly. The frame6 post-OIDN Float32 linear array and displayed PNG reproduce exactly.",
+    "Frame6 scalp correspondence is valid for all4144 selected primary-hair pixels. Only4 have coverage below the accepted minimum, and none of16576 candidate taps are rejected by geometric normals. Mean applied history weight is0.8314665; nonzero reactivity occurs at15 pixels.",
+    "Frame6 neck selection contains5400 primary-anatomy pixels. Mean history weight is0.7617117. There are102 pixels below minimum coverage and717 footprint-guarded pixels. The largest positive branch differences occur on valid interior pixels, not only the guarded boundary.",
+    "At scalp pixel249,56, four taps pass, coverage is1, applied history is0.8545796, and reactivity/mismatch are0. Clipped history RGB [0.1607713,0.1801755,0.2135717] changes current raw [0.0750890,0.0799482,0.0914092] to accumulated [0.1483113,0.1656004,0.1958068] before OIDN.",
+    "At neck pixel154,364, four taps pass, coverage is1, applied history is0.8556438, and reactivity/mismatch are0. Clipped history RGB [0.1871492,0.1216761,0.0835742] changes current raw [0.0466079,0.0355060,0.0301655] to accumulated [0.1668612,0.1092369,0.0758643] before OIDN.",
+    "The256-spp raw reference at neck154,364 is [0.0812203,0.0568430,0.0448319]. OIDN-only is [0.0852967,0.0596363,0.0447028], while R2 is [0.1674041,0.1083264,0.0759021]. This measured bright-history retention is excess at this sampled point.",
+    "R2 has higher linear-RGB RMSE than OIDN-only in both previously selected regions. The sampled scalp pixel249,56 improves under R2 against the finite reference. No claim is made that every R2 difference is an artifact."
+  ],
+  "regional_finite_reference_measurements": {
+    "scalp": {
+      "owned_pixels": 4144,
+      "box": [
+        210,
+        32,
+        273,
+        110
+      ],
+      "linear_rgb_rmse_r2": 0.012733029930822223,
+      "linear_rgb_rmse_oidn_only": 0.010322764450389972,
+      "r2_to_oidn_rmse_ratio": 1.2334903108576887,
+      "row_mean_luma_error_rmse_r2": 0.004895347266249481,
+      "row_mean_luma_error_rmse_oidn_only": 0.0018575831251218782
+    },
+    "neck": {
+      "owned_pixels": 5400,
+      "box": [
+        115,
+        328,
+        238,
+        373
+      ],
+      "linear_rgb_rmse_r2": 0.009532794363291006,
+      "linear_rgb_rmse_oidn_only": 0.007008311776678261,
+      "r2_to_oidn_rmse_ratio": 1.3602126542106088,
+      "row_mean_luma_error_rmse_r2": 0.002416695747365942,
+      "row_mean_luma_error_rmse_oidn_only": 0.0010164545840821947
+    }
+  },
+  "sampled_point_comparisons": [
+    {
+      "region": "scalp",
+      "pixel": [
+        249,
+        56
+      ],
+      "history_weight": 0.8545795679092407,
+      "reference256_linear_rgb": [
+        0.13707959651947021,
+        0.15148359537124634,
+        0.17795756459236145
+      ],
+      "raw24_linear_rgb": [
+        0.07508904486894608,
+        0.07994816452264786,
+        0.09140922874212265
+      ],
+      "oidn24_linear_rgb": [
+        0.11218784004449844,
+        0.11887867748737335,
+        0.13796193897724152
+      ],
+      "r2_24_linear_rgb": [
+        0.14824138581752777,
+        0.16568060219287872,
+        0.1959596574306488
+      ],
+      "absolute_linear_luma_error": {
+        "raw24": 0.0705901212722063,
+        "oidn24": 0.031498708866536614,
+        "r2_24": 0.013826446786522863
+      }
+    },
+    {
+      "region": "scalp",
+      "pixel": [
+        240,
+        36
+      ],
+      "history_weight": 0.13441450893878937,
+      "reference256_linear_rgb": [
+        0.14696785807609558,
+        0.1581573486328125,
+        0.18039147555828094
+      ],
+      "raw24_linear_rgb": [
+        0.21413171291351318,
+        0.2348971962928772,
+        0.2717835605144501
+      ],
+      "oidn24_linear_rgb": [
+        0.15354256331920624,
+        0.16387620568275452,
+        0.1896241158246994
+      ],
+      "r2_24_linear_rgb": [
+        0.20717070996761322,
+        0.2271576076745987,
+        0.26245206594467163
+      ],
+      "absolute_linear_luma_error": {
+        "raw24": 0.07576188311874867,
+        "oidn24": 0.006154505524039268,
+        "r2_24": 0.06807288620471955
+      }
+    },
+    {
+      "region": "neck",
+      "pixel": [
+        154,
+        364
+      ],
+      "history_weight": 0.8556438088417053,
+      "reference256_linear_rgb": [
+        0.08122032135725021,
+        0.05684300884604454,
+        0.04483187571167946
+      ],
+      "raw24_linear_rgb": [
+        0.04660793021321297,
+        0.035505957901477814,
+        0.03016551397740841
+      ],
+      "oidn24_linear_rgb": [
+        0.08529669791460037,
+        0.059636276215314865,
+        0.04470277205109596
+      ],
+      "r2_24_linear_rgb": [
+        0.16740408539772034,
+        0.10832639783620834,
+        0.07590212672948837
+      ],
+      "absolute_linear_luma_error": {
+        "raw24": 0.02367776450999081,
+        "oidn24": 0.002855061194300652,
+        "r2_24": 0.0573868601642549
+      }
+    },
+    {
+      "region": "neck",
+      "pixel": [
+        156,
+        366
+      ],
+      "history_weight": 0.8556296825408936,
+      "reference256_linear_rgb": [
+        0.06281749159097672,
+        0.04623108729720116,
+        0.03845446929335594
+      ],
+      "raw24_linear_rgb": [
+        0.07051802426576614,
+        0.05245688185095787,
+        0.04399570822715759
+      ],
+      "oidn24_linear_rgb": [
+        0.07959267497062683,
+        0.05704760178923607,
+        0.044983722269535065
+      ],
+      "r2_24_linear_rgb": [
+        0.15018410980701447,
+        0.09893756359815598,
+        0.07305378466844559
+      ],
+      "absolute_linear_luma_error": {
+        "raw24": 0.0064898989625275134,
+        "oidn24": 0.011773787216097117,
+        "r2_24": 0.05876788545325398
+      }
+    }
+  ],
+  "causal_attribution": {
+    "demonstrated": "The localized excess neck contrast already exists in the temporal radiance before final OIDN: valid primary-surface correspondence admits about86 percent clipped history and the recorded radiometric reactivity does not reject it. Final OIDN preserves much of that excess. The comparison consumes identical evaluated source meshes and the same authored source/dependencies.",
+    "scalp_bound": "The regional banding remains a reconstruction-quality defect relative to the measured same-frame reference. Both valid high-history interior pixels and partially guarded silhouette pixels contribute. Existing counters do not establish a single global normal/identity/reprojection failure.",
+    "not_established": "A unique split between legitimate moving illumination, noisy accumulated radiance, bilinear resampling and the final OIDN response is not proven for every scalp band. Primary-surface correspondence does not itself establish secondary lighting or view-dependent highlight correspondence.",
+    "current_quality_status": "R2 perceptual quality remains open; no quality acceptance or frozen-code repair is claimed."
+  },
+  "historical_vs_current_scope": "All rendered comparisons here use actual new application71c2e05a and the newly authored smoothing source; historical C output is not used as the256-spp reference.",
+  "evaluated_mesh_bytes": [
+    {
+      "source_part": "anatomical-specimen/anatomy",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/869a81681ae6f6497b10/df08213f2c23943126bed429dcd45a9f757fbbd0f459946a75e6cea37298449c.ply",
+        "bytes": 809957,
+        "sha256": "70169f5eae452713e423e17f51eae351c4b8c0327ee710c4cf55f7191c97b55c"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/51d7e70984e5c5f1d72a/df08213f2c23943126bed429dcd45a9f757fbbd0f459946a75e6cea37298449c.ply",
+        "bytes": 809957,
+        "sha256": "70169f5eae452713e423e17f51eae351c4b8c0327ee710c4cf55f7191c97b55c"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/collar",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/c32cae5ac45abf16745b/part-29a4e700cee234e0b263.ply",
+        "bytes": 14254,
+        "sha256": "daf6dce259393b498638e82b150d15e4627bae22824c6ff68140f0c462d2dc4d"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/c0b7d66884ba4956a277/part-29a4e700cee234e0b263.ply",
+        "bytes": 14254,
+        "sha256": "daf6dce259393b498638e82b150d15e4627bae22824c6ff68140f0c462d2dc4d"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/eye-0",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/869a81681ae6f6497b10/13f332632bbd9cc7c3620b3ebc8e0dc2a36e57e6470ce3aab659ab082d258983.ply",
+        "bytes": 57855,
+        "sha256": "758dab1b4a2261e1c2578e5f27f30010fd2fa112fcb4db2c5d1b0ef003b60cbb"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/51d7e70984e5c5f1d72a/13f332632bbd9cc7c3620b3ebc8e0dc2a36e57e6470ce3aab659ab082d258983.ply",
+        "bytes": 57855,
+        "sha256": "758dab1b4a2261e1c2578e5f27f30010fd2fa112fcb4db2c5d1b0ef003b60cbb"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/eye-1",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/869a81681ae6f6497b10/c709fb62e3593616ce869d2dffb4cf5e1cb538346dcbde55b1410b40408b07d9.ply",
+        "bytes": 57855,
+        "sha256": "de8d4f6ecfb782b59616a0d71af16b0014bbef80318794683def237a2f43adaf"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/51d7e70984e5c5f1d72a/c709fb62e3593616ce869d2dffb4cf5e1cb538346dcbde55b1410b40408b07d9.ply",
+        "bytes": 57855,
+        "sha256": "de8d4f6ecfb782b59616a0d71af16b0014bbef80318794683def237a2f43adaf"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/ocular-left-iris",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/869a81681ae6f6497b10/08100ae06b03307e505d816315fef784f3d587cbaec9cc15a8585e32e88a474d.ply",
+        "bytes": 178192,
+        "sha256": "977bb76ab167ad922fc49f74ecede4d1555b11bde461afd656f42b3ec97d9993"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/51d7e70984e5c5f1d72a/08100ae06b03307e505d816315fef784f3d587cbaec9cc15a8585e32e88a474d.ply",
+        "bytes": 178192,
+        "sha256": "977bb76ab167ad922fc49f74ecede4d1555b11bde461afd656f42b3ec97d9993"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/ocular-left-lower-lid",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/869a81681ae6f6497b10/95c90171f34bb559d5cbf38e9eb15a405777587b9873e1a623d8d328fac7b0c9.ply",
+        "bytes": 186040,
+        "sha256": "e8ce948a2201c9e285c02ae0e00052fa1d745413ba8120ac4dfca5e34e5c347f"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/51d7e70984e5c5f1d72a/95c90171f34bb559d5cbf38e9eb15a405777587b9873e1a623d8d328fac7b0c9.ply",
+        "bytes": 186040,
+        "sha256": "e8ce948a2201c9e285c02ae0e00052fa1d745413ba8120ac4dfca5e34e5c347f"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/ocular-left-pupil",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/c32cae5ac45abf16745b/part-95f9bc5a7e04e8dad8ff.ply",
+        "bytes": 57855,
+        "sha256": "f5d93a11e358d12e08b75911fac3e75532ac359f177b8ea73d1dcb352e60dc3d"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/c0b7d66884ba4956a277/part-95f9bc5a7e04e8dad8ff.ply",
+        "bytes": 57855,
+        "sha256": "f5d93a11e358d12e08b75911fac3e75532ac359f177b8ea73d1dcb352e60dc3d"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/ocular-left-upper-lid",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/869a81681ae6f6497b10/58b1dead46f3bfd7ba9b2cae2a6bfbb5ebc786ad827d8a09b37f1a248e137ff9.ply",
+        "bytes": 186040,
+        "sha256": "aebb2617070da15431705360559f983c6651c9e8d68793ce12e5b94a844cc00b"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/51d7e70984e5c5f1d72a/58b1dead46f3bfd7ba9b2cae2a6bfbb5ebc786ad827d8a09b37f1a248e137ff9.ply",
+        "bytes": 186040,
+        "sha256": "aebb2617070da15431705360559f983c6651c9e8d68793ce12e5b94a844cc00b"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/ocular-right-iris",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/869a81681ae6f6497b10/6546148dfa6c6ab3e84591d65bb6f27ce13380be20aa2948eb00eeccb4b575f3.ply",
+        "bytes": 178192,
+        "sha256": "afc2f7ccd54c654e75c2de889319cfd015e969e0fc7fb893a401fb9d3751f2fa"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/51d7e70984e5c5f1d72a/6546148dfa6c6ab3e84591d65bb6f27ce13380be20aa2948eb00eeccb4b575f3.ply",
+        "bytes": 178192,
+        "sha256": "afc2f7ccd54c654e75c2de889319cfd015e969e0fc7fb893a401fb9d3751f2fa"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/ocular-right-lower-lid",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/869a81681ae6f6497b10/3a14b914ca69773fbcf2fe485d3352f36f30dbc2393c17de3039fe6c3ffd81e3.ply",
+        "bytes": 186149,
+        "sha256": "7f67e3a4e467dedabdcebb1695bcf8a0c99472ec0ddf1370a21e73046320ba31"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/51d7e70984e5c5f1d72a/3a14b914ca69773fbcf2fe485d3352f36f30dbc2393c17de3039fe6c3ffd81e3.ply",
+        "bytes": 186149,
+        "sha256": "7f67e3a4e467dedabdcebb1695bcf8a0c99472ec0ddf1370a21e73046320ba31"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/ocular-right-pupil",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/c32cae5ac45abf16745b/part-8bf45b309a74bdf79d1f.ply",
+        "bytes": 57855,
+        "sha256": "3448fb8cc17ad318e0ce3b12af62ae655b4bc830216127026a10895651e62ed1"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/c0b7d66884ba4956a277/part-8bf45b309a74bdf79d1f.ply",
+        "bytes": 57855,
+        "sha256": "3448fb8cc17ad318e0ce3b12af62ae655b4bc830216127026a10895651e62ed1"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/ocular-right-upper-lid",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/869a81681ae6f6497b10/f60a5f9dbf7a3edaa5046548732591d63b6afbe2de855c7c3ce536a509c236d6.ply",
+        "bytes": 185931,
+        "sha256": "1a7ced4eb6781692ceb6197c3c40c3d984df550030649350b920f5bac77e6ba1"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/51d7e70984e5c5f1d72a/f60a5f9dbf7a3edaa5046548732591d63b6afbe2de855c7c3ce536a509c236d6.ply",
+        "bytes": 185931,
+        "sha256": "1a7ced4eb6781692ceb6197c3c40c3d984df550030649350b920f5bac77e6ba1"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/oral-lining",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/c32cae5ac45abf16745b/part-acbfd7da7079610076ac.ply",
+        "bytes": 385729,
+        "sha256": "7b3018a13f21174963b117fcd83774edfbe2f08f443e899657f24a9de0385519"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/c0b7d66884ba4956a277/part-acbfd7da7079610076ac.ply",
+        "bytes": 385729,
+        "sha256": "7b3018a13f21174963b117fcd83774edfbe2f08f443e899657f24a9de0385519"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/oral-lower-teeth",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/c32cae5ac45abf16745b/part-6d9a840c11d8c5d351c7.ply",
+        "bytes": 195632,
+        "sha256": "08813f08c8ca7e54a0267f1a3f26d0d0f515735d4e6f866b34b526d13277bd63"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/c0b7d66884ba4956a277/part-6d9a840c11d8c5d351c7.ply",
+        "bytes": 195632,
+        "sha256": "08813f08c8ca7e54a0267f1a3f26d0d0f515735d4e6f866b34b526d13277bd63"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/oral-tongue",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/c32cae5ac45abf16745b/part-71fb3bed5f21a0f48fb8.ply",
+        "bytes": 49135,
+        "sha256": "cde91901b9fd92fe616c2acf1ef65e2cbc885365b278341d435172d095c3060f"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/c0b7d66884ba4956a277/part-71fb3bed5f21a0f48fb8.ply",
+        "bytes": 49135,
+        "sha256": "cde91901b9fd92fe616c2acf1ef65e2cbc885365b278341d435172d095c3060f"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/oral-upper-teeth",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/c32cae5ac45abf16745b/part-eae64b38963a29600166.ply",
+        "bytes": 195632,
+        "sha256": "7b9d02ae20d2e00f782676781710b24188b84a37a46a8db2e407c7e24ec06c54"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/c0b7d66884ba4956a277/part-eae64b38963a29600166.ply",
+        "bytes": 195632,
+        "sha256": "7b9d02ae20d2e00f782676781710b24188b84a37a46a8db2e407c7e24ec06c54"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "anatomical-specimen/whole",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/c32cae5ac45abf16745b/mesh.ply",
+        "bytes": 2977750,
+        "sha256": "965c154d6ac168bb110a68ae5e1c39dd4cd3168d65cefd21109b5143147acf7f"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/c0b7d66884ba4956a277/mesh.ply",
+        "bytes": 2977750,
+        "sha256": "965c154d6ac168bb110a68ae5e1c39dd4cd3168d65cefd21109b5143147acf7f"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "face-actor-eyebrows/face-actor-eyebrows/cards",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/85f416da13814614139a/part-755fce5a88e8cc1fec1f.ply",
+        "bytes": 21230,
+        "sha256": "07207542e01d5b19c8fc0d6a777b28a346a5c27ce3efc76968ee1a6f6b53c07d"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/f71db421ef75634ff50b/part-755fce5a88e8cc1fec1f.ply",
+        "bytes": 21230,
+        "sha256": "07207542e01d5b19c8fc0d6a777b28a346a5c27ce3efc76968ee1a6f6b53c07d"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "face-actor-eyebrows/whole",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/85f416da13814614139a/mesh.ply",
+        "bytes": 21230,
+        "sha256": "07207542e01d5b19c8fc0d6a777b28a346a5c27ce3efc76968ee1a6f6b53c07d"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/f71db421ef75634ff50b/mesh.ply",
+        "bytes": 21230,
+        "sha256": "07207542e01d5b19c8fc0d6a777b28a346a5c27ce3efc76968ee1a6f6b53c07d"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "face-actor-scalp-hair/face-actor-scalp-hair/cards",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/0bccac5d98bcdb57cd66/part-dab7d57b60f954199f96.ply",
+        "bytes": 5832243,
+        "sha256": "d9fc2e37ea692faf2ccbee2b3614d1808884304339c0c7b983bb1f4179135963"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/2d9e083df99be786672a/part-dab7d57b60f954199f96.ply",
+        "bytes": 5832243,
+        "sha256": "d9fc2e37ea692faf2ccbee2b3614d1808884304339c0c7b983bb1f4179135963"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "face-actor-scalp-hair/whole",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/0bccac5d98bcdb57cd66/mesh.ply",
+        "bytes": 5832243,
+        "sha256": "d9fc2e37ea692faf2ccbee2b3614d1808884304339c0c7b983bb1f4179135963"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/2d9e083df99be786672a/mesh.ply",
+        "bytes": 5832243,
+        "sha256": "d9fc2e37ea692faf2ccbee2b3614d1808884304339c0c7b983bb1f4179135963"
+      },
+      "equal_bytes": true
+    },
+    {
+      "source_part": "support/whole",
+      "motion": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/retained-compiled/files/17e2f2e8273081a11a75/floor.ply",
+        "bytes": 452,
+        "sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b"
+      },
+      "reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/observation-project/renders/render_1eafc98becac/compiled-input/files/3ff111e6c77d9774574c/floor.ply",
+        "bytes": 452,
+        "sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b"
+      },
+      "equal_bytes": true
+    }
+  ],
+  "derived_identity_context": {
+    "raw_actor_geometry_result_objects_equal": false,
+    "different_local_derived_ids": [
+      {
+        "consumer": "motion",
+        "actor_id": "attachment:face-actor-scalp-hair",
+        "identity": "1894f43dfd4d63e6a799cf1d2440431c9ed2898c8ce89083647fc468ccb7d442",
+        "performance_id": "6b2f82f757055107a3548de1"
+      },
+      {
+        "consumer": "motion",
+        "actor_id": "attachment:face-actor-eyebrows",
+        "identity": "b979430296086efc38fcde5a8f20a082ee3d89bf8efdff08188ab2112809c042",
+        "performance_id": "fc7e0bdcaa3de1737a0377e1"
+      },
+      {
+        "consumer": "reference",
+        "actor_id": "attachment:face-actor-scalp-hair",
+        "identity": "7cd982c0552f4ed30a997dfd019fc9e0e46f30deacd154282888cc45de7bb7c8",
+        "performance_id": "19e8a8fd476915295b8df68a"
+      },
+      {
+        "consumer": "reference",
+        "actor_id": "attachment:face-actor-eyebrows",
+        "identity": "8ee1d6a3b9dd4c86860f1058a7093963e40a29a0d9bfe565b3ed73ca9757f3d2",
+        "performance_id": "223a9d4a34d5bd9368ec5831"
+      }
+    ],
+    "identity_producer": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/appearance_hair.py",
+      "bytes": 39455,
+      "sha256": "f9c0e917d45b606fa8421e28655cf4a4cdeb805df147ad30785a4e5603a196a6"
+    },
+    "comparison_scope": "Only the two attachment-derived actor identity fields and their facial performance IDs are separated from exact comparison. All remaining evaluated actor fields, attachment results, original authored input/dependency records and every evaluated entity mesh hash must match.",
+    "first_comparison_retained": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_audit/frame6_reference256_comparison.json",
+      "bytes": 49590,
+      "sha256": "dd678c3db60db92983f842c3d782292f0140bee9457fb43d53882e87753b5a32"
+    }
+  },
+  "source_preservation": {
+    "unique_original_input_files_checked": 136,
+    "failed_paths": [],
+    "motion_invocation": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/invocation.json",
+      "bytes": 37080,
+      "sha256": "ea3d5422e420d17cce815550bd1a42d4bc245637e27318d2e967d2570461057e"
+    },
+    "reference_invocation": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_frame06_reference256/invocation.json",
+      "bytes": 37080,
+      "sha256": "ea3d5422e420d17cce815550bd1a42d4bc245637e27318d2e967d2570461057e"
+    }
+  },
+  "limitations": [
+    "The reference retains Monte Carlo noise; one finite-sample realization cannot establish ground-truth transport or universal reconstruction error.",
+    "ROI masks come from the identical frame6 primary-object guides. The same rectangles and owned-object selections were retained before this reference existed.",
+    "The current 24-spp and 256-spp native renders use the same seed; their sample errors may be correlated.",
+    "Statistical errors describe these fixed images. No universal quality threshold or visual acceptance is inferred."
+  ],
+  "checks": {
+    "exact_frame0_through6_counter_and_image_replay": true,
+    "finite_reference_comparison_contract_passed": true,
+    "exact_evaluated_mesh_inventory_matches": true,
+    "all_evaluated_mesh_bytes_match": true,
+    "same_original_authored_source_and_dependencies": true,
+    "all_original_invocation_inputs_unchanged": true,
+    "full_application_hash_still_frozen": true
+  },
+  "evidence_consistency_passed": true,
+  "r2_visual_quality_accepted": false,
+  "application_modified": false,
+  "native_render_performed_by_analysis": false,
+  "final45frame_guide_audit_pending": true
+}

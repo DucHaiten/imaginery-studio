@@ -1,0 +1,15 @@
+{
+  "schema": "imaginery.retention-delivery-audit-failure.v1",
+  "passed": false,
+  "attempt": "a",
+  "consumer": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/audit_retention_delivery_attempt_a.py",
+    "bytes": 11022,
+    "sha256": "1ce74bcdc84c1ed46b6eb560d91f9484f5d0eee7cf3be3c85298a1596145e101"
+  },
+  "error": "ValueError: Actual proof bytes",
+  "location": "Comparison of independent three-field file record to producer four-field proof_file record at first batch.",
+  "diagnosis": "Producer proof record includes mode. Actual first proof path, byte size, SHA256 and mode all match. The failed comparison was a consumer schema mismatch, not artifact corruption.",
+  "actual_artifacts_modified": false,
+  "resolution": "Compare path/bytes/SHA256 explicitly and separately verify stat file mode."
+}

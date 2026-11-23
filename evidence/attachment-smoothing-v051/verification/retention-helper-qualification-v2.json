@@ -1,0 +1,69 @@
+{
+  "schema": "imaginery.incremental-retention-helper-qualification.v2",
+  "passed": true,
+  "recorded_at_utc": "2026-11-23T18:13:32.923842+00:00",
+  "producer": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/incremental_retention_v051.py",
+    "bytes": 33140,
+    "sha256": "6a44007056efd2b74c1fd42ebfb758131fae18118ce04495225207e7628cb860"
+  },
+  "previous_producer": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/incremental_retention_v051_v1.py",
+    "bytes": 24716,
+    "sha256": "34e51c7f7a414805d5b9fe632e89c33f090326469a16a82bc176cc8f555b6d0e"
+  },
+  "previous_qualification": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/retention-helper-qualification.json",
+    "bytes": 2553,
+    "sha256": "3d58b5b6431cfd9f5586a4c6dd1f829c955a5da17c9f159f3d509d49411f899f"
+  },
+  "tests": [
+    {
+      "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/test_incremental_retention_v051.py",
+      "bytes": 8343,
+      "sha256": "1cc9fc2e267072c2157f8802a2f19ab01c46f81c6a3da0170e1f39ed933f44f1"
+    },
+    {
+      "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/test_incremental_retention_batched_v051.py",
+      "bytes": 6668,
+      "sha256": "47a8ee568ae11c7a881a899a9483ba3dbbfafcc60edfac75d600c4dd333e19fb"
+    }
+  ],
+  "junit": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/retention-tests-v2.xml",
+    "bytes": 6423,
+    "sha256": "09836a31f62090a7260f2869e3d6e15eb0c637c996411920b9cc13b106719d70"
+  },
+  "counts": {
+    "tests": 35,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "changes": "Add explicit bounded materialization proof while preserving default full-tree replay. Every retained path is actually written and independently read/size/hash/mode verified; only its own exact verified temporary files and expected directories are removed.",
+  "bounded_scope": {
+    "simultaneous_full_tree": false,
+    "every_file_materialized_and_verified": true,
+    "global_path_and_ancestor_preflight_before_output": true,
+    "historical_source_files_read": false,
+    "default_batch_unique_byte_limit": 256000000,
+    "full_replay_remains_available": true
+  },
+  "tests_added": [
+    "Complete bounded replay after all original source/staging object payloads removed",
+    "Same-hash same-mode aliases share inode inside one batch; differing modes remain independent",
+    "Every restored path observed before cleanup and exact source bytes/modes checked",
+    "Global traversal,dot,duplicate and ancestor conflicts rejected before first output",
+    "Corrupted predecessor and delta rejected before output",
+    "Invalid or too-small batch budget rejected before output",
+    "Existing or symlink destinations preserved",
+    "Byte-verification failure retains unverified batch",
+    "Unexpected concurrent file never removed by cleanup"
+  ],
+  "independent_review": {
+    "reviewer": "/root/audit_smoothing",
+    "conclusion": "No concrete blocker; full global preflight, exact hash+mode grouping, independent read per path, exact-file cleanup and archive-only resolution checked. Bounded qualification must not claim a simultaneously materialized tree."
+  },
+  "active_outputs_frozen_or_staged": false,
+  "actual_progress14_retention_executed": false
+}

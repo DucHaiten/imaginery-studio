@@ -1,0 +1,149 @@
+{
+  "operation": "actor.smooth_surface",
+  "arguments": {
+    "attachment_id": "face-actor-scalp-hair",
+    "levels": 2,
+    "profile": "retained_makehuman_quads",
+    "expected_binding_identity": "f3424aec8ea6766d7bbcc9eef955892a43a08bb646e482dd87fdfaa54e18f96a",
+    "expected_revision": 64
+  },
+  "result": {
+    "attachment_id": "face-actor-scalp-hair",
+    "entity_id": "face-actor-scalp-hair",
+    "parent_actor_id": "face-actor",
+    "binding": {
+      "path": "geometry/actor_attachments/8a33cfbf27febeb9bd449f3539de6dc01b519530a342fdf5e77bd29d55ad3aea/binding.json",
+      "sha256": "160e0206dfa5f9db6877a5dfdaef43e89a1ad2fb919ea1734714b4118633ad82",
+      "content_identity": {
+        "schema": "imaginery.portable-json-reference.v1",
+        "sha256": "3d063107782464ce31b72a79c169e1b804756f3e3b3dadb6001e992747e21308"
+      }
+    },
+    "identity": "f4ea6b6538e1e99a6be6436d070deaad4ca0fdea90cb4b2d201ffcbdbacb0714",
+    "profile": "surface_weight_lbs",
+    "vertices": 28962,
+    "rest_offset_distance_m": {
+      "minimum": 4.676026690571405e-07,
+      "median": 0.006907257369610939,
+      "maximum": 0.022045064314911513
+    },
+    "ownership_policy": {
+      "excluded_joint_ids": [
+        "face-actor/ocular/left/carrier",
+        "face-actor/ocular/left/pitch",
+        "face-actor/ocular/left/yaw",
+        "face-actor/ocular/right/carrier",
+        "face-actor/ocular/right/pitch",
+        "face-actor/ocular/right/yaw",
+        "face-actor/oral/jaw"
+      ],
+      "candidate_scope": "parent-part triangles whose three vertices satisfy the excluded-joint policy",
+      "selection": "closest fully eligible parent triangle; exact convex barycentric coordinates; lowest-face tie break",
+      "excluded_support_must_remain_zero": true,
+      "skin_support": "at most four distinct positive joint influences after convex aggregation; reject rather than truncate"
+    },
+    "parent_source_unchanged": true,
+    "visual_quality_accepted": false,
+    "smoothing": {
+      "path": "geometry/actor_attachments/0d75135991b5ef49695421bb10d8b001b866da276acdab0257ec1b9406d26bb0/quad-smoothing-source.json",
+      "sha256": "bad21124392954e43a0123657409b7f5341dbc0d65aab12301c9fa530eec9854",
+      "content_identity": {
+        "schema": "imaginery.portable-json-reference.v1",
+        "sha256": "f8dd974930c205954eb8081d6d80b44514bb4710cf0ca4b72247518b8e4bdc7a"
+      }
+    },
+    "report": {
+      "subdivision": "Existing Studio Catmull-Clark, cubic boundary rule",
+      "levels": 2,
+      "control_vertices": 1755,
+      "source_uv_split_vertices": 2061,
+      "source_quads": 1672,
+      "smooth_welded_vertices": 27081,
+      "render_uv_split_vertices": 28962,
+      "result_triangles": 53504,
+      "operator_vs_surface_max_component_error_m": 0.0,
+      "operator_vs_surface_error_bound_m": 2.5678930349833963e-15,
+      "source_uv_duplicate_positions_exact": true,
+      "control_id_rule": "Input welded cage indices retain their semantic row IDs; their output positions move according to the Catmull-Clark stencil. The complete original cage and CSR mapping are retained.",
+      "control_corner_displacement_m": {
+        "median": 0.000520632295316523,
+        "maximum": 0.005680204162918309
+      },
+      "normals": "Area-weighted geometric normals recomputed on Float32 smoothed welded OBJ topology, then duplicated across UV seams.",
+      "uv_rule": "Piecewise-linear face-varying interpolation from the original two UV triangles of each quad, preserving their original diagonal in parameter space. Geometry is independently Catmull-Clark. Distinct source UV stencils preserve seams even at numerically equal coordinates.",
+      "uv_original_opposite_sign_triangle_pairs_retained": 2,
+      "parameter_cell_diagonals_changed_to_preserve_original_uv_triangle": 0,
+      "uv_source_triangle_signed_area_max_error": 1.031905227932839e-09,
+      "uv_source_triangle_signed_area_tolerance": "Exact source coverage plus the sum of analytically propagated Float32 vertex-quantization determinant bounds and64 Float64 eps arithmetic allowance",
+      "uv_zero_area_triangles": 0,
+      "uv_new_reversed_triangles": 0,
+      "source_uv_bounds": [
+        [
+          0.06469999998807907,
+          0.03099999949336052
+        ],
+        [
+          0.9246000051498413,
+          0.9878000020980835
+        ]
+      ],
+      "result_uv_bounds": [
+        [
+          0.06469999998807907,
+          0.03099999949336052
+        ],
+        [
+          0.9246000051498413,
+          0.9878000020980835
+        ]
+      ],
+      "mesh_validation": {
+        "status": "pass",
+        "vertices": 28962,
+        "triangles": 53504,
+        "degeneracy_policy": "reject",
+        "degenerate_triangles": 0,
+        "bounds": [
+          [
+            -0.09499077498912811,
+            -0.028311798349022865,
+            -0.06170516833662987
+          ],
+          [
+            0.08861656486988068,
+            0.18026721477508545,
+            0.1410636454820633
+          ]
+        ],
+        "authored_normals": true,
+        "authored_uv": true
+      },
+      "metadata_scope": "Explicit authored smoothing of the supplied current quad cage; no inferred asset metadata flag.",
+      "visual_quality_accepted": false,
+      "current_effective_rest_carry_max_m": 3.3993498887762956e-17
+    },
+    "source_profile": "retained_makehuman_quads",
+    "owned_writes": [
+      "entities.face-actor-scalp-hair.geometry",
+      "actor_attachments.face-actor-scalp-hair"
+    ],
+    "revision": 65,
+    "effects": {
+      "changed_domains": [
+        "geometry"
+      ],
+      "invalidated_domains": [
+        "collider",
+        "export",
+        "geometry",
+        "lod",
+        "observation",
+        "render",
+        "skin_binding",
+        "uv"
+      ],
+      "basis": "actual source-field comparison; disk dependency bytes are checked at compute/publication"
+    }
+  },
+  "elapsed_seconds": 57.12712840500171
+}

@@ -1,6 +1,28 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.13](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.14](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Làm mượt bề mặt tóc trên nguồn chỉnh sửa được
+
+Lệnh actor.smooth_surface đưa phép Catmull-Clark vào đường thao tác thông thường của Studio. Lệnh nhận lưới điều khiển tứ giác có nguồn gốc rõ, làm mượt bộ phận được chọn và gắn lại vào cùng actor trong một revision có thể hoàn tác. Hình học cũ, liên kết cũ cùng ánh xạ đỉnh và UV được giữ trong dự án để kiểm tra và mở lại.
+
+Trên nguồn nhân vật hiện tại, lệnh chạy hai mức cho phần tóc đầu. Ảnh native trước và sau ở cùng tư thế cho thấy hai vệt tối hẹp dựng đứng phía phải ảnh đã biến mất, mép tóc phía trán và đường bao bớt gãy góc. Nguồn chỉ đổi hình học tóc, binding và revision từ 64 lên 65; rig, skin, mắt, miệng, timeline, vật liệu và nét đỏ trên má được giữ theo phép đối chiếu nguồn.
+
+![Tóc sau thao tác làm mượt, ảnh native 64 spp ở tư thế 25/48 giây](evidence/attachment-smoothing-v051/native/after-front-critical.png)
+
+[Ảnh trước cùng tư thế](evidence/attachment-smoothing-v051/native/before-front-critical.png) · [Góc nghiêng sau sửa](evidence/attachment-smoothing-v051/native/after-oblique-critical.png) · [API và phạm vi](docs/api/attachment_smoothing_v051.md) · [Bằng chứng](evidence/attachment-smoothing-v051/README.md) · [Chỉ mục](docs/development/attachment_smoothing_work_index.json)
+
+78 ca kiểm triển khai và 22 phép kiểm nguồn độc lập đã đạt. Bộ đọc GLB kiểm sáu thời điểm cho attachment và sáu thời điểm cho phần cha, gồm hai mốc cuối khác nhau. Sai khác vị trí lớn nhất là 19,66 nm ở attachment và 35,97 nm ở phần cha; UV attachment khớp chính xác. Dự án xuất bằng project.bundle rồi mở lại từ ZIP trong tiến trình mới, giữ đủ 137 tệp và cho 133 phép so sánh mesh native trùng byte tại bảy thời điểm. Một cặp render raw 480 × 600, 64 spp sau mở lại có cả PNG lẫn EXR trùng từng byte.
+
+Chuỗi mới có 45 khung native ở 24 fps, dài 1,875 giây, 360 × 450 và 24 spp. R2 dùng lịch sử của 18 bộ phận biến dạng; cả render hình và thu dữ liệu chuyển động thực dùng hai luồng đã yêu cầu. Bộ đọc độc lập kiểm đủ đồng hồ hình và âm thanh. Bản chỉ OIDN được ghép từ các khung đối chứng đã có, giữ riêng clip R2 và toàn bộ raw. Đã xem đủ 45 khung của mỗi bản; chất lượng cảm nhận R2 và nhân vật chưa được nghiệm thu.
+
+[Video chỉ OIDN có tiếng](evidence/attachment-smoothing-v051/video/oidn-only-motion-speech.mp4?raw=true) · [Video R2 đối chiếu](evidence/attachment-smoothing-v051/video/r2-native-motion-speech.mp4?raw=true)
+
+Phạm vi API hiện tại là một lần làm mượt trên một bộ phận có lưới tứ giác hợp lệ. Bộ phận có thêm dữ liệu sở hữu riêng, gồm dấu vết của lần làm mượt trước, sơn hoặc lớp tọa độ vật liệu riêng, bị từ chối ở bước kiểm đầu vào. Cơ chế chuyển những dữ liệu đó sang topology mới chưa được nghiệm thu.
+
+Cổ/vai bị cắt, mí lõm ở tư thế khép, quang học mắt và diễn xuất vẫn còn mở. Chất lượng cảm nhận của R2 chưa được nghiệm thu; kết quả thực thi và đối chiếu tệp được ghi riêng với đánh giá hình ảnh. Thử nghiệm C trước đây và clip 88 khung của progress.11 giữ nguyên danh tính nguồn, ứng dụng và trạng thái của từng mốc. Sáu kết quả nhân vật, game thị trấn cùng hai chế độ phim giữ nguyên mục tiêu.
+
+Phiên bản repo: [v0.5.1-progress.13](https://github.com/DucHaiten/imaginery-studio/blob/3a54b3e6df71eec392360c0b1d6d97c9cc5698e6/REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Truyền biến dạng liên tục cho bề mặt gắn trên actor
 

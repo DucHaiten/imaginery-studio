@@ -1,0 +1,99 @@
+{
+  "schema": "imaginery.smoothing-still-visual-review.v1",
+  "observer": "root",
+  "method": "Direct inspection of original native PNG files in view_image; no generated or retouched images",
+  "scope": "Two matched before/after views at25/48s plus neutral and return of final source",
+  "inspected": [
+    {
+      "phase": "native_before",
+      "observation": "front-critical",
+      "original": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_before/front-critical/frame.png",
+        "sha256": "ecac02df6886a40520595fcfd6ebba02c44a5953756a9f4c4f9a88a9a1be878e",
+        "bytes": 389051
+      },
+      "published_path": "evidence/attachment-smoothing-v051/native/before-front-critical.png",
+      "inspected_by": "root"
+    },
+    {
+      "phase": "native_before",
+      "observation": "oblique-critical",
+      "original": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_before/oblique-critical/frame.png",
+        "sha256": "57f8fedb83c8b612e31cfdf111593ca02845e8e7deab267898fc17fddc73b89e",
+        "bytes": 423550
+      },
+      "published_path": "evidence/attachment-smoothing-v051/native/before-oblique-critical.png",
+      "inspected_by": "root"
+    },
+    {
+      "phase": "native_after",
+      "observation": "front-critical",
+      "original": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_after/front-critical/frame.png",
+        "sha256": "85bb1948c9ae483887436e499d8878349f16beedd2d36cd0b55af96059ed2011",
+        "bytes": 387156
+      },
+      "published_path": "evidence/attachment-smoothing-v051/native/after-front-critical.png",
+      "inspected_by": "root"
+    },
+    {
+      "phase": "native_after",
+      "observation": "oblique-critical",
+      "original": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_after/oblique-critical/frame.png",
+        "sha256": "c9fbff68c4448c89333a88f346e65b707a6f0b19aee741892fe981e9670901a4",
+        "bytes": 421648
+      },
+      "published_path": "evidence/attachment-smoothing-v051/native/after-oblique-critical.png",
+      "inspected_by": "root"
+    },
+    {
+      "phase": "native_after",
+      "observation": "front-neutral",
+      "original": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_after/front-neutral/frame.png",
+        "sha256": "7680bf86a5c8a0c2b94686fe7863df87f10a662741190f70dbae9936e4c87427",
+        "bytes": 380207
+      },
+      "published_path": "evidence/attachment-smoothing-v051/native/after-front-neutral.png",
+      "inspected_by": "root"
+    },
+    {
+      "phase": "native_after",
+      "observation": "front-return",
+      "original": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_after/front-return/frame.png",
+        "sha256": "7680bf86a5c8a0c2b94686fe7863df87f10a662741190f70dbae9936e4c87427",
+        "bytes": 380207
+      },
+      "published_path": "evidence/attachment-smoothing-v051/native/after-front-return.png",
+      "inspected_by": "root"
+    }
+  ],
+  "findings": [
+    {
+      "view": "matched front-critical",
+      "observation": "Two upright narrow dark hair strips on image right in the prior source are absent in the smoothed source. The outer edge and front hairline have fewer angular steps."
+    },
+    {
+      "view": "matched oblique-critical",
+      "observation": "The front and outer hair edge are smoother; broad angular shading patches on the unsmoothed cap are reduced."
+    },
+    {
+      "view": "front-neutral and front-return",
+      "observation": "Both images show the revised scalp surface with open eyes, the original red cheek mark and the existing cropped lower shoulder/neck surface."
+    }
+  ],
+  "preserved_scope": "Exact field preservation is measured separately in the public-source and independent-source receipts; visual inspection alone does not prove it.",
+  "visible_remaining": [
+    "Cropped lower neck/shoulder shape and separate blue collar",
+    "Recessed closed eyelids in critical pose",
+    "Eye optics and finished anatomy remain unqualified"
+  ],
+  "targeted_front_hair_strip_repair_observed": true,
+  "all_hair_states_accepted": false,
+  "character_quality_accepted": false,
+  "acting_quality_accepted": false,
+  "product_accepted": false
+}

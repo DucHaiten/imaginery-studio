@@ -1,0 +1,52 @@
+{
+  "schema": "imaginery.independent-smoothing-source-audit.v2",
+  "passed": true,
+  "checks": {
+    "only_child_geometry_binding_revision_changed": true,
+    "complete_source_welding_indices": true,
+    "current_effective_rest_preserved": true,
+    "welded_cage_preserves_every_uv_copy": true,
+    "retained_cage_exact": true,
+    "source_quads_reconstruct_exact_input_faces": true,
+    "source_quad_welding_agrees": true,
+    "independent_subdivision_matches_retained_operator": true,
+    "independent_refined_polygons_exact": true,
+    "render_positions_follow_independent_smoothing": true,
+    "actual_triangle_topology_matches_independent_subdivision": true,
+    "source_triangle_ancestry_exact": true,
+    "every_uv_corner_has_exact_source_stencil": true,
+    "distinct_authored_seams_keep_distinct_output_vertices": true,
+    "all_triangles_and_normals_nondegenerate": true,
+    "normals_follow_independent_welded_geometry": true,
+    "uv_reconstructs_source_corner_mapping": true,
+    "uv_weights_are_convex": true,
+    "each_refined_uv_triangle_keeps_original_orientation": true,
+    "uv_bounds_preserved": true,
+    "material_assignment_preserved": true,
+    "no_inconsistent_shared_edge_directions": true
+  },
+  "source": {
+    "path": "/workspace/scratch/47c37268c3bc/hair_catmull_work/attempt_c/project/project.json",
+    "sha256": "86a1c40fe821d2e40e33c0ca64b29e98141e40653981fd994dede8e1ca91457c"
+  },
+  "consumer_sha256": "38ec300ae4ac5f3125199c58879e2cd54211fb81cb085dbfd49d1897cdc7881d",
+  "method": "Independent binary PLY reader and direct per-face/edge/vertex subdivision; no Imaginery imports",
+  "measurements": {
+    "source_vertices": 2061,
+    "control_vertices": 1755,
+    "output_vertices": 28962,
+    "output_triangles": 53504,
+    "maximum_operator_component_error": 8.881784197001252e-16,
+    "maximum_normal_component_error": 2.9802318501914726e-08,
+    "maximum_uv_signed_area_error": 1.031905227932839e-09,
+    "orientation_error_counts": [
+      0,
+      0
+    ]
+  },
+  "limits": [
+    "Source artifact and retained mapping audit only.",
+    "Animation, native/GLB correspondence and relocated reopening require separate actual consumers.",
+    "Retained sparse operator checked on actual geometry and six deterministic probe channels, not every possible vector."
+  ]
+}

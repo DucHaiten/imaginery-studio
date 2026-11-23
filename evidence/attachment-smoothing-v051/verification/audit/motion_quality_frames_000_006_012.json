@@ -1,0 +1,466 @@
+{
+  "schema": "imaginery.surface-smoothing-motion-quality-diagnosis.v1",
+  "recorded_at_utc": "2026-11-23T17:57:10.110769+00:00",
+  "scope": "Read-only inspection of completed actual frames 0,6,12 and existing current 64-spp native still; no rendering, editing, source mutation or final sequence acceptance.",
+  "observer": "/root/implement_smoothing",
+  "application_sha256": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+  "source": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/observation-project/project.json",
+    "bytes": 11294408,
+    "sha256": "1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a"
+  },
+  "invocation": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/invocation.json",
+    "bytes": 37080,
+    "sha256": "ea3d5422e420d17cce815550bd1a42d4bc245637e27318d2e967d2570461057e"
+  },
+  "code_evidence": {
+    "video.py": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/video.py",
+      "bytes": 38918,
+      "sha256": "929953653d1f9831452344129641d6abb971919c62f446f643f60229450c551f"
+    },
+    "renderer.py": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/renderer.py",
+      "bytes": 91474,
+      "sha256": "a563d33823cd89892c8b30d98d46d9e3f3042d3a32202b0aea51405e8879befc"
+    },
+    "reconstruction.py": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/reconstruction.py",
+      "bytes": 38964,
+      "sha256": "21d3ddb3179665c115c4fe30c516a14b40fd748150bd70bd5284016b6920744b"
+    }
+  },
+  "comparison_contract": "video.render_frame uses one raw native radiance image and the same albedo/normal AOVs. R2 frame.png is temporal.process(raw,guides) followed by OIDN and display_transform. oidn.png is OIDN(raw,same AOVs) followed by the same display_transform. reconstructed.exr is saved after the R2 branch final OIDN. The pre-OIDN temporal radiance is not retained separately here.",
+  "pixel_roi_convention": "Integer image coordinates [x0,y0,x1,y1], left/top inclusive and right/bottom exclusive, top-left origin; 360 by 450 source images. Regions chosen to localize the observed issue, not as quality acceptance thresholds.",
+  "pixel_regions": {
+    "forehead": [
+      90,
+      130,
+      255,
+      164
+    ],
+    "neck": [
+      115,
+      328,
+      238,
+      373
+    ],
+    "image_right_scalp_highlight": [
+      210,
+      32,
+      273,
+      110
+    ]
+  },
+  "measurement_method": "For each selected region, subtract same-frame 8-bit RGB OIDN-only pixels from R2-plus-OIDN pixels, then report mean, percentile 95 and maximum of absolute channel differences. These quantify branch differences, not physical radiance error or perceptual quality.",
+  "observations": [
+    {
+      "feature": "Faint polygonal forehead lines",
+      "finding": "Visible in both R2-plus-OIDN and OIDN-only frames 0,6,12. Frame0 has no history and the two complete PNG pixel arrays are identical. Raw 24-spp frames are noisy; the existing 64-spp raw still does not isolate the faint contour sufficiently for a specific source-normal, albedo or denoiser diagnosis.",
+      "supported_attribution": "Not exclusively introduced by R2 temporal history; present in the common current source/raw-AOV/OIDN rendering path.",
+      "unresolved": "No claim that the line is specifically source geometry, normal correction, texture, illumination or OIDN response without a separating measurement."
+    },
+    {
+      "feature": "Broad neck triangular light/shadow planes",
+      "finding": "Present in raw motion images and the existing current 64-spp native front-neutral still. The large diagonal neck plane is also visible in both presentation controls.",
+      "supported_attribution": "Underlying native source/lighting appearance exists before R2/OIDN. Exact geometric-normal-versus-lighting cause is not isolated by these images."
+    },
+    {
+      "feature": "Additional small dark neck patches in frames6/12",
+      "finding": "R2-plus-OIDN shows darker patch structure than the same-frame OIDN-only output, which has a smoother appearance in the same neck region.",
+      "supported_attribution": "The additional branch difference belongs to temporal accumulation and its final spatial resolve; it is not explained by a source change between the controls.",
+      "unresolved": "No pre-OIDN R2 radiance image or spatially attributed acceptance/rejection mask was consumed, so a unique R2 submechanism is not established."
+    },
+    {
+      "feature": "Horizontal image-right scalp highlight bands",
+      "finding": "Clearly visible in R2 frame6, with related edge structure in frame12; absent as coherent horizontal bands from their same-frame OIDN-only controls. Raw noise limits direct low-contrast band detection. Frame0 R2 and OIDN controls are identical.",
+      "supported_attribution": "A presentation-branch artifact involving temporal accumulation and final OIDN resolve, supported by a shared raw input/AOV/display-transform comparison.",
+      "unresolved": "Global geometric, footprint and beauty/guide mismatch counters do not assign this local banding to one guard or normal field."
+    }
+  ],
+  "native_raw_reference": {
+    "png": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_after/front-neutral/frame.png",
+      "bytes": 380207,
+      "sha256": "7680bf86a5c8a0c2b94686fe7863df87f10a662741190f70dbae9936e4c87427"
+    },
+    "job": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_after/front-neutral/job.json",
+      "bytes": 106738,
+      "sha256": "8333f78bf0c62f773b58207ecd706379e3e86320755a45222801c16675eeef21"
+    },
+    "dimensions": [
+      480,
+      600
+    ],
+    "spp": 64,
+    "denoise": false,
+    "time_seconds": 0.0
+  },
+  "frames": [
+    {
+      "index": 0,
+      "time_seconds": 0.0,
+      "metadata": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000000/frame.json",
+        "bytes": 55733,
+        "sha256": "12e6bacdeb36b11055019a903699a4853123a5bb12e50b823d41c55d8307b653"
+      },
+      "outputs": {
+        "png": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000000/frame.png",
+          "bytes": 135004,
+          "sha256": "ebb02bec7bc710b3bf0396f07e93b508a9af54fd02a1ad067af74e0e3e3b1dcc"
+        },
+        "raw_png": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000000/raw.png",
+          "bytes": 242617,
+          "sha256": "3f0fff0c4e12ce3b5e9eb2b6bb34248d9a9de37e3ab21a3207db9542c7de4cbc"
+        },
+        "oidn_png": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000000/oidn.png",
+          "bytes": 135004,
+          "sha256": "ebb02bec7bc710b3bf0396f07e93b508a9af54fd02a1ad067af74e0e3e3b1dcc"
+        },
+        "linear_exr": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000000/linear.exr",
+          "bytes": 1447860,
+          "sha256": "ff4d556ef60e6876acd9b52302022c33cbabc3ad1885c1826e22840ca80eb428"
+        },
+        "reconstructed_exr": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000000/reconstructed.exr",
+          "bytes": 1785457,
+          "sha256": "a1cf4d4ba07971d88cb801f50049c13248cb27c74d8a2ced5c1f3a1cff80fd86"
+        },
+        "aov_exr": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000000/aovs.exr",
+          "bytes": 4184978,
+          "sha256": "12cf2f5f80ab4639862b0d3545b9c1dbdeab06df5ace48e06addb40bd0a19e48"
+        },
+        "motion_guides": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000000/motion-guides.npz",
+          "bytes": 5074536,
+          "sha256": "48b5118523964cce2fd88d8c032d99a833f5113a4ffc304c0e054b4e8fd91959"
+        }
+      },
+      "dimensions": [
+        360,
+        450
+      ],
+      "native_spp": 24,
+      "r2_and_oidn_only_pixels_identical": true,
+      "r2_minus_oidn_roi_measurements": {
+        "forehead": {
+          "mean_absolute_channel_difference_8bit": 0.0,
+          "p95_absolute_channel_difference_8bit": 0.0,
+          "maximum_absolute_channel_difference_8bit": 0.0
+        },
+        "neck": {
+          "mean_absolute_channel_difference_8bit": 0.0,
+          "p95_absolute_channel_difference_8bit": 0.0,
+          "maximum_absolute_channel_difference_8bit": 0.0
+        },
+        "image_right_scalp_highlight": {
+          "mean_absolute_channel_difference_8bit": 0.0,
+          "p95_absolute_channel_difference_8bit": 0.0,
+          "maximum_absolute_channel_difference_8bit": 0.0
+        }
+      },
+      "temporal": {
+        "accepted_pixels": 0,
+        "geometric_correspondence_pixels": 0,
+        "clamped_pixels": 0,
+        "reactive_pixels": 0,
+        "footprint_guarded_pixels": 66671,
+        "beauty_guide_mismatch_pixels": 56488,
+        "mean_history_weight": 0.0,
+        "maximum_history_weight": 0.0,
+        "maximum_history_length": 1.0
+      },
+      "temporal_reset_reason": "first_frame",
+      "spatial_filter_passes": 0,
+      "spatial_resolver": {
+        "algorithm": "Intel Open Image Denoise RT",
+        "input": "R2 accumulated native linear radiance",
+        "history_feedback": false,
+        "raw_linear_unchanged": true
+      },
+      "comparison_denoise": {
+        "algorithm": "Intel Open Image Denoise RT",
+        "raw_linear_unchanged": true,
+        "auxiliary": [
+          "albedo",
+          "normal"
+        ]
+      },
+      "guide_thread_configuration": {
+        "requested": 2,
+        "request_source": "settings",
+        "environment_limit": null,
+        "configured": 2,
+        "scope": "Dr.Jit CPU worker pool",
+        "observed": 2,
+        "request_honored": true
+      },
+      "guide_normal_contract": {
+        "normal_source": "native geometric world normal; affine inverse-transpose or measured previous triangle geometric normal",
+        "shading_normal_source": "native AOV-only sh_normal query: exact BSDF.sh_frame(si).n including bump/normal wrappers; native BSDF-frame semantics, not assumed si.sh_frame.n; no light transport",
+        "beauty_normal_mismatch_guard": {
+          "applied": true,
+          "beauty_backend": "mitsuba",
+          "primary_normal_source": "Mitsuba native BSDF sh_normal AOV",
+          "reason": "matching native AOV contract"
+        }
+      },
+      "compiled_application_sha256": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b"
+    },
+    {
+      "index": 6,
+      "time_seconds": 0.25,
+      "metadata": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000006/frame.json",
+        "bytes": 66206,
+        "sha256": "65e8fc07b2bc508d426e7b7fb0ebac1ccaa746160c9faa3c7fb955db781dce6e"
+      },
+      "outputs": {
+        "png": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000006/frame.png",
+          "bytes": 137869,
+          "sha256": "79239efca8a6b7b1815f201ce3adeed0a4fae48b1b4c4151d8b80a3768be22ee"
+        },
+        "raw_png": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000006/raw.png",
+          "bytes": 244496,
+          "sha256": "48526e641025a8f869793eec97f9db447583f56ceacb38d37f5ceb0c8ae6ec19"
+        },
+        "oidn_png": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000006/oidn.png",
+          "bytes": 137651,
+          "sha256": "699d73a6e42cfb9008dcfe655e8a18ead5b6cf19e9d0ec53a9c761bbec6127c4"
+        },
+        "linear_exr": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000006/linear.exr",
+          "bytes": 1456604,
+          "sha256": "0155e3b683335a5daf8673662bb174b6be573f637e4d94fbe5362e2b9b74a8fe"
+        },
+        "reconstructed_exr": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000006/reconstructed.exr",
+          "bytes": 1788530,
+          "sha256": "f8c61f11614932ed81d413862f3791e6ceea085be377bfd270189af7cfa390da"
+        },
+        "aov_exr": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000006/aovs.exr",
+          "bytes": 4234095,
+          "sha256": "2d9a4bc444c1bef21817fe84eee6d47523048c2fefbce42fceb2b1a1656e0b69"
+        },
+        "motion_guides": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000006/motion-guides.npz",
+          "bytes": 6713300,
+          "sha256": "54102c44f4c3230d7228ec7fa686f7bc0d2bccc18c604fc4f66dc15fc482a82f"
+        }
+      },
+      "dimensions": [
+        360,
+        450
+      ],
+      "native_spp": 24,
+      "r2_and_oidn_only_pixels_identical": false,
+      "r2_minus_oidn_roi_measurements": {
+        "forehead": {
+          "mean_absolute_channel_difference_8bit": 1.0330956625074272,
+          "p95_absolute_channel_difference_8bit": 3.0,
+          "maximum_absolute_channel_difference_8bit": 11.0
+        },
+        "neck": {
+          "mean_absolute_channel_difference_8bit": 2.8093345377898222,
+          "p95_absolute_channel_difference_8bit": 9.0,
+          "maximum_absolute_channel_difference_8bit": 47.0
+        },
+        "image_right_scalp_highlight": {
+          "mean_absolute_channel_difference_8bit": 2.9253154253154254,
+          "p95_absolute_channel_difference_8bit": 9.0,
+          "maximum_absolute_channel_difference_8bit": 25.0
+        }
+      },
+      "temporal": {
+        "accepted_pixels": 104053,
+        "geometric_correspondence_pixels": 108613,
+        "clamped_pixels": 7956,
+        "reactive_pixels": 417,
+        "footprint_guarded_pixels": 66702,
+        "beauty_guide_mismatch_pixels": 55944,
+        "mean_history_weight": 0.48941854308703253,
+        "maximum_history_weight": 0.8571428656578064,
+        "maximum_history_length": 7.000001430511475
+      },
+      "temporal_reset_reason": null,
+      "spatial_filter_passes": 0,
+      "spatial_resolver": {
+        "algorithm": "Intel Open Image Denoise RT",
+        "input": "R2 accumulated native linear radiance",
+        "history_feedback": false,
+        "raw_linear_unchanged": true
+      },
+      "comparison_denoise": {
+        "algorithm": "Intel Open Image Denoise RT",
+        "raw_linear_unchanged": true,
+        "auxiliary": [
+          "albedo",
+          "normal"
+        ]
+      },
+      "guide_thread_configuration": {
+        "requested": 2,
+        "request_source": "settings",
+        "environment_limit": null,
+        "configured": 2,
+        "scope": "Dr.Jit CPU worker pool",
+        "observed": 2,
+        "request_honored": true
+      },
+      "guide_normal_contract": {
+        "normal_source": "native geometric world normal; affine inverse-transpose or measured previous triangle geometric normal",
+        "shading_normal_source": "native AOV-only sh_normal query: exact BSDF.sh_frame(si).n including bump/normal wrappers; native BSDF-frame semantics, not assumed si.sh_frame.n; no light transport",
+        "beauty_normal_mismatch_guard": {
+          "applied": true,
+          "beauty_backend": "mitsuba",
+          "primary_normal_source": "Mitsuba native BSDF sh_normal AOV",
+          "reason": "matching native AOV contract"
+        }
+      },
+      "compiled_application_sha256": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b"
+    },
+    {
+      "index": 12,
+      "time_seconds": 0.5,
+      "metadata": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000012/frame.json",
+        "bytes": 66207,
+        "sha256": "e56ce79777304ef4e07d919c6ec3d04ef6ca4ee5580b7a94fe51b9dc137ae14d"
+      },
+      "outputs": {
+        "png": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000012/frame.png",
+          "bytes": 135512,
+          "sha256": "513e79cf5e752af96ff22edbe9d6c522b1b2230202be369105347611b7c2faeb"
+        },
+        "raw_png": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000012/raw.png",
+          "bytes": 246361,
+          "sha256": "cc5238c633d5d1e1f83966920aa0551453a294041758b3ea59d9218ef764a4da"
+        },
+        "oidn_png": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000012/oidn.png",
+          "bytes": 139339,
+          "sha256": "36a541dfd698e00b8d610bad21197406a97f30c8dcf903cc7e12f8d8dc2b00dc"
+        },
+        "linear_exr": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000012/linear.exr",
+          "bytes": 1465471,
+          "sha256": "818487310fe0445c8a1cc5b499dab27c6d3e5f8138ee2b3a06abe20ba0e51d0d"
+        },
+        "reconstructed_exr": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000012/reconstructed.exr",
+          "bytes": 1786656,
+          "sha256": "a66141a10a354860963a190969fe437140167a2ab424795fb8261ab91a795b6a"
+        },
+        "aov_exr": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000012/aovs.exr",
+          "bytes": 4274341,
+          "sha256": "a0a1aabbfb5ae7b81fd752d8065588276818ea26ded20607dc2146ce7ec75e62"
+        },
+        "motion_guides": {
+          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/motion_a/r2-motion-frames/render_000012/motion-guides.npz",
+          "bytes": 6818062,
+          "sha256": "1bd89f425ed32f5294f6123844a55729f46226039e948d71f9d24800db97fa20"
+        }
+      },
+      "dimensions": [
+        360,
+        450
+      ],
+      "native_spp": 24,
+      "r2_and_oidn_only_pixels_identical": false,
+      "r2_minus_oidn_roi_measurements": {
+        "forehead": {
+          "mean_absolute_channel_difference_8bit": 1.3044563279857397,
+          "p95_absolute_channel_difference_8bit": 4.0,
+          "maximum_absolute_channel_difference_8bit": 13.0
+        },
+        "neck": {
+          "mean_absolute_channel_difference_8bit": 3.459741041854863,
+          "p95_absolute_channel_difference_8bit": 12.0,
+          "maximum_absolute_channel_difference_8bit": 47.0
+        },
+        "image_right_scalp_highlight": {
+          "mean_absolute_channel_difference_8bit": 3.9249084249084247,
+          "p95_absolute_channel_difference_8bit": 11.0,
+          "maximum_absolute_channel_difference_8bit": 51.0
+        }
+      },
+      "temporal": {
+        "accepted_pixels": 104836,
+        "geometric_correspondence_pixels": 109376,
+        "clamped_pixels": 7952,
+        "reactive_pixels": 466,
+        "footprint_guarded_pixels": 66057,
+        "beauty_guide_mismatch_pixels": 55072,
+        "mean_history_weight": 0.5175113205943286,
+        "maximum_history_weight": 0.8999999761581421,
+        "maximum_history_length": 13.00000286102295
+      },
+      "temporal_reset_reason": null,
+      "spatial_filter_passes": 0,
+      "spatial_resolver": {
+        "algorithm": "Intel Open Image Denoise RT",
+        "input": "R2 accumulated native linear radiance",
+        "history_feedback": false,
+        "raw_linear_unchanged": true
+      },
+      "comparison_denoise": {
+        "algorithm": "Intel Open Image Denoise RT",
+        "raw_linear_unchanged": true,
+        "auxiliary": [
+          "albedo",
+          "normal"
+        ]
+      },
+      "guide_thread_configuration": {
+        "requested": 2,
+        "request_source": "settings",
+        "environment_limit": null,
+        "configured": 2,
+        "scope": "Dr.Jit CPU worker pool",
+        "observed": 2,
+        "request_honored": true
+      },
+      "guide_normal_contract": {
+        "normal_source": "native geometric world normal; affine inverse-transpose or measured previous triangle geometric normal",
+        "shading_normal_source": "native AOV-only sh_normal query: exact BSDF.sh_frame(si).n including bump/normal wrappers; native BSDF-frame semantics, not assumed si.sh_frame.n; no light transport",
+        "beauty_normal_mismatch_guard": {
+          "applied": true,
+          "beauty_backend": "mitsuba",
+          "primary_normal_source": "Mitsuba native BSDF sh_normal AOV",
+          "reason": "matching native AOV contract"
+        }
+      },
+      "compiled_application_sha256": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b"
+    }
+  ],
+  "checks": {
+    "source_producer_and_all_invocation_dependencies_unchanged": true,
+    "configuration_and_motion_helpers_unchanged": true,
+    "frozen_changed_files_unchanged": true,
+    "all_observed_frames_use_new_application": true,
+    "native_reference_uses_new_application": true,
+    "first_frame_r2_equals_same_frame_oidn_control": true,
+    "first_frame_has_no_temporal_history": true,
+    "retained_observed_output_bytes_stable": true
+  },
+  "failed_frozen_paths": [],
+  "source_and_record_consistency_passed": true,
+  "visual_quality_accepted": false,
+  "target_vertical_hair_strip_failure_reasserted": false,
+  "final_45_frame_guide_audit_pending": true
+}

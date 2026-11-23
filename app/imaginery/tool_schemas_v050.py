@@ -271,6 +271,10 @@ def schemas():
     add('world.interact',{'world_id':text,'entity_id':text,'target_id':text,'action':{'enum':['pickup','drop','toggle','use']},'event_id':text,'expected_sequence':integer},['world_id','entity_id','target_id','action'])
     add('world.connect',{'world_id':text,'entity_id':text},['world_id','entity_id'])
     add('ncl.project_outcome',{'world_id':text,'event_id':text},['world_id','event_id'])
+    add('actor.smooth_surface',{'attachment_id':text,'expected_binding_identity':text,
+        'levels':{'type':'integer','minimum':1,'maximum':3},
+        'profile':{'enum':['explicit_quads','retained_makehuman_quads']},'cage':obj,
+        'expected_revision':integer},['attachment_id','expected_binding_identity'])
     add('actor.attach_surface',{'actor_id':text,'parent_part_id':text,'entity_id':text,'attachment_id':text,
         'profile':{'enum':['explicit','makehuman_hm08_cards']},'sources':obj,'material_id':text,'name':text,
         'deformation_profile':{'enum':['vertex_lbs','surface_weight_lbs']},

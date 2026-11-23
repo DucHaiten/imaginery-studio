@@ -1,0 +1,76 @@
+{
+  "schema": "imaginery.incremental-retention-selection-audit.v1",
+  "passed": true,
+  "scope": "Read-only selection and actual replay-index identity audit. Archive compression/replay/public summary have not yet been accepted by this report.",
+  "checks": {
+    "settlement_records_exact_and_retained": true,
+    "every_motion_file_identity_in_actual_replay_index": true,
+    "every_motion_index_clock_expected": true,
+    "every_predecessor_object_in_published_verification": true,
+    "full_glb_and_portable_zip_identity_retained": true,
+    "draft_directory_selected": true,
+    "finalizer_and_settlement_selected": true
+  },
+  "plan": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/retention-plan.json",
+    "bytes": 27644,
+    "sha256": "4748394a106e58c85e52321d8e6873df61e4b9c95a446ce2439c236aad3883fa"
+  },
+  "replay_index": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14_retention_stage/replay-index.json",
+    "bytes": 6340162,
+    "sha256": "a63a7623e9c8b24d070b085ec95adbfe4fa4e3af80745929532497d8c1698116"
+  },
+  "verified_predecessor_objects": {
+    "path": "/workspace/scratch/198e010cbf7a/progress14-publication-context/verified-predecessor-objects.json",
+    "bytes": 1493256,
+    "sha256": "4f566229b8cfa87d62969ad3b15f100c2ea6afa745dcdbd281b4fcb5902b3c96"
+  },
+  "writer_settlement": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_final_writer_settlement.json",
+    "bytes": 3873,
+    "sha256": "7751cb0cdd2c3a9dec8b7cc5a582144fa0a39d79400606cfbae39966335ad618"
+  },
+  "measurements": {
+    "replay_paths": 11425,
+    "logical_bytes": 9603006194,
+    "new_unique_objects": 3648,
+    "new_unique_bytes": 5894144216,
+    "predecessor_path_count": 5907,
+    "predecessor_unique_objects": 799,
+    "declared_dependency_records": 2327,
+    "dependency_resolution_counts": {
+      "selected_object": 2299,
+      "predecessor_object": 28
+    },
+    "external_modes_observed_exactly": 28,
+    "historical_mode_fallbacks": 0,
+    "settlement_records": 15,
+    "motion_frames": 45,
+    "motion_metadata_snapshot_output_records": 405,
+    "review_sheets": 10,
+    "omitted_records": 334,
+    "omitted_kind_counts": {
+      "directory": 3,
+      "file": 300,
+      "symlink": 31
+    }
+  },
+  "actual_artifacts": {
+    "glb": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/actual_consumer_b/original/candidates/smoothed-character-aaa55853ee24.glb",
+      "bytes": 103266664,
+      "sha256": "2c0b175fb8d99bda20ffea37e10b8cf46ac7811a313f84cb02ec21f8edc2e8c1"
+    },
+    "portable_archive": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/actual_consumer_b/original/candidates/smoothed-character.imaginery-c905dce375a7.zip",
+      "bytes": 47348451,
+      "sha256": "9a4c9c6c0468f014dc47b6fe7d5dff9a1e734a38d3253a3f55452f5457c45c42"
+    }
+  },
+  "excluded_synthetic_helper_fixtures": "Recovery owner will inventory the malformed temporary helper fixture outputs separately in public verification; no claim that excluded fixtures were restored. Earlier19/19/20case JUnit receipts retained separately.",
+  "post_archive_scope": "Root authorized bounded archive-only materialization. No additional post-archive native rerender or fresh-process project consumer is claimed; earlier actual GLB/portable/native-reopen receipts are retained with exact byte identities.",
+  "source_files_modified": false,
+  "archive_replay_checked": false,
+  "public_summary_checked": false
+}

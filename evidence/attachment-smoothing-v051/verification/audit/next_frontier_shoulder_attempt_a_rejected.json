@@ -1,0 +1,230 @@
+{
+  "schema": "imaginery.shoulder-source-crop-diagnosis.v1",
+  "recorded_at_utc": "2026-11-23T17:43:22.017474+00:00",
+  "passed_source_checks": false,
+  "checks": {
+    "source_mesh_declared_bytes": true,
+    "mapping_declared_bytes": true,
+    "base_declared_bytes": true,
+    "source_rest_matches_actual_ply_positions": false,
+    "source_rest_matches_actual_ply_faces": false,
+    "original_crop_positions_preserved_float32": false,
+    "all_original_crop_triangles_respect_threshold": true,
+    "current_lower_boundary_is_open": true,
+    "current_lower_boundary_is_not_planar": true,
+    "all_consumed_files_stable": true
+  },
+  "scope": "Read-only source diagnosis; no rendering, new asset or source mutation",
+  "verifier": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_audit/verify_shoulder_crop.py",
+    "bytes": 12951,
+    "sha256": "50e40d0e26b024c085e06728c0fdb4954f8e9f832b82f4d95e737775b1934a83"
+  },
+  "source": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/observation-project/project.json",
+    "bytes": 11294408,
+    "sha256": "1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a"
+  },
+  "source_revision": 65,
+  "actor_id": "face-actor",
+  "entity_id": "anatomical-specimen",
+  "anatomy_mesh": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/observation-project/input/files/498e968f1d56e47e4ac8/mesh.ply",
+    "bytes": 240868,
+    "sha256": "776afe29ddffbfc2774800cc47a156ffc22159ff4f6c471490244db9d235ed85",
+    "declared_artifact_sha256": "776afe29ddffbfc2774800cc47a156ffc22159ff4f6c471490244db9d235ed85"
+  },
+  "source_mapping": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/observation-project/input/files/899484285e757ea39db1/source-mapping.npz",
+    "bytes": 118253,
+    "sha256": "f64f14bf675276e75417f75fca6d4162dd772d285486aa58c83f39518c8d6b06"
+  },
+  "full_anatomical_obj": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/observation-project/input/files/899484285e757ea39db1/makehuman_base.obj",
+    "bytes": 1749303,
+    "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+    "counts": {
+      "vertices": 19158,
+      "polygons": 18486,
+      "body_polygons": 13378
+    }
+  },
+  "source_code": [
+    {
+      "relative_path": "tools/qualify_face_normal_v051.py",
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/tools/qualify_face_normal_v051.py",
+      "bytes": 30130,
+      "sha256": "c9aaca9e731b7608037b365d628429191859f67cf8a4d5a868293da3f9ad5538"
+    },
+    {
+      "relative_path": "app/imaginery/reconstruction_portrait.py",
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/reconstruction_portrait.py",
+      "bytes": 101954,
+      "sha256": "33a2bc4e188ebb69aeab723e6525e75e87279a3c54c798ca7802119c14fff9e8"
+    },
+    {
+      "relative_path": "app/imaginery/appearance_makehuman.py",
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/appearance_makehuman.py",
+      "bytes": 34429,
+      "sha256": "2fa23ab60669cd22ed04a2292469c47367fefcc6bbe53c6bb85d5e0ca2fca04e"
+    },
+    {
+      "relative_path": "app/imaginery/actor_surface.py",
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/actor_surface.py",
+      "bytes": 25757,
+      "sha256": "e91ff76d826d31d1ee31e3e01397f26051284636332ef7a7818745eb5bd12888"
+    },
+    {
+      "relative_path": "app/imaginery/face_body_composition.py",
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/face_body_composition.py",
+      "bytes": 41417,
+      "sha256": "ed7c462fea3da9e2a289f658047608a2651ca330db33ca676b3e3058d839f2dd"
+    },
+    {
+      "relative_path": "app/imaginery/oral_region.py",
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/oral_region.py",
+      "bytes": 43097,
+      "sha256": "09666c4a2b137cc76ec64cc7329a1c465f0f63851ff5ca4431981cec876373a4"
+    },
+    {
+      "relative_path": "app/imaginery/ocular_region.py",
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/ocular_region.py",
+      "bytes": 46969,
+      "sha256": "7132ee617c58bbbf08d852360937e72d9b7ed835433d1a7d658c46bb434156d5"
+    },
+    {
+      "relative_path": "app/imaginery/actor_normal_correction.py",
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_candidate/app/imaginery/actor_normal_correction.py",
+      "bytes": 24075,
+      "sha256": "d58f61eebee0e5744e5cb38c485dab06334d3a87ed02d55f511e6ba3dffc4c79"
+    }
+  ],
+  "auxiliary_source_parts": [
+    {
+      "role": "separate_collar",
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/observation-project/input/files/f0454832746f8bd99128/collar.ply",
+      "bytes": 6126,
+      "sha256": "26f8a18c2a164ca3e3008e185773090b109c7231a2babd6788b875afaf2b0457"
+    },
+    {
+      "role": "separate_support",
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/observation-project/input/files/f0454832746f8bd99128/floor.ply",
+      "bytes": 452,
+      "sha256": "6672869b665ef92b1fd69199bc7f1b299ac772d67c325070bedbbf1d912cdf9b"
+    }
+  ],
+  "actual_binding_identities": {
+    "skin_mesh_identity": "01327fb6540e4410844c789234a85680f28ca8b66b7b11b710302aa5e860c657",
+    "rig_identity": "e5aeebf4e75b9e89f99c4326b5f7122e472b0995e2843757b83905b47c9aad25",
+    "surface_binding_identity": "96defd56809f732307fc0e6bc0f7684149155419bcf7f5254d0bc22d28ffcd62",
+    "oral_binding_id": "460fe7403005354ad6b0a6c3debc69395ad964f02f21f56161b8818727726405",
+    "ocular_binding_id": "bc3369cde66ccc082365b06dddc7cb1c0eb9e9d986ec4417e01caa058c7dd4fe",
+    "facial_performance_id": "772e482027107f4654687dc7",
+    "facial_rest_mesh_identity": "01327fb6540e4410844c789234a85680f28ca8b66b7b11b710302aa5e860c657",
+    "normal_correction_identity": "f4e19f54889279c9bf3dc949866bf3568162e5c3cc0f723c5f859171a36384b1",
+    "normal_correction_source_input_identity": "68667f8beed1bc1b7c6bc9d9e074b4728ad535980698b0843f7f253e8fdf384d",
+    "actor_rest_json_sha256": "d9bcb4c044ceaf666205495fd4759099a0f740784b39939bc8bc982a1d41c145"
+  },
+  "measurements": {
+    "current_anatomy_vertices": 3804,
+    "current_anatomy_triangles": 7428,
+    "original_crop_vertices": 4474,
+    "original_crop_triangles": 8896,
+    "uv_seam_duplicate_vertices": -670,
+    "all_current_welded_boundary_edges": 184,
+    "lower_boundary_edges": 3,
+    "lower_boundary_vertices": 5,
+    "chin_z_m": -0.10097999999999996,
+    "assumed_source_face_height_m": 0.14605,
+    "source_neck_extent_face_heights": 0.5,
+    "source_crop_threshold_z_m": -0.17400499999999997,
+    "lower_boundary_z_min_m": -0.13241999999999998,
+    "lower_boundary_z_max_m": -0.10881999999999992,
+    "lower_boundary_height_range_mm": 23.600000000000065,
+    "lower_boundary_original_crop_vertex_indices": [
+      1017,
+      1032,
+      2987,
+      3050,
+      3051
+    ],
+    "lower_boundary_original_crop_edges": [
+      [
+        1017,
+        1032
+      ],
+      [
+        2987,
+        3050
+      ],
+      [
+        3050,
+        3051
+      ]
+    ]
+  },
+  "confirmed": [
+    "qualify_face_normal_v051.specimen requests load_anatomy with neck_extent_face_heights=.5.",
+    "load_anatomy keeps only triangles whose minimum vertex height is at or above the threshold. The retained source route does not intersect crossing triangles with the plane or close this crop boundary.",
+    "Current anatomy positions exactly retain the original crop, with cylindrical UV seam duplicates. Later ocular work changes socket faces; the below-chin open boundary remains.",
+    "The separate collar is a source-created cylindrical strip. It is not a continuation of the anatomical shoulder surface.",
+    "Full anatomical OBJ and exact original crop/template/seam correspondence remain available in the final authored source closure."
+  ],
+  "causal_inference": "The irregular visible shoulder edge comes from the retained open triangle-threshold crop; its cause predates hair smoothing and does not require a new normal/deformation fault.",
+  "rig_constraints": {
+    "original_body_plan": "chain",
+    "original_priors": [
+      "serial articulation",
+      "2 joints"
+    ],
+    "original_primary_joints": [
+      {
+        "id": "joint_0",
+        "parent": null,
+        "role": "chain_0",
+        "rest_position": [
+          0.00020489048849916462,
+          0.17067531333810304,
+          -0.18975457526535636
+        ]
+      },
+      {
+        "id": "joint_1",
+        "parent": "joint_0",
+        "role": "chain_1",
+        "rest_position": [
+          0.0006269665519155393,
+          -0.03877928583085428,
+          0.05170638693098944
+        ]
+      }
+    ],
+    "retained_motion_id": "two-joint-return",
+    "scope": "Two original principal-axis chain joints plus later jaw/gaze joints; retained head/neck mechanism, not a qualified whole-body skeleton."
+  },
+  "next_dependency_ready_design_not_implemented": {
+    "operation": "Source-owned actor region extension from retained anatomical template",
+    "purpose": "Restore contiguous shoulder/chest surface beyond the original crop while preserving the completed face and its source indices.",
+    "proposed_ownership": "Append an extension part with an explicit old-boundary-to-new-boundary correspondence; retain prior source and all existing part ranges.",
+    "required_migration": [
+      "Carry shared-boundary positions, skin weights and morph values; declare and verify the boundary normal relationship during native motion.",
+      "Retain original rest, rig, skin, facial controls, clocks, paint and texture-coordinate records, then explicitly rebuild current actor and regional identities for the appended part.",
+      "Extend facial/support arrays without changing existing rows and rebind normal correction on the new declared source identity.",
+      "Create owned material coordinates for the extension; the existing appearance adapter currently requires anatomy faces to stay within the original crop.",
+      "Verify actual native and independent GLB boundary continuity, preserved face fields and portable reopening on the new implementation/source."
+    ],
+    "existing_pattern": "ocular_region.bind_ocular_region and _extend_oral retain the previous actor, append parts, extend support arrays, preserve old rows and regenerate explicit dependent bindings.",
+    "implemented": false
+  },
+  "historical_visual_observation": {
+    "image": {
+      "path": "/workspace/scratch/47c37268c3bc/hair_catmull_work/native_c_after/frame.png",
+      "bytes": 420292,
+      "sha256": "dc65fc5be7d2d79a3477df19cbed969fdbc8c8331760ff5326d9996f5925cab5"
+    },
+    "source": "Earlier C diagnostic, application384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
+    "observed_by": "/root/implement_smoothing",
+    "observation": "Open irregular shoulder sheet and separate blue cylindrical collar visible in the previously rendered image.",
+    "new_application_render_claimed": false
+  }
+}

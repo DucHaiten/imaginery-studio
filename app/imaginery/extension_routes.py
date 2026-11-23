@@ -127,6 +127,7 @@ TOOLS={
  'world.navigate':'Plan and traverse collision-checked routes in the current world',
  'world.interact':'Execute a declared reachable game interaction with inventory and physical door effects',
  'world.connect':'Bind an authenticated TCP peer to one world actor with ordered authoritative input',
+ 'actor.smooth_surface':'Smooth one explicitly owned attached quad cage with retained source and UV correspondence, preserving live parent control',
  'actor.attach_surface':'Bind editable surface cards to explicit live parent vertex skin, facial controls and joint clocks, retaining the separate parent source',
  'actor.rig':'Generate a skeleton from mesh geometry and declared anatomical/generic requirements',
  'actor.skin':'Compute and normalize skinning weights for an actual mesh and skeleton',
@@ -181,6 +182,9 @@ TOOLS={
 }
 
 def dispatch(service,name,args):
+    if name=='actor.smooth_surface':
+        from .appearance_smoothing import dispatch_smoothing
+        return dispatch_smoothing(service,args)
     if name=='actor.attach_surface':
         from .appearance_hair import dispatch_attachment
         return dispatch_attachment(service,args)

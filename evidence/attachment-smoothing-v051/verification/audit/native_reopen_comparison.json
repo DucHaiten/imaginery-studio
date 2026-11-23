@@ -1,0 +1,78 @@
+{
+  "schema": "imaginery.smoothing-native-reopen.v1",
+  "passed": true,
+  "checks": {
+    "both_public_native_invocations_passed": true,
+    "png_and_exr_bytes_exact": true,
+    "same_configuration": true
+  },
+  "application_sha256": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+  "original_source_sha256": "1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a",
+  "restored_source_sha256": "6d710787482a53fce2f3079d7c07bf258d0d2717a747bddb8fc534d3982fef54",
+  "time_seconds": 0.5208333333333334,
+  "camera": "front",
+  "settings": {
+    "width": 480,
+    "height": 600,
+    "spp": 64,
+    "batch_spp": 1,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "threads": 2,
+    "seed": 183,
+    "max_depth": 5,
+    "denoise": false,
+    "aov": false
+  },
+  "original_invocation": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_after/invocation.json",
+    "bytes": 37080,
+    "sha256": "ea3d5422e420d17cce815550bd1a42d4bc245637e27318d2e967d2570461057e"
+  },
+  "reopened_invocation": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_reopened_b/invocation.json",
+    "bytes": 38025,
+    "sha256": "840277772d6fce9a5a6d523c03f173976e2cce63c414ad9a03153faa725e8122"
+  },
+  "actual_portable_consumer": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/actual_consumer_b/summary.json",
+    "bytes": 2777,
+    "sha256": "4afada8243beab29e68a8340ef6026ec8e23128fae7a2cacf0e2ae178d58673e"
+  },
+  "pairs": [
+    {
+      "format": "frame.png",
+      "original": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_after/front-critical/frame.png",
+        "bytes": 387156,
+        "sha256": "85bb1948c9ae483887436e499d8878349f16beedd2d36cd0b55af96059ed2011"
+      },
+      "reopened": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_reopened_b/front-critical/frame.png",
+        "bytes": 387156,
+        "sha256": "85bb1948c9ae483887436e499d8878349f16beedd2d36cd0b55af96059ed2011"
+      },
+      "bytes_equal": true
+    },
+    {
+      "format": "linear.exr",
+      "original": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_after/front-critical/linear.exr",
+        "bytes": 2593257,
+        "sha256": "be5c4fb97b1fded880031cf52e87723aa8df3dd42521cf417323f5fd7a19b133"
+      },
+      "reopened": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_reopened_b/front-critical/linear.exr",
+        "bytes": 2593257,
+        "sha256": "be5c4fb97b1fded880031cf52e87723aa8df3dd42521cf417323f5fd7a19b133"
+      },
+      "bytes_equal": true
+    }
+  ],
+  "first_failed_helper_import_retained": {
+    "path": "/workspace/scratch/198e010cbf7a/smoothing_work/native_reopened/failure.json",
+    "bytes": 548,
+    "sha256": "8154d3f09fe8746a60b10d2aa90fb067f3360ab58946e4b391c3c03783b2f452"
+  },
+  "scope": "One fixed raw CPU pose and camera after public ZIP export and fresh-interpreter restoration. Motion and perceptual quality are separate."
+}

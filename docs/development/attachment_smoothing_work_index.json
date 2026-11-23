@@ -1,0 +1,399 @@
+{
+  "schema": "imaginery.attachment-smoothing-work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "repository_version": "v0.5.1-progress.14",
+  "application_version": "0.5.1",
+  "document_state": "published_with_this_version",
+  "source_of_truth": "Final measured source, native, independent consumer and replay receipts linked below.",
+  "evidence_root": "evidence/attachment-smoothing-v051",
+  "application_sha256": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+  "goal": "Làm mượt hình học attachment qua thao tác công khai, giữ quyền chỉnh sửa và cùng nguồn điều khiển, xác nhận trên nguồn nhân vật thật và bản xuất mở lại.",
+  "operation": {
+    "name": "actor.smooth_surface",
+    "arguments": {
+      "attachment_id": "face-actor-scalp-hair",
+      "levels": 2,
+      "profile": "retained_makehuman_quads",
+      "expected_binding_identity": "f3424aec8ea6766d7bbcc9eef955892a43a08bb646e482dd87fdfaa54e18f96a",
+      "expected_revision": 64
+    },
+    "input_source": {
+      "path": "/workspace/scratch/47c37268c3bc/hair_surface_work/attempt_a/project/project.json",
+      "bytes": 11292472,
+      "sha256": "d6942fd9f3b9f2b5b4f51f88e8be001da169c1b68c398a4ec25b64f641b98932"
+    },
+    "output_source": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/observation-project/project.json",
+      "bytes": 11294408,
+      "sha256": "1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a"
+    },
+    "output_revision": 65,
+    "protected_source_checks": {
+      "only_selected_geometry_binding_revision_changed": true,
+      "one_source_revision": true,
+      "parent_actors_preserved": true,
+      "materials_preserved": true,
+      "timeline_preserved": true,
+      "original_inputs_preserved": true
+    },
+    "receipt": "evidence/attachment-smoothing-v051/verification/public-operation.json"
+  },
+  "scope": {
+    "source_part_count": 1,
+    "quad_cage_required": true,
+    "levels_range_inclusive": [
+      1,
+      3
+    ],
+    "profiles": [
+      "explicit_quads",
+      "retained_makehuman_quads"
+    ],
+    "current_position_and_uv_edits_consumed": true,
+    "parent_rest_displacement_carried": true,
+    "triangle_uv_charts_retained": true,
+    "original_source_binding_and_correspondence_retained": true,
+    "one_undoable_source_revision": true,
+    "additional_owned_part_metadata_rejected": true,
+    "prior_smoothing_witness_rejected": true,
+    "repeated_smoothing_output_qualified": false,
+    "owned_paint_or_material_coordinate_migration_qualified": false,
+    "source_change_owner": [
+      "selected attachment geometry",
+      "selected attachment binding",
+      "revision"
+    ],
+    "api_document": "docs/api/attachment_smoothing_v051.md"
+  },
+  "tests": {
+    "status": "passed",
+    "total": 78,
+    "new": 26,
+    "affected_existing": 52,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "receipt": "evidence/attachment-smoothing-v051/verification/tests-final.xml",
+    "freeze_receipt": "evidence/attachment-smoothing-v051/verification/implementation-freeze.json"
+  },
+  "independent_source_audit": {
+    "status": "passed",
+    "checks": 22,
+    "all_checks_passed": true,
+    "method": "Independent binary PLY reader and direct per-face/edge/vertex subdivision; no Imaginery imports",
+    "consumer_sha256": "38ec300ae4ac5f3125199c58879e2cd54211fb81cb085dbfd49d1897cdc7881d",
+    "source_vertices": 2061,
+    "welded_control_vertices": 1755,
+    "output_render_vertices": 28962,
+    "output_triangles": 53504,
+    "sparse_operator_probe_channels_besides_actual_geometry": 6,
+    "receipt": "evidence/attachment-smoothing-v051/verification/source-independent.json"
+  },
+  "actual_consumers": {
+    "status": "passed",
+    "source_sha256": "1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a",
+    "parent_sample_times_seconds": [
+      0.0,
+      0.37,
+      0.5208333333333334,
+      1.2,
+      1.3583673469387756,
+      1.7999999523162842
+    ],
+    "attachment_sample_times_seconds": [
+      0.0,
+      0.37,
+      0.5208333333333334,
+      1.2,
+      1.3583673469387756,
+      1.8125
+    ],
+    "native_relocation_sample_times_seconds": [
+      0.0,
+      0.37,
+      0.5208333333333334,
+      1.2,
+      1.3583673469387756,
+      1.7999999523162842,
+      1.8125
+    ],
+    "source_dependency_files": 134,
+    "archive_members_checked": 137,
+    "attachment_times": 6,
+    "parent_times": 6,
+    "native_relocation_times": 7,
+    "native_parts_per_time": 19,
+    "native_mesh_comparisons": 133,
+    "every_native_mesh_byte_exact": true,
+    "sides": {
+      "original": {
+        "attachment_times": 6,
+        "attachment_parts_per_time": 2,
+        "attachment_position_max_nm": 19.659072513635774,
+        "attachment_normal_component_max_ppm": 0.05946631276287917,
+        "all_attachment_uv_exact": true,
+        "parent_times": 6,
+        "parent_parts_per_time": 16,
+        "parent_position_max_nm": 35.971840042234156,
+        "parent_normal_component_max_ppm": 0.4021142938626099,
+        "visible_material_assignments": 19,
+        "materials": 10,
+        "material_max_recorded_error": 0.001960718631744407,
+        "source_union_clock_exact": true,
+        "all_groups_passed": true
+      },
+      "relocated": {
+        "attachment_times": 6,
+        "attachment_parts_per_time": 2,
+        "attachment_position_max_nm": 19.659072513635774,
+        "attachment_normal_component_max_ppm": 0.05946631276287917,
+        "all_attachment_uv_exact": true,
+        "parent_times": 6,
+        "parent_parts_per_time": 16,
+        "parent_position_max_nm": 35.971840042234156,
+        "parent_normal_component_max_ppm": 0.4021142938626099,
+        "visible_material_assignments": 19,
+        "materials": 10,
+        "material_max_recorded_error": 0.001960718631744407,
+        "source_union_clock_exact": true,
+        "all_groups_passed": true
+      }
+    },
+    "portable_export_operation": "project.bundle",
+    "portable_restore_helper": "tools/consume_asset_exports_v051.py",
+    "fresh_interpreter_restore": true,
+    "restored_source_sha256": "6d710787482a53fce2f3079d7c07bf258d0d2717a747bddb8fc534d3982fef54",
+    "every_reopened_dependency_local": true,
+    "portable_speech_references_preserved": true,
+    "all_archive_members_preserved": true,
+    "glb": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/actual_consumer_b/original/candidates/smoothed-character-aaa55853ee24.glb",
+      "bytes": 103266664,
+      "sha256": "2c0b175fb8d99bda20ffea37e10b8cf46ac7811a313f84cb02ec21f8edc2e8c1"
+    },
+    "portable_archive": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_work/actual_consumer_b/original/candidates/smoothed-character.imaginery-c905dce375a7.zip",
+      "bytes": 47348451,
+      "sha256": "9a4c9c6c0468f014dc47b6fe7d5dff9a1e734a38d3253a3f55452f5457c45c42"
+    },
+    "consumer_sha256": "22e42de79e137e6b9257911696f6a7585a26d49137571b94ae518cf715683622",
+    "config": {
+      "path": "/workspace/scratch/198e010cbf7a/smoothing_audit/final-actual-config-b.json",
+      "bytes": 2287,
+      "sha256": "06ccd20696253aaa923545d0688bc6f2cece5887fd85cb4a29d99872205a0a88"
+    },
+    "helpers": {
+      "tools/qualify_character_hair_v051.py": "7e58ebfb3241c7ac3331ccbb71b8f8785adfd80848bed78daaebbe6ee84ba3c9",
+      "tools/consume_material_coordinates_v051.py": "87ce76e0beda3b4f647168a07d29be5a4ab7792aae8d769db0e655d87b3e51a5",
+      "tools/consume_face_normal_v051.py": "9ceb7bbe1e38e930e09604fbededaec93648cec4b4605aec2515c31ae32debfe",
+      "tools/consume_asset_exports_v051.py": "850b4a66e9081c8777ad7cb613816827ea50459c8d3044edd2f7e4f33efdd136"
+    },
+    "summary": "evidence/attachment-smoothing-v051/verification/actual-consumer-summary.json",
+    "measurements": "evidence/attachment-smoothing-v051/verification/actual-consumer-measurements.json",
+    "final_byte_audit": "evidence/attachment-smoothing-v051/verification/final-byte-audit.json"
+  },
+  "native_raw_reopen": {
+    "status": "passed",
+    "settings": {
+      "width": 480,
+      "height": 600,
+      "spp": 64,
+      "batch_spp": 1,
+      "backend": "mitsuba",
+      "device": "cpu",
+      "threads": 2,
+      "seed": 183,
+      "max_depth": 5,
+      "denoise": false,
+      "aov": false
+    },
+    "time_seconds": 0.5208333333333334,
+    "camera": "front",
+    "png_and_exr_bytes_exact": true,
+    "formats": [
+      {
+        "format": "frame.png",
+        "bytes": 387156,
+        "sha256": "85bb1948c9ae483887436e499d8878349f16beedd2d36cd0b55af96059ed2011"
+      },
+      {
+        "format": "linear.exr",
+        "bytes": 2593257,
+        "sha256": "be5c4fb97b1fded880031cf52e87723aa8df3dd42521cf417323f5fd7a19b133"
+      }
+    ],
+    "receipt": "evidence/attachment-smoothing-v051/verification/native-reopen.json",
+    "scope": "One fixed raw CPU pose and camera after public ZIP export and fresh-interpreter restoration. Motion and perceptual quality are separate."
+  },
+  "still_visual_review": {
+    "status": "observed_with_limits",
+    "reviewer": "root",
+    "receipt": "evidence/attachment-smoothing-v051/verification/still-visual-review.json",
+    "matched_front_and_oblique_before_after": true,
+    "targeted_front_hair_strip_repair_observed": true,
+    "observed_changes": [
+      "Hai vệt tối hẹp dựng đứng phía phải trán không còn trong ảnh sau.",
+      "Mép tóc trước và đường bao bớt gãy góc; các mảng shading góc cạnh lớn giảm."
+    ],
+    "remaining": [
+      "Cropped lower neck/shoulder shape and separate blue collar",
+      "Recessed closed eyelids in critical pose",
+      "Eye optics and finished anatomy remain unqualified"
+    ],
+    "all_hair_states_accepted": false,
+    "character_quality_accepted": false,
+    "acting_quality_accepted": false,
+    "product_accepted": false
+  },
+  "motion": {
+    "status": "execution_verified_quality_open",
+    "frames": 45,
+    "fps": 24,
+    "duration_seconds": 1.875,
+    "width": 360,
+    "height": 450,
+    "spp": 24,
+    "threads": 2,
+    "r2_execution_verified": true,
+    "native_and_guide_thread_requests_honored": true,
+    "oidn_only_control_from_same_native_frames": true,
+    "r2_perceptual_quality_accepted": false,
+    "final_render_receipt": "evidence/attachment-smoothing-v051/verification/motion.json",
+    "independent_metadata_receipt": "evidence/attachment-smoothing-v051/verification/motion-metadata.json",
+    "picture_audio_consumer_receipt": "evidence/attachment-smoothing-v051/verification/motion-media.json",
+    "quality_review_receipt": "evidence/attachment-smoothing-v051/verification/motion-visual-review.json",
+    "oidn_only_companion": "evidence/attachment-smoothing-v051/video/oidn-only-motion-speech.mp4",
+    "r2_media": "evidence/attachment-smoothing-v051/video/r2-native-motion-speech.mp4"
+  },
+  "historical_results": {
+    "diagnostic_c": {
+      "used_public_smooth_surface": false,
+      "application_sha256": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49",
+      "source_project_sha256": "86a1c40fe821d2e40e33c0ca64b29e98141e40653981fd994dede8e1ca91457c",
+      "mesh_bytes_equal_to_final_public_result": true,
+      "mesh_sha256": "a9ad730ec85016e4311140f74496fc4491af7914561b2a7a985541b49299587e",
+      "comparison_receipt": "evidence/attachment-smoothing-v051/verification/diagnostic-to-public-source-equivalence.json",
+      "limits": "Separate diagnostic operation and application identity; not used as final public consumer evidence."
+    },
+    "progress11_clip": {
+      "repository_version": "v0.5.1-progress.11",
+      "frames": 88,
+      "fps": 48,
+      "width": 480,
+      "height": 600,
+      "requalified_as_progress14": false
+    }
+  },
+  "retained_failures": [
+    {
+      "attempt": "actual_consumer_a",
+      "reason": "Missing Studio runtime path for trimesh; stopped before GLB export.",
+      "failure": "evidence/attachment-smoothing-v051/verification/consumer-a-failure.json",
+      "source_preservation": "evidence/attachment-smoothing-v051/verification/consumer-a-preservation.json",
+      "successful_successor": "actual_consumer_b"
+    },
+    {
+      "attempt": "native_reopened",
+      "reason": "Helper import failed.",
+      "failure": "evidence/attachment-smoothing-v051/verification/native-reopen-a-failure.json",
+      "successful_successor": "native_reopened_b"
+    },
+    {
+      "attempts": [
+        "smoothing_tests_a",
+        "smoothing_tests_b"
+      ],
+      "scope": "Test expectation and fixture corrections; earlier results retained separately.",
+      "record": "evidence/attachment-smoothing-v051/verification/implementation-freeze.json"
+    }
+  ],
+  "retention": {
+    "status": "archive_replay_verified",
+    "writers_settled": true,
+    "manifest": "evidence/attachment-smoothing-v051/retained-development/transport-manifest.json",
+    "replay_receipt": "evidence/attachment-smoothing-v051/retention/development.json",
+    "historical_source_files_read": false,
+    "live_session_relocation_qualified": false
+  },
+  "publication": {
+    "status": "published_with_this_version",
+    "parent_commit": "3a54b3e6df71eec392360c0b1d6d97c9cc5698e6",
+    "parent_tree": "4a36d67fa0b27fbf875d4dc84f5fe3a6dbc4b44a",
+    "published_commit": null,
+    "publication_record": "Exact commit/tree/ref readback follows this commit; the file cannot contain its own future commit hash."
+  },
+  "work_items": [
+    {
+      "id": "AS01",
+      "scope": "Diagnose source folds and compare smoothing geometry.",
+      "status": "measured",
+      "evidence": "evidence/attachment-smoothing-v051/verification/diagnostic-to-public-source-equivalence.json"
+    },
+    {
+      "id": "AS02",
+      "scope": "Public source-owned operation with ordinary undo and retained correspondence.",
+      "status": "qualified_with_declared_scope",
+      "evidence": "evidence/attachment-smoothing-v051/verification/public-operation.json"
+    },
+    {
+      "id": "AS03",
+      "scope": "Implementation checks and independent source audit.",
+      "status": "passed",
+      "evidence": [
+        "evidence/attachment-smoothing-v051/verification/tests-final.xml",
+        "evidence/attachment-smoothing-v051/verification/source-independent.json"
+      ]
+    },
+    {
+      "id": "AS04",
+      "scope": "Animated GLB, materials, clocks and actual ZIP restore in fresh process.",
+      "status": "passed",
+      "evidence": "evidence/attachment-smoothing-v051/verification/actual-consumer-summary.json"
+    },
+    {
+      "id": "AS05",
+      "scope": "Seven native reopened states and fixed raw PNG/EXR pair.",
+      "status": "passed",
+      "evidence": [
+        "evidence/attachment-smoothing-v051/verification/actual-consumer-measurements.json",
+        "evidence/attachment-smoothing-v051/verification/native-reopen.json"
+      ]
+    },
+    {
+      "id": "AS06",
+      "scope": "45-frame R2 execution, decoded video and audio verification.",
+      "status": "execution_verified",
+      "evidence": "evidence/attachment-smoothing-v051/verification/motion-metadata.json"
+    },
+    {
+      "id": "AS07",
+      "scope": "Same-frame R2 versus OIDN-only diagnosis and companion media.",
+      "status": "observed_quality_open",
+      "r2_perceptual_quality_accepted": false,
+      "evidence": "evidence/attachment-smoothing-v051/verification/motion-visual-review.json"
+    },
+    {
+      "id": "AS08",
+      "scope": "Exact retained artifact closure and independent archive replay.",
+      "status": "archive_replay_verified",
+      "evidence": "evidence/attachment-smoothing-v051/retention/development.json"
+    },
+    {
+      "id": "AS09",
+      "scope": "Scoped progress.14 publication and readback.",
+      "status": "published_with_this_version",
+      "evidence": "REPOSITORY_VERSION.json"
+    }
+  ],
+  "overall_acceptance": {
+    "all_hair_states": false,
+    "character": false,
+    "acting": false,
+    "r2_perceptual_quality": false,
+    "representative_character_set": false,
+    "town_game": false,
+    "film_modes": false,
+    "product": false
+  },
+  "continuing_goal": "Cổ/vai, mí, quang học mắt, giải phẫu, diễn xuất và chất lượng ảnh chuỗi tiếp tục được xử lý trên cùng nguồn; bộ sáu nhân vật, game thị trấn cùng hai chế độ phim giữ nguyên mục tiêu."
+}

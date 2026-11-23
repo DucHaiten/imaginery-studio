@@ -59,3 +59,13 @@ Progress.12 bổ sung tái sử dụng dữ liệu trong thao tác, tiến trìn
 ## Điểm tiếp tục sau progress.13
 
 Progress.13 bổ sung truyền trường skin và biểu cảm liên tục qua tam giác cha cho attachment. Bộ 52 phép kiểm, GLB với sáu thời điểm attachment và sáu thời điểm phần cha, bảy trạng thái hình học mở lại và cặp ảnh native có danh tính riêng. Độ co tam giác đo được giảm, còn vệt tối tóc vẫn hiện trong ảnh. Lần chia nhỏ bilinear được giữ như thử nghiệm chưa đạt mục tiêu hình ảnh. Đối chứng tư thế nghỉ và xoay cứng xác định nếp gập nguồn là phần cần xử lý tiếp; phép làm mượt hình học có thể dùng bộ chia bề mặt đã tồn tại. [Chỉ mục attachment](surface_attachment_work_index.json) ghi phạm vi và chứng cứ. Cổ/vai, mí, giải phẫu, diễn xuất và bộ sản phẩm đại diện tiếp tục mở.
+
+## Điểm tiếp tục sau progress.14
+
+Progress.14 đưa Catmull-Clark vào actor.smooth_surface. Lệnh đã vận hành công khai trên phần tóc của nguồn surface_weight_lbs, giữ mesh và binding gốc cùng ánh xạ hình học, UV trong dự án. Thao tác đổi một revision; phần cha, rig, skin, điều khiển khuôn mặt, timeline, vật liệu và nét sơn được bảo toàn theo các biên bản nguồn. Phạm vi hiện tại là một lần làm mượt trên một cage hợp lệ; metadata sở hữu thêm hoặc dấu vết smoothing có trước chưa được chuyển sang topology mới.
+
+78 ca kiểm triển khai, 22 phép kiểm nguồn độc lập, GLB tại sáu thời điểm attachment và sáu thời điểm phần cha, ZIP khôi phục trong tiến trình mới cùng 133 phép đối chiếu mesh ở bảy thời điểm đã đạt. Một cặp raw PNG/EXR sau khôi phục ZIP trùng từng byte ở cấu hình cố định. Hai vệt tối hẹp dựng đứng phía phải trán đã mất trong ảnh native đối chiếu. [Chỉ mục smoothing](attachment_smoothing_work_index.json) giữ nguồn vận hành cuối riêng với thử nghiệm C trước đó và clip progress.11.
+
+Chuỗi mới có 45 khung native ở 24 fps, dài 1,875 giây, 360 × 450 và 24 spp. R2 dùng lịch sử của 18 bộ phận biến dạng; cả render hình và thu dữ liệu chuyển động thực dùng hai luồng đã yêu cầu. Bộ đọc độc lập kiểm đủ đồng hồ hình và âm thanh. Bản chỉ OIDN được ghép từ các khung đối chứng đã có, giữ riêng clip R2 và toàn bộ raw. Đã xem đủ 45 khung của mỗi bản; chất lượng cảm nhận R2 và nhân vật chưa được nghiệm thu.
+
+Cơ chế xuất và mở lại không thay cho nghiệm thu hình ảnh. Chất lượng cảm nhận của R2 còn false; các đường trên trán, mặt cổ và phần sai lệch rõ hơn sau tái dựng được đối chiếu riêng với cùng khung native hoặc chỉ OIDN. Cổ/vai bị cắt, mí lõm, quang học mắt, giải phẫu và diễn xuất tiếp tục mở. Mục tiêu sáu nhân vật, game thị trấn và hai chế độ phim giữ nguyên; phát hành mốc này không đóng mục tiêu sản phẩm.
