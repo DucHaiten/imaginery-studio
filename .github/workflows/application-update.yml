@@ -40,12 +40,19 @@ concurrency:
 jobs:
   application-version:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out only the application version source
+        uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
+          fetch-depth: 1
+          # Sparse checkout uses a blob:none fetch, excluding retained evidence.
+          sparse-checkout: /app/imaginery/__init__.py
+          sparse-checkout-cone-mode: false
       - id: version
         run: |
           python - <<'PY'

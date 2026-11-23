@@ -1,0 +1,47 @@
+{
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "version": "v0.5.1-progress.15",
+  "source_commit": "6bb5cfe00e725081e995296695033c37c787ba9d",
+  "application_changed": false,
+  "steps": [
+    {
+      "id": "CI01",
+      "objective": "Identify actual failure",
+      "depends": [],
+      "status": "verified",
+      "evidence": "evidence/ci-version-checkout-v051/failure-diagnosis.json"
+    },
+    {
+      "id": "CI02",
+      "objective": "Use exact-commit single-file sparse checkout in both version gates",
+      "depends": [
+        "CI01"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "CI03",
+      "objective": "Exercise real filtered Git checkout and unchanged legacy guards",
+      "depends": [
+        "CI02"
+      ],
+      "status": "verified_six_cases",
+      "evidence": "evidence/ci-version-checkout-v051/sparse-checkout-verification.json"
+    },
+    {
+      "id": "CI04",
+      "objective": "Verify new published commit and both actual Actions runs",
+      "depends": [
+        "CI03"
+      ],
+      "status": "requires_postpublication_observation"
+    }
+  ],
+  "resume_after_repair": [
+    "Use the retained exact R2 replay and same-frame reference to resolve the observed temporal-presentation difference.",
+    "Extend the cropped neck/shoulder source while preserving current facial vertices, controls and manual edits.",
+    "Continue lids, eye optics, full anatomy and acting before qualifying the unchanged representative character, town and film outcomes."
+  ],
+  "native_character_verification_unchanged": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+  "windows_native_acceptance_changed": false
+}

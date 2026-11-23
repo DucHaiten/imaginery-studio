@@ -378,21 +378,21 @@
   "active_work_index": "docs/development/attachment_smoothing_work_index.json",
   "full_P2_complete": false,
   "current_qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
-  "repository_progress_version": "v0.5.1-progress.14",
+  "repository_progress_version": "v0.5.1-progress.15",
   "current_update": {
-    "version": "v0.5.1-progress.14",
+    "version": "v0.5.1-progress.15",
     "publication_state": "published_with_this_version",
-    "previous_published_commit": "3a54b3e6df71eec392360c0b1d6d97c9cc5698e6",
-    "application_changed": true,
+    "previous_published_commit": "6bb5cfe00e725081e995296695033c37c787ba9d",
+    "application_changed": false,
     "application_version": "0.5.1",
     "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
-    "scope": "source_owned_quad_surface_smoothing",
-    "decision": "evidence/attachment-smoothing-v051/qualification-decision.json",
-    "decision_sha256": "29eb819df2190632fbb909baff714d907f7e58df1f090d87b5797fb08bc4a0e3",
+    "scope": "ci_version_checkout_disk_exhaustion_repair",
+    "decision": "evidence/ci-version-checkout-v051/repair-receipt.json",
+    "decision_sha256": "99adab090c657927b41ce8d2addf0ea074ad4383d235b3489be5ac21982f17bf",
     "historical_evidence_rewritten": false,
     "product_accepted": false,
     "published_commit_sha": null,
-    "publication_record": "Exact commit/tree/ref readback follows this commit; the file cannot contain its own future commit hash."
+    "publication_record": "Exact commit and actual Actions results are verified after this commit."
   },
   "bounded_qualification": {
     "character_outcomes": 6,
@@ -416,7 +416,7 @@
     "progress_publication": "Publish bounded, verified advances before final target quality; increment the repository version on every publication.",
     "scope_rule": "Do not add old benchmark populations, areas or matrices to this representative set. Apply the dated user policy when older qualification scope differs."
   },
-  "upstream_checked": "3a54b3e6df71eec392360c0b1d6d97c9cc5698e6",
+  "upstream_checked": "6bb5cfe00e725081e995296695033c37c787ba9d",
   "published_update_history": {
     "v0.5.1-progress.6": {
       "version": "v0.5.1-progress.6",
@@ -585,6 +585,21 @@
       "product_accepted": false,
       "published_commit_sha": null,
       "publication_record": "Actual commit and tree are checked after the atomic ref update; this file cannot include its own future commit hash."
+    },
+    "v0.5.1-progress.14": {
+      "version": "v0.5.1-progress.14",
+      "publication_state": "published_with_this_version",
+      "previous_published_commit": "3a54b3e6df71eec392360c0b1d6d97c9cc5698e6",
+      "application_changed": true,
+      "application_version": "0.5.1",
+      "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+      "scope": "source_owned_quad_surface_smoothing",
+      "decision": "evidence/attachment-smoothing-v051/qualification-decision.json",
+      "decision_sha256": "29eb819df2190632fbb909baff714d907f7e58df1f090d87b5797fb08bc4a0e3",
+      "historical_evidence_rewritten": false,
+      "product_accepted": false,
+      "published_commit_sha": "6bb5cfe00e725081e995296695033c37c787ba9d",
+      "publication_record": "Exact commit/tree/ref readback follows this commit; the file cannot contain its own future commit hash."
     }
   },
   "verification_history": {
@@ -1430,10 +1445,10 @@
     }
   },
   "previous_published_update": {
-    "version": "v0.5.1-progress.13",
-    "commit": "3a54b3e6df71eec392360c0b1d6d97c9cc5698e6",
-    "tree": "4a36d67fa0b27fbf875d4dc84f5fe3a6dbc4b44a",
-    "application_implementation_hash": "384bd14d9324bdcaccc93d7ecd1b3189c957894465ce737d852ae9cb60867c49"
+    "version": "v0.5.1-progress.14",
+    "commit": "6bb5cfe00e725081e995296695033c37c787ba9d",
+    "tree": "927df1117ef5f30ef9f8710da7364696f1603d04",
+    "application_implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b"
   },
   "native_checkpoint_history": {
     "v0.5.1-progress.13": {
@@ -1473,5 +1488,12 @@
       "source_sha256": "5aa2d7c9fb1149867373deb8c26909bf81c769343ae88e43a9596699ec9bbed7",
       "original_source_and_prior_normal_correction_preserved": true
     }
+  },
+  "infrastructure_followup": {
+    "priority_from_user": "Repair previous failed checks before continuing application development",
+    "work_index": "docs/development/ci_version_checkout_work_index.json",
+    "local_verification_passed": true,
+    "application_work_frontier_preserved": true,
+    "actual_actions_result": "Pending publication; inspect Actions on the new commit"
   }
 }

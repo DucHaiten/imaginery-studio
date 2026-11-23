@@ -1,6 +1,18 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.14](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.15](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Sửa lỗi hết dung lượng khi kiểm phiên bản trên GitHub Actions
+
+Job application-version ở progress.14 dừng tại actions/checkout với lỗi No space left on device, trước khi đọc phiên bản. Cây repo chứa 9,300 GB dữ liệu tệp, trong đó 9,227 GB thuộc bằng chứng; bước kiểm chỉ cần app/imaginery/__init__.py, dung lượng 164 byte.
+
+Hai workflow application-update và complete-v050 giờ dùng sparse checkout đúng một tệp tại commit đã kích hoạt lần chạy, với thời hạn 10 phút cho job kiểm phiên bản. Sáu ca thử bằng Git thực xác nhận đúng phiên bản 0.4.0, 0.5.0 và 0.5.1 dù nhánh main đã chuyển tiếp; không tải các blob bằng chứng 25,17 MB trong bộ thử. Kết quả GitHub Actions của commit mới được đối chiếu sau khi công bố.
+
+Điều kiện đóng gói Windows cũ được giữ nguyên: windows-update dành cho 0.4.0 và windows-complete dành cho 0.5.0. Bỏ qua các job này khi ứng dụng là 0.5.1 là hành vi hiện có; bản sửa không xác nhận thêm nghiệm thu Windows 0.5.1. Mã ứng dụng, nguồn nhân vật và toàn bộ bằng chứng render của progress.14 giữ nguyên.
+
+[Nguyên nhân đã xác nhận](evidence/ci-version-checkout-v051/failure-diagnosis.json) · [Kiểm sparse checkout](evidence/ci-version-checkout-v051/sparse-checkout-verification.json) · [Chỉ mục sửa lỗi](docs/development/ci_version_checkout_work_index.json)
+
+Phiên bản repo: [v0.5.1-progress.14](https://github.com/DucHaiten/imaginery-studio/blob/6bb5cfe00e725081e995296695033c37c787ba9d/REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Làm mượt bề mặt tóc trên nguồn chỉnh sửa được
 
