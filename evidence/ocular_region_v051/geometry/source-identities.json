@@ -1,0 +1,102 @@
+{
+  "schema": "imaginery.ocular-geometry-evidence.v1",
+  "created_utc": "2026-11-23T04:39:37.751093+00:00",
+  "scope": "Canonical source geometry helper evidence; native appearance, mixed actor playback and export are separate consumer evidence.",
+  "pinned_sources": {
+    "base": {
+      "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+      "bytes": 1749303,
+      "repository_path": "evidence/oral_region_v051/source-package/reference/makehuman_base.obj"
+    },
+    "rig": {
+      "sha256": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+      "bytes": 117790,
+      "repository_path": "evidence/oral_region_v051/source-package/reference/default.mhskel"
+    },
+    "weights": {
+      "sha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+      "bytes": 897521,
+      "repository_path": "evidence/oral_region_v051/source-package/reference/default_weights.mhw"
+    },
+    "mapping": {
+      "sha256": "f64f14bf675276e75417f75fca6d4162dd772d285486aa58c83f39518c8d6b06",
+      "bytes": 118253,
+      "repository_path": "evidence/oral_region_v051/source-package/reference/source-mapping.npz"
+    }
+  },
+  "canonical_input_meshes": {
+    "anatomy": {
+      "sha256": "d733d7d60fd44caaf619b681b5c08f44a27bbf0b74237a5d310547f640033682",
+      "bytes": 259952,
+      "project_relative_path": "geometry/anatomy.ply",
+      "identical_to_final_author_prebind_part": true
+    },
+    "eye-0": {
+      "sha256": "eeb8db37b595fe8aa18c598ba5d2375e20347c7f58f501c8cfcb06f61242fbc8",
+      "bytes": 17566,
+      "project_relative_path": "geometry/eye-0.ply",
+      "identical_to_final_author_prebind_part": true
+    },
+    "eye-1": {
+      "sha256": "be88217fcf35ea9f55f5fd90817f1da93a871b5591a83e0bcc182495dfc49747",
+      "bytes": 17566,
+      "project_relative_path": "geometry/eye-1.ply",
+      "identical_to_final_author_prebind_part": true
+    }
+  },
+  "input_derivation": {
+    "specimen": "tools/qualify_face_normal_v051.py:specimen",
+    "neck_extent_face_heights": 0.5,
+    "cylindrical_source_seam": true,
+    "sphere_radius_m": 0.0115,
+    "sphere_segments": 24,
+    "sphere_rings": 12
+  },
+  "source_adapter_trace": {
+    "project_relative_path": "geometry/oral_region/3173a4f1852bead9fc52da91/ocular-makehuman-source.npz",
+    "sha256": "daa9dea01343f468ed4c858c3264e36f2b35e1fdd048375ee0c228ec8c2aa3d1",
+    "identical_to_final_author_project": true
+  },
+  "final_author_prebind_source": {
+    "attempt": "attempt_c",
+    "sha256": "eb33c3598c55369c94a907c72906e33bea5d323626fe3d38d63f0bea73206f23",
+    "record_scope": "Identity comparison only; root owns final author artifact packaging."
+  },
+  "implementation": {
+    "app/imaginery/ocular_geometry.py": {
+      "sha256": "f8bdacd9fee581562ad692e7e5b25fc59fe6ce0e3a40c816bd11467f0c88eaf5",
+      "bytes": 41101,
+      "repository_path": "app/imaginery/ocular_geometry.py"
+    },
+    "app/imaginery/ocular_makehuman.py": {
+      "sha256": "973116b8c9a4f1f78443cf46ee34ff832740e3429650a6a2185cb9681af153d9",
+      "bytes": 16237,
+      "repository_path": "app/imaginery/ocular_makehuman.py"
+    },
+    "tests/test_ocular_geometry_v051.py": {
+      "sha256": "fd5477e2a8accea80e13efa37e15a2898735d49db239b362eb0b21aa8206be6f",
+      "bytes": 6131,
+      "repository_path": "tests/test_ocular_geometry_v051.py"
+    },
+    "tests/test_ocular_makehuman_v051.py": {
+      "sha256": "dd130e7f5484e6618c511b95375f5cb5b55600732814d3649a1ffdb0ffec4752",
+      "bytes": 2189,
+      "repository_path": "tests/test_ocular_makehuman_v051.py"
+    },
+    "tools/qualify_face_normal_v051.py": {
+      "sha256": "c9aaca9e731b7608037b365d628429191859f67cf8a4d5a868293da3f9ad5538",
+      "bytes": 30130,
+      "repository_path": "tools/qualify_face_normal_v051.py"
+    }
+  },
+  "retrospective_diagnostic": {
+    "input": "unchanged original rejected arrays",
+    "original_reports_preserved": true,
+    "measurement": "imaginery.ocular_geometry.measure_lid_self_intersections",
+    "measured_later_with_frozen_final_checker": true,
+    "historical_generator_revision": "Not reconstructed; the retained numeric output is the diagnostic input.",
+    "observed_open_state_crossings_per_eye": 42,
+    "normal_dot_against_open_is_not_an_inversion_test": true
+  },
+  "source_archive_duplicated": false
+}

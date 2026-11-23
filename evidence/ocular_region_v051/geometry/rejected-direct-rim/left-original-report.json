@@ -1,0 +1,104 @@
+{
+  "method": "source-edge-anchored radial sleeves; piecewise spherical angular lid closure",
+  "source_parameter": "union of cumulative source arc-length parameters and uniform samples; every ordered source edge retained",
+  "inner_opening_height": "top/bottom projected envelope of the complete original rim at common horizontal coordinates",
+  "source_horizontal_folds": {
+    "upper": 6,
+    "lower": 0
+  },
+  "frame": {
+    "right": [
+      1.0,
+      2.0013107308288422e-11,
+      5.540771798193134e-12
+    ],
+    "up": [
+      4.6508334489267436e-11,
+      -3.428172918424335e-10,
+      1.0
+    ],
+    "forward": [
+      2.0902148442871512e-10,
+      -1.0,
+      -1.1842468392243657e-10
+    ]
+  },
+  "centre_m": [
+    0.031122499839829114,
+    0.01287499982237644,
+    0.0073749997866282
+  ],
+  "globe_radius_m": 0.01149999977948381,
+  "contact_radius_m": 0.01174999977948381,
+  "declared_vertex_clearance_m": 0.00025,
+  "blink_segments": 16,
+  "horizontal_samples": 86,
+  "radial_segments": 8,
+  "blink_radial_influence": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    1.0
+  ],
+  "inner_horizontal_span_fraction": 0.86,
+  "height_clip_count": {
+    "upper": 0,
+    "lower": 0
+  },
+  "closed_inner_edge_max_gap_m": 0.0,
+  "open_inner_edge_max_gap_m": 0.009181492871709713,
+  "outer_boundary_target_displacement_m": 0.0,
+  "source_rim_preserved": true,
+  "source_uv_semantics": "interpolated original UV is retained as ancestry; standalone nondegenerate sleeve UV uses common arc parameter and radial fraction",
+  "geometry_measurement": {
+    "parts": {
+      "upper": {
+        "sampled_states": 80,
+        "minimum_triangle_clearance_m": 0.00016124490950470034,
+        "minimum_triangle_area_m2": 4.0121291736925317e-10,
+        "minimum_normal_dot_open": -0.3213638864949672,
+        "maximum_interval_vertex_displacement_m": 0.0004397074263509567,
+        "complete_linear_interval_clearance_lower_bound_m": 0.00010628148121083075,
+        "worst_clearance_sample": {
+          "interval": 0,
+          "fraction": 0.0,
+          "triangle": 1201
+        },
+        "sampled_triangles_clear_globe": true,
+        "complete_linear_intervals_clear_globe": true,
+        "sampled_faces_keep_orientation": false
+      },
+      "lower": {
+        "sampled_states": 80,
+        "minimum_triangle_clearance_m": 0.000233316292942291,
+        "minimum_triangle_area_m2": 2.0807110100790757e-09,
+        "minimum_normal_dot_open": 0.2829538217449868,
+        "maximum_interval_vertex_displacement_m": 0.00014984133661749967,
+        "complete_linear_interval_clearance_lower_bound_m": 0.00021458612586510353,
+        "worst_clearance_sample": {
+          "interval": 0,
+          "fraction": 0.0,
+          "triangle": 1359
+        },
+        "sampled_triangles_clear_globe": true,
+        "complete_linear_intervals_clear_globe": true,
+        "sampled_faces_keep_orientation": true
+      }
+    },
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "scope": "actual sleeve triangles at every key and quarter/mid/three-quarter intervals; conservative motion bound for the complete linear intervals",
+    "minimum_triangle_clearance_m": 0.00016124490950470034,
+    "complete_linear_interval_clearance_lower_bound_m": 0.00010628148121083075,
+    "passed": false
+  },
+  "passed": false
+}

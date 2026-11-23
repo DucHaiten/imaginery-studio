@@ -1,0 +1,17 @@
+{
+  "kind": "observed-pytest-result",
+  "status": "failed",
+  "exit_code": 1,
+  "passed": 0,
+  "failed": 1,
+  "warnings": 1,
+  "duration_seconds": 22.92,
+  "test": "tests/test_ocular_region_v051.py::test_mixed_actor_and_retained_owners_survive_real_dependency_relocation",
+  "failure": "ValueError: The truth value of an array with more than one element is ambiguous.",
+  "cause": "Test-only: np.array_equal was applied to a nested normal-frame dictionary. The test now recursively compares dictionary values and arrays.",
+  "checks_reached_before_failure": [
+    "Original and relocated oral/ocular IDs match and independently recompute",
+    "Original and relocated actor both pass read_composition and retained dependency checks"
+  ],
+  "scope": "Observed local correction attempt, not a qualification receipt."
+}

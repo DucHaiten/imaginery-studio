@@ -1,0 +1,66 @@
+{
+  "schema": "imaginery.retained-transport-test-evidence.v1",
+  "files": [
+    {
+      "source": "/workspace/scratch/99ff4a70ea10/transport_validation/pytest-initial.log",
+      "path": "pytest-initial.log",
+      "bytes": 97,
+      "sha256": "51f5550d86043279227c92b72199d4ee1f66d30623405f70c98442058ffe76c7"
+    },
+    {
+      "source": "/workspace/scratch/99ff4a70ea10/transport_validation/pytest.log",
+      "path": "pytest.log",
+      "bytes": 99,
+      "sha256": "ec6081cec3685e19924c1fdf4906dd4e5512535c476fa9108eac23edb56b3154"
+    },
+    {
+      "source": "/workspace/scratch/99ff4a70ea10/transport_validation/pytest.xml",
+      "path": "pytest.xml",
+      "bytes": 2250,
+      "sha256": "1d65dbfb8bca1d9273a530975b00be17fa4eefb057dc6bc190ccd70a4a233d28"
+    },
+    {
+      "source": "/workspace/scratch/99ff4a70ea10/transport_validation/pytest-final.log",
+      "path": "pytest-final.log",
+      "bytes": 99,
+      "sha256": "3bbb215f351550f6a49ca26a4a4f1a59796c44e70cfa771efef2775978f90e9b"
+    },
+    {
+      "source": "/workspace/scratch/99ff4a70ea10/transport_validation/pytest-final.xml",
+      "path": "pytest-final.xml",
+      "bytes": 2646,
+      "sha256": "9af7d8eef4f0d61b84dc18cc525f66fe219aec9b5ee3a2892395a99882cde299"
+    }
+  ],
+  "final_passing_run": {
+    "log": "pytest-final.log",
+    "junit": "pytest-final.xml",
+    "passed": 18,
+    "scope": "Exact helper and test source identities in ../transport-proof.json. Focused lossless transport, deterministic grouping, unsafe/duplicate/missing/unknown/changed membership, source/container symlinks, expected archive identity, original part order, manifest replacement and callback isolation."
+  },
+  "historical_runs": [
+    {
+      "log": "pytest-initial.log",
+      "scope": "Environment bootstrap failure: default interpreter could not find pytest. No test case executed."
+    },
+    {
+      "log": "pytest.log",
+      "junit": "pytest.xml",
+      "passed": 15,
+      "scope": "Earlier helper revision before read-only review fixes. Exact historical source bytes were not captured; this run is not attributed to the final helper."
+    }
+  ],
+  "proof_sha256": "a44831305de295bc60ed78ecf5c6ed41466bca9788acfbd937fa64c0ae3cd450",
+  "final_helper": {
+    "bytes": 24002,
+    "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/transport_retained_evidence.py",
+    "sha256": "05496c5e61bc30201896fc0c155c2785e4e289f6abb1a3aca64dc510a406a59c"
+  },
+  "final_test": {
+    "bytes": 11172,
+    "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tests/test_retained_transport_v051.py",
+    "sha256": "7adf11b382433021b77dd873c07dec7277067f0f4f6eb8ec68ad326d9fde9f87"
+  },
+  "source_archive_modified": false,
+  "product_accepted": false
+}

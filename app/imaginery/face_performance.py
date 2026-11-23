@@ -20,6 +20,8 @@ from scipy.spatial import cKDTree
 from .store import digest,atomic_json
 
 FACE_PERFORMANCE_COMMANDS={
+    'face.bind_ocular_region':'Bind source-owned eyelid sleeves, visible iris/pupil and native gaze joints while preserving retained oral source and material coordinates.',
+    'face.animate_ocular':'Compose editable blink and look controls with an existing speech and body performance on the same clock.',
     'face.bind_oral_region':'Bind retained lip rims, source oral components and a native jaw joint while preserving the actor and its surface strokes.',
     'face.build_rig':'Bind target facial landmarks, active skin vertices and protected neck/clothing to a reusable facial deformation rig.',
     'face.from_video':'Infer facial expression from actual decoded video landmarks and author a target-preserving native morph clip.',
@@ -99,6 +101,11 @@ def _target(source,args,root):
             raise ValueError('Facial oral target needs one retained native owner')
         from .oral_region import validate_oral_binding
         result['oral_region'] = validate_oral_binding(oral[0], root)
+    ocular = [actor for actor in source.get('actors', {}).values() if actor['entity_id'] == target and actor.get('ocular_region')]
+    if ocular:
+        if len(ocular) != 1: raise ValueError('Facial ocular target needs one retained native owner')
+        from .ocular_region import validate_ocular_binding
+        result['ocular_region'] = validate_ocular_binding(ocular[0], root)
     return result
 
 
@@ -279,6 +286,12 @@ def dispatch_face_performance(name,args,source,root):
     if name=='face.bind_oral_region':
         from .oral_region import bind_oral_region
         return bind_oral_region(source,root,args)
+    if name=='face.bind_ocular_region':
+        from .ocular_region import bind_ocular_region
+        return bind_ocular_region(source,root,args)
+    if name=='face.animate_ocular':
+        from .ocular_region import animate_ocular
+        return animate_ocular(source,root,args)
     rig=_target(source,args,root)
     if name=='face.build_rig':
         proposal=copy.deepcopy(source);record={'entity_id':rig['entity_id'],'landmark_vertices':{str(k):v for k,v in rig['anchors'].items()},

@@ -1,0 +1,154 @@
+{
+  "schema": "imaginery.diagnostic-summary.v1",
+  "attempt": "attempt_b",
+  "accepted": false,
+  "recorded_author_implementation_sha256": "4673cb5277475d2ceb54b69f42cc1179cd1201e5c25933d2fddd0a30d5db925d",
+  "author_state": "authored_not_visually_accepted",
+  "public_operations": [
+    {
+      "name": "face.bind_ocular_region",
+      "request": "bind-request.json",
+      "result": "bind-result.json"
+    },
+    {
+      "name": "face.animate_ocular",
+      "request": "animate-request.json",
+      "result": "animate-result.json"
+    }
+  ],
+  "old_vertices_preserved": 10256,
+  "removed_socket_faces": 1468,
+  "author_composition_evaluation": {
+    "status": "PASS",
+    "sampled_times": [
+      {
+        "time_seconds": 0.23092244897959185,
+        "roundtrip_max_error_m": 0.0,
+        "protected_facial_displacement_m": 0.0,
+        "native_surface_vertices": 77820,
+        "native_source_only_vertices": 0,
+        "source_only_facial_displacement_m": 0.0,
+        "source_only_protected_facial_displacement_m": 0.0
+      },
+      {
+        "time_seconds": 0.33776326530612244,
+        "roundtrip_max_error_m": 0.0,
+        "protected_facial_displacement_m": 0.0,
+        "native_surface_vertices": 77820,
+        "native_source_only_vertices": 0,
+        "source_only_facial_displacement_m": 0.0,
+        "source_only_protected_facial_displacement_m": 0.0
+      },
+      {
+        "time_seconds": 0.5840979591836735,
+        "roundtrip_max_error_m": 0.0,
+        "protected_facial_displacement_m": 0.0,
+        "native_surface_vertices": 77820,
+        "native_source_only_vertices": 0,
+        "source_only_facial_displacement_m": 0.0,
+        "source_only_protected_facial_displacement_m": 0.0
+      },
+      {
+        "time_seconds": 1.0731102040816327,
+        "roundtrip_max_error_m": 0.0,
+        "protected_facial_displacement_m": 0.0,
+        "native_surface_vertices": 77820,
+        "native_source_only_vertices": 0,
+        "source_only_facial_displacement_m": 0.0,
+        "source_only_protected_facial_displacement_m": 0.0
+      }
+    ],
+    "max_roundtrip_error_m": 0.0,
+    "max_protected_displacement_m": 0.0,
+    "max_expression_displacement_m": 0.00636814011225544,
+    "owner": "native_actor",
+    "source_coverage": {
+      "source_vertices": 15706,
+      "source_surface_vertices": 15006,
+      "source_only_vertices": 700,
+      "source_only_protected_vertices": 4,
+      "source_only_scope": "retained source identity and complete protected facial displacement; absent from rendered triangle comparison"
+    },
+    "scope": "Native rendered-triangle morph-before-skin replay and all protected source facial deltas; body motion may move protected vertices"
+  },
+  "clock": {
+    "duration_seconds": 1.3583673469387756,
+    "original_keys": 69,
+    "composed_keys": 108,
+    "original_source_keys_preserved": true,
+    "measured_jaw_samples": 11,
+    "maximum_recorded_jaw_difference_deg": 0.0
+  },
+  "consumer": {
+    "record": "consumer-diagnostic.json",
+    "passed": true,
+    "checks": {
+      "source_ownership": true,
+      "retained_performance": true,
+      "native_glb": true,
+      "joint_equations": true,
+      "material_owners": true,
+      "sampled_ocular_geometry": true
+    },
+    "failures": [],
+    "sample_count": 11,
+    "scope": "Actual native and decoded GLB corners, normals, UV, source ownership, retained speech coefficients, gaze equations and sampled lid triangle clearance",
+    "helpers": [
+      {
+        "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/consume_ocular_region_v051.py",
+        "sha256": "8a23c743cf8bec6c88624edbf4eaa5fa54cc61829993dc45581cae6ad9f44cb6"
+      },
+      {
+        "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/consume_oral_region_v051.py",
+        "sha256": "180e0a043d149ad71fde50cf818273e4df7bf8ff350d91a6de673d45a055c681"
+      },
+      {
+        "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/consume_face_normal_v051.py",
+        "sha256": "87cc450d9ab9f57231adcd1bf6808320631384457d0f64ec2b0536454eecc037"
+      }
+    ],
+    "source_revision": 50,
+    "source_sha256": "51d51cc06243d4a76c60e60caf006f8c1b0d1973f9d3a7acea8ee30b4c9ec4d5",
+    "source_sha256_matches_authored_canonical_json": true
+  },
+  "failed_geometry_samples": [],
+  "geometry_report_scope": [
+    {
+      "eye": "left",
+      "passed": true,
+      "method": "source-edge-anchored radial sleeves; piecewise spherical angular lid closure",
+      "source_horizontal_folds": {
+        "upper": 6,
+        "lower": 0
+      },
+      "has_source_collar": false,
+      "has_self_intersection_measurement": false
+    },
+    {
+      "eye": "right",
+      "passed": true,
+      "method": "source-edge-anchored radial sleeves; piecewise spherical angular lid closure",
+      "source_horizontal_folds": {
+        "upper": 7,
+        "lower": 0
+      },
+      "has_source_collar": false,
+      "has_self_intersection_measurement": false
+    }
+  ],
+  "visual_acceptance_claimed": false,
+  "complete_animation_collision_acceptance_claimed": false,
+  "status": "diagnostic_direct_rim_and_failed_public_render",
+  "public_render": {
+    "job": "public-render/job.json",
+    "job_id": "render_5a6874339dea",
+    "status": "failed",
+    "error": "Retained oral binding is absent, stale or altered",
+    "revision": 52,
+    "recorded_render_implementation_sha256": "3a6230bd870086ebf2b6dcedc4bc79b6ec98fc51ec58006e2a5426e0653082b9"
+  },
+  "diagnosis": "Authoring and the recorded bounded consumer passed. The direct-rim construction was rejected for folded lid geometry; its original reports did not include a self-intersection measurement. A subsequent public render failed during retained dependency relocation.",
+  "separate_fold_diagnosis": "../../geometry/rejected-direct-rim/",
+  "fold_evidence_scope": "The sibling geometry package retains a separate retrospective crossing measurement for the rejected direct-rim construction. Its reports are not substituted for this original consumer record.",
+  "frozen_end_to_end_acceptance": false
+}

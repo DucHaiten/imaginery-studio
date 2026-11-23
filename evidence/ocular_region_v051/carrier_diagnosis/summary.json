@@ -1,0 +1,140 @@
+{
+  "schema": "imaginery.ocular-carrier-diagnosis-summary.v1",
+  "attempt": "attempt_c",
+  "observed_posed_failure_is_real": true,
+  "bad_triangle_clearances": [
+    {
+      "time_seconds": 0.5161795918367347,
+      "part_id": "ocular-right-upper-lid",
+      "triangle": 106,
+      "clearance_m": -6.585771560833203e-05
+    },
+    {
+      "time_seconds": 1.3583673469387756,
+      "part_id": "ocular-left-upper-lid",
+      "triangle": 70,
+      "clearance_m": -0.0003035146855743121
+    },
+    {
+      "time_seconds": 1.3583673469387756,
+      "part_id": "ocular-left-lower-lid",
+      "triangle": 61,
+      "clearance_m": -0.0008337710764481435
+    }
+  ],
+  "missing_original_body_key_seconds": 1.2,
+  "left_original_boundary_at_missing_key": {
+    "minimum_edge_clearance_m": -0.000588590779780648,
+    "minimum_vertex_clearance_m": -0.0005288732913037997,
+    "worst_edge_source_vertices": [
+      2332,
+      2329
+    ],
+    "worst_edge_fraction": 0.43976141189865325,
+    "worst_edge_closest_m": [
+      0.05069973309690212,
+      0.004347695535245096,
+      0.00882667785909838
+    ],
+    "worst_vertex_source_index": 2332,
+    "worst_vertex_position_m": [
+      0.04972409218809413,
+      0.003872364206293162,
+      0.008467574475917807
+    ]
+  },
+  "current_to_source_carrier_centre_difference_m_at_missing_key": 0.0061215665390027384,
+  "source_carrier_boundary_clearance_at_missing_key": {
+    "minimum_edge_clearance_m": 0.003898887040672731,
+    "minimum_vertex_clearance_m": 0.003901094348199751,
+    "worst_edge_source_vertices": [
+      3276,
+      3795
+    ],
+    "worst_edge_fraction": 0.7637352713976302,
+    "worst_edge_closest_m": [
+      0.033605573766526176,
+      0.005633556174612635,
+      0.009054600643822642
+    ],
+    "worst_vertex_source_index": 3795,
+    "worst_vertex_position_m": [
+      0.0338211713918604,
+      0.005506569180972494,
+      0.008981272632976711
+    ]
+  },
+  "simulation": {
+    "sample_times": [
+      0.0,
+      0.26488163265306125,
+      0.3395918367346939,
+      0.4618448979591837,
+      0.5161795918367347,
+      0.6,
+      0.7335183673469389,
+      0.8286040816326531,
+      0.9236897959183674,
+      0.9984000000000001,
+      1.0731102040816327,
+      1.2,
+      1.3583673469387756,
+      1.8
+    ],
+    "summary": {
+      "exact": {
+        "minimum_clearance_m": 0.00022664200015400424,
+        "worst": {
+          "time": 0.5161795918367347,
+          "eye": "left",
+          "lid": "ocular-left-upper-lid",
+          "triangle": 1605,
+          "clearance_m": 0.00022664200015400424
+        },
+        "maximum_fit_centre_error_m": 0,
+        "maximum_fit_rotation_component_error": 0
+      },
+      "four_original_keys": {
+        "minimum_clearance_m": 0.0002249213524468923,
+        "worst": {
+          "time": 0.5161795918367347,
+          "eye": "left",
+          "lid": "ocular-left-upper-lid",
+          "triangle": 1605,
+          "clearance_m": 0.0002249213524468923
+        },
+        "maximum_fit_centre_error_m": 0.0006582876677901527,
+        "maximum_fit_rotation_component_error": 0.0009648800689554095
+      }
+    },
+    "negative": [],
+    "original_frame_times_and_pose_entries_preserved": true,
+    "old_eye_skin_rigid_fit_max_m": {
+      "left": 0.00032750542863418627,
+      "right": 0.00022670549287183162
+    }
+  },
+  "helper_oracle": {
+    "method": "scipy Rotation.align_vectors on centered original skinned eye rows at every original body key",
+    "validation": {
+      "passed": true,
+      "carriers": [
+        "diagnostic-carrier-left",
+        "diagnostic-carrier-right"
+      ],
+      "checked_static_pose": true,
+      "checked_motion_frames": 4,
+      "independently_rederived_from_previous_actor": true,
+      "source_joint_pose_entries_exact": true,
+      "source_frame_metadata_exact": true
+    },
+    "maximum_rotation_component_error": 9.992007221626409e-16,
+    "maximum_fitted_centre_error_m": 1.5048163733240194e-17,
+    "altered_carrier_translation_m": 0.0001,
+    "altered_carrier_translation_rejected": true,
+    "rejection": "Ocular source carrier pose differs from the original eye rigid fit",
+    "original_body_key_count": 4,
+    "migrated_body_key_count": 4
+  },
+  "scope": "14 explicit sample/body-key states and four source-key carrier construction; native visual and final exported actor qualification are separate."
+}

@@ -1,0 +1,107 @@
+{
+  "invocation_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "/workspace/scratch/abbc1039cb88/prepare_ocular_video_review.py",
+    "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/native-speech-review.mp4",
+    "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/video-review",
+    "--repository",
+    "/workspace/scratch/abbc1039cb88/imaginery-studio",
+    "--font",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+  ],
+  "invocation_shell": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 /workspace/scratch/abbc1039cb88/prepare_ocular_video_review.py /workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/native-speech-review.mp4 /workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/video-review --repository /workspace/scratch/abbc1039cb88/imaginery-studio --font /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+  "original_cli_argv": [
+    "/workspace/scratch/abbc1039cb88/prepare_ocular_video_review.py",
+    "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/native-speech-review.mp4",
+    "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/video-review",
+    "--repository",
+    "/workspace/scratch/abbc1039cb88/imaginery-studio"
+  ],
+  "subprocesses": [
+    {
+      "purpose": "ffmpeg version",
+      "argv": [
+        "/usr/bin/ffmpeg",
+        "-version"
+      ],
+      "shell": "/usr/bin/ffmpeg -version"
+    },
+    {
+      "purpose": "ffprobe version",
+      "argv": [
+        "/usr/bin/ffprobe",
+        "-version"
+      ],
+      "shell": "/usr/bin/ffprobe -version"
+    },
+    {
+      "purpose": "existing decoder probe",
+      "argv": [
+        "/usr/bin/ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_streams",
+        "-show_frames",
+        "-of",
+        "json",
+        "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/native-speech-review.mp4"
+      ],
+      "shell": "/usr/bin/ffprobe -v error -select_streams v:0 -show_streams -show_frames -of json /workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/native-speech-review.mp4"
+    },
+    {
+      "purpose": "existing decoder RGB baseline",
+      "argv": [
+        "/usr/bin/ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/native-speech-review.mp4",
+        "-map",
+        "0:v:0",
+        "-vsync",
+        "0",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "pipe:1"
+      ],
+      "shell": "/usr/bin/ffmpeg -v error -i /workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/native-speech-review.mp4 -map 0:v:0 -vsync 0 -f rawvideo -pix_fmt rgb24 pipe:1"
+    },
+    {
+      "purpose": "exact RGB PNG extraction with actual frame PTS",
+      "argv": [
+        "/usr/bin/ffmpeg",
+        "-hide_banner",
+        "-nostdin",
+        "-n",
+        "-loglevel",
+        "info",
+        "-copyts",
+        "-i",
+        "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/native-speech-review.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-sn",
+        "-dn",
+        "-vf",
+        "format=rgb24,showinfo",
+        "-vsync",
+        "0",
+        "-c:v",
+        "png",
+        "-pix_fmt",
+        "rgb24",
+        "-start_number",
+        "0",
+        "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/video-review/frames/frame_%06d.png"
+      ],
+      "shell": "/usr/bin/ffmpeg -hide_banner -nostdin -n -loglevel info -copyts -i /workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/native-speech-review.mp4 -map 0:v:0 -an -sn -dn -vf format=rgb24,showinfo -vsync 0 -c:v png -pix_fmt rgb24 -start_number 0 /workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/video-review/frames/frame_%06d.png"
+    }
+  ],
+  "sheet_assembly": "Pillow RGB paste at integer coordinates, separate text bands, no scaling",
+  "pillow_version": "13.0.0"
+}

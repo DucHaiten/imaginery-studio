@@ -1,0 +1,79 @@
+{
+  "schema": "imaginery.ocular-resume-canonical-integration.v1",
+  "observed_utc": "2026-11-23T06:02:14.331027+00:00",
+  "passed": true,
+  "checks": {
+    "original_B_continuation_completed_before_adoption": true,
+    "original_B_root_evidence_unchanged": true,
+    "original_B_producer_preserved": true,
+    "canonical_helper_exact_tested_revision": true,
+    "twelve_integrated_recovery_cases_pass": true,
+    "frozen_application_unchanged": true
+  },
+  "test_counts": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "/workspace/scratch/abbc1039cb88/imaginery-studio/tests/test_ocular_resume_v051.py",
+    "--junitxml=/workspace/scratch/abbc1039cb88/imaginery-studio/evidence/ocular_region_v051/continuation_tooling/canonical-resume-integration/pytest.xml"
+  ],
+  "returncode": 0,
+  "prior_helper": {
+    "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/resume_ocular_region_v051.py",
+    "bytes": 17069,
+    "sha256": "ad55f41f37fcbc082705243d6b3972680b5a7c099633b9ce65afa97f7f2e0e10"
+  },
+  "canonical_helper": {
+    "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/resume_ocular_region_v051.py",
+    "bytes": 25232,
+    "sha256": "b1e3ad3d81bec0b7a12ed5aaacf87276a0675987773aeff683773220bd4bf57e"
+  },
+  "canonical_test": {
+    "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tests/test_ocular_resume_v051.py",
+    "bytes": 12089,
+    "sha256": "829fb5d8d24ab71eaee9c8524fd2c2e322d4e2d5d94fb86fa5c68d614e866996"
+  },
+  "retained_B_producer": {
+    "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/continuation-source.py",
+    "bytes": 17069,
+    "sha256": "ad55f41f37fcbc082705243d6b3972680b5a7c099633b9ce65afa97f7f2e0e10"
+  },
+  "source_B_summary": {
+    "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/summary.json",
+    "bytes": 4064,
+    "sha256": "66ce358e0ff20726a6bdcdd6d0e6e1ae4d3036fe1e00fd56d25f01280a8a052d"
+  },
+  "draft_test_receipt": {
+    "path": "/workspace/scratch/99ff4a70ea10/resume_fix/test-receipt.json",
+    "bytes": 3053,
+    "sha256": "ed979d3574d302d892dfe8ac5935e0a8cb8a2fa59ee7f250cd699d14f8c595b3"
+  },
+  "real_output_recovery_proof": {
+    "path": "/workspace/scratch/99ff4a70ea10/resume_fix/actual_completion_recovery/real-output-proof.json",
+    "bytes": 4929,
+    "sha256": "7582dbacd8ecd94149b9828bb2571295b7f0f8e4f82f1515941fb9457e463af6"
+  },
+  "outputs": [
+    {
+      "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/evidence/ocular_region_v051/continuation_tooling/canonical-resume-integration/pytest.log",
+      "bytes": 99,
+      "sha256": "c16c68f86ee0c4e8cfd0af3f76078be45441ee151395fbde5800145c08e189b5"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/evidence/ocular_region_v051/continuation_tooling/canonical-resume-integration/pytest.xml",
+      "bytes": 1940,
+      "sha256": "345e7673e3704fc2c924af9c3c3618b81921551512d876e212cda4363bf8b7b7"
+    }
+  ],
+  "application_implementation_sha256": "0e7939b25432d6c9118a3d4f9a709bdd04d39ca2ca9816b4d0621d02ac85b204",
+  "scope": "Later helper reliability revision and canonical test import; original B native production retains its earlier captured producer.",
+  "new_native_render_claimed": false,
+  "product_accepted": false
+}

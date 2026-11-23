@@ -1,0 +1,4726 @@
+{
+  "schema": "imaginery.independent-ocular-region-consumer.v051",
+  "passed": true,
+  "artifact": {
+    "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_b/consumer-diagnostic.glb",
+    "sha256": "ed2b5c0dbffb5cfa47db0fdc9e631b63f4efd94dcb9618291521c2cbce40f464",
+    "bytes": 19800648
+  },
+  "limits": {
+    "position_m": 1e-06,
+    "normal_component": 2e-06,
+    "rotation_component": 2e-06,
+    "rigidity_m": 1e-06,
+    "closed_edge_gap_m": 1e-06,
+    "minimum_triangle_clearance_m": 0.0
+  },
+  "checks": {
+    "source_ownership": true,
+    "retained_performance": true,
+    "native_glb": true,
+    "joint_equations": true,
+    "material_owners": true,
+    "sampled_ocular_geometry": true
+  },
+  "samples": [
+    {
+      "time_seconds": 0.0,
+      "eyes": [
+        {
+          "id": "left",
+          "sphere_part_id": "eye-0",
+          "spheres": {
+            "native": {
+              "centre": [
+                0.031122499839664763,
+                0.012874999822376434,
+                0.0073749997890280306
+              ],
+              "radius_m": 0.011499999781801867,
+              "enclosing_radius_m": 0.01150000174032286,
+              "sphere_fit_max_m": 1.958520992953461e-09,
+              "source_radius_error_m": 0.0
+            },
+            "glb": {
+              "centre": [
+                0.03112249997180518,
+                0.012874989839214337,
+                0.007374998737299083
+              ],
+              "radius_m": 0.011499999781801861,
+              "enclosing_radius_m": 0.011500001740322861,
+              "sphere_fit_max_m": 1.9585209998923547e-09,
+              "source_radius_error_m": 5.204170427930421e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-left-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00016124271731920992,
+                "minimum_triangle_area_m2": 4.0116711382630494e-10,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.000161242858167647,
+                "minimum_triangle_area_m2": 4.0114465686168616e-10,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-left-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023331461895568367,
+                "minimum_triangle_area_m2": 2.0811200884037248e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023331345691718526,
+                "minimum_triangle_area_m2": 2.080843343497293e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 4.452415853220293e-17,
+            "edge_length_max_m": 8.673617379884035e-18,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 3.469446951953614e-18,
+            "edge_length_max_m": 0.0,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.009181492492600841,
+            "glb": 0.009181492599353806
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        },
+        {
+          "id": "right",
+          "sphere_part_id": "eye-1",
+          "spheres": {
+            "native": {
+              "centre": [
+                -0.03042749987578018,
+                0.012874999822376432,
+                0.007374999789028033
+              ],
+              "radius_m": 0.011499999766676317,
+              "enclosing_radius_m": 0.01150000168347733,
+              "sphere_fit_max_m": 1.9168010130521385e-09,
+              "source_radius_error_m": 0.0
+            },
+            "glb": {
+              "centre": [
+                -0.030427499382230317,
+                0.012874988428660205,
+                0.007375000382502584
+              ],
+              "radius_m": 0.011499999766676311,
+              "enclosing_radius_m": 0.011500001683477326,
+              "sphere_fit_max_m": 1.916801014786862e-09,
+              "source_radius_error_m": 5.204170427930421e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-right-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00016124307577470784,
+                "minimum_triangle_area_m2": 2.027257799796868e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00016124196859773447,
+                "minimum_triangle_area_m2": 2.0272568604379954e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-right-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023331370662110773,
+                "minimum_triangle_area_m2": 2.079657428193567e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023331234082653134,
+                "minimum_triangle_area_m2": 2.079920386135632e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 7.750642767178873e-17,
+            "edge_length_max_m": 9.540979117872439e-18,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 7.757919228897728e-18,
+            "edge_length_max_m": 0.0,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.009181492492600841,
+            "glb": 0.009181492599353806
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "time_seconds": 0.26488163265306125,
+      "eyes": [
+        {
+          "id": "left",
+          "sphere_part_id": "eye-0",
+          "spheres": {
+            "native": {
+              "centre": [
+                0.023350299758267887,
+                0.013367425049149208,
+                0.007548616295499572
+              ],
+              "radius_m": 0.011499999947273158,
+              "enclosing_radius_m": 0.011500002980963082,
+              "sphere_fit_max_m": 3.03368992427e-09,
+              "source_radius_error_m": 1.6547129118305026e-10
+            },
+            "glb": {
+              "centre": [
+                0.02335030035532454,
+                0.013367416037718976,
+                0.007548615978156048
+              ],
+              "radius_m": 0.011499999781801868,
+              "enclosing_radius_m": 0.01150000174032286,
+              "sphere_fit_max_m": 1.9585209912187374e-09,
+              "source_radius_error_m": 1.734723475976807e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-left-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0001889372368221818,
+                "minimum_triangle_area_m2": 1.9821528557540825e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00018893864676594076,
+                "minimum_triangle_area_m2": 1.982185547538168e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-left-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023606765768297878,
+                "minimum_triangle_area_m2": 2.1521072049223987e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0002360689787530082,
+                "minimum_triangle_area_m2": 2.151632925926247e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 4.413328811156605e-17,
+            "edge_length_max_m": 8.673617379884035e-18,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 2.1715761314608282e-09,
+            "edge_length_max_m": 1.966185813120913e-09,
+            "passed": true
+          },
+          "source_blink": 0.25,
+          "inner_edge_max_gap_m": {
+            "native": 0.006968337125365116,
+            "glb": 0.006968337761916952
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        },
+        {
+          "id": "right",
+          "sphere_part_id": "eye-1",
+          "spheres": {
+            "native": {
+              "centre": [
+                -0.038125154327294825,
+                0.01034008248252012,
+                0.007469835648534882
+              ],
+              "radius_m": 0.01149999994411619,
+              "enclosing_radius_m": 0.011500003217992473,
+              "sphere_fit_max_m": 3.273876282919308e-09,
+              "source_radius_error_m": 1.774398735582272e-10
+            },
+            "glb": {
+              "centre": [
+                -0.038125153302694774,
+                0.010340072008405076,
+                0.007469836852292609
+              ],
+              "radius_m": 0.011499999766676317,
+              "enclosing_radius_m": 0.011500001683477333,
+              "sphere_fit_max_m": 1.9168010165215854e-09,
+              "source_radius_error_m": 0.0
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-right-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0001889378541059493,
+                "minimum_triangle_area_m2": 8.455198552273649e-10,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0001889377992414093,
+                "minimum_triangle_area_m2": 8.458096613409969e-10,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-right-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0002360665181469178,
+                "minimum_triangle_area_m2": 2.0941969878506354e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023606781573938702,
+                "minimum_triangle_area_m2": 2.0943314473412477e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 4.252947998150542e-17,
+            "edge_length_max_m": 1.1709383462843448e-17,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 2.1360317495692997e-09,
+            "edge_length_max_m": 3.203565623714766e-09,
+            "passed": true
+          },
+          "source_blink": 0.25,
+          "inner_edge_max_gap_m": {
+            "native": 0.0069683375835258065,
+            "glb": 0.006968337878791562
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "time_seconds": 0.3395918367346939,
+      "eyes": [
+        {
+          "id": "left",
+          "sphere_part_id": "eye-0",
+          "spheres": {
+            "native": {
+              "centre": [
+                0.021122540095648002,
+                0.013475211176459773,
+                0.007653119375975043
+              ],
+              "radius_m": 0.011499999687819494,
+              "enclosing_radius_m": 0.011500002180393232,
+              "sphere_fit_max_m": 2.4925737376890744e-09,
+              "source_radius_error_m": 9.39823722317934e-11
+            },
+            "glb": {
+              "centre": [
+                0.021122540863363026,
+                0.013475202486393544,
+                0.007653119394762451
+              ],
+              "radius_m": 0.011499999781801867,
+              "enclosing_radius_m": 0.011500001740322865,
+              "sphere_fit_max_m": 1.9585209981576313e-09,
+              "source_radius_error_m": 0.0
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-left-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00021123027026291076,
+                "minimum_triangle_area_m2": 1.99043704727152e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0002112309789077324,
+                "minimum_triangle_area_m2": 1.990271870480319e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-left-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023843176750169837,
+                "minimum_triangle_area_m2": 2.160424197493251e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023843125562459863,
+                "minimum_triangle_area_m2": 2.1605121233359755e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 3.836053764134925e-17,
+            "edge_length_max_m": 9.540979117872439e-18,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 1.5835716996587306e-09,
+            "edge_length_max_m": 1.7350878325252117e-09,
+            "passed": true
+          },
+          "source_blink": 0.5,
+          "inner_edge_max_gap_m": {
+            "native": 0.004684948144159317,
+            "glb": 0.0046849479113595036
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        },
+        {
+          "id": "right",
+          "sphere_part_id": "eye-1",
+          "spheres": {
+            "native": {
+              "centre": [
+                -0.04030507960022142,
+                0.00959930696743158,
+                0.007487703193165219
+              ],
+              "radius_m": 0.011499999816128688,
+              "enclosing_radius_m": 0.011500002717431847,
+              "sphere_fit_max_m": 2.9013031595248595e-09,
+              "source_radius_error_m": 4.945237101761091e-11
+            },
+            "glb": {
+              "centre": [
+                -0.04030507843577346,
+                0.009599296694966094,
+                0.007487704709476714
+              ],
+              "radius_m": 0.011499999766676317,
+              "enclosing_radius_m": 0.011500001683477324,
+              "sphere_fit_max_m": 1.916801007847968e-09,
+              "source_radius_error_m": 0.0
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-right-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0002112295038050084,
+                "minimum_triangle_area_m2": 1.752357129460373e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0002112301826777234,
+                "minimum_triangle_area_m2": 1.7523686921456248e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-right-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0002384296038142903,
+                "minimum_triangle_area_m2": 1.898050657985816e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023843005025102858,
+                "minimum_triangle_area_m2": 1.8980417999103592e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 4.8672829123374424e-17,
+            "edge_length_max_m": 1.3877787807814457e-17,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 2.0405295718670336e-09,
+            "edge_length_max_m": 3.445470087189151e-09,
+            "passed": true
+          },
+          "source_blink": 0.5,
+          "inner_edge_max_gap_m": {
+            "native": 0.004684948373629058,
+            "glb": 0.0046849479113595
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "time_seconds": 0.4618448979591837,
+      "eyes": [
+        {
+          "id": "left",
+          "sphere_part_id": "eye-0",
+          "spheres": {
+            "native": {
+              "centre": [
+                0.017444161561969557,
+                0.013619432208867029,
+                0.00787303115433461
+              ],
+              "radius_m": 0.011499999879153948,
+              "enclosing_radius_m": 0.011500002315618508,
+              "sphere_fit_max_m": 2.474982448152918e-09,
+              "source_radius_error_m": 9.735208125749573e-11
+            },
+            "glb": {
+              "centre": [
+                0.017444162438878478,
+                0.013619424010176415,
+                0.00787303142022024
+              ],
+              "radius_m": 0.011499999781801872,
+              "enclosing_radius_m": 0.011500001740322867,
+              "sphere_fit_max_m": 1.9585209946881843e-09,
+              "source_radius_error_m": 5.204170427930421e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-left-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0002393789475807189,
+                "minimum_triangle_area_m2": 2.018798810719755e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0002393798035852969,
+                "minimum_triangle_area_m2": 2.0184620061386904e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-left-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023937878817640972,
+                "minimum_triangle_area_m2": 2.1939641385354924e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023937965409765068,
+                "minimum_triangle_area_m2": 2.1936043389147848e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 3.709429426877585e-17,
+            "edge_length_max_m": 9.974659986866641e-18,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 1.4136759442373557e-09,
+            "edge_length_max_m": 1.8952099915467424e-09,
+            "passed": true
+          },
+          "source_blink": 1.0,
+          "inner_edge_max_gap_m": {
+            "native": 1.3170890159654386e-09,
+            "glb": 7.081268802207115e-10
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        },
+        {
+          "id": "right",
+          "sphere_part_id": "eye-1",
+          "spheres": {
+            "native": {
+              "centre": [
+                -0.04387989653729759,
+                0.008363299784434394,
+                0.00750499562191904
+              ],
+              "radius_m": 0.01149999969004342,
+              "enclosing_radius_m": 0.011500002313908884,
+              "sphere_fit_max_m": 2.623865463444175e-09,
+              "source_radius_error_m": 7.663289620929437e-11
+            },
+            "glb": {
+              "centre": [
+                -0.04387989504025146,
+                0.008363289902748974,
+                0.007504997423311726
+              ],
+              "radius_m": 0.01149999976667632,
+              "enclosing_radius_m": 0.011500001683477337,
+              "sphere_fit_max_m": 1.9168010165215854e-09,
+              "source_radius_error_m": 3.469446951953614e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-right-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023937869015860057,
+                "minimum_triangle_area_m2": 1.8784159551582323e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0002393791090552523,
+                "minimum_triangle_area_m2": 1.8785466297686967e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-right-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023937869015744177,
+                "minimum_triangle_area_m2": 1.5473020096580852e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023937913086987707,
+                "minimum_triangle_area_m2": 1.5472445143964006e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 4.378244108969851e-17,
+            "edge_length_max_m": 9.107298248878237e-18,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 2.242219220488742e-09,
+            "edge_length_max_m": 3.2406849647358127e-09,
+            "passed": true
+          },
+          "source_blink": 1.0,
+          "inner_edge_max_gap_m": {
+            "native": 6.187559229283739e-10,
+            "glb": 8.236949990585143e-10
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "time_seconds": 0.5161795918367347,
+      "eyes": [
+        {
+          "id": "left",
+          "sphere_part_id": "eye-0",
+          "spheres": {
+            "native": {
+              "centre": [
+                0.015796367852201454,
+                0.013670185673502042,
+                0.00798939555956014
+              ],
+              "radius_m": 0.011499999883006068,
+              "enclosing_radius_m": 0.01150000195346977,
+              "sphere_fit_max_m": 2.0704637015284133e-09,
+              "source_radius_error_m": 1.0120420126935592e-10
+            },
+            "glb": {
+              "centre": [
+                0.01579636876408217,
+                0.013670177519387056,
+                0.007989395961924179
+              ],
+              "radius_m": 0.011499999781801874,
+              "enclosing_radius_m": 0.011500001740322865,
+              "sphere_fit_max_m": 1.9585209912187374e-09,
+              "source_radius_error_m": 6.938893903907228e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-left-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023937953415010052,
+                "minimum_triangle_area_m2": 2.0393846373920534e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023937980358529863,
+                "minimum_triangle_area_m2": 2.039392376431105e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-left-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023937914791190631,
+                "minimum_triangle_area_m2": 2.214161808600459e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023937965409764894,
+                "minimum_triangle_area_m2": 2.214225508787235e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 5.690316088760835e-17,
+            "edge_length_max_m": 9.540979117872439e-18,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 1.3270243181566944e-09,
+            "edge_length_max_m": 1.6573718794946068e-09,
+            "passed": true
+          },
+          "source_blink": 1.0,
+          "inner_edge_max_gap_m": {
+            "native": 9.313225746154785e-10,
+            "glb": 7.081268788649298e-10
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        },
+        {
+          "id": "right",
+          "sphere_part_id": "eye-1",
+          "spheres": {
+            "native": {
+              "centre": [
+                -0.045471612204115164,
+                0.007804646172767763,
+                0.007507164408539752
+              ],
+              "radius_m": 0.011499999690670693,
+              "enclosing_radius_m": 0.011500003147425265,
+              "sphere_fit_max_m": 3.456754571820597e-09,
+              "source_radius_error_m": 7.60056236698281e-11
+            },
+            "glb": {
+              "centre": [
+                -0.045471610677956964,
+                0.007804636608646692,
+                0.007507166352635417
+              ],
+              "radius_m": 0.011499999766676317,
+              "enclosing_radius_m": 0.011500001683477331,
+              "sphere_fit_max_m": 1.916801014786862e-09,
+              "source_radius_error_m": 0.0
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-right-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0002393793906252644,
+                "minimum_triangle_area_m2": 1.8426273705921775e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0002393791090552471,
+                "minimum_triangle_area_m2": 1.8426145424813972e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-right-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023937942251639477,
+                "minimum_triangle_area_m2": 1.3485395904684204e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023937913086987707,
+                "minimum_triangle_area_m2": 1.3487415388192994e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 2.5627567260499552e-17,
+            "edge_length_max_m": 1.0408340855860843e-17,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 1.943069761726046e-09,
+            "edge_length_max_m": 3.3382316607169504e-09,
+            "passed": true
+          },
+          "source_blink": 1.0,
+          "inner_edge_max_gap_m": {
+            "native": 9.47552069328941e-10,
+            "glb": 8.236949991067031e-10
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "time_seconds": 0.7335183673469389,
+      "eyes": [
+        {
+          "id": "left",
+          "sphere_part_id": "eye-0",
+          "spheres": {
+            "native": {
+              "centre": [
+                0.02077062492745608,
+                0.013975241184348588,
+                0.008119977632864516
+              ],
+              "radius_m": 0.011499999735741534,
+              "enclosing_radius_m": 0.011500002187510256,
+              "sphere_fit_max_m": 2.4517687220726447e-09,
+              "source_radius_error_m": 4.6060332631325807e-11
+            },
+            "glb": {
+              "centre": [
+                0.020770623711428213,
+                0.013975234845268393,
+                0.00811997951770381
+              ],
+              "radius_m": 0.011499999781801872,
+              "enclosing_radius_m": 0.011500001740322865,
+              "sphere_fit_max_m": 1.958520992953461e-09,
+              "source_radius_error_m": 5.204170427930421e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-left-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00016124227460647192,
+                "minimum_triangle_area_m2": 2.024976934444406e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0001612428581676522,
+                "minimum_triangle_area_m2": 2.0250411286582834e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-left-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023331500408251167,
+                "minimum_triangle_area_m2": 2.1872427185775423e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0002333134569171818,
+                "minimum_triangle_area_m2": 2.1874746750277154e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 3.7527806648313014e-17,
+            "edge_length_max_m": 1.1709383462843448e-17,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 1.8728396053851995e-09,
+            "edge_length_max_m": 2.1597424838121215e-09,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.00918149290920919,
+            "glb": 0.00918149259935381
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        },
+        {
+          "id": "right",
+          "sphere_part_id": "eye-1",
+          "spheres": {
+            "native": {
+              "centre": [
+                -0.04063974174965458,
+                0.009831757303901893,
+                0.008090282815382467
+              ],
+              "radius_m": 0.011499999815903753,
+              "enclosing_radius_m": 0.011500003248592279,
+              "sphere_fit_max_m": 3.4326885257895956e-09,
+              "source_radius_error_m": 4.92274363633749e-11
+            },
+            "glb": {
+              "centre": [
+                -0.04063974235939885,
+                0.009831748653236013,
+                0.008090285996132578
+              ],
+              "radius_m": 0.01149999976667632,
+              "enclosing_radius_m": 0.01150000168347733,
+              "sphere_fit_max_m": 1.9168010095826915e-09,
+              "source_radius_error_m": 3.469446951953614e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-right-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00016124150912352926,
+                "minimum_triangle_area_m2": 2.0012786117585655e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00016124196859772753,
+                "minimum_triangle_area_m2": 2.0010431477617023e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-right-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023331230686068904,
+                "minimum_triangle_area_m2": 1.9000670356744733e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023331234082654348,
+                "minimum_triangle_area_m2": 1.899908879986421e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 8.472219676545861e-17,
+            "edge_length_max_m": 1.691355389077387e-17,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 2.2383082597123417e-09,
+            "edge_length_max_m": 3.479353373990468e-09,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.00918149221313978,
+            "glb": 0.00918149259935381
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "time_seconds": 0.8286040816326531,
+      "eyes": [
+        {
+          "id": "left",
+          "sphere_part_id": "eye-0",
+          "spheres": {
+            "native": {
+              "centre": [
+                0.026034182668817504,
+                0.014079923749614408,
+                0.008174401442731202
+              ],
+              "radius_m": 0.01149999983487526,
+              "enclosing_radius_m": 0.011500002330048175,
+              "sphere_fit_max_m": 2.495172915506494e-09,
+              "source_radius_error_m": 5.307339290272495e-11
+            },
+            "glb": {
+              "centre": [
+                0.026034181370664825,
+                0.014079918486578314,
+                0.008174404127948738
+              ],
+              "radius_m": 0.01149999978180187,
+              "enclosing_radius_m": 0.011500001740322867,
+              "sphere_fit_max_m": 1.9585209964229078e-09,
+              "source_radius_error_m": 3.469446951953614e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-left-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0001612419821978607,
+                "minimum_triangle_area_m2": 1.91055839091718e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0001612428692792274,
+                "minimum_triangle_area_m2": 1.9105884161679048e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-left-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0002333149035568128,
+                "minimum_triangle_area_m2": 2.1879436297914207e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023331341393824194,
+                "minimum_triangle_area_m2": 2.187858158531119e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 7.61897186174398e-17,
+            "edge_length_max_m": 1.0842021724855044e-17,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 1.8795913308587413e-09,
+            "edge_length_max_m": 3.035068670345642e-09,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.009181492848028683,
+            "glb": 0.009181492599353809
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        },
+        {
+          "id": "right",
+          "sphere_part_id": "eye-1",
+          "spheres": {
+            "native": {
+              "centre": [
+                -0.03547504462175199,
+                0.011856575050799902,
+                0.008446708741047674
+              ],
+              "radius_m": 0.01149999981853716,
+              "enclosing_radius_m": 0.011500001982457144,
+              "sphere_fit_max_m": 2.3695999953887714e-09,
+              "source_radius_error_m": 5.186084374442235e-11
+            },
+            "glb": {
+              "centre": [
+                -0.03547504542869197,
+                0.011856567628100384,
+                0.008446712905988144
+              ],
+              "radius_m": 0.011499999766676317,
+              "enclosing_radius_m": 0.01150000168347733,
+              "sphere_fit_max_m": 1.9168010130521385e-09,
+              "source_radius_error_m": 0.0
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-right-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00016124315786329377,
+                "minimum_triangle_area_m2": 2.0001679141477406e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00016124205158159904,
+                "minimum_triangle_area_m2": 2.0005071717314654e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-right-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0002333143315135476,
+                "minimum_triangle_area_m2": 2.217311153096458e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023331243349137241,
+                "minimum_triangle_area_m2": 2.217987636548422e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 1.1825281314690135e-16,
+            "edge_length_max_m": 9.540979117872439e-18,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 2.0407672951686404e-09,
+            "edge_length_max_m": 3.2098590940169563e-09,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.009181492163559145,
+            "glb": 0.009181492599353809
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "time_seconds": 0.9236897959183674,
+      "eyes": [
+        {
+          "id": "left",
+          "sphere_part_id": "eye-0",
+          "spheres": {
+            "native": {
+              "centre": [
+                0.031212342006792775,
+                0.014133576898183791,
+                0.008326474728325303
+              ],
+              "radius_m": 0.01149999971205277,
+              "enclosing_radius_m": 0.011500003299932596,
+              "sphere_fit_max_m": 3.587879826572049e-09,
+              "source_radius_error_m": 6.974909712298416e-11
+            },
+            "glb": {
+              "centre": [
+                0.031212340533543746,
+                0.01413357263562152,
+                0.00832647816748772
+              ],
+              "radius_m": 0.011499999781801872,
+              "enclosing_radius_m": 0.011500001740322867,
+              "sphere_fit_max_m": 1.9585209946881843e-09,
+              "source_radius_error_m": 5.204170427930421e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-left-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0001612412309729902,
+                "minimum_triangle_area_m2": 1.807666665834472e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00016124288561681667,
+                "minimum_triangle_area_m2": 1.8072774206903272e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-left-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023331284885191525,
+                "minimum_triangle_area_m2": 2.2147122741725063e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023331337349479127,
+                "minimum_triangle_area_m2": 2.213889339188723e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 5.67177649439248e-17,
+            "edge_length_max_m": 1.0408340855860843e-17,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 2.0785028318771154e-09,
+            "edge_length_max_m": 3.5192601484899944e-09,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.009181492198358128,
+            "glb": 0.009181492599353806
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        },
+        {
+          "id": "right",
+          "sphere_part_id": "eye-1",
+          "spheres": {
+            "native": {
+              "centre": [
+                -0.03033544821791946,
+                0.013844824399255249,
+                0.008760775340558177
+              ],
+              "radius_m": 0.011499999912089148,
+              "enclosing_radius_m": 0.011500002111908542,
+              "sphere_fit_max_m": 2.396455383094076e-09,
+              "source_radius_error_m": 1.454128310818259e-10
+            },
+            "glb": {
+              "centre": [
+                -0.030335449277430763,
+                0.013844818071502061,
+                0.008760780350105057
+              ],
+              "radius_m": 0.011499999766676317,
+              "enclosing_radius_m": 0.01150000168347733,
+              "sphere_fit_max_m": 1.9168010130521385e-09,
+              "source_radius_error_m": 0.0
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-right-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0001612426288970948,
+                "minimum_triangle_area_m2": 1.9918591142660183e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00016124215563378952,
+                "minimum_triangle_area_m2": 1.9916149239163725e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-right-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023331224656741693,
+                "minimum_triangle_area_m2": 2.1691455170129065e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.000233312503367342,
+                "minimum_triangle_area_m2": 2.168846868116303e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 8.441974360667828e-17,
+            "edge_length_max_m": 1.3444106938820255e-17,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 2.0420650460461998e-09,
+            "edge_length_max_m": 2.822047020546725e-09,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.009181492909991965,
+            "glb": 0.009181492599353806
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "time_seconds": 0.9984000000000001,
+      "eyes": [
+        {
+          "id": "left",
+          "sphere_part_id": "eye-0",
+          "spheres": {
+            "native": {
+              "centre": [
+                0.035219746170074805,
+                0.014143848693847641,
+                0.00852027337555967
+              ],
+              "radius_m": 0.01149999979014402,
+              "enclosing_radius_m": 0.0115000023314672,
+              "sphere_fit_max_m": 2.765086834846664e-09,
+              "source_radius_error_m": 8.342153356988291e-12
+            },
+            "glb": {
+              "centre": [
+                0.035219744615193525,
+                0.014143845378310664,
+                0.008520277448375677
+              ],
+              "radius_m": 0.01149999978180187,
+              "enclosing_radius_m": 0.011500001740322875,
+              "sphere_fit_max_m": 1.958521005096525e-09,
+              "source_radius_error_m": 3.469446951953614e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-left-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00016124177766520427,
+                "minimum_triangle_area_m2": 2.032441250409408e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0001612428598285788,
+                "minimum_triangle_area_m2": 2.031863026329473e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-left-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023331406561214948,
+                "minimum_triangle_area_m2": 1.9484208602080726e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0002333134581242527,
+                "minimum_triangle_area_m2": 1.9474273028544544e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 5.090164661686745e-17,
+            "edge_length_max_m": 8.673617379884035e-18,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 2.1861774956717754e-09,
+            "edge_length_max_m": 3.4597537107352444e-09,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.009181492201523473,
+            "glb": 0.009181492599353807
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        },
+        {
+          "id": "right",
+          "sphere_part_id": "eye-1",
+          "spheres": {
+            "native": {
+              "centre": [
+                -0.026316098282147284,
+                0.015379990780766553,
+                0.008983144986495804
+              ],
+              "radius_m": 0.011499999685310859,
+              "enclosing_radius_m": 0.011500002178926279,
+              "sphere_fit_max_m": 2.4936154200544403e-09,
+              "source_radius_error_m": 8.136545777415183e-11
+            },
+            "glb": {
+              "centre": [
+                -0.026316099632635672,
+                0.015379985108659278,
+                0.008983150817380355
+              ],
+              "radius_m": 0.011499999766676318,
+              "enclosing_radius_m": 0.011500001683477335,
+              "sphere_fit_max_m": 1.9168010165215854e-09,
+              "source_radius_error_m": 1.734723475976807e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-right-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00016124301999427548,
+                "minimum_triangle_area_m2": 1.881770516008991e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0001612419702476959,
+                "minimum_triangle_area_m2": 1.881943477810766e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-right-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023331417065435012,
+                "minimum_triangle_area_m2": 2.053570224376348e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0002333123420328216,
+                "minimum_triangle_area_m2": 2.0536744343023203e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 3.024593730708204e-17,
+            "edge_length_max_m": 1.3010426069826053e-17,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 2.0474897850040702e-09,
+            "edge_length_max_m": 2.269825574892359e-09,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.009181493140815896,
+            "glb": 0.009181492599353807
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "time_seconds": 1.0731102040816327,
+      "eyes": [
+        {
+          "id": "left",
+          "sphere_part_id": "eye-0",
+          "spheres": {
+            "native": {
+              "centre": [
+                0.03917228870701281,
+                0.0141294956829391,
+                0.008783923255867528
+              ],
+              "radius_m": 0.01149999968459477,
+              "enclosing_radius_m": 0.011500003186517704,
+              "sphere_fit_max_m": 3.5019229339267044e-09,
+              "source_radius_error_m": 9.720709653882054e-11
+            },
+            "glb": {
+              "centre": [
+                0.03917228683981966,
+                0.014129493138800646,
+                0.00878392794093672
+              ],
+              "radius_m": 0.011499999781801868,
+              "enclosing_radius_m": 0.01150000174032286,
+              "sphere_fit_max_m": 1.9585209912187374e-09,
+              "source_radius_error_m": 1.734723475976807e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-left-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00016124088257836455,
+                "minimum_triangle_area_m2": 1.5626502433989493e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00016124285986382839,
+                "minimum_triangle_area_m2": 1.5625994132485513e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-left-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023331369755054572,
+                "minimum_triangle_area_m2": 1.1064941591640545e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023331354674386087,
+                "minimum_triangle_area_m2": 1.1065886718277956e-09,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 2.969368287472575e-17,
+            "edge_length_max_m": 8.673617379884035e-18,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 2.156718133743995e-09,
+            "edge_length_max_m": 3.226708313302379e-09,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.009181492294946329,
+            "glb": 0.009181492599353809
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        },
+        {
+          "id": "right",
+          "sphere_part_id": "eye-1",
+          "spheres": {
+            "native": {
+              "centre": [
+                -0.022314423221386725,
+                0.016890490699174525,
+                0.009188409793742174
+              ],
+              "radius_m": 0.011499999741563858,
+              "enclosing_radius_m": 0.011500002733084208,
+              "sphere_fit_max_m": 2.9915203508812382e-09,
+              "source_radius_error_m": 2.5112458987286423e-11
+            },
+            "glb": {
+              "centre": [
+                -0.02231442503101492,
+                0.01689048564494044,
+                0.009188416281497127
+              ],
+              "radius_m": 0.011499999766676318,
+              "enclosing_radius_m": 0.011500001683477326,
+              "sphere_fit_max_m": 1.916801007847968e-09,
+              "source_radius_error_m": 1.734723475976807e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-right-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00016124203174490773,
+                "minimum_triangle_area_m2": 1.6238625045934808e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00016124187829361092,
+                "minimum_triangle_area_m2": 1.6240636756720288e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-right-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0002333127196203922,
+                "minimum_triangle_area_m2": 1.7990702462793136e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0002333121050877903,
+                "minimum_triangle_area_m2": 1.798931092078091e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 6.069053483567753e-17,
+            "edge_length_max_m": 8.239936510889834e-18,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 2.009765087459748e-09,
+            "edge_length_max_m": 2.1482302230493855e-09,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.00918149277361179,
+            "glb": 0.009181492599353807
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "time_seconds": 1.3583673469387756,
+      "eyes": [
+        {
+          "id": "left",
+          "sphere_part_id": "eye-0",
+          "spheres": {
+            "native": {
+              "centre": [
+                0.04196459743496654,
+                0.013753366152224271,
+                0.008804991398479801
+              ],
+              "radius_m": 0.011499999636960051,
+              "enclosing_radius_m": 0.011500002225990487,
+              "sphere_fit_max_m": 2.5890304362202743e-09,
+              "source_radius_error_m": 1.4484181562468557e-10
+            },
+            "glb": {
+              "centre": [
+                0.04196459844865406,
+                0.013753362705062158,
+                0.008804995602681913
+              ],
+              "radius_m": 0.011499999781801865,
+              "enclosing_radius_m": 0.01150000174032286,
+              "sphere_fit_max_m": 1.9585209946881843e-09,
+              "source_radius_error_m": 1.734723475976807e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-left-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0001612409379272376,
+                "minimum_triangle_area_m2": 1.272746297081683e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.0001612428581676522,
+                "minimum_triangle_area_m2": 1.2730856926789922e-09,
+                "worst_triangle": 1201,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-left-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023331445120592514,
+                "minimum_triangle_area_m2": 4.26652541203527e-10,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023331345691718006,
+                "minimum_triangle_area_m2": 4.266443867625395e-10,
+                "worst_triangle": 1359,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 4.6393719145264066e-17,
+            "edge_length_max_m": 9.107298248878237e-18,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 2.3199833758370935e-09,
+            "edge_length_max_m": 3.323204642458749e-09,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.0091814923606323,
+            "glb": 0.009181492599353809
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        },
+        {
+          "id": "right",
+          "sphere_part_id": "eye-1",
+          "spheres": {
+            "native": {
+              "centre": [
+                -0.019459380059051082,
+                0.017686031425795615,
+                0.008982719990592879
+              ],
+              "radius_m": 0.011499999815827102,
+              "enclosing_radius_m": 0.011500001716350253,
+              "sphere_fit_max_m": 2.0555314689946202e-09,
+              "source_radius_error_m": 4.915078587186539e-11
+            },
+            "glb": {
+              "centre": [
+                -0.01945937883371712,
+                0.017686026850845464,
+                0.008982725771743626
+              ],
+              "radius_m": 0.011499999766676313,
+              "enclosing_radius_m": 0.011500001683477328,
+              "sphere_fit_max_m": 1.916801014786862e-09,
+              "source_radius_error_m": 3.469446951953614e-18
+            }
+          },
+          "lids": [
+            {
+              "part_id": "ocular-right-upper-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.0001612429927885673,
+                "minimum_triangle_area_m2": 1.4337940074608382e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00016124196859772753,
+                "minimum_triangle_area_m2": 1.433959063500983e-09,
+                "worst_triangle": 1349,
+                "triangles": 1360,
+                "passed": true
+              }
+            },
+            {
+              "part_id": "ocular-right-lower-lid",
+              "native": {
+                "minimum_triangle_clearance_m": 0.00023331382283141126,
+                "minimum_triangle_area_m2": 1.6094585877651986e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              },
+              "glb": {
+                "minimum_triangle_clearance_m": 0.00023331234082653828,
+                "minimum_triangle_area_m2": 1.6093171787376246e-09,
+                "worst_triangle": 1191,
+                "triangles": 1360,
+                "passed": true
+              }
+            }
+          ],
+          "glb_eye_rigidity": {
+            "rigid_fit_max_m": 5.431236087418297e-17,
+            "edge_length_max_m": 1.1275702593849246e-17,
+            "passed": true
+          },
+          "native_eye_rigidity": {
+            "rigid_fit_max_m": 1.330956302392278e-09,
+            "edge_length_max_m": 1.794522491000393e-09,
+            "passed": true
+          },
+          "source_blink": 0.0,
+          "inner_edge_max_gap_m": {
+            "native": 0.009181492809027353,
+            "glb": 0.009181492599353807
+          },
+          "checks": {
+            "source_sphere_radius": true,
+            "rigid_eye_native": true,
+            "rigid_eye_glb": true,
+            "triangles_clear_eye_native": true,
+            "triangles_clear_eye_glb": true,
+            "closed_inner_edges": true
+          },
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "visual_acceptance_claimed": false,
+  "complete_animation_collision_acceptance_claimed": false,
+  "scope": "Actual native and decoded GLB corners, normals, UV, source ownership, retained speech coefficients, gaze equations and sampled lid triangle clearance",
+  "clearance_frame": "actor-local metres before scene placement",
+  "helpers": [
+    {
+      "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/consume_ocular_region_v051.py",
+      "sha256": "8a23c743cf8bec6c88624edbf4eaa5fa54cc61829993dc45581cae6ad9f44cb6"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/consume_oral_region_v051.py",
+      "sha256": "180e0a043d149ad71fde50cf818273e4df7bf8ff350d91a6de673d45a055c681"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/consume_face_normal_v051.py",
+      "sha256": "87cc450d9ab9f57231adcd1bf6808320631384457d0f64ec2b0536454eecc037"
+    }
+  ],
+  "actor_id": "face-actor",
+  "entity_id": "anatomical-specimen",
+  "ocular_binding_id": "2e192db98a7a96516bfa059271e1e166ec486fed594499093bf70a79c5a1db3b",
+  "source_ownership": {
+    "checks": {
+      "all_previous_positions_exact": true,
+      "all_previous_uv_exact": true,
+      "original_joint_frames_exact": true,
+      "old_vertex_count_exact": true,
+      "only_original_eye_skin_rows_declared": true,
+      "old_skin_indices_outside_eyes_exact": true,
+      "old_skin_weights_outside_eyes_exact": true,
+      "socket_faces_complete_partition": true,
+      "source_range:anatomy": true,
+      "source_faces:anatomy": true,
+      "old_material_owner:anatomy": true,
+      "source_range:collar": true,
+      "source_faces:collar": true,
+      "old_material_owner:collar": true,
+      "source_range:eye-0": true,
+      "source_faces:eye-0": true,
+      "source_range:eye-1": true,
+      "source_faces:eye-1": true,
+      "source_range:oral-upper-teeth": true,
+      "source_faces:oral-upper-teeth": true,
+      "old_material_owner:oral-upper-teeth": true,
+      "source_range:oral-lower-teeth": true,
+      "source_faces:oral-lower-teeth": true,
+      "old_material_owner:oral-lower-teeth": true,
+      "source_range:oral-lining": true,
+      "source_faces:oral-lining": true,
+      "old_material_owner:oral-lining": true,
+      "source_range:oral-tongue": true,
+      "source_faces:oral-tongue": true,
+      "old_material_owner:oral-tongue": true,
+      "rigid_gaze_owner:eye-0": true,
+      "rigid_gaze_owner:ocular-left-iris": true,
+      "rigid_gaze_owner:ocular-left-pupil": true,
+      "rigid_gaze_owner:eye-1": true,
+      "rigid_gaze_owner:ocular-right-iris": true,
+      "rigid_gaze_owner:ocular-right-pupil": true
+    },
+    "passed": true,
+    "old_vertices": 10256,
+    "removed_socket_faces": 1468,
+    "kept_skin_faces": 7428,
+    "previous_actor_sha256": "1c8a513edc98f3e41e33b4ac52db6bcb2cd04c52683d744a34b730b311aa456a",
+    "source_vertices_unreferenced_by_current_triangles": 700,
+    "triangle_comparison_scope": "used source corners; unused retained source rows are verified by exact source equality"
+  },
+  "retained_performance": {
+    "ancestors": [
+      {
+        "performance_id": "385f786d95ac4ed6d2413e71",
+        "deformation_sha256": "48101a26c86cc41bf0d412d65ec4c933848905b99aef47a680d5beb55dc5f507",
+        "producer_method": "explicit ocular topology extension preserving original speech deltas, coefficients and keys",
+        "producer_sha256": "1529ad540fdf5d24ff13d5716695ea4e0bcd6ba49c01c45cdc1c490e8a31ab5b",
+        "has_oral_control": true,
+        "checks": {
+          "original_channels_retained_in_order": true,
+          "original_basis_exact": true,
+          "original_basis_zero_on_added_vertices": true,
+          "original_keys_retained": true,
+          "original_key_weights_exact": true,
+          "intermediate_weights_reconstruct_original": true,
+          "shared_start_loop_body_clock": true,
+          "oral_joint_retained": true,
+          "oral_coefficients_exact": true,
+          "original_jaw_signal_preserved": true
+        },
+        "passed": true
+      },
+      {
+        "performance_id": "000ebea5d5c55a412422e58d",
+        "deformation_sha256": "79de7dad1e636fb34f7df2d317eb52e843bcc587c920c2a42c7c5aa8c6c84dfb",
+        "producer_method": "generated target visemes from sample-aligned speech intervals",
+        "producer_sha256": "e50c7d9d58372d90bd688f3ab3671ca078af2a8ee1ba96cac888eee65584d8d6",
+        "has_oral_control": true,
+        "checks": {
+          "original_channels_retained_in_order": true,
+          "original_basis_exact": true,
+          "original_basis_zero_on_added_vertices": true,
+          "original_keys_retained": true,
+          "original_key_weights_exact": true,
+          "intermediate_weights_reconstruct_original": true,
+          "shared_start_loop_body_clock": true,
+          "oral_joint_retained": true,
+          "oral_coefficients_exact": true,
+          "original_jaw_signal_preserved": true
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "original_producer": {
+      "performance_id": "000ebea5d5c55a412422e58d",
+      "method": "generated target visemes from sample-aligned speech intervals",
+      "sha256": "e50c7d9d58372d90bd688f3ab3671ca078af2a8ee1ba96cac888eee65584d8d6"
+    }
+  },
+  "native_glb": {
+    "schema": "imaginery.independent-face-normal-consumer.v051",
+    "passed": true,
+    "artifact": {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_b/consumer-diagnostic.glb",
+      "sha256": "ed2b5c0dbffb5cfa47db0fdc9e631b63f4efd94dcb9618291521c2cbce40f464",
+      "bytes": 19800648
+    },
+    "limits": {
+      "position_m": 1e-06,
+      "normal_component": 2e-06
+    },
+    "checks": {
+      "endpoint_samples": true,
+      "off_key_samples": true,
+      "exact_part_ownership": true,
+      "protected_morph_deltas_exact": true,
+      "all_sampled_corners": true
+    },
+    "samples": [
+      {
+        "time_seconds": 0.0,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 22284,
+            "position_max_m": 1.7824218383930016e-08,
+            "normal_component_max": 7.516743256302805e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 1.806089570024401e-08,
+            "normal_component_max": 3.784302462907868e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 1.0406725876631326e-08,
+            "normal_component_max": 4.6531557717229016e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 1.1718029756301602e-08,
+            "normal_component_max": 4.6531557717229016e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-upper-teeth",
+            "corner_count": 5376,
+            "position_max_m": 8.763787565682088e-09,
+            "normal_component_max": 3.998022748974428e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lower-teeth",
+            "corner_count": 5376,
+            "position_max_m": 9.28670025669308e-09,
+            "normal_component_max": 8.006999217477495e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lining",
+            "corner_count": 10608,
+            "position_max_m": 8.962477815876027e-09,
+            "normal_component_max": 8.008490116721834e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-tongue",
+            "corner_count": 1344,
+            "position_max_m": 9.04524050280301e-09,
+            "normal_component_max": 8.006851130379355e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 9.711189160547444e-09,
+            "normal_component_max": 3.71754447087147e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 9.660353794053177e-09,
+            "normal_component_max": 2.2896666826421885e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-iris",
+            "corner_count": 4896,
+            "position_max_m": 1.0200038111873623e-08,
+            "normal_component_max": 4.0891906933034435e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-pupil",
+            "corner_count": 1584,
+            "position_max_m": 1.0078418083628432e-08,
+            "normal_component_max": 3.08201490548546e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 9.698675846272319e-09,
+            "normal_component_max": 3.9493820769287424e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 9.663396245624572e-09,
+            "normal_component_max": 2.290807593618993e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-iris",
+            "corner_count": 4896,
+            "position_max_m": 1.1557440710487506e-08,
+            "normal_component_max": 4.0891906933034435e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-pupil",
+            "corner_count": 1584,
+            "position_max_m": 1.145961639927536e-08,
+            "normal_component_max": 3.08201490548546e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 0.26488163265306125,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 22284,
+            "position_max_m": 2.2005334933165158e-08,
+            "normal_component_max": 8.272269769182827e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.256966332198707e-08,
+            "normal_component_max": 3.50925943859437e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 1.0083202367453547e-08,
+            "normal_component_max": 6.286400833221961e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 1.1639049852540663e-08,
+            "normal_component_max": 6.286400833221961e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-upper-teeth",
+            "corner_count": 5376,
+            "position_max_m": 1.0015903992774147e-08,
+            "normal_component_max": 5.4597975585046754e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lower-teeth",
+            "corner_count": 5376,
+            "position_max_m": 1.031446750705606e-08,
+            "normal_component_max": 8.988097371931403e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lining",
+            "corner_count": 10608,
+            "position_max_m": 1.037784956861053e-08,
+            "normal_component_max": 8.902527603993349e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-tongue",
+            "corner_count": 1344,
+            "position_max_m": 1.109866776649724e-08,
+            "normal_component_max": 9.470158257585126e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 8.878781816983409e-09,
+            "normal_component_max": 1.2175291563831792e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 8.955063103298834e-09,
+            "normal_component_max": 6.924138684638592e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-iris",
+            "corner_count": 4896,
+            "position_max_m": 9.306949892574048e-09,
+            "normal_component_max": 4.8197421387286e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-pupil",
+            "corner_count": 1584,
+            "position_max_m": 9.196404974655527e-09,
+            "normal_component_max": 3.4473094601139564e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 9.159115959965198e-09,
+            "normal_component_max": 1.2643794211619763e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 9.36944913331968e-09,
+            "normal_component_max": 7.19948479721566e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-iris",
+            "corner_count": 4896,
+            "position_max_m": 1.1054355114662076e-08,
+            "normal_component_max": 4.8197421387286e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-pupil",
+            "corner_count": 1584,
+            "position_max_m": 1.0991413323697543e-08,
+            "normal_component_max": 3.4473094601139564e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 0.3395918367346939,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 22284,
+            "position_max_m": 2.257324639933783e-08,
+            "normal_component_max": 9.426827962677464e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.201574342242127e-08,
+            "normal_component_max": 3.178879324008954e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 9.834554507857897e-09,
+            "normal_component_max": 5.697095178947009e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 1.1593962205748554e-08,
+            "normal_component_max": 5.697095178947009e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-upper-teeth",
+            "corner_count": 5376,
+            "position_max_m": 9.911205001339448e-09,
+            "normal_component_max": 5.900887889431772e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lower-teeth",
+            "corner_count": 5376,
+            "position_max_m": 1.0036093204913404e-08,
+            "normal_component_max": 8.534945594718124e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lining",
+            "corner_count": 10608,
+            "position_max_m": 1.1690200288780875e-08,
+            "normal_component_max": 8.787531363685375e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-tongue",
+            "corner_count": 1344,
+            "position_max_m": 1.1287212052352483e-08,
+            "normal_component_max": 8.153469183147521e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 8.52514832689405e-09,
+            "normal_component_max": 6.337222907548679e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 8.503144012651812e-09,
+            "normal_component_max": 6.462159907183462e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-iris",
+            "corner_count": 4896,
+            "position_max_m": 9.075954374182927e-09,
+            "normal_component_max": 5.3534332300486653e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-pupil",
+            "corner_count": 1584,
+            "position_max_m": 8.94621744990254e-09,
+            "normal_component_max": 3.605679965712483e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 8.752317716381812e-09,
+            "normal_component_max": 5.660947711982889e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 8.923466446014229e-09,
+            "normal_component_max": 6.35928729675328e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-iris",
+            "corner_count": 4896,
+            "position_max_m": 1.0831229745896402e-08,
+            "normal_component_max": 5.3534332300486653e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-pupil",
+            "corner_count": 1584,
+            "position_max_m": 1.0787484406832255e-08,
+            "normal_component_max": 3.605679965712483e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 0.4618448979591837,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 22284,
+            "position_max_m": 2.149965445634634e-08,
+            "normal_component_max": 7.476993890698225e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.1624772033839714e-08,
+            "normal_component_max": 3.7825873766550444e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 9.468000337335461e-09,
+            "normal_component_max": 5.724003326879057e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 1.1454806902038747e-08,
+            "normal_component_max": 5.724003326879057e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-upper-teeth",
+            "corner_count": 5376,
+            "position_max_m": 9.613887490380579e-09,
+            "normal_component_max": 5.136503133940096e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lower-teeth",
+            "corner_count": 5376,
+            "position_max_m": 9.979967893189551e-09,
+            "normal_component_max": 8.254839312105133e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lining",
+            "corner_count": 10608,
+            "position_max_m": 1.038384767885942e-08,
+            "normal_component_max": 7.998391360342083e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-tongue",
+            "corner_count": 1344,
+            "position_max_m": 1.0604627613001046e-08,
+            "normal_component_max": 8.021197483998321e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 7.898113297546877e-09,
+            "normal_component_max": 6.041244593468775e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 7.920821510884146e-09,
+            "normal_component_max": 4.485112636842814e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-iris",
+            "corner_count": 4896,
+            "position_max_m": 8.778546841742844e-09,
+            "normal_component_max": 5.6758254429745136e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-pupil",
+            "corner_count": 1584,
+            "position_max_m": 8.570284902491646e-09,
+            "normal_component_max": 3.8633126420162256e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 8.299578123554384e-09,
+            "normal_component_max": 4.8855114453960624e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 8.280435985596493e-09,
+            "normal_component_max": 3.909417845004981e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-iris",
+            "corner_count": 4896,
+            "position_max_m": 1.0616463229079362e-08,
+            "normal_component_max": 5.6758254429745136e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-pupil",
+            "corner_count": 1584,
+            "position_max_m": 1.0616463229079362e-08,
+            "normal_component_max": 3.8633126420162256e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 0.5161795918367347,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 22284,
+            "position_max_m": 2.3247241475773136e-08,
+            "normal_component_max": 7.310871447119283e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.1442836106192232e-08,
+            "normal_component_max": 3.200472520337172e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 9.216797924086494e-09,
+            "normal_component_max": 6.607524893897931e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 1.0890126041716332e-08,
+            "normal_component_max": 6.607524893897931e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-upper-teeth",
+            "corner_count": 5376,
+            "position_max_m": 9.384278004596053e-09,
+            "normal_component_max": 5.198518693294574e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lower-teeth",
+            "corner_count": 5376,
+            "position_max_m": 9.701210615675911e-09,
+            "normal_component_max": 8.198162126937802e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lining",
+            "corner_count": 10608,
+            "position_max_m": 1.0107637136847963e-08,
+            "normal_component_max": 8.457810174444802e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-tongue",
+            "corner_count": 1344,
+            "position_max_m": 1.1021772939500167e-08,
+            "normal_component_max": 8.321274624911723e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 7.927312340171463e-09,
+            "normal_component_max": 5.692894977649132e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 7.927312340171463e-09,
+            "normal_component_max": 4.076350368364956e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-iris",
+            "corner_count": 4896,
+            "position_max_m": 8.63743427420308e-09,
+            "normal_component_max": 5.4595271914426036e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-pupil",
+            "corner_count": 1584,
+            "position_max_m": 8.445875929066955e-09,
+            "normal_component_max": 3.973069831464393e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 8.061781531316717e-09,
+            "normal_component_max": 5.3868520200062164e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 8.209746686292467e-09,
+            "normal_component_max": 4.0774678189414715e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-iris",
+            "corner_count": 4896,
+            "position_max_m": 1.0553894012076662e-08,
+            "normal_component_max": 5.4595271914426036e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-pupil",
+            "corner_count": 1584,
+            "position_max_m": 1.0527113253272933e-08,
+            "normal_component_max": 3.973069831464393e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 0.7335183673469389,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 22284,
+            "position_max_m": 2.2133829968156243e-08,
+            "normal_component_max": 8.152641939318528e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.182875953824283e-08,
+            "normal_component_max": 3.730429976034344e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 7.710339398506838e-09,
+            "normal_component_max": 5.96472941039039e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 1.023783158126886e-08,
+            "normal_component_max": 5.96472941039039e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-upper-teeth",
+            "corner_count": 5376,
+            "position_max_m": 8.179088185201855e-09,
+            "normal_component_max": 6.151368581175376e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lower-teeth",
+            "corner_count": 5376,
+            "position_max_m": 9.061935324192725e-09,
+            "normal_component_max": 8.97603903426969e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lining",
+            "corner_count": 10608,
+            "position_max_m": 9.726052376035194e-09,
+            "normal_component_max": 9.273017609334744e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-tongue",
+            "corner_count": 1344,
+            "position_max_m": 1.0439657439726998e-08,
+            "normal_component_max": 9.73989514596596e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.862521331388248e-09,
+            "normal_component_max": 4.6128177388915503e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.882345301279282e-09,
+            "normal_component_max": 4.997278824081519e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-iris",
+            "corner_count": 4896,
+            "position_max_m": 7.259275865354708e-09,
+            "normal_component_max": 4.6026439270985264e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-pupil",
+            "corner_count": 1584,
+            "position_max_m": 7.143947494016944e-09,
+            "normal_component_max": 3.159822450915506e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 7.032197625930477e-09,
+            "normal_component_max": 4.7870571839858655e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.862359543500868e-09,
+            "normal_component_max": 3.603698628396046e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-iris",
+            "corner_count": 4896,
+            "position_max_m": 9.860497828933774e-09,
+            "normal_component_max": 4.6026439270985264e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-pupil",
+            "corner_count": 1584,
+            "position_max_m": 9.79766625252876e-09,
+            "normal_component_max": 3.159822450915506e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 0.8286040816326531,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 22284,
+            "position_max_m": 2.2762857022724455e-08,
+            "normal_component_max": 1.1998608961949486e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.16069081767567e-08,
+            "normal_component_max": 3.3226680740128245e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 7.64028537898469e-09,
+            "normal_component_max": 6.860968271293899e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 9.951596063206064e-09,
+            "normal_component_max": 6.860968271293899e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-upper-teeth",
+            "corner_count": 5376,
+            "position_max_m": 7.711097807965562e-09,
+            "normal_component_max": 5.210649556275371e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lower-teeth",
+            "corner_count": 5376,
+            "position_max_m": 7.382927118901259e-09,
+            "normal_component_max": 1.2510545766009074e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lining",
+            "corner_count": 10608,
+            "position_max_m": 9.726853955126165e-09,
+            "normal_component_max": 1.224218014184153e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-tongue",
+            "corner_count": 1344,
+            "position_max_m": 9.442145715719634e-09,
+            "normal_component_max": 1.197909099692751e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.7283901869275e-09,
+            "normal_component_max": 4.130387470935304e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.739979841289453e-09,
+            "normal_component_max": 3.854664665237095e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-iris",
+            "corner_count": 4896,
+            "position_max_m": 6.63108330669354e-09,
+            "normal_component_max": 7.615157393559002e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-pupil",
+            "corner_count": 1584,
+            "position_max_m": 6.261791250136569e-09,
+            "normal_component_max": 6.33111440495604e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.414937588262302e-09,
+            "normal_component_max": 4.580858292690948e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.224645416414058e-09,
+            "normal_component_max": 3.199985071367095e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-iris",
+            "corner_count": 4896,
+            "position_max_m": 9.007430118556764e-09,
+            "normal_component_max": 7.615157393559002e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-pupil",
+            "corner_count": 1584,
+            "position_max_m": 8.939679778357686e-09,
+            "normal_component_max": 6.33111440495604e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 0.9236897959183674,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 22284,
+            "position_max_m": 2.2526206331549278e-08,
+            "normal_component_max": 7.535617019271967e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.286351748682881e-08,
+            "normal_component_max": 3.584340124707097e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 7.504613067169454e-09,
+            "normal_component_max": 7.110917532582306e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 9.616937256828239e-09,
+            "normal_component_max": 7.110917532582306e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-upper-teeth",
+            "corner_count": 5376,
+            "position_max_m": 7.968451911420374e-09,
+            "normal_component_max": 5.3394104249093743e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lower-teeth",
+            "corner_count": 5376,
+            "position_max_m": 8.368191808708348e-09,
+            "normal_component_max": 8.584406618883378e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lining",
+            "corner_count": 10608,
+            "position_max_m": 9.864212853681836e-09,
+            "normal_component_max": 8.24546916300406e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-tongue",
+            "corner_count": 1344,
+            "position_max_m": 1.0294855353937515e-08,
+            "normal_component_max": 8.137069268387975e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.809001659909833e-09,
+            "normal_component_max": 4.8104656258374234e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.495588097340597e-09,
+            "normal_component_max": 3.613713239758454e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-iris",
+            "corner_count": 4896,
+            "position_max_m": 6.9693153556225e-09,
+            "normal_component_max": 5.973197642061834e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-pupil",
+            "corner_count": 1584,
+            "position_max_m": 6.826185907696503e-09,
+            "normal_component_max": 5.714399742284826e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.222717139713594e-09,
+            "normal_component_max": 4.384842022808755e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.0388769180096765e-09,
+            "normal_component_max": 2.991557379594667e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-iris",
+            "corner_count": 4896,
+            "position_max_m": 8.82542992223808e-09,
+            "normal_component_max": 5.973197642061834e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-pupil",
+            "corner_count": 1584,
+            "position_max_m": 8.607206441631534e-09,
+            "normal_component_max": 5.714399742284826e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 0.9984000000000001,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 22284,
+            "position_max_m": 2.1716553030358466e-08,
+            "normal_component_max": 7.510401089927399e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.0234067948250892e-08,
+            "normal_component_max": 3.3917503361458046e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 7.329421101046336e-09,
+            "normal_component_max": 1.4360342312502716e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 9.842286386925512e-09,
+            "normal_component_max": 1.4360342312502716e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-upper-teeth",
+            "corner_count": 5376,
+            "position_max_m": 7.430492289751832e-09,
+            "normal_component_max": 4.882579873743964e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lower-teeth",
+            "corner_count": 5376,
+            "position_max_m": 8.224690649184908e-09,
+            "normal_component_max": 8.438448495518003e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lining",
+            "corner_count": 10608,
+            "position_max_m": 9.852418775342258e-09,
+            "normal_component_max": 7.965337561754993e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-tongue",
+            "corner_count": 1344,
+            "position_max_m": 9.657507845535712e-09,
+            "normal_component_max": 8.339287099756731e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.669205915528994e-09,
+            "normal_component_max": 4.841622969209425e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.70781095322342e-09,
+            "normal_component_max": 4.0017271496495255e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-iris",
+            "corner_count": 4896,
+            "position_max_m": 7.501989145325811e-09,
+            "normal_component_max": 1.5787049545412657e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-pupil",
+            "corner_count": 1584,
+            "position_max_m": 7.513635447949432e-09,
+            "normal_component_max": 1.4512234788877088e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 5.768195469419902e-09,
+            "normal_component_max": 4.703978184750213e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 5.781516603863354e-09,
+            "normal_component_max": 3.8512816824542995e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-iris",
+            "corner_count": 4896,
+            "position_max_m": 9.244599673291843e-09,
+            "normal_component_max": 1.5787049545412657e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-pupil",
+            "corner_count": 1584,
+            "position_max_m": 9.099661401890687e-09,
+            "normal_component_max": 1.4512234788877088e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 1.0731102040816327,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 22284,
+            "position_max_m": 2.19286909749138e-08,
+            "normal_component_max": 7.135574386918364e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.1405310053247887e-08,
+            "normal_component_max": 3.3081775541177194e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 7.1866426719055255e-09,
+            "normal_component_max": 1.0579125378495924e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 1.026561720026128e-08,
+            "normal_component_max": 1.0579125378495924e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-upper-teeth",
+            "corner_count": 5376,
+            "position_max_m": 7.3903352591760755e-09,
+            "normal_component_max": 4.7301403127697483e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lower-teeth",
+            "corner_count": 5376,
+            "position_max_m": 8.40763327658041e-09,
+            "normal_component_max": 7.840485893861882e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lining",
+            "corner_count": 10608,
+            "position_max_m": 9.676651364380737e-09,
+            "normal_component_max": 7.763166698371293e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-tongue",
+            "corner_count": 1344,
+            "position_max_m": 1.035754208504152e-08,
+            "normal_component_max": 7.642863314449855e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.706305622714814e-09,
+            "normal_component_max": 4.177134937943805e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 6.43202067491543e-09,
+            "normal_component_max": 4.007059195565432e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-iris",
+            "corner_count": 4896,
+            "position_max_m": 6.847640545095815e-09,
+            "normal_component_max": 1.1517218689860442e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-pupil",
+            "corner_count": 1584,
+            "position_max_m": 6.796868101140131e-09,
+            "normal_component_max": 1.1145405637291717e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 5.693294015054149e-09,
+            "normal_component_max": 4.6141051535109057e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 5.658454871753533e-09,
+            "normal_component_max": 3.8467523610918875e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-iris",
+            "corner_count": 4896,
+            "position_max_m": 9.63668199881919e-09,
+            "normal_component_max": 1.1517218689860442e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-pupil",
+            "corner_count": 1584,
+            "position_max_m": 9.30921453313691e-09,
+            "normal_component_max": 1.1145405637291717e-07,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      },
+      {
+        "time_seconds": 1.3583673469387756,
+        "parts": [
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "anatomy",
+            "corner_count": 22284,
+            "position_max_m": 2.1894909970363865e-08,
+            "normal_component_max": 5.5635421380983985e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "collar",
+            "corner_count": 384,
+            "position_max_m": 2.1109693895823494e-08,
+            "normal_component_max": 3.843342222253909e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-0",
+            "corner_count": 1584,
+            "position_max_m": 6.526192016963469e-09,
+            "normal_component_max": 7.302640048223452e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "eye-1",
+            "corner_count": 1584,
+            "position_max_m": 8.588472979136767e-09,
+            "normal_component_max": 7.302640048223452e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-upper-teeth",
+            "corner_count": 5376,
+            "position_max_m": 7.481910720368156e-09,
+            "normal_component_max": 4.3050856990412e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lower-teeth",
+            "corner_count": 5376,
+            "position_max_m": 8.020814571945432e-09,
+            "normal_component_max": 6.231286631130928e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-lining",
+            "corner_count": 10608,
+            "position_max_m": 9.540503906945495e-09,
+            "normal_component_max": 6.742298430673088e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "oral-tongue",
+            "corner_count": 1344,
+            "position_max_m": 1.0223229325764641e-08,
+            "normal_component_max": 6.528009732775786e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 5.265675048265129e-09,
+            "normal_component_max": 4.602207492876431e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 5.235472142880527e-09,
+            "normal_component_max": 3.447349528062915e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-iris",
+            "corner_count": 4896,
+            "position_max_m": 6.609651357378247e-09,
+            "normal_component_max": 7.01291211768762e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-left-pupil",
+            "corner_count": 1584,
+            "position_max_m": 6.600460814433388e-09,
+            "normal_component_max": 5.6985087176775195e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-upper-lid",
+            "corner_count": 4080,
+            "position_max_m": 5.597604424133045e-09,
+            "normal_component_max": 4.315065016413655e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-lower-lid",
+            "corner_count": 4080,
+            "position_max_m": 5.382305670816577e-09,
+            "normal_component_max": 3.645080548508872e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-iris",
+            "corner_count": 4896,
+            "position_max_m": 8.458912076123054e-09,
+            "normal_component_max": 7.01291211768762e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          },
+          {
+            "entity_id": "anatomical-specimen",
+            "part_id": "ocular-right-pupil",
+            "corner_count": 1584,
+            "position_max_m": 8.458512036438508e-09,
+            "normal_component_max": 5.6985087176775195e-08,
+            "uv_exact": true,
+            "checks": {
+              "position": true,
+              "normal": true,
+              "metric_uv": true
+            }
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "visual_acceptance_claimed": false,
+    "material_appearance_claimed": false,
+    "scope": "Actual native PLY corners versus independently decoded GLB morph/skin at declared times",
+    "actor_id": "face-actor",
+    "entity_id": "anatomical-specimen"
+  },
+  "joint_equations": {
+    "joints": [
+      {
+        "joint_id": "face-actor/ocular/left/yaw",
+        "role": "gaze",
+        "checked_times": 235,
+        "maximum_rotation_component_error": 6.527371640419055e-08,
+        "worst_time_seconds": 0.8243083953857422,
+        "source_clock_exact": true,
+        "passed": true
+      },
+      {
+        "joint_id": "face-actor/ocular/left/pitch",
+        "role": "gaze",
+        "checked_times": 235,
+        "maximum_rotation_component_error": 1.2555141287728944e-08,
+        "worst_time_seconds": 0.9236897826194763,
+        "source_clock_exact": true,
+        "passed": true
+      },
+      {
+        "joint_id": "face-actor/ocular/right/yaw",
+        "role": "gaze",
+        "checked_times": 235,
+        "maximum_rotation_component_error": 6.527371640419055e-08,
+        "worst_time_seconds": 0.8243083953857422,
+        "source_clock_exact": true,
+        "passed": true
+      },
+      {
+        "joint_id": "face-actor/ocular/right/pitch",
+        "role": "gaze",
+        "checked_times": 235,
+        "maximum_rotation_component_error": 1.2555141287728944e-08,
+        "worst_time_seconds": 0.9236897826194763,
+        "source_clock_exact": true,
+        "passed": true
+      },
+      {
+        "joint_id": "face-actor/oral/jaw",
+        "role": "oral_jaw",
+        "checked_times": 235,
+        "maximum_rotation_component_error": 7.136411511732277e-08,
+        "worst_time_seconds": 0.8243083953857422,
+        "source_clock_exact": true,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "material_owners": {
+    "assignments": [
+      {
+        "part_id": "anatomy",
+        "source_material_id": "skin-grid",
+        "glb_material_id": "skin-grid-paint-f08ab475ad1a746b1ab8",
+        "native_material_ids": [
+          "skin-grid-paint-f08ab475ad1a746b1ab8"
+        ],
+        "painted": true,
+        "passed": true
+      },
+      {
+        "part_id": "collar",
+        "source_material_id": "collar-blue",
+        "glb_material_id": "collar-blue",
+        "native_material_ids": [
+          "collar-blue"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "eye-0",
+        "source_material_id": "ocular-sclera",
+        "glb_material_id": "ocular-sclera",
+        "native_material_ids": [
+          "ocular-sclera"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "eye-1",
+        "source_material_id": "ocular-sclera",
+        "glb_material_id": "ocular-sclera",
+        "native_material_ids": [
+          "ocular-sclera"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "oral-upper-teeth",
+        "source_material_id": "oral-teeth",
+        "glb_material_id": "oral-teeth",
+        "native_material_ids": [
+          "oral-teeth"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "oral-lower-teeth",
+        "source_material_id": "oral-teeth",
+        "glb_material_id": "oral-teeth",
+        "native_material_ids": [
+          "oral-teeth"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "oral-lining",
+        "source_material_id": "oral-teeth",
+        "glb_material_id": "oral-teeth",
+        "native_material_ids": [
+          "oral-teeth"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "oral-tongue",
+        "source_material_id": "oral-tongue",
+        "glb_material_id": "oral-tongue",
+        "native_material_ids": [
+          "oral-tongue"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "ocular-left-upper-lid",
+        "source_material_id": "skin-grid",
+        "glb_material_id": "skin-grid",
+        "native_material_ids": [
+          "skin-grid"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "ocular-left-lower-lid",
+        "source_material_id": "skin-grid",
+        "glb_material_id": "skin-grid",
+        "native_material_ids": [
+          "skin-grid"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "ocular-left-iris",
+        "source_material_id": "ocular-iris",
+        "glb_material_id": "ocular-iris",
+        "native_material_ids": [
+          "ocular-iris"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "ocular-left-pupil",
+        "source_material_id": "ocular-pupil",
+        "glb_material_id": "ocular-pupil",
+        "native_material_ids": [
+          "ocular-pupil"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "ocular-right-upper-lid",
+        "source_material_id": "skin-grid",
+        "glb_material_id": "skin-grid",
+        "native_material_ids": [
+          "skin-grid"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "ocular-right-lower-lid",
+        "source_material_id": "skin-grid",
+        "glb_material_id": "skin-grid",
+        "native_material_ids": [
+          "skin-grid"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "ocular-right-iris",
+        "source_material_id": "ocular-iris",
+        "glb_material_id": "ocular-iris",
+        "native_material_ids": [
+          "ocular-iris"
+        ],
+        "painted": false,
+        "passed": true
+      },
+      {
+        "part_id": "ocular-right-pupil",
+        "source_material_id": "ocular-pupil",
+        "glb_material_id": "ocular-pupil",
+        "native_material_ids": [
+          "ocular-pupil"
+        ],
+        "painted": false,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "scope": "part assignment ownership only; compiled paint IDs are independent artifact identities"
+  },
+  "source_revision": 50,
+  "source_sha256": "51d51cc06243d4a76c60e60caf006f8c1b0d1973f9d3a7acea8ee30b4c9ec4d5"
+}

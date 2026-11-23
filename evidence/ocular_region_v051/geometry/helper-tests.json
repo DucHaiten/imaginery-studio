@@ -1,0 +1,29 @@
+{
+  "kind": "fresh focused helper test replay",
+  "started_utc": "2026-11-23T04:39:37.758148+00:00",
+  "finished_utc": "2026-11-23T04:39:41.609142+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_ocular_geometry_v051.py",
+    "tests/test_ocular_makehuman_v051.py",
+    "-q"
+  ],
+  "working_directory": "repository root",
+  "environment": {
+    "PYTHONPATH": "app:/workspace/scratch/637f13332ed1/recovery/runtime/python",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"
+  },
+  "exit_code": 0,
+  "stdout_stderr_file": "helper-tests.txt",
+  "stdout_stderr_sha256": "b6ddb9fd6d2b229a3b0938263dca61b611113ed44fccc9d8db35c078a8f96be5",
+  "implementation": {
+    "app/imaginery/ocular_geometry.py": "f8bdacd9fee581562ad692e7e5b25fc59fe6ce0e3a40c816bd11467f0c88eaf5",
+    "app/imaginery/ocular_makehuman.py": "973116b8c9a4f1f78443cf46ee34ff832740e3429650a6a2185cb9681af153d9",
+    "tests/test_ocular_geometry_v051.py": "fd5477e2a8accea80e13efa37e15a2898735d49db239b362eb0b21aa8206be6f",
+    "tests/test_ocular_makehuman_v051.py": "dd130e7f5484e6618c511b95375f5cb5b55600732814d3649a1ffdb0ffec4752",
+    "tools/qualify_face_normal_v051.py": "c9aaca9e731b7608037b365d628429191859f67cf8a4d5a868293da3f9ad5538"
+  },
+  "scope": "Source correspondence, exact seam closure, actual triangle clearance, Float32 strip admission, independent crossing detection and original source collar barycentric reconstruction."
+}

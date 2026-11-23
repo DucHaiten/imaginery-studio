@@ -1,0 +1,70 @@
+{
+  "schema": "imaginery.ocular-resume-recovery-regressions.v1",
+  "observed_utc": "2026-11-23T05:54:43.480858+00:00",
+  "scope": "Disk-backed public-service boundary fault injection for detached submission and partial immutable-receipt recovery. Protocol payloads are not native render/media fixtures.",
+  "passed": true,
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "junit_seconds": 0.113,
+  "argv": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "/workspace/scratch/99ff4a70ea10/resume_fix/test_resume_interruption.py",
+    "--junitxml=/workspace/scratch/99ff4a70ea10/resume_fix/pytest.xml"
+  ],
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONPATH": "/workspace/scratch/abbc1039cb88/imaginery-studio/app:/workspace/scratch/637f13332ed1/recovery/runtime/python",
+    "IMAGINERY_ROOT": "/workspace/scratch/abbc1039cb88/imaginery-studio"
+  },
+  "sources": [
+    {
+      "path": "/workspace/scratch/99ff4a70ea10/resume_fix/resume_ocular_region_v051.py",
+      "bytes": 25232,
+      "sha256": "b1e3ad3d81bec0b7a12ed5aaacf87276a0675987773aeff683773220bd4bf57e"
+    },
+    {
+      "path": "/workspace/scratch/99ff4a70ea10/resume_fix/test_resume_interruption.py",
+      "bytes": 12067,
+      "sha256": "82db305bb8cd264604b59a6e00aea7ac8a737459a7ff1cb032c3d989652ffa1d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/workspace/scratch/99ff4a70ea10/resume_fix/pytest.log",
+      "bytes": 99,
+      "sha256": "185fee9ff5fe0f86ce14ba73a8a6f0801271e441c85f8c36f5c8d80abd930bab"
+    },
+    {
+      "path": "/workspace/scratch/99ff4a70ea10/resume_fix/pytest.xml",
+      "bytes": 2012,
+      "sha256": "a196df5cd774c8aec65e40683c2f791820036df6b17440108b25a71fd33a5dca"
+    }
+  ],
+  "implementation_after_tests": "0e7939b25432d6c9118a3d4f9a709bdd04d39ca2ca9816b4d0621d02ac85b204",
+  "active_B_canonical_helper": {
+    "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/resume_ocular_region_v051.py",
+    "bytes": 17069,
+    "sha256": "ad55f41f37fcbc082705243d6b3972680b5a7c099633b9ce65afa97f7f2e0e10"
+  },
+  "active_B_helper_unchanged_from_prior_audit": true,
+  "application_source_modified": false,
+  "canonical_helper_modified": false,
+  "adoption_status": "isolated draft; only adopt after active B completes every stage; retain B continuation-source.py and original contract unchanged",
+  "production_visual_or_media_qualification_claimed": false,
+  "coverage": [
+    "public request uses wait=False and is receipted before later polling",
+    "caller loss after job submission recovers one exact persisted job without another submission",
+    "partial artifact, continuity and export receipts recover without replacing bytes",
+    "legacy export-only completion recovers only validated actual output",
+    "changed MP4 or original completed PNG refuses repair",
+    "ambiguous matching jobs or conflicting source refuse adoption/submission",
+    "changed intent cannot redirect output",
+    "existing contradictory continuity is preserved and rejected"
+  ]
+}

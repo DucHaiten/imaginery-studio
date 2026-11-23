@@ -1,0 +1,56 @@
+{
+  "schema": "imaginery.ocular-retention-stager-smoke.v1",
+  "passed": true,
+  "helper_sha256": "2ffaacded918dc1ba7046859c3280cb856b20ef66940a61ff4c3d9a63391bd8f",
+  "fixture_root": "/workspace/scratch/99ff4a70ea10/ocular-retention-stage-check-dvjg_w6b",
+  "checks": {
+    "historical_manifest_exact": true,
+    "content_deduplicated_inside_staging": true,
+    "no_external_hardlinks": true,
+    "later_original_mutation_does_not_change_staging": true,
+    "signing_key_and_lock_omissions_recorded": true,
+    "raw_exr_and_glb_bytes_restore_exact": true,
+    "existing_destination_refused": true,
+    "existing_public_core_roundtrip_passed": true
+  },
+  "stage": {
+    "destination": "/workspace/scratch/99ff4a70ea10/ocular-retention-stage-check-dvjg_w6b/staged",
+    "selected_files": 6,
+    "selected_logical_bytes": 211,
+    "unique_bytes_including_tools": 41910,
+    "final_manifest": "/workspace/scratch/99ff4a70ea10/ocular-retention-stage-check-dvjg_w6b/staged/final-manifest.json",
+    "final_manifest_sha256": "71fd1ec498ecfa857780c95e88afa57abe1e095864b5d91494ff170edb286cf4",
+    "archive_created": false,
+    "product_accepted": false
+  },
+  "roundtrip": {
+    "status": "passed",
+    "passed": true,
+    "checks": {
+      "source_inventory_unchanged": true,
+      "every_retained_file_size_and_hash_matches": true,
+      "exact_restored_file_set": true,
+      "manifest_file_count_matches": true,
+      "all_raw_exr_files_restored": true,
+      "signing_keys_excluded_from_restore": true,
+      "retention_core_unchanged": true,
+      "retention_helper_unchanged": true
+    },
+    "manifest": {
+      "path": "/workspace/scratch/99ff4a70ea10/ocular-retention-stage-check-dvjg_w6b/staged/retained-data-manifest.json",
+      "bytes": 928,
+      "sha256": "e456ce65caea1e914f48488d5b470036589b87e3931a945af803d9df3e5f7c24"
+    },
+    "restore": {
+      "status": "restored_and_verified",
+      "archive_sha256": "66faa11de5b5b6e1152584fa656dae84a982ec9b2a65e4910c50872b4cc484d3",
+      "archive_bytes": 19419,
+      "retained_files": 12,
+      "unique_objects": 11,
+      "omitted_paths": 0,
+      "raw_exr_files": 1,
+      "destination": "/workspace/scratch/99ff4a70ea10/ocular-retention-stage-check-dvjg_w6b/restored",
+      "live_session_relocation_qualified": false
+    }
+  }
+}

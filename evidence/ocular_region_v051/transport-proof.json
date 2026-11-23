@@ -1,0 +1,155 @@
+{
+  "archive_bytes": 1087203254,
+  "archive_sha256": "70e621728e567397d67cb4ae5827075a852b6f0a97c79d1e83f801946ab5bcf7",
+  "assembled_manifest": {
+    "bytes": 277131,
+    "path": "/workspace/scratch/99ff4a70ea10/ocular_retention_transport_assembled/retained-data-manifest.json",
+    "sha256": "85e27d7e5fba4cea780f4b3acaeb6ab0de5a685c8d54f5983411052e927b3778"
+  },
+  "assembled_root": "/workspace/scratch/99ff4a70ea10/ocular_retention_transport_assembled",
+  "assembly": {
+    "archive_bytes": 1087203254,
+    "archive_sha256": "70e621728e567397d67cb4ae5827075a852b6f0a97c79d1e83f801946ab5bcf7",
+    "checks": {
+      "all_original_part_sizes_and_sha256_match": true,
+      "every_container_size_and_sha256_matches": true,
+      "every_member_is_declared_safe_and_regular": true,
+      "exact_original_manifest_bytes_restored": true,
+      "exact_original_member_set_restored": true,
+      "ordered_archive_size_and_sha256_match": true,
+      "transport_inputs_unchanged": true
+    },
+    "container_count": 121,
+    "destination": "/workspace/scratch/99ff4a70ea10/ocular_retention_transport_assembled",
+    "full_raw_restore_reexecuted": false,
+    "full_restore_authority": "tools/retain_native_diagnosis_evidence.py",
+    "original_manifest": {
+      "bytes": 277131,
+      "path": "/workspace/scratch/99ff4a70ea10/ocular_retention_transport_assembled/retained-data-manifest.json",
+      "sha256": "85e27d7e5fba4cea780f4b3acaeb6ab0de5a685c8d54f5983411052e927b3778"
+    },
+    "part_count": 1088,
+    "passed": true,
+    "restored_file_count": 1089,
+    "schema": "imaginery.retained-evidence-transport-assembly.v1",
+    "scope": "Byte-exact reconstruction of existing full-restore inputs only.",
+    "transport_manifest": "/workspace/scratch/abbc1039cb88/imaginery-studio/evidence/ocular_region_v051/retained-transport/transport-manifest.json",
+    "transport_manifest_identity": {
+      "bytes": 359201,
+      "sha256": "b92db4c064a7d8a273ba81d4a577d3e74684f18421d490dc96863849ba5efbba"
+    }
+  },
+  "checks": {
+    "all_original_part_sizes_and_sha256_match": true,
+    "all_original_source_parts_reverified": true,
+    "base64_requests_below_16MiB": true,
+    "container_payloads_within_9000000": true,
+    "every_container_size_and_sha256_matches": true,
+    "every_member_is_declared_safe_and_regular": true,
+    "exact_original_manifest_bytes_restored": true,
+    "exact_original_member_set_restored": true,
+    "helper_and_test_bytes_unchanged": true,
+    "ordered_archive_size_and_sha256_match": true,
+    "original_archive_size_matches": true,
+    "original_manifest_unchanged": true,
+    "source_part_count_matches": true,
+    "transport_inputs_unchanged": true
+  },
+  "container_bytes": 1087818459,
+  "container_count": 121,
+  "focused_tests": {
+    "argv": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_retained_transport_v051.py",
+      "--junitxml=/workspace/scratch/99ff4a70ea10/transport_validation/pytest-final.xml"
+    ],
+    "environment": {
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/workspace/scratch/637f13332ed1/recovery/runtime/python"
+    },
+    "errors": 0,
+    "failures": 0,
+    "junit": {
+      "bytes": 2646,
+      "path": "/workspace/scratch/99ff4a70ea10/transport_validation/pytest-final.xml",
+      "sha256": "9af7d8eef4f0d61b84dc18cc525f66fe219aec9b5ee3a2892395a99882cde299"
+    },
+    "log": {
+      "bytes": 99,
+      "path": "/workspace/scratch/99ff4a70ea10/transport_validation/pytest-final.log",
+      "sha256": "3bbb215f351550f6a49ca26a4a4f1a59796c44e70cfa771efef2775978f90e9b"
+    },
+    "passed": 18,
+    "seconds": 0.405,
+    "skipped": 0
+  },
+  "helper": {
+    "bytes": 24002,
+    "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/transport_retained_evidence.py",
+    "sha256": "05496c5e61bc30201896fc0c155c2785e4e289f6abb1a3aca64dc510a406a59c"
+  },
+  "largest_base64_payload_bytes": 12003752,
+  "largest_container_bytes": 9002812,
+  "observed_utc": "2026-11-23T06:23:07.382546+00:00",
+  "original_manifest": {
+    "bytes": 277131,
+    "path": "/workspace/scratch/99ff4a70ea10/ocular_retention_final/retained-data-manifest.json",
+    "sha256": "85e27d7e5fba4cea780f4b3acaeb6ab0de5a685c8d54f5983411052e927b3778"
+  },
+  "original_source_after": {
+    "archive_bytes": 1087203254,
+    "archive_sha256": "70e621728e567397d67cb4ae5827075a852b6f0a97c79d1e83f801946ab5bcf7",
+    "manifest": {
+      "bytes": 277131,
+      "sha256": "85e27d7e5fba4cea780f4b3acaeb6ab0de5a685c8d54f5983411052e927b3778"
+    },
+    "part_count": 1088
+  },
+  "pack": {
+    "container_bytes": 1087818459,
+    "container_count": 121,
+    "largest_base64_payload_bytes": 12003752,
+    "largest_container_bytes": 9002812,
+    "original_source_verified_after_pack": {
+      "archive_bytes": 1087203254,
+      "archive_sha256": "70e621728e567397d67cb4ae5827075a852b6f0a97c79d1e83f801946ab5bcf7",
+      "manifest": {
+        "bytes": 277131,
+        "sha256": "85e27d7e5fba4cea780f4b3acaeb6ab0de5a685c8d54f5983411052e927b3778"
+      },
+      "part_count": 1088
+    },
+    "scope": "Exact existing manifest and archive parts in a transport wrapper; raw evidence is not reinterpreted.",
+    "transport_manifest": "/workspace/scratch/abbc1039cb88/imaginery-studio/evidence/ocular_region_v051/retained-transport/transport-manifest.json",
+    "transport_manifest_identity": {
+      "bytes": 359201,
+      "sha256": "b92db4c064a7d8a273ba81d4a577d3e74684f18421d490dc96863849ba5efbba"
+    }
+  },
+  "part_count": 1088,
+  "passed": true,
+  "previous_full_raw_roundtrip_proof": {
+    "bytes": 6244868,
+    "path": "/workspace/scratch/99ff4a70ea10/ocular_continuation/retention-roundtrip-full.json",
+    "sha256": "7937f4183e3e70e82197c0be4040e43ced4ad525863de95d3ee7db5e534dfdf6"
+  },
+  "product_accepted": false,
+  "production_requalified": false,
+  "schema": "imaginery.ocular-retained-transport-proof.v1",
+  "scope": "Lossless publication transport only. Original retained archive, original manifest and part contents remain byte-exact; existing retention core remains full raw restore authority.",
+  "second_full_raw_restore_executed": false,
+  "test_source": {
+    "bytes": 11172,
+    "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tests/test_retained_transport_v051.py",
+    "sha256": "7adf11b382433021b77dd873c07dec7277067f0f4f6eb8ec68ad326d9fde9f87"
+  },
+  "transport_manifest": {
+    "bytes": 359201,
+    "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/evidence/ocular_region_v051/retained-transport/transport-manifest.json",
+    "sha256": "b92db4c064a7d8a273ba81d4a577d3e74684f18421d490dc96863849ba5efbba"
+  }
+}

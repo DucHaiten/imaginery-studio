@@ -1,0 +1,52 @@
+{
+  "schema": "imaginery.observed-regression-commands.v1",
+  "basis": "Exact commands retained in the execution conversation; original result JSON files remain unchanged.",
+  "cwd": "/workspace/scratch/abbc1039cb88/imaginery-studio",
+  "explicit_environment": {
+    "PYTHONPATH": "/workspace/scratch/abbc1039cb88/imaginery-studio/app:/workspace/scratch/637f13332ed1/recovery/runtime/python",
+    "IMAGINERY_ROOT": "/workspace/scratch/abbc1039cb88/imaginery-studio",
+    "QT_QPA_PLATFORM": "offscreen"
+  },
+  "inherited_environment_captured": false,
+  "commands": [
+    {
+      "result": "regional-regression-initial.json",
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_ocular_region_v051.py",
+        "tests/test_regional_dependency_identity_v051.py",
+        "tests/test_regional_face_control_v051.py",
+        "tests/test_regional_face_composition_v051.py",
+        "tests/test_face_surface_coverage_v051.py",
+        "tests/test_oral_region_v051.py",
+        "tests/test_oral_region_consumer_v051.py"
+      ]
+    },
+    {
+      "result": "regional-relocation-comparator-failure.json",
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_ocular_region_v051.py::test_mixed_actor_and_retained_owners_survive_real_dependency_relocation"
+      ]
+    },
+    {
+      "result": "regional-relocation-correction-pass.json",
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_ocular_region_v051.py::test_mixed_actor_and_retained_owners_survive_real_dependency_relocation"
+      ]
+    }
+  ],
+  "stdout_stderr_files_retained": false,
+  "stdout_stderr_note": "These three runs returned output through the tool session. No full stdout/stderr files were originally saved; the observed result records are retained without fabricating logs.",
+  "identity_scope": "The initial run retained two owned application hashes. The correction pass retained its listed application/test hashes. Missing historical hashes remain unrecorded; staging-file-identities.json is a separately labelled later capture."
+}

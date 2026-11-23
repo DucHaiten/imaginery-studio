@@ -1,0 +1,459 @@
+{
+  "schema": "imaginery.ocular-work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "baseline_commit": "41e0f42da47080d29b692860370b2c308aff5281",
+  "scope": "Retained ocular anatomy, eyelid closure and gaze composed with existing oral speech and body motion",
+  "product_accepted": false,
+  "original_obligations": [
+    "DC04",
+    "W-C03",
+    "GO-C03",
+    "AC15",
+    "AC18",
+    "PF06",
+    "Q02",
+    "Q09",
+    "Q10"
+  ],
+  "steps": [
+    {
+      "id": "OC01",
+      "objective": "Recover exact source and current ownership",
+      "inputs": [
+        "oral progress.6 portable bundle",
+        "pinned MakeHuman source"
+      ],
+      "deliverable": "source identity and anatomical correspondence",
+      "dependencies": [],
+      "check": "exact hashes, source-rim seam coverage, existing oral binding",
+      "status": "verified_with_current_native_and_independent_export_scope",
+      "evidence": [
+        "evidence/ocular_region_v051/geometry/source-identities.json",
+        "evidence/ocular_region_v051/geometry/source-adapter-report.json",
+        "evidence/ocular_region_v051/attempt_e/independent-consumer.json"
+      ],
+      "measurement_scope": "Original source/helper/fixture evidence retains its scope; current E native/GLB consumer and separate B continuation now supply the declared bounded downstream proof."
+    },
+    {
+      "id": "OC02",
+      "objective": "Retain material coordinates through explicit socket-face removal",
+      "inputs": [
+        "current surface domain",
+        "declared socket faces"
+      ],
+      "deliverable": "reconstructible face-subset ancestry",
+      "dependencies": [
+        "OC01"
+      ],
+      "check": "complete kept/removed partition and identical UV/paint",
+      "status": "verified_with_current_native_and_independent_export_scope",
+      "evidence": [
+        "evidence/ocular_region_v051/regressions/affected-surface-final.json",
+        "evidence/ocular_region_v051/carrier_regressions/attempt_2/run.json",
+        "evidence/ocular_region_v051/attempt_e/independent-consumer.json"
+      ],
+      "measurement_scope": "Original source/helper/fixture evidence retains its scope; current E native/GLB consumer and separate B continuation now supply the declared bounded downstream proof."
+    },
+    {
+      "id": "OC03",
+      "objective": "Bind physical eyelids and visible gaze",
+      "inputs": [
+        "source rims and supports",
+        "current globe geometry"
+      ],
+      "deliverable": "owned ocular parts, bounded controls, explicit actor/oral rebind",
+      "dependencies": [
+        "OC01",
+        "OC02"
+      ],
+      "check": "open/closed sleeve contact, unchanged protected source and current ownership",
+      "status": "verified_with_current_native_and_independent_export_scope",
+      "evidence": [
+        "evidence/ocular_region_v051/geometry/manifest.json",
+        "evidence/ocular_region_v051/carrier_diagnosis/summary.json",
+        "evidence/ocular_region_v051/carrier_regressions/index.json",
+        "evidence/ocular_region_v051/attempt_e/independent-consumer.json"
+      ],
+      "measurement_scope": "Original source/helper/fixture evidence retains its scope; current E native/GLB consumer and separate B continuation now supply the declared bounded downstream proof."
+    },
+    {
+      "id": "OC04",
+      "objective": "Compose ocular and oral channels on the existing clock",
+      "inputs": [
+        "retained speech performance",
+        "ocular controls"
+      ],
+      "deliverable": "ordinary public facial route, shared native/GLB control",
+      "dependencies": [
+        "OC03"
+      ],
+      "check": "oral coefficients preserved, unknown channels rejected, key and interior equality",
+      "status": "verified_with_current_native_and_independent_export_scope",
+      "evidence": [
+        "evidence/ocular_region_v051/regressions/regional-relocation-correction-pass.json",
+        "evidence/ocular_region_v051/carrier_regressions/attempt_2/run.json",
+        "evidence/ocular_region_v051/attempt_e/independent-consumer.json"
+      ],
+      "measurement_scope": "Original source/helper/fixture evidence retains its scope; current E native/GLB consumer and separate B continuation now supply the declared bounded downstream proof."
+    },
+    {
+      "id": "OC05",
+      "objective": "Observe the actual native and exported result",
+      "inputs": [
+        "composed project"
+      ],
+      "deliverable": "native images/video, independent GLB measurements, fresh portable reopen",
+      "dependencies": [
+        "OC04"
+      ],
+      "check": "observed closure/reopen and pupil direction, interior mutation detection and protected/material evidence",
+      "status": "completed_in_separate_B_continuation_bounded_scope",
+      "evidence": [
+        "evidence/ocular_region_v051/attempt_e/independent-consumer.json",
+        "evidence/ocular_region_v051/attempt_e_continuation_b/summary.json",
+        "evidence/ocular_region_v051/continuation_review/independent-final-visual-review.json",
+        "evidence/ocular_region_v051/attempt_e_continuation_b/portable-consumer.json",
+        "evidence/ocular_region_v051/retention-roundtrip.json"
+      ],
+      "remaining": []
+    },
+    {
+      "id": "OC06",
+      "objective": "Publish the demonstrated progress and preserve remaining goal",
+      "inputs": [
+        "current implementation",
+        "actual evidence"
+      ],
+      "deliverable": "versioned GitHub progress with current frontier",
+      "dependencies": [
+        "OC05"
+      ],
+      "check": "affected regressions and published blob identities",
+      "status": "payload_ready_for_atomic_publication",
+      "evidence": [
+        "qualification-receipts/ocular-region-qualification-decision-v051.json",
+        "evidence/ocular_region_v051/retention-roundtrip.json",
+        "evidence/ocular_region_v051/continuation_tooling/canonical-resume-integration/receipt.json",
+        "REPOSITORY_VERSION.json"
+      ],
+      "remaining": [
+        "Publisher performs atomic branch update and verifies published blob identities; this prepublication decision does not fabricate that external outcome."
+      ]
+    }
+  ],
+  "state": "bounded_ocular_mechanism_qualified_progress_7",
+  "quality_scope": "Observed ocular engineering mechanism on the retained anatomical specimen; all 88 decoded frames and two portable stills were inspected. The jaw/neck dark boundary, calibration materials, image grain and natural acting remain open; complete character, town game and film acceptance are not assigned.",
+  "date": "2026-11-23",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
+  "source_audit": "docs/development/ocular_region_continuation.md",
+  "source_audit_scope": "Historical initial continuation audit; its implementation-pending statements describe the pre-ocular baseline.",
+  "original_route_status": "Original B07-S26, N-SP-K-SP01-Q and route qualification remain pending. UC-C03-03 wiring is not marked qualified while its UC-C03-02 qualification predecessor is pending.",
+  "implementation": {
+    "application_version": "0.5.1",
+    "sha256": "0e7939b25432d6c9118a3d4f9a709bdd04d39ca2ca9816b4d0621d02ac85b204",
+    "state": "frozen_for_attempt_e",
+    "source_capture": "evidence/ocular_region_v051/carrier_regressions/attempt_2/source-before.json",
+    "core_files": [
+      "app/imaginery/ocular_makehuman.py",
+      "app/imaginery/ocular_geometry.py",
+      "app/imaginery/ocular_carrier.py",
+      "app/imaginery/ocular_region.py",
+      "app/imaginery/oral_region.py",
+      "app/imaginery/face_body_composition.py"
+    ],
+    "public_operations": [
+      "face.bind_ocular_region",
+      "face.animate_ocular"
+    ],
+    "existing_consumers": [
+      "face.compose_body",
+      "timeline.set",
+      "render.start",
+      "export.glb",
+      "export.video",
+      "project.bundle"
+    ],
+    "authority": "Existing ProjectStore, StudioService and AuthoringSession source; both facial regions compose with the retained body sample and one facial clock."
+  },
+  "preserved_contracts": [
+    "Every original source vertex position and the ordered old parts remain retained; socket-face removal has an exact kept/removed partition and explicit surface-domain ancestry.",
+    "Original skin outside declared eye ownership, old oral geometry and positive-support policy, exact oral jaw coefficients and speech sample keys remain retained.",
+    "Source-derived eye carriers append only their own pose entries at original body keys; original static poses, motion metadata, old joint entries, root motion and key times remain exact.",
+    "Mixed clips explicitly name oral and ocular channel owners. Unknown channels, orphan region controls and nonadjacent blink endpoint mixtures are rejected.",
+    "Relocated JSON dependencies retain byte verification and explicit semantic identity; binary source identities remain content-bound.",
+    "Original materials remain exact. Only the new thin lid parts use a per-actor clone with native.two_sided enabled.",
+    "Earlier contracts, failed attempts, raw observations, source captures and published progress.6 evidence retain their original basis."
+  ],
+  "evidence_packages": [
+    {
+      "path": "evidence/ocular_region_v051/geometry/manifest.json",
+      "sha256": "3b5be89ef763b0d0e018d37d56d0cf93a92cb9aa08b5f990f2abe4d378a7214c",
+      "scope": "Source correspondence, exact collar ancestry, bounded local blink geometry and 12 helper cases; downstream skinning and actual native appearance are separate."
+    },
+    {
+      "path": "evidence/ocular_region_v051/carrier_diagnosis/manifest.json",
+      "sha256": "4372a6d3c2a4483acc6f0d41519885de2a7fdd19745cf27389fa65d7faf322f3",
+      "scope": "Original C posed intrusion and retained-rim failure independently confirmed; 14-state simulation and original four-key source-carrier correction."
+    },
+    {
+      "path": "evidence/ocular_region_v051/regressions/manifest.json",
+      "sha256": "036c03e37e1a102ec1331443ed052d3752489592a6527256230dc73b87c0cf14",
+      "scope": "Original 92-pass/1-failure regional run, separate comparator failure and focused correction; separate 167-case surface run on historical bd27bc application bytes."
+    },
+    {
+      "path": "evidence/ocular_region_v051/carrier_regressions/manifest.json",
+      "sha256": "39a8dbd3a6baf092c84ad0b9a9ff0a1ceb5d6fc603e4fe1cf195cca8439b2bd5",
+      "scope": "30 engineering-fixture integration cases on current 0e7939 application bytes; original 2-pass/1-failure oracle-basis attempt retained."
+    },
+    {
+      "path": "evidence/ocular_region_v051/diagnostics/manifest.json",
+      "sha256": "07d7f6f406dc53294e122bb1584972690692675b9bb3b5c39bee2ee2ccafe1f9",
+      "scope": "Original A surface-coverage failure, B folded construction and public-render relocation failure, and non-frozen C posed-clearance failure."
+    },
+    {
+      "path": "evidence/ocular_region_v051/diagnostics/d-native/manifest.json",
+      "sha256": "b355ce333e2d99b424dc8845d4d9b0e346f2370279a62ddf20959f7206a3a577",
+      "scope": "Actual D open/closed native images and hit records establish black pixels on single-sided lid backfaces; corrected E appearance is observed separately in E stills and completed B continuation."
+    }
+  ],
+  "regression_scope": {
+    "current_carrier_integration": {
+      "receipt": "evidence/ocular_region_v051/carrier_regressions/index.json",
+      "implementation_sha256": "0e7939b25432d6c9118a3d4f9a709bdd04d39ca2ca9816b4d0621d02ac85b204",
+      "passed": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "test_source": "tests/test_ocular_region_v051.py",
+      "source_unchanged_during_run": true,
+      "native_visual_acceptance_claimed": false
+    },
+    "helper_geometry": {
+      "receipt": "evidence/ocular_region_v051/geometry/helper-tests.json",
+      "passed": 12,
+      "scope": "The two retained helper modules and their captured test bytes; separate from whole-application qualification."
+    },
+    "historical_surface_complement": {
+      "receipt": "evidence/ocular_region_v051/regressions/affected-surface-final.json",
+      "implementation_sha256": "bd27bc2bb9d84e92aa5a9532001a5fb97a515e718ee5a75aa597176b0a60f01c",
+      "passed": 167,
+      "scope": "Separate earlier surface suite; not relabelled as a run on current 0e7939 bytes."
+    },
+    "failed_attempts_retained": [
+      "evidence/ocular_region_v051/regressions/regional-regression-initial.json",
+      "evidence/ocular_region_v051/regressions/regional-relocation-comparator-failure.json",
+      "evidence/ocular_region_v051/carrier_regressions/attempt_1/run.json"
+    ],
+    "combined_unique_count_claimed": false,
+    "independent_consumer": {
+      "receipt": "evidence/ocular_region_v051/consumer_regressions/test-receipt.json",
+      "passed": 11,
+      "test_source": "tests/test_ocular_consumer_v051.py",
+      "scope": "Separate independent consumer fixture and mutation checks, exact captured tool/test bytes."
+    },
+    "later_canonical_continuation": {
+      "receipt": "evidence/ocular_region_v051/continuation_tooling/canonical-resume-integration/receipt.json",
+      "passed": 12,
+      "test_source": "tests/test_ocular_resume_v051.py",
+      "application_implementation_sha256": "0e7939b25432d6c9118a3d4f9a709bdd04d39ca2ca9816b4d0621d02ac85b204",
+      "scope": "Later helper reliability revision after B native production; original producer and evidence remain unchanged."
+    }
+  },
+  "diagnoses": [
+    {
+      "id": "ocular.referenced_surface_coverage",
+      "evidence": "evidence/ocular_region_v051/diagnostics/attempt_a/summary.json",
+      "finding": "Unused original socket vertices caused a false rendered-surface replay distance. Compare referenced surface vertices while retaining independent face-centre checks and source-only unused coverage."
+    },
+    {
+      "id": "ocular.folded_source_rim",
+      "evidence": "evidence/ocular_region_v051/geometry/manifest.json",
+      "finding": "Direct sweeping of the folded anatomical rim produced real crossings. Retain the source collar with explicit barycentric ancestry before attaching the moving spherical sleeves."
+    },
+    {
+      "id": "ocular.portable_region_identity",
+      "evidence": "evidence/ocular_region_v051/diagnostics/attempt_b/public-render/relocation-diagnosis.json",
+      "finding": "Relocation rewrites previous-actor and surface-domain JSON references. Explicit semantic JSON references preserve binding identities while retaining raw dependency byte checks."
+    },
+    {
+      "id": "ocular.original_body_ownership",
+      "evidence": "evidence/ocular_region_v051/carrier_diagnosis/summary.json",
+      "finding": "A head-only globe diverges from the original two-joint source eye and penetrates the preserved source rim. Fit a source-derived carrier at each original body key while preserving old pose entries and skin."
+    },
+    {
+      "id": "ocular.lid_backface_material",
+      "evidence": "evidence/ocular_region_v051/diagnostics/d-native/backface-diagnosis.json",
+      "finding": "Actual black closed-lid pixels hit single-sided lid backfaces. The correction assigns a separately cloned two-sided skin material only to the new lid parts."
+    },
+    {
+      "id": "ocular.oracle_precision_basis",
+      "evidence": "evidence/ocular_region_v051/carrier_regressions/index.json",
+      "finding": "The first rigid-fit oracle compared rounded native Float32 vertices to unrounded source skin. The correction independently evaluates old skin before fitting and separately checks actual native geometry within its Float32 precision."
+    }
+  ],
+  "attempt_e": {
+    "implementation_sha256": "0e7939b25432d6c9118a3d4f9a709bdd04d39ca2ca9816b4d0621d02ac85b204",
+    "state": "original_qualifier_not_finalized_completed_through_separate_B",
+    "working_attempt_directory": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e",
+    "retained_evidence_path": "evidence/ocular_region_v051/attempt_e",
+    "qualification": "qualification-receipts/ocular-region-qualification-decision-v051.json",
+    "independent_consumer": "evidence/ocular_region_v051/attempt_e/independent-consumer.json",
+    "final_visual_review": "evidence/ocular_region_v051/continuation_review/independent-native-stills-review.json",
+    "video_review": "evidence/ocular_region_v051/continuation_review/independent-final-visual-review.json",
+    "portable_reopen": "evidence/ocular_region_v051/attempt_e_continuation_b/summary.json",
+    "evidence_retention": "evidence/ocular_region_v051/retention-roundtrip.json",
+    "scope_decision": "qualification-receipts/ocular-region-qualification-decision-v051.json",
+    "provisional_observation": {
+      "observer": "root AI host",
+      "source": "Direct coordination message during ongoing E observation",
+      "observed": "The closed image was actually inspected and shows a lit lid surface instead of the prior black backfaces.",
+      "final_visual_acceptance": false,
+      "scope_note": "Historical provisional observation retained; final evidence is now linked separately above."
+    },
+    "earlier_attempts_accepted": false,
+    "original_qualifier_completed": false,
+    "continuation_B": "evidence/ocular_region_v051/attempt_e_continuation_b",
+    "continuation_B_completed": true
+  },
+  "publication": {
+    "state": "published_with_this_version",
+    "previous_published_commit": "41e0f42da47080d29b692860370b2c308aff5281",
+    "upstream_rechecked": "2026-11-23",
+    "upstream_read": "GitHub refs/heads/main",
+    "authoritative_version_file": "REPOSITORY_VERSION.json",
+    "readme_and_version_update": "completed_for_this_payload",
+    "commit_and_blob_verification": "Publisher records actual results after atomic branch update; not claimed by this prepublication decision.",
+    "full_product_acceptance": false,
+    "repository_version": "v0.5.1-progress.7",
+    "progress_sequence": 7,
+    "authoritative_version_file_value": "v0.5.1-progress.7",
+    "qualification_decision": "qualification-receipts/ocular-region-qualification-decision-v051.json",
+    "qualification_decision_sha256": "ce3c5e3b70d683e76d01c14ea5ea25806b4b049182d89f00c3df33308b9780a3",
+    "prepublication_decision_publication_performed": false,
+    "published_commit_sha": null
+  },
+  "next_dependency_ready_work": {
+    "goal": "Trace and repair the confirmed cause of the observed jaw/neck boundary, then continue complete character structure and appearance without expanding the accepted benchmark set.",
+    "starts_from": "Qualified frozen ocular/oral/body specimen, E stills and geometry consumer, completed B continuation and exact portable source; the jaw/neck cause is not yet known.",
+    "status": "dependency_ready_source_and_pose_diagnosis",
+    "work_index": "docs/development/ocular_region_work_index.json",
+    "evidence": [
+      "evidence/ocular_region_v051/continuation_review/independent-native-stills-review.json",
+      "evidence/ocular_region_v051/continuation_review/independent-final-visual-review.json",
+      "evidence/ocular_region_v051/attempt_e_continuation_b/summary.json",
+      "qualification-receipts/ocular-region-qualification-decision-v051.json"
+    ],
+    "preserve": [
+      "Existing task contracts and historical reviews, with future qualification scope governed by the current dated user policy.",
+      "Room revision 10 source, 40 mm manual mesh edit and both spatial contracts",
+      "All failed production attempts, rejected requests, raw measurements and actual image observations",
+      "Do not rebind historical evidence to later application bytes",
+      "Existing oral geometry, exact previous skin, source-total support policy, speech/jaw coefficients and sample clock",
+      "Canonical position and normal ownership with original failed checker records retained",
+      "Qualified ocular source collars/carriers, mixed facial channel ownership, exact speech coefficients, material domains and original source positions/UV."
+    ],
+    "steps": [
+      {
+        "id": "JC01",
+        "objective": "Reproduce the jaw/neck finding on retained source at the recorded oblique closed pose; compare with the oral predecessor and neutral pose.",
+        "check": "Actual same-camera source and posed native observations identify whether the boundary predates ocular binding."
+      },
+      {
+        "id": "JC02",
+        "objective": "Trace the boundary to source topology, skin weights, pose composition or shading using existing inspection and native diagnostic routes.",
+        "dependencies": [
+          "JC01"
+        ],
+        "check": "A controlled intervention changes the observed boundary and leaves protected eye/oral/material behavior measurable."
+      },
+      {
+        "id": "JC03",
+        "objective": "Apply only the confirmed source or producer correction and preserve unrelated authored data.",
+        "dependencies": [
+          "JC02"
+        ],
+        "check": "Reopened native and decoded export show the corrected boundary at the implicated and neighbouring poses without regression of the retained ocular/oral scope."
+      },
+      {
+        "id": "JC04",
+        "objective": "Continue complete character surface and expression quality on the same editable source.",
+        "dependencies": [
+          "JC03"
+        ],
+        "check": "Actual views and motion support the character requirement; final photoreal/anime acceptance remains separate."
+      }
+    ],
+    "exit_condition": "Confirmed jaw/neck cause repaired and rechecked through actual consumers, with verified ocular/oral/body ownership retained; subsequent appearance work continues toward the existing representative characters.",
+    "subsequent_frontier": "Complete character anatomy, expression, materials and rendering within the unchanged six-outcome set, then dependency-ready small-town/game/film work.",
+    "original_route_status": "This is an implementation frontier. Original B07-S26, N-SP-K-SP01-Q and route qualification nodes remain pending; do not mark UC-C03-03 wiring qualified while its UC-C03-02 qualification predecessor is still pending.",
+    "original_obligation_ids": [
+      "DC04",
+      "W-C03",
+      "GO-C03",
+      "UC-C03-03/NR-SP-10",
+      "AC18",
+      "PF06",
+      "Q02",
+      "Q09",
+      "Q10",
+      "AC15"
+    ],
+    "qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
+    "technical_direction": "docs/development/ink_surface_authoring_direction.md",
+    "progress_publication": "Each useful implemented slice can be published with its own increasing repository version and actual evidence; it need not await all character, town and film outcomes.",
+    "current_implementation_hash": "0e7939b25432d6c9118a3d4f9a709bdd04d39ca2ca9816b4d0621d02ac85b204",
+    "pending": [
+      "Jaw/neck causal diagnosis and repair",
+      "Completed character appearance and acting quality",
+      "Six representative character outcomes, small-town game and two film modes"
+    ],
+    "progress_version": "v0.5.1-progress.7"
+  },
+  "measurements": {
+    "geometry_times": 17,
+    "carrier_times_per_eye": 39,
+    "native_glb_max_position_nm": 23.961897627486,
+    "minimum_native_lid_clearance_um": 224.92082709456773,
+    "minimum_retained_native_boundary_clearance_mm": 3.302860285354502,
+    "native_video_frames": 88,
+    "native_video_fps": 48,
+    "native_video_duration_seconds": 1.8333333333333333,
+    "original_retained_video_frames": 62,
+    "completed_additional_video_frames": 26,
+    "audio_source_samples": 29952,
+    "audio_source_sample_rate_hz": 22050,
+    "audio_declared_start_seconds": 0.0,
+    "audio_zero_sample_offset_verified": true,
+    "raw_closed_and_return_maximum_difference": 0,
+    "portable_pngs_exact": true,
+    "retained_files": 10588,
+    "retained_raw_exr_files": 122,
+    "retained_png_files": 804,
+    "retained_glb_files": 146,
+    "original_archive_parts": 1088,
+    "publication_transport_containers": 121
+  },
+  "decision": "qualification-receipts/ocular-region-qualification-decision-v051.json",
+  "open_character_findings": [
+    {
+      "id": "visual.jaw_neck_dark_boundary",
+      "source_image": "evidence/ocular_region_v051/attempt_e/oblique-closed.png",
+      "sha256": "65e91e505a461cdce64657f171b198df8b6d997b097b231b67b51458e98f2e20",
+      "description": "The separately inspected oblique closed still contains a conspicuous dark line or gap along the jaw/neck boundary on image right. The frontal video does not resolve its cause or historical origin. It remains an open whole-character appearance issue.",
+      "scope": "outside new ocular mechanism",
+      "resolved_by_this_review": false,
+      "observer_source_image": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/oblique-closed.png"
+    },
+    {
+      "id": "visual.calibration_specimen_unfinished",
+      "description": "The specimen retains a grey calibration-grid surface, a red diagnostic cheek mark and simplified green eyes. These inspected outputs are not a completed photorealistic or anime character.",
+      "resolved_by_this_review": false
+    },
+    {
+      "id": "visual.image_grain",
+      "description": "Visible grain remains across the decoded video frames and native stills. This review does not establish final rendering or temporal-denoising quality.",
+      "resolved_by_this_review": false
+    }
+  ]
+}

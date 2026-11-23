@@ -1,0 +1,59 @@
+{
+  "schema": "imaginery.ocular-resume-helper-read-only-audit.v1",
+  "observed_utc": "2026-11-23T05:48:03.136847+00:00",
+  "helper": {
+    "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/resume_ocular_region_v051.py",
+    "bytes": 17069,
+    "sha256": "ad55f41f37fcbc082705243d6b3972680b5a7c099633b9ce65afa97f7f2e0e10"
+  },
+  "scope": "Read-only review of state transitions, source identities and evidence assertions during active continuation B. No source changes, tests or result acceptance.",
+  "findings": [
+    {
+      "id": "OC-RESUME-RECEIPT-ORDER",
+      "type": "interruption_recovery_gap",
+      "function": "video",
+      "observation": "A new public export.video request with wait=True is awaited before writing video-resume-request-NNN.json. original-job-observed.json is already written. Reentry after interruption before the request receipt attempts write_once on that existing observation and fails before recovery.",
+      "current_attempt_failed_due_to_finding": false,
+      "source_frame_loss_observed": false,
+      "material_action": "Keep active B frozen. A subsequent helper revision should persist new job identity before waiting or recover an exact matching public job without replacing the original observation."
+    },
+    {
+      "id": "OC-RESUME-PARTIAL-VIDEO-RECEIPTS",
+      "type": "interruption_recovery_gap",
+      "function": "video",
+      "observation": "Completed video-export.json is committed before video-artifact.json and video-continuity.json. The cached fast path assumes the artifact record already exists and does not repair an interrupted receipt group.",
+      "current_attempt_failed_due_to_finding": false,
+      "material_action": "Use atomic stage completion or validate existing output and exclusively create only missing receipts in a separately identified helper revision."
+    }
+  ],
+  "verified_reasoning": [
+    {
+      "claim": "Frozen original inputs are checked against content identities on continued invocations.",
+      "basis": "prepare validates implementation_hash and every retained_inputs identity before stages."
+    },
+    {
+      "claim": "Actual resumed frame records and bytes have validation in the ordinary renderer.",
+      "basis": "app/imaginery/video.py compares source/assets/settings/implementation render identity and all retained ordered PNG hashes before resuming."
+    },
+    {
+      "claim": "The media consumer reads actual decoded pixels, video timestamps and audio sample correlation.",
+      "basis": "tools/consume_oral_media_v051.py compare_mux; no visual acceptance assigned."
+    },
+    {
+      "claim": "Portable worker uses an independent subprocess and current repository runtime dependency path resolves to the retained runtime.",
+      "basis": "portable subprocess command and existing runtime/python symlink to /workspace/scratch/637f13332ed1/recovery/runtime/python."
+    },
+    {
+      "claim": "PNG equality is reported separately from the raw-EXR acceptance threshold.",
+      "basis": "summary puts png_reopen_exact outside checks; final reporting must use its actual values."
+    }
+  ],
+  "not_claimed": [
+    "Future interruptions are fully resumable.",
+    "B has completed or passed final consumers.",
+    "All stages are atomic.",
+    "Any new visual or whole-product acceptance."
+  ],
+  "production_application_modified": false,
+  "historical_evidence_modified": false
+}

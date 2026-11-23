@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="12.355" timestamp="2026-11-23T11:58:51.097272+07:00" hostname="08fbc5a2b16f"><testcase classname="tests.test_ocular_region_v051" name="test_binding_preserves_original_geometry_skin_oral_motion_and_unrelated_source" time="11.226" /><testcase classname="tests.test_ocular_region_v051" name="test_source_carrier_migration_preserves_each_original_pose_and_motion_field" time="0.093" /><testcase classname="tests.test_ocular_region_v051" name="test_carriers_fit_the_old_skinned_eyes_at_existing_keys_with_root_translation" time="0.074"><failure message="AssertionError: assert np.float64(2.4531387496841595e-08) &lt; 5e-12&#10; +  where np.float64(2.4531387496841595e-08) = &lt;function max at 0x7f064161c930&gt;(array([2.27135565e-09, 1.45272491e-08, 5.71151998e-09, 2.08436948e-08,\n       1.67309985e-08, 1.62687529e-08, 1.808411...376e-08,\n       1.14884866e-08, 6.86946093e-09, 3.28403320e-09, 1.19777535e-08,\n       1.29057996e-08, 4.87984146e-09]))&#10; +    where &lt;function max at 0x7f064161c930&gt; = np.max&#10;[+3 more lines; full report in element text]">ocular_fixture = (PosixPath('/tmp/pytest-of-agent/pytest-18/ocular-source0'), &lt;imaginery.service.StudioService object at 0x7f060b3535f0...ture'}}, {'schema_version': 1, 'id': 'project_e560f7bd1f8b', 'name': 'Articulated painted ribbon', 'revision': 5, ...})
+
+    def test_carriers_fit_the_old_skinned_eyes_at_existing_keys_with_root_translation(ocular_fixture):
+        root, _, before, _, source = ocular_fixture
+        previous = before['actors']['ribbon-actor']; actor = source['actors']['ribbon-actor']
+        binding, _ = validate_ocular_binding(actor, root)
+        old_vertices = np.asarray(previous['rest_mesh']['vertices'])
+        old_parts = {part['id']: part for part in previous['rest_mesh']['parts']}
+        old_joints = {joint['id']: joint for joint in previous['rig']['joints']}
+        joints = {joint['id']: joint for joint in actor['rig']['joints']}
+        frames = list(zip(previous['motions']['bend']['frames'], actor['motions']['bend']['frames']))
+        frames.append(({'pose': previous['pose'], 'root_translation': previous['root_translation']},
+                       {'pose': actor['pose'], 'root_translation': actor['root_translation']}))
+        maximum_head_only_difference = 0.
+        assert any(np.any(frame['root_translation']) for frame, _ in frames)
+        for original_frame, migrated_frame in frames:
+            original_deformation = deform_mesh(previous['rest_mesh']['vertices'], previous['rest_mesh']['faces'],
+                previous['rig'], previous['skin'], original_frame['pose'],
+                root_translation=original_frame['root_translation'])
+            old_world = original_deformation['kinematics']['world_matrices']
+            world = forward_kinematics(actor['rig'], migrated_frame['pose'],
+                root_translation=migrated_frame['root_translation'])['world_matrices']
+            for eye in binding['eyes']:
+                part = old_parts[eye['sphere_part_id']]
+                selection = slice(part['vertex_start'], part['vertex_start'] + part['vertex_count'])
+                rest_eye = old_vertices[selection]
+                deformed_eye = np.asarray(original_deformation['vertices'])[selection]
+                # Independent rigid-alignment oracle: the carrier must follow the
+                # source skin's eye motion, including root motion, at retained keys.
+                rotation, _ = Rotation.align_vectors(deformed_eye - deformed_eye.mean(0), rest_eye - rest_eye.mean(0))
+                fitted_eye = rotation.apply(rest_eye - rest_eye.mean(0)) + deformed_eye.mean(0)
+                carrier = joints[eye['carrier_joint_id']]
+                matrix = np.asarray(world[carrier['id']]) @ np.asarray(carrier['inverse_bind_matrix'])
+                actual_eye = (np.column_stack((rest_eye, np.ones(len(rest_eye)))) @ matrix.T)[:, :3]
+&gt;               assert np.max(np.linalg.norm(actual_eye - fitted_eye, axis=1)) &lt; .000000000005
+E               AssertionError: assert np.float64(2.4531387496841595e-08) &lt; 5e-12
+E                +  where np.float64(2.4531387496841595e-08) = &lt;function max at 0x7f064161c930&gt;(array([2.27135565e-09, 1.45272491e-08, 5.71151998e-09, 2.08436948e-08,\n       1.67309985e-08, 1.62687529e-08, 1.808411...376e-08,\n       1.14884866e-08, 6.86946093e-09, 3.28403320e-09, 1.19777535e-08,\n       1.29057996e-08, 4.87984146e-09]))
+E                +    where &lt;function max at 0x7f064161c930&gt; = np.max
+E                +    and   array([2.27135565e-09, 1.45272491e-08, 5.71151998e-09, 2.08436948e-08,\n       1.67309985e-08, 1.62687529e-08, 1.808411...376e-08,\n       1.14884866e-08, 6.86946093e-09, 3.28403320e-09, 1.19777535e-08,\n       1.29057996e-08, 4.87984146e-09]) = &lt;function norm at 0x7f06417c85b0&gt;((array([[ 0.15631001, -0.08540942,  1.04843482],\n       [ 0.16884004, -0.08410386,  1.0491394 ],\n       [ 0.158592  , -...0074033,  1.05555456],\n       [ 0.156989  , -0.09348603,  1.05685494],\n       [ 0.15179926, -0.09598299,  1.0463272 ]]) - array([[ 0.15631001, -0.08540942,  1.04843482],\n       [ 0.16884004, -0.08410386,  1.04913942],\n       [ 0.158592  , -...0074033,  1.05555457],\n       [ 0.15698899, -0.09348603,  1.05685494],\n       [ 0.15179926, -0.09598299,  1.0463272 ]])), axis=1)
+E                +      where &lt;function norm at 0x7f06417c85b0&gt; = &lt;module 'numpy.linalg' from '/workspace/scratch/637f13332ed1/recovery/runtime/python/numpy/linalg/__init__.py'&gt;.norm
+E                +        where &lt;module 'numpy.linalg' from '/workspace/scratch/637f13332ed1/recovery/runtime/python/numpy/linalg/__init__.py'&gt; = np.linalg
+
+tests/test_ocular_region_v051.py:225: AssertionError</failure></testcase></testsuite></testsuites>

@@ -742,6 +742,11 @@ def prepare_actor_geometry(snapshot, project_dir):
             if current != original_rest:
                 raise ValueError('Oral actor current rest parts or material assignments changed; explicitly rebind')
             validate_oral_binding(actor, project)
+        if actor.get('ocular_region'):
+            from .ocular_region import validate_ocular_binding
+            if current != original_rest:
+                raise ValueError('Ocular actor current rest parts changed; explicitly rebind')
+            validate_ocular_binding(actor, project)
         surface = None
         if actor.get('surface_binding'):
             from .actor_surface import validate_binding

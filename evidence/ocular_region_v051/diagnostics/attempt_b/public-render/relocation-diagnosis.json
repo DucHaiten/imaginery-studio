@@ -1,0 +1,54 @@
+{
+  "schema": "imaginery.diagnostic-relocation-diff.v1",
+  "analysis_is_retrospective": true,
+  "original_error": "Retained oral binding is absent, stale or altered",
+  "original_status": "failed",
+  "source_identities": "input-identities.json",
+  "changed_references": [
+    {
+      "owner": "oral_region",
+      "field": "rebind.ocular_extension.previous_actor",
+      "requested": {
+        "path": "geometry/ocular_region/1c8a513edc98f3e41e33b4ac52db6bcb2cd04c52683d744a34b730b311aa456a/previous-actor.json",
+        "sha256": "1c8a513edc98f3e41e33b4ac52db6bcb2cd04c52683d744a34b730b311aa456a"
+      },
+      "relocated": {
+        "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_b/project/renders/render_5a6874339dea/input/files/bc270ec8a876963b32ca/previous-actor.json",
+        "sha256": "cf342bc5f4ee61c313950d5d441ff8f8de5d3e942cba530523ad28a29c7684ad"
+      },
+      "raw_sha256_changed": true
+    },
+    {
+      "owner": "ocular_region",
+      "field": "rebind.previous_actor",
+      "requested": {
+        "path": "geometry/ocular_region/1c8a513edc98f3e41e33b4ac52db6bcb2cd04c52683d744a34b730b311aa456a/previous-actor.json",
+        "sha256": "1c8a513edc98f3e41e33b4ac52db6bcb2cd04c52683d744a34b730b311aa456a"
+      },
+      "relocated": {
+        "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_b/project/renders/render_5a6874339dea/input/files/bc270ec8a876963b32ca/previous-actor.json",
+        "sha256": "cf342bc5f4ee61c313950d5d441ff8f8de5d3e942cba530523ad28a29c7684ad"
+      },
+      "raw_sha256_changed": true
+    },
+    {
+      "owner": "ocular_region",
+      "field": "rebind.surface_domain_subset",
+      "requested": {
+        "path": "geometry/surface_domains/domain-f9019c9ef16b2b50352e0fd784e43154268380601a5fdafa694946f513c12ff3.json",
+        "sha256": "f9019c9ef16b2b50352e0fd784e43154268380601a5fdafa694946f513c12ff3",
+        "immutable": true
+      },
+      "relocated": {
+        "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_b/project/renders/render_5a6874339dea/input/files/90fb2ef2dff01111ba57/domain-f9019c9ef16b2b50352e0fd784e43154268380601a5fdafa694946f513c12ff3.json",
+        "sha256": "9becf9057673b31ba05427fecc55a9cf2d6eb07cb92c4dc2357e12f8c48bda74",
+        "immutable": true
+      },
+      "raw_sha256_changed": true
+    }
+  ],
+  "cause": "Retained JSON paths and nested surface-domain JSON hashes change during dependency relocation. Raw JSON SHA values were part of regional binding identity, so the original IDs became stale.",
+  "correction": "Explicit portable JSON content identities recursively retain semantic content and exact binary identities. Reads still verify current raw bytes and then the semantic dependency tree. The previous-actor and surface-domain subset references both use that form.",
+  "correction_regression": "../../../regressions/regional-relocation-correction-pass.json",
+  "original_job_rewritten": false
+}

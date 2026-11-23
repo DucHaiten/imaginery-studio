@@ -351,6 +351,37 @@ def _mapped_document(reader, parent, parent_ref, input_ref, output_ref,
                 'vertex_sources': sources.tolist(), 'barycentric_sources': bary, 'face_sources': faces.tolist()}}
 
 
+def _subset_document(reader, parent, parent_ref, input_ref, output_ref,
+                     face_sources, removed_faces):
+    """Reconstruct an explicitly declared removal without repacking vertices."""
+    original, output = reader.mesh(input_ref), reader.mesh(output_ref)
+    _same_topology(reader.mesh(parent['mesh']), original)
+    original_count, output_count = len(original['faces']), len(output['faces'])
+    if not 0 < output_count < original_count:
+        raise SurfaceDomainError('Face subset requires at least one retained and one removed face')
+    if not np.array_equal(output['vertices'], original['vertices']):
+        raise SurfaceDomainError('Face subset must retain every original vertex and its exact position')
+    faces = _indices(face_sources, original_count, output_count, 'face_sources')
+    removed = _indices(removed_faces, original_count, original_count - output_count, 'removed_faces')
+    partition = np.r_[faces, removed]
+    if not np.array_equal(np.sort(partition), np.arange(original_count)):
+        raise SurfaceDomainError('Retained and removed faces must partition every original face exactly once')
+    if not np.array_equal(output['faces'], original['faces'][faces]):
+        raise SurfaceDomainError('Face subset does not reproduce the declared original triangles in order')
+    uv = _uv(parent['uv_m'], len(original['vertices']))
+    _domain_triangles(output, uv)
+    generation = _integer(parent['generation'], 'generation', maximum=MAX_GENERATIONS - 2) + 1
+    return {'schema': SCHEMA, 'domain_id': parent['domain_id'], 'owner': copy.deepcopy(parent['owner']),
+            'source_uv_units': parent['source_uv_units'], 'metre_scale': list(parent['metre_scale']),
+            'uv_m': copy.deepcopy(parent['uv_m']),
+            'face_chart_ids': [parent['face_chart_ids'][i] for i in faces],
+            'chart_ids': list(parent['chart_ids']), 'generation': generation, 'mesh': output['reference'],
+            'root': reader.pinned(parent['root'], domain=True) if parent['root'] else parent_ref,
+            'parent': parent_ref, 'mapping': {'operation': 'face_subset',
+                'input_mesh': original['reference'], 'face_sources': faces.tolist(),
+                'removed_faces': removed.tolist()}}
+
+
 def _validate(reader, reference=None, *, document=None, owner=None, mesh_ref=None):
     chain, seen = [], set()
     ref = None
@@ -380,10 +411,17 @@ def _validate(reader, reference=None, *, document=None, owner=None, mesh_ref=Non
             expected = _initial_document(mesh, doc_owner, doc['source_uv_units'], scale)
         else:
             mapping = doc['mapping']
-            if not isinstance(mapping, dict) or set(mapping) != {'input_mesh', 'vertex_sources', 'barycentric_sources', 'face_sources'}:
+            if not isinstance(mapping, dict):
                 raise SurfaceDomainError('Derived domain has incomplete correspondence data')
-            expected = _mapped_document(reader, previous, previous_ref, mapping['input_mesh'], doc['mesh'],
-                mapping['vertex_sources'], mapping['barycentric_sources'], mapping['face_sources'])
+            if set(mapping) == {'input_mesh', 'vertex_sources', 'barycentric_sources', 'face_sources'}:
+                expected = _mapped_document(reader, previous, previous_ref, mapping['input_mesh'], doc['mesh'],
+                    mapping['vertex_sources'], mapping['barycentric_sources'], mapping['face_sources'])
+            elif (set(mapping) == {'operation', 'input_mesh', 'face_sources', 'removed_faces'}
+                  and mapping['operation'] == 'face_subset'):
+                expected = _subset_document(reader, previous, previous_ref, mapping['input_mesh'], doc['mesh'],
+                    mapping['face_sources'], mapping['removed_faces'])
+            else:
+                raise SurfaceDomainError('Derived domain has incomplete or unsupported correspondence data')
         for key in _DOC_KEYS - {'mesh', 'root', 'parent', 'mapping'}:
             if not _same_witness_value(doc[key], expected[key]):
                 raise SurfaceDomainError('Surface-domain witness does not reconstruct ' + key)
@@ -472,6 +510,26 @@ def remap_surface_domain(root, domain_ref, input_mesh_ref, output_mesh_ref, *, e
     reference = reader.pinned(domain_ref, domain=True)
     document = _mapped_document(reader, parent, reference, input_mesh_ref, output_mesh_ref,
                                 vertex_sources, barycentric_sources, face_sources)
+    reader.stable()
+    return _persist_bytes(root, 'domain-', '.json', _json_bytes(document))
+
+
+def subset_surface_domain(root, domain_ref, input_mesh_ref, output_mesh_ref, *, entity_id,
+                          part_id=None, face_sources, removed_faces):
+    """Retain metric coordinates through an exact declared source-face subset.
+
+    Every original vertex and its position remains in the output, including
+    vertices that become unreferenced. face_sources gives the original face for
+    each output triangle in its exact order. Together with removed_faces it must
+    partition all input faces without duplicates or omissions. The complete
+    coordinate array, stable domain identity and chart identities are retained;
+    normals and presentation UV remain independent authored mesh channels.
+    """
+    reader = _Reader(root)
+    parent = _validate(reader, domain_ref, owner=_owner(entity_id, part_id), mesh_ref=input_mesh_ref)
+    reference = reader.pinned(domain_ref, domain=True)
+    document = _subset_document(reader, parent, reference, input_mesh_ref, output_mesh_ref,
+                               face_sources, removed_faces)
     reader.stable()
     return _persist_bytes(root, 'domain-', '.json', _json_bytes(document))
 

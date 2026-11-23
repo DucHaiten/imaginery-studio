@@ -1,6 +1,32 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.6](REPOSITORY_VERSION.json), ngày 23/11/2026, múi giờ Asia/Saigon. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.7](REPOSITORY_VERSION.json), ngày 23/11/2026, múi giờ Asia/Ho_Chi_Minh. Phiên bản ứng dụng: 0.5.1.
+
+Bản này bổ sung vùng mắt chỉnh sửa được trên chính nguồn nhân vật đã có răng, lưỡi, hàm và lời nói. Hai lệnh face.bind_ocular_region và face.animate_ocular tạo liên kết mí với da, chớp mắt và đổi hướng nhìn; các điều khiển dùng chung timeline với khẩu hình và chuyển động thân.
+
+Mí đi qua các trạng thái mở, khép một nửa, khép kín rồi mở lại. Nhãn cầu giữ hình dạng khi xoay; khớp đỡ mỗi mắt được suy ra từ chuyển động của nguồn skin tại các keyframe thân đã có. Vệt sơn trên má, mọi vị trí và UV cũ, trọng số da ngoài hai nhãn cầu cùng dữ liệu khẩu hình nguồn được giữ. Bề mặt mí có vật liệu riêng nhận ánh sáng ở hai mặt, sửa trạng thái mí khép hiện đen trong lượt chẩn đoán trước.
+
+![Mắt mở trên mẫu native đang phát triển](evidence/ocular_region_v051/attempt_e/front-open.png)
+
+![Mí khép kín trên cùng nguồn và timeline](evidence/ocular_region_v051/attempt_e/front-closed.png)
+
+[Video native có tiếng](evidence/ocular_region_v051/attempt_e_continuation_b/native-speech-review.mp4?raw=true) · [GLB động trong ZIP](evidence/ocular_region_v051/attempt_e/animated-glb.zip?raw=true) · [Bằng chứng và dự án mở lại](evidence/ocular_region_v051/README.md) · [API vùng mắt](docs/api/ocular_region_v051.md)
+
+Bộ đọc độc lập đã đối chiếu 17 trạng thái hình học, gồm mọi keyframe thân và thời điểm giữa chúng. Sai khác vị trí lớn nhất giữa native và GLB là 23,96 nm; khoảng hở nhỏ nhất từ tam giác mí tới nhãn cầu là 224,92 µm. Các tam giác da cũ sát vành mắt còn khoảng hở ít nhất 3,303 mm. Phương trình khớp đỡ và hướng nhìn được kiểm riêng tại 39 thời điểm cho mỗi mắt. Các số đo này thuộc những trạng thái đã kiểm; hồ sơ phân biệt chúng với chặn dưới liên tục của hình học chớp mắt ở tư thế nghỉ.
+
+Video native có 88 khung hình ở 48 fps, dài 1,833333 giây, độ phân giải 384 × 384. Phần tiếp tục B giữ đúng 62 khung đã render trước khi gián đoạn và tạo thêm 26 khung. Cấu hình thực của nhóm cũ là 2 luồng CPU, nhóm tiếp tục là 8 luồng; cùng nguồn và điều kiện render có định danh được giữ. Bản ghép tiếng riêng giữ nguyên pixel cùng thời điểm của từng khung, dùng WAV nguồn 29.952 mẫu ở 22,05 kHz và đo được độ lệch nội dung bằng 0 mẫu.
+
+[Đánh giá hình thực](evidence/ocular_region_v051/continuation_review/independent-final-visual-review.json) bao phủ đủ 88 khung đã giải mã cùng hai ảnh portable. Dự án mở lại bằng tiến trình mới, GLB được đọc độc lập lần nữa; PNG và EXR tuyến tính ở hai trạng thái khép mắt và trở về trung tính trùng chính xác với nguồn. [Hồ sơ tiếp tục B](evidence/ocular_region_v051/attempt_e_continuation_b/summary.json) giữ kết quả này riêng; lượt E gốc vẫn chưa hoàn tất trình nghiệm thu ban đầu, còn lần tiếp tục A giữ nguyên lỗi phạm vi sở hữu.
+
+Công cụ tiếp tục đã được bổ sung khả năng khôi phục từng chặng sau gián đoạn. [12 ca kiểm bản helper chính thức](evidence/ocular_region_v051/continuation_tooling/canonical-resume-integration/receipt.json) được chạy sau khi B hoàn thành, giữ nguyên producer đã tạo kết quả B và mã ứng dụng. [Gói bằng chứng](evidence/ocular_region_v051/retention-roundtrip.json) đã được phục hồi và đối chiếu đúng byte trước [quyết định nghiệm thu cơ chế vùng mắt](qualification-receipts/ocular-region-qualification-decision-v051.json).
+
+Ảnh góc nghiêng khi khép mắt còn một đường tối tại biên hàm và cổ; nguyên nhân chưa được xác định trong mốc này. Mẫu còn bề mặt xám với lưới hiệu chuẩn và ảnh còn nhiễu hạt. Cơ chế mắt đã được quan sát; diện mạo nhân vật hoàn chỉnh và chất lượng diễn xuất tiếp tục được xử lý.
+
+[30 ca kiểm vùng mắt và chuyển động](evidence/ocular_region_v051/carrier_regressions/README.md) cùng [11 ca kiểm bộ đọc độc lập](evidence/ocular_region_v051/consumer_regressions/test-receipt.json) đạt trên mã 0e7939b2. Các nhóm hồi quy bề mặt và khẩu hình trước đó giữ đúng mã nguồn và phạm vi từng lượt, được ghi riêng trong [hồ sơ hồi quy](evidence/ocular_region_v051/regressions/README.md). Các lượt lỗi và nguồn chẩn đoán được giữ riêng, không đổi thành kết quả của lượt E.
+
+Đây là mốc cơ chế vùng mắt trên mẫu giải phẫu có lưới hiệu chuẩn. Chất lượng nhân vật hoàn chỉnh, game và phim tiếp tục theo [mục tiêu đã xác nhận](docs/development/MASTER_GOAL.md).
+
+## Vùng miệng ở v0.5.1-progress.6
 
 Bản này bổ sung face.bind_oral_region để giữ vành môi, khớp hàm, răng trên, răng dưới, niêm mạc và lưỡi trong cùng nguồn actor chỉnh sửa được. Khẩu hình từ media.speech_to_face dùng thời gian của lời nói đã tạo; renderer native và GLB động đọc cùng các điều khiển. Dữ liệu gốc, tọa độ vật liệu và nét sơn trên má được giữ khi thêm vùng miệng.
 

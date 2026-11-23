@@ -1,0 +1,276 @@
+{
+  "schema": "imaginery.diagnostic-summary.v1",
+  "attempt": "attempt_c",
+  "accepted": false,
+  "recorded_author_implementation_sha256": "11fe9ca65211e3bbe04f53e7faa208ecd3195edd094df12a88b6db41f876d681",
+  "author_state": "authored_not_visually_accepted",
+  "public_operations": [
+    {
+      "name": "face.bind_ocular_region",
+      "request": "bind-request.json",
+      "result": "bind-result.json"
+    },
+    {
+      "name": "face.animate_ocular",
+      "request": "animate-request.json",
+      "result": "animate-result.json"
+    }
+  ],
+  "old_vertices_preserved": 10256,
+  "removed_socket_faces": 1468,
+  "author_composition_evaluation": {
+    "status": "PASS",
+    "sampled_times": [
+      {
+        "time_seconds": 0.23092244897959185,
+        "roundtrip_max_error_m": 0.0,
+        "protected_facial_displacement_m": 0.0,
+        "native_surface_vertices": 81948,
+        "native_source_only_vertices": 0,
+        "source_only_facial_displacement_m": 0.0,
+        "source_only_protected_facial_displacement_m": 0.0
+      },
+      {
+        "time_seconds": 0.33776326530612244,
+        "roundtrip_max_error_m": 0.0,
+        "protected_facial_displacement_m": 0.0,
+        "native_surface_vertices": 81948,
+        "native_source_only_vertices": 0,
+        "source_only_facial_displacement_m": 0.0,
+        "source_only_protected_facial_displacement_m": 0.0
+      },
+      {
+        "time_seconds": 0.5840979591836735,
+        "roundtrip_max_error_m": 0.0,
+        "protected_facial_displacement_m": 0.0,
+        "native_surface_vertices": 81948,
+        "native_source_only_vertices": 0,
+        "source_only_facial_displacement_m": 0.0,
+        "source_only_protected_facial_displacement_m": 0.0
+      },
+      {
+        "time_seconds": 1.0731102040816327,
+        "roundtrip_max_error_m": 0.0,
+        "protected_facial_displacement_m": 0.0,
+        "native_surface_vertices": 81948,
+        "native_source_only_vertices": 0,
+        "source_only_facial_displacement_m": 0.0,
+        "source_only_protected_facial_displacement_m": 0.0
+      }
+    ],
+    "max_roundtrip_error_m": 0.0,
+    "max_protected_displacement_m": 0.0,
+    "max_expression_displacement_m": 0.006072571035411133,
+    "owner": "native_actor",
+    "source_coverage": {
+      "source_vertices": 16568,
+      "source_surface_vertices": 15868,
+      "source_only_vertices": 700,
+      "source_only_protected_vertices": 4,
+      "source_only_scope": "retained source identity and complete protected facial displacement; absent from rendered triangle comparison"
+    },
+    "scope": "Native rendered-triangle morph-before-skin replay and all protected source facial deltas; body motion may move protected vertices"
+  },
+  "clock": {
+    "duration_seconds": 1.3583673469387756,
+    "original_keys": 69,
+    "composed_keys": 108,
+    "original_source_keys_preserved": true,
+    "measured_jaw_samples": 11,
+    "maximum_recorded_jaw_difference_deg": 0.0
+  },
+  "consumer": {
+    "record": "consumer-collar-diagnostic.json",
+    "passed": false,
+    "checks": {
+      "source_ownership": true,
+      "retained_performance": true,
+      "native_glb": true,
+      "joint_equations": true,
+      "morph_equations": true,
+      "material_owners": true,
+      "sampled_ocular_geometry": false
+    },
+    "failures": [
+      {
+        "scope": {
+          "time_seconds": 0.5161795918367347,
+          "eye": "right"
+        },
+        "reason": "Actual eye or lid geometry failed its measured source relation",
+        "checks": {
+          "source_sphere_radius": true,
+          "rigid_eye_native": true,
+          "rigid_eye_glb": true,
+          "triangles_clear_eye_native": false,
+          "triangles_clear_eye_glb": false,
+          "closed_inner_edges": true
+        }
+      },
+      {
+        "scope": {
+          "time_seconds": 1.3583673469387756,
+          "eye": "left"
+        },
+        "reason": "Actual eye or lid geometry failed its measured source relation",
+        "checks": {
+          "source_sphere_radius": true,
+          "rigid_eye_native": true,
+          "rigid_eye_glb": true,
+          "triangles_clear_eye_native": false,
+          "triangles_clear_eye_glb": false,
+          "closed_inner_edges": true
+        }
+      }
+    ],
+    "sample_count": 12,
+    "scope": "Actual native and decoded GLB corners, normals, UV, source ownership, retained speech coefficients, gaze equations and sampled lid triangle clearance",
+    "helpers": [
+      {
+        "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/consume_ocular_region_v051.py",
+        "sha256": "958994be4c3688f084843bf1af7e592cfe3c83ac37bb6dfd5db23a843f23cb50"
+      },
+      {
+        "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/consume_oral_region_v051.py",
+        "sha256": "180e0a043d149ad71fde50cf818273e4df7bf8ff350d91a6de673d45a055c681"
+      },
+      {
+        "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/consume_face_normal_v051.py",
+        "sha256": "87cc450d9ab9f57231adcd1bf6808320631384457d0f64ec2b0536454eecc037"
+      }
+    ],
+    "source_revision": 50,
+    "source_sha256": "54fabba19c67934182f372ba21e5436e4038254122f01d132de03b9cf61e1ac0",
+    "source_sha256_matches_authored_canonical_json": true
+  },
+  "failed_geometry_samples": [
+    {
+      "time_seconds": 0.5161795918367347,
+      "eye": "right",
+      "checks": {
+        "source_sphere_radius": true,
+        "rigid_eye_native": true,
+        "rigid_eye_glb": true,
+        "triangles_clear_eye_native": false,
+        "triangles_clear_eye_glb": false,
+        "closed_inner_edges": true
+      },
+      "lids": [
+        {
+          "part_id": "ocular-right-upper-lid",
+          "native": {
+            "minimum_triangle_clearance_m": -6.58551658214851e-05,
+            "minimum_triangle_area_m2": 3.002239227860167e-10,
+            "worst_triangle": 106,
+            "triangles": 1703,
+            "passed": false
+          },
+          "glb": {
+            "minimum_triangle_clearance_m": -6.585771560833203e-05,
+            "minimum_triangle_area_m2": 3.001271499467449e-10,
+            "worst_triangle": 106,
+            "triangles": 1703,
+            "passed": false
+          }
+        },
+        {
+          "part_id": "ocular-right-lower-lid",
+          "native": {
+            "minimum_triangle_clearance_m": 4.321418107628219e-05,
+            "minimum_triangle_area_m2": 2.177071015571629e-10,
+            "worst_triangle": 291,
+            "triangles": 1705,
+            "passed": true
+          },
+          "glb": {
+            "minimum_triangle_clearance_m": 4.3212873992287335e-05,
+            "minimum_triangle_area_m2": 2.1731804772170035e-10,
+            "worst_triangle": 291,
+            "triangles": 1705,
+            "passed": true
+          }
+        }
+      ]
+    },
+    {
+      "time_seconds": 1.3583673469387756,
+      "eye": "left",
+      "checks": {
+        "source_sphere_radius": true,
+        "rigid_eye_native": true,
+        "rigid_eye_glb": true,
+        "triangles_clear_eye_native": false,
+        "triangles_clear_eye_glb": false,
+        "closed_inner_edges": true
+      },
+      "lids": [
+        {
+          "part_id": "ocular-left-upper-lid",
+          "native": {
+            "minimum_triangle_clearance_m": -0.0003035097026769587,
+            "minimum_triangle_area_m2": 1.0909056786287194e-10,
+            "worst_triangle": 70,
+            "triangles": 1704,
+            "passed": false
+          },
+          "glb": {
+            "minimum_triangle_clearance_m": -0.0003035146855743121,
+            "minimum_triangle_area_m2": 1.0909758158569802e-10,
+            "worst_triangle": 70,
+            "triangles": 1704,
+            "passed": false
+          }
+        },
+        {
+          "part_id": "ocular-left-lower-lid",
+          "native": {
+            "minimum_triangle_clearance_m": -0.0008337664677966518,
+            "minimum_triangle_area_m2": 1.1580817751604857e-10,
+            "worst_triangle": 61,
+            "triangles": 1704,
+            "passed": false
+          },
+          "glb": {
+            "minimum_triangle_clearance_m": -0.0008337710764481435,
+            "minimum_triangle_area_m2": 1.1589543647496916e-10,
+            "worst_triangle": 61,
+            "triangles": 1704,
+            "passed": false
+          }
+        }
+      ]
+    }
+  ],
+  "geometry_report_scope": [
+    {
+      "eye": "left",
+      "passed": true,
+      "method": "source-edge-anchored radial sleeves; piecewise spherical angular lid closure",
+      "source_horizontal_folds": {
+        "upper": 6,
+        "lower": 0
+      },
+      "has_source_collar": true,
+      "has_self_intersection_measurement": true
+    },
+    {
+      "eye": "right",
+      "passed": true,
+      "method": "source-edge-anchored radial sleeves; piecewise spherical angular lid closure",
+      "source_horizontal_folds": {
+        "upper": 7,
+        "lower": 0
+      },
+      "has_source_collar": true,
+      "has_self_intersection_measurement": true
+    }
+  ],
+  "visual_acceptance_claimed": false,
+  "complete_animation_collision_acceptance_claimed": false,
+  "status": "diagnostic_collar_consumer_failure_on_changed_basis",
+  "application_changed_during_attempt": true,
+  "change_basis": "The author captured 11fe9ca65211e3bbe04f53e7faa208ecd3195edd094df12a88b6db41f876d681; the surface-domain portable-reference correction was applied while this attempt continued. This is recorded execution context, not a claimed end-of-run implementation receipt.",
+  "surface_domain_subset_had_content_identity_at_authoring": false,
+  "diagnosis": "The collar author completed. The independent native/GLB consumer recorded failed sampled ocular geometry at two eye/time pairs. Source ownership, retained speech, native/GLB correspondence, gaze/jaw equations, morph equations and material ownership passed their stated checks. The negative clearances remain original observations while their cause is investigated separately.",
+  "frozen_end_to_end_acceptance": false
+}

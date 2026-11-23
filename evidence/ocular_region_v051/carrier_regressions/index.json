@@ -1,0 +1,53 @@
+{
+  "schema": "imaginery.carrier-regression-evidence.v1",
+  "scope": "Actual explicit two-eye engineering fixture, source-derived rigid carriers, four-key body migration, regional controls, material isolation, native/GLB replay and retained relocation.",
+  "attempts": [
+    {
+      "attempt": "attempt_1",
+      "exit_code": 1,
+      "implementation_sha256": "0e7939b25432d6c9118a3d4f9a709bdd04d39ca2ca9816b4d0621d02ac85b204",
+      "sources_unchanged_during_run": true,
+      "tests": 3,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "junit_elapsed_seconds": 12.355,
+      "failed_tests": [
+        "test_carriers_fit_the_old_skinned_eyes_at_existing_keys_with_root_translation"
+      ],
+      "run_receipt": "attempt_1/run.json",
+      "raw_log": "attempt_1/pytest.log",
+      "raw_xml": "attempt_1/pytest.xml",
+      "source_capture": "attempt_1/source-before.json"
+    },
+    {
+      "attempt": "attempt_2",
+      "exit_code": 0,
+      "implementation_sha256": "0e7939b25432d6c9118a3d4f9a709bdd04d39ca2ca9816b4d0621d02ac85b204",
+      "sources_unchanged_during_run": true,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_elapsed_seconds": 103.168,
+      "failed_tests": [],
+      "run_receipt": "attempt_2/run.json",
+      "raw_log": "attempt_2/pytest.log",
+      "raw_xml": "attempt_2/pytest.xml",
+      "source_capture": "attempt_2/source-before.json"
+    }
+  ],
+  "changes_between_attempts": [
+    "tests/test_ocular_region_v051.py"
+  ],
+  "application_changed_between_attempts": false,
+  "first_failure": "The independent alignment oracle used rounded Float32 native vertices while the carrier fits the unrounded original skin equation; the observed discrepancy was 24.531387496841595 nanometres against a five-picometre algebraic bound.",
+  "test_correction": "Compute original skin deformation independently from original vertices, weights and FK matrices; retain the five-picometre rigid-fit bound; separately compare actual native packets within one Float32 ULP at the eye coordinate scale.",
+  "passed_count": 30,
+  "passing_test_sha256": "1aa790360a5b8313e5be05534edac62b60e502c919920cbacda882f9ff44d56a",
+  "historical_evidence_unchanged": [
+    "../regressions/",
+    "../diagnostics/manifest.json"
+  ],
+  "native_or_product_acceptance_claimed": false
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "imaginery.ocular-final-retention-summary.v1",
+  "passed": true,
+  "checks": {
+    "all_raw_exr_files_restored": true,
+    "every_retained_file_size_and_hash_matches": true,
+    "exact_restored_file_set": true,
+    "manifest_file_count_matches": true,
+    "retention_core_unchanged": true,
+    "retention_helper_unchanged": true,
+    "signing_keys_excluded_from_restore": true,
+    "source_inventory_unchanged": true
+  },
+  "full_proof": {
+    "path": "retention-roundtrip-full.zip",
+    "member": "retention-roundtrip-full.json",
+    "bytes": 6244868,
+    "sha256": "7937f4183e3e70e82197c0be4040e43ced4ad525863de95d3ee7db5e534dfdf6",
+    "archive_bytes": 739243,
+    "archive_sha256": "75e497c9b81c2cf7e28d2014866dbaa4a710d110168d817e8073914050410d9f",
+    "extracted_bytes_exact": true
+  },
+  "manifest": {
+    "path": "retained-data-manifest.json",
+    "bytes": 277131,
+    "sha256": "85e27d7e5fba4cea780f4b3acaeb6ab0de5a685c8d54f5983411052e927b3778"
+  },
+  "archive_sha256": "70e621728e567397d67cb4ae5827075a852b6f0a97c79d1e83f801946ab5bcf7",
+  "archive_bytes": 1087203254,
+  "part_count": 1088,
+  "retained_file_count": 10588,
+  "unique_object_count": 3654,
+  "retained_logical_bytes": 7624045342,
+  "raw_exr_files": 122,
+  "png_files": 804,
+  "glb_files": 146,
+  "original_source_omissions": 68,
+  "source_omissions_by_reason": {
+    "transient process coordination lock; contents are not evidence": 51,
+    "local workflow HMAC signing material; only path, size and SHA256 are public; original key remains untouched outside the public archive": 17
+  },
+  "source_staging_checks": {
+    "every_selected_byte_verified": true,
+    "historical_manifests_rewritten": false,
+    "only_internal_hardlinks": true,
+    "original_evidence_written": false,
+    "source_inventories_unchanged": true
+  },
+  "restored_root": "/workspace/scratch/99ff4a70ea10/ocular_retention_restored",
+  "production_requalified": false,
+  "product_accepted": false,
+  "archive_transport": {
+    "manifest": "retained-transport/transport-manifest.json",
+    "assembler": "tools/transport_retained_evidence.py",
+    "proof": "transport-proof.json",
+    "scope": "Lossless publication transport; the original archive and its native manifest are unchanged."
+  },
+  "restore_tool": "tools/retain_native_diagnosis_evidence.py"
+}

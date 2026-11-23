@@ -28,10 +28,17 @@ CONTROL_SCHEMA = 'imaginery.oral-jaw-control.v1'
 VISEMES = ('open', 'round', 'wide', 'teeth', 'closed')
 ROLES = {'upper_teeth', 'lower_teeth', 'lining', 'tongue'}
 SKIN_TRANSFERS = ('parent_fraction', 'source_total_fraction')
+JSON_REFERENCE_SCHEMA = 'imaginery.portable-json-reference.v1'
 
 
 def _without_paths(value):
     if isinstance(value, dict):
+        if ('path' in value and 'sha256' in value and isinstance(value.get('content_identity'), dict) and
+                value.get('content_identity', {}).get('schema') == JSON_REFERENCE_SCHEMA):
+            # Relocation rewrites JSON paths and then its byte hash. The pinned
+            # semantic identity is checked against those exact bytes on read.
+            return {key: _without_paths(item) for key, item in value.items()
+                    if key not in {'path', 'sha256', 'bytes'}}
         return {key: _without_paths(item) for key, item in value.items()
                 if key != 'path' or 'sha256' not in value}
     if isinstance(value, list):
@@ -48,11 +55,73 @@ def _reference(path, root):
     return _asset(Path(path), Path(root))
 
 
-def _checked_reference(reference, root):
+def _checked_byte_reference(reference, root):
     root = Path(root).resolve(); path = (root / reference['path']).resolve()
     if (not path.is_relative_to(root) or not path.is_file() or
             hashlib.sha256(path.read_bytes()).hexdigest() != reference.get('sha256')):
         raise ValueError('Oral dependency is absent, altered or outside the retained project')
+    return path
+
+
+def _json_content_identity(path, root, active=None, cache=None):
+    """Hash JSON content and its typed dependencies independently of paths.
+
+    A JSON dependency is represented by the same recursive content identity;
+    every other dependency retains its exact byte hash. Byte verification is
+    performed before normalization, including for nested JSON dependencies.
+    """
+    active = set() if active is None else active
+    cache = {} if cache is None else cache
+    path = Path(path).resolve()
+    if path in active:
+        raise ValueError('Portable oral JSON dependencies cannot contain a cycle')
+    if path in cache:
+        return cache[path]
+    active.add(path)
+    try:
+        def normalize(value):
+            if isinstance(value, dict):
+                if 'path' in value and 'sha256' in value:
+                    child = _checked_byte_reference(value, root)
+                    if child.suffix.lower() == '.json':
+                        identity = _json_content_identity(child, root, active, cache)
+                        if 'content_identity' in value and value['content_identity'] != identity:
+                            raise ValueError('Retained JSON dependency semantic identity changed')
+                        result = {key: normalize(item) for key, item in value.items()
+                                  if key not in {'path', 'sha256', 'bytes', 'content_identity'}}
+                        result['content_identity'] = identity
+                        return result
+                    if 'content_identity' in value:
+                        raise ValueError('Portable JSON identity requires a JSON dependency')
+                    return {key: normalize(item) for key, item in value.items() if key != 'path'}
+                return {key: normalize(item) for key, item in value.items()}
+            if isinstance(value, list):
+                return [normalize(item) for item in value]
+            return value
+        result = {'schema': JSON_REFERENCE_SCHEMA,
+                  'sha256': digest(normalize(json.loads(path.read_text(encoding='utf-8'))))}
+        cache[path] = result
+        return result
+    finally:
+        active.remove(path)
+
+
+def _json_reference(path, root):
+    """Retain both current JSON bytes and a portable semantic identity."""
+    reference = _reference(path, root)
+    path = _checked_byte_reference(reference, root)
+    if path.suffix.lower() != '.json':
+        raise ValueError('Portable JSON identity requires a JSON dependency')
+    reference['content_identity'] = _json_content_identity(path, root)
+    return reference
+
+
+def _checked_reference(reference, root):
+    path = _checked_byte_reference(reference, root)
+    if 'content_identity' in reference:
+        if (path.suffix.lower() != '.json' or
+                reference['content_identity'] != _json_content_identity(path, root)):
+            raise ValueError('Retained JSON dependency semantic identity changed')
     return path
 
 
@@ -469,10 +538,39 @@ def viseme_basis(rig):
     return output
 
 
-def control_binding(actor, root, names, basis):
+def control_binding(actor, root, names, basis, *, channel_owners=None):
+    """Bind the jaw only to its declared channels in a shared facial clock.
+
+    The omitted ownership map preserves the original viseme-only contract.
+    A mixed clip declares every channel explicitly; an ocular channel carries
+    no jaw coefficient and cannot take over a retained oral viseme.
+    """
     binding, _ = validate_oral_binding(actor, root)
-    if any(name not in VISEMES for name in names):
-        return None
+    names = list(names)
+    ocular = None
+    if channel_owners is None:
+        if any(name not in VISEMES for name in names):
+            return None
+    else:
+        if (not isinstance(channel_owners, dict) or
+                any(not isinstance(name, str) or not name for name in names) or
+                len(names) != len(set(names)) or set(channel_owners) != set(names)):
+            raise ValueError('Regional facial ownership must declare every unique channel exactly once')
+        for name in names:
+            owner = channel_owners[name]
+            if owner not in ('oral', 'ocular'):
+                raise ValueError('Facial channel has an unknown regional owner')
+            if (name in VISEMES) != (owner == 'oral'):
+                raise ValueError('Regional facial ownership conflicts with the retained oral visemes')
+        ocular_names = [name for name in names if channel_owners[name] == 'ocular']
+        if ocular_names:
+            ocular = actor.get('ocular_region')
+            declared = ocular.get('channel_names') if isinstance(ocular, dict) else None
+            if (not isinstance(ocular, dict) or not isinstance(ocular.get('id'), str) or not ocular['id'] or
+                    not isinstance(declared, list) or
+                    any(not isinstance(name, str) or not name or name in VISEMES for name in declared) or
+                    len(declared) != len(set(declared)) or not set(ocular_names).issubset(declared)):
+                raise ValueError('Facial ocular channels have no matching retained regional owner')
     for component in binding['components']:
         if not component['rigid']:
             continue
@@ -480,18 +578,36 @@ def control_binding(actor, root, names, basis):
         start = part['vertex_start']; count = part['vertex_count']
         if np.any(np.asarray(basis)[:, start:start + count] != 0):
             raise ValueError('Oral dental shells cannot receive facial morph offsets')
-    return {'schema': CONTROL_SCHEMA, 'oral_binding_id': binding['id'], 'joint_id': binding['jaw']['joint_id'],
-        'names': list(names), 'angles_deg': [binding['jaw']['viseme_angles_deg'][name] for name in names]}
+    result = {'schema': CONTROL_SCHEMA, 'oral_binding_id': binding['id'], 'joint_id': binding['jaw']['joint_id'],
+        'names': names, 'angles_deg': [binding['jaw']['viseme_angles_deg'][name]
+            if name in VISEMES else 0. for name in names]}
+    if channel_owners is not None:
+        result['channel_owners'] = {name: channel_owners[name] for name in names}
+    if ocular is not None:
+        result['ocular_binding_id'] = ocular['id']
+    return result
+
+
+def _jaw_angles(control, weights):
+    values = np.asarray(weights); angles = np.asarray(control['angles_deg'])
+    if 'channel_owners' in control:
+        indices = [index for index, name in enumerate(control['names'])
+                   if control['channel_owners'][name] == 'oral']
+        # Preserve the original arithmetic inputs, not only zero coefficients:
+        # extra zero columns can otherwise alter a dot product's reduction.
+        values = values[..., indices]; angles = angles[indices]
+    return np.dot(values, angles) if values.ndim == 1 else values @ angles
 
 
 def validate_control(actor, root, control, arrays):
-    expected = control_binding(actor, root, control.get('names', []), arrays['basis'])
+    expected = control_binding(actor, root, control.get('names', []), arrays['basis'],
+                               channel_owners=control.get('channel_owners'))
     if expected is None or control != expected or len(control['angles_deg']) != arrays['weights'].shape[1]:
         raise ValueError('Facial oral control no longer matches its retained oral binding')
     if actor.get('facial_composition', {}).get('start_seconds', 0) > 0 and np.any(arrays['weights'][0] != 0):
         raise ValueError('Delayed oral facial control requires exactly zero initial weights to preserve the native and Float32 GLB onset')
     binding = actor['oral_region']; lower, upper = binding['jaw']['angle_limits_deg']
-    angle = np.asarray(arrays['weights']) @ np.asarray(control['angles_deg'])
+    angle = _jaw_angles(control, arrays['weights'])
     if np.any(angle < lower) or np.any(angle > upper):
         raise ValueError('Facial oral control exceeds the declared hinge interval')
     jid = control['joint_id']
@@ -521,7 +637,7 @@ def validate_control(actor, root, control, arrays):
 def apply_control(actor, control, weights, body_sample=None):
     sample = copy.deepcopy(body_sample or {'pose': actor.get('pose', {}),
         'root_translation': actor.get('root_translation', [0, 0, 0])})
-    angle = float(np.dot(weights, control['angles_deg']))
+    angle = float(_jaw_angles(control, weights))
     sample.setdefault('pose', {})[control['joint_id']] = {'euler_deg': [angle, 0., 0.]}
     return sample, angle
 
@@ -538,7 +654,7 @@ def export_control(builder, actor, animation, mesh_node_index, conversion, times
     animation['channels'] = [channel for channel in animation['channels']
                              if not (channel['target']['node'] == node_index and channel['target']['path'] == 'rotation')]
     rest_rotation = Rotation.from_quat(joint['rest_local_rotation']).as_matrix()
-    angles = np.asarray(weights) @ np.asarray(control['angles_deg'])
+    angles = _jaw_angles(control, weights)
     values = np.array([Rotation.from_matrix(conversion @ rest_rotation @
         Rotation.from_euler('x', angle, degrees=True).as_matrix() @ conversion.T).as_quat() for angle in angles])
     for index in range(1, len(values)):

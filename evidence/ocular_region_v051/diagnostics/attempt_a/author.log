@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/qualify_ocular_region_v051.py", line 137, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/qualify_ocular_region_v051.py", line 134, in main
+    print(json.dumps(author(args.output, args.predecessor), indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abbc1039cb88/imaginery-studio/tools/qualify_ocular_region_v051.py", line 63, in author
+    binding = service.call('face.bind_ocular_region', request); retain(output / 'bind-result.json', binding)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abbc1039cb88/imaginery-studio/app/imaginery/service.py", line 69, in call
+    result=self._call(name,request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abbc1039cb88/imaginery-studio/app/imaginery/service.py", line 125, in _call
+    return dispatch(self,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abbc1039cb88/imaginery-studio/app/imaginery/extension_routes.py", line 360, in dispatch
+    source=store.snapshot();result=dispatch_face_performance(name,args,source,store.project_dir)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abbc1039cb88/imaginery-studio/app/imaginery/face_performance.py", line 291, in dispatch_face_performance
+    return bind_ocular_region(source,root,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abbc1039cb88/imaginery-studio/app/imaginery/ocular_region.py", line 311, in bind_ocular_region
+    result = author_actor_face_clip(proposal, rig, old_arrays['times'], padded, old_arrays['weights'], old_record['names'], root,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abbc1039cb88/imaginery-studio/app/imaginery/face_body_composition.py", line 347, in author_actor_face_clip
+    raise ValueError('Composed facial replay failed: ' + str(record['evaluation']))
+ValueError: Composed facial replay failed: {'status': 'FAIL', 'sampled_times': [{'time_seconds': 0.03181133786848073, 'roundtrip_max_error_m': 0.005320824184884208, 'protected_facial_displacement_m': 0.0}, {'time_seconds': 0.23092244897959185, 'roundtrip_max_error_m': 0.007339358103534004, 'protected_facial_displacement_m': 0.0}, {'time_seconds': 0.5840979591836735, 'roundtrip_max_error_m': 0.01087956503090494, 'protected_facial_displacement_m': 0.0}, {'time_seconds': 1.0731102040816327, 'roundtrip_max_error_m': 0.007788794504182138, 'protected_facial_displacement_m': 0.0}], 'max_roundtrip_error_m': 0.01087956503090494, 'max_protected_displacement_m': 0.0, 'max_expression_displacement_m': 7.150945286580055e-05, 'owner': 'native_actor', 'scope': 'Native snapshot morph-before-skin replay and protected facial deltas; body motion may move protected vertices'}

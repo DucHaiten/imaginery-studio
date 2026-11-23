@@ -1,0 +1,135 @@
+{
+  "method": "source-edge-anchored radial sleeves; piecewise spherical angular lid closure",
+  "source_parameter": "exact original source collar; union of its inner upper/lower arc parameters and uniform samples",
+  "inner_opening_height": "top/bottom projected envelope of the complete original rim at common horizontal coordinates",
+  "source_horizontal_folds": {
+    "upper": 7,
+    "lower": 0
+  },
+  "frame": {
+    "right": [
+      1.0,
+      2.0013107308288422e-11,
+      5.540771798193134e-12
+    ],
+    "up": [
+      4.6508334489267436e-11,
+      -3.428172918424335e-10,
+      1.0
+    ],
+    "forward": [
+      2.0902148442871512e-10,
+      -1.0,
+      -1.1842468392243657e-10
+    ]
+  },
+  "centre_m": [
+    -0.03042749987566901,
+    0.012874999822376427,
+    0.007374999786628203
+  ],
+  "globe_radius_m": 0.011499999764276488,
+  "contact_radius_m": 0.011749999764276488,
+  "declared_vertex_clearance_m": 0.00025,
+  "blink_segments": 16,
+  "horizontal_samples": 102,
+  "radial_segments": 8,
+  "float32_parameter_coalescing_tolerance": 2.1125127328468065e-06,
+  "blink_radial_influence": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    1.0
+  ],
+  "inner_horizontal_span_fraction": 0.86,
+  "height_clip_count": {
+    "upper": 0,
+    "lower": 0
+  },
+  "closed_inner_edge_max_gap_m": 0.0,
+  "open_inner_edge_max_gap_m": 0.008759538628107126,
+  "outer_boundary_target_displacement_m": 0.0,
+  "source_rim_preserved": true,
+  "source_uv_semantics": "interpolated original UV is retained as ancestry; standalone nondegenerate sleeve UV uses common arc parameter and radial fraction",
+  "geometry_measurement": {
+    "parts": {
+      "upper": {
+        "sampled_states": 80,
+        "minimum_triangle_clearance_m": 0.00023480004062461507,
+        "minimum_triangle_area_m2": 3.0370130855961715e-10,
+        "minimum_normal_dot_open": -0.5684841162192841,
+        "neutral_normal_dot_is_rotation_diagnostic_only": true,
+        "complete_linear_interval_oriented_area_lower_bound_m2": 2.7667355270166895e-10,
+        "minimum_float32_triangle_area_m2": 3.032654157826699e-10,
+        "float32_zero_area_triangles": 0,
+        "maximum_interval_vertex_displacement_m": 0.00041880027748270276,
+        "complete_linear_interval_clearance_lower_bound_m": 0.00018245000593927722,
+        "worst_clearance_sample": {
+          "interval": 15,
+          "fraction": 1.0,
+          "triangle": 1600
+        },
+        "sampled_triangles_clear_globe": true,
+        "complete_linear_intervals_clear_globe": true,
+        "complete_linear_intervals_keep_oriented_area": true
+      },
+      "lower": {
+        "sampled_states": 80,
+        "minimum_triangle_clearance_m": 0.00023246191481277392,
+        "minimum_triangle_area_m2": 3.0277834761664244e-10,
+        "minimum_normal_dot_open": 0.1400731389471382,
+        "neutral_normal_dot_is_rotation_diagnostic_only": true,
+        "complete_linear_interval_oriented_area_lower_bound_m2": 2.985196159549775e-10,
+        "minimum_float32_triangle_area_m2": 3.02438591575636e-10,
+        "float32_zero_area_triangles": 0,
+        "maximum_interval_vertex_displacement_m": 0.00014219538670674276,
+        "complete_linear_interval_clearance_lower_bound_m": 0.00021468749147443108,
+        "worst_clearance_sample": {
+          "interval": 0,
+          "fraction": 0.0,
+          "triangle": 1504
+        },
+        "sampled_triangles_clear_globe": true,
+        "complete_linear_intervals_clear_globe": true,
+        "complete_linear_intervals_keep_oriented_area": true
+      }
+    },
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "scope": "actual sleeve triangles at every key and quarter/mid/three-quarter intervals; conservative motion bound for the complete linear intervals",
+    "minimum_triangle_clearance_m": 0.00023246191481277392,
+    "complete_linear_interval_clearance_lower_bound_m": 0.00018245000593927722,
+    "passed": true
+  },
+  "passed": true,
+  "source_collar": {
+    "method": "actual original socket triangles clipped against one enclosing sphere; connected original outer collar retained",
+    "cut_radius_m": 0.014999096210906612,
+    "cut_radius_rule": "97.5 percent of the minimum original rim radius",
+    "triangles": 176,
+    "inner_rim_vertices": 56,
+    "source_indices_arity": 3,
+    "fixed_during_blink": true,
+    "partition": "each retained triangle belongs to upper/lower by mean original orbicularis support; shared positions and ancestry are identical",
+    "original_outer_rim_vertices": 40
+  },
+  "self_intersection_measurement": {
+    "method": "FCL surface broad phase, geometric adjacency, proper nonadjacent triangle crossing and coplanar overlap",
+    "states_checked": 33,
+    "candidate_pairs_checked": 18,
+    "contact_tolerance_m": 1.4901161193847656e-08,
+    "maximum_nonadjacent_crossings": 0,
+    "sample_failures": [],
+    "truncated": false,
+    "scope": "Float32 geometry at each key and midpoint; shared source boundaries and closed seam contact admitted",
+    "passed": true
+  }
+}

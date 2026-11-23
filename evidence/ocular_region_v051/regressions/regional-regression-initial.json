@@ -1,0 +1,27 @@
+{
+  "kind": "observed-pytest-result",
+  "status": "failed",
+  "exit_code": 1,
+  "passed": 92,
+  "failed": 1,
+  "warnings": 1,
+  "duration_seconds": 162.99,
+  "tests": [
+    "tests/test_ocular_region_v051.py",
+    "tests/test_regional_dependency_identity_v051.py",
+    "tests/test_regional_face_control_v051.py",
+    "tests/test_regional_face_composition_v051.py",
+    "tests/test_face_surface_coverage_v051.py",
+    "tests/test_oral_region_v051.py",
+    "tests/test_oral_region_consumer_v051.py"
+  ],
+  "failed_test": "tests/test_ocular_region_v051.py::test_mixed_actor_and_retained_owners_survive_real_dependency_relocation",
+  "failure": "ValueError: Retained ocular binding is absent, stale or altered",
+  "cause": "The rebind.surface_domain_subset JSON reference used its relocation-sensitive raw SHA in ocular binding identity. Previous-actor semantic identity already passed.",
+  "fixture_root": "/tmp/pytest-of-agent/pytest-12/ocular-source0",
+  "owned_app_sha256": {
+    "app/imaginery/oral_region.py": "d8aef1c6ff26c2c9b5dc02a7f8c612b8c0545b634662f6823c7d071d6b57c31b",
+    "app/imaginery/face_body_composition.py": "90ad5c062c49466f2bf75624304332d2cfb839255b51c16b7283ed3e4ae80b63"
+  },
+  "scope": "Observed local regression result before the additional surface-domain semantic reference fix; not a complete implementation-hash-pinned qualification receipt."
+}

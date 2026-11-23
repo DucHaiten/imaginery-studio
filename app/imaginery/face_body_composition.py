@@ -120,6 +120,19 @@ def _read(actor, root):
         raise ValueError('Facial composition has invalid clock, dimensions or protected displacement')
     if binding.get('loop') and not np.allclose(weights[0], weights[-1], rtol=0, atol=.0000001):
         raise ValueError('Looping composed facial clips require matching endpoint weights')
+    if binding.get('oral_control', {}).get('ocular_binding_id') and not binding.get('ocular_control'):
+        raise ValueError('Regional facial composition lost its retained ocular control')
+    if binding.get('ocular_control') and actor.get('oral_region'):
+        from .oral_region import VISEMES
+        if any(name in VISEMES for name in binding['ocular_control'].get('names', [])) and not binding.get('oral_control'):
+            raise ValueError('Regional facial composition lost its retained oral control')
+    if actor.get('ocular_region'):
+        from .ocular_region import validate_ocular_binding, validate_control as validate_ocular_control
+        validate_ocular_binding(actor, root)
+        if binding.get('ocular_control'):
+            validate_ocular_control(actor, root, binding['ocular_control'], arrays)
+    elif binding.get('ocular_control'):
+        raise ValueError('Facial ocular control lost its retained ocular owner')
     if actor.get('oral_region'):
         from .oral_region import validate_oral_binding, validate_control
         validate_oral_binding(actor, root)
@@ -214,6 +227,11 @@ def compose_actor_rest(actor, snapshot, project_dir):
         receipt['body_sample'], angle = apply_control(actor, binding['oral_control'], weights, receipt.get('body_sample'))
         receipt['oral_control'] = {**copy.deepcopy(binding['oral_control']), 'angle_deg': angle,
             'interpolation': 'linear fixed-axis angle; native joint rotation, exported as glTF SLERP'}
+    if binding.get('ocular_control'):
+        from .ocular_region import apply_control as apply_ocular_control
+        receipt['body_sample'], angles = apply_ocular_control(actor, binding['ocular_control'], weights,
+                                                             receipt.get('body_sample'))
+        receipt['ocular_control'] = {**copy.deepcopy(binding['ocular_control']), 'angles_deg': angles}
     return rest, receipt
 
 
@@ -246,6 +264,8 @@ def _attach(source, root, record, args):
                'loop': bool(args.get('loop', record.get('loop', False))), 'body_motion_id': body_motion}
     if record.get('oral_control'):
         binding['oral_control'] = copy.deepcopy(record['oral_control'])
+    if record.get('ocular_control'):
+        binding['ocular_control'] = copy.deepcopy(record['ocular_control'])
     actor['facial_composition'] = binding
     # Validate the existing rest/rig/clock contract before attaching the new
     # explicitly requested normal representation to this unpublished proposal.
@@ -281,6 +301,19 @@ def author_actor_face_clip(source, rig, times, basis, weights, names, root, rece
     if (rig['vertices'].shape != np.shape(rest['vertices']) or not np.allclose(rig['vertices'], rest['vertices'], rtol=0, atol=.0000001)
             or not np.array_equal(rig['faces'], rest['faces'])):
         raise ValueError('Facial target and native actor do not share exact rest vertex/triangle correspondence')
+    controls = {}
+    if rig.get('ocular_region'):
+        from .ocular_region import control_binding as ocular_control_binding
+        control = ocular_control_binding(actor, root, names, basis)
+        if control is not None:
+            controls['ocular_control'] = control
+    if rig.get('oral_region'):
+        from .oral_region import VISEMES, control_binding
+        owners = ({name: 'oral' if name in VISEMES else 'ocular' for name in names}
+                  if controls.get('ocular_control') else None)
+        control = control_binding(actor, root, names, basis, channel_owners=owners)
+        if control is not None:
+            controls['oral_control'] = control
     if policy == 'target_linear':
         target_normal_basis(actor, {'rest': np.asarray(rest['vertices']), 'faces': np.asarray(rest['faces']),
             'basis': np.asarray(basis), 'weights': np.asarray(weights), 'active': np.asarray(rig['active'])})
@@ -289,6 +322,7 @@ def author_actor_face_clip(source, rig, times, basis, weights, names, root, rece
                        'weights': np.asarray(weights).tolist(), 'times': np.asarray(times).tolist(), 'producer': receipt,
                        'active': np.asarray(rig['active']).tolist(), 'names': list(names),
                        'binding': {k: args.get(k) for k in ('start_seconds', 'loop', 'body_motion_id', 'normal_policy')},
+                       **({'regional_controls': controls} if controls.get('ocular_control') else {}),
                        'implementation': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()})
     folder = Path(root) / 'geometry' / 'face_body_composition' / identity[:24]; folder.mkdir(parents=True, exist_ok=True)
     path = folder / 'deformation.npz'
@@ -306,11 +340,7 @@ def author_actor_face_clip(source, rig, times, basis, weights, names, root, rece
               'duration_seconds': float(times[-1] - times[0]), 'morph_targets': len(basis), 'keyframes': len(times),
               'producer': copy.deepcopy(receipt), 'rest_identity_preserved': True,
               'protected_vertices': int((~rig['active']).sum()), 'inferred_anchors': rig['inferred_anchors']}
-    if rig.get('oral_region'):
-        from .oral_region import control_binding
-        control = control_binding(actor, root, names, basis)
-        if control is not None:
-            record['oral_control'] = control
+    record.update(controls)
     proposal, record = _attach(source, root, record, {**args, 'actor_id': actor_id})
     record['evaluation'] = evaluate_composed_performance(proposal, root, {'performance_id': record['id']})
     if record['evaluation']['status'] != 'PASS':
@@ -351,7 +381,7 @@ def evaluate_composed_performance(source, root, args=None):
         if len(arrays['weights']) > 1:
             strength = np.linalg.norm(arrays['weights'][:-1] + arrays['weights'][1:], axis=1)
             i = int(np.argmax(strength)); sample_times.append(float(.63 * arrays['times'][i] + .37 * arrays['times'][i + 1]))
-        checks = []; error = protected = motion = 0.
+        checks = []; error = protected = motion = 0.; coverage = None
         for local in sorted(set(sample_times)):
             t = local + binding['start_seconds']; staged = copy.deepcopy(source); staged['timeline']['time'] = t
             rest, receipt = compose_actor_rest(actor, staged, root)
@@ -364,17 +394,37 @@ def evaluate_composed_performance(source, root, args=None):
             vertices = np.asarray(expected['vertices']) @ matrix[:3, :3].T + matrix[:3, 3]
             snapshot = prepare_snapshot(source, root, time=t); actual, faces, _ = _target_mesh(snapshot, root, [actor['entity_id']])
             if len(faces) != len(expected['faces']): raise ValueError('Composed snapshot changed triangle count')
-            distance = max(float(cKDTree(vertices).query(actual)[0].max()), float(cKDTree(actual).query(vertices)[0].max()))
-            centers = vertices[np.asarray(expected['faces'])].mean(1); actual_centers = actual[faces].mean(1)
+            expected_faces = np.asarray(expected['faces']); referenced = np.unique(expected_faces)
+            actual_referenced = np.unique(faces)
+            if not len(referenced) or not len(actual_referenced): raise ValueError('Composed snapshot has no rendered surface')
+            # Retained source rows can intentionally lose their final triangle
+            # during a source-traceable socket cut. Native packets deindex the
+            # rendered triangles, so those source-only rows have no consumer
+            # vertex to compare. They remain covered by _read and the complete
+            # protected-displacement check; no source geometry is discarded.
+            source_only = np.setdiff1d(np.arange(len(vertices)), referenced)
+            source_only_protected = source_only[~arrays['active'][source_only]]
+            surface = vertices[referenced]; actual_surface = actual[actual_referenced]
+            distance = max(float(cKDTree(surface).query(actual_surface)[0].max()),
+                           float(cKDTree(actual_surface).query(surface)[0].max()))
+            centers = vertices[expected_faces].mean(1); actual_centers = actual[faces].mean(1)
             distance = max(distance, float(cKDTree(centers).query(actual_centers)[0].max()), float(cKDTree(actual_centers).query(centers)[0].max()))
             error = max(error, distance); protected = max(protected, receipt['protected_facial_displacement_m']); motion = max(motion, receipt['max_facial_displacement_m'])
-            checks.append({'time_seconds': t, 'roundtrip_max_error_m': distance, 'protected_facial_displacement_m': receipt['protected_facial_displacement_m']})
+            coverage = {'source_vertices': len(vertices), 'source_surface_vertices': len(referenced),
+                'source_only_vertices': len(source_only), 'source_only_protected_vertices': len(source_only_protected),
+                'source_only_scope': 'retained source identity and complete protected facial displacement; absent from rendered triangle comparison'}
+            checks.append({'time_seconds': t, 'roundtrip_max_error_m': distance,
+                'protected_facial_displacement_m': receipt['protected_facial_displacement_m'],
+                'native_surface_vertices': len(actual_referenced), 'native_source_only_vertices': len(actual) - len(actual_referenced),
+                'source_only_facial_displacement_m': float(np.linalg.norm(delta[source_only], axis=1).max()) if len(source_only) else 0.,
+                'source_only_protected_facial_displacement_m': float(np.linalg.norm(delta[source_only_protected], axis=1).max()) if len(source_only_protected) else 0.})
         tolerance = float(args.get('max_roundtrip_error_m', .00002))
         if not math.isfinite(tolerance) or tolerance <= 0: raise ValueError('Composition tolerance must be positive and finite')
         return {'status': 'PASS' if error <= tolerance and protected == 0 else 'FAIL', 'sampled_times': checks,
                 'max_roundtrip_error_m': error, 'max_protected_displacement_m': protected,
                 'max_expression_displacement_m': motion, 'owner': 'native_actor',
-                'scope': 'Native snapshot morph-before-skin replay and protected facial deltas; body motion may move protected vertices'}
+                'source_coverage': coverage,
+                'scope': 'Native rendered-triangle morph-before-skin replay and all protected source facial deltas; body motion may move protected vertices'}
     except (ValueError, KeyError, OSError) as exc:
         return {'status': 'FAIL', 'reason': str(exc), 'owner': 'native_actor'}
 
@@ -445,6 +495,9 @@ def export_actor_face_binding(builder, actor, mesh_node_index, conversion_matrix
     if binding.get('oral_control'):
         from .oral_region import export_control
         export_control(builder, actor, animation, mesh_node_index, conversion, times, weights)
+    if binding.get('ocular_control'):
+        from .ocular_region import export_control as export_ocular_control
+        export_ocular_control(builder, actor, animation, mesh_node_index, conversion, times, weights)
     animation.setdefault('extras', {})['imaginery_facial_composition'] = copy.deepcopy(binding)
     return {'performance_id': binding['performance_id'], 'morph_targets': len(basis), 'keyframes': len(times),
             'rest_mesh_identity': binding['rest_mesh_identity'], 'deformation_sha256': binding['deformation']['sha256'],

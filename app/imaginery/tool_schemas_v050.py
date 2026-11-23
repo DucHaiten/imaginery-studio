@@ -275,6 +275,11 @@ def schemas():
         'source':obj,'skin_part_id':text,'jaw_parent_joint_id':text,'jaw_joint_id':text,
         'expected_rest_mesh_identity':text,'rebind_existing_performance':boolean,'expected_revision':integer},['actor_id'])
     native_face={'actor_id':text,'body_motion_id':text,'normal_policy':facial_normal_policy}
+    add('face.bind_ocular_region',{'actor_id':text,'profile':{'enum':['explicit','makehuman_hm08']},
+        'definition':obj,'source':obj,'skin_part_id':text,'eye_parent_joint_id':text,'eye_part_ids':obj,
+        'blink_steps':{'type':'integer','minimum':4,'maximum':32},'expected_rest_mesh_identity':text,
+        'rebind_existing_performance':boolean,'expected_revision':integer},['actor_id'])
+    add('face.animate_ocular',{'actor_id':text,'frames':objects,'expected_revision':integer},['actor_id','frames'])
     add('face.from_video',{**face,**native_face,'video':text,'frames':array,'frame_count':integer,'max_frames':integer,'portrait_package':text,'face_index':integer,'allow_missing_observations':boolean,'max_expression_m':positive,'temporal_smoothing_seconds':num,'max_targets':integer,'max_vertex_error_m':positive},['video'])
     add('face.from_audio',{**face,**native_face,'audio':text,'path':text,'audio_id':text,'alignment':{},'sample_rate':integer})
     add('face.evaluate',{'performance_id':text,'sample_fractions':array,'max_roundtrip_error_m':positive})

@@ -1,0 +1,113 @@
+{
+  "schema": "imaginery.ocular-video-recovery-real-output-proof.v1",
+  "observed_utc": "2026-11-23T05:55:49.627341+00:00",
+  "passed": true,
+  "checks": {
+    "actual_B_frame_count_is_88": true,
+    "original_62_frame_records_exact": true,
+    "export_only_partial_group_recovered": true,
+    "copied_production_export_bytes_unchanged": true,
+    "sealed_second_call_passed": true,
+    "sealed_second_call_preserves_all_receipts": true,
+    "original_B_inputs_unchanged": true,
+    "frozen_application_exact": true
+  },
+  "scope": "Completion-receipt crash recovery against the actual finished native B MP4 and all 88 actual PNG frame hashes; no new render, decoder acceptance or B mutation.",
+  "helper": {
+    "path": "/workspace/scratch/99ff4a70ea10/resume_fix/resume_ocular_region_v051.py",
+    "bytes": 25232,
+    "sha256": "b1e3ad3d81bec0b7a12ed5aaacf87276a0675987773aeff683773220bd4bf57e"
+  },
+  "local_alias_contract": {
+    "path": "/workspace/scratch/99ff4a70ea10/resume_fix/actual_completion_recovery/contract.json",
+    "bytes": 1665,
+    "sha256": "49e9f3f1852ca0ca1f8481fab9a05338903d4cc880e679cf9713af57b1d2ca92"
+  },
+  "original_inputs": [
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/contract.json",
+      "bytes": 3749,
+      "sha256": "fe48fd6391a163b888103e19e5507f38ac1db08638cbf5655d094a680a155de1"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/original-sequence.json",
+      "bytes": 146187,
+      "sha256": "16892ab4ddcaa5019558233a7c0bb42dc08e6a5a229792781741e01b48ef81ad"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/original-job.json",
+      "bytes": 40427,
+      "sha256": "47ec689f63b3568131bfffeeb436e2099e9c5fdbb55492938f5abaadd065f8ce"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/video-export.json",
+      "bytes": 571106,
+      "sha256": "3ac0869b065c12d8f60b17840925725d1b0abcf69a4ab98fa8269666ec04f6da"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/video-artifact.json",
+      "bytes": 190,
+      "sha256": "51e70db8d10fdc6421fdaa0de4ab08664b6b7945bc7301271a2acd21717f748d"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e_continuation_b/video-continuity.json",
+      "bytes": 586,
+      "sha256": "69ad0556986cdc1881bb9ce94dbc681f191db0840fb2cbb9693a1404f797a072"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/native-continuous-frames/sequence.json",
+      "bytes": 258127,
+      "sha256": "c1ebec081294ea729c54c9fce6bdc8b71dba1cfb17d6e5835f6097d76c7c00f1"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/native-continuous.mp4",
+      "bytes": 3528512,
+      "sha256": "420878c5f948c1c6a6d37d938748d4ccbb50a6f4a7233e3bb94ed28926b7a1ea"
+    }
+  ],
+  "receipt_set": [
+    {
+      "path": "/workspace/scratch/99ff4a70ea10/resume_fix/actual_completion_recovery/video-export.json",
+      "bytes": 571106,
+      "sha256": "3ac0869b065c12d8f60b17840925725d1b0abcf69a4ab98fa8269666ec04f6da"
+    },
+    {
+      "path": "/workspace/scratch/99ff4a70ea10/resume_fix/actual_completion_recovery/video-artifact.json",
+      "bytes": 190,
+      "sha256": "51e70db8d10fdc6421fdaa0de4ab08664b6b7945bc7301271a2acd21717f748d"
+    },
+    {
+      "path": "/workspace/scratch/99ff4a70ea10/resume_fix/actual_completion_recovery/video-continuity.json",
+      "bytes": 663,
+      "sha256": "d273f087053a2e3e2ed8cbdb5bfc1ed90fe40a29ac667cf0280aa80f6819e7a8"
+    },
+    {
+      "path": "/workspace/scratch/99ff4a70ea10/resume_fix/actual_completion_recovery/video-stage-complete.json",
+      "bytes": 1238,
+      "sha256": "9e6fed798db4450afe5a28ea3f78a4a65fe1711ea0e9e5e5c30b0d946a55e300"
+    }
+  ],
+  "first_call": {
+    "stage": "video",
+    "status": "completed",
+    "receipt": "/workspace/scratch/99ff4a70ea10/resume_fix/actual_completion_recovery/video-export.json",
+    "completion_marker": "/workspace/scratch/99ff4a70ea10/resume_fix/actual_completion_recovery/video-stage-complete.json"
+  },
+  "second_call": {
+    "stage": "video",
+    "status": "completed",
+    "receipt": "/workspace/scratch/99ff4a70ea10/resume_fix/actual_completion_recovery/video-export.json",
+    "completion_marker": "/workspace/scratch/99ff4a70ea10/resume_fix/actual_completion_recovery/video-stage-complete.json"
+  },
+  "native_mp4": {
+    "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/native-continuous.mp4",
+    "bytes": 3528512,
+    "sha256": "420878c5f948c1c6a6d37d938748d4ccbb50a6f4a7233e3bb94ed28926b7a1ea"
+  },
+  "frame_count": 88,
+  "render_identity": "ddb211568255afdaae50395b4cbc8ff1ad4d206c0a497574f38d0aa013f3b109",
+  "source_original_completed_frames": 62,
+  "production_requalified": false,
+  "visual_acceptance_claimed": false,
+  "product_accepted": false
+}

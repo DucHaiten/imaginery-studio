@@ -1,0 +1,38 @@
+{
+  "schema": "imaginery.ocular-consumer-regression.v051",
+  "time_utc": "2026-11-23T05:06:35.457263+00:00",
+  "passed": true,
+  "tests_passed": 11,
+  "duration_seconds": 92.83,
+  "exit_code": 0,
+  "observed_exec_session": 71871,
+  "working_directory": "/workspace/scratch/abbc1039cb88/imaginery-studio",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_ocular_consumer_v051.py",
+    "-x"
+  ],
+  "environment": {
+    "PYTHONPATH": "/workspace/scratch/abbc1039cb88/imaginery-studio/app:/workspace/scratch/637f13332ed1/recovery/runtime/python",
+    "IMAGINERY_ROOT": "/workspace/scratch/abbc1039cb88/imaginery-studio",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "QT_QPA_PLATFORM": "offscreen"
+  },
+  "file_sha256": {
+    "tools/consume_ocular_region_v051.py": "6ed6a9ddf8b1c8eaac6af999c8a65228cebfbb1330098e8cfd31d185be22fed4",
+    "tests/test_ocular_consumer_v051.py": "e6d22fc61064120c2a1ff732e8ddcda6a6d0ab35ad8da940623d9e028094f329",
+    "tools/consume_face_normal_v051.py": "87cc450d9ab9f57231adcd1bf6808320631384457d0f64ec2b0536454eecc037",
+    "tools/consume_oral_region_v051.py": "180e0a043d149ad71fde50cf818273e4df7bf8ff350d91a6de673d45a055c681",
+    "app/imaginery/ocular_carrier.py": "22ffe6e32ff758957449286a2b86e67046acc73d1aebbcf42f884558c7a33700",
+    "app/imaginery/ocular_region.py": "7132ee617c58bbbf08d852360937e72d9b7ed835433d1a7d658c46bb434156d5"
+  },
+  "scope": "procedural two-eye source fixture with old oral/body signal, mixed original skin, original body-key carrier fits, actual off-key corruption, source ancestry, actual thin-lid sidedness, and fresh portable replay while the original project is unavailable",
+  "production_qualification_claimed": false,
+  "pytest_output": {
+    "path": "/workspace/scratch/abbc1039cb88/ocular_run/consumer_validation/6ed6a9ddf8b1c8ea/pytest-output.txt",
+    "sha256": "5ebac233069b48c4966f63b701954b553783994d74a68bb70b90946652aeba25"
+  }
+}
