@@ -1,6 +1,22 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.7](REPOSITORY_VERSION.json), ngày 23/11/2026, múi giờ Asia/Ho_Chi_Minh. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.8](REPOSITORY_VERSION.json), ngày 23/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Hiệu chỉnh pháp tuyến khi nhân vật chuyển động
+
+Đã sửa nguyên nhân tạo dải đen dài ở hàm và cổ của mẫu nhân vật hiện tại. Chẩn đoán native xác định các tam giác da vẫn hướng về máy quay, còn pháp tuyến dùng tính ánh sáng đã quay ra sau sau khi skinning. Lệnh actor.bake_normal_correction bổ sung track hiệu chỉnh pháp tuyến cho bộ phận được chọn, dùng chung trong native và GLB động. Hình học, pháp tuyến nguồn, UV, khớp, trọng số, khẩu hình và đồng hồ chuyển động giữ nguyên.
+
+Trên mẫu này, track gồm 196 key cho 3.804 đỉnh anatomy. Ngưỡng góc lấy mẫu là 0,5°. Phép kiểm hình học độc lập tại 212 thời điểm đo sai lệch lớn nhất 0.483885°. Consumer GLB kiểm 26 thời điểm; kiểm bảo toàn hình học so sánh 17 thời điểm. Có 91 ca kiểm duy nhất đã vượt qua, gồm 28 ca mới và 63 ca liên quan. Log lỗi môi trường ban đầu và lần chạy lại được giữ riêng.
+
+[Video kiểm tra](evidence/actor_normal_correction_v051/video/native-oblique-speech-review.mp4) có 45 khung ở 24 fps. Đã xem đủ 45 khung giải mã; dải đen được chẩn đoán không xuất hiện trong tập khung đã xem. Ghép tiếng giữ nguyên pixel và mốc hình; độ lệch âm thanh đo được là 0 mẫu. Dự án mở lại ở tiến trình mới cho PNG và EXR thô trùng byte tại tư thế đối chiếu.
+
+[API](docs/api/actor_normal_correction_v051.md), [bằng chứng](evidence/actor_normal_correction_v051/README.md) và [quyết định phạm vi](qualification-receipts/actor-normal-correction-qualification-decision-v051.json) ghi số đo và nguồn đầy đủ. Toàn bộ dữ liệu raw đã được đóng gói, khôi phục và đối chiếu định danh. Kết quả áp dụng cho nguồn và các thời điểm được kiểm.
+
+Diện mạo xám hiệu chuẩn, nhiễu ảnh và diễn xuất nhân vật vẫn đang phát triển. Mục tiêu giữ nguyên sáu kết quả nhân vật, một game thị trấn nhỏ có vòng chơi, câu chuyện và cinematic, cùng hai chế độ phim đã chốt.
+
+## Vùng mắt đã công bố ở v0.5.1-progress.7
+
+Phiên bản repo: [v0.5.1-progress.7](https://github.com/DucHaiten/imaginery-studio/blob/9342a35e90d60ec1a38caac16849c50acfef9484/REPOSITORY_VERSION.json), ngày 23/11/2026, múi giờ Asia/Ho_Chi_Minh. Phiên bản ứng dụng: 0.5.1.
 
 Bản này bổ sung vùng mắt chỉnh sửa được trên chính nguồn nhân vật đã có răng, lưỡi, hàm và lời nói. Hai lệnh face.bind_ocular_region và face.animate_ocular tạo liên kết mí với da, chớp mắt và đổi hướng nhìn; các điều khiển dùng chung timeline với khẩu hình và chuyển động thân.
 

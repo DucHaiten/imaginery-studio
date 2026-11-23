@@ -232,6 +232,11 @@ def compose_actor_rest(actor, snapshot, project_dir):
         receipt['body_sample'], angles = apply_ocular_control(actor, binding['ocular_control'], weights,
                                                              receipt.get('body_sample'))
         receipt['ocular_control'] = {**copy.deepcopy(binding['ocular_control']), 'angles_deg': angles}
+    if actor.get('normal_correction'):
+        from .actor_normal_correction import apply as apply_normal_correction
+        rest, correction = apply_normal_correction(actor, rest, snapshot, project_dir)
+        receipt['normal_correction'] = correction
+        receipt['normal_semantics'] = 'retained facial normal targets plus owned correction, then skin and normalization'
     return rest, receipt
 
 
@@ -446,6 +451,12 @@ def export_actor_face_binding(builder, actor, mesh_node_index, conversion_matrix
     else:
         original_normals = np.asarray(actor['rest_mesh'].get('normals')) if actor['rest_mesh'].get('normals') is not None else _vertex_normals(rest, faces)
         normal_deltas = [_vertex_normals(rest + delta, faces) - original_normals for delta in basis]
+    correction = correction_arrays = None
+    if actor.get('normal_correction'):
+        from .actor_normal_correction import read as read_normal_correction
+        correction, correction_arrays = read_normal_correction(actor, project_dir)
+        if policy != 'target_linear' or binding.get('loop') or binding['start_seconds'] != 0:
+            raise ValueError('Normal correction export requires an undelayed nonlooping target_linear clip')
     for primitive in mesh['primitives']:
         start = primitive['extras']['imaginery_actor_vertex_start']; count = builder.doc['accessors'][primitive['attributes']['POSITION']]['count']
         if start < 0 or start + count > len(rest): raise ValueError('Composed export vertex range changed')
@@ -453,8 +464,18 @@ def export_actor_face_binding(builder, actor, mesh_node_index, conversion_matrix
             primitive['attributes']['NORMAL'] = builder.accessor(original_normals[start:start + count] @ conversion.T, 'VEC3', target=34962)
         primitive['targets'] = [{'POSITION': builder.accessor(delta[start:start + count] @ conversion.T, 'VEC3', target=34962),
                                  'NORMAL': builder.accessor(nd[start:start + count] @ conversion.T, 'VEC3', target=34962)} for delta, nd in zip(basis, normal_deltas)]
-    mesh['weights'] = [0.] * len(basis)
+        if correction_arrays is not None:
+            # Retain the original position/normal target values and append a
+            # separately owned, standard glTF NORMAL-only correction basis.
+            primitive['targets'].extend({'NORMAL': builder.accessor(
+                delta[start:start + count] @ conversion.T, 'VEC3', target=34962)}
+                for delta in correction_arrays['deltas'])
+    correction_count = 0 if correction_arrays is None else len(correction_arrays['times'])
+    mesh['weights'] = [0.] * (len(basis) + correction_count)
     mesh.setdefault('extras', {})['targetNames'] = ['face_' + str(i) for i in range(len(basis))]
+    if correction is not None:
+        mesh['extras']['targetNames'].extend('normal_correction_' + str(i) for i in range(correction_count))
+        mesh['extras']['imaginery_normal_correction'] = copy.deepcopy(correction)
     times = arrays['times'] + binding['start_seconds']; weights = arrays['weights']
     if times[0] > 0:
         # The existing non-oral path represents an onset by adjacent Float32
@@ -488,9 +509,29 @@ def export_actor_face_binding(builder, actor, mesh_node_index, conversion_matrix
     if animation is None:
         animation = {'name': actor['entity_id'] + ':facial_composition', 'samplers': [], 'channels': []}
         builder.doc.setdefault('animations', []).insert(0, animation)
+    morph_times, morph_weights = times, weights
+    if correction_arrays is not None:
+        # The exported facial sampler already has Float32 clock/value
+        # semantics. Subdivide that same piecewise-linear function without
+        # changing any original key. Joint/speech clocks below keep the exact
+        # original facial inputs; correction keys do not rewrite them.
+        face_clock = np.asarray(times, dtype='<f4').astype(np.float64)
+        face_values = np.asarray(weights, dtype='<f4').astype(np.float64)
+        correction_clock = correction_arrays['times'].astype(np.float64)
+        if np.any(np.diff(face_clock) <= 0):
+            raise ValueError('Normal correction export cannot merge colliding Float32 facial clock keys')
+        if correction_clock[0] != face_clock[0] or correction_clock[-1] < face_clock[-1]:
+            raise ValueError('Normal correction clock must cover the original facial clip')
+        morph_times = np.union1d(face_clock, correction_clock)
+        facial_weights = np.column_stack([np.interp(morph_times, face_clock, face_values[:, i])
+                                          for i in range(len(basis))])
+        hats = np.eye(correction_count, dtype=np.float64)
+        correction_weights = np.column_stack([np.interp(morph_times, correction_clock, hats[:, i])
+                                              for i in range(correction_count)])
+        morph_weights = np.column_stack((facial_weights, correction_weights))
     sampler = len(animation['samplers'])
-    animation['samplers'].append({'input': builder.accessor(times, 'SCALAR', bounds=True),
-                                 'output': builder.accessor(weights.reshape(-1), 'SCALAR'), 'interpolation': 'LINEAR'})
+    animation['samplers'].append({'input': builder.accessor(morph_times, 'SCALAR', bounds=True),
+                                 'output': builder.accessor(morph_weights.reshape(-1), 'SCALAR'), 'interpolation': 'LINEAR'})
     animation['channels'].append({'sampler': sampler, 'target': {'node': mesh_node_index, 'path': 'weights'}})
     if binding.get('oral_control'):
         from .oral_region import export_control
@@ -499,9 +540,15 @@ def export_actor_face_binding(builder, actor, mesh_node_index, conversion_matrix
         from .ocular_region import export_control as export_ocular_control
         export_ocular_control(builder, actor, animation, mesh_node_index, conversion, times, weights)
     animation.setdefault('extras', {})['imaginery_facial_composition'] = copy.deepcopy(binding)
-    return {'performance_id': binding['performance_id'], 'morph_targets': len(basis), 'keyframes': len(times),
+    result = {'performance_id': binding['performance_id'], 'morph_targets': len(basis) + correction_count, 'keyframes': len(morph_times),
             'rest_mesh_identity': binding['rest_mesh_identity'], 'deformation_sha256': binding['deformation']['sha256'],
             'composition_order': 'glTF morph targets before skin', 'body_motion_id': binding.get('body_motion_id'),
             'clock_scope': 'one composed clip cycle; player selects loop playback',
             'loop': binding.get('loop', False), 'start_seconds': binding['start_seconds'],
             'normal_policy': policy, 'normal_basis': copy.deepcopy(binding.get('normal_basis'))}
+    if correction is not None:
+        result['normal_correction'] = {'identity': correction['identity'], 'method': correction['method'],
+            'part_ids': copy.deepcopy(correction['part_ids']), 'normal_only_targets': correction_count,
+            'facial_targets_preserved': len(basis), 'source_normals_rewritten': False,
+            'joint_control_clock_rewritten': False}
+    return result

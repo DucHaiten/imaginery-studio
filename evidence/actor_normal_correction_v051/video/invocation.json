@@ -1,0 +1,67 @@
+{
+  "schema": "imaginery.corrected-normal-video-invocation.v1",
+  "recorded_at_utc": "2026-11-23T07:42:59.117250+00:00",
+  "implementation_sha256": "faf14ff214216f6256beb40745c539924d7127c2a6e028644bc7297116617483",
+  "runner": {
+    "path": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/video_review/run_video.py",
+    "bytes": 5917,
+    "sha256": "ea2fddc07a6bbb9f69eea48bbc43394452d4106d04fd4c8d607d0eec7bb9a014"
+  },
+  "source_project": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/project",
+  "source_files": {
+    "/workspace/scratch/b20a889985af/normal_correction/attempt_a/project/project.json": "71552118ba4898451caa0a3dc7025f918c9f0fdce1dd334cdf1013e5d97d2893",
+    "/workspace/scratch/b20a889985af/normal_correction/attempt_a/project/history/undo.json": "81965c94e343171dc339f679769182794a8e560642b4ce91160abae93c2c1442"
+  },
+  "observation_project": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/video_review/observation-project",
+  "camera": {
+    "position": [
+      0.19,
+      -0.28,
+      0.055
+    ],
+    "target": [
+      0.00035,
+      0.018,
+      -0.005
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 30
+  },
+  "settings": {
+    "width": 384,
+    "height": 384,
+    "spp": 16,
+    "batch_spp": 8,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "threads": 2,
+    "seed": 183,
+    "max_depth": 5,
+    "denoise": false,
+    "aov": false,
+    "duration": 1.875,
+    "fps": 24,
+    "start": 0.0,
+    "keep_linear": true,
+    "reconstruction": "off",
+    "temporal_samples": 1
+  },
+  "frame_count": 45,
+  "nominal_duration_rational": "15/8",
+  "last_actual_sample_rational": "11/6",
+  "body_end_seconds": 1.8,
+  "source_seed_before": 27183,
+  "observation_seed": 183,
+  "effective_seed_schedule": "(183 + frame_index * 104729) modulo 4294967296",
+  "purpose": "raw native oblique motion demonstration of the explicit posed normal correction; not final character or rendering acceptance",
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "environment": {
+    "PYTHONPATH": "app:tools:/workspace/scratch/637f13332ed1/recovery/runtime/python:/workspace/scratch/99ff4a70ea10/ocular_continuation/runtime_dependencies",
+    "IMAGINERY_RENDER_THREADS": "2",
+    "OMP_NUM_THREADS": "2"
+  }
+}

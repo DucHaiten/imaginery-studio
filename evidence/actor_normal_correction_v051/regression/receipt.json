@@ -1,0 +1,34 @@
+{
+  "schema": "imaginery.normal-correction-regression-receipt.v1",
+  "application_sha256": "faf14ff214216f6256beb40745c539924d7127c2a6e028644bc7297116617483",
+  "unique_cases": 91,
+  "new_feature_cases": 28,
+  "affected_existing_cases": 63,
+  "passed": true,
+  "new_feature_suite": [
+    "tests/test_actor_normal_correction_v051.py",
+    "tests/test_actor_normal_export_v051.py",
+    "tests/test_actor_normal_route_v051.py"
+  ],
+  "affected_suite": [
+    "tests/test_ocular_consumer_v051.py",
+    "tests/test_regional_face_composition_v051.py",
+    "tests/test_regional_face_control_v051.py",
+    "tests/test_actor_surface_v051.py"
+  ],
+  "first_related_run": {
+    "passed": 62,
+    "failed": 1,
+    "log": "affected-regressions.txt",
+    "failure": "Fresh subprocess changed cwd with relative PYTHONPATH, so imaginery could not be imported."
+  },
+  "targeted_retry": {
+    "passed": 1,
+    "case": "tests/test_ocular_consumer_v051.py::test_portable_bundle_replays_consumer_in_fresh_process_without_original_project",
+    "log": "affected-regression-fresh-process-retry.txt",
+    "environment_correction": "Absolute application and runtime PYTHONPATH",
+    "application_changed": false
+  },
+  "counting": "The retried case is counted once. Earlier unsaved agent test runs are not added to the publication count.",
+  "retained_warning": "pytest third-party anyio plugin deprecation warning; exact original logs retained."
+}

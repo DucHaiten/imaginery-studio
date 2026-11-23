@@ -1,0 +1,185 @@
+{
+  "schema": "imaginery.corrected-normal-video-visual-review.v1",
+  "observed_at_utc": "2026-11-23T08:08:48.529560+00:00",
+  "scope": "Actual raw native oblique motion demonstration of the posed-area normal correction at 384 by 384, 24 fps, 16 spp. This is the normal shading review scope; it does not accept the final character appearance.",
+  "review_video": {
+    "path": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/video_review/native-oblique-speech-review.mp4",
+    "bytes": 1789614,
+    "sha256": "ef3600d735f8e4b4f13e8ebd71706bafab0db6c006058515d6107c822c40bf5b"
+  },
+  "observation_input_manifest": {
+    "path": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/video_review/visual-review-manifest.json",
+    "bytes": 29624,
+    "sha256": "72917427f00f42362d27ca0ea18e5e4e50c90f7dbb83b3fe99912107cb5a149d"
+  },
+  "method": "Every actual mux frame was decoded to PNG and its RGB hash matched independent raw FFmpeg decoding. The observer viewed all five sequential contact sheets, plus decoded frames 12, 30 and 44 at native dimensions. Contact sheet tiles use 320 by 320 Lanczos display resampling only.",
+  "all_decoded_frames_observed": true,
+  "observed_frame_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "native_size_additional_observations": [
+    12,
+    30,
+    44
+  ],
+  "normal_speed_playback_observed": false,
+  "audio_listened": false,
+  "sheet_observations": [
+    {
+      "sheet": 0,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "observation": "Eyes remain open while the head starts its source motion. The mouth opens briefly at frame 4. The jaw and neck shading remain connected without the diagnosed broad black boundary."
+    },
+    {
+      "sheet": 1,
+      "frame_indices": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "observation": "The eyelids close around frames 11 through 13 and reopen by frame 17. At the closed-eye motion phase the diagnosed black jaw-neck stripe is not visible. Under-chin shadows and the painted grid remain visible."
+    },
+    {
+      "sheet": 2,
+      "frame_indices": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "observation": "Eyes are open while the head continues moving. The mouth opens at frame 20 and again at frame 26. Jaw and neck shading follow the pose with no abrupt stripe appearing in these sampled images."
+    },
+    {
+      "sheet": 3,
+      "frame_indices": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "observation": "The mouth opens wider at frame 30, showing the source oral interior and teeth. It then closes. The jaw-neck boundary remains shaded continuously through the sampled opening and after the facial endpoint."
+    },
+    {
+      "sheet": 4,
+      "frame_indices": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "observation": "The face holds its final state while the body settles through the final motion samples. No diagnosed black jaw-neck stripe is visible, including frame 44 after the body endpoint."
+    }
+  ],
+  "findings": [
+    "The diagnosed long black jaw-neck boundary is not visible in the 45 reviewed decoded frames at this oblique camera and preview resolution.",
+    "Comparing adjacent sampled images shows no abrupt new jaw-neck shading discontinuity during head motion, eyelid closure, mouth opening or the held facial tail.",
+    "The retained source calibration grid and red cheek paint remain visible. Raw Monte Carlo grain remains visible because denoise is false at 16 spp.",
+    "Ordinary dark regions at the mouth opening and under the chin remain; this review does not treat all dark pixels as defects."
+  ],
+  "limitations": [
+    "This observation covers the 45 actual 24 fps samples in one camera, not continuous time or all views.",
+    "Contact sheets show sequential sampled images; normal-speed playback and audio listening were not performed.",
+    "The video is a technical normal-motion demonstration with visible source calibration materials and raw sampling noise."
+  ],
+  "machine_verification": {
+    "native_frames_passed": true,
+    "source_clock_passed": true,
+    "independent_media_consumer_passed": true,
+    "native_frames_report": {
+      "path": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/video_review/native-frame-verification.json",
+      "bytes": 96908,
+      "sha256": "0a3ccd95ea4355936a21dcba763286488dd1a06731e950d6bc142fc8ace06dfc"
+    },
+    "clock_report": {
+      "path": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/video_review/source-clock.json",
+      "bytes": 14504,
+      "sha256": "a589d461f49abf07edcdc81ab38ed49343962a6757f2d1570cfc2bf42203fe8a"
+    },
+    "media_report": {
+      "path": "/workspace/scratch/b20a889985af/normal_correction/attempt_a/video_review/media-consumer.json",
+      "bytes": 33727,
+      "sha256": "897aaf96421a44dcfe631ed3adc44412d10a152f29f4a7eeff6603e7e5f6e2f9"
+    },
+    "source_audio_sha256": "222308c32ca6c6dcbcc20958aa043d7318dd1fd4856b4568a8aab7ea1f22f2e8",
+    "measured_audio_offset_samples": 0,
+    "aac_correlation_at_zero_offset": 0.999821735096282,
+    "audio_is_lossless": false
+  },
+  "continuous_time_proven": false,
+  "final_character_quality_accepted": false
+}

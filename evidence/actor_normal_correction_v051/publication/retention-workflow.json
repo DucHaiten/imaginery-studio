@@ -1,0 +1,96 @@
+{
+  "schema": "imaginery.normal-retention-preparation.v1",
+  "executed": false,
+  "cwd": "/workspace/scratch/b20a889985af/imaginery-studio",
+  "source_base": "/workspace/scratch/b20a889985af/normal-correction-support",
+  "steps": [
+    {
+      "id": "R1",
+      "argv": [
+        "python",
+        "tools/stage_ocular_retention_v051.py",
+        "--base",
+        "/workspace/scratch/b20a889985af/normal-correction-support",
+        "--destination",
+        "/workspace/scratch/b20a889985af/normal-correction-retention-final",
+        "--source",
+        "attempt_a=/workspace/scratch/b20a889985af/normal_correction/attempt_a",
+        "--source",
+        "diagnosis=/workspace/scratch/b20a889985af/jaw_diagnosis",
+        "--scope",
+        "Normal correction attempt_a, earlier causal diagnosis, exact application support and original failed/retried checks; individual evidence scopes retained; no final product acceptance."
+      ],
+      "precondition": "All attempt_a and diagnosis writers stopped; source/support inventories pinned.",
+      "result": "Fresh exact-byte deduplicated staging; hardlinks only within staging; original sources unchanged."
+    },
+    {
+      "id": "R2",
+      "depends_on": [
+        "R1"
+      ],
+      "argv": [
+        "python",
+        "tools/retain_surface_domain_evidence.py",
+        "roundtrip",
+        "--root",
+        "/workspace/scratch/b20a889985af/normal-correction-retention-final",
+        "--destination",
+        "/workspace/scratch/b20a889985af/normal-correction-retention-restored",
+        "--proof",
+        "/workspace/scratch/b20a889985af/normal-correction-retention-roundtrip-full.json"
+      ],
+      "result": "Deduplicated compressed archive, original retained-data manifest and full restore comparison of names/sizes/SHA256."
+    },
+    {
+      "id": "R3",
+      "depends_on": [
+        "R2"
+      ],
+      "argv": [
+        "python",
+        "tools/transport_retained_evidence.py",
+        "pack",
+        "/workspace/scratch/b20a889985af/normal-correction-retention-final/retained-data-manifest.json",
+        "/workspace/scratch/b20a889985af/normal-correction-retained-transport",
+        "--payload-limit",
+        "9000000"
+      ],
+      "result": "Lossless ZIP_STORED transport of unchanged original manifest and archive parts; do not also publish the raw part set."
+    },
+    {
+      "id": "R4",
+      "depends_on": [
+        "R3"
+      ],
+      "argv": [
+        "python",
+        "tools/transport_retained_evidence.py",
+        "assemble",
+        "/workspace/scratch/b20a889985af/normal-correction-retained-transport/transport-manifest.json",
+        "/workspace/scratch/b20a889985af/normal-correction-transport-assembled",
+        "--proof",
+        "/workspace/scratch/b20a889985af/normal-correction-transport-proof.json"
+      ],
+      "result": "Exact original manifest and ordered parts restored; bind both proof and original archive SHA to final publication receipt."
+    }
+  ],
+  "readable_projection_root": "/workspace/scratch/b20a889985af/imaginery-studio/evidence/actor_normal_correction_v051",
+  "publish_after_verified": [
+    "retained-data-manifest.json copied byte-for-byte from final staging",
+    "retained-transport/ with all completed containers and transport-manifest.json",
+    "compact retention/transport summaries binding full original proofs",
+    "full roundtrip proof retained losslessly, optionally as a ZIP with exact member SHA",
+    "final settled readable projection including numeric results and bounded qualification decision"
+  ],
+  "do_not_publish_twice": [
+    "Original retained-data archive shards when their exact reconstruction is already represented by the complete transport containers.",
+    "The progress.7 archive again; preserve it through the parent Git tree."
+  ],
+  "preserve": [
+    "Every original failed/retried report and exact historical producer file.",
+    "All raw EXR, native packet, GLB, project/history and diagnostic outputs selected by the public inventory.",
+    "Original local workflow signing keys remain outside the public archive; omissions retain path, size, SHA and explicit reason."
+  ],
+  "helper_scope": "stage_ocular_retention_v051 is the existing general named-source stager despite its historical ocular schema label; its explicit --scope and original helper bytes identify this normal-correction selection. No helper edits are needed.",
+  "excluded_future_scope": "Isolated imaginery-studio-fast performance changes belong to a subsequent progress.9 basis, never this frozen progress.8 proof."
+}

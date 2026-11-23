@@ -1,0 +1,612 @@
+{
+  "schema": "imaginery.normal-correction-support-selection.v1",
+  "application_sha256": "faf14ff214216f6256beb40745c539924d7127c2a6e028644bc7297116617483",
+  "predecessor_commit": "9342a35e90d60ec1a38caac16849c50acfef9484",
+  "files": [
+    {
+      "source": "/workspace/scratch/b20a889985af/normal_correction/new-feature-final.txt",
+      "destination": "regressions/new-feature-final.txt",
+      "bytes": 805,
+      "sha256": "9585a118d231a576ae7cb5c22be639336d9c0ea802fdfe66a0bfc6a2ee447742"
+    },
+    {
+      "source": "/workspace/scratch/b20a889985af/normal_correction/new-feature-final.xml",
+      "destination": "regressions/new-feature-final.xml",
+      "bytes": 4434,
+      "sha256": "e0208ca51002e446d1eed343a77ca9be8f1e71c1d8fc906a37909da0b32f29d4"
+    },
+    {
+      "source": "/workspace/scratch/b20a889985af/normal_correction/affected-regressions.txt",
+      "destination": "regressions/affected-regressions.txt",
+      "bytes": 3566,
+      "sha256": "cb61655785c12af492db884b2fa73cba967813353ef14f091544e8a01c9729d8"
+    },
+    {
+      "source": "/workspace/scratch/b20a889985af/normal_correction/affected-regression-fresh-process-retry.txt",
+      "destination": "regressions/affected-regression-fresh-process-retry.txt",
+      "bytes": 814,
+      "sha256": "acc8fe425d1c12f0830981fe837fd92e14dc5e12fa7c327c3a533f277d072f92"
+    },
+    {
+      "source": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/oblique-closed.png",
+      "destination": "predecessor/oblique-closed.png",
+      "bytes": 455254,
+      "sha256": "65e91e505a461cdce64657f171b198df8b6d997b097b231b67b51458e98f2e20"
+    },
+    {
+      "source": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/oblique-closed.exr",
+      "destination": "predecessor/oblique-closed.exr",
+      "bytes": 2523092,
+      "sha256": "f5bab73fb939578d83039cecbed87e240256a1b21f8c608a0f4db1f99a45688a"
+    },
+    {
+      "source": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/oblique-closed-native.json",
+      "destination": "predecessor/oblique-closed-native.json",
+      "bytes": 89438,
+      "sha256": "007806bacdd5957b1c1e6926b6ebb772902e9e9b980b1c11172e47e092f9549f"
+    },
+    {
+      "source": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/implementation.json",
+      "destination": "predecessor/implementation.json",
+      "bytes": 97,
+      "sha256": "da89c8cd8b330e4332eaabd49444a703dc97f9aec4d14caab26659b9fe3b4dee"
+    },
+    {
+      "source": "/workspace/scratch/b20a889985af/progress7-publication-receipt.json",
+      "destination": "predecessor/progress7-publication-receipt.json",
+      "bytes": 665,
+      "sha256": "5627dc02d5c2b7d3218aecb714a33c487051bcab853f5e03ce901ecc4e729bf5"
+    }
+  ],
+  "frozen_application_files": {
+    "app/imaginery/__init__.py": {
+      "sha256": "ec53574ad4d4e318d109e7e4c0f9d5ad8304d7a71b310063251db2dd2658e572",
+      "bytes": 164
+    },
+    "app/imaginery/actor_normal_correction.py": {
+      "sha256": "6ad01f627cd4ca81fe3e64a1c79932e9578b9f6ac117b9c44905c58a72e488de",
+      "bytes": 23133
+    },
+    "app/imaginery/actor_observations.py": {
+      "sha256": "57f0b411b590a5d1d638ce5364192fb52abbf563a899c3d930437b00e1f91952",
+      "bytes": 21626
+    },
+    "app/imaginery/actor_surface.py": {
+      "sha256": "34b8d58cb91c0ec5b0fad32543d1580d3a042e62595f4746b179940770740440",
+      "bytes": 21212
+    },
+    "app/imaginery/actors.py": {
+      "sha256": "9f01fb8bc318ee3124bf83ccb53410bd8abd8fd31766a380080935e5d6657284",
+      "bytes": 69608
+    },
+    "app/imaginery/asset_authoring.py": {
+      "sha256": "19580ef20b9a85fa750a75c45a57c360c72ebd2112283cd9451d91ed2d9dc9ca",
+      "bytes": 32388
+    },
+    "app/imaginery/assets.py": {
+      "sha256": "291f5972974b69b8833213b8956dbe4cf2f405a0b8e31530c79422c545e90998",
+      "bytes": 123531
+    },
+    "app/imaginery/audio_analysis.py": {
+      "sha256": "f6cd4b6a146ecfc12aad7c66343ff8d7953e88f996fa32a0b58d7706cb857ec4",
+      "bytes": 9182
+    },
+    "app/imaginery/authoring_geometry.py": {
+      "sha256": "cdb581ea4aaca32c2ff74b07479ccd49ce95d96f44dde32ecd4582360e14b728",
+      "bytes": 30064
+    },
+    "app/imaginery/authoring_production.py": {
+      "sha256": "50f49bb5d1abc2ea8f3b1339cca5d8156c3a5b4dcbf99bfcb9dc3b14308ff195",
+      "bytes": 6680
+    },
+    "app/imaginery/authoring_relations.py": {
+      "sha256": "c30276f2a1813979d3e8242789326de7fb690e57edc52cf0bff2fa75ff6822dd",
+      "bytes": 22537
+    },
+    "app/imaginery/authoring_requests.py": {
+      "sha256": "7c63e5d4f3eb1f856666e23a93d6ba35ab7ab453dbb86a0a6613b1f305fcfd64",
+      "bytes": 6129
+    },
+    "app/imaginery/authoring_session.py": {
+      "sha256": "73cd90aff9321b4731effbb3dee78650c3bd7518831521c9956255ada8e6efef",
+      "bytes": 56234
+    },
+    "app/imaginery/authoring_step.py": {
+      "sha256": "407117bdfc14a7d6f561fbd78814c19e34bc35563f63245a682674f43b9a001c",
+      "bytes": 14024
+    },
+    "app/imaginery/authoring_surface_domain.py": {
+      "sha256": "694901d8ad69463aee6c1c11497c09b4eec9d0354dcd32c298e768e16a95e140",
+      "bytes": 8962
+    },
+    "app/imaginery/authoring_surface_paint.py": {
+      "sha256": "c94829c3c1f19a54a6affa29a5c7b8c3a062e69152d35df9bcb4c6420f39f389",
+      "bytes": 13606
+    },
+    "app/imaginery/authoring_sweep.py": {
+      "sha256": "af3c10cd94e7d18700f9897c9fd558ba642d8f3d0ef4d31ff81e2a18b08a50eb",
+      "bytes": 7843
+    },
+    "app/imaginery/authoring_topology.py": {
+      "sha256": "9f44ab9db9020d58761e3ae7ee83f21f0bc267d3ba8cc65d3c09127d81028878",
+      "bytes": 31276
+    },
+    "app/imaginery/authoring_uv.py": {
+      "sha256": "126e3107623889100597cc129411a9b77df70a5654bbc1affa305b66bdeb716a",
+      "bytes": 16107
+    },
+    "app/imaginery/bindings.py": {
+      "sha256": "a844880a413c3a2b25f3601caa0485da5058df40a61223540f6f7b6b5e4a6638",
+      "bytes": 7687
+    },
+    "app/imaginery/builtin_semantics.py": {
+      "sha256": "13db2e3edb08803c537022cbb0c2193f3caf72045f5576fd749852dd5add66cd",
+      "bytes": 3662
+    },
+    "app/imaginery/calibrated_camera.py": {
+      "sha256": "0e078863ba5b2d96dc230e3342d3b8acfb2420b1848e3c1fa35ec66ce0d03e84",
+      "bytes": 4573
+    },
+    "app/imaginery/capabilities.py": {
+      "sha256": "bfba5657f698ce1864362d0c2cbdacc0ce59cffdde61ceb62891043ec57cae09",
+      "bytes": 62303
+    },
+    "app/imaginery/capability_planner.py": {
+      "sha256": "bf24387ecc2ce242686558d5e038684f3b8ffb35e011957e664a0868015932e0",
+      "bytes": 44589
+    },
+    "app/imaginery/capability_transactions.py": {
+      "sha256": "371b326ddf872887fe0ae29f0f05eeec0e865a61c90893cc3cad97b5e74afa0a",
+      "bytes": 24454
+    },
+    "app/imaginery/cli.py": {
+      "sha256": "739c3699b4593b36f4e2a453b3691998c92c4b36c504756d3c56e83ccf6f2ec4",
+      "bytes": 4208
+    },
+    "app/imaginery/continuation_reconcile.py": {
+      "sha256": "a9157f040dddc53dc47c4e364aba990b70def9e7b3eb57f56645066a71fb9fa1",
+      "bytes": 17482
+    },
+    "app/imaginery/control_wiring.py": {
+      "sha256": "934283f4da7770bd660f2a2dbe2d9fed2e24a93c3f7a9aedbe89705ab35141d9",
+      "bytes": 18244
+    },
+    "app/imaginery/convergence.py": {
+      "sha256": "5932beb3b8baacfeddcbeebcd9366f5ed901acdca5872de80669861a02a905b3",
+      "bytes": 29901
+    },
+    "app/imaginery/cps.py": {
+      "sha256": "83e6305e44c6e021ff8b179c54cd951ae83683c61f5a91347dc033a9007f9ebb",
+      "bytes": 29219
+    },
+    "app/imaginery/devices.py": {
+      "sha256": "25ab3a0159b1798d62e52b5a20d12e01edc432d3dfc718388815f1f9fdbf4f96",
+      "bytes": 16459
+    },
+    "app/imaginery/diagnosis.py": {
+      "sha256": "3f8de25c755459dee458c4ee574a3079a70c60178a8d47f5fc22ef5faabda03b",
+      "bytes": 46323
+    },
+    "app/imaginery/diagnosis_interventions.py": {
+      "sha256": "8bafea4be3add59347a1f482b3542142f0e38d22078861e1a8ccd148ba111437",
+      "bytes": 13598
+    },
+    "app/imaginery/diagnosis_render_worker.py": {
+      "sha256": "2a10d84367a2a310cb5aff1ab57aef4f4fef20748204c7128786ac7107cae759",
+      "bytes": 18422
+    },
+    "app/imaginery/diagnosis_requests.py": {
+      "sha256": "a99e55db43c29cd54ac75c6221ba6a226efbae1e8dac4e4a322ca73a448f1830",
+      "bytes": 1292
+    },
+    "app/imaginery/diagnosis_worker.py": {
+      "sha256": "211747cba2b9c998363b853399625690712d70aa7fd10c3c2235595855f8a5d8",
+      "bytes": 1632
+    },
+    "app/imaginery/engine_worker.py": {
+      "sha256": "8799b9f6eb385213dffdb47daada0515e2e4e1b55ac20e76b851eecae7f92010",
+      "bytes": 23266
+    },
+    "app/imaginery/enginehost.py": {
+      "sha256": "97eb26a3fcba18173cf13a4037fc2916adc2195b682bda031bd76e40f112b7f7",
+      "bytes": 7814
+    },
+    "app/imaginery/extension_routes.py": {
+      "sha256": "61948ef12f1d3efc157dde69a124a27434716dc1a9d3a96d3bb0c2dac46392c5",
+      "bytes": 34242
+    },
+    "app/imaginery/face_body_composition.py": {
+      "sha256": "59ad0375ee66525219713ef6b9c91e96becaaa04607556b7cf64ff07dde440bf",
+      "bytes": 38716
+    },
+    "app/imaginery/face_performance.py": {
+      "sha256": "5cc082f58f8051eab804a6082e9aa27669a4763d575f9fe500a0331683d29677",
+      "bytes": 30921
+    },
+    "app/imaginery/factory_worker.py": {
+      "sha256": "fd2fb78aecf7106470940164447f6016da6a82327ab99ebc1e6b6be571a66ffb",
+      "bytes": 2108
+    },
+    "app/imaginery/fields.py": {
+      "sha256": "f1834aa2af9a99c1a72098b77026193f56f4593763f5f26090e8c3146299bbe2",
+      "bytes": 31273
+    },
+    "app/imaginery/file_io.py": {
+      "sha256": "8b0b823b5e253fe6d8a7e6fee1a7221d5c576bdde5874e252794135686a8f01c",
+      "bytes": 8516
+    },
+    "app/imaginery/file_lock.py": {
+      "sha256": "7ebbae845674998f1dea14f86927232abfe98280593b7e79e2b0891ba3c140f4",
+      "bytes": 1164
+    },
+    "app/imaginery/geometry.py": {
+      "sha256": "57a69e918e4638e66c6e36092040e435ae9f6079ab74bbd85edb07932bb396e4",
+      "bytes": 15513
+    },
+    "app/imaginery/geometry_v050.py": {
+      "sha256": "8d4059a249b2661643dd4f82770698a19fdd3ae238d566c515bebd05da9c6a3e",
+      "bytes": 52114
+    },
+    "app/imaginery/gpu_actor_adapter.py": {
+      "sha256": "86f63ecf9cba17ddeb0495ebe60dc48dc69e2b359ff10e4a53da5b23dfa115c9",
+      "bytes": 8121
+    },
+    "app/imaginery/gpu_deform.py": {
+      "sha256": "f96bd753e9b516728ab3d9120e12c18e3c5ec5159bc6aa94bbc40869240a7d9c",
+      "bytes": 18350
+    },
+    "app/imaginery/gpu_preview.py": {
+      "sha256": "752558fecd72513accaf144f4ccbf4f1d888a570459fc03a40b3f5bca6492656",
+      "bytes": 18293
+    },
+    "app/imaginery/gpu_queue.py": {
+      "sha256": "ecdca948d485030f6c5368e066f5dc6837e99db3cad39e5df8a1f383e4ae2b11",
+      "bytes": 6877
+    },
+    "app/imaginery/gpu_raster.py": {
+      "sha256": "76c1b952630d9d5d92924448327bd7f2fc4f2b0ab1fca9abd69f9a6aa734b746",
+      "bytes": 37859
+    },
+    "app/imaginery/gpu_transport.py": {
+      "sha256": "a0c409c61834112ee3b02dcfa53bd183cf1644e8a8c6b9f9b1f1f122a6a1b756",
+      "bytes": 18863
+    },
+    "app/imaginery/inverse_material.py": {
+      "sha256": "f84a9c4b65f79e7187a3e755e634e7322c6b66651815cc5e4c0e1e3030e83080",
+      "bytes": 36304
+    },
+    "app/imaginery/jobs.py": {
+      "sha256": "c5d1d2643b859b0e31480d29daf7ac4fc247fa5f6e35d0b43dd997fc9b9e7239",
+      "bytes": 39260
+    },
+    "app/imaginery/luxcore_backend.py": {
+      "sha256": "0c4086819fd2819e57f7e6f5976824409fa5bb8c7b68eef0f7dc621fdf5ff080",
+      "bytes": 51144
+    },
+    "app/imaginery/media_projection.py": {
+      "sha256": "755db63098e29389f49710d6f95016838549fb662a2f22a39d2586bc4ca329fd",
+      "bytes": 47398
+    },
+    "app/imaginery/media_tools.py": {
+      "sha256": "c7c427fa996e7fbaa687b39143f23ec7fcef166bddbf7df61ccbd72c3b589009",
+      "bytes": 22985
+    },
+    "app/imaginery/meshes.py": {
+      "sha256": "b859e4c2e1c4e889c1a27732482d2870066669574403312471cbe377febca06b",
+      "bytes": 19142
+    },
+    "app/imaginery/motion_guides.py": {
+      "sha256": "bf3305c321cd31d640b44c197dccff4a91ad32eb3afebbd49622f847a843d844",
+      "bytes": 22304
+    },
+    "app/imaginery/narrative.py": {
+      "sha256": "5bcff783e06d00a6fe38963b77643862623bbfefe09cbe3a93a623b4c3a8d840",
+      "bytes": 9082
+    },
+    "app/imaginery/network_game.py": {
+      "sha256": "507da9587173c2bdf16bececaa554d9a9f888087fdb6f1442fdc28a70fa89b15",
+      "bytes": 5808
+    },
+    "app/imaginery/nonrigid.py": {
+      "sha256": "c05f68c463da1a4ba39616a6f03a942720a126ffd17848580c75b1883108cb25",
+      "bytes": 9839
+    },
+    "app/imaginery/ocular_carrier.py": {
+      "sha256": "22ffe6e32ff758957449286a2b86e67046acc73d1aebbcf42f884558c7a33700",
+      "bytes": 16028
+    },
+    "app/imaginery/ocular_geometry.py": {
+      "sha256": "f8bdacd9fee581562ad692e7e5b25fc59fe6ce0e3a40c816bd11467f0c88eaf5",
+      "bytes": 41101
+    },
+    "app/imaginery/ocular_makehuman.py": {
+      "sha256": "973116b8c9a4f1f78443cf46ee34ff832740e3429650a6a2185cb9681af153d9",
+      "bytes": 16237
+    },
+    "app/imaginery/ocular_region.py": {
+      "sha256": "7132ee617c58bbbf08d852360937e72d9b7ed835433d1a7d658c46bb434156d5",
+      "bytes": 46969
+    },
+    "app/imaginery/opaque_directional.py": {
+      "sha256": "a92e231620dbe6b9459f4cfa3fda7cef6b295a2244e5b2d0276d10097db0476c",
+      "bytes": 8392
+    },
+    "app/imaginery/operation_proofs.py": {
+      "sha256": "d502ec3e6d49d2fa36eaa0be6277f21c0b1d9b8d3f9f373d7517ba3951be5b7c",
+      "bytes": 13745
+    },
+    "app/imaginery/operation_status.py": {
+      "sha256": "2e860ce1a7a63c0dbd197b91730986e695977aa53d3d4231089351a51258828c",
+      "bytes": 3401
+    },
+    "app/imaginery/oral_makehuman.py": {
+      "sha256": "c4dd1bcfdce790f67f6ecbb4c2e886324bcf6f271d0dd5187f185702530a07e2",
+      "bytes": 19884
+    },
+    "app/imaginery/oral_region.py": {
+      "sha256": "d8aef1c6ff26c2c9b5dc02a7f8c612b8c0545b634662f6823c7d071d6b57c31b",
+      "bytes": 40411
+    },
+    "app/imaginery/physics.py": {
+      "sha256": "f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626",
+      "bytes": 16800
+    },
+    "app/imaginery/portability.py": {
+      "sha256": "3f9222a7eac8f1195385589dc7032a46aacab4a91eb45930680f0cc2f19836c5",
+      "bytes": 9391
+    },
+    "app/imaginery/portable_import.py": {
+      "sha256": "cff36eec079dcdd380960f7f4257de82776efedf0f325bd31ed79c0bac035f8e",
+      "bytes": 14169
+    },
+    "app/imaginery/portrait_body_contact.py": {
+      "sha256": "8ad459a3fd4b2b955557d98283412cc91fc79db1f2b90c6794ba27cf525ce0c8",
+      "bytes": 20386
+    },
+    "app/imaginery/portrait_detail.py": {
+      "sha256": "9dfdd51d6547822a98372c519f0df92b4ec891fcd536b54a07fb0b21e6aeaf32",
+      "bytes": 106928
+    },
+    "app/imaginery/portrait_observations.py": {
+      "sha256": "150f62474bfdbf5101aa1fb533022cc0ea8a1bb73413d78fae8fd5900b8bf072",
+      "bytes": 12198
+    },
+    "app/imaginery/portrait_progress.py": {
+      "sha256": "71399d5202d1b0a0a65adb987cfffe8d9b65a41702e3463aff82c0088ec645b5",
+      "bytes": 29730
+    },
+    "app/imaginery/procedural_progress.py": {
+      "sha256": "929d3a93e09aae2fe4e67dd4c1e9afe66cdf87ace295b6dabb84bd1e9611b578",
+      "bytes": 18763
+    },
+    "app/imaginery/process_utils.py": {
+      "sha256": "8fd9dfcf5f77625e742a8fc114d771a3db3be15d1e8072e7e5f773e5014129bf",
+      "bytes": 1179
+    },
+    "app/imaginery/producer_wiring.py": {
+      "sha256": "a83b31465ec3fab6352028077d153e33b1fad2e23c967b853fab9dcdc88b1788",
+      "bytes": 9195
+    },
+    "app/imaginery/production_check.py": {
+      "sha256": "791e8b3452ab89aa79132f8bc1aa86d1cfe919061457bb0024bdba3c0a979070",
+      "bytes": 64142
+    },
+    "app/imaginery/production_ownership.py": {
+      "sha256": "9812ed72a9503ab39b0a4c7d194d23b98db49a230ce087f4dd4af670606bd720",
+      "bytes": 7467
+    },
+    "app/imaginery/production_plan.py": {
+      "sha256": "1ea522ece111c0b3cb400d6fdcaa63b9021e1e7ca7746227f3072e5edeb3ddd4",
+      "bytes": 14836
+    },
+    "app/imaginery/production_review.py": {
+      "sha256": "8745f585ae4605e2da18542ca845d91d18270639511f103d5b60f5848a7cc8d9",
+      "bytes": 10692
+    },
+    "app/imaginery/proof_closure.py": {
+      "sha256": "57bde5757da45e13ed6536e00cd60d33e7b0c2dc1419dd9ece1cea7f8c6ac361",
+      "bytes": 25848
+    },
+    "app/imaginery/provenance.py": {
+      "sha256": "de5220d525e1123612fe5e7147ccaf52b5314f413965b90465749a0049a88275",
+      "bytes": 24576
+    },
+    "app/imaginery/query_worker.py": {
+      "sha256": "0f7effd7409ca61d13c500946d89cb86969f4e14035fe5422ff107329a5351a2",
+      "bytes": 3305
+    },
+    "app/imaginery/r2_filter.py": {
+      "sha256": "81ac5a07b31a6c986209bd75b39dbc548e26c379e34796a9e04708c475640408",
+      "bytes": 5359
+    },
+    "app/imaginery/recipe_worker.py": {
+      "sha256": "f33cd7635fcf0bafa2dc1428eb1e455ab25edc7b838d90f9b9ec26ab8ec04bb6",
+      "bytes": 15929
+    },
+    "app/imaginery/recipes.py": {
+      "sha256": "e4f0158173f7cdc252ab08aaffda94ae8000f75d2033456f822c7e8f5142d10b",
+      "bytes": 1573
+    },
+    "app/imaginery/reconstruction.py": {
+      "sha256": "21d3ddb3179665c115c4fe30c516a14b40fd748150bd70bd5284016b6920744b",
+      "bytes": 38964
+    },
+    "app/imaginery/reconstruction_appearance.py": {
+      "sha256": "eeb597a63184f8de1f003f037e64569a5c2871911388d9479ad96d8d71aa4bb7",
+      "bytes": 21183
+    },
+    "app/imaginery/reconstruction_depth.py": {
+      "sha256": "2bf7056f2e4a5c8218e8314c8a0dc7e7980397898a07eeb8fdb09e0205044370",
+      "bytes": 12301
+    },
+    "app/imaginery/reconstruction_images.py": {
+      "sha256": "4d3d9cd8daeee802bace685e40cc40df3a0a0a57cb1a5285c49cc60891eae70c",
+      "bytes": 33233
+    },
+    "app/imaginery/reconstruction_portrait.py": {
+      "sha256": "33a2bc4e188ebb69aeab723e6525e75e87279a3c54c798ca7802119c14fff9e8",
+      "bytes": 101954
+    },
+    "app/imaginery/reconstruction_surface.py": {
+      "sha256": "388ffd3dc05bb1436d8a84abc2fca8c5705b4859066ee17d52cdffba379f6b57",
+      "bytes": 63018
+    },
+    "app/imaginery/recording.py": {
+      "sha256": "f4e7f1470bf4bec9c3c339a2ff0c35ec5bf027b284418c1fff300e2c2e25f062",
+      "bytes": 32191
+    },
+    "app/imaginery/reference.py": {
+      "sha256": "b7d4cbca5f3c794ee5279ff472519b406f4e3014c6f9e1362d047bb461a23b37",
+      "bytes": 27986
+    },
+    "app/imaginery/render_worker.py": {
+      "sha256": "64835c5ad3a2ed2df22fac8bc90368d2643ae835634eeb9fef16ad1cb9e338d6",
+      "bytes": 2417
+    },
+    "app/imaginery/renderer.py": {
+      "sha256": "c9e6fb56d18bc0e5b6740dfd2d84bf4bd8fbb88b13ac04e50ca01845ca2463dc",
+      "bytes": 84145
+    },
+    "app/imaginery/request_errors.py": {
+      "sha256": "92fb6937b225c858e7dc22b5558a572b66d83d9676699895a56dc99d9af61d7c",
+      "bytes": 1089
+    },
+    "app/imaginery/resource_pool.py": {
+      "sha256": "0d66ee6c4ab377091fb5dd5efb84cf35524012ffa20b76b7d44f0465343dfad0",
+      "bytes": 25105
+    },
+    "app/imaginery/room_authoring.py": {
+      "sha256": "c9e1a82f01c615b70b3de10c1b585c492e353f6235fee0e0548ef6b0312bf2e3",
+      "bytes": 43412
+    },
+    "app/imaginery/runtime_paths.py": {
+      "sha256": "7729277e9c82c26bb30ccd70a9140a51599bab57c26d8cfa0efdfd74af9c459b",
+      "bytes": 14950
+    },
+    "app/imaginery/scene_builder.py": {
+      "sha256": "2a4f28b089d84b7306c2074788c8309433468f69082081844be437d713abfc81",
+      "bytes": 10180
+    },
+    "app/imaginery/scene_builders/__init__.py": {
+      "sha256": "693a0daa79a4541b0932e2342e4fca8d0c334811677cd28974e71df33831f74b",
+      "bytes": 72
+    },
+    "app/imaginery/scene_builders/coast.py": {
+      "sha256": "c89cbe06b5754eb4bda81f51e8932f5dacdfa4b52dd51ad61ba71d19d5265a7d",
+      "bytes": 7464
+    },
+    "app/imaginery/scene_builders/dayroom.py": {
+      "sha256": "2b64c94196aa017d62f5cc00289ed5e62aa17e0d69d7008c4023ac0e8543e99b",
+      "bytes": 15485
+    },
+    "app/imaginery/scene_builders/forest.py": {
+      "sha256": "27b6e447de0cdda8577548398d48510be5232efad560f85d0f9991aea543367b",
+      "bytes": 12204
+    },
+    "app/imaginery/scene_builders/hallway.py": {
+      "sha256": "0d3a8096f6f33772daa2a1d61da0cfcff8f10fbcf2827f52d2b9fae090de577c",
+      "bytes": 16832
+    },
+    "app/imaginery/scene_builders/nightstreet.py": {
+      "sha256": "82334b40f11cc3e2078e97c536a3059616bb88796368edb8a12bb2c32aa31cdf",
+      "bytes": 7607
+    },
+    "app/imaginery/scene_builders/portrait.py": {
+      "sha256": "892a3bbff72d12121f0a1353c6de5bd1a6bf2fed816e45d24b0b9d284a56c9ea",
+      "bytes": 4001
+    },
+    "app/imaginery/scope_wiring.py": {
+      "sha256": "192e3f7515cce2368391d5fbe76b4ebc4c7fc9195c4b4d8940130498629299f6",
+      "bytes": 9575
+    },
+    "app/imaginery/semantic_assets.py": {
+      "sha256": "9eabfee0175ab9486b8096fb90dae8ff371bc8d3221d59bbc87338780a1ed2e7",
+      "bytes": 51245
+    },
+    "app/imaginery/service.py": {
+      "sha256": "728391faf0735e3f1a0a9165d8833951d8d348178cd6f002d1897b4858c8ec3a",
+      "bytes": 39292
+    },
+    "app/imaginery/session_modes.py": {
+      "sha256": "77a92131d0963e0549c7dc98787634fc7441093b769b1cd731ea2863e73b0492",
+      "bytes": 6295
+    },
+    "app/imaginery/snapshot.py": {
+      "sha256": "2b9beb843e853c4823dcb2f8000eb4806300e595091e4441bff3354ecc754ba0",
+      "bytes": 9530
+    },
+    "app/imaginery/space_tools.py": {
+      "sha256": "413f509763ce750efbd81546867b534e765e7e5b950f88e7ee06082946198f43",
+      "bytes": 48844
+    },
+    "app/imaginery/store.py": {
+      "sha256": "2ce9176cf5c67ee6ab9961f9e7fd7a2e22c1024e10736e6b01d834459c178d9c",
+      "bytes": 32966
+    },
+    "app/imaginery/surface_domain.py": {
+      "sha256": "b1b8180ad9c63c7fcee945327ef78ec1848e83bc0bdef57d134e9fc384febc3f",
+      "bytes": 34069
+    },
+    "app/imaginery/surface_paint.py": {
+      "sha256": "500ebe5f6918611713716044095e2d7a7c366aac37621f221fdd86750a7233ee",
+      "bytes": 36392
+    },
+    "app/imaginery/synthesis.py": {
+      "sha256": "f4c1c076ecbd9971ec8608d800e5ca6ca3d7d35a9d365d0cef1c793de856d905",
+      "bytes": 51386
+    },
+    "app/imaginery/task_continuation.py": {
+      "sha256": "1afa542d912c688409302979e59446234ed8bd6131ec0435a37a3660cf5e1089",
+      "bytes": 51069
+    },
+    "app/imaginery/temporal.py": {
+      "sha256": "0419e30ec5d0537ea2e9e0239352882a46ed45d4febf7579c54cb98eee1547ea",
+      "bytes": 32421
+    },
+    "app/imaginery/tool_proposal.py": {
+      "sha256": "4e0b2a2f9c3a3bed8e4f7c8092b45aecc7bde4fa92d1f6c4f12e8df4ecf025c6",
+      "bytes": 24414
+    },
+    "app/imaginery/tool_proposal_worker.py": {
+      "sha256": "3fd7769f4f3f2af6c639156476502dde84c0eb3fd268aa554d7f5e03e99fc2e7",
+      "bytes": 6002
+    },
+    "app/imaginery/tool_schemas_v050.py": {
+      "sha256": "969aa72e80aa59351d213a7da9503dea121b6a0016e23619c4951614729784ab",
+      "bytes": 36023
+    },
+    "app/imaginery/ui.py": {
+      "sha256": "6cee45e80255ca3445418511644d1079aa38215b64221c3b474d812d5f8e9c37",
+      "bytes": 126126
+    },
+    "app/imaginery/upgrade_contract.py": {
+      "sha256": "d13967090a4f238d9f58ab16b8da38ee46a2ce2fc2bc21ca1141e2d2a3959bc5",
+      "bytes": 43267
+    },
+    "app/imaginery/verification_context.py": {
+      "sha256": "7f57dee13f055c8357031cd7a0d3901ae9e69aeeb2bea1912ffc3aa3fed9e616",
+      "bytes": 8764
+    },
+    "app/imaginery/verification_loop.py": {
+      "sha256": "00e9ddc9e2441979c77e354c902b6578986adf1f6b47ab0f8ebdeba79b20ed46",
+      "bytes": 107831
+    },
+    "app/imaginery/video.py": {
+      "sha256": "2f11a6323121884744f54502326d90973e7ad368a4d235a4c4ac87512ade6fb1",
+      "bytes": 37428
+    },
+    "app/imaginery/video_observations.py": {
+      "sha256": "01a2bdb53c897c4b71ff0559290ba7318410be92bc8d5b3ac3f8f6083328ee9e",
+      "bytes": 4410
+    },
+    "app/imaginery/workflow.py": {
+      "sha256": "ebd2f5c812cd38472f7ff3728bb1ab4d623a79ded202d297b7d0d0736d0bc03b",
+      "bytes": 62798
+    },
+    "app/imaginery/world_motion.py": {
+      "sha256": "6b9eb2977342ecf928a589db109dfb8bf069fb90fcbfc3f94185723e645b72c3",
+      "bytes": 13303
+    }
+  },
+  "scope": "Unchanged prior native observation plus frozen implementation inventory and retained regression runs. Current numeric/video qualification is recorded separately."
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "imaginery.jaw-neck-normal-work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "date": "2026-11-23",
+  "repository_base_version": "v0.5.1-progress.7",
+  "observed_problem": "Posed anatomy has front-facing geometric normals but back-facing skinned shading normals along the jaw and neck. Actual native controlled area-normal evaluation removes the dark contour.",
+  "source": "Frozen ocular attempt E with existing oral and body clocks",
+  "scope": "Reusable explicit normal-only correction through native actor composition and standard animated GLB",
+  "product_accepted": false,
+  "steps": [
+    {
+      "id": "JN01",
+      "objective": "Identify producing cause from actual pixels and source ownership",
+      "dependencies": [],
+      "status": "causal_diagnosis_verified",
+      "checks": [
+        "Actual native ray intersections",
+        "Same-camera oral predecessor",
+        "No-normal-map control",
+        "Posed area-normal intervention"
+      ],
+      "evidence": [
+        "evidence/actor_normal_correction_v051/diagnosis/diagnosis-report.json"
+      ]
+    },
+    {
+      "id": "JN02",
+      "objective": "Add owned correction producer through ordinary Studio API",
+      "dependencies": [
+        "JN01"
+      ],
+      "status": "public_source_owned_authoring_verified",
+      "checks": [
+        "Preserve all original positions, topology, UV, normals, skin and clocks",
+        "Pin consumed source identities",
+        "Reject invalid or stale correction and unmet sampling budget"
+      ],
+      "evidence": [
+        "evidence/actor_normal_correction_v051/bake-result.json",
+        "evidence/actor_normal_correction_v051/source-preservation.json"
+      ]
+    },
+    {
+      "id": "JN03",
+      "objective": "Consume identical correction in native and animated GLB",
+      "dependencies": [
+        "JN02"
+      ],
+      "status": "native_glb_motion_and_portable_consumers_verified",
+      "checks": [
+        "Independent decoded normal/position samples at keys and interiors",
+        "Actually inspect repaired native jaw and mouth/eye states",
+        "Portable relocation with correction dependency retained"
+      ],
+      "available_evidence": [
+        "evidence/actor_normal_correction_v051/portable/portable-reopen.json",
+        "evidence/actor_normal_correction_v051/portable/portable-normal-consumer.json",
+        "evidence/actor_normal_correction_v051/portable/portable-native-comparison.json",
+        "evidence/actor_normal_correction_v051/video/visual-review.json",
+        "evidence/actor_normal_correction_v051/video/native-frame-verification.json",
+        "evidence/actor_normal_correction_v051/video/source-clock.json",
+        "evidence/actor_normal_correction_v051/video/media-consumer.json"
+      ]
+    },
+    {
+      "id": "JN04",
+      "objective": "Publish verified source and compact visible progress",
+      "dependencies": [
+        "JN03"
+      ],
+      "status": "verified_payload_published_with_this_version",
+      "checks": [
+        "Affected regression cases",
+        "Versioned current source and actual evidence",
+        "Keep full character qualification open"
+      ]
+    }
+  ],
+  "acceptance_scope": "Measured source-owned shading correction and replay; no continuous arbitrary-motion guarantee, full-character acceptance or platform claim.",
+  "repository_base_commit": "9342a35e90d60ec1a38caac16849c50acfef9484",
+  "repository_progress_version": "v0.5.1-progress.8",
+  "application_implementation_hash": "faf14ff214216f6256beb40745c539924d7127c2a6e028644bc7297116617483",
+  "preparation_status": "qualified_and_retained_published_with_this_version",
+  "preserved_upstream": {
+    "commit_sha": "9342a35e90d60ec1a38caac16849c50acfef9484",
+    "ocular_qualification": "qualification-receipts/ocular-region-qualification-decision-v051.json",
+    "oral_qualification": "qualification-receipts/oral-region-qualification-decision-v051.json",
+    "original_evidence_rewritten": false
+  },
+  "qualification_decision": "qualification-receipts/actor-normal-correction-qualification-decision-v051.json",
+  "measurements": {
+    "owned_vertices": 3804,
+    "correction_samples": 196,
+    "declared_sampled_bound_degrees": 0.5,
+    "bake_max_degrees": 0.4932881189864007,
+    "independent_geometric_times": 212,
+    "independent_max_degrees": 0.4838848714899087,
+    "native_glb_times": 26,
+    "native_glb_position_max_nm": 74.36310671205072,
+    "native_glb_normal_component_max": 7.911531045845521e-07,
+    "unchanged_posed_geometry_times": 17,
+    "native_video_frames": 45,
+    "native_video_fps": 24,
+    "native_video_duration_seconds": 1.875,
+    "audio_offset_samples": 0,
+    "portable_critical_pose_png_and_raw_exr_exact": true,
+    "unique_regression_cases": 91
+  }
+}

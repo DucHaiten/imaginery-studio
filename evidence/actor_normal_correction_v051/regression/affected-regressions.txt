@@ -1,0 +1,46 @@
+......F........................................................          [100%]
+=================================== FAILURES ===================================
+_ test_portable_bundle_replays_consumer_in_fresh_process_without_original_project _
+
+composed = {'root': PosixPath('/tmp/pytest-of-agent/pytest-31/ocular-consumer0'), 'source': {'schema_version': 1, 'id': 'project_...ure', 'revision': 7, ...}}, ...], 'path': PosixPath('/tmp/pytest-of-agent/pytest-31/ocular-consumer0/ocular.glb'), ...}
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31/test_portable_bundle_replays_c0')
+
+    def test_portable_bundle_replays_consumer_in_fresh_process_without_original_project(composed, tmp_path):
+        spec = importlib.util.spec_from_file_location('ocular_archive_consumer', ROOT / 'tools/consume_asset_exports_v051.py')
+        archive = importlib.util.module_from_spec(spec); spec.loader.exec_module(archive)
+        bundle = tmp_path / 'ocular.imgstudio'
+        bundle_project(ProjectStore.open(composed['root']), bundle)
+        restored = tmp_path / 'restored-project'
+        assert archive.restore_archive(bundle, restored)['passed']
+        copied_glb = tmp_path / 'export.glb'; shutil.copyfile(composed['path'], copied_glb)
+        output = tmp_path / 'fresh-report.json'; offline = composed['root'].with_name(composed['root'].name + '-offline')
+        composed['root'].rename(offline)
+        try:
+            process = subprocess.run([sys.executable, str(ROOT / 'tools/consume_ocular_region_v051.py'),
+                str(restored), str(copied_glb), '--times', *map(str, composed['times']), '--output', str(output)],
+                env=os.environ.copy(), cwd=tmp_path, capture_output=True, text=True, timeout=120)
+        finally:
+            offline.rename(composed['root'])
+        report = json.loads(output.read_text()) if output.exists() else {'stdout': process.stdout, 'stderr': process.stderr}
+>       assert process.returncode == 0, report
+E       AssertionError: {'stdout': '', 'stderr': 'Traceback (most recent call last):
+E           File "/workspace/scratch/b20a889985af/imaginery-studio...e 746, in consume
+E             from imaginery.store import ProjectStore
+E         ModuleNotFoundError: No module named \'imaginery\'
+E         '}
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch...e 746, in consume\n    from imaginery.store import ProjectStore\nModuleNotFoundError: No module named \'imaginery\'\n').returncode
+
+tests/test_ocular_consumer_v051.py:332: AssertionError
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ocular_consumer_v051.py::test_portable_bundle_replays_consumer_in_fresh_process_without_original_project
+1 failed, 62 passed, 1 warning in 127.60s (0:02:07)

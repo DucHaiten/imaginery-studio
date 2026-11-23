@@ -1,7 +1,8 @@
 """Independently consume a native actor's continuous GLB morph/skin output.
 
 The bounded profile is one native actor, one composed clip, triangle parts,
-float morph POSITION/NORMAL targets, four skin influences, LINEAR weights and
+float morph POSITION/NORMAL targets and explicitly bound NORMAL-only correction
+targets, four skin influences, LINEAR weights and
 translations, and quaternion SLERP rotations. Native PLY packets are observed
 inputs, not evaluated by this consumer. No Studio normal or deformation helper
 is used to evaluate GLB data. Material appearance is outside this numeric check.
@@ -257,6 +258,43 @@ def _native_arrays(part, project):
     return vertices, faces, normals, uv
 
 
+def _normal_correction_input(actor, project, facial_times):
+    """Decode the pinned correction data without calling its producer/evaluator."""
+    binding = actor.get('normal_correction')
+    if binding is None:
+        return None
+    if (not isinstance(binding, dict) or binding.get('schema') != 'imaginery.actor-normal-correction.v1'
+            or binding.get('method') != 'posed_area_pre_skin' or not binding.get('identity')
+            or actor['facial_composition'].get('loop')
+            or actor['facial_composition'].get('start_seconds', 0) != 0):
+        raise ValueError('Unsupported source normal correction policy or clock')
+    dependency = binding.get('deformation') or {}
+    path = (project / dependency['path']).resolve()
+    if not path.is_relative_to(project) or _sha(path) != dependency.get('sha256'):
+        raise ValueError('Source normal correction dependency changed or escaped its project')
+    with np.load(path, allow_pickle=False) as data:
+        times, deltas, owned = (data[key].copy() for key in ('times', 'deltas', 'owned'))
+    rest = actor['rest_mesh']; vertex_count = len(rest['vertices'])
+    if (times.dtype != np.dtype('<f4') or deltas.dtype != np.dtype('<f4') or owned.dtype != bool
+            or times.ndim != 1 or len(times) < 2 or np.any(np.diff(times) <= 0)
+            or not np.isfinite(times).all() or not np.isfinite(deltas).all()
+            or deltas.shape != (len(times), vertex_count, 3) or owned.shape != (vertex_count,)
+            or binding.get('vertex_count') != vertex_count or binding.get('sample_count') != len(times)
+            or times[0] != np.float32(facial_times[0]) or times[-1] < np.float32(facial_times[-1])):
+        raise ValueError('Source normal correction has invalid Float32 arrays or clip span')
+    part_ids = binding.get('part_ids'); parts = {row['id']: row for row in rest['parts']}
+    if (not isinstance(part_ids, list) or not part_ids or len(set(part_ids)) != len(part_ids)
+            or any(part_id not in parts for part_id in part_ids)):
+        raise ValueError('Source normal correction has invalid part ownership')
+    expected_owned = np.zeros(vertex_count, dtype=bool); faces = np.asarray(rest['faces'])
+    for part_id in part_ids:
+        part = parts[part_id]
+        expected_owned[np.unique(faces[part['face_start']:part['face_start'] + part['face_count']])] = True
+    if not np.array_equal(owned, expected_owned) or np.any(deltas[:, ~owned] != 0):
+        raise ValueError('Source normal correction changes protected normals or its part ownership')
+    return {'binding': binding, 'times': times.astype(np.float64), 'deltas': deltas, 'owned': owned}
+
+
 def compare_glb(source, samples, project_dir, glb_path):
     """Return a closed numeric report for actual endpoints and off-key samples."""
     from pygltflib import GLTF2
@@ -287,9 +325,13 @@ def compare_glb(source, samples, project_dir, glb_path):
         if not dependency.is_relative_to(project) or _sha(dependency) != deformation['sha256']:
             raise ValueError('Source facial protection dependency changed or escaped its project')
         with np.load(dependency, allow_pickle=False) as data:
-            active = data['active'].copy(); target_count = len(data['basis'])
-        if active.dtype != bool or active.shape != (len(rest['vertices']),) or target_count < 1:
+            active = data['active'].copy(); facial_target_count = len(data['basis'])
+            facial_times = data['times'].copy(); facial_weights = data['weights'].copy()
+        if active.dtype != bool or active.shape != (len(rest['vertices']),) or facial_target_count < 1:
             raise ValueError('Source facial protection mask or target count is invalid')
+        correction = _normal_correction_input(actor, project, facial_times)
+        correction_count = 0 if correction is None else len(correction['times'])
+        target_count = facial_target_count + correction_count
         gltf = GLTF2().load(str(path))
         if (gltf.extras or {}).get('export_mode') not in ('source', 'animated') or len(gltf.skins) != 1:
             raise ValueError('Consumer requires a source/animated GLB with one native skin')
@@ -319,7 +361,7 @@ def compare_glb(source, samples, project_dir, glb_path):
         if len(inverse) != len(skin.joints) or not np.all(inverse[:, 3] == [0, 0, 0, 1]):
             raise ValueError('Inverse bind array has a different count or nonaffine matrices')
         channels = _channels(gltf, actor_node, target_count)
-        weight_times = next(times for index, channel, times, _ in channels if channel == 'weights')
+        _, _, weight_times, exported_weights = next(row for row in channels if row[1] == 'weights')
         times = np.asarray([row['time_seconds'] for row in samples], dtype=float)
         # glTF's clock is Float32. An authored decimal endpoint such as 2.6
         # must count as that endpoint, rather than be mistaken for an off-key
@@ -330,6 +372,38 @@ def compare_glb(source, samples, project_dir, glb_path):
         checks['off_key_samples'] = bool(any(weight_times[0] < t < weight_times[-1]
             and not np.any(t == weight_times) for t in clock_times))
         mesh = gltf.meshes[node.mesh]; primitives = {}
+        if correction is not None:
+            exported_correction = (mesh.extras or {}).get('imaginery_normal_correction') or {}
+            correction_binding = correction['binding']
+            for key in ('schema', 'method', 'identity', 'source_input_identity', 'part_ids', 'vertex_count', 'sample_count'):
+                if exported_correction.get(key) != correction_binding.get(key):
+                    raise ValueError('GLB normal correction ownership differs from its source binding')
+            if (exported_correction.get('deformation') or {}).get('sha256') != correction_binding['deformation']['sha256']:
+                raise ValueError('GLB normal correction refers to different source bytes')
+            face_clock = np.asarray(facial_times, dtype='<f4').astype(np.float64)
+            face_values = np.asarray(facial_weights, dtype='<f4').astype(np.float64)
+            if np.any(np.diff(face_clock) <= 0):
+                raise ValueError('Source normal correction has colliding facial Float32 clock keys')
+            expected_times = np.union1d(face_clock, correction['times'])
+            expected_facial_weights = np.column_stack([np.interp(expected_times, face_clock, face_values[:, i])
+                                                        for i in range(facial_target_count)])
+            hats = np.eye(correction_count, dtype=np.float64)
+            expected_correction_weights = np.column_stack([np.interp(expected_times, correction['times'], hats[:, i])
+                                                            for i in range(correction_count)])
+            expected_weights = np.column_stack((expected_facial_weights, expected_correction_weights)).astype(np.float32)
+            if (not np.array_equal(weight_times, expected_times)
+                    or not np.array_equal(exported_weights, expected_weights)
+                    or not np.array_equal(mesh.weights, np.zeros(target_count))
+                    or getattr(node, 'weights', None) is not None
+                    and not np.array_equal(node.weights, np.zeros(target_count))):
+                raise ValueError('GLB normal correction or original facial weight clock differs from its source')
+            checks['normal_correction_source_support'] = True
+            checks['normal_correction_shared_clock_exact'] = True
+            report['normal_correction'] = {'identity': correction_binding['identity'],
+                'facial_targets': facial_target_count, 'normal_only_targets': correction_count,
+                'owned_vertices': int(correction['owned'].sum()), 'source_normals_rewritten': False}
+        elif (mesh.extras or {}).get('imaginery_normal_correction') is not None:
+            raise ValueError('GLB declares a normal correction absent from the authoritative source')
         for primitive in mesh.primitives:
             extra = primitive.extras or {}; part_id = extra.get('source_part_id')
             if (extra.get('source_entity_id') != entity_id or part_id not in expected_parts
@@ -361,22 +435,36 @@ def compare_glb(source, samples, project_dir, glb_path):
             if len(primitive.targets or []) != target_count:
                 raise ValueError('GLB morph target count differs from authoritative source')
             p_deltas, n_deltas = [], []
-            for target in primitive.targets:
+            for target_index, target in enumerate(primitive.targets):
                 supplied = {key for key, value in (target.items() if isinstance(target, dict) else vars(target).items()) if value is not None}
-                if supplied != {'POSITION', 'NORMAL'}:
-                    raise ValueError('This profile requires morph POSITION/NORMAL only')
-                pd = _float_array(gltf, _attribute(target, 'POSITION'), 'VEC3')
                 nd = _float_array(gltf, _attribute(target, 'NORMAL'), 'VEC3')
+                if target_index < facial_target_count:
+                    if supplied != {'POSITION', 'NORMAL'}:
+                        raise ValueError('This profile requires original facial morph POSITION/NORMAL only')
+                    pd = _float_array(gltf, _attribute(target, 'POSITION'), 'VEC3')
+                    if np.any(pd[~active[start:end]] != 0) or np.any(nd[~active[start:end]] != 0):
+                        raise ValueError('GLB morph target changes a protected position or normal')
+                else:
+                    if supplied != {'NORMAL'}:
+                        raise ValueError('Bound normal correction targets must contain NORMAL only')
+                    pd = np.zeros_like(positions)
+                    wanted = (correction['deltas'][target_index - facial_target_count, start:end].astype(np.float64)
+                              @ CONVERSION.T).astype(np.float32)
+                    if np.any(nd[~correction['owned'][start:end]] != 0):
+                        raise ValueError('GLB normal correction target changes a protected normal')
+                    if not np.array_equal(nd, wanted):
+                        raise ValueError('GLB normal correction target differs from its pinned source bytes')
                 if pd.shape != positions.shape or nd.shape != normals.shape:
                     raise ValueError('GLB morph arrays differ from retained vertex count')
-                if np.any(pd[~active[start:end]] != 0) or np.any(nd[~active[start:end]] != 0):
-                    raise ValueError('GLB morph target changes a protected position or normal')
                 p_deltas.append(pd); n_deltas.append(nd)
             primitives[part_id] = {'positions': positions, 'normals': normals, 'uv': uv, 'faces': faces,
                 'joints': joints, 'weights': weights, 'position_deltas': np.asarray(p_deltas),
                 'normal_deltas': np.asarray(n_deltas)}
         checks['exact_part_ownership'] = set(primitives) == set(expected_parts)
         checks['protected_morph_deltas_exact'] = True
+        if correction is not None:
+            checks['normal_correction_target_bytes_exact'] = True
+            checks['protected_correction_deltas_exact'] = True
         if not checks['exact_part_ownership']:
             raise ValueError('GLB is missing an owned actor part')
         for sample in samples:

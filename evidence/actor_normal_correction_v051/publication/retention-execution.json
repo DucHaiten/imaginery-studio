@@ -1,0 +1,80 @@
+{
+  "steps": [
+    {
+      "id": "R1",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/stage_ocular_retention_v051.py",
+        "--base",
+        "/workspace/scratch/b20a889985af/normal-correction-support",
+        "--destination",
+        "/workspace/scratch/b20a889985af/normal-correction-retention-final",
+        "--source",
+        "attempt_a=/workspace/scratch/b20a889985af/normal_correction/attempt_a",
+        "--source",
+        "diagnosis=/workspace/scratch/b20a889985af/jaw_diagnosis",
+        "--scope",
+        "Normal correction attempt_a, earlier causal diagnosis, exact application support and original failed/retried checks; individual evidence scopes retained; no final product acceptance."
+      ],
+      "exit_code": 0,
+      "stdout": "/workspace/scratch/b20a889985af/progress8-publication-preparation/retention-R1.stdout.txt",
+      "stdout_sha256": "21f6dbb418900ebb299705296043f02285f88022ea5c5e28b5ff9c65fc976245",
+      "stderr": "/workspace/scratch/b20a889985af/progress8-publication-preparation/retention-R1.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "R2",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/retain_surface_domain_evidence.py",
+        "roundtrip",
+        "--root",
+        "/workspace/scratch/b20a889985af/normal-correction-retention-final",
+        "--destination",
+        "/workspace/scratch/b20a889985af/normal-correction-retention-restored",
+        "--proof",
+        "/workspace/scratch/b20a889985af/normal-correction-retention-roundtrip-full.json"
+      ],
+      "exit_code": 0,
+      "stdout": "/workspace/scratch/b20a889985af/progress8-publication-preparation/retention-R2.stdout.txt",
+      "stdout_sha256": "b51f1bd28d4d5604d3700eaf8902f8b386bf18a912204ce23d63f0c3df667a04",
+      "stderr": "/workspace/scratch/b20a889985af/progress8-publication-preparation/retention-R2.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "R3",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/transport_retained_evidence.py",
+        "pack",
+        "/workspace/scratch/b20a889985af/normal-correction-retention-final/retained-data-manifest.json",
+        "/workspace/scratch/b20a889985af/normal-correction-retained-transport",
+        "--payload-limit",
+        "9000000"
+      ],
+      "exit_code": 0,
+      "stdout": "/workspace/scratch/b20a889985af/progress8-publication-preparation/retention-R3.stdout.txt",
+      "stdout_sha256": "64e275ca07bcde702ae5ac3d98bd6c881f619bfbbccd2e87a3f6dcaddbd74a4c",
+      "stderr": "/workspace/scratch/b20a889985af/progress8-publication-preparation/retention-R3.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "R4",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/transport_retained_evidence.py",
+        "assemble",
+        "/workspace/scratch/b20a889985af/normal-correction-retained-transport/transport-manifest.json",
+        "/workspace/scratch/b20a889985af/normal-correction-transport-assembled",
+        "--proof",
+        "/workspace/scratch/b20a889985af/normal-correction-transport-proof.json"
+      ],
+      "exit_code": 0,
+      "stdout": "/workspace/scratch/b20a889985af/progress8-publication-preparation/retention-R4.stdout.txt",
+      "stdout_sha256": "a0b5af2e0360deba2bb23219ea42d53f4ba2de7a0307f7a9d7dbfd8d3b6e5773",
+      "stderr": "/workspace/scratch/b20a889985af/progress8-publication-preparation/retention-R4.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "passed": true
+}

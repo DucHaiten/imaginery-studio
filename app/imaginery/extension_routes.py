@@ -46,6 +46,7 @@ TOOLS={
  'gpu.preview':'Compile a current scene snapshot into the supported native raster profile and render a fenced preview on the selected Direct3D12 device',
  'gpu.queue':'Compact typed u32 work items with stable source identities and execute the declared integer continuation on a Direct3D12 queue',
  'actor.deformation':'Select the actor deformation backend and explicit normal policy while preserving its rest mesh, skeleton and ownership',
+ 'actor.bake_normal_correction':'Bake an owned normal-only correction from posed geometry while retaining actor positions, skin, facial controls and animated GLB correspondence',
  'depth.reconstruct':'Estimate depth and transfer its calibrated metric or explicitly assumed scale into an editable native surface in one source transaction',
  'media.speech_to_face':'Synthesize real audio, align its sample clock and author the corresponding target-bound facial performance',
  'face.compose_body':'Bind facial deltas to a compatible actor rest mesh and compose them before the actor-owned skin deformation',

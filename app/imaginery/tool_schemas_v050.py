@@ -133,6 +133,11 @@ def schemas():
     gpu_backend={'enum':['d3d12','d3d12_warp']}
     add('actor.deformation',{'actor_id':text,'backend':{'enum':['cpu','d3d12','d3d12_warp']},
         'normal_policy':{'enum':['skin','geometry']},'expected_revision':integer},['actor_id','backend'])
+    add('actor.bake_normal_correction',{'actor_id':text,
+        'part_ids':{'type':'array','items':text,'minItems':1,'uniqueItems':True},
+        'max_angle_error_degrees':{'type':'number','exclusiveMinimum':0,'maximum':15},
+        'max_samples':{'type':'integer','minimum':2,'maximum':512},
+        'expected_revision':integer},['actor_id','part_ids'])
     add('gpu.preview',{'width':integer,'height':integer,'backend':gpu_backend,'time':num,'ambient':num,
         'prepare_only':boolean,'fragment_capacity':integer,'max_layers_per_pixel':integer,
         'timeout_seconds':positive,'expected_revision':integer})

@@ -871,7 +871,13 @@ def dispatch_actor(service, name, args):
         if actor is None:
             raise ValueError('Actor has no generated/authored rig')
         rig = actor['rig']; rest = actor['rest_mesh']
-        if name == 'actor.deformation':
+        if name == 'actor.bake_normal_correction':
+            from .actor_normal_correction import bake
+            binding, report = bake(actor, source, service.store.project_dir, args)
+            actor['normal_correction'] = binding
+            result = {'actor_id': actor_id, 'status': 'baked',
+                      'normal_correction': copy.deepcopy(binding), 'measurement': report}
+        elif name == 'actor.deformation':
             from .gpu_actor_adapter import deformation_options
             actor['deformation'] = deformation_options({key: args[key] for key in ('backend', 'normal_policy') if key in args})
             # This transaction configures subsequent snapshot compilation; it

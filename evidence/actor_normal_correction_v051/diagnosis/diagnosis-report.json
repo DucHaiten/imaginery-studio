@@ -1,0 +1,292 @@
+{
+  "schema": "imaginery.jaw-neck-causal-diagnosis.v1",
+  "recorded_at_utc": "2026-11-23T07:30:43.608036+00:00",
+  "observer": "ChatGPT jaw_diagnosis child agent",
+  "work_ids": [
+    "JC01",
+    "JC02"
+  ],
+  "application_implementation_sha256": "0e7939b25432d6c9118a3d4f9a709bdd04d39ca2ca9816b4d0621d02ac85b204",
+  "original_project_modified": false,
+  "diagnosis_outputs_only": true,
+  "time_seconds": 0.5161795918367347,
+  "camera": {
+    "position": [
+      0.19,
+      -0.28,
+      0.055
+    ],
+    "target": [
+      0.00035,
+      0.018,
+      -0.005
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 30,
+    "near_clip": 0.02,
+    "far_clip": 1000,
+    "aperture_radius": 0,
+    "focus_distance": 10,
+    "exposure": 0,
+    "profile": "neutral",
+    "distortion": 0,
+    "chromatic_aberration": 0,
+    "grain": 0,
+    "shutter": 0
+  },
+  "inputs": [
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/authored-source.json",
+      "bytes": 11204709,
+      "sha256": "510335ebd771a39158e86c5ccaadc2d8d018802dc40ddf83b8b4604f5393c1b6"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/before-bind-source.json",
+      "bytes": 6954179,
+      "sha256": "eb33c3598c55369c94a907c72906e33bea5d323626fe3d38d63f0bea73206f23"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/oblique-closed.png",
+      "bytes": 455254,
+      "sha256": "65e91e505a461cdce64657f171b198df8b6d997b097b231b67b51458e98f2e20"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/oblique-open.png",
+      "bytes": 439652,
+      "sha256": "f23f9b51d0d7905b49513dd7e84ae1b06b83688412127dc681b3800635715973"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/oblique-closed-native.json",
+      "bytes": 89438,
+      "sha256": "007806bacdd5957b1c1e6926b6ebb772902e9e9b980b1c11172e47e092f9549f"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/observations/oblique-closed/renders/render_5dde2c68c80e/snapshot.json",
+      "bytes": 13682844,
+      "sha256": "6fcd15b1096258d0745e82fcaecd44bba47921fbe0403c5c23e3ef08052bc3d8"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/observations/oblique-closed/renders/render_5dde2c68c80e/compiled-input/files/7bb359aeaa988dd470da/part-65901005cb96e1d40d2e.ply",
+      "bytes": 809957,
+      "sha256": "ff2ecd58ea9dc4cf733ad06c32df19583c7d7f9fe21cddfe08172501c2955949"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/app/imaginery/actors.py",
+      "bytes": 69216,
+      "sha256": "557e7fa3cadb34c47b58fbaf7adaab93ff9c76baf9b3837652e85888f324db0f"
+    },
+    {
+      "path": "/workspace/scratch/abbc1039cb88/imaginery-studio/app/imaginery/face_body_composition.py",
+      "bytes": 35244,
+      "sha256": "90ad5c062c49466f2bf75624304332d2cfb839255b51c16b7283ed3e4ae80b63"
+    }
+  ],
+  "method": "Read-only inspection of retained original source/native snapshot; actual native Mitsuba central camera rays and direct image inspection. Separate native renders isolate removal of normal map versus replacement of anatomy shading normals by area-weighted normals of unchanged posed geometry. A fresh freeze_source copy of the original oral predecessor is compiled/rendered through normal Studio snapshot and renderer paths at the same camera and posed/neutral times.",
+  "confirmed_cause": "The skinned shading normals face away from the camera across a strip of front-facing anatomy triangles under the posed jaw. This strip gives the native one-sided BSDF an incident shading-frame Z below zero. The original rest normals match their rest surface; the spatially varying skin-weight deformation changes the surface directions more than the linearly blended joint rotations applied to normals.",
+  "historical_scope": "The artifact is reproduced on the retained oral predecessor at the same body pose. Ocular before/after positions and normals are exactly equal for all 19 source vertices implicated by the seven sampled negative shading directions. It is absent in the two directly inspected neutral images.",
+  "proven_exclusions": [
+    "No geometric hole at sampled black pixels: all rays hit front-facing anatomy triangles.",
+    "Not introduced by ocular binding at the implicated source rows.",
+    "Removing the normal texture does not remove the line.",
+    "Not driven by a nonzero jaw speech angle at the implicated time: jaw angle is zero.",
+    "Not a stale source normal field at implicated rows: rest area-normal comparison is within Float32 precision."
+  ],
+  "normal_measurement_summary": {
+    "time": 0.5161795918367347,
+    "jaw_angle": 0.0,
+    "dark_sample_count": 7,
+    "implicated_vertices": 19,
+    "ocular_effect_max_position_m": 0.0,
+    "ocular_effect_max_normal_component": 0.0,
+    "rest_normal_vs_area_max_angle_deg": 0.015545882244561497,
+    "posed_skin_normal_vs_area_max_angle_deg": 22.436006846199366,
+    "preoral_skin_to_oral_max_position_m": 0.013568643353705202
+  },
+  "raster_measurements": {
+    "roi": {
+      "x_min": 260,
+      "x_max_exclusive": 420,
+      "y_min": 325,
+      "y_max_exclusive": 460,
+      "basis": "box surrounding the observed jaw/neck finding in the retained image; diagnosis only, no final quality threshold"
+    },
+    "cases": [
+      {
+        "case": "original",
+        "anatomy_pixels": 171786,
+        "front_geometry_back_shading_pixels": 765,
+        "jaw_roi_pixels": 21600,
+        "jaw_roi_front_geometry_back_shading_pixels": 439,
+        "jaw_roi_black_pixels_rgb_max_lte3": 283
+      },
+      {
+        "case": "posed_area_normals",
+        "anatomy_pixels": 171786,
+        "front_geometry_back_shading_pixels": 275,
+        "jaw_roi_pixels": 21600,
+        "jaw_roi_front_geometry_back_shading_pixels": 21,
+        "jaw_roi_black_pixels_rgb_max_lte3": 0
+      }
+    ]
+  },
+  "controlled_intervention_preservation": {
+    "vertices": true,
+    "faces": true,
+    "uv": true,
+    "normals_equal": false
+  },
+  "images": [
+    {
+      "label": "ocular_closed_original",
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/oblique-closed.png",
+      "bytes": 455254,
+      "sha256": "65e91e505a461cdce64657f171b198df8b6d997b097b231b67b51458e98f2e20",
+      "observed_directly": true,
+      "observation": "A narrow nearly black curved line runs from beneath the ear down the jaw/neck boundary on image right."
+    },
+    {
+      "label": "ocular_neutral_original",
+      "path": "/workspace/scratch/abbc1039cb88/ocular_run/attempt_e/oblique-open.png",
+      "bytes": 439652,
+      "sha256": "f23f9b51d0d7905b49513dd7e84ae1b06b83688412127dc681b3800635715973",
+      "observed_directly": true,
+      "observation": "The same oblique camera in neutral pose has no matching black boundary."
+    },
+    {
+      "label": "normal_map_removed",
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/no_normal_map/frame.png",
+      "bytes": 455335,
+      "sha256": "f0cd01bedde9d64a7f2ce09ff2f068a133bf6a8b6f2bfb8cce85c995b1d5102a",
+      "observed_directly": true,
+      "observation": "The black jaw/neck boundary remains after removing the texture normal map."
+    },
+    {
+      "label": "posed_area_normals",
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/posed_area_normals/frame.png",
+      "bytes": 454036,
+      "sha256": "fa5e9210805a28e447f9a876ef84d3c299574ec666e19d90bce33d7e361b360b",
+      "observed_directly": true,
+      "observation": "The conspicuous black boundary disappears. The jaw and neck remain shaded surfaces; the grid and paint remain visible."
+    },
+    {
+      "label": "oral_predecessor_closed",
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/oral-predecessor-closed/frame.png",
+      "bytes": 455066,
+      "sha256": "817866de961b96db993c80e7903c45950d1f8dddeaec1fb77ed0b8131f85f221",
+      "observed_directly": true,
+      "observation": "The same black boundary is visible in the exact retained oral predecessor at the implicated body time."
+    },
+    {
+      "label": "oral_predecessor_neutral",
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/oral-predecessor-neutral/frame.png",
+      "bytes": 439357,
+      "sha256": "bb3faf135b4fcf5f8f882b07a9c76ba78bb9f7f098002c3a94ca1f82844c94df",
+      "observed_directly": true,
+      "observation": "The retained oral predecessor in neutral pose has no corresponding black boundary."
+    }
+  ],
+  "details": [
+    {
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/native-picks.json",
+      "bytes": 15001,
+      "sha256": "e5be6921bc291cdeb7dd9c7b42e5255a0353ab3d10869a84e7a9de4fc8f761a1"
+    },
+    {
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/geometry-trace.json",
+      "bytes": 14618,
+      "sha256": "acbe596b8e34ae2090afa18f57ae67979229d0dcb8228f2b0895033bc6da598c"
+    },
+    {
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/raster-measurements.json",
+      "bytes": 772,
+      "sha256": "0d6bc645f965f3d7524d04d72f59c1739239ccdf762c5074574b4d9a360ba15c"
+    },
+    {
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/trace-arrays.npz",
+      "bytes": 1356377,
+      "sha256": "1a9444d98396658eb9be7a45e8a89920beb11c5c780c0aa3a9e588923816ed2d"
+    },
+    {
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/original-rays.npz",
+      "bytes": 1383605,
+      "sha256": "f3f05804f3e2f2dbf0d7830532787ff4ec81e6c87212a9deebb2d47465e3578f"
+    },
+    {
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/posed_area_normals-rays.npz",
+      "bytes": 1380967,
+      "sha256": "49e5c5268323716f9d5bbb063b2d3a4e21fce344f736d1348d1fe53732102f7c"
+    }
+  ],
+  "source_scripts": [
+    {
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/native_picks.py",
+      "bytes": 1819,
+      "sha256": "161dbd71b2fd60769d866dcf83921da7913cf48976f3b19d69991f544bce1622"
+    },
+    {
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/geometry_trace.py",
+      "bytes": 4135,
+      "sha256": "4a990f676d69629e89aa844f00c9c4b25ce23b03dd94c6e2776b03db7c7e41d7"
+    },
+    {
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/intervene.py",
+      "bytes": 1517,
+      "sha256": "143e98caa072d72004ee69ad71c6927976b8ddc30562e65aacafce861de84652"
+    },
+    {
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/predecessor.py",
+      "bytes": 1117,
+      "sha256": "603e5c373258cd06958bf8dc9fee8f0ddeff6e578d1b83805d6e618f54c155b5"
+    },
+    {
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/raster_measure.py",
+      "bytes": 2233,
+      "sha256": "986b967414eb4e2d64e329eb9f19f1fbac921f504a4a301604ca22cbe0c4c2b4"
+    },
+    {
+      "path": "/workspace/scratch/b20a889985af/jaw_diagnosis/summarize.py",
+      "bytes": 7605,
+      "sha256": "04f261021b90a88ff6253ac46d8db0e39942a8995d49c429683e8bc19487f923"
+    }
+  ],
+  "reproduction": {
+    "working_directory": "/workspace/scratch/abbc1039cb88/imaginery-studio",
+    "environment": {
+      "PYTHONPATH": "app:/workspace/scratch/637f13332ed1/recovery/runtime/python"
+    },
+    "order": [
+      "native_picks.py",
+      "geometry_trace.py",
+      "intervene.py",
+      "predecessor.py",
+      "raster_measure.py",
+      "summarize.py"
+    ],
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "fresh_destination_required_for_predecessor": true
+  },
+  "implementation_frontier": {
+    "existing_native_geometry_policy": "actors.deform_mesh already supports normal_policy=geometry and recomputes area-weighted normals after pose.",
+    "current_constraints": "face_body_composition target_linear currently requires native CPU skin normal policy, and animated GLB normals use the same morph-then-skin representation. This is why existing native/GLB numerical equality can pass while the posed shading differs from posed surface directions.",
+    "reusable_correction_scope": "Use an explicitly declared corrected posed-normal representation and carry the same representation through native and actual export consumers. Preserve source positions/UV, old authored source and historical target_linear evidence. An isolated material change or changing only the native PLY is not a production correction.",
+    "consumer_checks_needed": [
+      "Current and neighbouring implicated poses through native renderer, including reopened project.",
+      "Decoded/exported corrected normals under the declared new representation, with eye/oral geometry and time ownership preserved.",
+      "Original shading/source scopes retained as historical evidence."
+    ]
+  },
+  "limits": [
+    "Controlled normals replacement was anatomy-wide diagnosis only, not an authored source change or accepted producer correction.",
+    "The box in raster measurements was defined around this observed finding for diagnosis, not a general final quality gate.",
+    "Even the corrected posed-area specimen has 21 camera-ray shading/geometry horizon mismatches in that box and 275 on the full anatomy; none produces a black pixel at the <=3 RGB8 criterion in the box. This does not establish all-angle shading correctness.",
+    "No final photoreal, anime, natural acting, platform performance or product acceptance."
+  ],
+  "jc01_reproduced": true,
+  "jc02_confirmed_cause": true,
+  "jc03_production_fix_complete": false,
+  "product_accepted": false
+}
