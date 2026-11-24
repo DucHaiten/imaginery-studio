@@ -1,0 +1,91 @@
+{
+  "schema": "imaginery.actual-host-visual-review.v1",
+  "reviewer": "root",
+  "reviewer_kind": "AI host, direct image inspection",
+  "reviewed_at_utc": "2026-11-24T06:55:24.752499+00:00",
+  "implementation_hash": "e95f915898121ca13fb0592f0d64fe1de97f297a8e727c52365ae4eb29f437c5",
+  "qualification_summary": {
+    "path": "evidence/ink-surface-v051/attempt_b/qualification-summary.json",
+    "sha256": "b0aab0b7fd1df8bd0b827562c709bda758f6293809c470d0093c10b9da952424",
+    "bytes": 25950
+  },
+  "method": "Opened eleven original PNG files with view_image; no generated or altered images. The identical atlas and portable PNGs were also compared by exact bytes.",
+  "images": [
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/native-unpainted.png",
+      "sha256": "87796e80c88cc44fac78874c0a358044afe198a69f42e94c98ff4086e0d08d66",
+      "bytes": 118990,
+      "observation": "The pale dial panel has a dark central needle and curved tick marks, two square upper buttons, a cyan case, dark handle and feet. There is no horizontal red stroke or right-side service tab."
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/native-painted.png",
+      "sha256": "4695b9f7ed70aa8bde73618541b652cfcb764b99f1e57056c4ed68f2a048a499",
+      "bytes": 121476,
+      "observation": "A red horizontal stroke crosses the lower dial panel. The case, frame, buttons, feet and handle remain in their previous visible locations; the side tab is not present yet."
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/native-final.png",
+      "sha256": "914f7a6dcea99873c53b38519bdef4f62dba37945c40bc6cac69c3716b2f83cb",
+      "bytes": 122990,
+      "observation": "The right-side pale service tab is visible. The red stroke and lower panel lines bend at the locally raised surface; the handle, case, buttons and feet remain identifiable. The local geometric disturbance is deliberately sharp in this mechanical witness, not a polished asset."
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/ink-unpainted.png",
+      "sha256": "0843e214460cbdb5eefbec5095603e1d16702ce9e014b493f72712c95aa757f6",
+      "bytes": 17040,
+      "observation": "The same case, handle, two feet, dial and two buttons are recognizable on a black preview background. Fine ticks are less distinct and surface sampling leaves small gaps."
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/ink-painted.png",
+      "sha256": "33f6f73a409f71e7d7a58be56df9a4c8886c563f345c5d8d2df07fe1eef1dc3b",
+      "bytes": 19554,
+      "observation": "The lower horizontal red stroke appears in the corresponding panel region; case, handle, feet and dial composition remain unchanged in this fixed camera."
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/ink-added-part.png",
+      "sha256": "066607c8fc76db751cabef35e79b50d31038eb6d1740fa2cf4542efc9b48d3b7",
+      "bytes": 19362,
+      "observation": "A pale tab now projects from the right side of the cyan case. The red stroke and original visible parts remain."
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/ink-final.png",
+      "sha256": "c9ed8367b6afac33229d9a0459be53d4c6fcff3725e70440e3ca550fa3d43e02",
+      "bytes": 21342,
+      "observation": "The side tab persists and the red line has a localized irregular section corresponding to the edited lower panel. Small holes remain at frame and panel boundaries. This is an approximate splat preview."
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/ink-coarse.png",
+      "sha256": "647a2e04b69d584a1feef854b77cec078cbf32dfb9f648ebbbc2a9a794b30547",
+      "bytes": 24438,
+      "observation": "At 3,803 splats, repeated triangular gaps expose the cyan case and black background through the front. The red stroke and outer structure remain identifiable, but this density does not provide continuous surface coverage."
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/ink-fine.png",
+      "sha256": "32b6fe5d887a009149d070ea08b2a57ea25754acf8411f577ec2b95eeb4609cf",
+      "bytes": 19606,
+      "observation": "At 32,534 splats, front coverage is markedly greater than the coarse observation; the dial and red stroke are readable. Narrow gaps remain at some edges and near the upper strip."
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/ink-camera.png",
+      "sha256": "07c92499e400d20c932c1e6bfe5483a8bd0cac70a656d0470280ce0c8af5998a",
+      "bytes": 22421,
+      "observation": "The changed view reveals the left side and top, reprojects the handle and dial and retains the red stroke. Diagonal sampling gaps are more visible over the pale front at this angle."
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/ink-lighting.png",
+      "sha256": "120ab2a6c49adc90c4d2d246a82bc1fa7c315c748bef38481092662c2218b947",
+      "bytes": 16416,
+      "observation": "The declared alternate light darkens the case and pale panel while the outline, side tab and stroke locations remain fixed. This demonstrates the implemented preview light response only."
+    }
+  ],
+  "independent_file_checks": {
+    "atlas_added_part_pixels_exact": true,
+    "portable_final_pixels_exact": true
+  },
+  "conclusion": "Observed the shared edited rigid-mesh source, paint, added-part and local-geometry effects in the native and Ink consumers. Coarse and alternate-camera views expose current splat sampling gaps. Both consumers remain distinct in shading, camera fitting and material response.",
+  "mechanism_observed": true,
+  "continuous_ink_coverage_accepted": false,
+  "native_pbr_equivalence_accepted": false,
+  "full_P2_complete": false,
+  "product_accepted": false
+}

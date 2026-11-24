@@ -6,6 +6,17 @@ def schemas():
     objects={'type':'array','items':obj};strings={'type':'array','items':text};num={'type':'number'};integer={'type':'integer','minimum':0};positive={'type':'number','exclusiveMinimum':0};boolean={'type':'boolean'}
     vec={'type':'array','items':num,'minItems':3,'maxItems':3};points={'type':'array','items':vec};result={}
     def add(name,properties=None,required=()):result[name]=(properties or {},list(required))
+    add('ink.observe',{'entity_id':text,'part_id':text,'expected_revision':integer,'expected_basis':text,
+        'settings':{'type':'object','properties':{
+            'width':{'type':'integer','minimum':64,'maximum':1024},
+            'height':{'type':'integer','minimum':64,'maximum':1024},
+            'spacing_m':{'type':'number','minimum':.0001,'maximum':1},
+            'max_splats':{'type':'integer','minimum':1,'maximum':100000},
+            'seed':{'type':'integer','minimum':0,'maximum':2147483647},
+            'yaw_degrees':{'type':'number','minimum':-360,'maximum':360},
+            'pitch_degrees':{'type':'number','minimum':-85,'maximum':85},
+            'light_direction':vec,'ambient':{'type':'number','minimum':0,'maximum':1}},
+            'additionalProperties':False}},['entity_id'])
     authoring_basis={'session_id':text,'base_revision':integer,'expected_checkpoint':text,'action_id':text}
     authoring_required=list(authoring_basis)
     relation_selector={'type':'object','properties':{'entity_id':text,'part_id':text},

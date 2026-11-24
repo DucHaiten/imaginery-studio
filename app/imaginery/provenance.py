@@ -80,6 +80,7 @@ def _native_implementation_files(module):
 def implementation_hash():
     module = Path(__file__).resolve().parent
     files = [(p.name, p) for p in sorted(module.glob('*.py'))]
+    files.extend((p.name, p) for p in sorted(module.glob('*.cjs')))
     worker = module.parents[1] / 'vendor/ink/worker.cjs'
     if worker.is_file():
         files.append(('worker.cjs', worker))

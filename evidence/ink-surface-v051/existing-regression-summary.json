@@ -1,0 +1,17 @@
+{
+  "schema": "imaginery.test-run.v1",
+  "implementation_hash": "e95f915898121ca13fb0592f0d64fe1de97f297a8e727c52365ae4eb29f437c5",
+  "command": "PYTHONPATH=app:tools:tests /workspace/scratch/5eb037af064d/p1-runtime/bin/python -m pytest -q tests/test_surface_domain_integration_v051.py tests/test_surface_paint_integration_v051.py tests/test_authoring_task_v051.py tests/test_provenance_upgrade.py",
+  "passed": 37,
+  "failed": 0,
+  "duration_seconds": 10.61,
+  "exit_code": 0,
+  "scope": "Existing domain, paint, authoring task and retained provenance behavior on final application source",
+  "prior_attempt": {
+    "passed": 30,
+    "failed": 1,
+    "cause": "Concurrent initial observer source write changed the global implementation basis during a checkpoint test; expected stale-source rejection.",
+    "failed_test": "test_backend_completion_does_not_replace_original_final_predicate",
+    "retained_status": "superseded by source-stable runs; not counted as a passing attempt"
+  }
+}

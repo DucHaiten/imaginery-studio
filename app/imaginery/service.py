@@ -99,7 +99,7 @@ class StudioService:
         if not _external and name in {'export.glb','project.bundle'}:
             self.store.refresh()
             self.workflow.ensure_observations(self.manager)
-        heavy=name in ['recipe.run','model.import','export.glb','project.bundle','physics.sweep','frame.pick'] or (name=='frame.observe' and (args or {}).get('pick'))
+        heavy=name in ['recipe.run','model.import','export.glb','project.bundle','physics.sweep','frame.pick','ink.observe'] or (name=='frame.observe' and (args or {}).get('pick'))
         if not _external and heavy:
             with self.manager.external_job():return self.call(name,args,_external=True)
         expected=args.pop('expected_revision',None);expected_basis=args.pop('expected_basis',None)
@@ -381,7 +381,7 @@ def tool_definitions():
         if name in {'recipe.run','export.glb','project.bundle','export.video','render.start'}:
             props['expected_revision']={'type':'integer','minimum':0}
             props['expected_basis']={'type':'string','description':'Source/assets/implementation fingerprint captured when the command was queued'}
-        definitions.append({'name':name.replace('.','_'),'description':description,'inputSchema':{'type':'object','properties':props,'required':required,'additionalProperties':True},'annotations':{'readOnlyHint':name in ['scene.read','scene.validate','studio.capabilities','render.devices','render.status','render.list','frame.observe','frame.pick','workflow.status','ncl.replay','authoring.read','authoring.read_image','authoring.inspect'],'destructiveHint':name in ['entity.remove','source.replace'],'idempotentHint':False,'openWorldHint':name=='recipe.run'}})
+        definitions.append({'name':name.replace('.','_'),'description':description,'inputSchema':{'type':'object','properties':props,'required':required,'additionalProperties':True},'annotations':{'readOnlyHint':name in ['scene.read','scene.validate','studio.capabilities','render.devices','render.status','render.list','frame.observe','frame.pick','workflow.status','ncl.replay','authoring.read','authoring.read_image','authoring.inspect','ink.observe'],'destructiveHint':name in ['entity.remove','source.replace'],'idempotentHint':False,'openWorldHint':name=='recipe.run'}})
     return definitions
 
 def serve_mcp(service,instream=None,outstream=None):

@@ -1,0 +1,86 @@
+{
+  "schema": "imaginery.ink-surface-qualification.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "task_id": "INK-SOURCE-01",
+  "implementation_hash": "e95f915898121ca13fb0592f0d64fe1de97f297a8e727c52365ae4eb29f437c5",
+  "harness": {
+    "path": "/workspace/scratch/d700dbeb6130/imaginery-studio/tools/qualify_ink_surface_v051.py",
+    "sha256": "0f7587f02bb546502ce9535f17ec4d317c4f291e5a037e8a27097de3ce26d5b4",
+    "bytes": 31399
+  },
+  "process_instance": "d191ecb45bf8483496e51d4c2dae9998",
+  "ink_settings": {
+    "width": 512,
+    "height": 384,
+    "spacing_m": 0.008,
+    "max_splats": 50000,
+    "seed": 173,
+    "yaw_degrees": 24,
+    "pitch_degrees": 12,
+    "light_direction": [
+      -0.4,
+      0.8,
+      0.7
+    ],
+    "ambient": 0.35
+  },
+  "native_settings": {
+    "width": 640,
+    "height": 480,
+    "spp": 48,
+    "batch_spp": 16,
+    "seed": 173,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "max_depth": 5,
+    "denoise": true,
+    "aov": false,
+    "threads": 2,
+    "memory_budget_bytes": 2000000000
+  },
+  "native_camera": {
+    "position": [
+      0.68,
+      -1.05,
+      0.69
+    ],
+    "target": [
+      0,
+      0,
+      0.245
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 37
+  },
+  "stroke": {
+    "stroke_id": "red-inspection-stripe",
+    "uv_path_m": [
+      [
+        0.026,
+        0.052
+      ],
+      [
+        0.34,
+        0.052
+      ]
+    ],
+    "radius_m": 0.013,
+    "opacity": 1,
+    "falloff": "smoothstep",
+    "base_color": [
+      0.75,
+      0.018,
+      0.012
+    ],
+    "roughness": 0.82
+  },
+  "native_requested": true,
+  "scope": "One rigid authored multi-part object and its shared surface source.",
+  "visual_review_supplied": false,
+  "full_P2_complete": false,
+  "product_accepted": false
+}

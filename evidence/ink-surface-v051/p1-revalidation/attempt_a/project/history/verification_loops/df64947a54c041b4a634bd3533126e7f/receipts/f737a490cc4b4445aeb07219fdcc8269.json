@@ -1,0 +1,667 @@
+{
+  "schema": "imaginery.verification-loop/1",
+  "id": "f737a490cc4b4445aeb07219fdcc8269",
+  "loop_id": "df64947a54c041b4a634bd3533126e7f",
+  "contract_hash": "d43c4b55dac7c430ec84907f5a8888306f62984f9bee85956001f1eb1765977e",
+  "gate_id": "visual_review",
+  "phase": "check",
+  "round": 2,
+  "check_id": "visual.actual",
+  "operation": "production.inspect_review",
+  "args": {},
+  "result": {
+    "status": "measured",
+    "blocker_count": 0,
+    "blockers": [],
+    "request_id": "5aecafdedeca4a2fb6a1641af574858bd1f7b9b68ab5f47db3a4dd714231fb20",
+    "request_path": "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/history/production_reviews/5aecafdedeca4a2fb6a1641af574858bd1f7b9b68ab5f47db3a4dd714231fb20.request.json",
+    "manifest_path": "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/history/production_reviews/index.json",
+    "reviewer_count": 2,
+    "reviewers": [
+      "independent-ai-host-inspect-ink-frontier-p1-current-2026-11-24",
+      "p1-current-implementation-qualification-host"
+    ],
+    "records": [
+      {
+        "schema": "imaginery.production-visual-review/1",
+        "id": "1d6d150ed35549bf8d69a9347b396cf0",
+        "request_id": "5aecafdedeca4a2fb6a1641af574858bd1f7b9b68ab5f47db3a4dd714231fb20",
+        "reviewer": "p1-current-implementation-qualification-host",
+        "created_ns": 1795503331281939712,
+        "observations": [
+          {
+            "view_id": "doorway",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "The open door edge and jamb frame an unobstructed strip of room floor, rear wall, window/curtain assembly and part of the table and chair. The large right jamb intentionally hides the other furniture.",
+            "image_sha256": "d484cf1f40d703706efd4d0d5137dc2f086da5abac1dfa7af2c52fc48cb3c05a"
+          },
+          {
+            "view_id": "doorway",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "With no external reference image, this entrance view is consistent with the declared room and open-door action. It does not purport to show the occluded lamp or every furniture part; those are visible from the other cameras.",
+            "image_sha256": "d484cf1f40d703706efd4d0d5137dc2f086da5abac1dfa7af2c52fc48cb3c05a"
+          },
+          {
+            "view_id": "doorway",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "The wall-floor boundary is continuous, the exposed table legs meet the floor, and the door/jamb boundaries read as separate surfaces. The blue background is outside the open room rather than a new interior hole.",
+            "image_sha256": "d484cf1f40d703706efd4d0d5137dc2f086da5abac1dfa7af2c52fc48cb3c05a"
+          },
+          {
+            "view_id": "doorway",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "The visible floor, white wall, wooden furniture and cyan fabric keep their material regions. The blue-gray exterior wall occupies the right foreground as one surface, and the floor shadows follow the furniture.",
+            "image_sha256": "d484cf1f40d703706efd4d0d5137dc2f086da5abac1dfa7af2c52fc48cb3c05a"
+          },
+          {
+            "view_id": "interior",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "The table top, front apron, drawer and metal pull, chair back/seat, complete lamp, curtain and its rod and sill are visible. Several feet are cropped by the foreground camera, while the visible supports join the furniture.",
+            "image_sha256": "f5aa86fd614fa617e1496c452b73d84958fcc9af894521443a0b994cf1c54198"
+          },
+          {
+            "view_id": "interior",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "No external reference image is supplied. The visible result follows the declared simple furnished-room intent; the unseen entrance and rear faces are checked by the reverse, doorway and top views.",
+            "image_sha256": "f5aa86fd614fa617e1496c452b73d84958fcc9af894521443a0b994cf1c54198"
+          },
+          {
+            "view_id": "interior",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "The visible table apron meets its legs, the chair back meets the seat, and the lamp stem connects to both shade and base. The curtain has a continuous folded lower edge. No detached detail or unexplained opening appears in the visible surfaces.",
+            "image_sha256": "f5aa86fd614fa617e1496c452b73d84958fcc9af894521443a0b994cf1c54198"
+          },
+          {
+            "view_id": "interior",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "The wood and tan floor retain continuous color, the lamp base/stem/pull are gray metal, and the curtain remains cyan. Dark shapes on the curtain and floor align with cast shadows. I see no atlas fringe or abrupt texture seam.",
+            "image_sha256": "f5aa86fd614fa617e1496c452b73d84958fcc9af894521443a0b994cf1c54198"
+          },
+          {
+            "view_id": "low_table",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "The low camera shows the table apron, drawer and pull, near and far legs, chair back/seat with its legs, lamp stem and open underside of the shade, and curtain/sill behind them.",
+            "image_sha256": "171ae799bc1aec522c3ed55206fb037584744b05c5639f0ee6996091e1546814"
+          },
+          {
+            "view_id": "low_table",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "The low perspective supplies the support and underside views required by the simple room brief. The furniture proportions and arrangement agree with the other cameras; no unseen surface is inferred as an observed feature here.",
+            "image_sha256": "171ae799bc1aec522c3ed55206fb037584744b05c5639f0ee6996091e1546814"
+          },
+          {
+            "view_id": "low_table",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "The chair legs join the seat and reach the floor, while the table apron joins the supports. The lamp stem meets the shade assembly and its rim has a deliberate opening. No furniture part appears detached or unexpectedly intersected in this camera.",
+            "image_sha256": "171ae799bc1aec522c3ed55206fb037584744b05c5639f0ee6996091e1546814"
+          },
+          {
+            "view_id": "low_table",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "Wood color remains continuous across the support joints. The darker under-table region and shade interior are illumination/occlusion, while the metal pull remains separate. I see no misplaced texture strip or atlas border.",
+            "image_sha256": "171ae799bc1aec522c3ed55206fb037584744b05c5639f0ee6996091e1546814"
+          },
+          {
+            "view_id": "reverse",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "This reverse view contains the tabletop and its supports, chair and lamp, plus the open door leaf with a handle and surrounding wall opening. The curtain is behind this camera and is supplied by the other views.",
+            "image_sha256": "30fee0a428b017b98b7b6d7fa1cbaa29f5c3aef75be893af02aed2cfba357e95"
+          },
+          {
+            "view_id": "reverse",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "The view matches the declared room furniture and opened entrance, with no photograph to match. It exposes the far sides of the table and chair that the interior view conceals.",
+            "image_sha256": "30fee0a428b017b98b7b6d7fa1cbaa29f5c3aef75be893af02aed2cfba357e95"
+          },
+          {
+            "view_id": "reverse",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "The far supports remain attached to the tabletop, the lamp base rests on the top and the chair sits on the floor. The doorway is an intentional wall opening, and the rotated door leaf remains connected along its hinge side.",
+            "image_sha256": "30fee0a428b017b98b7b6d7fa1cbaa29f5c3aef75be893af02aed2cfba357e95"
+          },
+          {
+            "view_id": "reverse",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "The reverse wood surfaces are more shaded but do not change to a conflicting material. Floor and wall boundaries stay distinct, and the dark region beneath the table follows its cast shadow rather than an unexplained material band.",
+            "image_sha256": "30fee0a428b017b98b7b6d7fa1cbaa29f5c3aef75be893af02aed2cfba357e95"
+          },
+          {
+            "view_id": "table_detail",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "The closer view resolves the front drawer and pull, thick tabletop, table supports, chair seat/back and legs, lamp base/stem/shade and the exposed window sill beside the curtain.",
+            "image_sha256": "3e92e7d27dc9e6847444e63e65e61cb369e9f13aba001912b9b3bf712295f0e2"
+          },
+          {
+            "view_id": "table_detail",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "This is a procedural room brief with no supplied photograph. The close view preserves the same furniture and curtain arrangement as the interior camera; obscured rear joins are covered by the reverse and low views.",
+            "image_sha256": "3e92e7d27dc9e6847444e63e65e61cb369e9f13aba001912b9b3bf712295f0e2"
+          },
+          {
+            "view_id": "table_detail",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "The furniture pieces meet at coherent joins and their visible feet meet the floor. The tabletop remains a single slab, with the declared local edit preserved by the independent array checks; I see no detached corner or unintended cut-through.",
+            "image_sha256": "3e92e7d27dc9e6847444e63e65e61cb369e9f13aba001912b9b3bf712295f0e2"
+          },
+          {
+            "view_id": "table_detail",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "The same wood appearance continues across the slab, apron, drawer and chair. Metal accents remain confined to the lamp and pull. The pale lampshade and cyan curtain show smooth illumination without visible pale atlas edges.",
+            "image_sha256": "3e92e7d27dc9e6847444e63e65e61cb369e9f13aba001912b9b3bf712295f0e2"
+          },
+          {
+            "view_id": "top",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "The overhead view shows the complete floor footprint, surrounding walls, open entrance and rotated door, table with lamp, chair, and the window/curtain assembly along the opposite wall.",
+            "image_sha256": "8e5d4eeb00d1d734c39cab53165b39e3405b9b7e8855917db9be4d6b177689b9"
+          },
+          {
+            "view_id": "top",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "No reference photograph is provided. The overhead layout agrees with the declared single-room intent and makes the open approach to the furniture visible; the absent ceiling is the deliberate inspection view of this open room.",
+            "image_sha256": "8e5d4eeb00d1d734c39cab53165b39e3405b9b7e8855917db9be4d6b177689b9"
+          },
+          {
+            "view_id": "top",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "Table, chair and door occupy separate floor areas, with a continuous path from the opening. The curtain and sill remain aligned at the window. The lamp appears as a concentric open shade assembly on the tabletop, not a detached fragment.",
+            "image_sha256": "8e5d4eeb00d1d734c39cab53165b39e3405b9b7e8855917db9be4d6b177689b9"
+          },
+          {
+            "view_id": "top",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "The floor has one continuous tan field interrupted by shadows, walls remain pale, and furniture keeps its wooden material. The dark ring is localized to the lamp opening and the larger dark areas follow cast shadows; no broad unexplained texture band appears.",
+            "image_sha256": "8e5d4eeb00d1d734c39cab53165b39e3405b9b7e8855917db9be4d6b177689b9"
+          },
+          {
+            "view_id": "window",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "The window view resolves the curtain rod and end supports, continuous folded fabric, exposed frame/sill, and the lamp standing on the visible tabletop. The chair and feet are outside this camera crop.",
+            "image_sha256": "6cb93f6c095d12f23143bd33f7b8fa8d92e6c7721eec09991c8f02df7cdeabd0"
+          },
+          {
+            "view_id": "window",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "This camera provides the window-and-curtain part of the procedural brief without claiming a photo match. Its lamp and table positions are consistent with the interior and top views.",
+            "image_sha256": "6cb93f6c095d12f23143bd33f7b8fa8d92e6c7721eec09991c8f02df7cdeabd0"
+          },
+          {
+            "view_id": "window",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "The rod spans the curtain top, and the fabric ends in a continuous wavy hem above the visible wall region. The lamp base contacts the tabletop. The blue strip beside the curtain belongs to the window opening.",
+            "image_sha256": "6cb93f6c095d12f23143bd33f7b8fa8d92e6c7721eec09991c8f02df7cdeabd0"
+          },
+          {
+            "view_id": "window",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "The cyan curtain remains one continuous material across its folds and shadow. The pale shade, gray stem/base and wooden sill stay in their expected regions with no visible texture seam or pale atlas fringe.",
+            "image_sha256": "6cb93f6c095d12f23143bd33f7b8fa8d92e6c7721eec09991c8f02df7cdeabd0"
+          }
+        ],
+        "assurance": "subjective_host_visual_observations",
+        "record_sha256": "837e06411a42cc6dffcbe6e87b11d32fa5a7cee4166532ed503e1936094b8a0c",
+        "path": "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/history/production_reviews/1d6d150ed35549bf8d69a9347b396cf0.review.json"
+      },
+      {
+        "schema": "imaginery.production-visual-review/1",
+        "id": "4e7a8f341377440697a754839b786bd1",
+        "request_id": "5aecafdedeca4a2fb6a1641af574858bd1f7b9b68ab5f47db3a4dd714231fb20",
+        "reviewer": "independent-ai-host-inspect-ink-frontier-p1-current-2026-11-24",
+        "created_ns": 1795503430521817852,
+        "observations": [
+          {
+            "view_id": "doorway",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "Through the doorway, the floor, adjoining walls, window sill, hanging curtain and its rod are visible. The table and part of the chair are framed by the right-hand jamb; the foreground wall coherently occludes the rest of the furniture.",
+            "image_sha256": "d484cf1f40d703706efd4d0d5137dc2f086da5abac1dfa7af2c52fc48cb3c05a"
+          },
+          {
+            "view_id": "doorway",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "The visible arrangement matches the specified simple room with furniture in front of a curtained window. No reference images were supplied; this view supports the visible arrangement rather than the numerical room dimensions or edit magnitude.",
+            "image_sha256": "d484cf1f40d703706efd4d0d5137dc2f086da5abac1dfa7af2c52fc48cb3c05a"
+          },
+          {
+            "view_id": "doorway",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "The wall-floor joins, window boundary and curtain hem remain continuous. Visible table legs meet the floor, and the right jamb has a continuous silhouette; I see no visible floating part or unintended opening in the inspected surfaces.",
+            "image_sha256": "d484cf1f40d703706efd4d0d5137dc2f086da5abac1dfa7af2c52fc48cb3c05a"
+          },
+          {
+            "view_id": "doorway",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "The pale walls, tan floor and furniture, teal curtain and dark rod keep coherent color regions. Curtain value changes follow folds and cast shadow; no pale atlas fringe or unexplained cross-surface color band is visible.",
+            "image_sha256": "d484cf1f40d703706efd4d0d5137dc2f086da5abac1dfa7af2c52fc48cb3c05a"
+          },
+          {
+            "view_id": "interior",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "The interior view clearly separates the table top, drawer and handle, legs, chair back and seat, lamp base/stem/shade, curtain, rod and exposed ends of the sill. The left wall corner and floor provide coherent room boundaries.",
+            "image_sha256": "f5aa86fd614fa617e1496c452b73d84958fcc9af894521443a0b994cf1c54198"
+          },
+          {
+            "view_id": "interior",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "The chair faces the table, the lamp sits on the table and the curtained window stands behind them, matching the declared procedural room subject. The camera does not show the door, and no supplied reference imposes additional hidden features.",
+            "image_sha256": "f5aa86fd614fa617e1496c452b73d84958fcc9af894521443a0b994cf1c54198"
+          },
+          {
+            "view_id": "interior",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "The tabletop and drawer have continuous boundaries, the lamp stem joins its base and shade, and the curtain forms an uninterrupted folded sheet. The partially cropped chair and foreground table leg continue to the frame edge without a visible break or unintended intersection.",
+            "image_sha256": "f5aa86fd614fa617e1496c452b73d84958fcc9af894521443a0b994cf1c54198"
+          },
+          {
+            "view_id": "interior",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "The furniture has a continuous warm material, while the lamp stem/base and curtain remain visually distinct. Broad wall and fold gradients read as lighting; no visible texture seam or pale border occurs on the table, chair, curtain or lamp.",
+            "image_sha256": "f5aa86fd614fa617e1496c452b73d84958fcc9af894521443a0b994cf1c54198"
+          },
+          {
+            "view_id": "low_table",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "This low view exposes the tabletop thickness, drawer front and handle, aprons and legs. The chair seat, back and legs are separate coherent parts; the lamp stem and inside of the shade are visible above the table, with the curtain and sill behind.",
+            "image_sha256": "171ae799bc1aec522c3ed55206fb037584744b05c5639f0ee6996091e1546814"
+          },
+          {
+            "view_id": "low_table",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "The visible construction corresponds to the requested simple table, chair and lamp beside a curtained window. No image references are supplied, so I assess these visible forms without inferring detailed hidden construction or a measured 40 mm displacement.",
+            "image_sha256": "171ae799bc1aec522c3ed55206fb037584744b05c5639f0ee6996091e1546814"
+          },
+          {
+            "view_id": "low_table",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "The tabletop edge and aprons meet the visible legs, and the chair back meets its seat/leg structure. Exposed feet contact the floor; the hanging curtain hem is continuous and separated from the furniture. No visible hole or detached detail is present.",
+            "image_sha256": "171ae799bc1aec522c3ed55206fb037584744b05c5639f0ee6996091e1546814"
+          },
+          {
+            "view_id": "low_table",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "Warm furniture surfaces, the gray lamp stem and the teal curtain retain distinct materials. The darker tabletop underside and curtain folds follow geometry and occlusion; I see no abrupt atlas edge or unexplained material band.",
+            "image_sha256": "171ae799bc1aec522c3ed55206fb037584744b05c5639f0ee6996091e1546814"
+          },
+          {
+            "view_id": "reverse",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "The reverse angle shows the table, chair and lamp from the other side, with the door opening and swung leaf at right. Floor and two walls form continuous boundaries, and the open space between furniture and doorway is visible.",
+            "image_sha256": "30fee0a428b017b98b7b6d7fa1cbaa29f5c3aef75be893af02aed2cfba357e95"
+          },
+          {
+            "view_id": "reverse",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "The opposite-side arrangement remains consistent with the declared furnished room and open door. The window/curtain are behind this camera rather than absent from the room; no supplied references add further constraints.",
+            "image_sha256": "30fee0a428b017b98b7b6d7fa1cbaa29f5c3aef75be893af02aed2cfba357e95"
+          },
+          {
+            "view_id": "reverse",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "The tabletop, visible legs, chair back and lamp assembly remain connected in silhouette. The door leaf is distinct from the opening and nearby wall, with no visible furniture-door intersection or floating support in this view.",
+            "image_sha256": "30fee0a428b017b98b7b6d7fa1cbaa29f5c3aef75be893af02aed2cfba357e95"
+          },
+          {
+            "view_id": "reverse",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "The furniture and door retain their warm material, the wall surfaces remain pale, and the lamp keeps its separate base/stem/shade colors. The large floor shadows follow the objects; no texture seam or unexplained material transition is visible.",
+            "image_sha256": "30fee0a428b017b98b7b6d7fa1cbaa29f5c3aef75be893af02aed2cfba357e95"
+          },
+          {
+            "view_id": "table_detail",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "The close view exposes the tabletop perimeter and thickness, drawer with handle, aprons and legs, together with the chair and complete lamp assembly. Behind them the curtain, exposed sill ends and window edges remain identifiable.",
+            "image_sha256": "3e92e7d27dc9e6847444e63e65e61cb369e9f13aba001912b9b3bf712295f0e2"
+          },
+          {
+            "view_id": "table_detail",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "The depicted subject is the specified simple table-and-chair arrangement with a tabletop lamp and curtain behind it. The source's local tabletop shape is visible, but the image alone is not a measurement of the retained edit or a substitute for the source checks.",
+            "image_sha256": "3e92e7d27dc9e6847444e63e65e61cb369e9f13aba001912b9b3bf712295f0e2"
+          },
+          {
+            "view_id": "table_detail",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "The front and side tabletop edges form a continuous slab, the drawer remains seated under it, and the lamp base rests on the top. Chair seat/back/legs meet without visible gaps, and the curtain is continuous across the background.",
+            "image_sha256": "3e92e7d27dc9e6847444e63e65e61cb369e9f13aba001912b9b3bf712295f0e2"
+          },
+          {
+            "view_id": "table_detail",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "The tabletop, drawer and chair share coherent warm shading with darker undersides and cast shadows. The lamp base/stem and shade stay distinct, and the curtain has continuous teal folds without a visible seam or pale atlas fringe.",
+            "image_sha256": "3e92e7d27dc9e6847444e63e65e61cb369e9f13aba001912b9b3bf712295f0e2"
+          },
+          {
+            "view_id": "top",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "The overhead view shows the floor plan, surrounding walls, open door at the lower left, table, chair, tabletop lamp and window/curtain assembly at the far wall. Furniture occupies a compact area with visible open floor between it and the doorway.",
+            "image_sha256": "8e5d4eeb00d1d734c39cab53165b39e3405b9b7e8855917db9be4d6b177689b9"
+          },
+          {
+            "view_id": "top",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "The room layout remains consistent with the other views and the simple procedural specification. This view establishes the visible placement and door opening, while exact dimensions and collision clearances remain source/consumer measurements; no references were supplied.",
+            "image_sha256": "8e5d4eeb00d1d734c39cab53165b39e3405b9b7e8855917db9be4d6b177689b9"
+          },
+          {
+            "view_id": "top",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "Visible wall boundaries and floor are continuous. The table and chair are separate, the open door is distinct from its frame, and the curtain/rod silhouette is coherent; I see no unplanned hole, intersecting furniture or detached visible component.",
+            "image_sha256": "8e5d4eeb00d1d734c39cab53165b39e3405b9b7e8855917db9be4d6b177689b9"
+          },
+          {
+            "view_id": "top",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "The floor and furniture retain warm color regions and the curtain remains teal. Large dark regions on the floor align with cast shadows; the dark circular lamp rim is confined to the shade boundary rather than an unexplained band across a surface.",
+            "image_sha256": "8e5d4eeb00d1d734c39cab53165b39e3405b9b7e8855917db9be4d6b177689b9"
+          },
+          {
+            "view_id": "window",
+            "check_id": "required_structure",
+            "finding": "observed_clear",
+            "observation": "The window-focused view shows the curtain's top support rod and visible bracket ends, continuous cloth, exposed window margins and sill ends. The lamp base, stem and shade sit on the visible tabletop at right.",
+            "image_sha256": "6cb93f6c095d12f23143bd33f7b8fa8d92e6c7721eec09991c8f02df7cdeabd0"
+          },
+          {
+            "view_id": "window",
+            "check_id": "source_correspondence",
+            "finding": "observed_clear",
+            "observation": "The curtain hangs in front of the window and the table lamp occupies the near-right side, matching the supplied room specification and other views. No reference images were supplied; hidden wall/window construction is not inferred from this image.",
+            "image_sha256": "6cb93f6c095d12f23143bd33f7b8fa8d92e6c7721eec09991c8f02df7cdeabd0"
+          },
+          {
+            "view_id": "window",
+            "check_id": "surface_continuity",
+            "finding": "observed_clear",
+            "observation": "The curtain hangs from its straight top edge into continuous folds and a scalloped lower edge. The visible sill remains behind the cloth, and the lamp stem connects base and shade; no visible tear, detached piece or abrupt shape break is present.",
+            "image_sha256": "6cb93f6c095d12f23143bd33f7b8fa8d92e6c7721eec09991c8f02df7cdeabd0"
+          },
+          {
+            "view_id": "window",
+            "check_id": "material_continuity",
+            "finding": "observed_clear",
+            "observation": "Teal shading varies smoothly with the cloth folds and the lamp's cast shadow. The rod is dark, the sill/table are warm, and the shade is pale; their boundaries show no visible atlas fringe, misplaced pattern or unexplained material band.",
+            "image_sha256": "6cb93f6c095d12f23143bd33f7b8fa8d92e6c7721eec09991c8f02df7cdeabd0"
+          }
+        ],
+        "assurance": "subjective_host_visual_observations",
+        "record_sha256": "2c2acef80d2aad2b8e4378bff63d1e8bbff2673188624d4a32de69de5f930589",
+        "path": "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/history/production_reviews/4e7a8f341377440697a754839b786bd1.review.json"
+      }
+    ],
+    "scope": "Current explicit host visual observations; earlier failures are retained, no geometric or photographic truth is inferred from prose"
+  },
+  "assertions": [
+    {
+      "path": "blocker_count",
+      "predicate": "equals",
+      "expected": 0,
+      "observed": 0,
+      "passed": true,
+      "error": null
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/history/production_reviews/index.json",
+      "sha256": "949af6edd52eb99a6b94d11c421e9ef29da8576f03413795801611d10928e1e1",
+      "bytes": 389
+    },
+    {
+      "path": "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/history/production_reviews/1d6d150ed35549bf8d69a9347b396cf0.review.json",
+      "sha256": "e7b28d0960934523b06082b5730d7e80fc0a3538784535cf1c29de3dccf61b25",
+      "bytes": 12929
+    },
+    {
+      "path": "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/history/production_reviews/4e7a8f341377440697a754839b786bd1.review.json",
+      "sha256": "ce697f177465221257c54788a06fa6a925d4986b180e400c3db7e77ceae5be2e",
+      "bytes": 13664
+    }
+  ],
+  "basis_before": {
+    "loop_id": "df64947a54c041b4a634bd3533126e7f",
+    "gate_id": "visual_review",
+    "scene_hash": "b8b60fe288a7a2d6c33b1bb71ce4922e4f0fb250a7a6d51e355aa891f3c34df2",
+    "reads": {
+      "$source": "b8b60fe288a7a2d6c33b1bb71ce4922e4f0fb250a7a6d51e355aa891f3c34df2"
+    },
+    "files": {
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-front-a59952e71972d9f48ced/mesh.ply": "ef4782df2d68cfa4793c37b87a18bf187d8434f1d101a887781a5600b58afa3e",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-back-0f3b6f8248d841df0cc2/part-body-2dcf8842.ply": "0f60415a3e96baad9321bdfb67e73e98a1c308ee4b2b92771f9cd7e3ba155b5a",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-left-b75f94423dd12f7fea84/mesh.ply": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501.ply": "1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-022734938bbd3eeea2fe2dbb7d6cb75984f28f7f39d136822c54afdf6b165fc7.npz": "022734938bbd3eeea2fe2dbb7d6cb75984f28f7f39d136822c54afdf6b165fc7",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-back-0f3b6f8248d841df0cc2/manifest.json": "3d7f2ee226027f69cc085741af66781a0d2a7e81de432218add2c34ec3ad750a",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-window-frame-36429c27bd09d58ec83f/part-body-fda723ca.ply": "d6aafc7600263bbd2826ca629f56c17f0b37d192245566e6ba785139a4d2e35c",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-9da53b508b655ec2156a48fe05bd6d7d9a9d1c4b8b40d77e80017f9bc3266193.npz": "9da53b508b655ec2156a48fe05bd6d7d9a9d1c4b8b40d77e80017f9bc3266193",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-d6c5e06de61e2993ae08783ee927b482fa14500ed460377cad42e4f8a99c11da.ply": "d6c5e06de61e2993ae08783ee927b482fa14500ed460377cad42e4f8a99c11da",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-door-frame-b9baa3d7d8b5acef4f38/part-body-fda723ca.ply": "6e398d6eba04d6dfecc0eb976be1dd69b19d94f1d0a762ef21d710270f005694",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-5d1800dd1d81a9b3f39d41cefea31a560686845648a31c35ba1720263fd3a6e9.ply": "5d1800dd1d81a9b3f39d41cefea31a560686845648a31c35ba1720263fd3a6e9",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/history/production_reviews/index.json": "949af6edd52eb99a6b94d11c421e9ef29da8576f03413795801611d10928e1e1",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-92df586d30e1879fa940210c1f297c35f90d1315957c55ed33865480fe49a120.ply": "92df586d30e1879fa940210c1f297c35f90d1315957c55ed33865480fe49a120",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-df6b55cbe9e93379d7981132209dc5a1cd3dc8fb863c05505f33da007149da62.npz": "df6b55cbe9e93379d7981132209dc5a1cd3dc8fb863c05505f33da007149da62",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225.ply": "3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-2d0e9452e5757e85b62b1350f2fe1b56ec543814a79de0cc6ed235b3255f0ec9.npz": "2d0e9452e5757e85b62b1350f2fe1b56ec543814a79de0cc6ed235b3255f0ec9",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-97c366e9b545b98ebdd355810bfa097fb779e1f5d19d3d545b374f16a42c4d54.npz": "97c366e9b545b98ebdd355810bfa097fb779e1f5d19d3d545b374f16a42c4d54",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-81fa6abeca445433e64058de390040a60bcdd7709b91dcf5749d4956d2443974.npz": "81fa6abeca445433e64058de390040a60bcdd7709b91dcf5749d4956d2443974",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-473a1b65392ce0914cce44dfe7eed29272d6f2e564347497b49d442d32ac4600.ply": "473a1b65392ce0914cce44dfe7eed29272d6f2e564347497b49d442d32ac4600",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-window-frame-36429c27bd09d58ec83f/mesh.ply": "d6aafc7600263bbd2826ca629f56c17f0b37d192245566e6ba785139a4d2e35c",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-64fdb3e751d820b71305ec29d15bd30172af6696d2497471a57d53309cb23732.npz": "64fdb3e751d820b71305ec29d15bd30172af6696d2497471a57d53309cb23732",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-49be300d5f0979deb467d57c1e4829b8e5e5081c47eb5e78d9cdc3c85b1b90fa.npz": "49be300d5f0979deb467d57c1e4829b8e5e5081c47eb5e78d9cdc3c85b1b90fa",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-f3668887f7ab33d4bfea8deb49be485041cbc1093484a0d2f16beed5fce3efe7.ply": "f3668887f7ab33d4bfea8deb49be485041cbc1093484a0d2f16beed5fce3efe7",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-left-b75f94423dd12f7fea84/manifest.json": "0ad62338656de573c3e8ebd2ffc0635fb54a91ca4adbd2ae40d22d26f29282eb",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-7a9e47388e3f19434005376f60af7193664e94a002aade035baed450dcbd9a04.npz": "7a9e47388e3f19434005376f60af7193664e94a002aade035baed450dcbd9a04",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-324b3688ac6b9c78e0e4ffa86f345d83cf21e5b0c2a44d687eb4ba6c21f5e45d.npz": "324b3688ac6b9c78e0e4ffa86f345d83cf21e5b0c2a44d687eb4ba6c21f5e45d",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-right-2dbbb2affe76c2b7558d/mesh.ply": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-362b3dc752669d03e1e112adb09e7dbc345336698bf346f85d5835ecfd11f80d.npz": "362b3dc752669d03e1e112adb09e7dbc345336698bf346f85d5835ecfd11f80d",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7.ply": "d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-f5440a9cc58fbdbc56e51d59d45c0b6086ccebb74d33d96c26369b0a1553ab98.npz": "f5440a9cc58fbdbc56e51d59d45c0b6086ccebb74d33d96c26369b0a1553ab98",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-door-frame-b9baa3d7d8b5acef4f38/manifest.json": "89c0f60df99e9d61fa73662514f20d8a821bfbf1ffb387c0d4351144b3f92c8f",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-30d498f393a11f27ea61bbf94d38dd30d47384245319d266c6787377937e1dd3.npz": "30d498f393a11f27ea61bbf94d38dd30d47384245319d266c6787377937e1dd3",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-bbcc7883cc5647f3c5c02ff35a7aa3f5f08c33cd1badbb3eef42bab391d9a38e.npz": "bbcc7883cc5647f3c5c02ff35a7aa3f5f08c33cd1badbb3eef42bab391d9a38e",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100.ply": "8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-d598835ae2bc93bcac6c71a147c0f5e7c7ab3ded00353793dc3c2f59aabc8022.ply": "d598835ae2bc93bcac6c71a147c0f5e7c7ab3ded00353793dc3c2f59aabc8022",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-96826f287975cc19e97f3d3c52887d8001ae53a9a4e59eeff04329b83f1f8af7.ply": "96826f287975cc19e97f3d3c52887d8001ae53a9a4e59eeff04329b83f1f8af7",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-front-a59952e71972d9f48ced/manifest.json": "023c48fa36af1ddc3e361cabfd0c7ebd8a5b3558562f01981b7005e4cea1c8cc",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-right-2dbbb2affe76c2b7558d/manifest.json": "ded706f4346df14dd091bbcb5aefdb8f700572b575f294a563ded7a9577a0372",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-right-2dbbb2affe76c2b7558d/part-body-2dcf8842.ply": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-b343c1c709d5298f9556f8a2bef6c2b716ded7b8f7f5f41a3e544c3bc95a7322.npz": "b343c1c709d5298f9556f8a2bef6c2b716ded7b8f7f5f41a3e544c3bc95a7322",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-1b69b51be715aebacb608cc61429f1a9b1c19a61f91eaa3a82784c04c25be892.ply": "1b69b51be715aebacb608cc61429f1a9b1c19a61f91eaa3a82784c04c25be892",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-b59918e8e690530791c3d9e4b04146b36ed5313b64436b60ad278266aba2f144.npz": "b59918e8e690530791c3d9e4b04146b36ed5313b64436b60ad278266aba2f144",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-11afc82ebe77bbe83ce695aee2bb687e354591004cb08d33c78a67e11c371b01.npz": "11afc82ebe77bbe83ce695aee2bb687e354591004cb08d33c78a67e11c371b01",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-b4a6a648fb5a0b64307b6ee47f8526498e42509b80c83f118909ff44828a811c.ply": "b4a6a648fb5a0b64307b6ee47f8526498e42509b80c83f118909ff44828a811c",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282.ply": "a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-7d1626dd91b9045a2601efef4f4c438894ac7b53ddd3db5fe6d0a5cf653ddafd.npz": "7d1626dd91b9045a2601efef4f4c438894ac7b53ddd3db5fe6d0a5cf653ddafd",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-door-frame-b9baa3d7d8b5acef4f38/mesh.ply": "6e398d6eba04d6dfecc0eb976be1dd69b19d94f1d0a762ef21d710270f005694",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-cedb45811be3e19320739455c23feb271c4ae441b52f3ce16fa4dcae7d9dd0d7.npz": "cedb45811be3e19320739455c23feb271c4ae441b52f3ce16fa4dcae7d9dd0d7",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-ee5bf3cda4551caa6f6e413fc056c4af0d2aaf1d7b91851c80d3b575ec925761.npz": "ee5bf3cda4551caa6f6e413fc056c4af0d2aaf1d7b91851c80d3b575ec925761",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-window-frame-36429c27bd09d58ec83f/manifest.json": "b8dd7e4d3eadfe9e0d174b8f4e324dda439d666ab685ad243b1ba141b3901959",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93.ply": "10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-1065498d534c6ca7e2b4b89c6135cd2bb7e8a86efeead60c3862d760eb55bb93.npz": "1065498d534c6ca7e2b4b89c6135cd2bb7e8a86efeead60c3862d760eb55bb93",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-fdff0bb6967edc101e5f1169c5c3271470d88636d87a282cf295153e8de1b10a.ply": "fdff0bb6967edc101e5f1169c5c3271470d88636d87a282cf295153e8de1b10a",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-left-b75f94423dd12f7fea84/part-body-2dcf8842.ply": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-9dcc685893b25e9293ebbc1ae77c1b1905398e7e504d2fc33025acd261e6b614.npz": "9dcc685893b25e9293ebbc1ae77c1b1905398e7e504d2fc33025acd261e6b614",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-bafefdd95fba5383368eab953da6812cf30f717fe51d0c730df16306674ba20d.ply": "bafefdd95fba5383368eab953da6812cf30f717fe51d0c730df16306674ba20d",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-62d5737b575334aecf722b460563170d11191f8e15afb3c9ce978094aac77184.ply": "62d5737b575334aecf722b460563170d11191f8e15afb3c9ce978094aac77184",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-9c09607955c0c76d132aec324460a1a8f43007b3c036234853361b208f2a9f5a.ply": "9c09607955c0c76d132aec324460a1a8f43007b3c036234853361b208f2a9f5a",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-front-a59952e71972d9f48ced/part-body-2dcf8842.ply": "ef4782df2d68cfa4793c37b87a18bf187d8434f1d101a887781a5600b58afa3e",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-back-0f3b6f8248d841df0cc2/mesh.ply": "0f60415a3e96baad9321bdfb67e73e98a1c308ee4b2b92771f9cd7e3ba155b5a"
+    },
+    "declared_dependencies": [
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/history/production_reviews/index.json"
+    ],
+    "implementation_hash": "e95f915898121ca13fb0592f0d64fe1de97f297a8e727c52365ae4eb29f437c5",
+    "provider": {
+      "id": "production.inspect_review",
+      "kind": "native",
+      "path": "/workspace/scratch/d700dbeb6130/imaginery-studio/app/imaginery/production_review.py",
+      "sha256": "8745f585ae4605e2da18542ca845d91d18270639511f103d5b60f5848a7cc8d9"
+    },
+    "operation": "production.inspect_review",
+    "args_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "provider_args": {},
+    "consumed": {
+      "build": "9e41a8d9438789017b1f58dbc3cc0808120f2b6caf610232142ed6309ae0278f",
+      "observe": "40fdcc9be89d3202966db204afd27acc5708a13297d6c6fbb4e8f0cae0bc87ea"
+    },
+    "closure_error": null,
+    "source_goal": {
+      "goal_id": "2a700675e32194d275b97b43788f096d",
+      "goal_hash": "1484d16990ed81240d2e5974b8a097f1b58d58da8b74119cfe02f048db874067",
+      "criteria_hash": "8ebb3a8ca227a484cf46dceba085184b5633f1b064fd140a780bea27e2bb7003"
+    }
+  },
+  "basis_after": {
+    "loop_id": "df64947a54c041b4a634bd3533126e7f",
+    "gate_id": "visual_review",
+    "scene_hash": "b8b60fe288a7a2d6c33b1bb71ce4922e4f0fb250a7a6d51e355aa891f3c34df2",
+    "reads": {
+      "$source": "b8b60fe288a7a2d6c33b1bb71ce4922e4f0fb250a7a6d51e355aa891f3c34df2"
+    },
+    "files": {
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-front-a59952e71972d9f48ced/mesh.ply": "ef4782df2d68cfa4793c37b87a18bf187d8434f1d101a887781a5600b58afa3e",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-back-0f3b6f8248d841df0cc2/part-body-2dcf8842.ply": "0f60415a3e96baad9321bdfb67e73e98a1c308ee4b2b92771f9cd7e3ba155b5a",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-left-b75f94423dd12f7fea84/mesh.ply": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501.ply": "1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-022734938bbd3eeea2fe2dbb7d6cb75984f28f7f39d136822c54afdf6b165fc7.npz": "022734938bbd3eeea2fe2dbb7d6cb75984f28f7f39d136822c54afdf6b165fc7",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-back-0f3b6f8248d841df0cc2/manifest.json": "3d7f2ee226027f69cc085741af66781a0d2a7e81de432218add2c34ec3ad750a",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-window-frame-36429c27bd09d58ec83f/part-body-fda723ca.ply": "d6aafc7600263bbd2826ca629f56c17f0b37d192245566e6ba785139a4d2e35c",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-9da53b508b655ec2156a48fe05bd6d7d9a9d1c4b8b40d77e80017f9bc3266193.npz": "9da53b508b655ec2156a48fe05bd6d7d9a9d1c4b8b40d77e80017f9bc3266193",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-d6c5e06de61e2993ae08783ee927b482fa14500ed460377cad42e4f8a99c11da.ply": "d6c5e06de61e2993ae08783ee927b482fa14500ed460377cad42e4f8a99c11da",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-door-frame-b9baa3d7d8b5acef4f38/part-body-fda723ca.ply": "6e398d6eba04d6dfecc0eb976be1dd69b19d94f1d0a762ef21d710270f005694",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-5d1800dd1d81a9b3f39d41cefea31a560686845648a31c35ba1720263fd3a6e9.ply": "5d1800dd1d81a9b3f39d41cefea31a560686845648a31c35ba1720263fd3a6e9",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/history/production_reviews/index.json": "949af6edd52eb99a6b94d11c421e9ef29da8576f03413795801611d10928e1e1",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-92df586d30e1879fa940210c1f297c35f90d1315957c55ed33865480fe49a120.ply": "92df586d30e1879fa940210c1f297c35f90d1315957c55ed33865480fe49a120",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-df6b55cbe9e93379d7981132209dc5a1cd3dc8fb863c05505f33da007149da62.npz": "df6b55cbe9e93379d7981132209dc5a1cd3dc8fb863c05505f33da007149da62",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225.ply": "3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-2d0e9452e5757e85b62b1350f2fe1b56ec543814a79de0cc6ed235b3255f0ec9.npz": "2d0e9452e5757e85b62b1350f2fe1b56ec543814a79de0cc6ed235b3255f0ec9",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-97c366e9b545b98ebdd355810bfa097fb779e1f5d19d3d545b374f16a42c4d54.npz": "97c366e9b545b98ebdd355810bfa097fb779e1f5d19d3d545b374f16a42c4d54",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-81fa6abeca445433e64058de390040a60bcdd7709b91dcf5749d4956d2443974.npz": "81fa6abeca445433e64058de390040a60bcdd7709b91dcf5749d4956d2443974",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-473a1b65392ce0914cce44dfe7eed29272d6f2e564347497b49d442d32ac4600.ply": "473a1b65392ce0914cce44dfe7eed29272d6f2e564347497b49d442d32ac4600",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-window-frame-36429c27bd09d58ec83f/mesh.ply": "d6aafc7600263bbd2826ca629f56c17f0b37d192245566e6ba785139a4d2e35c",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-64fdb3e751d820b71305ec29d15bd30172af6696d2497471a57d53309cb23732.npz": "64fdb3e751d820b71305ec29d15bd30172af6696d2497471a57d53309cb23732",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-49be300d5f0979deb467d57c1e4829b8e5e5081c47eb5e78d9cdc3c85b1b90fa.npz": "49be300d5f0979deb467d57c1e4829b8e5e5081c47eb5e78d9cdc3c85b1b90fa",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-f3668887f7ab33d4bfea8deb49be485041cbc1093484a0d2f16beed5fce3efe7.ply": "f3668887f7ab33d4bfea8deb49be485041cbc1093484a0d2f16beed5fce3efe7",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-left-b75f94423dd12f7fea84/manifest.json": "0ad62338656de573c3e8ebd2ffc0635fb54a91ca4adbd2ae40d22d26f29282eb",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-7a9e47388e3f19434005376f60af7193664e94a002aade035baed450dcbd9a04.npz": "7a9e47388e3f19434005376f60af7193664e94a002aade035baed450dcbd9a04",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-324b3688ac6b9c78e0e4ffa86f345d83cf21e5b0c2a44d687eb4ba6c21f5e45d.npz": "324b3688ac6b9c78e0e4ffa86f345d83cf21e5b0c2a44d687eb4ba6c21f5e45d",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-right-2dbbb2affe76c2b7558d/mesh.ply": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-362b3dc752669d03e1e112adb09e7dbc345336698bf346f85d5835ecfd11f80d.npz": "362b3dc752669d03e1e112adb09e7dbc345336698bf346f85d5835ecfd11f80d",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7.ply": "d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-f5440a9cc58fbdbc56e51d59d45c0b6086ccebb74d33d96c26369b0a1553ab98.npz": "f5440a9cc58fbdbc56e51d59d45c0b6086ccebb74d33d96c26369b0a1553ab98",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-door-frame-b9baa3d7d8b5acef4f38/manifest.json": "89c0f60df99e9d61fa73662514f20d8a821bfbf1ffb387c0d4351144b3f92c8f",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-30d498f393a11f27ea61bbf94d38dd30d47384245319d266c6787377937e1dd3.npz": "30d498f393a11f27ea61bbf94d38dd30d47384245319d266c6787377937e1dd3",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-bbcc7883cc5647f3c5c02ff35a7aa3f5f08c33cd1badbb3eef42bab391d9a38e.npz": "bbcc7883cc5647f3c5c02ff35a7aa3f5f08c33cd1badbb3eef42bab391d9a38e",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100.ply": "8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-d598835ae2bc93bcac6c71a147c0f5e7c7ab3ded00353793dc3c2f59aabc8022.ply": "d598835ae2bc93bcac6c71a147c0f5e7c7ab3ded00353793dc3c2f59aabc8022",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-96826f287975cc19e97f3d3c52887d8001ae53a9a4e59eeff04329b83f1f8af7.ply": "96826f287975cc19e97f3d3c52887d8001ae53a9a4e59eeff04329b83f1f8af7",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-front-a59952e71972d9f48ced/manifest.json": "023c48fa36af1ddc3e361cabfd0c7ebd8a5b3558562f01981b7005e4cea1c8cc",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-right-2dbbb2affe76c2b7558d/manifest.json": "ded706f4346df14dd091bbcb5aefdb8f700572b575f294a563ded7a9577a0372",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-right-2dbbb2affe76c2b7558d/part-body-2dcf8842.ply": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-b343c1c709d5298f9556f8a2bef6c2b716ded7b8f7f5f41a3e544c3bc95a7322.npz": "b343c1c709d5298f9556f8a2bef6c2b716ded7b8f7f5f41a3e544c3bc95a7322",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-1b69b51be715aebacb608cc61429f1a9b1c19a61f91eaa3a82784c04c25be892.ply": "1b69b51be715aebacb608cc61429f1a9b1c19a61f91eaa3a82784c04c25be892",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-b59918e8e690530791c3d9e4b04146b36ed5313b64436b60ad278266aba2f144.npz": "b59918e8e690530791c3d9e4b04146b36ed5313b64436b60ad278266aba2f144",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-11afc82ebe77bbe83ce695aee2bb687e354591004cb08d33c78a67e11c371b01.npz": "11afc82ebe77bbe83ce695aee2bb687e354591004cb08d33c78a67e11c371b01",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-b4a6a648fb5a0b64307b6ee47f8526498e42509b80c83f118909ff44828a811c.ply": "b4a6a648fb5a0b64307b6ee47f8526498e42509b80c83f118909ff44828a811c",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282.ply": "a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-7d1626dd91b9045a2601efef4f4c438894ac7b53ddd3db5fe6d0a5cf653ddafd.npz": "7d1626dd91b9045a2601efef4f4c438894ac7b53ddd3db5fe6d0a5cf653ddafd",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-door-frame-b9baa3d7d8b5acef4f38/mesh.ply": "6e398d6eba04d6dfecc0eb976be1dd69b19d94f1d0a762ef21d710270f005694",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-cedb45811be3e19320739455c23feb271c4ae441b52f3ce16fa4dcae7d9dd0d7.npz": "cedb45811be3e19320739455c23feb271c4ae441b52f3ce16fa4dcae7d9dd0d7",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-ee5bf3cda4551caa6f6e413fc056c4af0d2aaf1d7b91851c80d3b575ec925761.npz": "ee5bf3cda4551caa6f6e413fc056c4af0d2aaf1d7b91851c80d3b575ec925761",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-window-frame-36429c27bd09d58ec83f/manifest.json": "b8dd7e4d3eadfe9e0d174b8f4e324dda439d666ab685ad243b1ba141b3901959",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93.ply": "10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-1065498d534c6ca7e2b4b89c6135cd2bb7e8a86efeead60c3862d760eb55bb93.npz": "1065498d534c6ca7e2b4b89c6135cd2bb7e8a86efeead60c3862d760eb55bb93",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-fdff0bb6967edc101e5f1169c5c3271470d88636d87a282cf295153e8de1b10a.ply": "fdff0bb6967edc101e5f1169c5c3271470d88636d87a282cf295153e8de1b10a",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-left-b75f94423dd12f7fea84/part-body-2dcf8842.ply": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-authoring/baseline-9dcc685893b25e9293ebbc1ae77c1b1905398e7e504d2fc33025acd261e6b614.npz": "9dcc685893b25e9293ebbc1ae77c1b1905398e7e504d2fc33025acd261e6b614",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-bafefdd95fba5383368eab953da6812cf30f717fe51d0c730df16306674ba20d.ply": "bafefdd95fba5383368eab953da6812cf30f717fe51d0c730df16306674ba20d",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-62d5737b575334aecf722b460563170d11191f8e15afb3c9ce978094aac77184.ply": "62d5737b575334aecf722b460563170d11191f8e15afb3c9ce978094aac77184",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/authoring/mesh-9c09607955c0c76d132aec324460a1a8f43007b3c036234853361b208f2a9f5a.ply": "9c09607955c0c76d132aec324460a1a8f43007b3c036234853361b208f2a9f5a",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-front-a59952e71972d9f48ced/part-body-2dcf8842.ply": "ef4782df2d68cfa4793c37b87a18bf187d8434f1d101a887781a5600b58afa3e",
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/geometry/room-wall-back-0f3b6f8248d841df0cc2/mesh.ply": "0f60415a3e96baad9321bdfb67e73e98a1c308ee4b2b92771f9cd7e3ba155b5a"
+    },
+    "declared_dependencies": [
+      "/workspace/scratch/d700dbeb6130/imaginery-studio/evidence/ink-surface-v051/p1-revalidation/attempt_a/project/history/production_reviews/index.json"
+    ],
+    "implementation_hash": "e95f915898121ca13fb0592f0d64fe1de97f297a8e727c52365ae4eb29f437c5",
+    "provider": {
+      "id": "production.inspect_review",
+      "kind": "native",
+      "path": "/workspace/scratch/d700dbeb6130/imaginery-studio/app/imaginery/production_review.py",
+      "sha256": "8745f585ae4605e2da18542ca845d91d18270639511f103d5b60f5848a7cc8d9"
+    },
+    "operation": "production.inspect_review",
+    "args_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "provider_args": {},
+    "consumed": {
+      "build": "9e41a8d9438789017b1f58dbc3cc0808120f2b6caf610232142ed6309ae0278f",
+      "observe": "40fdcc9be89d3202966db204afd27acc5708a13297d6c6fbb4e8f0cae0bc87ea"
+    },
+    "closure_error": null,
+    "source_goal": {
+      "goal_id": "2a700675e32194d275b97b43788f096d",
+      "goal_hash": "1484d16990ed81240d2e5974b8a097f1b58d58da8b74119cfe02f048db874067",
+      "criteria_hash": "8ebb3a8ca227a484cf46dceba085184b5633f1b064fd140a780bea27e2bb7003"
+    }
+  },
+  "effects": [],
+  "findings": [],
+  "created_ns": 1795503439378478397,
+  "status": "passed",
+  "invocation_started_event_hash": "4ff08fea135002594526d48ed53198dafc6585b28c2e33c66dbc66a4d7b2dc49",
+  "receipt_hash": "3ac5e3c86b0f11893a53b3f2b23049ba27980cbaf1883acc71bea1f4fab2051d"
+}

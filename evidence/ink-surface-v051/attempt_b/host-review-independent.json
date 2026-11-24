@@ -1,0 +1,265 @@
+{
+  "schema": "imaginery.ink-host-visual-review.v1",
+  "reviewed_at_utc": "2026-11-24T06:57:27.037368+00:00",
+  "reviewer": {
+    "agent": "/root/audit_p1_handoff",
+    "method": "One holistic review of six original images by actual tools.view_image calls, with hashes rechecked before recording.",
+    "ownership_disclosure": "Reviewer authored tests/test_ink_observation_v051.py and tools/qualify_ink_surface_v051.py. Application route and pinned Node worker were authored by other agents. This is independent from those application changes, but not independent from the test fixture or qualification harness."
+  },
+  "scope": "Rigid edited-mesh shared-source mechanism through native and Ink observations. This record does not accept full P2, the whole product, native/Ink PBR equivalence, or an SDF authoring route.",
+  "implementation_hash": "e95f915898121ca13fb0592f0d64fe1de97f297a8e727c52365ae4eb29f437c5",
+  "source": {
+    "project_id": "project_d978c08b8d7d",
+    "revision": 6,
+    "parts": 14,
+    "basis_fingerprint": "531aba4f1a7af7639fe771d719ed79aa968b5ae824e0ec997b7b562fac0c526e",
+    "final_glb_sha256": "ee466dd925079c1e16840443779bf70b74b83da03a3b40c17206242b7ad7efdf"
+  },
+  "images_reviewed": [
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/native-final.png",
+      "sha256": "914f7a6dcea99873c53b38519bdef4f62dba37945c40bc6cac69c3716b2f83cb",
+      "viewed_with": "tools.view_image",
+      "reviewed_pixels": true
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/ink-final.png",
+      "sha256": "c9ed8367b6afac33229d9a0459be53d4c6fcff3725e70440e3ca550fa3d43e02",
+      "viewed_with": "tools.view_image",
+      "reviewed_pixels": true
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/ink-camera.png",
+      "sha256": "07c92499e400d20c932c1e6bfe5483a8bd0cac70a656d0470280ce0c8af5998a",
+      "viewed_with": "tools.view_image",
+      "reviewed_pixels": true
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/ink-lighting.png",
+      "sha256": "120ab2a6c49adc90c4d2d246a82bc1fa7c315c748bef38481092662c2218b947",
+      "viewed_with": "tools.view_image",
+      "reviewed_pixels": true
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/ink-coarse.png",
+      "sha256": "647a2e04b69d584a1feef854b77cec078cbf32dfb9f648ebbbc2a9a794b30547",
+      "viewed_with": "tools.view_image",
+      "reviewed_pixels": true
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/ink-fine.png",
+      "sha256": "32b6fe5d887a009149d070ea08b2a57ea25754acf8411f577ec2b95eeb4609cf",
+      "viewed_with": "tools.view_image",
+      "reviewed_pixels": true
+    }
+  ],
+  "holistic_observations": [
+    "Native-final and Ink-final visibly depict the same instrument housing: teal body with thickness, rectangular dark handle, two feet, pale framed gauge panel, two upper buttons, red inspection stripe, and pale tab projecting from the right side. The painted stripe and gauge drawing remain recognizable in both.",
+    "The native frame supplies continuous surfaces, a ground plane and cast shadow. The Ink frame uses a dark background, lower-detail surface sampling and different lighting. Those visible consumer differences do not establish matching material appearance.",
+    "The changed camera reveals the opposite side and more of the top while retaining the housing, handle, feet and painted gauge. It also exposes diagonal gaps across the front panel and trim at the recorded 8 mm sampling setting.",
+    "The changed light visibly darkens the front, handle and feet while preserving their screen positions and painted features. Its receipt binds it to the same source and sampled splat buffer as Ink-final.",
+    "The 18 mm coarse image has large repeated triangular coverage gaps across the panel and trim, exposing teal or dark areas and fragmenting the gauge/stripe. It is unsuitable as a continuous-surface appearance result. The 6 mm fine image substantially reduces those gaps and keeps the gauge/stripe legible, though small edge gaps and reduced texture detail remain."
+  ],
+  "measured_context": {
+    "coarse_splats": 3803,
+    "final_splats": 18268,
+    "fine_splats": 32534,
+    "source_revision_identical_across_five_ink_views": true,
+    "source_basis_identical_across_five_ink_views": true,
+    "glb_files_byte_identical_across_five_ink_views": false,
+    "glb_binary_payload_exact_across_five_ink_views": true,
+    "normalized_glb_json_exact_across_five_ink_views": true,
+    "glb_comparison_method": "Parse original GLB JSON and BIN chunks. Replace only generated panel-paint-* material IDs with one sentinel; resolve primitive material indexes to their actual material objects; sort the material list by canonical JSON; compare all remaining JSON and original BIN payload bytes. Full file hashes differ because generated compiled material IDs and their material list ordering differ.",
+    "settings_and_receipt_hashes": {
+      "final": {
+        "path": "evidence/ink-surface-v051/attempt_b/project/history/ink-observations/c96d08cc16e746c6b9aecf27a0ff79e0/receipt.json",
+        "sha256": "44b2ccd0c57d2a9c2431b1cb61d8127e0ebf2bbed801a02da64b2f5a59392e67",
+        "glb_sha256": "ee466dd925079c1e16840443779bf70b74b83da03a3b40c17206242b7ad7efdf",
+        "normalized_glb": {
+          "normalized_json_sha256": "bbc8aa59bf3e670fdfddb07ff1ebd895680bc403eb878746695d47d2d9691f63",
+          "binary_payload_sha256": "c74cae3783904a1bfca4cf92610a7e7900fc39d846ff582cf3a9c7f1e1f04443"
+        },
+        "settings": {
+          "width": 512,
+          "height": 384,
+          "spacing_m": 0.008,
+          "max_splats": 50000,
+          "seed": 173,
+          "yaw_degrees": 24,
+          "pitch_degrees": 12,
+          "light_direction": [
+            -0.4,
+            0.8,
+            0.7
+          ],
+          "ambient": 0.35
+        },
+        "splat_count": 18268,
+        "splats_sha256": "7a2299546dfe4202785480705d71be494efcc769a86c94a2211c101f135b201d"
+      },
+      "camera": {
+        "path": "evidence/ink-surface-v051/attempt_b/project/history/ink-observations/98d3f9564f4b4bc98c524af07bed382d/receipt.json",
+        "sha256": "4c6853bd5a2e8b0f2eb7583734cabcab8bef1183ba8ecd269de823842f75ad51",
+        "glb_sha256": "3f707820aa7cc960a2f82d259a51ba91e1ab382f929d6db2cc6f702dc38f6016",
+        "normalized_glb": {
+          "normalized_json_sha256": "bbc8aa59bf3e670fdfddb07ff1ebd895680bc403eb878746695d47d2d9691f63",
+          "binary_payload_sha256": "c74cae3783904a1bfca4cf92610a7e7900fc39d846ff582cf3a9c7f1e1f04443"
+        },
+        "settings": {
+          "width": 512,
+          "height": 384,
+          "spacing_m": 0.008,
+          "max_splats": 50000,
+          "seed": 173,
+          "yaw_degrees": -35,
+          "pitch_degrees": 24,
+          "light_direction": [
+            -0.4,
+            0.8,
+            0.7
+          ],
+          "ambient": 0.35
+        },
+        "splat_count": 18268,
+        "splats_sha256": "7a2299546dfe4202785480705d71be494efcc769a86c94a2211c101f135b201d"
+      },
+      "lighting": {
+        "path": "evidence/ink-surface-v051/attempt_b/project/history/ink-observations/cd6d350960764eb8a843ffc71e8ae769/receipt.json",
+        "sha256": "46a82e23b1993fbe490789ab6eca791759b6e77479790368f0bb66d3823ce88b",
+        "glb_sha256": "a7be22f4a999d2c3a58bf595b5f9a292dd0b5d04b33a5b0bf5db4cfc4552b69a",
+        "normalized_glb": {
+          "normalized_json_sha256": "bbc8aa59bf3e670fdfddb07ff1ebd895680bc403eb878746695d47d2d9691f63",
+          "binary_payload_sha256": "c74cae3783904a1bfca4cf92610a7e7900fc39d846ff582cf3a9c7f1e1f04443"
+        },
+        "settings": {
+          "width": 512,
+          "height": 384,
+          "spacing_m": 0.008,
+          "max_splats": 50000,
+          "seed": 173,
+          "yaw_degrees": 24,
+          "pitch_degrees": 12,
+          "light_direction": [
+            0.8,
+            0.3,
+            -0.5
+          ],
+          "ambient": 0.18
+        },
+        "splat_count": 18268,
+        "splats_sha256": "7a2299546dfe4202785480705d71be494efcc769a86c94a2211c101f135b201d"
+      },
+      "coarse": {
+        "path": "evidence/ink-surface-v051/attempt_b/project/history/ink-observations/0fcc06f05618434880b750f1e2cf74e2/receipt.json",
+        "sha256": "58cf0e4936b9001738318082ba9de55ffe6f2ea4233140294e9f165f3e7a1b86",
+        "glb_sha256": "0928209ac1a18b1fb2929cb3205a5bcca447c6cc454b90ad6d823ee9c4892bf1",
+        "normalized_glb": {
+          "normalized_json_sha256": "bbc8aa59bf3e670fdfddb07ff1ebd895680bc403eb878746695d47d2d9691f63",
+          "binary_payload_sha256": "c74cae3783904a1bfca4cf92610a7e7900fc39d846ff582cf3a9c7f1e1f04443"
+        },
+        "settings": {
+          "width": 512,
+          "height": 384,
+          "spacing_m": 0.018,
+          "max_splats": 50000,
+          "seed": 173,
+          "yaw_degrees": 24,
+          "pitch_degrees": 12,
+          "light_direction": [
+            -0.4,
+            0.8,
+            0.7
+          ],
+          "ambient": 0.35
+        },
+        "splat_count": 3803,
+        "splats_sha256": "63e7584ba72d2dec198ec14f6bdf323ed3b7fec3ac6e88e6c21078810e561063"
+      },
+      "fine": {
+        "path": "evidence/ink-surface-v051/attempt_b/project/history/ink-observations/331da9ae84764ca7a08090d666551d45/receipt.json",
+        "sha256": "18f387e510218461f8b23fac560be6fa4d66462e590655822e90a06051b974dd",
+        "glb_sha256": "64b795456b2e6dd42f58f23ce2182ad49208aae6f7eb0391f54d9053c2de4498",
+        "normalized_glb": {
+          "normalized_json_sha256": "bbc8aa59bf3e670fdfddb07ff1ebd895680bc403eb878746695d47d2d9691f63",
+          "binary_payload_sha256": "c74cae3783904a1bfca4cf92610a7e7900fc39d846ff582cf3a9c7f1e1f04443"
+        },
+        "settings": {
+          "width": 512,
+          "height": 384,
+          "spacing_m": 0.006,
+          "max_splats": 50000,
+          "seed": 173,
+          "yaw_degrees": 24,
+          "pitch_degrees": 12,
+          "light_direction": [
+            -0.4,
+            0.8,
+            0.7
+          ],
+          "ambient": 0.35
+        },
+        "splat_count": 32534,
+        "splats_sha256": "1dcdd48f29c1cc77f150c30153a48ec0bc5cb862018bb2f6c88feaab6f59db2b"
+      }
+    }
+  },
+  "conclusion": {
+    "bounded_visual_correspondence_confirmed": true,
+    "consumer_sampling_coverage_limitations_observed": true,
+    "full_P2_complete": false,
+    "product_accepted": false,
+    "claim": "Actual pixels support coherent identity and retention of the visible painted surface in this rigid edited-mesh source proof. Exact protected-source retention and added-part topology are established by the separate measured records, not by visual inspection alone."
+  },
+  "related_evidence": [
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/qualification-summary.json",
+      "sha256": "b0aab0b7fd1df8bd0b827562c709bda758f6293809c470d0093c10b9da952424"
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/part-addition-retention.json",
+      "sha256": "aaafaf52fcac0df23b2b3d4f3ea73a29de28b41f6de403c09fac8c6cea0fece3"
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/part-addition-independent-glb.json",
+      "sha256": "eafc46874b67b23792f7c6262ab7fd00e49a9c17422ca7aa3c7521ad2476cdf7"
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/atlas-retention.json",
+      "sha256": "f4f674ad0ee8d25cc64e1b912a9bc09a92eb3ea2b0ea95f869c0ea066904b203"
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/surface-retention.json",
+      "sha256": "433d2cfcdeb8ae57f598bfa3dc708206d29f2966ea4118438081ee67946b74d2"
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/independent-glb.json",
+      "sha256": "5499b8f2510200edbe93a7b40eeb710de6cdb64e4759ae7fa477af450cd85b65"
+    },
+    {
+      "path": "evidence/ink-surface-v051/attempt_b/portable-reopen-summary.json",
+      "sha256": "87b6ff65e0718dca224f17ef4b68a4456476ad656b81367dd09e1214ae7768b9"
+    }
+  ],
+  "observer_tests": {
+    "status_path": "evidence/ink-surface-v051/observer-tests-status.json",
+    "status_sha256": "d8bfb70e2f7fabee526b9d8dc96d903153739feb1a14b343a4f58dd7aeca2b72",
+    "command": "PYTHONPATH=app /workspace/scratch/5eb037af064d/p1-runtime/bin/python -m pytest tests/test_ink_observation_v051.py -q",
+    "exit_code": 0,
+    "tests_passed": 28,
+    "elapsed_seconds": 34.48146010099845,
+    "input_sha256": {
+      "tests/test_ink_observation_v051.py": "86bdaf9b16d8dafc033274725394bc89e601285329eac919eb5b8ba36a616f06",
+      "tools/qualify_ink_surface_v051.py": "dc91ce675cf355c71a93d04a722a36c9d51c38b7f1c33206d2edf5d557438c9d"
+    },
+    "implementation_unchanged": true,
+    "stdout": {
+      "path": "evidence/ink-surface-v051/observer-tests.stdout",
+      "sha256": "a366096a55159831e7d6c1331576de7264b16ab0f9c4b180582bba03a2354720"
+    },
+    "stderr": {
+      "path": "evidence/ink-surface-v051/observer-tests.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "warning": "One environment anyio pytest plugin PytestRemovedIn10Warning retained in stdout."
+  }
+}

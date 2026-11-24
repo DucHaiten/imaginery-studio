@@ -1,6 +1,24 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.18](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.19](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Ink quan sát cùng nguồn đồ vật chỉnh sửa được
+
+Lệnh ink.observe đã đi vào đường công cụ thông thường của Studio. Native và Ink đọc cùng mesh, miền bề mặt và vật liệu biên dịch từ nguồn dự án. Mỗi quan sát giữ GLB, ảnh, phụ thuộc và định danh consumer để kiểm lại.
+
+Đồ vật cuối có 14 bộ phận, 438 đỉnh và 366 tam giác. Nét sơn giữ nguyên qua thêm part, tạo lại atlas, chia nhỏ cục bộ và đẩy một vùng 12 mm. Bộ đọc GLB độc lập kiểm đủ các part; mở dự án portable bằng tiến trình mới cho ảnh Ink trùng từng byte. Đã sửa lỗi mất vật liệu khi chọn riêng một part và lỗi dùng lại bằng chứng Ink sau khi nguồn thay đổi.
+
+![Đồ vật cuối qua native](evidence/ink-surface-v051/attempt_b/native-final.png)
+
+![Cùng nguồn cuối qua Ink](evidence/ink-surface-v051/attempt_b/ink-final.png)
+
+105 ca kiểm triển khai và điều phối đạt. Toàn bộ P1 đã chạy lại trên mã mới, giữ hợp đồng gốc, chín điều kiện hoàn thành, hai lượt xem độc lập đủ bảy ảnh native, GLB và dự án mở lại.
+
+Ink hiện còn khe lấy mẫu ở mật độ thấp và một số góc nhìn; texture preview của bài này giảm từ 128 × 96 xuống 64 × 48. Nguồn và GLB giữ bản đầy đủ. Mốc này xác nhận cơ chế trên đồ vật hữu hạn; P2 và nghiệm thu sản phẩm tiếp tục mở. Chỉ mục hiện chọn việc nối miền bề mặt và nét sơn qua refinement của tấm rèm đã có.
+
+[Báo cáo, số đo và API](evidence/ink-surface-v051/README.md) · [Bằng chứng Ink](evidence/ink-surface-v051/qualification-progress19.json) · [P1 trên mã mới](evidence/ink-surface-v051/p1-qualification-progress19.json) · [GLB](evidence/ink-surface-v051/exports/instrument.glb) · [Dự án portable](evidence/ink-surface-v051/exports/instrument.imaginery.zip) · [Công việc hiện hành](docs/development/development_control.json)
+
+Phiên bản repo: [v0.5.1-progress.18](https://github.com/DucHaiten/imaginery-studio/blob/d4f6a1cb2442168f63246de5a886948e6e9a49ac/REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## P1 đã khép vòng trên cảnh phòng qua TaskDriver
 

@@ -1,0 +1,135 @@
+{
+  "schema": "imaginery.p2-next-frontier-reconciliation.v1",
+  "read_only_source_review": true,
+  "repository": "/workspace/scratch/d700dbeb6130/imaginery-studio",
+  "active_locked_implementation": "e95f915898121ca13fb0592f0d64fe1de97f297a8e727c52365ae4eb29f437c5",
+  "original_requirement": {
+    "source": "docs/development/master_plan_contract.json#phases.P2",
+    "work": "References, blockout, parts, thickness, layers, UV/SurfaceDomain, local density and causal probes; rigid asset, cloth and portrait use the same observation/repair mechanism.",
+    "exit": "Geometry and surface pass dedicated inspection views; source and export agree; error causes are probed and repaired with evidence.",
+    "current_control": "docs/development/development_control.json#P2-EXIT",
+    "required_checks": [
+      "asset_source_consumer_agreement",
+      "multiview_surface_review"
+    ]
+  },
+  "reconciliation": [
+    {
+      "area": "rigid",
+      "existing": "Structured editable vise/lamp, manual vertex/UV retention, local refinement, metric SurfaceDomain, atlas/refinement composition, ordered base-color/roughness paint, native/GLB and portable consumers already exist.",
+      "indexes": [
+        "docs/development/production_asset_work_index.json",
+        "docs/development/surface_domain_work_index.json",
+        "docs/development/surface_paint_work_index.json"
+      ],
+      "historical_bases": [
+        "419b2063a7bbe8f1946ba084ef658decff8b4b67aef781434ed099287a5994ef",
+        "2d4030730dbfecfb9f7d18e6d4017580bbd3513afc450a637c143ee3bc82eae2",
+        "808bbf4452bffcde61e23ec260d429c610647cdfaba2552945b67a1851da0744"
+      ],
+      "consumer_record": "evidence/surface_paint_v051/consumer_attempt_f/consumer-summary.json",
+      "retained_scope": "The indexed painted rigid consumer passed 12 checks and 24 material predicates on 13 GLB parts; portable PNG/raw agreement is retained on its own historical basis.",
+      "current_delta": "INK-SOURCE-01 adds a bounded ordinary read-only Ink consumer of the shared compiled rigid source. It does not require reimplementing any of these existing producers."
+    },
+    {
+      "area": "actor_and_portrait",
+      "existing": "Rest/rig/skin SurfaceDomain and paint transport, facial normal policies, oral/ocular regions, owned surface attachments and actual smoothing are implemented and have independent native/animated-GLB/portable consumer records.",
+      "indexes": [
+        "docs/development/native_actor_surface_work_index.json",
+        "docs/development/character_refinement_work_index.json",
+        "docs/development/surface_attachment_work_index.json",
+        "docs/development/attachment_smoothing_work_index.json"
+      ],
+      "retained_actor_scope": "Two-joint native actor surface attempt_c passed 21 checks on 258 vertices/292 triangles, including rest/bend/return and fresh portable reopening.",
+      "retained_portrait_scope": "Latest attachment smoothing index retains 133 byte-exact native mesh comparisons across seven relocated states and six-time parent/attachment GLB consumers. Application basis 71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b, source 1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a.",
+      "actual_open_limits": [
+        "Cropped lower neck/shoulder and recessed lid source remain diagnosed.",
+        "Finished eye optics, anatomy and acting are not qualified.",
+        "Repeated smoothing and owned paint/material-domain migration through smoothing are not qualified.",
+        "Final representative character and R2 perceptual quality acceptance remain false."
+      ],
+      "availability": "Indexes are present. Referenced actor/portrait evidence directories are not present in this sparse checkout; hashes and archive/transport manifests remain indexed. Restore exact retained artifacts before making new current-basis portrait claims. Absence from this checkout is not absence of implementation."
+    },
+    {
+      "area": "cloth",
+      "existing": "The ordinary room curtain already has closed two-sided geometry, 3 mm thickness, folds, rod/bracket support, sill clearance, authored displacement retention and coarse-to-fine correspondence. P1 includes actual native views, full-scene GLB, and portable reopening.",
+      "code": [
+        "app/imaginery/room_authoring.py::_cloth_arrays",
+        "app/imaginery/room_authoring.py::_refine_curtain",
+        "tests/test_room_authoring_v051.py::test_curtain_has_thickness_support_and_preserves_every_edited_coarse_sample"
+      ],
+      "local_inputs": [
+        "evidence/p1-ordinary-room-v051/attempt_c/blockout-source.json",
+        "evidence/p1-ordinary-room-v051/attempt_c/final-source.json",
+        "evidence/p1-ordinary-room-v051/attempt_c/project",
+        "evidence/p1-ordinary-room-v051/exports/room.imaginery.zip"
+      ],
+      "indexed_prior_checks": [
+        "evidence/p1-ordinary-room-v051/attempt_c/qualification-summary.json",
+        "evidence/p1-ordinary-room-v051/attempt_c/portable-reopen-summary.json"
+      ],
+      "observed_gap": {
+        "coarse_grid": [
+          12,
+          16
+        ],
+        "coarse_vertices": 442,
+        "coarse_triangles": 880,
+        "coarse_zero_uv_area_side_triangles": 112,
+        "detailed_grid": [
+          48,
+          64
+        ],
+        "detailed_vertices": 6370,
+        "detailed_triangles": 12736,
+        "detailed_zero_uv_area_side_triangles": 448,
+        "binding": "Read-only prepare_surface_domain_binding was invoked on both actual retained blockout and final room-curtain parts using the retained P1 runtime and current application. Both raise SurfaceDomainError: Metric domain contains degenerate triangle coordinates.",
+        "cause": "Front/back share identical UV at each perimeter location; joining side triangles collapse in that domain.",
+        "refinement": "Existing _refine_curtain explicitly rejects authored UV changes and replaces the geometry mesh without remapping retained surface_domain metadata. Existing generic SurfaceDomain remap accepts copied triangles and interior fans, not the producer's grid refinement."
+      }
+    }
+  ],
+  "selected_next_task": {
+    "proposed_id": "P2-CLOTH-SURFACE-01",
+    "title": "Retain a closed cloth material domain and owned paint through the existing room producer refinement",
+    "original_requirement_ids": [
+      "P2-EXIT",
+      "INK-SHARED-SOURCE"
+    ],
+    "scheduling": "Select after INK-SOURCE-01 results are recorded. Technical prerequisites are the existing ordinary room producer and already implemented domain/paint/native/GLB mechanisms; the Ink observer itself is not a prerequisite for cloth geometry.",
+    "finite_scope": "One existing room curtain, its front/back/edge material domain and coarse-to-fine refinement. Continue ProjectStore/StudioService/AuthoringSession, one source owner, checkpoint-owned edits, existing support and original relation checks.",
+    "ready_inputs": "Reuse a fresh copy or ordinary replay of the retained P1 blockout/config and its dependent geometry, keeping original evidence immutable. Both blockout and final sources/dependencies are locally available.",
+    "implementation_join": [
+      "Declare valid nondegenerate metric cloth charts including front, back and thickness edges, with an explicit correspondence to the closed source geometry.",
+      "Retain domain/chart/paint identity through the producer's exact bounded grid correspondence; preserve all existing coarse authored displacement samples and protected source.",
+      "Use the same domain material compilation for ordinary native and independently decoded GLB output."
+    ],
+    "likely_source_paths": [
+      "app/imaginery/room_authoring.py",
+      "app/imaginery/surface_domain.py"
+    ],
+    "supporting_existing_paths": [
+      "app/imaginery/authoring_geometry.py",
+      "app/imaginery/surface_paint.py",
+      "tests/test_room_authoring_v051.py",
+      "tests/test_surface_domain_v051.py",
+      "tests/test_surface_paint_integration_v051.py",
+      "tools/consume_asset_exports_v051.py"
+    ],
+    "acceptance_checks": [
+      "Valid closed-cloth chart binding through an ordinary owned operation; every material-domain triangle has nonzero area, front/back/edge sampling is unambiguous, declared units and chart identity are retained.",
+      "Apply a visible base-color stroke and separate roughness change before refinement, plus a retained coarse geometric edit. Continue the existing producer through detail; all mapped coarse samples remain exact and original support indices/relations, 3 mm thickness and 10 mm minimum sill clearance remain valid.",
+      "Independent reconstruction verifies domain/chart/paint correspondence on new fine samples, protected entities/materials remain unchanged, and stale domain or invalid correspondence is rejected before a source write.",
+      "Inspect native front, back, edge and grazing views using two declared light directions; report actual fold, thickness, paint placement and roughness observations with source/checkpoint/image identity.",
+      "Independently decode exported GLB positions, faces, UV/material samples using declared numerical tolerances; reopen a portable bundle in a fresh process at another path and reproduce the declared source/consumer samples.",
+      "Run one finite causal intervention and owned repair on the cloth/material/light observation scope and remeasure the same sealed checks, reusing existing diagnosis rather than adding a new diagnosis system."
+    ],
+    "boundaries": [
+      "No new writable scene, vendor upgrade or cloth simulation system.",
+      "No requirement to increase ink.observe triangle/asset budgets or support parented cloth during this task. Detailed curtain already exceeds its bounded 3072-triangle profile.",
+      "No declaration that original P2 is complete: dedicated portrait/current-basis and broader original exit coverage remain separate.",
+      "Preserve historical asset/actor/portrait evidence identities and do not read their obsolete next-frontier strings as the current queue."
+    ],
+    "reason": "This is a concrete integration failure on a retained ordinary source, aligns with original P2's cloth/SurfaceDomain/local-density obligations, has local usable inputs and existing real consumers, and can be closed without restarting rigid or portrait work."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "reviewer": "p1-revalidation-host-assistant",
+  "selected_trial": "lighting",
+  "images": [
+    {
+      "path": "reference.png",
+      "sha256": "09687950b31216869b8b9da2aff076b8cf122be928bf6073cb68030e828a0c23"
+    },
+    {
+      "path": "material-change.png",
+      "sha256": "692ab7cdbafffe59373621157ba861f6dbf1b4b8ed45f15e78e5986824901824"
+    },
+    {
+      "path": "fault.png",
+      "sha256": "22d251800877126bf4ff85725148e712000e0f32c9ede10a63d01def2b08fa80"
+    },
+    {
+      "path": "trial-geometry.png",
+      "sha256": "383f017b5aa3c65f64c1b2c4468792bff0cdafb0e165fe21d86d93c106ddf8cf"
+    },
+    {
+      "path": "trial-material.png",
+      "sha256": "a0c3e9fd0791ca77afa53efab6bca869ab6dd35caab05f0764d49637961c2f6f"
+    },
+    {
+      "path": "trial-lighting.png",
+      "sha256": "512aa501830dc2ccb2105885f570ad453dcd2edf5b5226bf0e036f34f4f8ccb6"
+    }
+  ],
+  "observations": [
+    "I directly inspected all six new diagnostic PNGs: reference, material-change, fault, trial-geometry, trial-material and trial-lighting.",
+    "The material-change image turns the table, chair and sill green while the cyan curtain and room layout remain; the reference image restores the tan wood.",
+    "The controlled light-fault image washes the tabletop, lampshade and lower curtain toward pale white. The geometry trial enlarges the shade and creates a broad bright band across the adjacent wall while retaining that excess brightness.",
+    "The material trial darkens the chair and apron, but a strong tabletop hotspot and the washed curtain remain. The lighting trial returns the table, chair, curtain and wall illumination to the reference appearance without changing their outlines.",
+    "The measured lighting trial is the only one satisfying the complete original ROI and anchor bounds. I select that trial for the new owned repair; this is review of a declared controlled fault, not a claim of discovering an unknown unique physical cause."
+  ]
+}

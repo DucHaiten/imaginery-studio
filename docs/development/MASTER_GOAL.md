@@ -30,7 +30,7 @@ Hướng dựng và hoàn thiện bề mặt dùng chung nguồn khối hoặc m
 
 ## Trạng thái phải đọc trước khi tiếp tục
 
-Điểm tiếp tục hiện hành được chọn trong [development_control.json](development_control.json), sau khi chạy `python tools/development_guard.py next`. Các đoạn theo phiên bản bên dưới giữ lịch sử từng mốc. Chúng không thay danh sách công việc hiện hành. [Đối chiếu P1 ngày 24/11/2026](p1_exit_reconciliation_2026_11_24.md) giữ căn cứ lựa chọn ban đầu. Progress.18 đã kiểm trọn đường TaskDriver phòng trên bản hiện hành và đóng exit P1 bằng [bằng chứng mới](../../evidence/p1-ordinary-room-v051/qualification-progress18.json). Điểm hiện hành là INK-SOURCE-01 thuộc P2.
+Điểm tiếp tục hiện hành được chọn trong [development_control.json](development_control.json), sau khi chạy `python tools/development_guard.py next`. Các đoạn theo phiên bản bên dưới giữ lịch sử từng mốc. Chúng không thay danh sách công việc hiện hành. [Đối chiếu P1 ngày 24/11/2026](p1_exit_reconciliation_2026_11_24.md) giữ căn cứ lựa chọn ban đầu. Progress.18 đã kiểm trọn đường TaskDriver phòng trên bản hiện hành và đóng exit P1 bằng [bằng chứng mới](../../evidence/p1-ordinary-room-v051/qualification-progress18.json). Progress.19 đã kiểm bước quan sát Ink trên đồ vật dùng chung nguồn và chạy lại trọn P1 trên implementation mới. Điểm hiện hành là P2-CLOTH-SURFACE-01, nối miền bề mặt và dữ liệu sơn qua refinement của tấm rèm đã có.
 
 Đọc [chỉ mục triển khai](execution_index.json), [chính sách hiện hành](qualification_policy_2026_11_23.md), [hợp đồng kế hoạch đã xác nhận](master_plan_contract.json) và bằng chứng của mốc đang xử lý. Kiểm HEAD thực tế trước khi sửa mã. Giữ các lượt thất bại và đánh dấu kết quả bị mất hiệu lực khi source, implementation hoặc consumer đổi.
 
@@ -77,3 +77,11 @@ Cơ chế xuất và mở lại không thay cho nghiệm thu hình ảnh. Chất
 P1 đã đạt exit gốc trên cùng nguồn phòng: sửa mép bàn 40 mm, sinh tiếp từ checkpoint đã sửa, giữ phần không phụ thuộc, kiểm cửa và đường đi, thử vật liệu/đèn, đóng rồi mở tiến trình mới, xuất và đọc lại độc lập. Hai AI đã xem đủ bảy ảnh native và ghi 56 nhận xét. Năm gate cùng bảy phép kiểm cuối qua hai lượt gọi riêng. Mã ứng dụng không đổi.
 
 Chỉ mục chọn INK-SOURCE-01 để nối một nguồn đồ vật với lưới chỉnh sửa được và quan sát Ink, dùng SurfaceDomain cùng dữ liệu sơn hiện có. P2 và nghiệm thu sản phẩm còn mở theo đúng hợp đồng hiện hành.
+
+## Điểm tiếp tục sau progress.19
+
+ink.observe đã quan sát nguồn lưới cứng qua cùng bước biên dịch vật liệu dùng cho native và GLB. Đồ vật 14 part giữ nét sơn sau thêm bộ phận, atlas, refinement cục bộ, chỉnh hình học 12 mm và mở lại portable. Lỗi vật liệu của part được chọn và bằng chứng quan sát cũ sau thay đổi nguồn đã được sửa. Hai AI xem ảnh thực; các khe lấy mẫu còn hiện ở mật độ thấp và góc nhìn thay đổi, với phạm vi riêng trong hồ sơ.
+
+P1 được thực thi lại bằng helper và hợp đồng gốc trên implementation mới, đạt chín điều kiện, hai lượt review đủ bảy góc, xuất GLB và mở lại dự án trong tiến trình mới. Bằng chứng progress.18 giữ nguyên danh tính. [Hồ sơ progress.19](../../evidence/ink-surface-v051/README.md) nối nguồn, số đo, ảnh, bản xuất và dữ liệu khôi phục.
+
+Đối chiếu P2 tìm thấy khe tích hợp cụ thể ở rèm phòng hiện có: UV của mặt trước và sau làm các tam giác cạnh có diện tích tọa độ bằng 0; phép gắn miền bề mặt bị từ chối, còn producer chưa chuyển miền và nét sơn qua lưới chi tiết. P2-CLOTH-SURFACE-01 xử lý một tấm rèm bằng các đường nguồn, native, GLB và portable đã tồn tại. Hình học bề dày, nếp gấp, giá đỡ và chỉnh sửa coarse của rèm được giữ làm nền. P2 toàn bộ cùng mục tiêu nhân vật, game và phim tiếp tục mở.

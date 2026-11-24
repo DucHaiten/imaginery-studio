@@ -30,10 +30,10 @@ ASYNC={
 CURRENT_CONTENT={'reference.evaluate','geometry.contact','space.validate','face.evaluate',
                  'workflow.observe','recording.verify','convergence.run','convergence.resume',
                  'material.fit','material.fit_resume'}
-CURRENT_SOURCE={'render.start','render.resume','scene.validate'}
+CURRENT_SOURCE={'render.start','render.resume','scene.validate','ink.observe'}
 EXPORTS={'glb':'export.glb','project':'project.bundle','video':'export.video'}
 PATH_KEYS={'path','output_path','image_path','alignment_path','manifest_path','input_manifest',
-           'compiled_manifest','preview','png','exr','frame_record_path','snapshot_path'}
+           'compiled_manifest','source_manifest','receipt_path','preview','png','exr','frame_record_path','snapshot_path'}
 
 
 def goal_identity(source):

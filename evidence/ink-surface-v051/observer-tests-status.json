@@ -1,0 +1,36 @@
+{
+  "schema": "imaginery.observer-test-execution.v1",
+  "command": "PYTHONPATH=app /workspace/scratch/5eb037af064d/p1-runtime/bin/python -m pytest tests/test_ink_observation_v051.py -q",
+  "argv": [
+    "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_ink_observation_v051.py",
+    "-q"
+  ],
+  "cwd": "/workspace/scratch/d700dbeb6130/imaginery-studio",
+  "environment": {
+    "PYTHONPATH": "app"
+  },
+  "started_utc": "2026-11-24T06:53:42.477669+00:00",
+  "finished_utc": "2026-11-24T06:54:16.959545+00:00",
+  "elapsed_seconds": 34.48146010099845,
+  "exit_code": 0,
+  "tests_passed": 28,
+  "implementation_hash_before": "e95f915898121ca13fb0592f0d64fe1de97f297a8e727c52365ae4eb29f437c5",
+  "implementation_hash_after": "e95f915898121ca13fb0592f0d64fe1de97f297a8e727c52365ae4eb29f437c5",
+  "input_sha256": {
+    "tests/test_ink_observation_v051.py": "86bdaf9b16d8dafc033274725394bc89e601285329eac919eb5b8ba36a616f06",
+    "tools/qualify_ink_surface_v051.py": "dc91ce675cf355c71a93d04a722a36c9d51c38b7f1c33206d2edf5d557438c9d"
+  },
+  "inputs_unchanged": true,
+  "stdout": {
+    "path": "evidence/ink-surface-v051/observer-tests.stdout",
+    "sha256": "a366096a55159831e7d6c1331576de7264b16ab0f9c4b180582bba03a2354720"
+  },
+  "stderr": {
+    "path": "evidence/ink-surface-v051/observer-tests.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "Actual required observer suite using the pinned Node worker; not full P2 or product acceptance."
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "imaginery.p1-revalidation-plan.v1",
+  "status": "prepared_waiting_for_final_application_hash",
+  "scope": "Run the unchanged ordinary P1 room qualification on the new sealed implementation; original nine exit checks, five gates, seven final checks and two actual final image reviewers remain required.",
+  "working_directory": "/workspace/scratch/d700dbeb6130/imaginery-studio",
+  "python": "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+  "environment": {
+    "PYTHONPATH": "app:tools",
+    "IMAGINERY_RENDER_THREADS": "2",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "runner": "evidence/ink-surface-v051/p1-revalidation/run_p1.py",
+  "basis": "evidence/ink-surface-v051/p1-revalidation/sealed-basis.json",
+  "output": "evidence/ink-surface-v051/p1-revalidation/attempt_a",
+  "logs": "evidence/ink-surface-v051/p1-revalidation/logs",
+  "common_arguments": [
+    "--basis", "evidence/ink-surface-v051/p1-revalidation/sealed-basis.json"
+  ],
+  "original_argument_suffix": [
+    "--output", "evidence/ink-surface-v051/p1-revalidation/attempt_a"
+  ],
+  "ordered_invocations": [
+    {"id": "01", "phase": "create", "requires": "Root supplies final stable application hash; runtime and original probe identities match the sealed basis."},
+    {"id": "02", "phase": "edit", "requires": "Create passes and host inspects before-hero.png and before-detail.png."},
+    {"id": "03", "phase": "pause", "requires": "Edit passes, preserving the 40 mm local table edit and rejected door collision."},
+    {"id": "04", "phase": "reopen", "requires": "Separate interpreter after pause."},
+    {"id": "05", "phase": "review", "review_file": "reviews/blockout.json", "requires": "Actual host sees before-hero.png, before-detail.png, after-detail.png and after-appearance.png and binds current authoring checkpoint."},
+    {"id": "06", "phase": "advance", "requires": "Blockout review authorizes structure."},
+    {"id": "07", "phase": "space", "requires": "Structure exists; door and collider checks run before diagnostic edits."},
+    {"id": "08", "phase": "diagnosis-prepare", "requires": "Unpaused current structure and original pending build; render controlled source alternatives."},
+    {"id": "09", "phase": "diagnosis-apply", "review_file": "reviews/diagnosis.json", "requires": "Actual host sees all six images listed in diagnosis/prepare-summary.json, binds each SHA and records diagnosis observations before applying selected lighting repair."},
+    {"id": "10", "phase": "review", "review_file": "reviews/structure-repaired.json", "requires": "Actual host sees structure, two spatial frames, six diagnostic alternatives and repaired.png, then binds the current structure checkpoint."},
+    {"id": "11", "phase": "advance", "requires": "Consume the dirty structure chunk while preserving accepted table placement, open door and local mesh edit."},
+    {"id": "12", "phase": "review", "review_file": "reviews/structure-refreshed.json", "requires": "Actual host sees the newly rendered structure frame and binds its current checkpoint before the detail chunk."},
+    {"id": "13", "phase": "advance", "requires": "Run final detail and all seven original native cameras at 960 by 720, 64 samples per pixel, with OIDN."},
+    {"id": "14", "phase": "final-review", "review_file": "reviews/final-workflow.json", "requires": "Identified first AI reviewer directly inspects every current full-size native view and writes four source-bound observations per view."},
+    {"id": "15", "phase": "final-review", "review_file": "reviews/final-independent.json", "requires": "A separate identified AI reviewer directly inspects every current full-size native view and writes its own four source-bound observations per view."},
+    {"id": "16", "phase": "finish", "requires": "Both actual reviews satisfy the original review contract; rerun original verification and final checks, then export GLB and portable project."},
+    {"id": "17", "phase": "portable-reopen", "requires": "Fresh interpreter opens the new portable archive at a new path, checks dependency closure and renders native output."},
+    {"id": "18", "phase": "audit", "requires": "Fresh interpreter checks all nine original P1 obligations, unchanged contract, final source/camera/image identities, independent GLB arrays and fresh-process proofs."}
+  ],
+  "original_exit_checks": [
+    "source_recipe_part_camera_identity",
+    "blockout_checkpoint_local_edit",
+    "manual_edit_survives_detail",
+    "door_relation_collider_paths_two_views",
+    "material_light_invalidation_diagnosis",
+    "fresh_process_continue_independent_exports",
+    "same_source_continuation",
+    "ordinary_task_final_checks",
+    "two_actual_host_reviews"
+  ],
+  "evidence_policy": "Every invocation is source-hash checked before and after, with a separate runner receipt, original process receipt and captured log. Keep errors and all raw outputs. Do not copy earlier reviews, source identities or conclusions into this attempt.",
+  "application_change_policy": "If any application or original probe byte changes after sealing, stop this attempt, preserve it, and request a new sealed basis and fresh output directory from root.",
+  "runtime_note": "Reuse the existing p1-runtime virtual environment for Mitsuba, Dr.Jit, OIDN, FCL, Trimesh, pygltflib and NumPy. Vendor Ink and native application plugins must be materialized from the new workspace; generated native payloads must exist before sealing because implementation_hash includes them. No additional runtime directory is required when package imports and native overlays are available.",
+  "estimated_cost_basis": "Previous identical P1 command phases totaled approximately 535 seconds excluding host image reviews, environment preparation and publication. New timings must be measured rather than copied.",
+  "acceptance": "The resulting qualification-summary.json may support current P1 only after all recorded checks and actual reviews pass. P2 and complete product acceptance remain separate."
+}

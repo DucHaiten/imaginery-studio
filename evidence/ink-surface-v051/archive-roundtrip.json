@@ -1,0 +1,37 @@
+{
+  "schema": "imaginery.evidence-roundtrip.v1",
+  "archive_sha256": "5219e3c63dc43bd3dca2e72b2eb8252fd5b824cce5147cfbe39c94dddf3a788c",
+  "files_restored_and_rechecked": 6396,
+  "unique_payloads": 1698,
+  "every_original_and_restored_file_matches_archive": true,
+  "excluded_paths": [],
+  "elapsed_seconds": 8.17760259699935,
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "evidence/ink-surface-v051/join_evidence.py",
+        "/workspace/scratch/d700dbeb6130/ink-surface-v051-joined.zip"
+      ],
+      "result": {
+        "status": "verified",
+        "path": "/workspace/scratch/d700dbeb6130/ink-surface-v051-joined.zip",
+        "size": 239442100,
+        "sha256": "5219e3c63dc43bd3dca2e72b2eb8252fd5b824cce5147cfbe39c94dddf3a788c"
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "evidence/ink-surface-v051/evidence_archive.py",
+        "restore",
+        "/workspace/scratch/d700dbeb6130/ink-surface-v051-joined.zip",
+        "/workspace/scratch/d700dbeb6130/ink-surface-roundtrip"
+      ],
+      "result": {
+        "destination": "/workspace/scratch/d700dbeb6130/ink-surface-roundtrip",
+        "restored_files": 6396
+      }
+    }
+  ]
+}

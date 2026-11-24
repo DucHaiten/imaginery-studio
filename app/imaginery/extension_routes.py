@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 
 TOOLS={
+ 'ink.observe':'Observe one current rigid authored mesh through pinned Ink splats, retaining source and consumer identities and measured preview limits',
  'authoring.create':'Create an owned editable production session with retained stage checkpoints',
  'authoring.read':'Read the current editable checkpoint, native observation handles and bounded geometry pages',
  'authoring.inspect':'Measure producer completion, current source identity and declared spatial relations without accepting final visual quality',
@@ -182,6 +183,9 @@ TOOLS={
 }
 
 def dispatch(service,name,args):
+    if name=='ink.observe':
+        from .ink_observation import observe
+        return observe(service,args)
     if name=='actor.smooth_surface':
         from .appearance_smoothing import dispatch_smoothing
         return dispatch_smoothing(service,args)
