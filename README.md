@@ -1,6 +1,18 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.17](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.18](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## P1 đã khép vòng trên cảnh phòng qua TaskDriver
+
+Đường dựng, quan sát, sửa, tiếp tục, lưu/mở và xuất đã hoàn thành trên bản mã hiện hành với hợp đồng gốc. Mép bàn sửa 40 mm còn nguyên qua các checkpoint; cửa và đường đi được kiểm trên cùng nguồn; vật liệu/đèn được thử và sửa bằng ảnh native. Hai AI đã xem đủ bảy góc và ghi 56 nhận xét. Năm gate cùng bảy phép kiểm cuối qua hai lượt gọi riêng; GLB và dự án portable được đọc lại độc lập.
+
+Cảnh cuối có 37 bộ phận, 8.685 đỉnh và 14.756 tam giác. Ảnh native 960 × 720, 64 mẫu/pixel. Mã ứng dụng và các bằng chứng cũ giữ nguyên. Chỉ mục đã đóng P1 và chọn INK-SOURCE-01 thuộc P2 để nối biểu diễn Ink với lưới chỉnh sửa trên một nguồn đồ vật dùng chung.
+
+![Phòng native sau khi tiếp tục từ nguồn đã sửa](evidence/p1-ordinary-room-v051/final-images/interior.png)
+
+[Báo cáo và số liệu](evidence/p1-ordinary-room-v051/README.md) · [Bằng chứng gắn nguồn](evidence/p1-ordinary-room-v051/qualification-progress18.json) · [GLB](evidence/p1-ordinary-room-v051/exports/room.glb) · [Dự án portable](evidence/p1-ordinary-room-v051/exports/room.imaginery.zip) · [Công việc hiện hành](docs/development/development_control.json)
+
+Phiên bản repo: [v0.5.1-progress.17](https://github.com/DucHaiten/imaginery-studio/blob/3fafa2fdb9fad025c6f5d01fe1d48fca6b2d57af/REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Kiểm điều phối trên checkout một phần của GitHub
 

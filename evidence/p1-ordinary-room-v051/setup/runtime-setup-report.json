@@ -1,0 +1,227 @@
+{
+  "scope": "Native Linux CPU runtime setup only; not a P1 task qualification receipt",
+  "source_commit": "3fafa2fdb9fad025c6f5d01fe1d48fca6b2d57af",
+  "requirements_blob": "87f5775856c3efa897bd602df26ded098a0ec51b",
+  "python": "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+  "venv_mode": "system-site-packages; new installations restricted to venv; global packages unchanged",
+  "environment": {
+    "PYTHONPATH": "/workspace/scratch/5eb037af064d/imaginery-studio/app",
+    "IMAGINERY_RENDER_THREADS": "2"
+  },
+  "native_wheel_render": {
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "variant": "llvm_ad_rgb",
+    "shape": [
+      32,
+      32,
+      3
+    ],
+    "finite": true,
+    "min": 0.061131227761507034,
+    "max": 1.0,
+    "mean": 0.7558318972587585
+  },
+  "studio_native_smoke": {
+    "studio_runtime": {
+      "variant": "llvm_ad_rgb",
+      "threads": 2,
+      "exr_threadpool": {
+        "installed": false,
+        "observed_native_threads": 2,
+        "dispatch": "upstream_with_available_workers"
+      }
+    },
+    "oidn": {
+      "finite": true,
+      "shape": [
+        32,
+        32,
+        3
+      ],
+      "receipt": {
+        "algorithm": "Intel Open Image Denoise RT",
+        "binding_version": "2.5.1.0",
+        "device": "CPU",
+        "hdr": true,
+        "quality": "high",
+        "clean_aux": false,
+        "auxiliary": [],
+        "raw_linear_unchanged": true,
+        "seconds_synchronized": 0.03856790900044871,
+        "nature": "learned denoising postprocess; raw Monte Carlo radiance remains a separate file"
+      }
+    },
+    "r2_filter": {
+      "available": true,
+      "name": "C++ CPU row-parallel",
+      "abi": 1,
+      "source_sha256": "76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2",
+      "library_sha256": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba",
+      "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "authorship": "Original Imaginery implementation; no third-party kernel source"
+    },
+    "fcl": {
+      "overlap_count": 1,
+      "separated_count": 0
+    },
+    "qt_offscreen": {
+      "platform": "offscreen",
+      "qimage_null": false,
+      "dimensions": [
+        8,
+        8
+      ]
+    },
+    "one_thread_runtime": {
+      "variant": "llvm_ad_rgb",
+      "threads": 1,
+      "exr_threadpool": {
+        "installed": true,
+        "dispatch": "caller_executes_when_no_background_worker",
+        "build_sha256": "bf7d39d28e631e6d74502faed679c3a5ac353e888f4ed7efa0fc7a6b5381bcd5",
+        "binary_sha256": "3f78d2a5ed8421ca96016954bf6c36552ca39528e3b51a89df611736b2c59c9c",
+        "render_sampling_changed": false,
+        "codec_changed": false,
+        "additional_threads_created": 0,
+        "observed_native_threads": 1
+      },
+      "exr_roundtrip": {
+        "shape": [
+          4,
+          4,
+          3
+        ],
+        "finite": true,
+        "matches": true,
+        "bytes": 410
+      }
+    },
+    "native_null_surface": {
+      "load_success": true,
+      "receipt": {
+        "plugin": "imaginery_null_volpath",
+        "sha256": "bf064cffceaa6d33ad72eafabaf5aa3efd8c3d14ab81963aeaa35cef87f460f8",
+        "binary": "native/null_surface_transport/plugins/imaginery_null_volpath.so",
+        "source_manifest_sha256": "317f802d6b1587208dcddcc11be8e8e3c1c04488d6db2c6b41aeb1f6d9975a0c",
+        "upstream": "Mitsuba 3.9.1 volpath",
+        "variant": "llvm_ad_rgb",
+        "surface_offset_unit_roundoffs": 16,
+        "upstream_surface_offset_unit_roundoffs": 1500,
+        "offset_policy": "(1 + max(abs(surface_position_m))) * Float32 unit roundoff * 16 along the geometric normal",
+        "scope": "Surface ray origin copies only; native geometry, shading normals, MIS, BSDF and medium transport retained"
+      }
+    }
+  },
+  "packages": {
+    "mitsuba": {
+      "version": "3.9.1",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "drjit": {
+      "version": "1.5.0",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "numpy": {
+      "version": "2.5.5",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "scipy": {
+      "version": "1.18.1",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "pillow": {
+      "version": "13.0.0",
+      "root": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages"
+    },
+    "trimesh": {
+      "version": "4.8.3",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "python-fcl": {
+      "version": "0.7.0.8",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "pybullet": {
+      "installed": false
+    },
+    "pygltflib": {
+      "version": "1.16.5",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "pyoidn": {
+      "version": "2.5.1.0",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "PySide6_Essentials": {
+      "version": "6.10.1",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "shiboken6": {
+      "version": "6.10.1",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "pytest": {
+      "version": "9.2.0",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "ImageIO": {
+      "version": "2.38.2",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "av": {
+      "version": "16.1.0",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "networkx": {
+      "version": "3.7",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "Cython": {
+      "version": "3.3.1",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    },
+    "cffi": {
+      "version": "2.1.1",
+      "root": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages"
+    },
+    "pycparser": {
+      "version": "3.12",
+      "root": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages"
+    }
+  },
+  "pybullet_build": {
+    "state": "wheel_built_successfully_not_installed",
+    "source_version": "3.2.7",
+    "source_sha256": "042879db8d101ac7590dee475fc6aded508b85fe1273fdbbfde1d88bd200e14f",
+    "initial_error": "No compatible wheel for CPython3.12 under only-binary; source build default Python compiler clang++ not installed",
+    "retry": "Exact unmodified source; external runpy wrapper selects GCC/G++, CPU affinity 2, multiprocessing.cpu_count override 1 gives upstream setup 2 compile jobs",
+    "log": "/workspace/scratch/5eb037af064d/p1-runtime/build-pybullet-gcc-compat.log",
+    "second_error": "GCC14 errors on legacy PyObject* to PyArrayObject* pointer conversion in pybullet.c",
+    "compiler": "gcc (Debian 14.2.0-19)",
+    "compatibility_CFLAGS": "-Wno-error=incompatible-pointer-types",
+    "exit_code": 0,
+    "wheels": [
+      {
+        "path": "/workspace/scratch/5eb037af064d/p1-runtime/built-wheels/pybullet-3.2.7-cp312-cp312-linux_x86_64.whl",
+        "bytes": 101994801,
+        "sha256": "0616b972cc06f3c2f34f51d0673cc7ae655cc3aca6db02997e76c7a9622d7837"
+      }
+    ],
+    "installed": false,
+    "reason_not_installed": "Parent confirmed this optional dependency is not a blocker for room/FCL qualification; no further runtime changes."
+  },
+  "observed_tools": {
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "gcc": "/usr/bin/gcc",
+    "g++": "/usr/bin/g++",
+    "clang": false,
+    "cmake": false,
+    "ninja": false
+  },
+  "limits": [
+    "This is a minimal native runtime subset, not a full requirements-runtime installation.",
+    "Native renderer smoke is a 32x32 sphere test. Full TaskDriver/P1 scene qualification belongs to the parent task."
+  ]
+}

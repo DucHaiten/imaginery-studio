@@ -1,0 +1,61 @@
+{
+  "valid": true,
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "active_phase": "P2",
+  "selected_next": {
+    "id": "INK-SOURCE-01",
+    "phase": "P2",
+    "requirement_ids": [
+      "INK-SHARED-SOURCE",
+      "P2-EXIT"
+    ],
+    "depends_on": [
+      "P1-QUALIFY-01"
+    ],
+    "status": "pending",
+    "reason": "After the selected ordinary room qualification, connect one bounded object source to editable mesh and splat observation with existing SurfaceDomain/paint. This is the chosen priority, not an added P1 exit criterion.",
+    "exit_checks": [
+      "editable_source_splat_mesh_join",
+      "surface_edit_retention"
+    ],
+    "allowed_paths": [
+      "AGENTS.md",
+      "README.md",
+      "REPOSITORY_VERSION.json",
+      "docs/development/MASTER_GOAL.md",
+      "docs/development/execution_index.json",
+      "docs/development/development_control.json",
+      "docs/development/ink_surface_work_index.json",
+      "tools/qualify_ink_surface_v051.py",
+      "evidence/ink-surface-v051/"
+    ],
+    "evidence": []
+  },
+  "claims": {
+    "full_P1_complete": true,
+    "full_P2_complete": false,
+    "product_accepted": false
+  },
+  "open_requirements": [
+    "P2-EXIT",
+    "P3-EXIT",
+    "P6-EXIT",
+    "PRODUCT-ACCEPTANCE",
+    "INK-SHARED-SOURCE"
+  ],
+  "waiting_tasks": [
+    {
+      "id": "CHARACTER-01",
+      "status": "blocked",
+      "reason": "Retained neck/shoulder, lids, optics, anatomy and acting work stays in the backlog. Re-select a bounded task with its dependencies and evidence after the P1 reconciliation; existing character source is preserved.",
+      "incomplete_dependencies": []
+    },
+    {
+      "id": "R2-REPLAY-01",
+      "status": "blocked",
+      "reason": "Retain the exact R2 replay and same-frame references. Deferred by current priority; a separate bounded renderer diagnosis may be admitted as independent-ready with a recorded reason.",
+      "incomplete_dependencies": []
+    }
+  ],
+  "scope": "Structural choices and bound evidence identities; not semantic, visual or product acceptance."
+}

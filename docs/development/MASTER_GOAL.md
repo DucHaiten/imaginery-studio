@@ -30,7 +30,7 @@ Hướng dựng và hoàn thiện bề mặt dùng chung nguồn khối hoặc m
 
 ## Trạng thái phải đọc trước khi tiếp tục
 
-Điểm tiếp tục hiện hành được chọn trong [development_control.json](development_control.json), sau khi chạy `python tools/development_guard.py next`. Các đoạn theo phiên bản bên dưới giữ lịch sử từng mốc. Chúng không thay danh sách công việc hiện hành. [Đối chiếu P1 ngày 24/11/2026](p1_exit_reconciliation_2026_11_24.md) xác nhận cơ chế phòng đã có bằng chứng lịch sử, còn đường sản xuất thông thường trên bản hiện hành cần được kiểm trọn vẹn.
+Điểm tiếp tục hiện hành được chọn trong [development_control.json](development_control.json), sau khi chạy `python tools/development_guard.py next`. Các đoạn theo phiên bản bên dưới giữ lịch sử từng mốc. Chúng không thay danh sách công việc hiện hành. [Đối chiếu P1 ngày 24/11/2026](p1_exit_reconciliation_2026_11_24.md) giữ căn cứ lựa chọn ban đầu. Progress.18 đã kiểm trọn đường TaskDriver phòng trên bản hiện hành và đóng exit P1 bằng [bằng chứng mới](../../evidence/p1-ordinary-room-v051/qualification-progress18.json). Điểm hiện hành là INK-SOURCE-01 thuộc P2.
 
 Đọc [chỉ mục triển khai](execution_index.json), [chính sách hiện hành](qualification_policy_2026_11_23.md), [hợp đồng kế hoạch đã xác nhận](master_plan_contract.json) và bằng chứng của mốc đang xử lý. Kiểm HEAD thực tế trước khi sửa mã. Giữ các lượt thất bại và đánh dấu kết quả bị mất hiệu lực khi source, implementation hoặc consumer đổi.
 
@@ -71,3 +71,9 @@ Progress.14 đưa Catmull-Clark vào actor.smooth_surface. Lệnh đã vận hà
 Chuỗi mới có 45 khung native ở 24 fps, dài 1,875 giây, 360 × 450 và 24 spp. R2 dùng lịch sử của 18 bộ phận biến dạng; cả render hình và thu dữ liệu chuyển động thực dùng hai luồng đã yêu cầu. Bộ đọc độc lập kiểm đủ đồng hồ hình và âm thanh. Bản chỉ OIDN được ghép từ các khung đối chứng đã có, giữ riêng clip R2 và toàn bộ raw. Đã xem đủ 45 khung của mỗi bản; chất lượng cảm nhận R2 và nhân vật chưa được nghiệm thu.
 
 Cơ chế xuất và mở lại không thay cho nghiệm thu hình ảnh. Chất lượng cảm nhận của R2 còn false; các đường trên trán, mặt cổ và phần sai lệch rõ hơn sau tái dựng được đối chiếu riêng với cùng khung native hoặc chỉ OIDN. Cổ/vai bị cắt, mí lõm, quang học mắt, giải phẫu và diễn xuất tiếp tục mở. Mục tiêu sáu nhân vật, game thị trấn và hai chế độ phim giữ nguyên; phát hành mốc này không đóng mục tiêu sản phẩm.
+
+## Điểm tiếp tục sau progress.18
+
+P1 đã đạt exit gốc trên cùng nguồn phòng: sửa mép bàn 40 mm, sinh tiếp từ checkpoint đã sửa, giữ phần không phụ thuộc, kiểm cửa và đường đi, thử vật liệu/đèn, đóng rồi mở tiến trình mới, xuất và đọc lại độc lập. Hai AI đã xem đủ bảy ảnh native và ghi 56 nhận xét. Năm gate cùng bảy phép kiểm cuối qua hai lượt gọi riêng. Mã ứng dụng không đổi.
+
+Chỉ mục chọn INK-SOURCE-01 để nối một nguồn đồ vật với lưới chỉnh sửa được và quan sát Ink, dùng SurfaceDomain cùng dữ liệu sơn hiện có. P2 và nghiệm thu sản phẩm còn mở theo đúng hợp đồng hiện hành.

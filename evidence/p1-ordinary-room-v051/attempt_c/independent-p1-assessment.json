@@ -1,0 +1,414 @@
+{
+  "schema": "imaginery.independent-p1-assessment/1",
+  "reviewer": "p1-workflow-independent-reconciliation",
+  "scope": "Read-only reconciliation of the original P1 exit and nine P1-QUALIFY-01 checks against retained attempt_c receipts; no new requirements or app execution.",
+  "status": "satisfied",
+  "material_mismatches": [],
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "task_id": "P1-QUALIFY-01",
+  "source_basis": {
+    "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+    "source_id": "project_00aad671b1f4",
+    "source_revision": 17,
+    "task_id": "3221bd893dc74206a1ff70be433eee58",
+    "session_id": "c808e91f59f5458185c04d2d80cd3d97",
+    "loop_id": "c4e04f3a71614577bf28c22bf2604f93"
+  },
+  "original_contract": {
+    "path": "docs/development/master_plan_contract.json",
+    "sha256": "5207026b558baa7e3200fd0c067376f9af042bb531e8c966a8dcdfa39a7cd61a",
+    "p1_exit": "Mọi thay đổi đến đúng source và consumer; phần không phụ thuộc được giữ; hành động tiếp tục từ checkpoint đã sửa, không sinh lại cảnh từ đầu.",
+    "first_slice_action_count": 6
+  },
+  "findings": [
+    {
+      "check": "source_recipe_part_camera_identity",
+      "status": "satisfied",
+      "finding": "Original size/part/camera goal is retained by the ordinary procedural task, with editable recipe source and stable identities.",
+      "evidence": [
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/create-summary.json",
+          "sha256": "e84eb328d3ee3a76e67f2331c0d6fd1c8e367a1c137264c76df3d82c80d43f0e"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/blockout-source.json",
+          "sha256": "0e56e4ccd1825e2be1ac26f08f1e6a144218f0a2521c44d668d5c269c6eb91ea"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/blockout-geometry.json",
+          "sha256": "c6f6aaef879f5cf499b504ca259554c9d6ed57eae04a84804a0038bcb86fd96f"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/sealed-goal.json",
+          "sha256": "b17c9d570a9f151af56631e2bbe0edcf6e41c49b2bd85f8f1902d827aea57357"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/task-created-result.json",
+          "sha256": "d51a54ed4a7acc89e44d5fc338c85af6f52a401d248dce30aef08a39d646cf01"
+        }
+      ]
+    },
+    {
+      "check": "blockout_checkpoint_local_edit",
+      "status": "satisfied",
+      "finding": "Three seam-coincident vertices moved 40.000021 mm; protected vertices, faces and UV were preserved and an editable checkpoint retained.",
+      "evidence": [
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/edit-request.json",
+          "sha256": "7f4b21f38f1b02bbe0f8b7c2b0c8b35f15c06476c7fe1b5910e9e4809d093a2f"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/edit-response.json",
+          "sha256": "1a7a70954872f84daeb2e991ac3c9f12d6afb10bf43a9c67ee6295609a274f4b"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/edit-summary.json",
+          "sha256": "e8201c7b9629fd7327a888c0676d51dfce23de2e563ddc3709133f1a076a2037"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/edited-table-fingerprint.json",
+          "sha256": "a8ac5c338b4f703c5b083aa9f04930172a42743aaa2a8c8f4c81a36d61a32123"
+        }
+      ]
+    },
+    {
+      "check": "manual_edit_survives_detail",
+      "status": "satisfied",
+      "finding": "Both structure continuations and detail preserve the edited tabletop bytes, the original session and unaffected geometry.",
+      "evidence": [
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/room-detail-f4c5c5f0-summary.json",
+          "sha256": "36b0b5602e80c94dc2a69d6df70c719f078e8456cf7f547869a43ba21a6a783b"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/room-structure-2dfee937-summary.json",
+          "sha256": "a62c5393973c4ddca4435ef1b3d10357646f723bbd28f6939ebf30c0c3fc37e6"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/room-structure-971f8641-summary.json",
+          "sha256": "53d8631565c41befa9423e17919b09099565b66b35bc3b2480178105a90ad532"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/final-source.json",
+          "sha256": "34c22d6d3d9b96285945c8a003c9229fe3896a7b097b97832b0a38cb43aefb52"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/edited-table-fingerprint.json",
+          "sha256": "a8ac5c338b4f703c5b083aa9f04930172a42743aaa2a8c8f4c81a36d61a32123"
+        }
+      ]
+    },
+    {
+      "check": "door_relation_collider_paths_two_views",
+      "status": "satisfied",
+      "finding": "The obstructing proposal is rejected, the accepted placement is measured, closed door blocks, final open doorway is traversed and the wall blocks. Final revision17 has all37colliders and doorway/low-table native views.",
+      "evidence": [
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/blocked-door-response.json",
+          "sha256": "008510dd0692260ad213677c2b3bafc4c2e8d06bb2312d09c7ca407825d7f436"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/door-clearance-safe-proposal-result.json",
+          "sha256": "f08a30a6e71bb3b3a79d78e095d4561966fabb8283644d8d40548f0e633314a9"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/space-summary.json",
+          "sha256": "8d432239f9c652ac1b076c39777831dfc2cb9fc05cfc34fe2530e41af995af47"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/closed-door-sweep-result.json",
+          "sha256": "b3c18b90b8c732de349ac49e0d6cd7a14be13019bb38f81ffd45871f70c2492b"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/final-space-summary.json",
+          "sha256": "1087b82e7ccb4079f7451345e882c2b74cce6009ad713a6766fa0a2980365318"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/final-open-door-sweep-result.json",
+          "sha256": "e0bee45737a7c5395396dce1c6911973e5c3cb6c5cc43432f7c75fddb02b48ad"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/final-solid-wall-sweep-result.json",
+          "sha256": "4fbc6bfb860da52d37b040edabd2dd907c327ec39d5b5d60c4944405666bc723"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/final-review-request-result.json",
+          "sha256": "69d9a057c116873a57621ae1e5d00671fd3dd995964fbbfdd3ebc958876e8dbc"
+        }
+      ]
+    },
+    {
+      "check": "material_light_invalidation_diagnosis",
+      "status": "satisfied",
+      "finding": "Appearance edits invalidate observation while geometry and both relations are reused. Private geometry/material controls fail; the measured light repair passes all sealed observations, applies through the same session and replays idempotently.",
+      "evidence": [
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/diagnosis/change-material-checks.json",
+          "sha256": "ca1eddbca181c7e02ba22050471a859424b659fc8fe459e71b7ebeccc1edc085"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/diagnosis/inject-light-fault-checks.json",
+          "sha256": "ca1eddbca181c7e02ba22050471a859424b659fc8fe459e71b7ebeccc1edc085"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/diagnosis/reference-contract.json",
+          "sha256": "be46dba28da76e9f4d24b9f562ae7e67ff09d7238243a2debb8d47ce9764907c"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/diagnosis/prepare-summary.json",
+          "sha256": "a02fc9b32627670f11ccbadc09dd273e47cc13d133363ad31f7ef6c8727b30eb"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/diagnosis/apply-summary.json",
+          "sha256": "673072193b0a9ac1e230f84d2178ff0b535b5cc4154bddbc2615211bd9ea8a23"
+        }
+      ]
+    },
+    {
+      "check": "fresh_process_continue_independent_exports",
+      "status": "satisfied",
+      "finding": "Pause/reopen retain one checkpoint without duplicate edit/render. Distinct interpreter-instance records establish process boundaries despite repeated namespace PIDs. Independent GLB arrays and relocated portable native rendering consume the final source.",
+      "evidence": [
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/pause-summary.json",
+          "sha256": "582483e75eba130d99ecd2439f73b2c2037accd3a2ec2889ac6db849db2adef7"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/reopen-summary.json",
+          "sha256": "73fb9677e59e300c3fd6ed0339c04510a196b805f96d00fc164481babc076660"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/independent-glb-arrays.json",
+          "sha256": "1f25def5fe910b4920ac2f75b8b60686eca720c7b3f0bf2b038d3b949fbcd4fb"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/portable-reopen-summary.json",
+          "sha256": "8269e03459483694c20a68ddf8f1cf1419cda3deaf6b8119d2713cfa4e37e15a"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/process-pause-1795499392298018725.json",
+          "sha256": "46a977f7a3d5446dfde4e095ac5f0715cfc91cad2e068d4f66adccf8376a0c76"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/process-reopen-1795499406920163613.json",
+          "sha256": "42c7301131827815618cde73016ae1094ff53843047c365af9a702174584df0e"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/process-portable-reopen-1795500299788912774.json",
+          "sha256": "120b60bc7a70624733759b2d9bfa85900989b789649809cde18ae304f3b0a77f"
+        }
+      ]
+    },
+    {
+      "check": "same_source_continuation",
+      "status": "satisfied",
+      "finding": "One project identity and one authoring session continue from edited checkpoints through dependent structure regeneration and final detail; no replacement scene is used.",
+      "evidence": [
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/blockout-source.json",
+          "sha256": "0e56e4ccd1825e2be1ac26f08f1e6a144218f0a2521c44d668d5c269c6eb91ea"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/state.json",
+          "sha256": "48f5b0336a2bd80b5fc3008078cc019ebfa48e21bbd73b133d58c356a7a51eb0"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/final-source.json",
+          "sha256": "34c22d6d3d9b96285945c8a003c9229fe3896a7b097b97832b0a38cb43aefb52"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/room-detail-f4c5c5f0-summary.json",
+          "sha256": "36b0b5602e80c94dc2a69d6df70c719f078e8456cf7f547869a43ba21a6a783b"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/room-structure-2dfee937-summary.json",
+          "sha256": "a62c5393973c4ddca4435ef1b3d10357646f723bbd28f6939ebf30c0c3fc37e6"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/room-structure-971f8641-summary.json",
+          "sha256": "53d8631565c41befa9423e17919b09099565b66b35bc3b2480178105a90ad532"
+        }
+      ]
+    },
+    {
+      "check": "ordinary_task_final_checks",
+      "status": "satisfied",
+      "finding": "The original contract is byte-equivalent as JSON. Five gates and seven original final checks passed two disjoint stable invocation rounds; the ordinary task and both publications completed.",
+      "evidence": [
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/task-created-result.json",
+          "sha256": "d51a54ed4a7acc89e44d5fc338c85af6f52a401d248dce30aef08a39d646cf01"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/completed-loop.json",
+          "sha256": "fc0c71cdc705f329ed42c390a34ed2191004f400f94765b0e35f6bbdc2c1791c"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/run-final-result.json",
+          "sha256": "59fde1c3942a1b22089148b74de8e49635b8b34a374ccdd1383e252507f6c618"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/finish-summary.json",
+          "sha256": "3e78e877378f25beee98ebda5ee0583a897a375d12fa2b80861e67aef4c9e74c"
+        }
+      ]
+    },
+    {
+      "check": "two_actual_host_reviews",
+      "status": "satisfied",
+      "finding": "Two identified AI host reviewers supply 28 current-image-bound observations each across all seven native views. No outstanding defect/uncertain finding is present; these are subjective AI reviews, not human certification.",
+      "evidence": [
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/final-review-request-result.json",
+          "sha256": "69d9a057c116873a57621ae1e5d00671fd3dd995964fbbfdd3ebc958876e8dbc"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/final-review-independent.json",
+          "sha256": "04f2978c484c70096dabe19c37873096313b5646fa32ccff1c400920c3cbe37e"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/final-review-workflow.json",
+          "sha256": "c1ecd843649baf3dd6708ee869b78c6bf2a4667c5c3babd09daec2d6a02a2be9"
+        },
+        {
+          "path": "evidence/p1-ordinary-room-v051/attempt_c/actual-review-inspection-result.json",
+          "sha256": "f92db386b72a96df8d95bda4532076e1e4a466aaa2723b56a5498f16cab67fa9"
+        }
+      ]
+    }
+  ],
+  "original_check_rounds": [
+    {
+      "gate_id": "build",
+      "checks_per_round": 2,
+      "independent_rounds": 2,
+      "disjoint_receipt_ids": true,
+      "same_observed_assertions_and_artifacts": true,
+      "round_receipt_paths": [
+        [
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/0aa27039f6714af080ba98dcc84c8d4e.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/2be7838074474770a0818111e3bd0721.json"
+        ],
+        [
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/54b287d593b9441798a29be303f685c0.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/1f87c44f731441dbb27da57b8f4d858d.json"
+        ]
+      ]
+    },
+    {
+      "gate_id": "observe",
+      "checks_per_round": 1,
+      "independent_rounds": 2,
+      "disjoint_receipt_ids": true,
+      "same_observed_assertions_and_artifacts": true,
+      "round_receipt_paths": [
+        [
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/fa5a4d6a27924d8387c90f02d2f04cc2.json"
+        ],
+        [
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/475eda127b274cc78ce1fe465aa0b7c2.json"
+        ]
+      ]
+    },
+    {
+      "gate_id": "visual_review",
+      "checks_per_round": 1,
+      "independent_rounds": 2,
+      "disjoint_receipt_ids": true,
+      "same_observed_assertions_and_artifacts": true,
+      "round_receipt_paths": [
+        [
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/e462ccd4b08045b5a623f18d3127c0f3.json"
+        ],
+        [
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/6515ba1254144900be603e5d90cc0643.json"
+        ]
+      ]
+    },
+    {
+      "gate_id": "model",
+      "checks_per_round": 1,
+      "independent_rounds": 2,
+      "disjoint_receipt_ids": true,
+      "same_observed_assertions_and_artifacts": true,
+      "round_receipt_paths": [
+        [
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/3789b7c6344341a18aacfa600773f5ad.json"
+        ],
+        [
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/1cee3cc624f041b4ac3ea78619e3f152.json"
+        ]
+      ]
+    },
+    {
+      "gate_id": "portable",
+      "checks_per_round": 1,
+      "independent_rounds": 2,
+      "disjoint_receipt_ids": true,
+      "same_observed_assertions_and_artifacts": true,
+      "round_receipt_paths": [
+        [
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/8379d0a9d4ab4273bd7ea1cde3a68cea.json"
+        ],
+        [
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/fe960e145dbe450fb0d711e0e3dbc9d9.json"
+        ]
+      ]
+    },
+    {
+      "gate_id": "__final__",
+      "checks_per_round": 7,
+      "independent_rounds": 2,
+      "disjoint_receipt_ids": true,
+      "same_observed_assertions_and_artifacts": true,
+      "round_receipt_paths": [
+        [
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/baaae27e29c8499a94055c2ee1f14d9d.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/d74beca0ddaf45ce8f9db06d8efaeb11.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/35e877d1f8774fcd9099228022b15964.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/87ac392a795f47a4926cb19c6905aac9.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/7222845ae4dc4cbdafda6e3b1e7d32d2.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/10fb936971fb46bfbb9bd5c265ebab14.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/4a0339faed6740e1bfea812e74cb2e27.json"
+        ],
+        [
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/775aaf3a23444325af195ce12741bdbd.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/148c4f4425034156baf91366e174fe36.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/4e5a7e0d69a4489888de6bfdce61247a.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/3c52115ab7df48e48a34486e6c3283de.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/21a901bfda7f4a3db9d371226bb5b438.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/b8f9c2e33b50489393b137a0bd688a43.json",
+          "evidence/p1-ordinary-room-v051/attempt_c/project/history/verification_loops/c4e04f3a71614577bf28c22bf2604f93/receipts/0dfc47ed4c8b44118315495d5bbbbbe6.json"
+        ]
+      ]
+    }
+  ],
+  "retained_receipt_validation": {
+    "checked_receipt_count": 26,
+    "receipt_hashes_match": true,
+    "unique_consumed_artifact_count": 99,
+    "artifact_bytes_match": true,
+    "no_current_blockers": true
+  },
+  "measurements": {
+    "native_view_count": 7,
+    "ai_host_reviewers": 2,
+    "observations_per_reviewer": 28,
+    "final_collider_parts": 37,
+    "final_source_revision": 17,
+    "glb_mesh_count": 37,
+    "glb_max_world_error_nm": 44.300327722463045,
+    "glb_tolerance_um": 2.0,
+    "portable_archive_files": 61,
+    "portable_dependency_files": 58
+  },
+  "interpretation_limits": [
+    "Controlled finite diagnosis retains uneliminated hypotheses and does not claim unique hidden-cause discovery.",
+    "Capsule paths are the declared finite sampled routes; no navmesh or continuous capsule certification is asserted.",
+    "Portable proof covers relocated editable source/assets and native rendering, not relocation of an active authoring session.",
+    "Visual acceptance is by two identified AI host reviewers for the stated simple procedural room brief."
+  ],
+  "p1_exit_satisfied": true,
+  "p2_complete": false,
+  "product_accepted": false
+}

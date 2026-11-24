@@ -1,0 +1,367 @@
+{
+  "schema": "imaginery.p1-room-diagnosis/1",
+  "render": {
+    "camera": {
+      "position": [
+        1.68,
+        -1.472,
+        1.65
+      ],
+      "target": [
+        0,
+        0.55,
+        1.1
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 66,
+      "near_clip": 0.02,
+      "far_clip": 1000,
+      "aperture_radius": 0,
+      "focus_distance": 10,
+      "exposure": 0,
+      "profile": "neutral",
+      "distortion": 0,
+      "chromatic_aberration": 0,
+      "grain": 0,
+      "shutter": 0
+    },
+    "settings": {
+      "width": 384,
+      "height": 288,
+      "spp": 64,
+      "batch_spp": 16,
+      "seed": 173,
+      "max_depth": 6,
+      "integrator": "path",
+      "backend": "mitsuba",
+      "device": "cpu",
+      "denoise": false,
+      "aov": false,
+      "transparent_background": false,
+      "release_native_before_postprocess": true
+    },
+    "time": 0,
+    "evaluate": false
+  },
+  "observations": [
+    {
+      "id": "wood-red",
+      "kind": "image_roi",
+      "roi": [
+        200,
+        180,
+        100,
+        22
+      ],
+      "metric": "mean_linear_red",
+      "bounds": [
+        2.4492704522349618,
+        2.653376323254542
+      ],
+      "role": "reference room illumination, sealed before controlled fault"
+    },
+    {
+      "id": "wood-green",
+      "kind": "image_roi",
+      "roi": [
+        200,
+        180,
+        100,
+        22
+      ],
+      "metric": "mean_linear_green",
+      "bounds": [
+        1.0576778045296669,
+        1.1458176215738058
+      ],
+      "role": "reference room illumination, sealed before controlled fault"
+    },
+    {
+      "id": "wood-blue",
+      "kind": "image_roi",
+      "roi": [
+        200,
+        180,
+        100,
+        22
+      ],
+      "metric": "mean_linear_blue",
+      "bounds": [
+        0.3791082920656963,
+        0.4107006497378376
+      ],
+      "role": "reference room illumination, sealed before controlled fault"
+    },
+    {
+      "id": "wall-red",
+      "kind": "image_roi",
+      "roi": [
+        60,
+        80,
+        80,
+        48
+      ],
+      "metric": "mean_linear_red",
+      "bounds": [
+        1.224329323977232,
+        1.3263567676420014
+      ],
+      "role": "reference room illumination, sealed before controlled fault"
+    },
+    {
+      "id": "wall-green",
+      "kind": "image_roi",
+      "roi": [
+        60,
+        80,
+        80,
+        48
+      ],
+      "metric": "mean_linear_green",
+      "bounds": [
+        1.081050832785666,
+        1.1711384021844715
+      ],
+      "role": "reference room illumination, sealed before controlled fault"
+    },
+    {
+      "id": "wall-blue",
+      "kind": "image_roi",
+      "roi": [
+        60,
+        80,
+        80,
+        48
+      ],
+      "metric": "mean_linear_blue",
+      "bounds": [
+        0.7847566854208708,
+        0.85015307587261
+      ],
+      "role": "reference room illumination, sealed before controlled fault"
+    },
+    {
+      "id": "cloth-red",
+      "kind": "image_roi",
+      "roi": [
+        276,
+        32,
+        40,
+        64
+      ],
+      "metric": "mean_linear_red",
+      "bounds": [
+        0.5182145312279463,
+        0.5613990754969418
+      ],
+      "role": "reference room illumination, sealed before controlled fault"
+    },
+    {
+      "id": "cloth-green",
+      "kind": "image_roi",
+      "roi": [
+        276,
+        32,
+        40,
+        64
+      ],
+      "metric": "mean_linear_green",
+      "bounds": [
+        0.8421473200321197,
+        0.9123262633681297
+      ],
+      "role": "reference room illumination, sealed before controlled fault"
+    },
+    {
+      "id": "cloth-blue",
+      "kind": "image_roi",
+      "roi": [
+        276,
+        32,
+        40,
+        64
+      ],
+      "metric": "mean_linear_blue",
+      "bounds": [
+        0.7563424332775176,
+        0.8193709693839774
+      ],
+      "role": "reference room illumination, sealed before controlled fault"
+    },
+    {
+      "id": "room-red",
+      "kind": "image_roi",
+      "roi": [
+        16,
+        16,
+        352,
+        256
+      ],
+      "metric": "mean_linear_red",
+      "bounds": [
+        0.9294928450136583,
+        1.0069505820981297
+      ],
+      "role": "reference room illumination, sealed before controlled fault"
+    },
+    {
+      "id": "room-green",
+      "kind": "image_roi",
+      "roi": [
+        16,
+        16,
+        352,
+        256
+      ],
+      "metric": "mean_linear_green",
+      "bounds": [
+        0.7549644405706137,
+        0.8178781439514982
+      ],
+      "role": "reference room illumination, sealed before controlled fault"
+    },
+    {
+      "id": "room-blue",
+      "kind": "image_roi",
+      "roi": [
+        16,
+        16,
+        352,
+        256
+      ],
+      "metric": "mean_linear_blue",
+      "bounds": [
+        0.5231648296063941,
+        0.5667618987402602
+      ],
+      "role": "reference room illumination, sealed before controlled fault"
+    },
+    {
+      "id": "anchor-room-table-top",
+      "entity_id": "room-table-top",
+      "local_point": [
+        0.1,
+        0,
+        0
+      ],
+      "expected_world": [
+        0.87,
+        0.55,
+        0.0
+      ],
+      "tolerance_m": 1e-06,
+      "role": "protected existing geometry point"
+    },
+    {
+      "id": "anchor-room-door-leaf",
+      "entity_id": "room-door-leaf",
+      "local_point": [
+        0.1,
+        0,
+        0
+      ],
+      "expected_world": [
+        -1.571715574274766,
+        -2.1103805301908256,
+        0.012
+      ],
+      "tolerance_m": 1e-06,
+      "role": "protected existing geometry point"
+    },
+    {
+      "id": "anchor-room-curtain",
+      "entity_id": "room-curtain",
+      "local_point": [
+        0.1,
+        0,
+        0
+      ],
+      "expected_world": [
+        0.65,
+        1.99,
+        2.6799999999999997
+      ],
+      "tolerance_m": 1e-06,
+      "role": "protected existing geometry point"
+    },
+    {
+      "id": "anchor-room-lamp-shade",
+      "entity_id": "room-lamp-shade",
+      "local_point": [
+        0.1,
+        0,
+        0
+      ],
+      "expected_world": [
+        1.27,
+        0.7100000000000001,
+        0.820000011920929
+      ],
+      "tolerance_m": 1e-06,
+      "role": "protected existing geometry point"
+    }
+  ],
+  "reference_values": {
+    "wood-red": 2.551323387744752,
+    "wood-green": 1.1017477130517364,
+    "wood-blue": 0.39490447090176695,
+    "wall-red": 1.2753430458096167,
+    "wall-green": 1.1260946174850688,
+    "wall-blue": 0.8174548806467404,
+    "cloth-red": 0.539806803362444,
+    "cloth-green": 0.8772367917001247,
+    "cloth-blue": 0.7878567013307475,
+    "room-red": 0.968221713555894,
+    "room-green": 0.786421292261056,
+    "room-blue": 0.5449633641733271
+  },
+  "reference_png_sha256": "09687950b31216869b8b9da2aff076b8cf122be928bf6073cb68030e828a0c23",
+  "reference_exr_sha256": "3fe1206136437260e87861ab73db2c81e5c4c44a48c984c3aba99cacbcab93a1",
+  "bounds_rule": "reference +/- max(0.002, 0.04 * reference), lower clipped at zero",
+  "controlled_fault": {
+    "target": "light:room-lamp-light",
+    "field": "intensity",
+    "value": 64.80000000000001
+  },
+  "alternatives": [
+    {
+      "id": "geometry",
+      "patch": {
+        "target": "entity:room-lamp-shade",
+        "field": "scale",
+        "value": [
+          1.3,
+          1.3,
+          1
+        ]
+      }
+    },
+    {
+      "id": "material",
+      "patch": {
+        "target": "material:room-material-wood",
+        "field": "base_color",
+        "value": [
+          0.0725,
+          0.035,
+          0.01375
+        ]
+      }
+    },
+    {
+      "id": "lighting",
+      "patch": {
+        "target": "light:room-lamp-light",
+        "field": "intensity",
+        "value": 5.4
+      }
+    }
+  ],
+  "bounds_sealed_before_fault": true,
+  "unique_cause_claimed": false,
+  "product_acceptance": false
+}

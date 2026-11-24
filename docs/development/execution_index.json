@@ -45,9 +45,9 @@
     }
   },
   "baseline_commit": "4535cd9520ec06cc2edb669423f3aa37633c26b0",
-  "active_phase": "P1",
-  "active_slice": "p1_ordinary_room_qualification",
-  "full_P1_complete": false,
+  "active_phase": "P2",
+  "active_slice": "ink_shared_source_authoring",
+  "full_P1_complete": true,
   "product_accepted": false,
   "source_owner": "ProjectStore through StudioService and existing AuthoringSession",
   "work_packages": [
@@ -135,13 +135,19 @@
     "Preserve protected actor, facial, timeline, material and manual-edit source while repairing the observed upright front hair strips."
   ],
   "verification": {
-    "scope": "development continuation tooling and read-only P1 source/evidence reconciliation",
-    "test_count": 23,
-    "test_exit_code": 0,
-    "report": "evidence/development-control-v051/qualification-decision-progress17.json",
+    "scope": "Original P1 ordinary room qualification on current application",
+    "report": "evidence/p1-ordinary-room-v051/qualification-progress18.json",
     "application_implementation_unchanged": true,
-    "new_native_execution": false,
-    "full_P1_complete": false,
+    "new_native_execution": true,
+    "named_p1_checks": 9,
+    "original_gates": 5,
+    "original_final_checks": 7,
+    "independent_check_rounds": 2,
+    "actual_ai_reviewers": 2,
+    "native_views": 7,
+    "guard_test_count": 23,
+    "test_exit_code": 0,
+    "full_P1_complete": true,
     "product_accepted": false
   },
   "preserve": [
@@ -276,10 +282,11 @@
     "Preserve parent rig, skin, facial control, timeline, materials and all child geometry while changing only scalp attachment ownership.",
     "Verify78 regression cases,22 independent source checks, actual GLB, portable ZIP,133 native mesh pairs and exact raw PNG/EXR reopening.",
     "Retain45 native R2 frames and same-frame OIDN-only companion with independent metadata, visual and picture/audio consumers.",
-    "Preserve observed R2 quality differences and all failed attempts separately from mechanism and delivery qualification."
+    "Preserve observed R2 quality differences and all failed attempts separately from mechanism and delivery qualification.",
+    "Progress.18: current ordinary P1 room, retained 40 mm edit, source diagnosis, 37 final colliders, two real seven-view reviews, original final checks and fresh independent consumers."
   ],
   "next_dependency_ready_work": [
-    "P1-QUALIFY-01: Historical room probes do not qualify the current ordinary procedural TaskDriver path, its original final checks and actual final reviews. Reuse existing mechanisms; repair only a demonstrated failure."
+    "INK-SOURCE-01: After the selected ordinary room qualification, connect one bounded object source to editable mesh and splat observation with existing SurfaceDomain/paint. This is the chosen priority, not an added P1 exit criterion."
   ],
   "current_diagnosis_checkpoint": {
     "state": "source_and_temporal_quality_followup",
@@ -299,17 +306,17 @@
   "active_work_index": "docs/development/development_control.json",
   "full_P2_complete": false,
   "current_qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
-  "repository_progress_version": "v0.5.1-progress.17",
+  "repository_progress_version": "v0.5.1-progress.18",
   "current_update": {
-    "version": "v0.5.1-progress.17",
+    "version": "v0.5.1-progress.18",
     "publication_state": "published_with_this_version",
-    "previous_published_commit": "a8d32233d0367f7642ef73ceffc6a974cc5d5c86",
+    "previous_published_commit": "3fafa2fdb9fad025c6f5d01fe1d48fca6b2d57af",
     "application_changed": false,
     "application_version": "0.5.1",
     "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
-    "scope": "development_guard_sparse_git_rule_materialization",
-    "decision": "evidence/development-control-v051/qualification-decision-progress17.json",
-    "decision_sha256": "988d1757a6b68a9c5d35bebf0c5ff767c56b89ed70d39b531ffc820581b06f42",
+    "scope": "ordinary_p1_room_current_build_qualification",
+    "decision": "evidence/p1-ordinary-room-v051/qualification-decision-progress18.json",
+    "decision_sha256": "039d275b4917afdf85c87b3284e6e243d4474f4cb47380ac254c3a9f3e5f9b9c",
     "historical_evidence_rewritten": false,
     "product_accepted": false,
     "published_commit_sha": null,
@@ -337,7 +344,7 @@
     "progress_publication": "Publish bounded, verified advances before final target quality; increment the repository version on every publication.",
     "scope_rule": "Do not add old benchmark populations, areas or matrices to this representative set. Apply the dated user policy when older qualification scope differs."
   },
-  "upstream_checked": "a8d32233d0367f7642ef73ceffc6a974cc5d5c86",
+  "upstream_checked": "3fafa2fdb9fad025c6f5d01fe1d48fca6b2d57af",
   "published_update_history": {
     "v0.5.1-progress.6": {
       "version": "v0.5.1-progress.6",
@@ -547,6 +554,21 @@
       "scope": "development_continuation_guard_and_p1_reconciliation",
       "decision": "evidence/development-control-v051/qualification-decision.json",
       "decision_sha256": "039d361b903c316f5397f41159ebcb556ba8a7c77316250633bdfca1c20d8fbe",
+      "historical_evidence_rewritten": false,
+      "product_accepted": false,
+      "published_commit_sha": null,
+      "publication_record": "The containing commit is the publication identity; hosted Actions are checked after publication."
+    },
+    "v0.5.1-progress.17": {
+      "version": "v0.5.1-progress.17",
+      "publication_state": "published_with_this_version",
+      "previous_published_commit": "a8d32233d0367f7642ef73ceffc6a974cc5d5c86",
+      "application_changed": false,
+      "application_version": "0.5.1",
+      "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+      "scope": "development_guard_sparse_git_rule_materialization",
+      "decision": "evidence/development-control-v051/qualification-decision-progress17.json",
+      "decision_sha256": "988d1757a6b68a9c5d35bebf0c5ff767c56b89ed70d39b531ffc820581b06f42",
       "historical_evidence_rewritten": false,
       "product_accepted": false,
       "published_commit_sha": null,
@@ -1480,6 +1502,16 @@
       ],
       "decision": "evidence/attachment-smoothing-v051/qualification-decision.json",
       "decision_sha256": "29eb819df2190632fbb909baff714d907f7e58df1f090d87b5797fb08bc4a0e3"
+    },
+    "v0.5.1-progress.17": {
+      "scope": "development continuation tooling and read-only P1 source/evidence reconciliation",
+      "test_count": 23,
+      "test_exit_code": 0,
+      "report": "evidence/development-control-v051/qualification-decision-progress17.json",
+      "application_implementation_unchanged": true,
+      "new_native_execution": false,
+      "full_P1_complete": false,
+      "product_accepted": false
     }
   },
   "previous_published_update": {
@@ -1548,16 +1580,30 @@
         "Continue lids, eye optics, full anatomy and acting before qualifying the unchanged representative character, town and film outcomes."
       ],
       "reason_for_reconciliation": "Frontier was not mapped to remaining P1 criteria; retained mechanisms remain intact."
+    },
+    {
+      "active_phase": "P1",
+      "active_slice": "p1_ordinary_room_qualification",
+      "active_work_index": "docs/development/development_control.json",
+      "next_dependency_ready_work": [
+        "P1-QUALIFY-01: Historical room probes do not qualify the current ordinary procedural TaskDriver path, its original final checks and actual final reviews. Reuse existing mechanisms; repair only a demonstrated failure."
+      ],
+      "current_development_findings": [
+        "The previous frontier had no explicit link to remaining P1 exit criteria.",
+        "The historical room/diagnosis mechanisms already have bounded evidence; they are not discarded or labeled absent.",
+        "The current ordinary TaskDriver room path and original final review contract remain to be qualified.",
+        "Tooling/input-scoped evidence survives unrelated application changes; application claims need their current implementation."
+      ]
     }
   ],
   "next_task_ids": [
-    "P1-QUALIFY-01"
+    "INK-SOURCE-01"
   ],
   "development_control": "docs/development/development_control.json",
   "current_development_findings": [
-    "The previous frontier had no explicit link to remaining P1 exit criteria.",
-    "The historical room/diagnosis mechanisms already have bounded evidence; they are not discarded or labeled absent.",
-    "The current ordinary TaskDriver room path and original final review contract remain to be qualified.",
-    "Tooling/input-scoped evidence survives unrelated application changes; application claims need their current implementation."
+    "Current ordinary TaskDriver room completed the original contract and final checks with two actual host reviews.",
+    "All six original first-slice actions and the P1 exit now have current application-basis proof.",
+    "No application or historical source/evidence bytes were changed for this qualification.",
+    "The selected dependency-ready work is the bounded P2 Ink/shared editable source connection."
   ]
 }

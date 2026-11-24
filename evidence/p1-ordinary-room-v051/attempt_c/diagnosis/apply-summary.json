@@ -1,0 +1,1260 @@
+{
+  "phase": "owned_light_repair_consumed_by_native_renderer",
+  "checks": {
+    "repair_remeasured_complete_contract": true,
+    "repair_applied_through_owned_session": true,
+    "idempotent_repair_replay": true,
+    "all_current_native_roi_bounds_pass": true,
+    "source_entities_unchanged": true,
+    "all_geometry_bytes_unchanged": true,
+    "original_materials_restored": true,
+    "light_matches_desired_reference": true,
+    "source_camera_and_timeline_unchanged": true,
+    "original_goal_and_criteria_retained": true,
+    "original_task_contract_retained": true,
+    "task_files_unchanged": true,
+    "two_original_relations_retained": true,
+    "relations_pass": true,
+    "both_relation_measurements_reused": true,
+    "no_geometry_relation_recomputed": true,
+    "new_checkpoint_committed": true,
+    "goal_not_auto_accepted": true,
+    "vertices_bitwise_equal": true,
+    "faces_bitwise_equal": true,
+    "uv_bitwise_equal": true
+  },
+  "native_roi_values": {
+    "wood-red": 2.551323387744752,
+    "wood-green": 1.1017477130517364,
+    "wood-blue": 0.39490447090176695,
+    "wall-red": 1.2753430458096167,
+    "wall-green": 1.1260946174850688,
+    "wall-blue": 0.8174548806467404,
+    "cloth-red": 0.539806803362444,
+    "cloth-green": 0.8772367917001247,
+    "cloth-blue": 0.7878567013307475,
+    "room-red": 0.9682217135532483,
+    "room-green": 0.7864212922597331,
+    "room-blue": 0.5449633641720042
+  },
+  "native_roi_checks": {
+    "wood-red": true,
+    "wood-green": true,
+    "wood-blue": true,
+    "wall-red": true,
+    "wall-green": true,
+    "wall-blue": true,
+    "cloth-red": true,
+    "cloth-green": true,
+    "cloth-blue": true,
+    "room-red": true,
+    "room-green": true,
+    "room-blue": true
+  },
+  "reference_raw_rmse": 5.069477986095635e-10,
+  "reference_raw_max_abs": 2.384185791015625e-07,
+  "session_id": "c808e91f59f5458185c04d2d80cd3d97",
+  "checkpoint_id": "2dfee93792534104a1ca4102cf29bad8",
+  "source_revision": 15,
+  "diagnosis_id": "2b8fccadf3814ee5b7a1405adc6cab17",
+  "repair_trial_id": "9cc77a8b581d439482cb6e7b96c60120",
+  "host_review_sha256": "60f2b8eba89f6b131317f32650ac2f13d23c584761129b6a8c051ab019645688",
+  "spatial_report": {
+    "schema": "imaginery.authoring-relations.v051",
+    "status": "pass",
+    "checks": [
+      {
+        "id": "room-door-table",
+        "kind": "swept_clearance",
+        "relation": {
+          "id": "room-door-table",
+          "kind": "swept_clearance",
+          "a": {
+            "entity_id": "room-door-leaf"
+          },
+          "b": {
+            "entity_id": "room-table-top"
+          },
+          "min_m": 0.01,
+          "motion": {
+            "axis_world": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "pivot_local": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "from_degrees": 0.0,
+            "to_degrees": 95.0,
+            "max_step_degrees": 10.0,
+            "max_samples": 256
+          }
+        },
+        "reused": true,
+        "basis": {
+          "relation": {
+            "id": "room-door-table",
+            "kind": "swept_clearance",
+            "a": {
+              "entity_id": "room-door-leaf"
+            },
+            "b": {
+              "entity_id": "room-table-top"
+            },
+            "min_m": 0.01,
+            "motion": {
+              "axis_world": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot_local": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "from_degrees": 0.0,
+              "to_degrees": 95.0,
+              "max_step_degrees": 10.0,
+              "max_samples": 256
+            }
+          },
+          "a": {
+            "selector": {
+              "entity_id": "room-door-leaf"
+            },
+            "kind": "mesh",
+            "ancestors": [
+              {
+                "id": "room-door-leaf",
+                "parent": "room-floor",
+                "position": [
+                  -1.5630000000000002,
+                  -2.21,
+                  0.012
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  95
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              {
+                "id": "room-floor",
+                "parent": null,
+                "position": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              }
+            ],
+            "world_transform": [
+              [
+                -0.08715574274765824,
+                -0.9961946980917455,
+                0.0,
+                -1.5630000000000002
+              ],
+              [
+                0.9961946980917455,
+                -0.08715574274765824,
+                0.0,
+                -2.21
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.012
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_world_transform": [
+              [
+                -0.0871557667851448,
+                -0.9961947202682495,
+                0.0,
+                -1.562999963760376
+              ],
+              [
+                0.9961947202682495,
+                -0.0871557667851448,
+                0.0,
+                -2.2100000381469727
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.012000000104308128
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "explicit_selection_policy": "includes hidden and no_collision-tagged geometry",
+            "tags": [],
+            "parts": [
+              {
+                "id": "door_leaf",
+                "path": "geometry/authoring/mesh-10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93.ply",
+                "sha256": "10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93"
+              }
+            ]
+          },
+          "b": {
+            "selector": {
+              "entity_id": "room-table-top"
+            },
+            "kind": "mesh",
+            "ancestors": [
+              {
+                "id": "room-table-top",
+                "parent": "room-floor",
+                "position": [
+                  0.77,
+                  0.55,
+                  0.0
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              {
+                "id": "room-floor",
+                "parent": null,
+                "position": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              }
+            ],
+            "world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.77
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.55
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.7699999809265137
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.550000011920929
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "explicit_selection_policy": "includes hidden and no_collision-tagged geometry",
+            "tags": [],
+            "parts": [
+              {
+                "id": "table_top",
+                "path": "geometry/authoring/mesh-92df586d30e1879fa940210c1f297c35f90d1315957c55ed33865480fe49a120.ply",
+                "sha256": "92df586d30e1879fa940210c1f297c35f90d1315957c55ed33865480fe49a120"
+              }
+            ]
+          },
+          "implementation": {
+            "files": {
+              "authoring_relations.py": "c30276f2a1813979d3e8242789326de7fb690e57edc52cf0bff2fa75ff6822dd",
+              "authoring_sweep.py": "af3c10cd94e7d18700f9897c9fd558ba642d8f3d0ef4d31ff81e2a18b08a50eb",
+              "physics.py": "f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626",
+              "meshes.py": "b859e4c2e1c4e889c1a27732482d2870066669574403312471cbe377febca06b",
+              "geometry_v050.py": "8d4059a249b2661643dd4f82770698a19fdd3ae238d566c515bebd05da9c6a3e",
+              "bindings.py": "a844880a413c3a2b25f3601caa0485da5058df40a61223540f6f7b6b5e4a6638",
+              "renderer.py": "a563d33823cd89892c8b30d98d46d9e3f3042d3a32202b0aea51405e8879befc"
+            },
+            "providers": {
+              "numpy": "2.5.5",
+              "scipy": "1.18.1",
+              "trimesh": "4.8.3",
+              "python-fcl": "0.7.0.8",
+              "mitsuba": "3.9.1",
+              "drjit": "1.5.0"
+            }
+          }
+        },
+        "measurement_identity": "df38172a5eb655bc7211974ab0866f54b5e7d235c84864e3f498cf3ad3a3d550",
+        "status": "pass",
+        "reason": null,
+        "violation_margin_m": null,
+        "motion": {
+          "axis_world": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot_local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "from_degrees": 0.0,
+          "to_degrees": 95.0,
+          "max_step_degrees": 10.0,
+          "max_samples": 256
+        },
+        "measurement": {
+          "angular_interval_degrees": [
+            0.0,
+            95.0
+          ],
+          "axis_world": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot_world_m": [
+            -1.5630000000000002,
+            -2.21,
+            0.012
+          ],
+          "radius_bound_m": 0.9262181515411715,
+          "native_rotation_bound_m": 4.130374945424448e-05,
+          "minimum_proven_clearance_m": 2.1309866777870505,
+          "sample_count": 10,
+          "samples": [
+            {
+              "angle_degrees": 4.75,
+              "status": "pass",
+              "reason": null,
+              "measurement": {
+                "minimum_gap_m": 2.2077946728272493,
+                "surfaces_intersect": false,
+                "solid_overlap": false,
+                "solid_closed": [
+                  true,
+                  true
+                ],
+                "a_component_inside_b": false,
+                "b_component_inside_a": false,
+                "nearest_points": [
+                  [
+                    -1.7001065015792847,
+                    -1.2939881086349487,
+                    0.7599999904632568
+                  ],
+                  [
+                    -0.03000001236796379,
+                    0.14999999105930328,
+                    0.7599999904632568
+                  ]
+                ],
+                "contact_count": 0,
+                "method": "FCL triangle BVH surface distance and collision",
+                "scope": "surface separation and complete component containment for closed orientable triangle shells",
+                "gap_interval_m": [
+                  2.2077923865412656,
+                  2.207796959113233
+                ],
+                "world_rounding_bound_m": 1.568884654028176e-07,
+                "analytic_surface_bound_m": 0.0,
+                "native_transform_bound_m": 2.12939748694708e-06,
+                "numerical_tolerance_m": 3.145412126289229e-14,
+                "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+              }
+            },
+            {
+              "angle_degrees": 14.25,
+              "status": "pass",
+              "reason": null,
+              "measurement": {
+                "minimum_gap_m": 2.344830853358431,
+                "surfaces_intersect": false,
+                "solid_overlap": false,
+                "solid_closed": [
+                  true,
+                  true
+                ],
+                "a_component_inside_b": false,
+                "b_component_inside_a": false,
+                "nearest_points": [
+                  [
+                    -1.8494117259979248,
+                    -1.3291797637939453,
+                    0.7599999904632568
+                  ],
+                  [
+                    -0.03000001236796379,
+                    0.14999999105930328,
+                    0.7599999904632568
+                  ]
+                ],
+                "contact_count": 0,
+                "method": "FCL triangle BVH surface distance and collision",
+                "scope": "surface separation and complete component containment for closed orientable triangle shells",
+                "gap_interval_m": [
+                  2.3448285262340463,
+                  2.3448331804828157
+                ],
+                "world_rounding_bound_m": 1.798719387343733e-07,
+                "analytic_surface_bound_m": 0.0,
+                "native_transform_bound_m": 2.1472524146119336e-06,
+                "numerical_tolerance_m": 3.1499691635454574e-14,
+                "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+              }
+            },
+            {
+              "angle_degrees": 23.75,
+              "status": "pass",
+              "reason": null,
+              "measurement": {
+                "minimum_gap_m": 2.492399304244051,
+                "surfaces_intersect": false,
+                "solid_overlap": false,
+                "solid_closed": [
+                  true,
+                  true
+                ],
+                "a_component_inside_b": false,
+                "b_component_inside_a": false,
+                "nearest_points": [
+                  [
+                    -1.9908610582351685,
+                    -1.38853120803833,
+                    0.7599999904632568
+                  ],
+                  [
+                    -0.03000001236796379,
+                    0.14999999105930328,
+                    0.7599999904632568
+                  ]
+                ],
+                "contact_count": 0,
+                "method": "FCL triangle BVH surface distance and collision",
+                "scope": "surface separation and complete component containment for closed orientable triangle shells",
+                "gap_interval_m": [
+                  2.4923969711654044,
+                  2.492401637322698
+                ],
+                "world_rounding_bound_m": 1.7528191396627986e-07,
+                "analytic_surface_bound_m": 0.0,
+                "native_transform_bound_m": 2.1577967011653532e-06,
+                "numerical_tolerance_m": 3.154269380412078e-14,
+                "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+              }
+            },
+            {
+              "angle_degrees": 33.25,
+              "status": "pass",
+              "reason": null,
+              "measurement": {
+                "minimum_gap_m": 2.6449525974775403,
+                "surfaces_intersect": false,
+                "solid_overlap": false,
+                "solid_closed": [
+                  true,
+                  true
+                ],
+                "a_component_inside_b": false,
+                "b_component_inside_a": false,
+                "nearest_points": [
+                  [
+                    -2.1071258762343743,
+                    -1.4874744021940403,
+                    0.7599999904632568
+                  ],
+                  [
+                    -0.03000001236796379,
+                    0.14999999105930328,
+                    0.7599999904632568
+                  ]
+                ],
+                "contact_count": 0,
+                "method": "FCL triangle BVH surface distance and collision",
+                "scope": "surface separation and complete component containment for closed orientable triangle shells",
+                "gap_interval_m": [
+                  2.64495025250972,
+                  2.6449549424453607
+                ],
+                "world_rounding_bound_m": 1.8556857922964076e-07,
+                "analytic_surface_bound_m": 0.0,
+                "native_transform_bound_m": 2.159399209535019e-06,
+                "numerical_tolerance_m": 3.1581945310896545e-14,
+                "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+              }
+            },
+            {
+              "angle_degrees": 42.75,
+              "status": "pass",
+              "reason": null,
+              "measurement": {
+                "minimum_gap_m": 2.757653122557155,
+                "surfaces_intersect": false,
+                "solid_overlap": false,
+                "solid_closed": [
+                  true,
+                  true
+                ],
+                "a_component_inside_b": false,
+                "b_component_inside_a": false,
+                "nearest_points": [
+                  [
+                    -1.8841544253909326,
+                    -1.8912648513892893,
+                    0.7150000333786011
+                  ],
+                  [
+                    -0.03000001236796379,
+                    0.14999999105930328,
+                    0.7150000333786011
+                  ]
+                ],
+                "contact_count": 0,
+                "method": "FCL triangle BVH surface distance and collision",
+                "scope": "surface separation and complete component containment for closed orientable triangle shells",
+                "gap_interval_m": [
+                  2.7576507798226166,
+                  2.7576554652916934
+                ],
+                "world_rounding_bound_m": 1.8885052723370428e-07,
+                "analytic_surface_bound_m": 0.0,
+                "native_transform_bound_m": 2.1538839788257224e-06,
+                "numerical_tolerance_m": 3.214337907712743e-14,
+                "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+              }
+            },
+            {
+              "angle_degrees": 52.25,
+              "status": "pass",
+              "reason": null,
+              "measurement": {
+                "minimum_gap_m": 2.7941943239663742,
+                "surfaces_intersect": false,
+                "solid_overlap": false,
+                "solid_closed": [
+                  true,
+                  true
+                ],
+                "a_component_inside_b": false,
+                "b_component_inside_a": false,
+                "nearest_points": [
+                  [
+                    -1.552180528640747,
+                    -2.193179130554199,
+                    0.7150000333786011
+                  ],
+                  [
+                    -0.03000001236796379,
+                    0.14999999105930328,
+                    0.7150000333786011
+                  ]
+                ],
+                "contact_count": 0,
+                "method": "FCL triangle BVH surface distance and collision",
+                "scope": "surface separation and complete component containment for closed orientable triangle shells",
+                "gap_interval_m": [
+                  2.7941919987947563,
+                  2.794196649137992
+                ],
+                "world_rounding_bound_m": 1.6832589763923392e-07,
+                "analytic_surface_bound_m": 0.0,
+                "native_transform_bound_m": 2.156845686657429e-06,
+                "numerical_tolerance_m": 3.3432763122624026e-14,
+                "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+              }
+            },
+            {
+              "angle_degrees": 61.75,
+              "status": "pass",
+              "reason": null,
+              "measurement": {
+                "minimum_gap_m": 2.794485495494576,
+                "surfaces_intersect": false,
+                "solid_overlap": false,
+                "solid_closed": [
+                  true,
+                  true
+                ],
+                "a_component_inside_b": false,
+                "b_component_inside_a": false,
+                "nearest_points": [
+                  [
+                    -1.5551050901412964,
+                    -2.191624164581299,
+                    0.7150000333786013
+                  ],
+                  [
+                    -0.03000001236796379,
+                    0.14999999105930328,
+                    0.7150000333786011
+                  ]
+                ],
+                "contact_count": 0,
+                "method": "FCL triangle BVH surface distance and collision",
+                "scope": "surface separation and complete component containment for closed orientable triangle shells",
+                "gap_interval_m": [
+                  2.794483205800787,
+                  2.7944877851883647
+                ],
+                "world_rounding_bound_m": 1.721246149691013e-07,
+                "analytic_surface_bound_m": 0.0,
+                "native_transform_bound_m": 2.117569139614197e-06,
+                "numerical_tolerance_m": 3.441436250014272e-14,
+                "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+              }
+            },
+            {
+              "angle_degrees": 71.25,
+              "status": "pass",
+              "reason": null,
+              "measurement": {
+                "minimum_gap_m": 2.795321003582352,
+                "surfaces_intersect": false,
+                "solid_overlap": false,
+                "solid_closed": [
+                  true,
+                  true
+                ],
+                "a_component_inside_b": false,
+                "b_component_inside_a": false,
+                "nearest_points": [
+                  [
+                    -1.5582462549209595,
+                    -2.190573215484619,
+                    0.7150000333786013
+                  ],
+                  [
+                    -0.03000001236796379,
+                    0.14999999105930328,
+                    0.7150000333786011
+                  ]
+                ],
+                "contact_count": 0,
+                "method": "FCL triangle BVH surface distance and collision",
+                "scope": "surface separation and complete component containment for closed orientable triangle shells",
+                "gap_interval_m": [
+                  2.7953187397011967,
+                  2.7953232674635076
+                ],
+                "world_rounding_bound_m": 1.69385651069452e-07,
+                "analytic_surface_bound_m": 0.0,
+                "native_transform_bound_m": 2.0944954691769765e-06,
+                "numerical_tolerance_m": 3.506125511448799e-14,
+                "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+              }
+            },
+            {
+              "angle_degrees": 80.75,
+              "status": "pass",
+              "reason": null,
+              "measurement": {
+                "minimum_gap_m": 2.796677261095508,
+                "surfaces_intersect": false,
+                "solid_overlap": false,
+                "solid_closed": [
+                  true,
+                  true
+                ],
+                "a_component_inside_b": false,
+                "b_component_inside_a": false,
+                "nearest_points": [
+                  [
+                    -1.5615178346633911,
+                    -2.1900548934936523,
+                    0.7150000333786013
+                  ],
+                  [
+                    -0.03000001236796379,
+                    0.14999999105930328,
+                    0.7150000333786011
+                  ]
+                ],
+                "contact_count": 0,
+                "method": "FCL triangle BVH surface distance and collision",
+                "scope": "surface separation and complete component containment for closed orientable triangle shells",
+                "gap_interval_m": [
+                  2.7966750141938266,
+                  2.79667950799719
+                ],
+                "world_rounding_bound_m": 1.8298397060968703e-07,
+                "analytic_surface_bound_m": 0.0,
+                "native_transform_bound_m": 2.063917675790745e-06,
+                "numerical_tolerance_m": 3.535569393134895e-14,
+                "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+              }
+            },
+            {
+              "angle_degrees": 90.25,
+              "status": "pass",
+              "reason": null,
+              "measurement": {
+                "minimum_gap_m": 2.7985168007354098,
+                "surfaces_intersect": false,
+                "solid_overlap": false,
+                "solid_closed": [
+                  true,
+                  true
+                ],
+                "a_component_inside_b": false,
+                "b_component_inside_a": false,
+                "nearest_points": [
+                  [
+                    -1.5648300647735596,
+                    -2.1900839805603027,
+                    0.7150000333786013
+                  ],
+                  [
+                    -0.03000001236796379,
+                    0.14999999105930328,
+                    0.7150000333786011
+                  ]
+                ],
+                "contact_count": 0,
+                "method": "FCL triangle BVH surface distance and collision",
+                "scope": "surface separation and complete component containment for closed orientable triangle shells",
+                "gap_interval_m": [
+                  2.7985145170520065,
+                  2.798519084418813
+                ],
+                "world_rounding_bound_m": 2.1644280695197637e-07,
+                "analytic_surface_bound_m": 0.0,
+                "native_transform_bound_m": 2.067240561093669e-06,
+                "numerical_tolerance_m": 3.534161963189737e-14,
+                "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+              }
+            }
+          ],
+          "covered_intervals": [
+            {
+              "interval_degrees": [
+                0.0,
+                9.5
+              ],
+              "sample_angle_degrees": 4.75,
+              "motion_bound_m": 0.07680570875421518,
+              "clearance_lower_bound_m": 2.1309866777870505
+            },
+            {
+              "interval_degrees": [
+                9.5,
+                19.0
+              ],
+              "sample_angle_degrees": 14.25,
+              "motion_bound_m": 0.07680570875421518,
+              "clearance_lower_bound_m": 2.268022817479831
+            },
+            {
+              "interval_degrees": [
+                19.0,
+                28.5
+              ],
+              "sample_angle_degrees": 23.75,
+              "motion_bound_m": 0.07680570875421518,
+              "clearance_lower_bound_m": 2.4155912624111893
+            },
+            {
+              "interval_degrees": [
+                28.5,
+                38.0
+              ],
+              "sample_angle_degrees": 33.25,
+              "motion_bound_m": 0.07680570875421518,
+              "clearance_lower_bound_m": 2.568144543755505
+            },
+            {
+              "interval_degrees": [
+                38.0,
+                47.5
+              ],
+              "sample_angle_degrees": 42.75,
+              "motion_bound_m": 0.07680570875421518,
+              "clearance_lower_bound_m": 2.6808450710684015
+            },
+            {
+              "interval_degrees": [
+                47.5,
+                57.0
+              ],
+              "sample_angle_degrees": 52.25,
+              "motion_bound_m": 0.07680570875421518,
+              "clearance_lower_bound_m": 2.717386290040541
+            },
+            {
+              "interval_degrees": [
+                57.0,
+                66.5
+              ],
+              "sample_angle_degrees": 61.75,
+              "motion_bound_m": 0.07680570875421518,
+              "clearance_lower_bound_m": 2.717677497046572
+            },
+            {
+              "interval_degrees": [
+                66.5,
+                76.0
+              ],
+              "sample_angle_degrees": 71.25,
+              "motion_bound_m": 0.07680570875421518,
+              "clearance_lower_bound_m": 2.7185130309469816
+            },
+            {
+              "interval_degrees": [
+                76.0,
+                85.5
+              ],
+              "sample_angle_degrees": 80.75,
+              "motion_bound_m": 0.07680570875421518,
+              "clearance_lower_bound_m": 2.7198693054396115
+            },
+            {
+              "interval_degrees": [
+                85.5,
+                95.0
+              ],
+              "sample_angle_degrees": 90.25,
+              "motion_bound_m": 0.07680570875421518,
+              "clearance_lower_bound_m": 2.7217088082977914
+            }
+          ],
+          "unresolved_intervals": [],
+          "collision_witness": null
+        },
+        "scope": "continuous rigid rotation of selected current geometry against one fixed endpoint; each passing interval has a conservative movement bound",
+        "elapsed_seconds": 0.12076399299985496
+      },
+      {
+        "id": "room-curtain-window-sill",
+        "kind": "clearance",
+        "relation": {
+          "id": "room-curtain-window-sill",
+          "kind": "clearance",
+          "a": {
+            "entity_id": "room-curtain"
+          },
+          "b": {
+            "entity_id": "room-window-sill"
+          },
+          "min_m": 0.01
+        },
+        "reused": true,
+        "basis": {
+          "relation": {
+            "id": "room-curtain-window-sill",
+            "kind": "clearance",
+            "a": {
+              "entity_id": "room-curtain"
+            },
+            "b": {
+              "entity_id": "room-window-sill"
+            },
+            "min_m": 0.01
+          },
+          "a": {
+            "selector": {
+              "entity_id": "room-curtain"
+            },
+            "kind": "mesh",
+            "ancestors": [
+              {
+                "id": "room-curtain",
+                "parent": "room-floor",
+                "position": [
+                  0.55,
+                  1.99,
+                  2.6799999999999997
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              {
+                "id": "room-floor",
+                "parent": null,
+                "position": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              }
+            ],
+            "world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.55
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                1.99
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                2.6799999999999997
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.550000011920929
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                1.9900000095367432
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                2.680000066757202
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "explicit_selection_policy": "includes hidden and no_collision-tagged geometry",
+            "tags": [],
+            "parts": [
+              {
+                "id": "curtain",
+                "path": "geometry/authoring/mesh-057a7f44ee7fbb9e5fd7f161d0dd8436fe098e3c3803398e9675336da04840ab.ply",
+                "sha256": "057a7f44ee7fbb9e5fd7f161d0dd8436fe098e3c3803398e9675336da04840ab"
+              }
+            ]
+          },
+          "b": {
+            "selector": {
+              "entity_id": "room-window-sill"
+            },
+            "kind": "mesh",
+            "ancestors": [
+              {
+                "id": "room-window-sill",
+                "parent": "room-wall-back",
+                "position": [
+                  0.55,
+                  -0.035,
+                  0.725
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              {
+                "id": "room-wall-back",
+                "parent": "room-floor",
+                "position": [
+                  0,
+                  2.3,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              {
+                "id": "room-floor",
+                "parent": null,
+                "position": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              }
+            ],
+            "world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.55
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                2.2649999999999997
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.725
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_world_transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.550000011920929
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                2.2649998664855957
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.7250000238418579
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "explicit_selection_policy": "includes hidden and no_collision-tagged geometry",
+            "tags": [],
+            "parts": [
+              {
+                "id": "window_sill",
+                "path": "geometry/authoring/mesh-bafefdd95fba5383368eab953da6812cf30f717fe51d0c730df16306674ba20d.ply",
+                "sha256": "bafefdd95fba5383368eab953da6812cf30f717fe51d0c730df16306674ba20d"
+              }
+            ]
+          },
+          "implementation": {
+            "files": {
+              "authoring_relations.py": "c30276f2a1813979d3e8242789326de7fb690e57edc52cf0bff2fa75ff6822dd",
+              "authoring_sweep.py": "af3c10cd94e7d18700f9897c9fd558ba642d8f3d0ef4d31ff81e2a18b08a50eb",
+              "physics.py": "f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626",
+              "meshes.py": "b859e4c2e1c4e889c1a27732482d2870066669574403312471cbe377febca06b",
+              "geometry_v050.py": "8d4059a249b2661643dd4f82770698a19fdd3ae238d566c515bebd05da9c6a3e",
+              "bindings.py": "a844880a413c3a2b25f3601caa0485da5058df40a61223540f6f7b6b5e4a6638",
+              "renderer.py": "a563d33823cd89892c8b30d98d46d9e3f3042d3a32202b0aea51405e8879befc"
+            },
+            "providers": {
+              "numpy": "2.5.5",
+              "scipy": "1.18.1",
+              "trimesh": "4.8.3",
+              "python-fcl": "0.7.0.8",
+              "mitsuba": "3.9.1",
+              "drjit": "1.5.0"
+            }
+          }
+        },
+        "measurement_identity": "b2176eaa9a958fcb9f375b6e5f3fc52d35b254cf86af5fa95f21bed3f8edb012",
+        "status": "pass",
+        "reason": null,
+        "violation_margin_m": null,
+        "measurement": {
+          "minimum_gap_m": 0.0495161035342564,
+          "surfaces_intersect": false,
+          "solid_overlap": false,
+          "solid_closed": [
+            true,
+            true
+          ],
+          "a_component_inside_b": false,
+          "b_component_inside_a": false,
+          "nearest_points": [
+            [
+              -0.29325923091100886,
+              2.045484892313777,
+              0.7021904913347614
+            ],
+            [
+              -0.2932592309110087,
+              2.0950000286102295,
+              0.7024999856948853
+            ]
+          ],
+          "contact_count": 0,
+          "method": "FCL triangle BVH surface distance and collision",
+          "scope": "surface separation and complete component containment for closed orientable triangle shells",
+          "gap_interval_m": [
+            0.049515422971320715,
+            0.04951678409719209
+          ],
+          "world_rounding_bound_m": 2.2779936726115325e-07,
+          "analytic_surface_bound_m": 0.0,
+          "native_transform_bound_m": 4.527635303377259e-07,
+          "numerical_tolerance_m": 3.808509158541827e-14,
+          "precision": "Float32 world geometry with source rounding, native transform evaluation and analytic-faceting bounds"
+        },
+        "coverage": {
+          "a": [
+            {
+              "entity_id": "room-curtain",
+              "part_id": "curtain",
+              "triangles": 880,
+              "scope": "triangle_mesh"
+            }
+          ],
+          "b": [
+            {
+              "entity_id": "room-window-sill",
+              "part_id": "window_sill",
+              "triangles": 12,
+              "scope": "triangle_mesh"
+            }
+          ]
+        },
+        "scope": "closed orientable surfaces, surface separation and component containment",
+        "elapsed_seconds": 0.0011155629999848315
+      }
+    ],
+    "requested_count": 2,
+    "measured_count": 0,
+    "reused_count": 2,
+    "elapsed_seconds": 0.13393871300013416,
+    "scope": "only declared source relations; final visual and product acceptance remain separate"
+  },
+  "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+  "hypotheses_eliminated": [],
+  "unique_cause_claimed": false,
+  "full_P1_complete": false,
+  "product_accepted": false,
+  "final_acceptance_supplied": false
+}

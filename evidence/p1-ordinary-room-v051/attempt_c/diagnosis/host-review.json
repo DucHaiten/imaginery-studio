@@ -1,0 +1,38 @@
+{
+  "reviewer": "root-actual-native-diagnosis-review",
+  "selected_trial": "lighting",
+  "images": [
+    {
+      "path": "reference.png",
+      "sha256": "09687950b31216869b8b9da2aff076b8cf122be928bf6073cb68030e828a0c23"
+    },
+    {
+      "path": "material-change.png",
+      "sha256": "692ab7cdbafffe59373621157ba861f6dbf1b4b8ed45f15e78e5986824901824"
+    },
+    {
+      "path": "fault.png",
+      "sha256": "22d251800877126bf4ff85725148e712000e0f32c9ede10a63d01def2b08fa80"
+    },
+    {
+      "path": "trial-geometry.png",
+      "sha256": "383f017b5aa3c65f64c1b2c4468792bff0cdafb0e165fe21d86d93c106ddf8cf"
+    },
+    {
+      "path": "trial-material.png",
+      "sha256": "a0c3e9fd0791ca77afa53efab6bca869ab6dd35caab05f0764d49637961c2f6f"
+    },
+    {
+      "path": "trial-lighting.png",
+      "sha256": "512aa501830dc2ccb2105885f570ad453dcd2edf5b5226bf0e036f34f4f8ccb6"
+    }
+  ],
+  "observations": {
+    "reference": "The wood table and chair remain warm tan, the curtain is cyan, and the lamp is visible above its base. This is the measured reference before the deliberately introduced intensity fault.",
+    "material-change": "The table, chair and visible wood trim turn green while their silhouettes stay fixed. This confirms that the material change reaches the native renderer.",
+    "fault": "The region below the lamp and the lower curtain become visibly washed out; the tabletop has a stronger white highlight than the reference.",
+    "geometry": "The wider shade changes the visible lamp outline and produces a broad bright wall band, while the bright lower-curtain fault remains. This does not restore the reference appearance.",
+    "material": "The wood darkens, especially the chair back and apron, while the excessive light on the lower curtain and tabletop remains. This does not restore the reference appearance.",
+    "lighting": "The curtain and tabletop return close to the reference appearance with the original shade outline and wood color. The recorded native bounds pass only for this tested alternative. Apply this measured intensity repair; this is a controlled fault test."
+  }
+}
