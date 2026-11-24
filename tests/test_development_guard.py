@@ -21,16 +21,18 @@ class DevelopmentGuardTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.hash = "a" * 64
+        self.hash, app_basis = self.write_application_basis("fixture implementation")
         master = {"id": "original-goal", "first_slice": {"actions": ["action-" + str(i) for i in range(6)]},
                   "phases": [{"id": "P" + str(i), "exit": "exit-" + str(i)} for i in range(8)],
                   "continuation": {"rules": ["Record and verify each bounded update"]}}
         self.write("docs/master.json", master)
         self.write("tools/probe.py", "probe implementation")
         self.inputs = [{"path": path, "sha256": self.sha(path)} for path in ("docs/master.json", "tools/probe.py")]
-        requirements = [{"id": key, "phase": "P1", "source": {"contract": "master", "pointer": ptr},
-                         "status": "open", "required_checks": [key + "-check"], "evidence": []}
-                        for key, ptr in guard.P1_SOURCES.items()]
+        sources = {**{key: ("P1", ptr) for key, ptr in guard.P1_SOURCES.items()},
+                   **{guard.PHASE_EXITS[phase]: (phase, f"/phases/{i}/exit") for i, phase in enumerate(guard.PHASES)}}
+        requirements = [{"id": key, "phase": phase, "source": {"contract": "master", "pointer": ptr},
+                         "status": "open", "required_checks": list(guard.EXIT_CHECKS[key]), "evidence": []}
+                        for key, (phase, ptr) in sources.items()]
         requirements.append({"id": "maintenance", "phase": "P0", "source": {"contract": "master", "pointer": "/continuation/rules/0"},
                              "status": "open", "required_checks": ["audit-result"], "evidence": []})
         receipt = {"basis_kind": "application", "implementation_hash": self.hash, "covers": ["audit"], "inputs": self.inputs, "results": {"criteria_count": 7}}
@@ -41,7 +43,8 @@ class DevelopmentGuardTests(unittest.TestCase):
         work = {"id": "room", "phase": "P1", "requirement_ids": ["P1-A01"], "depends_on": ["audit"],
                 "status": "pending", "reason": "Close the remaining room criterion", "exit_checks": ["room-result"],
                 "allowed_paths": ["app/room.py"], "evidence": []}
-        self.data = {"schema": "imaginery.development-control.v1", "goal_id": "original-goal", "implementation_hash": self.hash,
+        self.data = {"schema": "imaginery.development-control.v2", "goal_id": "original-goal", "implementation_hash": self.hash,
+                     "technical_debt": [], "application_basis": app_basis,
                      "contracts": [{"id": "master", "path": "docs/master.json", "sha256": self.sha("docs/master.json")}],
                      "requirements": requirements, "evidence": [{"id": "audit-proof", "path": "evidence/audit/result.json",
                          "sha256": self.sha("evidence/audit/result.json"), "basis_kind": "application", "implementation_hash": self.hash, "covers": ["audit"], "inputs": self.inputs,
@@ -54,6 +57,15 @@ class DevelopmentGuardTests(unittest.TestCase):
         self.execution["next_dependency_ready_work"] = ["room: " + work["reason"]]
         self.write("REPOSITORY_VERSION.json", {"application_implementation_hash": self.hash})
         self.save()
+
+    def write_application_basis(self, code):
+        name = "app/imaginery/room.py"
+        self.write(name, code)
+        files = [{"path": name, "label": "room.py", "sha256": self.sha(name)}]
+        identity = hashlib.sha256(json.dumps([["room.py", files[0]["sha256"]]], separators=(",", ":")).encode()).hexdigest()
+        path = "evidence/application-basis.json"
+        self.write(path, {"implementation_hash": identity, "implementation_files": files})
+        return identity, {"path": path, "sha256": self.sha(path)}
 
     def write(self, name, data):
         path = self.root / name
@@ -82,6 +94,31 @@ class DevelopmentGuardTests(unittest.TestCase):
         receipt["basis_kind"] = basis
         self.write(evidence["path"], receipt)
         evidence["sha256"] = self.sha(evidence["path"])
+
+    def bind_execution(self, row, checks):
+        key = row["id"] + "-consumer"
+        path = f"evidence/consumer/{key}-result.json"
+        wrapper_path = f"evidence/consumer/{key}-qualification.json"
+        assertions = {name: True for name in checks}
+        self.write(path, {"implementation_hash": self.hash, "checks": assertions})
+        inputs = [{"path": path, "sha256": self.sha(path)}]
+        receipt = {"basis_kind": "application", "implementation_hash": self.hash, "covers": [row["id"]],
+                   "inputs": inputs, "results": assertions}
+        self.write(wrapper_path, receipt)
+        evidence = {**receipt, "id": key, "path": wrapper_path, "sha256": self.sha(wrapper_path),
+                    "checks": [{"name": name, "pointer": "/results/" + name, "equals": True} for name in checks],
+                    "executions": [{"path": path, "implementation_pointer": "/implementation_hash",
+                                    "checks": {name: ["/checks/" + name] for name in checks}}]}
+        self.data["evidence"].append(evidence)
+        row["evidence"] = [evidence["id"]]
+        return evidence, receipt
+
+    def verify_p1(self):
+        for row in self.data["requirements"]:
+            if row["id"] in guard.P1_SOURCES:
+                row["status"] = "verified"
+                self.bind_execution(row, row["required_checks"])
+        self.data["claims"]["full_P1_complete"] = self.execution["full_P1_complete"] = True
 
     def test_current_state_and_startup_choose_pending_work(self):
         self.assertEqual(self.validate().report()["selected_next"]["id"], "room")
@@ -181,8 +218,8 @@ class DevelopmentGuardTests(unittest.TestCase):
                 self.reject("evidence check failed")
 
     def test_closure_flags_do_not_override_unproved_criteria(self):
-        for claim, error in [("full_P1_complete", "P1 completion"), ("full_P2_complete", "P2 exit"),
-                             ("product_accepted", "product acceptance")]:
+        for claim, error in [("full_P1_complete", "P1 completion"), ("full_P2_complete", "P2 completion"),
+                             ("product_accepted", "P7 completion")]:
             with self.subTest(claim=claim):
                 self.data["claims"][claim] = True
                 self.execution[claim] = True
@@ -209,13 +246,133 @@ class DevelopmentGuardTests(unittest.TestCase):
                 self.write("tools/probe.py", "probe implementation")
 
     def test_app_change_preserves_tools_receipt_but_invalidates_application_proof(self):
-        self.data["implementation_hash"] = "b" * 64
-        self.write("REPOSITORY_VERSION.json", {"application_implementation_hash": "b" * 64})
+        current, basis = self.write_application_basis("updated application")
+        self.data.update(implementation_hash=current, application_basis=basis)
+        self.write("REPOSITORY_VERSION.json", {"application_implementation_hash": current})
         self.set_basis("inputs")
         control = self.validate()
         self.assertEqual(control.evidence["audit-proof"]["implementation_hash"], self.hash)
         self.set_basis("application")
         self.reject("stale completion evidence")
+
+    def test_app_change_is_detected_even_with_matching_declarations(self):
+        self.write("app/imaginery/room.py", "changed without updating its receipt")
+        self.reject("bound application source changed")
+
+    def test_added_app_module_is_detected(self):
+        self.write("app/imaginery/new.py", "unlisted implementation")
+        self.reject("application module inventory changed")
+
+    def test_phase_cannot_close_on_a_preservation_receipt(self):
+        self.verify_p1()
+        row = next(row for row in self.data["requirements"] if row["id"] == "P2-EXIT")
+        row["status"] = "verified"
+        evidence, receipt = self.bind_execution(row, row["required_checks"])
+        self.data["claims"]["full_P2_complete"] = self.execution["full_P2_complete"] = True
+        self.assertTrue(self.validate().report()["phase_exits"]["P2"]["verified"])
+        execution = evidence.pop("executions")
+        self.reject("completion lacks executed consumer checks")
+        evidence["executions"] = execution
+        receipt["new_original_qualification_rerun_performed"] = False
+        self.write(evidence["path"], receipt)
+        evidence["sha256"] = self.sha(evidence["path"])
+        self.reject("execution cannot use preserved evidence")
+
+    def test_phase_does_not_close_with_a_shortened_contract(self):
+        row = next(row for row in self.data["requirements"] if row["id"] == "P2-EXIT")
+        row["required_checks"].remove("portrait_asset_roundtrip")
+        self.reject("missing original exit checks: P2-EXIT")
+
+    def test_p2_exit_requires_the_ordinary_p1_foundation(self):
+        row = next(row for row in self.data["requirements"] if row["id"] == "P2-EXIT")
+        row["status"] = "verified"
+        self.bind_execution(row, row["required_checks"])
+        self.data["claims"]["full_P2_complete"] = self.execution["full_P2_complete"] = True
+        self.reject("P2 completion claim disagrees")
+
+    def test_debt_blocks_phase_and_only_named_consumers(self):
+        self.verify_p1()
+        row = next(row for row in self.data["requirements"] if row["id"] == "P2-EXIT")
+        row["status"] = "verified"
+        self.bind_execution(row, row["required_checks"])
+        self.write("evidence/finding.json", {"checks": {"delivery_failed": True}})
+        closure = {**self.data["tasks"][1], "id": "repair", "phase": "P2", "requirement_ids": ["P2-EXIT"],
+                   "exit_checks": ["delivery_succeeds"], "independent_ready_reason": "Runnable without room work"}
+        self.data["tasks"].append(closure)
+        self.data["technical_debt"].append({"id": "open-delivery", "phase": "P2", "status": "open", "reason": "Delivery failed",
+            "closure_task": "repair", "blocks_tasks": ["room"], "resolution_checks": closure["exit_checks"],
+            "finding": {"path": "evidence/finding.json", "sha256": self.sha("evidence/finding.json"),
+                        "pointer": "/checks/delivery_failed"}})
+        self.reject("task prerequisites not complete: room \\(open-delivery\\)")
+        self.data["selected_next"] = "repair"
+        self.execution["next_task_ids"] = ["repair"]
+        self.execution["next_dependency_ready_work"] = ["repair: " + closure["reason"]]
+        control = self.validate()
+        self.assertEqual(control.report()["phase_exits"]["P2"], {"verified": False, "open_debt": ["open-delivery"]})
+        self.data["claims"]["full_P2_complete"] = self.execution["full_P2_complete"] = True
+        self.reject("P2 completion claim disagrees")
+
+    def test_debt_cannot_disappear_or_lose_checks_in_a_publication(self):
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(self.root), *args], stderr=subprocess.PIPE).decode().strip()
+        row = {"id": "recorded-debt", "phase": "P2", "finding": {"path": "evidence/report.json"},
+               "resolution_checks": ["actual_roundtrip"], "blocks_tasks": ["room"]}
+        self.data["technical_debt"] = [row]
+        self.save()
+        git("init", "-q")
+        git("add", guard.CONTROL)
+        git("-c", "user.name=Guard Test", "-c", "user.email=guard@example.invalid", "commit", "-qm", "record debt")
+        base = git("rev-parse", "HEAD")
+        self.data["technical_debt"] = []
+        self.save()
+        with self.assertRaisesRegex(ValueError, "removed debt record"):
+            guard.Guard(self.root).preserve_debt(base)
+        self.data["technical_debt"] = [{**row, "resolution_checks": []}]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "changed original debt"):
+            guard.Guard(self.root).preserve_debt(base)
+        self.data["technical_debt"] = [{**row, "blocks_tasks": []}]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "removed debt dependencies"):
+            guard.Guard(self.root).preserve_debt(base)
+
+    def test_resolved_debt_requires_an_executed_fix(self):
+        self.write("evidence/finding.json", {"checks": {"delivery_failed": True}})
+        closure = {**self.data["tasks"][1], "id": "repair", "phase": "P2", "requirement_ids": ["P2-EXIT"],
+                   "status": "completed", "exit_checks": ["delivery_succeeds"]}
+        self.data["tasks"].append(closure)
+        evidence, _ = self.bind_execution(closure, closure["exit_checks"])
+        self.data["technical_debt"] = [{"id": "fixed-delivery", "phase": "P2", "status": "resolved",
+            "reason": "Delivery failed", "closure_task": "repair", "blocks_tasks": ["room"],
+            "resolution_checks": closure["exit_checks"], "finding": {"path": "evidence/finding.json",
+                "sha256": self.sha("evidence/finding.json"), "pointer": "/checks/delivery_failed"}}]
+        self.assertEqual(self.validate().report()["phase_exits"]["P2"]["open_debt"], [])
+        del evidence["executions"]
+        self.reject("completion lacks executed consumer checks: repair")
+
+    def test_execution_is_bound_to_actual_consumer_and_basis(self):
+        row = next(row for row in self.data["requirements"] if row["id"] == "P2-EXIT")
+        evidence, _ = self.bind_execution(row, row["required_checks"])
+        check = evidence["executions"][0]
+        check["path"] = "evidence/not-part-of-attempt.json"
+        self.reject("execution record must be a bound input")
+        check["path"] = evidence["inputs"][0]["path"]
+        check["implementation_pointer"] = "/checks/portrait_asset_roundtrip"
+        self.reject("execution implementation mismatch")
+        check["implementation_pointer"] = "/implementation_hash"
+        check["checks"]["portrait_asset_roundtrip"] = ["/implementation_hash"]
+        self.reject("executed consumer check failed")
+
+    def test_archived_verifier_requires_original_file_bytes(self):
+        self.set_basis("inputs")
+        evidence = self.data["evidence"][0]
+        source, archive = "tools/probe.py", "evidence/audit/original-probe.py"
+        (self.root / archive).write_bytes((self.root / source).read_bytes())
+        self.write(source, "changed verification tooling")
+        evidence["archived_inputs"] = {source: archive}
+        self.validate()
+        self.write(archive, "changed historical file")
+        self.reject("bound evidence input changed: tools/probe.py")
 
     def test_evidence_basis_must_be_explicit_and_match_receipt(self):
         self.data["evidence"][0]["basis_kind"] = "inputs"

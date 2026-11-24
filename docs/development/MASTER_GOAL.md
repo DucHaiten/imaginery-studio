@@ -30,7 +30,7 @@ Hướng dựng và hoàn thiện bề mặt dùng chung nguồn khối hoặc m
 
 ## Trạng thái phải đọc trước khi tiếp tục
 
-Điểm tiếp tục hiện hành là P2-PORTRAIT-HAIR-01 trong [development_control.json](development_control.json). Mốc v0.5.1-progress.20 đã đối chiếu đủ điều kiện gốc của P1, Ink, miền bề mặt rèm, pháp tuyến rèm, bề mặt chân dung và render CPU trên cùng bản mã hiện hành. Nhận xét chân dung cuối ghi các khe tóc mái ở giữa trán; công việc mới sẽ chẩn đoán và sửa vùng này trên nguồn đã giữ, qua đường quan sát, owned edit, native, GLB và portable chung. Khuôn mặt, nét sơn, rig và các attachment khác phải được giữ. Chưa triển khai phép sửa tóc trong mốc này. P1 đã hoàn thành; P2 tổng thể và nghiệm thu sản phẩm còn mở.
+P1 đã đóng đủ điều kiện gốc trên bản ứng dụng Linux CPU hiện hành với vòng TaskDriver, GLB đọc độc lập và dự án mở lại trong tiến trình mới. P2 đã được rà theo các gói công việc gốc. Điểm tiếp tục P2-PORTRAIT-DELIVERY-01 ưu tiên sửa đường xuất toàn bộ chân dung đã bị dừng và kiểm các consumer trong hồ sơ. Các khoản nợ cùng điều kiện đóng nằm trong chỉ mục. [Đối chiếu pha](phase_qualification_audit.md) · [Chỉ mục hiện hành](development_control.json)
 
 Đọc [chỉ mục triển khai](execution_index.json), [chính sách hiện hành](qualification_policy_2026_11_23.md), [hợp đồng kế hoạch đã xác nhận](master_plan_contract.json) và bằng chứng của mốc đang xử lý. Kiểm HEAD thực tế trước khi sửa mã. Giữ các lượt thất bại và đánh dấu kết quả bị mất hiệu lực khi source, implementation hoặc consumer đổi.
 

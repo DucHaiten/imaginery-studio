@@ -28,6 +28,13 @@ declared completed work. The CI workflow performs the same structural check.
 It does not replace actual output reviews or prove semantic relevance by itself.
 User instructions remain authoritative and require no repeated authorization.
 
+Record each discovered prerequisite defect or missing consumer qualification in
+`technical_debt` with its retained finding, closure task, executed checks and
+dependent tasks. The guard derives the eight phase exits from the original plan.
+Check the original consumer on the bound application before closing a phase or
+resolving debt. Declare `requires_phase_exits` for tasks that consume a qualified
+phase output. Preservation evidence continues to support its measured scope.
+
 ## Current user qualification policy
 
 Read `docs/development/qualification_policy_2026_11_23.md` for the user's

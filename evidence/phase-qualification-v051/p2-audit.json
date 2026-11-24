@@ -1,0 +1,321 @@
+{
+  "schema": "imaginery.p2.phase-debt-audit.v1",
+  "reviewer": "Codex progress.22 phase audit",
+  "base_commit": "927e28c5f01f7cc5ed9a2baf3b10afeac0be75c0",
+  "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+  "current_p1_foundation": {
+    "path": "evidence/phase-qualification-v051/p1/run/qualification-summary.json",
+    "sha256": "5912bec307f7299f2e9b2299c0a71260d70be85d921ef5352eba07e4df36fc28"
+  },
+  "reviewed_workpackages": [
+    "WP03",
+    "WP04",
+    "WP05",
+    "WP09",
+    "WP10"
+  ],
+  "original_phase_exit": "Đạt hình học và bề mặt trên các góc kiểm riêng; source và bản xuất thống nhất; nguyên nhân lỗi được thử và sửa có bằng chứng.",
+  "design_and_measurements": [
+    {
+      "path": "docs/development/master_plan_contract.json",
+      "sha256": "5207026b558baa7e3200fd0c067376f9af042bb531e8c966a8dcdfa39a7cd61a"
+    },
+    {
+      "path": "docs/development/accepted_plan/workpackages.json",
+      "sha256": "ade606bb4773127ab537164e43ad14ccca4d3e69b74179d9ac6a6d53ca650c70"
+    },
+    {
+      "path": "docs/development/accepted_plan/acceptance.json",
+      "sha256": "7b8fdc8ff8172e11f4b50d6abf9ea8028507bc7b679d902693c6b4e9cb7b67d7"
+    },
+    {
+      "path": "evidence/progress20/inputs/ink/host-visual-review.json",
+      "sha256": "e00ac736652d1010f241464cfaad5744f68ccf9011fdf95fe56a37275b558aab"
+    },
+    {
+      "path": "evidence/progress20/inputs/portrait/host-final-review.json",
+      "sha256": "003222a837612b14b6d786fdcbe71b22b39c909e0abf118f69fd40220342d7b0"
+    },
+    {
+      "path": "evidence/progress20/qualification-decision.json",
+      "sha256": "978f0c6164e4a046090b91a9ea95eb03177c7c1a7fa6108a34d30a3e68decd34"
+    },
+    {
+      "path": "evidence/actor-region-mutation-v051/delivery/portrait/blocked-delivery-result.json",
+      "sha256": "cae53703af5523ed5fe8a6fd2b0c1ad8f5145036ce0bff012798e83b1fdcb844"
+    },
+    {
+      "path": "evidence/actor-region-mutation-v051/delivery/portrait/bounded-scoped-export.log",
+      "sha256": "9ddd1ee2fd2dd849f1456bb5ba602543b3ed19664046f44fbc1d6255540621c8"
+    }
+  ],
+  "observed_retained_images": [
+    {
+      "path": "evidence/progress20/inputs/prerequisites/ink-fresh/ink-coarse.png",
+      "sha256": "647a2e04b69d584a1feef854b77cec078cbf32dfb9f648ebbbc2a9a794b30547",
+      "observation": "Large triangular gaps fill the instrument panel at the coarse sample setting. The handle, feet and portions of the red painted mark remain identifiable."
+    },
+    {
+      "path": "evidence/progress20/inputs/prerequisites/ink-fresh/ink-camera.png",
+      "sha256": "07c92499e400d20c932c1e6bfe5483a8bd0cac70a656d0470280ce0c8af5998a",
+      "observation": "The changed camera exposes diagonal gaps across the cream surface. The red painted line remains visible."
+    },
+    {
+      "path": "evidence/progress20/inputs/retained/cloth-normal-v051/current/normal-final/baseline-edge-A/native/frame.png",
+      "sha256": "36a344617f1a67146ba446c24bc65ef8c6b48f950ac5f4516c92f7917ea69652",
+      "observation": "Two dark uninterrupted lines are visible near the folds at the grazing edge."
+    },
+    {
+      "path": "evidence/progress20/inputs/retained/cloth-normal-v051/current/normal-final/edge-A/native/frame.png",
+      "sha256": "0f026a1eb2796bcad6fac77db82a3d33440c7b712e80c8139db4db55e25d7bc9",
+      "observation": "The two black lines are absent at the matching repaired view, and the original fold positions and gradient remain visible."
+    },
+    {
+      "path": "evidence/progress20/inputs/portrait/completed-front/frame.png",
+      "sha256": "46b384096bebc9303489d88cf3d2f42dc01c75de0ba16eee7c7ed8975289d057",
+      "observation": "Several dark gaps are visible under the center fringe. The paint across the face is visible and the dark collar has a separate lower outline."
+    },
+    {
+      "path": "evidence/progress20/inputs/portrait/completed-profile/frame.png",
+      "sha256": "1b8bdcf4acfd3fd7488f811981050474843aae28f3672a9ec3fc581fa7308154",
+      "observation": "The dark blue collar projects forward from the throat and an open-looking gap separates part of its edge from the neck."
+    },
+    {
+      "path": "evidence/progress20/inputs/portrait/completed-back/frame.png",
+      "sha256": "d48dc1f10dee26c5ada56f65a68ab7fb0b059dff072d7adeb630eccd991960b8",
+      "observation": "Two darker patches are visible over the upper back. The current view alone does not identify the cause."
+    }
+  ],
+  "workpackage_findings": [
+    {
+      "id": "WP03",
+      "app_files": [
+        {
+          "path": "app/imaginery/reference.py",
+          "sha256": "b7d4cbca5f3c794ee5279ff472519b406f4e3014c6f9e1362d047bb461a23b37"
+        },
+        {
+          "path": "app/imaginery/reconstruction.py",
+          "sha256": "21d3ddb3179665c115c4fe30c516a14b40fd748150bd70bd5284016b6920744b"
+        },
+        {
+          "path": "app/imaginery/reconstruction_images.py",
+          "sha256": "4d3d9cd8daeee802bace685e40cc40df3a0a0a57cb1a5285c49cc60891eae70c"
+        },
+        {
+          "path": "app/imaginery/reconstruction_depth.py",
+          "sha256": "2bf7056f2e4a5c8218e8314c8a0dc7e7980397898a07eeb8fdb09e0205044370"
+        }
+      ],
+      "bounded": "Reference ingestion and fitted reconstruction paths are present.",
+      "open": "A current P2 consumer qualification for held-out views, explicit inference regions, editable part isolation and retained scale is missing.",
+      "debt_id": "P2-REFERENCE-PART-EVIDENCE"
+    },
+    {
+      "id": "WP04",
+      "app_files": [
+        {
+          "path": "app/imaginery/geometry.py",
+          "sha256": "57a69e918e4638e66c6e36092040e435ae9f6079ab74bbd85edb07932bb396e4"
+        },
+        {
+          "path": "app/imaginery/authoring_geometry.py",
+          "sha256": "fb0d68493c26f354f2fa460c116b72809a4831c932d6bf66e8ffb0306bf299a8"
+        },
+        {
+          "path": "app/imaginery/surface_domain.py",
+          "sha256": "0ff0b68050fb80ea17ce1f93070fd7e9a32d95b1dbc079042189ca65a53f7b8d"
+        },
+        {
+          "path": "app/imaginery/ink_observation.py",
+          "sha256": "b0a7a10ccb7c40d01c8537bbaf1cbf2809bf733cbc32430898a009168f4196b4"
+        }
+      ],
+      "bounded": "Shared rigid source and paint retention were verified on the retained instrument; closed cloth refinements and portrait region extension have bounded witnesses.",
+      "open": "Ink preview coverage gaps at coarse spacing and on the alternate camera remain. Detail retention in a widened scope must be demonstrated.",
+      "debt_id": "P2-INK-PREVIEW-COVERAGE"
+    },
+    {
+      "id": "WP05",
+      "app_files": [
+        {
+          "path": "app/imaginery/material_coordinates.py",
+          "sha256": "f7881ca1431b961cc8d04301ea969193ea8b58897de9a63a085ea2864383213d"
+        },
+        {
+          "path": "app/imaginery/authoring_surface_paint.py",
+          "sha256": "0f632d589101cd3c8421f4608ecedfb6abcc3f16c6a79f4034a8240113c2ce2b"
+        },
+        {
+          "path": "app/imaginery/cloth_normals.py",
+          "sha256": "3f3037e0e800142e35dfaf1cff9a8272d0ffac94716b6c66496966c7b54ed41d"
+        },
+        {
+          "path": "app/imaginery/actor_region_extension.py",
+          "sha256": "0e1c6faf1f1e3744fbc2c824349c352c8250afff62c657aa3ff2286c6ae30fad"
+        }
+      ],
+      "bounded": "Cloth layers, owned normal corrections and independent material coordinates are tied to the measured source. The retained portrait extends into upper body geometry.",
+      "open": "Forehead fringe openings, a projecting collar and two dark upper-back patches remain visible on the scoped asset renders.",
+      "debt_ids": [
+        "P2-PORTRAIT-FRINGE-GAPS",
+        "P2-PORTRAIT-COLLAR-BACK"
+      ]
+    },
+    {
+      "id": "WP09",
+      "app_files": [
+        {
+          "path": "app/imaginery/renderer.py",
+          "sha256": "7bc1053ca2d27de978eaa6cabb32e066665acd001304bd8f52fa738a603d5480"
+        },
+        {
+          "path": "app/imaginery/assets.py",
+          "sha256": "9e9c7e7659f846c27a5e36023ae5267f1455c35d2cd4262fba30bcb0fb857dbe"
+        },
+        {
+          "path": "app/imaginery/snapshot.py",
+          "sha256": "42e937d4316fb32808dab43a6622ea886c03a085c003f9706722f42dd717f509"
+        }
+      ],
+      "bounded": "P1 native CPU render and delivery are newly verified. Earlier P2 bounded exports and native observations retain their scope.",
+      "open": "No successful ordinary full retained-portrait GLB, six-clock independent decode, fresh portable reopen or native PNG/EXR pair is confirmed in the progress.21 full-portrait attempt records.",
+      "debt_id": "P2-FULL-PORTRAIT-DELIVERY"
+    },
+    {
+      "id": "WP10",
+      "app_files": [
+        {
+          "path": "app/imaginery/diagnosis.py",
+          "sha256": "3f8de25c755459dee458c4ee574a3079a70c60178a8d47f5fc22ef5faabda03b"
+        },
+        {
+          "path": "app/imaginery/diagnosis_worker.py",
+          "sha256": "211747cba2b9c998363b853399625690712d70aa7fd10c3c2235595855f8a5d8"
+        },
+        {
+          "path": "app/imaginery/verification_loop.py",
+          "sha256": "00e9ddc9e2441979c77e354c902b6578986adf1f6b47ab0f8ebdeba79b20ed46"
+        }
+      ],
+      "bounded": "The P1 controlled lighting cause was tested and corrected on the current basis. Matching earlier cloth images retain the grazing-normal correction.",
+      "open": "The remaining portrait appearance conflicts need isolated tests and same-source repairs before overall P2 asset acceptance.",
+      "debt_ids": [
+        "P2-PORTRAIT-FRINGE-GAPS",
+        "P2-PORTRAIT-COLLAR-BACK"
+      ]
+    }
+  ],
+  "open_debt": [
+    {
+      "id": "P2-FULL-PORTRAIT-DELIVERY",
+      "phase": "P2",
+      "status": "open",
+      "reason": "Four full retained portrait exports ended before creating current consumer evidence.",
+      "finding": {
+        "path": "evidence/actor-region-mutation-v051/delivery/portrait/blocked-delivery-result.json",
+        "sha256": "cae53703af5523ed5fe8a6fd2b0c1ad8f5145036ce0bff012798e83b1fdcb844",
+        "pointer": "/export_attempts"
+      },
+      "closure_task": "P2-PORTRAIT-DELIVERY-01",
+      "resolution_checks": [
+        "ordinary_full_animated_glb_succeeded",
+        "independent_six_clock_geometry_and_materials_verified",
+        "fresh_portable_six_clock_replay_verified",
+        "native_original_and_portable_png_exr_exact"
+      ],
+      "blocks_tasks": [
+        "P2-PORTRAIT-HAIR-01",
+        "P2-PORTRAIT-LAYERS-01",
+        "P2-ASSET-QUALIFY-01"
+      ]
+    },
+    {
+      "id": "P2-REFERENCE-PART-EVIDENCE",
+      "phase": "P2",
+      "status": "open",
+      "reason": "WP03 requires held-out views, explicit inferred regions and source part isolation. The bounded current P2 receipts do not close this combined obligation.",
+      "finding": {
+        "path": "docs/development/accepted_plan/workpackages.json",
+        "sha256": "ade606bb4773127ab537164e43ad14ccca4d3e69b74179d9ac6a6d53ca650c70",
+        "pointer": "/3/pass"
+      },
+      "closure_task": "P2-REFERENCE-HELDOUT-01",
+      "resolution_checks": [
+        "heldout_views_not_used_for_fit",
+        "source_parts_and_uncertainty_bound",
+        "local_reference_edit_retains_unrelated_parts_and_scale"
+      ],
+      "blocks_tasks": [
+        "P2-ASSET-QUALIFY-01"
+      ]
+    },
+    {
+      "id": "P2-INK-PREVIEW-COVERAGE",
+      "phase": "P2",
+      "status": "open",
+      "reason": "The retained preview exposes panel gaps at low density and alternate camera, despite preserved source paint and GLB.",
+      "finding": {
+        "path": "evidence/progress20/inputs/ink/host-visual-review.json",
+        "sha256": "e00ac736652d1010f241464cfaad5744f68ccf9011fdf95fe56a37275b558aab",
+        "pointer": "/preview_limitations_observed"
+      },
+      "closure_task": "P2-INK-COVERAGE-01",
+      "resolution_checks": [
+        "shared_source_and_original_paint_preserved",
+        "preview_coverage_qualified_at_sealed_views",
+        "detail_retained_at_original_scale_and_in_expanded_scene",
+        "native_glb_and_portable_materials_agree"
+      ],
+      "blocks_tasks": [
+        "P2-ASSET-QUALIFY-01"
+      ]
+    },
+    {
+      "id": "P2-PORTRAIT-FRINGE-GAPS",
+      "phase": "P2",
+      "status": "open",
+      "reason": "Front and elevated views show gaps along the center of the forehead fringe.",
+      "finding": {
+        "path": "evidence/progress20/inputs/portrait/host-final-review.json",
+        "sha256": "003222a837612b14b6d786fdcbe71b22b39c909e0abf118f69fd40220342d7b0",
+        "pointer": "/residuals/0"
+      },
+      "closure_task": "P2-PORTRAIT-HAIR-01",
+      "resolution_checks": [
+        "retained_hair_source_and_forehead_gap_bound",
+        "front_profile_back_elevated_fringe_observations_actually_reviewed",
+        "finite_owned_fringe_repair_closes_measured_gaps",
+        "face_paint_rig_and_other_attachments_preserved",
+        "hair_native_glb_portable_surface_agreement"
+      ],
+      "blocks_tasks": [
+        "P2-ASSET-QUALIFY-01"
+      ]
+    },
+    {
+      "id": "P2-PORTRAIT-COLLAR-BACK",
+      "phase": "P2",
+      "status": "open",
+      "reason": "The profile shows a protruding collar. Back views show two dark regions whose cause is still undetermined.",
+      "finding": {
+        "path": "evidence/progress20/inputs/portrait/host-final-review.json",
+        "sha256": "003222a837612b14b6d786fdcbe71b22b39c909e0abf118f69fd40220342d7b0",
+        "pointer": "/residuals"
+      },
+      "closure_task": "P2-PORTRAIT-LAYERS-01",
+      "resolution_checks": [
+        "collar_clearance_and_coverage_measured",
+        "back_patch_cause_independently_tested",
+        "owned_repairs_preserve_unrelated_parts_and_paint",
+        "repaired_layers_roundtrip_with_native_view_review"
+      ],
+      "blocks_tasks": [
+        "P2-ASSET-QUALIFY-01"
+      ]
+    }
+  ],
+  "current_full_retained_portrait_delivery_verified": false,
+  "full_P2_complete": false,
+  "product_accepted": false
+}

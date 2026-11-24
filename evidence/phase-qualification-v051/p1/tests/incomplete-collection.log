@@ -1,0 +1,36 @@
+
+==================================== ERRORS ====================================
+_____________ ERROR collecting tests/test_production_check_v051.py _____________
+ImportError while importing test module '/workspace/library-files/imaginery-6e529daf31d7-work/tests/test_production_check_v051.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_production_check_v051.py:19: in <module>
+    from test_portrait_detail_v051 import observations_for, shape_case
+E   ModuleNotFoundError: No module named 'test_portrait_detail_v051'
+_____________ ERROR collecting tests/test_portable_import_v051.py ______________
+ImportError while importing test module '/workspace/library-files/imaginery-6e529daf31d7-work/tests/test_portable_import_v051.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_portable_import_v051.py:17: in <module>
+    from test_verification_routes_v051 import production_plan
+E   ModuleNotFoundError: No module named 'test_verification_routes_v051'
+=============================== warnings summary ===============================
+../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_production_check_v051.py
+ERROR tests/test_portable_import_v051.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 2 errors in 1.49s

@@ -1,0 +1,98 @@
+name: Development continuation guard
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: development-control-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  development-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the exact source without retained render archives
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /README.md
+            /REPOSITORY_VERSION.json
+            /.github/workflows/development-control.yml
+            /docs/development/development_control.json
+            /docs/development/development_control.md
+            /docs/development/execution_index.json
+            /docs/development/master_plan_contract.json
+            /docs/development/qualification_policy_2026_11_23.md
+            /docs/development/ink_surface_authoring_direction.md
+            /docs/development/p1_exit_reconciliation_2026_11_24.md
+            /tools/development_guard.py
+            /tests/test_development_guard.py
+            /evidence/development-control-v051/
+      - name: Materialize only the declared verification inputs
+        env:
+          VERIFICATION_FETCH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import base64, json, os, pathlib, subprocess
+          root = pathlib.Path.cwd()
+          control = json.loads((root/'docs/development/development_control.json').read_text())
+          names = {item['path'] for item in control['contracts']}
+          for evidence in control['evidence']:
+              names.add(evidence['path'])
+              names.update(item['path'] for item in evidence.get('inputs', []))
+          # Git's untracked scan reads ignore rules from the sparse index.
+          # Fetch these small tracked rules while the read credential is available.
+          tracked = subprocess.check_output(
+              ['git', 'ls-tree', '-r', '-z', '--name-only', 'HEAD']).decode().split('\0')
+          names.update(name for name in tracked if
+              pathlib.PurePosixPath(name).name in ('.gitignore', '.gitattributes'))
+          for name in names:
+              path = pathlib.PurePosixPath(name)
+              if (not name or str(path) != name or path.is_absolute() or
+                  any(part in ('.', '..') for part in path.parts) or
+                  any(char in name for char in '\\*?[]\x00\n\r')):
+                  raise SystemExit('Invalid declared verification input')
+          patterns = ''.join('/' + name + '\n' for name in sorted(names))
+          # Private promisor blobs need a read-only credential for this command.
+          # Pass it via the child environment, never persistent Git configuration.
+          environment = dict(os.environ)
+          token = environment.pop('VERIFICATION_FETCH_TOKEN')
+          credential = base64.b64encode(('x-access-token:' + token).encode()).decode()
+          environment.update(GIT_CONFIG_COUNT='1',
+              GIT_CONFIG_KEY_0='http.https://github.com/.extraheader',
+              GIT_CONFIG_VALUE_0='AUTHORIZATION: basic ' + credential)
+          subprocess.run(['git', 'sparse-checkout', 'add', '--stdin'],
+                         input=patterns, text=True, env=environment, check=True)
+          PY
+      - name: Exercise rejection and independent-work cases
+        run: python -m unittest discover -s tests -p 'test_development_guard.py' -v
+      - name: Check current continuation and the actual publication diff
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE_SHA: ${{ github.event.before }}
+          GIT_NO_LAZY_FETCH: '1'
+        run: |
+          python - <<'PY'
+          import os, re, subprocess, sys
+          event = os.environ['GITHUB_EVENT_NAME']
+          base = os.environ.get('PR_BASE_SHA') if event == 'pull_request' else os.environ.get('PUSH_BASE_SHA')
+          if event == 'workflow_dispatch' or not base or set(base) == {'0'}:
+              # A new branch/manual check still validates its most recent commit.
+              base = subprocess.check_output(['git', 'rev-parse', 'HEAD^'], text=True).strip()
+          if not re.fullmatch('[0-9a-f]{40}', base):
+              raise SystemExit('Invalid event base commit')
+          subprocess.run([sys.executable, 'tools/development_guard.py', 'check', '--base', base], check=True)
+          PY

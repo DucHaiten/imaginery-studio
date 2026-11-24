@@ -31,6 +31,7 @@ jobs:
             /README.md
             /REPOSITORY_VERSION.json
             /.github/workflows/development-control.yml
+            /app/imaginery/
             /docs/development/development_control.json
             /docs/development/development_control.md
             /docs/development/execution_index.json
@@ -42,30 +43,27 @@ jobs:
             /tests/test_development_guard.py
             /evidence/development-control-v051/
       - name: Materialize only the declared verification inputs
+        id: materialize
         env:
           VERIFICATION_FETCH_TOKEN: ${{ github.token }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE_SHA: ${{ github.event.before }}
         run: |
           python - <<'PY'
-          import base64, json, os, pathlib, subprocess
+          import base64, hashlib, json, os, pathlib, re, subprocess
           root = pathlib.Path.cwd()
           control = json.loads((root/'docs/development/development_control.json').read_text())
           names = {item['path'] for item in control['contracts']}
-          for evidence in control['evidence']:
-              names.add(evidence['path'])
-              names.update(item['path'] for item in evidence.get('inputs', []))
+          basis_path = control['application_basis']['path']
+          names.add(basis_path)
+          names.update(item['finding']['path'] for item in control['technical_debt'])
+          names.update(evidence['path'] for evidence in control['evidence'])
           # Git's untracked scan reads ignore rules from the sparse index.
           # Fetch these small tracked rules while the read credential is available.
           tracked = subprocess.check_output(
               ['git', 'ls-tree', '-r', '-z', '--name-only', 'HEAD']).decode().split('\0')
           names.update(name for name in tracked if
               pathlib.PurePosixPath(name).name in ('.gitignore', '.gitattributes'))
-          for name in names:
-              path = pathlib.PurePosixPath(name)
-              if (not name or str(path) != name or path.is_absolute() or
-                  any(part in ('.', '..') for part in path.parts) or
-                  any(char in name for char in '\\*?[]\x00\n\r')):
-                  raise SystemExit('Invalid declared verification input')
-          patterns = ''.join('/' + name + '\n' for name in sorted(names))
           # Private promisor blobs need a read-only credential for this command.
           # Pass it via the child environment, never persistent Git configuration.
           environment = dict(os.environ)
@@ -74,25 +72,45 @@ jobs:
           environment.update(GIT_CONFIG_COUNT='1',
               GIT_CONFIG_KEY_0='http.https://github.com/.extraheader',
               GIT_CONFIG_VALUE_0='AUTHORIZATION: basic ' + credential)
-          subprocess.run(['git', 'sparse-checkout', 'add', '--stdin'],
-                         input=patterns, text=True, env=environment, check=True)
+          def materialize(paths):
+              for name in paths:
+                  path = pathlib.PurePosixPath(name)
+                  if (not name or str(path) != name or path.is_absolute() or
+                      any(part in ('.', '..') for part in path.parts) or
+                      any(char in name for char in '\\*?[]\x00\n\r')):
+                      raise SystemExit('Invalid declared verification input')
+              subprocess.run(['git', 'sparse-checkout', 'add', '--stdin'],
+                             input=''.join('/' + name + '\n' for name in sorted(paths)),
+                             text=True, env=environment, check=True)
+          materialize(names)
+          basis = json.loads((root/basis_path).read_text())
+          extra = {item['path'] for item in basis['implementation_files']}
+          for evidence in control['evidence']:
+              payload = (root/evidence['path']).read_bytes()
+              if hashlib.sha256(payload).hexdigest() != evidence['sha256']:
+                  raise SystemExit('Evidence bytes changed: ' + evidence['path'])
+              archive = evidence.get('archived_inputs', {})
+              extra.update(archive.get(item['path'], item['path']) for item in json.loads(payload)['inputs'])
+          extra -= names
+          if extra:
+              materialize(extra)
+          event = os.environ['GITHUB_EVENT_NAME']
+          base = os.environ.get('PR_BASE_SHA') if event == 'pull_request' else os.environ.get('PUSH_BASE_SHA')
+          if event == 'workflow_dispatch' or not base or set(base) == {'0'}:
+              base = subprocess.check_output(['git', 'rev-parse', 'HEAD^'], text=True).strip()
+          if not re.fullmatch('[0-9a-f]{40}', base):
+              raise SystemExit('Invalid event base commit')
+          control_path = 'docs/development/development_control.json'
+          if subprocess.check_output(['git', 'ls-tree', base, '--', control_path]):
+              subprocess.run(['git', 'cat-file', 'blob', base + ':' + control_path], env=environment,
+                             stdout=subprocess.DEVNULL, check=True)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print('base=' + base, file=output)
           PY
       - name: Exercise rejection and independent-work cases
         run: python -m unittest discover -s tests -p 'test_development_guard.py' -v
       - name: Check current continuation and the actual publication diff
         env:
-          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          PUSH_BASE_SHA: ${{ github.event.before }}
+          BASE_SHA: ${{ steps.materialize.outputs.base }}
           GIT_NO_LAZY_FETCH: '1'
-        run: |
-          python - <<'PY'
-          import os, re, subprocess, sys
-          event = os.environ['GITHUB_EVENT_NAME']
-          base = os.environ.get('PR_BASE_SHA') if event == 'pull_request' else os.environ.get('PUSH_BASE_SHA')
-          if event == 'workflow_dispatch' or not base or set(base) == {'0'}:
-              # A new branch/manual check still validates its most recent commit.
-              base = subprocess.check_output(['git', 'rev-parse', 'HEAD^'], text=True).strip()
-          if not re.fullmatch('[0-9a-f]{40}', base):
-              raise SystemExit('Invalid event base commit')
-          subprocess.run([sys.executable, 'tools/development_guard.py', 'check', '--base', base], check=True)
-          PY
+        run: python tools/development_guard.py check --base "$BASE_SHA"

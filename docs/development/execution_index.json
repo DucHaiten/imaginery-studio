@@ -46,7 +46,7 @@
   },
   "baseline_commit": "4535cd9520ec06cc2edb669423f3aa37633c26b0",
   "active_phase": "P2",
-  "active_slice": "retained_portrait_forehead_fringe",
+  "active_slice": "retained_portrait_full_delivery",
   "full_P1_complete": true,
   "product_accepted": false,
   "source_owner": "ProjectStore through StudioService and existing AuthoringSession",
@@ -143,9 +143,8 @@
     "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
     "proofs": {
       "P1-QUALIFY-01": {
-        "path": "evidence/actor-region-mutation-v051/proofs/p1-qualification.json",
-        "sha256": "f4daa3b8bc858300fa080a116d7b019fcc8809e3d6c9273a3f1c06310a64274b",
-        "bytes": 334478
+        "path": "evidence/phase-qualification-v051/p1/qualification.json",
+        "sha256": "f41cb99ea3e236b22ca2f745ed1bb827537a7abf537b7ef2ebc10db2a8733d83"
       },
       "INK-SOURCE-01": {
         "path": "evidence/actor-region-mutation-v051/proofs/ink-qualification.json",
@@ -176,6 +175,10 @@
         "path": "evidence/actor-region-mutation-v051/proofs/actor-region-mutation-qualification.json",
         "sha256": "be5c4e4377af71673005113d32ba2d6c86dca4f516e7a9bf6ed3f147c1d07b4f",
         "bytes": 154892
+      },
+      "P1-CURRENT-REPLAY-01": {
+        "path": "evidence/phase-qualification-v051/p1/qualification.json",
+        "sha256": "f41cb99ea3e236b22ca2f745ed1bb827537a7abf537b7ef2ebc10db2a8733d83"
       }
     },
     "task_results": {
@@ -312,7 +315,23 @@
       ]
     },
     "current_actual_image_review_performed": false,
-    "new_appearance_claim": false
+    "new_appearance_claim": false,
+    "p1_current_report": {
+      "path": "evidence/phase-qualification-v051/p1/run/qualification-summary.json",
+      "sha256": "5912bec307f7299f2e9b2299c0a71260d70be85d921ef5352eba07e4df36fc28"
+    },
+    "p1_visual_review_provenance": {
+      "path": "evidence/phase-qualification-v051/p1/reviews/exact-review-reuse.json",
+      "sha256": "394920297083b42d2f36ec7d7a41ecbfbd09ac025ef6db182efad4ffdd7cb03d"
+    },
+    "phase_guard": {
+      "path": "evidence/phase-qualification-v051/guard-qualification.json",
+      "sha256": "c58a78aa106232ce64633f8019e22d4f2bb044baedf8d163d46f58fb183a67ef"
+    },
+    "p2_audit": {
+      "path": "evidence/phase-qualification-v051/p2-audit.json",
+      "sha256": "94e07249787fc3f6b4064df03b07b3222f5ffb34cbcbf06c81b980290aa94f17"
+    }
   },
   "preserve": [
     "Historical portrait quality remains unaccepted",
@@ -438,51 +457,54 @@
         }
       ]
     },
-    "product_accepted": false
+    "product_accepted": false,
+    "p1_current_replay": {
+      "path": "evidence/phase-qualification-v051/p1/run/qualification-summary.json",
+      "sha256": "5912bec307f7299f2e9b2299c0a71260d70be85d921ef5352eba07e4df36fc28"
+    }
   },
   "completed_in_slice": [
     "Atomic admission of unsupported extended-actor mutations before source or producer file writes, with a sequential small-fixture export before and after public rejections.",
     "Current finite input-and-code preservation inference for all six previous qualification scopes; fresh full-portrait delivery remains blocked."
   ],
   "next_dependency_ready_work": [
-    "P2-PORTRAIT-HAIR-01: The final portrait review at evidence/progress20/inputs/portrait/host-final-review.json records: Small black gaps remain along the central forehead fringe in the front and elevated views. Diagnose and repair the visible central forehead fringe gaps on the retained source through the common observation, owned-edit, native, GLB and portable path. Preserve the face, paint, rig and other attachments."
+    "P2-PORTRAIT-DELIVERY-01: Reproduce and fix the full retained portrait export and verify actual GLB, fresh project reopening and native replay before further edits of that source."
   ],
   "current_diagnosis_checkpoint": {
-    "state": "actor_region_source_admission_complete_pending_retained_hair_diagnosis",
+    "state": "current_p1_closed_pending_p2_full_portrait_delivery",
     "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-    "fix_task": "P2-ACTOR-REGION-MUTATION-01",
     "qualification": {
-      "path": "evidence/actor-region-mutation-v051/proofs/actor-region-mutation-qualification.json",
-      "sha256": "be5c4e4377af71673005113d32ba2d6c86dca4f516e7a9bf6ed3f147c1d07b4f",
-      "bytes": 154892
+      "path": "evidence/phase-qualification-v051/qualification-decision.json",
+      "sha256": "dd8facc364c3d7a0af0a4f1f4114ead397ee60dae7728fee2ca23b86be21c809"
     },
-    "next_selection": "P2-PORTRAIT-HAIR-01",
-    "selection_evidence": {
-      "path": "evidence/progress20/inputs/portrait/host-final-review.json",
-      "sha256": "003222a837612b14b6d786fdcbe71b22b39c909e0abf118f69fd40220342d7b0",
-      "bytes": 52775
-    },
-    "hair_implementation_started": false
+    "next_selection": "P2-PORTRAIT-DELIVERY-01",
+    "p2_open_debt": [
+      "P2-FULL-PORTRAIT-DELIVERY",
+      "P2-REFERENCE-PART-EVIDENCE",
+      "P2-INK-PREVIEW-COVERAGE",
+      "P2-PORTRAIT-FRINGE-GAPS",
+      "P2-PORTRAIT-COLLAR-BACK"
+    ]
   },
   "active_work_index": "docs/development/development_control.json",
   "full_P2_complete": false,
   "current_qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
-  "repository_progress_version": "v0.5.1-progress.21",
+  "repository_progress_version": "v0.5.1-progress.22",
   "current_update": {
-    "version": "v0.5.1-progress.21",
+    "version": "v0.5.1-progress.22",
     "publication_state": "prepared_for_publication",
-    "previous_published_commit": "7cdbd7bff1fe488fa5dc2a4eadc608b6ea11c573",
-    "application_changed": true,
+    "previous_published_commit": "927e28c5f01f7cc5ed9a2baf3b10afeac0be75c0",
+    "application_changed": false,
     "application_version": "0.5.1",
     "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-    "scope": "extended_actor_admission_mechanism_and_finite_retained_scope_preservation",
-    "decision": "evidence/actor-region-mutation-v051/qualification-decision.json",
-    "decision_sha256": "59f6e245f9bc09217bc2d1aa87ceace2875223323a8d514317c19a108dc83114",
+    "scope": "current_p1_execution_and_dependency_bound_phase_qualification",
+    "decision": "evidence/phase-qualification-v051/qualification-decision.json",
+    "decision_sha256": "dd8facc364c3d7a0af0a4f1f4114ead397ee60dae7728fee2ca23b86be21c809",
     "historical_evidence_rewritten": false,
     "new_appearance_claim": false,
     "product_accepted": false,
     "published_commit_sha": null,
-    "publication_record": "Prepared local overlay. Exact parent, unchanged guard, target tree and hosted CI are checked separately at publication."
+    "publication_record": "Exact parent and publication diff are checked by the development continuation workflow."
   },
   "bounded_qualification": {
     "character_outcomes": 6,
@@ -505,13 +527,13 @@
     "film_modes_accepted": false,
     "progress_publication": "Publish bounded, verified advances before final target quality; increment the repository version on every publication.",
     "scope_rule": "Do not add old benchmark populations, areas or matrices to this representative set. Apply the dated user policy when older qualification scope differs.",
-    "current_milestone_scope": "extended_actor_admission_mechanism_and_finite_retained_scope_preservation",
-    "current_milestone_decision": "evidence/actor-region-mutation-v051/qualification-decision.json",
+    "current_milestone_scope": "current_p1_execution_and_dependency_bound_phase_qualification",
+    "current_milestone_decision": "evidence/phase-qualification-v051/qualification-decision.json",
     "full_P1_complete": true,
     "full_P2_complete": false,
     "product_accepted": false
   },
-  "upstream_checked": "7cdbd7bff1fe488fa5dc2a4eadc608b6ea11c573",
+  "upstream_checked": "927e28c5f01f7cc5ed9a2baf3b10afeac0be75c0",
   "published_update_history": {
     "v0.5.1-progress.6": {
       "version": "v0.5.1-progress.6",
@@ -787,6 +809,22 @@
       "product_accepted": false,
       "published_commit_sha": null,
       "publication_record": "Exact upstream and overlay must be checked before the expected-SHA ref update; hosted CI is recorded after publication."
+    },
+    "v0.5.1-progress.21": {
+      "version": "v0.5.1-progress.21",
+      "publication_state": "published",
+      "previous_published_commit": "7cdbd7bff1fe488fa5dc2a4eadc608b6ea11c573",
+      "application_changed": true,
+      "application_version": "0.5.1",
+      "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+      "scope": "extended_actor_admission_mechanism_and_finite_retained_scope_preservation",
+      "decision": "evidence/actor-region-mutation-v051/qualification-decision.json",
+      "decision_sha256": "59f6e245f9bc09217bc2d1aa87ceace2875223323a8d514317c19a108dc83114",
+      "historical_evidence_rewritten": false,
+      "new_appearance_claim": false,
+      "product_accepted": false,
+      "published_commit_sha": "927e28c5f01f7cc5ed9a2baf3b10afeac0be75c0",
+      "publication_record": "Prepared local overlay. Exact parent, unchanged guard, target tree and hosted CI are checked separately at publication."
     }
   },
   "verification_history": [
@@ -1964,10 +2002,10 @@
     }
   ],
   "previous_published_update": {
-    "version": "v0.5.1-progress.20",
-    "commit": "7cdbd7bff1fe488fa5dc2a4eadc608b6ea11c573",
-    "tree": "95d085172866228d054af144e16c01687d940933",
-    "application_implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c"
+    "version": "v0.5.1-progress.21",
+    "commit": "927e28c5f01f7cc5ed9a2baf3b10afeac0be75c0",
+    "tree": "8ac1418b5e424605b63252a296cc7aada4b35bbf",
+    "application_implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
   },
   "native_checkpoint_history": [
     {
@@ -2360,17 +2398,15 @@
     }
   ],
   "next_task_ids": [
-    "P2-PORTRAIT-HAIR-01"
+    "P2-PORTRAIT-DELIVERY-01"
   ],
   "development_control": "docs/development/development_control.json",
   "current_development_findings": [
-    "A retained region extension could accept a changed actor control and leave a source rejected by its own consumer; shared commit admission now rejects that transaction.",
-    "Unsupported actor and facial asset producers are rejected before file creation; unchanged controls, scene edits, normal rebakes and extension undo/redo remain supported.",
-    "The exact 170-file application passes 113 scoped tests and 46 renderer regressions.",
-    "Five retained sources and ten clock samples preserve complete measured consumer inputs. Original reviews keep their original implementation identities.",
-    "An actual small extended fixture is exported through StudioService before and after public unsupported mutations are rejected; independent decoded consumers compare its unchanged animated geometry and materials.",
-    "The real retained portrait rejection and all six preparations pass. Four full-portrait GLB attempts were host-killed; no current full-portrait GLB, fresh portable reopen or native PNG/EXR pair is qualified.",
-    "The original central forehead fringe finding continues to select P2-PORTRAIT-HAIR-01. Full P2 and product acceptance remain open."
+    "Executed the unchanged original P1 room contract on the current Linux CPU implementation, with all nine checks and actual GLB and fresh portable consumers.",
+    "All seven freshly rendered native images match the archived reviewed image bytes. Both independent reviewers keep their original provenance.",
+    "Development guard binds phase closure to actual consumer receipts, verifies application files and refuses to pass open debt to dependent tasks.",
+    "Audited P2 across WP03, WP04, WP05, WP09 and WP10. Five recorded findings stay open, starting with full retained portrait delivery.",
+    "No application or project schema change. Full P2 and product acceptance remain open."
   ],
   "current_diagnosis_checkpoint_history": [
     {
@@ -2409,7 +2445,8 @@
     }
   ],
   "completed_publication_tasks": [
-    "P2-ACTOR-REGION-MUTATION-01"
+    "P1-CURRENT-REPLAY-01",
+    "DEV-PHASE-QUALIFICATION-01"
   ],
   "reconciled_unpublished_metadata": [
     {
@@ -2464,7 +2501,8 @@
     }
   ],
   "completed_in_current_publication": [
-    "P2-ACTOR-REGION-MUTATION-01"
+    "P1-CURRENT-REPLAY-01",
+    "DEV-PHASE-QUALIFICATION-01"
   ],
   "infrastructure_followup_history": [
     {

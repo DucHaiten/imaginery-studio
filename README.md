@@ -1,6 +1,18 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.21](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.22](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## P1 đã chạy lại đến bản bàn giao
+
+Đã chạy đủ chín phép kiểm P1 qua TaskDriver trên bản ứng dụng Linux CPU hiện hành. Mép bàn sửa 40 mm còn qua checkpoint và tiến trình mở lại. Các phép đo phân biệt cửa đóng, cửa mở và tường đặc. Phép thử ánh sáng khôi phục kết quả gốc và giữ hình học ngoài vùng sửa. GLB được đọc độc lập và bản portable được mở bằng tiến trình mới.
+
+Bảy ảnh native 960 × 720 ở 64 mẫu/pixel trùng từng byte với ảnh đã được hai reviewer xem. Hồ sơ lưu lần render mới và giữ đúng xuất xứ của hai review.
+
+Bộ kiểm giờ xác minh mã ứng dụng theo byte, đòi biên bản consumer hiện hành khi đóng pha, và giữ từng khoản nợ cùng phép kiểm đóng. P2 đã được rà theo năm gói công việc của kế hoạch. Năm khoản còn mở gồm xuất toàn bộ chân dung, nghiệm thu tham chiếu với góc giữ riêng, khe lấy mẫu Ink, khe tóc mái và vùng cổ áo/lưng. Bản này giữ nguyên ứng dụng và schema dự án.
+
+[Đối chiếu P1 và P2](docs/development/phase_qualification_audit.md) · [Hồ sơ nghiệm thu](evidence/phase-qualification-v051/qualification-decision.json) · [GLB](evidence/phase-qualification-v051/p1/exports/room.glb) · [Cảnh portable](evidence/phase-qualification-v051/p1/exports/room.imaginery.zip)
+
+Phiên bản repo: [v0.5.1-progress.21](https://github.com/DucHaiten/imaginery-studio/blob/927e28c5f01f7cc5ed9a2baf3b10afeac0be75c0/REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Giữ nguồn actor hợp lệ sau khi nối vùng
 
