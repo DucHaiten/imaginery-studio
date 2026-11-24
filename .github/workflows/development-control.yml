@@ -53,6 +53,12 @@ jobs:
           for evidence in control['evidence']:
               names.add(evidence['path'])
               names.update(item['path'] for item in evidence.get('inputs', []))
+          # Git's untracked scan reads ignore rules from the sparse index.
+          # Fetch these small tracked rules while the read credential is available.
+          tracked = subprocess.check_output(
+              ['git', 'ls-tree', '-r', '-z', '--name-only', 'HEAD']).decode().split('\0')
+          names.update(name for name in tracked if
+              pathlib.PurePosixPath(name).name in ('.gitignore', '.gitattributes'))
           for name in names:
               path = pathlib.PurePosixPath(name)
               if (not name or str(path) != name or path.is_absolute() or
@@ -77,6 +83,7 @@ jobs:
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PUSH_BASE_SHA: ${{ github.event.before }}
+          GIT_NO_LAZY_FETCH: '1'
         run: |
           python - <<'PY'
           import os, re, subprocess, sys

@@ -1,6 +1,16 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.16](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.17](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Kiểm điều phối trên checkout một phần của GitHub
+
+Lượt Actions của progress.16 chạy đạt 23 ca thử, nhưng bước quét file chưa theo dõi bị lỗi sau khi checkout bỏ thông tin xác thực. Trong một bản clone có lọc blob, Git có thể phải đọc thêm quy tắc ignore từ index. Đã tái hiện trường hợp quét trả mã 128 khi không còn truy cập remote; sau khi lấy các tệp quy tắc, cùng phép quét chạy được khi remote đã ngắt.
+
+Workflow hiện tải các tệp ignore và attributes đã theo dõi cùng các đầu vào kiểm chứng, rồi kiểm diff với lazy fetch bị tắt. Các bằng chứng và lần chạy của progress.16 giữ nguyên. Bộ kiểm tiếp tục chọn P1-QUALIFY-01; mã ứng dụng cùng tiêu chí P1/P2 và sản phẩm không đổi.
+
+[Lỗi Actions đã ghi](evidence/development-control-v051/hosted-progress16-failure.json) · [Tái hiện và sửa](evidence/development-control-v051/git-rule-reproduction-progress17.json) · [Bằng chứng progress.17](evidence/development-control-v051/qualification-decision-progress17.json)
+
+Phiên bản repo: [v0.5.1-progress.16](https://github.com/DucHaiten/imaginery-studio/blob/a8d32233d0367f7642ef73ceffc6a974cc5d5c86/REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Nối công việc tiếp tục với tiêu chí và bằng chứng
 

@@ -1,7 +1,7 @@
 {
   "schema": "imaginery.development-control.v1",
   "goal_id": "IS-MASTER-2026-11-22-R1",
-  "basis_commit": "cdab317630d0365be85827812f81b2fa33445568",
+  "basis_commit": "a8d32233d0367f7642ef73ceffc6a974cc5d5c86",
   "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
   "contracts": [
     {
@@ -307,13 +307,14 @@
     },
     {
       "id": "GUARD-VERIFICATION",
-      "path": "evidence/development-control-v051/guard-verification.json",
-      "sha256": "407148e9ffc1fb9b6227a5ebe74edbe1fc75a3338bf30284fc2b65b4fd55dd76",
+      "path": "evidence/development-control-v051/guard-verification-progress17.json",
+      "sha256": "8fd994e26d76908a4e7650f904dec25ffa8f1c1f3ea701244df8e7c9f313e164",
       "basis_kind": "inputs",
       "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
       "covers": [
         "DEV-GUARD-01",
-        "DEV-CONTINUITY"
+        "DEV-CONTINUITY",
+        "CI-PROMISOR-01"
       ],
       "inputs": [
         {
@@ -326,7 +327,7 @@
         },
         {
           "path": ".github/workflows/development-control.yml",
-          "sha256": "7640171b5fa03e277e5264c73c9968ae4c8442ebfc1951e97a72ddb4301fb381"
+          "sha256": "d1ed8aa3f6794987b602ffc22c203f10f9a5d4bed997bdb913eca31e19d52d65"
         },
         {
           "path": "docs/development/development_control.md",
@@ -339,6 +340,14 @@
         {
           "path": "evidence/development-control-v051/guard-tests.txt",
           "sha256": "cef83e7f127bce99fe0480404a60666310e33a77ea9f6ac8f6a24943e58a64b3"
+        },
+        {
+          "path": "evidence/development-control-v051/hosted-progress16-failure.json",
+          "sha256": "185aa602d342ad993d9ccae66bac20c6886e7ce5566605e1fa892ab87b0ec05c"
+        },
+        {
+          "path": "evidence/development-control-v051/git-rule-reproduction-progress17.json",
+          "sha256": "ea79cff02293fe2b6d6c74e7a6e730352ccd01ccf04c1fd492135d824cdc1749"
         }
       ],
       "checks": [
@@ -356,6 +365,16 @@
           "name": "startup_selects_p1",
           "pointer": "/results/startup_selected_task",
           "equals": "P1-QUALIFY-01"
+        },
+        {
+          "name": "git_rule_reproduction",
+          "pointer": "/results/git_rule_reproduction_passed",
+          "equals": true
+        },
+        {
+          "name": "offline_untracked_scan",
+          "pointer": "/results/offline_untracked_scan_exit_code",
+          "equals": 0
         }
       ]
     }
@@ -539,6 +558,36 @@
         "evidence/r2-replay-v051/"
       ],
       "evidence": []
+    },
+    {
+      "id": "CI-PROMISOR-01",
+      "phase": "P0",
+      "requirement_ids": [
+        "DEV-CONTINUITY"
+      ],
+      "depends_on": [],
+      "status": "completed",
+      "reason": "Resolve the observed hosted failure when a sparse Git untracked scan needs ignore blobs after checkout credentials are removed.",
+      "exit_checks": [
+        "git_rule_reproduction",
+        "offline_untracked_scan",
+        "guard_tests_pass"
+      ],
+      "allowed_paths": [
+        ".github/workflows/development-control.yml",
+        "README.md",
+        "REPOSITORY_VERSION.json",
+        "docs/development/execution_index.json",
+        "docs/development/development_control.json",
+        "evidence/development-control-v051/hosted-progress16-failure.json",
+        "evidence/development-control-v051/git-rule-reproduction-progress17.json",
+        "evidence/development-control-v051/guard-verification-progress17.json",
+        "evidence/development-control-v051/qualification-decision-progress17.json",
+        "evidence/development-control-v051/workflow-smoke-progress17.json"
+      ],
+      "evidence": [
+        "GUARD-VERIFICATION"
+      ]
     }
   ],
   "selected_next": "P1-QUALIFY-01",
@@ -547,8 +596,7 @@
   "active_work_index": "docs/development/development_control.json",
   "publication": {
     "completed_tasks": [
-      "DEV-GUARD-01",
-      "P1-AUDIT-01"
+      "CI-PROMISOR-01"
     ]
   },
   "claims": {

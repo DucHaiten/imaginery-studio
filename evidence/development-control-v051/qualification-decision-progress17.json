@@ -1,0 +1,37 @@
+{
+  "schema": "imaginery.development-control-qualification.v1",
+  "version": "v0.5.1-progress.17",
+  "source_commit": "a8d32233d0367f7642ef73ceffc6a974cc5d5c86",
+  "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+  "scope": "Hosted sparse Git diff-scan correction",
+  "completed_tasks": [
+    "CI-PROMISOR-01"
+  ],
+  "selected_next": "P1-QUALIFY-01",
+  "tests_run": 23,
+  "test_exit_code": 0,
+  "evidence": [
+    {
+      "path": "evidence/development-control-v051/p1-audit.json",
+      "sha256": "b8ff6f337622781d6f418f46bebbd03a0cdfb4d097ee45f2af617468257c70f6"
+    },
+    {
+      "path": "evidence/development-control-v051/guard-verification-progress17.json",
+      "sha256": "8fd994e26d76908a4e7650f904dec25ffa8f1c1f3ea701244df8e7c9f313e164"
+    }
+  ],
+  "application_changed": false,
+  "historical_evidence_rewritten": false,
+  "full_P1_complete": false,
+  "full_P2_complete": false,
+  "product_accepted": false,
+  "limits": [
+    "Hosted progress.16 stderr did not expose the missing blob; the mechanism was reproduced with an offline promisor remote.",
+    "Hosted corrected workflow is checked after publication."
+  ],
+  "workflow_smoke": {
+    "path": "evidence/development-control-v051/workflow-smoke-progress17.json",
+    "sha256": "fac82811dad9580205b01952ff4378fed72a00c933628703afb0ddc3f5d0aaf9",
+    "passed": true
+  }
+}

@@ -138,7 +138,7 @@
     "scope": "development continuation tooling and read-only P1 source/evidence reconciliation",
     "test_count": 23,
     "test_exit_code": 0,
-    "report": "evidence/development-control-v051/qualification-decision.json",
+    "report": "evidence/development-control-v051/qualification-decision-progress17.json",
     "application_implementation_unchanged": true,
     "new_native_execution": false,
     "full_P1_complete": false,
@@ -299,17 +299,17 @@
   "active_work_index": "docs/development/development_control.json",
   "full_P2_complete": false,
   "current_qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
-  "repository_progress_version": "v0.5.1-progress.16",
+  "repository_progress_version": "v0.5.1-progress.17",
   "current_update": {
-    "version": "v0.5.1-progress.16",
+    "version": "v0.5.1-progress.17",
     "publication_state": "published_with_this_version",
-    "previous_published_commit": "cdab317630d0365be85827812f81b2fa33445568",
+    "previous_published_commit": "a8d32233d0367f7642ef73ceffc6a974cc5d5c86",
     "application_changed": false,
     "application_version": "0.5.1",
     "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
-    "scope": "development_continuation_guard_and_p1_reconciliation",
-    "decision": "evidence/development-control-v051/qualification-decision.json",
-    "decision_sha256": "039d361b903c316f5397f41159ebcb556ba8a7c77316250633bdfca1c20d8fbe",
+    "scope": "development_guard_sparse_git_rule_materialization",
+    "decision": "evidence/development-control-v051/qualification-decision-progress17.json",
+    "decision_sha256": "988d1757a6b68a9c5d35bebf0c5ff767c56b89ed70d39b531ffc820581b06f42",
     "historical_evidence_rewritten": false,
     "product_accepted": false,
     "published_commit_sha": null,
@@ -337,7 +337,7 @@
     "progress_publication": "Publish bounded, verified advances before final target quality; increment the repository version on every publication.",
     "scope_rule": "Do not add old benchmark populations, areas or matrices to this representative set. Apply the dated user policy when older qualification scope differs."
   },
-  "upstream_checked": "cdab317630d0365be85827812f81b2fa33445568",
+  "upstream_checked": "a8d32233d0367f7642ef73ceffc6a974cc5d5c86",
   "published_update_history": {
     "v0.5.1-progress.6": {
       "version": "v0.5.1-progress.6",
@@ -536,6 +536,21 @@
       "product_accepted": false,
       "published_commit_sha": null,
       "publication_record": "Exact commit and actual Actions results are verified after this commit."
+    },
+    "v0.5.1-progress.16": {
+      "version": "v0.5.1-progress.16",
+      "publication_state": "published_with_this_version",
+      "previous_published_commit": "cdab317630d0365be85827812f81b2fa33445568",
+      "application_changed": false,
+      "application_version": "0.5.1",
+      "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+      "scope": "development_continuation_guard_and_p1_reconciliation",
+      "decision": "evidence/development-control-v051/qualification-decision.json",
+      "decision_sha256": "039d361b903c316f5397f41159ebcb556ba8a7c77316250633bdfca1c20d8fbe",
+      "historical_evidence_rewritten": false,
+      "product_accepted": false,
+      "published_commit_sha": null,
+      "publication_record": "The containing commit is the publication identity; hosted Actions are checked after publication."
     }
   },
   "verification_history": {
@@ -1513,12 +1528,12 @@
     }
   },
   "infrastructure_followup": {
-    "priority_from_user": "Repair previous failed checks before continuing application development",
-    "work_index": "docs/development/ci_version_checkout_work_index.json",
-    "local_verification_passed": true,
-    "actual_actions_result": "Both progress.15 workflows completed successfully; legacy Windows packaging jobs skipped under unchanged version guards.",
-    "evidence": "evidence/development-control-v051/prior-ci-verification.json",
-    "application_work_frontier_preserved_in_history": true
+    "priority_from_user": "Repair failed hosted checks before continuing application development",
+    "failed_run": "https://github.com/DucHaiten/imaginery-studio/actions/runs/45332299165",
+    "failure_retained": "evidence/development-control-v051/hosted-progress16-failure.json",
+    "repair_reproduction": "evidence/development-control-v051/git-rule-reproduction-progress17.json",
+    "actual_actions_result": "Corrected commit checked after publication",
+    "next_application_task": "P1-QUALIFY-01"
   },
   "continuation_history": [
     {

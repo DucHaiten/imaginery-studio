@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "before_exit": 128,
+  "after_exit": 0,
+  "before_stderr": "fatal: '/tmp/imaginery-git-rules-mof_gfer/seed' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nfatal: could not fetch 6ff38d00fa34f7641819cba3bd11e3a32f803a5f from promisor remote\n",
+  "untracked_file_retained_in_scan": true,
+  "materialized_rules": [
+    ".gitattributes",
+    ".gitignore",
+    "preflight/sources/RTXPT-Assets/.gitattributes",
+    "vendor/ink/.gitignore"
+  ],
+  "remote_available_during_checks": false,
+  "fixture_corrections": [
+    "Use raw sparse configuration before first checkout.",
+    "Include an untracked path so the exclude-standard scan actually reads ignore rules."
+  ],
+  "scope": "Reproduction of a network-dependent ignore lookup; hosted original Git stderr was not retained by progress.16."
+}
