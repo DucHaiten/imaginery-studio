@@ -1,0 +1,559 @@
+{
+  "schema": "imaginery.development-control.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "basis_commit": "cdab317630d0365be85827812f81b2fa33445568",
+  "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+  "contracts": [
+    {
+      "id": "master",
+      "path": "docs/development/master_plan_contract.json",
+      "sha256": "5207026b558baa7e3200fd0c067376f9af042bb531e8c966a8dcdfa39a7cd61a"
+    },
+    {
+      "id": "policy",
+      "path": "docs/development/qualification_policy_2026_11_23.md",
+      "sha256": "6e30e7b785b8317048ec5ff2f273e6eb300ebf44dc53c8d1aae92b6633657557"
+    },
+    {
+      "id": "ink",
+      "path": "docs/development/ink_surface_authoring_direction.md",
+      "sha256": "ee307211ccdaec94ba5b208a46aba1b08888d1509fb23b1fcbfbac9aa0122ed7"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "P1-A01",
+      "phase": "P1",
+      "source": {
+        "contract": "master",
+        "pointer": "/first_slice/actions/0"
+      },
+      "status": "open",
+      "required_checks": [
+        "source_recipe_part_camera_identity"
+      ],
+      "evidence": [],
+      "remaining": "Historical bounded witnesses exist; ordinary current-basis task evidence and final checks remain unqualified."
+    },
+    {
+      "id": "P1-A02",
+      "phase": "P1",
+      "source": {
+        "contract": "master",
+        "pointer": "/first_slice/actions/1"
+      },
+      "status": "open",
+      "required_checks": [
+        "blockout_checkpoint_local_edit"
+      ],
+      "evidence": [],
+      "remaining": "Historical bounded witnesses exist; ordinary current-basis task evidence and final checks remain unqualified."
+    },
+    {
+      "id": "P1-A03",
+      "phase": "P1",
+      "source": {
+        "contract": "master",
+        "pointer": "/first_slice/actions/2"
+      },
+      "status": "open",
+      "required_checks": [
+        "manual_edit_survives_detail"
+      ],
+      "evidence": [],
+      "remaining": "Historical bounded witnesses exist; ordinary current-basis task evidence and final checks remain unqualified."
+    },
+    {
+      "id": "P1-A04",
+      "phase": "P1",
+      "source": {
+        "contract": "master",
+        "pointer": "/first_slice/actions/3"
+      },
+      "status": "open",
+      "required_checks": [
+        "door_relation_collider_paths_two_views"
+      ],
+      "evidence": [],
+      "remaining": "Historical bounded witnesses exist; ordinary current-basis task evidence and final checks remain unqualified."
+    },
+    {
+      "id": "P1-A05",
+      "phase": "P1",
+      "source": {
+        "contract": "master",
+        "pointer": "/first_slice/actions/4"
+      },
+      "status": "open",
+      "required_checks": [
+        "material_light_invalidation_diagnosis"
+      ],
+      "evidence": [],
+      "remaining": "Historical bounded witnesses exist; ordinary current-basis task evidence and final checks remain unqualified."
+    },
+    {
+      "id": "P1-A06",
+      "phase": "P1",
+      "source": {
+        "contract": "master",
+        "pointer": "/first_slice/actions/5"
+      },
+      "status": "open",
+      "required_checks": [
+        "fresh_process_continue_independent_exports"
+      ],
+      "evidence": [],
+      "remaining": "Historical bounded witnesses exist; ordinary current-basis task evidence and final checks remain unqualified."
+    },
+    {
+      "id": "P1-EXIT",
+      "phase": "P1",
+      "source": {
+        "contract": "master",
+        "pointer": "/phases/1/exit"
+      },
+      "status": "open",
+      "required_checks": [
+        "same_source_continuation",
+        "ordinary_task_final_checks",
+        "two_actual_host_reviews"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "DEV-CONTINUITY",
+      "phase": "P0",
+      "source": {
+        "contract": "master",
+        "pointer": "/continuation/rules/0"
+      },
+      "status": "verified",
+      "required_checks": [
+        "guard_tests_pass",
+        "scoped_diff_pass",
+        "startup_selects_p1"
+      ],
+      "evidence": [
+        "GUARD-VERIFICATION"
+      ]
+    },
+    {
+      "id": "DEV-RECONCILE",
+      "phase": "P1",
+      "source": {
+        "contract": "master",
+        "pointer": "/continuation/rules/3"
+      },
+      "status": "verified",
+      "required_checks": [
+        "p1_six_actions_mapped",
+        "p1_exit_mapped",
+        "historical_basis_retained",
+        "ordinary_route_gap_identified",
+        "next_task_selected"
+      ],
+      "evidence": [
+        "P1-AUDIT"
+      ]
+    },
+    {
+      "id": "P2-EXIT",
+      "phase": "P2",
+      "source": {
+        "contract": "master",
+        "pointer": "/phases/2/exit"
+      },
+      "status": "open",
+      "required_checks": [
+        "asset_source_consumer_agreement",
+        "multiview_surface_review"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "P3-EXIT",
+      "phase": "P3",
+      "source": {
+        "contract": "master",
+        "pointer": "/phases/3/exit"
+      },
+      "status": "open",
+      "required_checks": [
+        "character_structure_expression_review"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "P6-EXIT",
+      "phase": "P6",
+      "source": {
+        "contract": "master",
+        "pointer": "/phases/6/exit"
+      },
+      "status": "open",
+      "required_checks": [
+        "declared_renderer_quality_and_cost"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "PRODUCT-ACCEPTANCE",
+      "phase": "P7",
+      "source": {
+        "contract": "master",
+        "pointer": "/phases/7/exit"
+      },
+      "status": "open",
+      "required_checks": [
+        "current_finite_benchmark_acceptance"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INK-SHARED-SOURCE",
+      "phase": "P2",
+      "source": {
+        "contract": "ink",
+        "pointer": ""
+      },
+      "status": "open",
+      "required_checks": [
+        "editable_source_splat_mesh_join",
+        "surface_edit_retention"
+      ],
+      "evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "P1-AUDIT",
+      "path": "evidence/development-control-v051/p1-audit.json",
+      "sha256": "b8ff6f337622781d6f418f46bebbd03a0cdfb4d097ee45f2af617468257c70f6",
+      "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+      "covers": [
+        "P1-AUDIT-01",
+        "DEV-RECONCILE"
+      ],
+      "inputs": [
+        {
+          "path": "docs/development/master_plan_contract.json",
+          "sha256": "5207026b558baa7e3200fd0c067376f9af042bb531e8c966a8dcdfa39a7cd61a"
+        },
+        {
+          "path": "docs/development/qualification_policy_2026_11_23.md",
+          "sha256": "6e30e7b785b8317048ec5ff2f273e6eb300ebf44dc53c8d1aae92b6633657557"
+        },
+        {
+          "path": "docs/development/p1_exit_reconciliation_2026_11_24.md",
+          "sha256": "a633bdc5ca8fb0107242568d9f2bcbee192653e1b511ed1cd43f1331b463f515"
+        },
+        {
+          "path": "evidence/continuous_room_v051/README.md",
+          "sha256": "f856b7575edcb7486ce3fde7141931e466146b9a87e3c1f18239d504d5a81cca"
+        },
+        {
+          "path": "evidence/continuous_room_v051/native_probe_attempt_b/audit-summary.json",
+          "sha256": "7eee6aa9288730818baec23d173f59b1ff7da5d141f4cf1a1470895bc55005d9"
+        },
+        {
+          "path": "evidence/continuous_room_v051/space_probe/space-summary.json",
+          "sha256": "ca3f4e12c25b1d922a1448d0bce4f6a6dec8a49a6a7f619ded05021051cc5da9"
+        },
+        {
+          "path": "evidence/native_diagnosis_v051/room_attempt_b/room-summary.json",
+          "sha256": "6dfc2dee330bc5f4c550737fab61d75b59765344d800a2c64d3e458615e89125"
+        },
+        {
+          "path": "evidence/native_diagnosis_v051/independent_desk_attempt_a/independent-summary.json",
+          "sha256": "453f019e825df6d0050e8e7bef590eb4480d6ef27023004b8b6391b254fb6e8b"
+        },
+        {
+          "path": "docs/upgrade_v051/procedural_room_authoring.md",
+          "sha256": "1e68512ef3c4c2a4515f4828118b3995962e9dab73403d69b9bfc3196bc29b19"
+        },
+        {
+          "path": "app/imaginery/production_plan.py",
+          "sha256": "1ea522ece111c0b3cb400d6fdcaa63b9021e1e7ca7746227f3072e5edeb3ddd4"
+        }
+      ],
+      "checks": [
+        {
+          "name": "p1_six_actions_mapped",
+          "pointer": "/results/p1_action_mapping_count",
+          "equals": 6
+        },
+        {
+          "name": "p1_exit_mapped",
+          "pointer": "/results/p1_exit_mapped",
+          "equals": true
+        },
+        {
+          "name": "historical_basis_retained",
+          "pointer": "/results/historical_bases_distinguished",
+          "equals": true
+        },
+        {
+          "name": "ordinary_route_gap_identified",
+          "pointer": "/results/ordinary_route_final_reviews_unproven",
+          "equals": true
+        },
+        {
+          "name": "next_task_selected",
+          "pointer": "/results/chosen_task",
+          "equals": "P1-QUALIFY-01"
+        }
+      ],
+      "basis_kind": "inputs"
+    },
+    {
+      "id": "GUARD-VERIFICATION",
+      "path": "evidence/development-control-v051/guard-verification.json",
+      "sha256": "407148e9ffc1fb9b6227a5ebe74edbe1fc75a3338bf30284fc2b65b4fd55dd76",
+      "basis_kind": "inputs",
+      "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+      "covers": [
+        "DEV-GUARD-01",
+        "DEV-CONTINUITY"
+      ],
+      "inputs": [
+        {
+          "path": "tools/development_guard.py",
+          "sha256": "6377fd6a77766a9937bacb476ad924612092f76c8a0f82f432d91cb4ac4b6d8e"
+        },
+        {
+          "path": "tests/test_development_guard.py",
+          "sha256": "0eadb985ca6d39c010d30959520823fa22d4d80ca6b2e9df1d207d6a4eb2dba3"
+        },
+        {
+          "path": ".github/workflows/development-control.yml",
+          "sha256": "7640171b5fa03e277e5264c73c9968ae4c8442ebfc1951e97a72ddb4301fb381"
+        },
+        {
+          "path": "docs/development/development_control.md",
+          "sha256": "3fc94e81a8a67196b82f911885cb7f39fb0827e183541cdf0927b1a654dba762"
+        },
+        {
+          "path": "evidence/development-control-v051/guard-test-summary.json",
+          "sha256": "449c3ca3301e44df4e7cf9810e0aa613c03c32b509424f9ba90c1bc011e4a34b"
+        },
+        {
+          "path": "evidence/development-control-v051/guard-tests.txt",
+          "sha256": "cef83e7f127bce99fe0480404a60666310e33a77ea9f6ac8f6a24943e58a64b3"
+        }
+      ],
+      "checks": [
+        {
+          "name": "guard_tests_pass",
+          "pointer": "/results/test_exit_code",
+          "equals": 0
+        },
+        {
+          "name": "scoped_diff_pass",
+          "pointer": "/results/scoped_diff_pass",
+          "equals": true
+        },
+        {
+          "name": "startup_selects_p1",
+          "pointer": "/results/startup_selected_task",
+          "equals": "P1-QUALIFY-01"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "DEV-GUARD-01",
+      "phase": "P0",
+      "requirement_ids": [
+        "DEV-CONTINUITY"
+      ],
+      "depends_on": [],
+      "status": "completed",
+      "reason": "Bind development selection, completion evidence and actual publication scope to the accepted goal. User authorized this correction on 2026-11-24.",
+      "exit_checks": [
+        "guard_tests_pass",
+        "scoped_diff_pass",
+        "startup_selects_p1"
+      ],
+      "allowed_paths": [
+        "AGENTS.md",
+        "README.md",
+        "REPOSITORY_VERSION.json",
+        "docs/development/MASTER_GOAL.md",
+        "docs/development/execution_index.json",
+        "docs/development/development_control.json",
+        "docs/development/development_control.md",
+        "tools/development_guard.py",
+        "tests/test_development_guard.py",
+        ".github/workflows/development-control.yml",
+        "evidence/development-control-v051/"
+      ],
+      "evidence": [
+        "GUARD-VERIFICATION"
+      ]
+    },
+    {
+      "id": "P1-AUDIT-01",
+      "phase": "P1",
+      "requirement_ids": [
+        "DEV-RECONCILE"
+      ],
+      "depends_on": [],
+      "status": "completed",
+      "reason": "Reconcile real historical room evidence with the original P1 exit before selecting implementation work.",
+      "exit_checks": [
+        "p1_six_actions_mapped",
+        "p1_exit_mapped",
+        "historical_basis_retained",
+        "ordinary_route_gap_identified",
+        "next_task_selected"
+      ],
+      "allowed_paths": [
+        "AGENTS.md",
+        "README.md",
+        "REPOSITORY_VERSION.json",
+        "docs/development/MASTER_GOAL.md",
+        "docs/development/execution_index.json",
+        "docs/development/development_control.json",
+        "docs/development/p1_exit_reconciliation_2026_11_24.md",
+        "evidence/development-control-v051/"
+      ],
+      "evidence": [
+        "P1-AUDIT"
+      ]
+    },
+    {
+      "id": "P1-QUALIFY-01",
+      "phase": "P1",
+      "requirement_ids": [
+        "P1-A01",
+        "P1-A02",
+        "P1-A03",
+        "P1-A04",
+        "P1-A05",
+        "P1-A06",
+        "P1-EXIT"
+      ],
+      "depends_on": [
+        "DEV-GUARD-01",
+        "P1-AUDIT-01"
+      ],
+      "status": "pending",
+      "reason": "Historical room probes do not qualify the current ordinary procedural TaskDriver path, its original final checks and actual final reviews. Reuse existing mechanisms; repair only a demonstrated failure.",
+      "exit_checks": [
+        "source_recipe_part_camera_identity",
+        "blockout_checkpoint_local_edit",
+        "manual_edit_survives_detail",
+        "door_relation_collider_paths_two_views",
+        "material_light_invalidation_diagnosis",
+        "fresh_process_continue_independent_exports",
+        "same_source_continuation",
+        "ordinary_task_final_checks",
+        "two_actual_host_reviews"
+      ],
+      "allowed_paths": [
+        "AGENTS.md",
+        "README.md",
+        "REPOSITORY_VERSION.json",
+        "docs/development/MASTER_GOAL.md",
+        "docs/development/execution_index.json",
+        "docs/development/development_control.json",
+        "tools/qualify_p1_ordinary_room_v051.py",
+        "evidence/p1-ordinary-room-v051/"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "INK-SOURCE-01",
+      "phase": "P2",
+      "requirement_ids": [
+        "INK-SHARED-SOURCE",
+        "P2-EXIT"
+      ],
+      "depends_on": [
+        "P1-QUALIFY-01"
+      ],
+      "status": "pending",
+      "reason": "After the selected ordinary room qualification, connect one bounded object source to editable mesh and splat observation with existing SurfaceDomain/paint. This is the chosen priority, not an added P1 exit criterion.",
+      "exit_checks": [
+        "editable_source_splat_mesh_join",
+        "surface_edit_retention"
+      ],
+      "allowed_paths": [
+        "AGENTS.md",
+        "README.md",
+        "REPOSITORY_VERSION.json",
+        "docs/development/MASTER_GOAL.md",
+        "docs/development/execution_index.json",
+        "docs/development/development_control.json",
+        "docs/development/ink_surface_work_index.json",
+        "tools/qualify_ink_surface_v051.py",
+        "evidence/ink-surface-v051/"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "CHARACTER-01",
+      "phase": "P3",
+      "requirement_ids": [
+        "P3-EXIT"
+      ],
+      "depends_on": [],
+      "status": "blocked",
+      "reason": "Retained neck/shoulder, lids, optics, anatomy and acting work stays in the backlog. Re-select a bounded task with its dependencies and evidence after the P1 reconciliation; existing character source is preserved.",
+      "exit_checks": [
+        "character_structure_expression_review"
+      ],
+      "allowed_paths": [
+        "AGENTS.md",
+        "README.md",
+        "REPOSITORY_VERSION.json",
+        "docs/development/MASTER_GOAL.md",
+        "docs/development/execution_index.json",
+        "docs/development/development_control.json",
+        "docs/development/character_continuation_work_index.json",
+        "evidence/character-continuation-v051/"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "R2-REPLAY-01",
+      "phase": "P6",
+      "requirement_ids": [
+        "P6-EXIT"
+      ],
+      "depends_on": [],
+      "status": "blocked",
+      "reason": "Retain the exact R2 replay and same-frame references. Deferred by current priority; a separate bounded renderer diagnosis may be admitted as independent-ready with a recorded reason.",
+      "exit_checks": [
+        "declared_renderer_quality_and_cost"
+      ],
+      "allowed_paths": [
+        "AGENTS.md",
+        "README.md",
+        "REPOSITORY_VERSION.json",
+        "docs/development/MASTER_GOAL.md",
+        "docs/development/execution_index.json",
+        "docs/development/development_control.json",
+        "docs/development/r2_replay_work_index.json",
+        "evidence/r2-replay-v051/"
+      ],
+      "evidence": []
+    }
+  ],
+  "selected_next": "P1-QUALIFY-01",
+  "active_phase": "P1",
+  "active_slice": "p1_ordinary_room_qualification",
+  "active_work_index": "docs/development/development_control.json",
+  "publication": {
+    "completed_tasks": [
+      "DEV-GUARD-01",
+      "P1-AUDIT-01"
+    ]
+  },
+  "claims": {
+    "full_P1_complete": false,
+    "full_P2_complete": false,
+    "product_accepted": false
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "imaginery.development-control-qualification.v1",
+  "version": "v0.5.1-progress.16",
+  "source_commit": "cdab317630d0365be85827812f81b2fa33445568",
+  "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+  "scope": "Repository development guard, P1 exit reconciliation and continuation selection",
+  "completed_tasks": [
+    "DEV-GUARD-01",
+    "P1-AUDIT-01"
+  ],
+  "selected_next": "P1-QUALIFY-01",
+  "tests_run": 23,
+  "test_exit_code": 0,
+  "evidence": [
+    {
+      "path": "evidence/development-control-v051/p1-audit.json",
+      "sha256": "b8ff6f337622781d6f418f46bebbd03a0cdfb4d097ee45f2af617468257c70f6"
+    },
+    {
+      "path": "evidence/development-control-v051/guard-verification.json",
+      "sha256": "407148e9ffc1fb9b6227a5ebe74edbe1fc75a3338bf30284fc2b65b4fd55dd76"
+    }
+  ],
+  "previous_ci": "evidence/development-control-v051/prior-ci-verification.json",
+  "application_changed": false,
+  "historical_evidence_rewritten": false,
+  "full_P1_complete": false,
+  "full_P2_complete": false,
+  "product_accepted": false,
+  "new_native_execution": false,
+  "limits": [
+    "Machine-checkable mapping and identity checks do not prove semantic relevance or visual quality.",
+    "The app identity is cross-checked from version metadata; declared input file hashes are checked directly.",
+    "No branch protection settings were changed. Actual hosted workflow results are checked after publication."
+  ],
+  "workflow_smoke": {
+    "path": "evidence/development-control-v051/workflow-smoke.json",
+    "sha256": "6d3705fd9295eea8dbb57ea29e3d6216ced5d899a682eae92697823369b6913c",
+    "passed": true
+  }
+}

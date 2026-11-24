@@ -30,6 +30,8 @@ Hướng dựng và hoàn thiện bề mặt dùng chung nguồn khối hoặc m
 
 ## Trạng thái phải đọc trước khi tiếp tục
 
+Điểm tiếp tục hiện hành được chọn trong [development_control.json](development_control.json), sau khi chạy `python tools/development_guard.py next`. Các đoạn theo phiên bản bên dưới giữ lịch sử từng mốc. Chúng không thay danh sách công việc hiện hành. [Đối chiếu P1 ngày 24/11/2026](p1_exit_reconciliation_2026_11_24.md) xác nhận cơ chế phòng đã có bằng chứng lịch sử, còn đường sản xuất thông thường trên bản hiện hành cần được kiểm trọn vẹn.
+
 Đọc [chỉ mục triển khai](execution_index.json), [chính sách hiện hành](qualification_policy_2026_11_23.md), [hợp đồng kế hoạch đã xác nhận](master_plan_contract.json) và bằng chứng của mốc đang xử lý. Kiểm HEAD thực tế trước khi sửa mã. Giữ các lượt thất bại và đánh dấu kết quả bị mất hiệu lực khi source, implementation hoặc consumer đổi.
 
 Mỗi mốc phải ghi mục tiêu đang xử lý, đầu vào, thay đổi, phép kiểm, file thật, phạm vi đạt và việc còn mở. Chỉ ghi hoàn thành khi nghĩa vụ tương ứng có bằng chứng. Không dùng số dòng mã, số test hoặc việc export được một file để thay cho chất lượng sản phẩm.

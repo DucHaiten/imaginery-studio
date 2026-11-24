@@ -1,0 +1,10 @@
+{
+  "status": "failed_and_corrected",
+  "step": "Materialize only the declared verification inputs",
+  "exit_code": 129,
+  "error": "git sparse-checkout add does not accept --no-cone",
+  "cause": "The mode switch belongs to init/set; add uses the sparse-checkout mode already configured by checkout.",
+  "repair": "Remove --no-cone from add, retaining --stdin and the existing non-cone checkout configuration.",
+  "remote_publication_performed": false,
+  "scope": "Actual workflow script executed in a local filtered Git fixture."
+}

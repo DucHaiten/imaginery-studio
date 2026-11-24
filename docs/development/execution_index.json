@@ -46,7 +46,7 @@
   },
   "baseline_commit": "4535cd9520ec06cc2edb669423f3aa37633c26b0",
   "active_phase": "P1",
-  "active_slice": "source_owned_quad_surface_smoothing",
+  "active_slice": "p1_ordinary_room_qualification",
   "full_P1_complete": false,
   "product_accepted": false,
   "source_owner": "ProjectStore through StudioService and existing AuthoringSession",
@@ -135,91 +135,14 @@
     "Preserve protected actor, facial, timeline, material and manual-edit source while repairing the observed upright front hair strips."
   ],
   "verification": {
-    "state": "bounded_smoothing_source_and_delivery_passed_quality_open",
-    "application_implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
-    "measured": {
-      "regression_cases": 78,
-      "independent_source_checks": 22,
-      "actual_consumers": {
-        "schema": "imaginery.smoothing-actual-consumer-measurements.v1",
-        "passed": true,
-        "summary": {
-          "path": "/workspace/scratch/198e010cbf7a/smoothing_work/actual_consumer_b/summary.json",
-          "sha256": "4afada8243beab29e68a8340ef6026ec8e23128fae7a2cacf0e2ae178d58673e",
-          "bytes": 2777
-        },
-        "application_sha256": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
-        "original_source_sha256": "1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a",
-        "relocated_source_sha256": "6d710787482a53fce2f3079d7c07bf258d0d2717a747bddb8fc534d3982fef54",
-        "sides": {
-          "original": {
-            "attachment_times": 6,
-            "attachment_parts_per_time": 2,
-            "attachment_position_max_nm": 19.659072513635774,
-            "attachment_normal_component_max_ppm": 0.05946631276287917,
-            "all_attachment_uv_exact": true,
-            "parent_times": 6,
-            "parent_parts_per_time": 16,
-            "parent_position_max_nm": 35.971840042234156,
-            "parent_normal_component_max_ppm": 0.4021142938626099,
-            "visible_material_assignments": 19,
-            "materials": 10,
-            "material_max_recorded_error": 0.001960718631744407,
-            "source_union_clock_exact": true,
-            "all_groups_passed": true
-          },
-          "relocated": {
-            "attachment_times": 6,
-            "attachment_parts_per_time": 2,
-            "attachment_position_max_nm": 19.659072513635774,
-            "attachment_normal_component_max_ppm": 0.05946631276287917,
-            "all_attachment_uv_exact": true,
-            "parent_times": 6,
-            "parent_parts_per_time": 16,
-            "parent_position_max_nm": 35.971840042234156,
-            "parent_normal_component_max_ppm": 0.4021142938626099,
-            "visible_material_assignments": 19,
-            "materials": 10,
-            "material_max_recorded_error": 0.001960718631744407,
-            "source_union_clock_exact": true,
-            "all_groups_passed": true
-          }
-        },
-        "native_relocation_times": 7,
-        "native_parts_per_time": 19,
-        "native_mesh_comparisons": 133,
-        "every_native_mesh_byte_exact": true,
-        "restored_project": "/workspace/scratch/198e010cbf7a/smoothing_work/actual_consumer_b/relocated/project",
-        "archive_members_checked": 137,
-        "earlier_environment_failure_retained": "../actual_consumer_a/failure.json",
-        "visual_quality_accepted": false
-      },
-      "native_motion": {
-        "frames": 45,
-        "fps": 24,
-        "duration_seconds": 1.875,
-        "width": 360,
-        "height": 450,
-        "spp": 24,
-        "threads": 2,
-        "r2_execution_verified": true,
-        "native_and_guide_thread_requests_honored": true,
-        "oidn_only_control_from_same_native_frames": true,
-        "r2_perceptual_quality_accepted": false
-      },
-      "portable_png_exr_byte_exact": true,
-      "targeted_front_hair_strip_repair_observed": true
-    },
-    "quality_limits": [
-      "One operation on one eligible oriented quad cage is qualified. A prior smoothing witness, owned paint or independent material-coordinate metadata requires a separate migration implementation.",
-      "The targeted upright front hair strips are absent in the inspected matched raw images; all hair poses and finished character quality are not accepted.",
-      "R2 execution, retained history and picture/audio clocks are verified separately from perceptual quality. The observed same-frame R2/OIDN differences and finite-sample reference remain explicit diagnostics.",
-      "The lower neck/shoulder source is cropped, closed lids are recessed, and eye optics, full anatomy and acting remain open.",
-      "Byte-identical portable PNG/EXR covers the fixed declared CPU pose/camera/settings. Different devices or arbitrary settings are outside this comparison.",
-      "Original diagnostic C and the progress.11 88-frame clip keep their original source and application identities."
-    ],
-    "decision": "evidence/attachment-smoothing-v051/qualification-decision.json",
-    "decision_sha256": "29eb819df2190632fbb909baff714d907f7e58df1f090d87b5797fb08bc4a0e3"
+    "scope": "development continuation tooling and read-only P1 source/evidence reconciliation",
+    "test_count": 23,
+    "test_exit_code": 0,
+    "report": "evidence/development-control-v051/qualification-decision.json",
+    "application_implementation_unchanged": true,
+    "new_native_execution": false,
+    "full_P1_complete": false,
+    "product_accepted": false
   },
   "preserve": [
     "Historical portrait quality remains unaccepted",
@@ -246,7 +169,7 @@
     "Continuous control curves, decoded frame clock and audio correspondence are measured. Human perceptual acting/lip-sync acceptance is not recorded.",
     "Bit-identical portable output covers the declared fresh-process pose pair and settings; it is not a claim across devices or arbitrary render settings."
   ],
-  "continuation_rule": "Read retained evidence, the current user qualification policy and the exact checkpoint first; recheck upstream HEAD, preserve accepted edits and the complete Studio goal, then execute dependency-ready work from easy to hard and publish versioned progress at its demonstrated scope.",
+  "continuation_rule": "Run python tools/development_guard.py next; read its requirements, source contracts and retained evidence. Admit the selected task before changes, preserve dependencies and manual source, validate the actual publication diff and choose subsequent work by observed output. Independent-ready work remains allowed with recorded reason.",
   "findings_in_current_attempt": [
     "Original source folds survive continuous attachment transfer and bilinear refinement; a source-owned Catmull-Clark operation repairs the inspected upright front strips.",
     "Independent source/UV consumers and final GLB/portable consumers agree on the exact new application and source.",
@@ -356,9 +279,7 @@
     "Preserve observed R2 quality differences and all failed attempts separately from mechanism and delivery qualification."
   ],
   "next_dependency_ready_work": [
-    "Use the retained exact R2 replay and same-frame reference to resolve the observed temporal-presentation difference.",
-    "Extend the cropped neck/shoulder source while preserving current facial vertices, controls and manual edits.",
-    "Continue lids, eye optics, full anatomy and acting before qualifying the unchanged representative character, town and film outcomes."
+    "P1-QUALIFY-01: Historical room probes do not qualify the current ordinary procedural TaskDriver path, its original final checks and actual final reviews. Reuse existing mechanisms; repair only a demonstrated failure."
   ],
   "current_diagnosis_checkpoint": {
     "state": "source_and_temporal_quality_followup",
@@ -375,24 +296,24 @@
     ],
     "shoulder_source_diagnosis": "evidence/attachment-smoothing-v051/verification/shoulder-source-diagnosis.json"
   },
-  "active_work_index": "docs/development/attachment_smoothing_work_index.json",
+  "active_work_index": "docs/development/development_control.json",
   "full_P2_complete": false,
   "current_qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
-  "repository_progress_version": "v0.5.1-progress.15",
+  "repository_progress_version": "v0.5.1-progress.16",
   "current_update": {
-    "version": "v0.5.1-progress.15",
+    "version": "v0.5.1-progress.16",
     "publication_state": "published_with_this_version",
-    "previous_published_commit": "6bb5cfe00e725081e995296695033c37c787ba9d",
+    "previous_published_commit": "cdab317630d0365be85827812f81b2fa33445568",
     "application_changed": false,
     "application_version": "0.5.1",
     "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
-    "scope": "ci_version_checkout_disk_exhaustion_repair",
-    "decision": "evidence/ci-version-checkout-v051/repair-receipt.json",
-    "decision_sha256": "99adab090c657927b41ce8d2addf0ea074ad4383d235b3489be5ac21982f17bf",
+    "scope": "development_continuation_guard_and_p1_reconciliation",
+    "decision": "evidence/development-control-v051/qualification-decision.json",
+    "decision_sha256": "039d361b903c316f5397f41159ebcb556ba8a7c77316250633bdfca1c20d8fbe",
     "historical_evidence_rewritten": false,
     "product_accepted": false,
     "published_commit_sha": null,
-    "publication_record": "Exact commit and actual Actions results are verified after this commit."
+    "publication_record": "The containing commit is the publication identity; hosted Actions are checked after publication."
   },
   "bounded_qualification": {
     "character_outcomes": 6,
@@ -416,7 +337,7 @@
     "progress_publication": "Publish bounded, verified advances before final target quality; increment the repository version on every publication.",
     "scope_rule": "Do not add old benchmark populations, areas or matrices to this representative set. Apply the dated user policy when older qualification scope differs."
   },
-  "upstream_checked": "6bb5cfe00e725081e995296695033c37c787ba9d",
+  "upstream_checked": "cdab317630d0365be85827812f81b2fa33445568",
   "published_update_history": {
     "v0.5.1-progress.6": {
       "version": "v0.5.1-progress.6",
@@ -600,6 +521,21 @@
       "product_accepted": false,
       "published_commit_sha": "6bb5cfe00e725081e995296695033c37c787ba9d",
       "publication_record": "Exact commit/tree/ref readback follows this commit; the file cannot contain its own future commit hash."
+    },
+    "v0.5.1-progress.15": {
+      "version": "v0.5.1-progress.15",
+      "publication_state": "published_with_this_version",
+      "previous_published_commit": "6bb5cfe00e725081e995296695033c37c787ba9d",
+      "application_changed": false,
+      "application_version": "0.5.1",
+      "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+      "scope": "ci_version_checkout_disk_exhaustion_repair",
+      "decision": "evidence/ci-version-checkout-v051/repair-receipt.json",
+      "decision_sha256": "99adab090c657927b41ce8d2addf0ea074ad4383d235b3489be5ac21982f17bf",
+      "historical_evidence_rewritten": false,
+      "product_accepted": false,
+      "published_commit_sha": null,
+      "publication_record": "Exact commit and actual Actions results are verified after this commit."
     }
   },
   "verification_history": {
@@ -1442,6 +1378,93 @@
       ],
       "decision": "evidence/surface-attachment-v051/qualification-decision.json",
       "decision_sha256": "7d3e4d7a3d8827bed7db29bfc520f70f92ed138ef8c257258e0985ccedca1377"
+    },
+    "retained_before_progress16": {
+      "state": "bounded_smoothing_source_and_delivery_passed_quality_open",
+      "application_implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+      "measured": {
+        "regression_cases": 78,
+        "independent_source_checks": 22,
+        "actual_consumers": {
+          "schema": "imaginery.smoothing-actual-consumer-measurements.v1",
+          "passed": true,
+          "summary": {
+            "path": "/workspace/scratch/198e010cbf7a/smoothing_work/actual_consumer_b/summary.json",
+            "sha256": "4afada8243beab29e68a8340ef6026ec8e23128fae7a2cacf0e2ae178d58673e",
+            "bytes": 2777
+          },
+          "application_sha256": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+          "original_source_sha256": "1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a",
+          "relocated_source_sha256": "6d710787482a53fce2f3079d7c07bf258d0d2717a747bddb8fc534d3982fef54",
+          "sides": {
+            "original": {
+              "attachment_times": 6,
+              "attachment_parts_per_time": 2,
+              "attachment_position_max_nm": 19.659072513635774,
+              "attachment_normal_component_max_ppm": 0.05946631276287917,
+              "all_attachment_uv_exact": true,
+              "parent_times": 6,
+              "parent_parts_per_time": 16,
+              "parent_position_max_nm": 35.971840042234156,
+              "parent_normal_component_max_ppm": 0.4021142938626099,
+              "visible_material_assignments": 19,
+              "materials": 10,
+              "material_max_recorded_error": 0.001960718631744407,
+              "source_union_clock_exact": true,
+              "all_groups_passed": true
+            },
+            "relocated": {
+              "attachment_times": 6,
+              "attachment_parts_per_time": 2,
+              "attachment_position_max_nm": 19.659072513635774,
+              "attachment_normal_component_max_ppm": 0.05946631276287917,
+              "all_attachment_uv_exact": true,
+              "parent_times": 6,
+              "parent_parts_per_time": 16,
+              "parent_position_max_nm": 35.971840042234156,
+              "parent_normal_component_max_ppm": 0.4021142938626099,
+              "visible_material_assignments": 19,
+              "materials": 10,
+              "material_max_recorded_error": 0.001960718631744407,
+              "source_union_clock_exact": true,
+              "all_groups_passed": true
+            }
+          },
+          "native_relocation_times": 7,
+          "native_parts_per_time": 19,
+          "native_mesh_comparisons": 133,
+          "every_native_mesh_byte_exact": true,
+          "restored_project": "/workspace/scratch/198e010cbf7a/smoothing_work/actual_consumer_b/relocated/project",
+          "archive_members_checked": 137,
+          "earlier_environment_failure_retained": "../actual_consumer_a/failure.json",
+          "visual_quality_accepted": false
+        },
+        "native_motion": {
+          "frames": 45,
+          "fps": 24,
+          "duration_seconds": 1.875,
+          "width": 360,
+          "height": 450,
+          "spp": 24,
+          "threads": 2,
+          "r2_execution_verified": true,
+          "native_and_guide_thread_requests_honored": true,
+          "oidn_only_control_from_same_native_frames": true,
+          "r2_perceptual_quality_accepted": false
+        },
+        "portable_png_exr_byte_exact": true,
+        "targeted_front_hair_strip_repair_observed": true
+      },
+      "quality_limits": [
+        "One operation on one eligible oriented quad cage is qualified. A prior smoothing witness, owned paint or independent material-coordinate metadata requires a separate migration implementation.",
+        "The targeted upright front hair strips are absent in the inspected matched raw images; all hair poses and finished character quality are not accepted.",
+        "R2 execution, retained history and picture/audio clocks are verified separately from perceptual quality. The observed same-frame R2/OIDN differences and finite-sample reference remain explicit diagnostics.",
+        "The lower neck/shoulder source is cropped, closed lids are recessed, and eye optics, full anatomy and acting remain open.",
+        "Byte-identical portable PNG/EXR covers the fixed declared CPU pose/camera/settings. Different devices or arbitrary settings are outside this comparison.",
+        "Original diagnostic C and the progress.11 88-frame clip keep their original source and application identities."
+      ],
+      "decision": "evidence/attachment-smoothing-v051/qualification-decision.json",
+      "decision_sha256": "29eb819df2190632fbb909baff714d907f7e58df1f090d87b5797fb08bc4a0e3"
     }
   },
   "previous_published_update": {
@@ -1493,7 +1516,33 @@
     "priority_from_user": "Repair previous failed checks before continuing application development",
     "work_index": "docs/development/ci_version_checkout_work_index.json",
     "local_verification_passed": true,
-    "application_work_frontier_preserved": true,
-    "actual_actions_result": "Pending publication; inspect Actions on the new commit"
-  }
+    "actual_actions_result": "Both progress.15 workflows completed successfully; legacy Windows packaging jobs skipped under unchanged version guards.",
+    "evidence": "evidence/development-control-v051/prior-ci-verification.json",
+    "application_work_frontier_preserved_in_history": true
+  },
+  "continuation_history": [
+    {
+      "basis_commit": "cdab317630d0365be85827812f81b2fa33445568",
+      "repository_version": "v0.5.1-progress.15",
+      "active_phase": "P1",
+      "active_slice": "source_owned_quad_surface_smoothing",
+      "active_work_index": "docs/development/attachment_smoothing_work_index.json",
+      "next_dependency_ready_work": [
+        "Use the retained exact R2 replay and same-frame reference to resolve the observed temporal-presentation difference.",
+        "Extend the cropped neck/shoulder source while preserving current facial vertices, controls and manual edits.",
+        "Continue lids, eye optics, full anatomy and acting before qualifying the unchanged representative character, town and film outcomes."
+      ],
+      "reason_for_reconciliation": "Frontier was not mapped to remaining P1 criteria; retained mechanisms remain intact."
+    }
+  ],
+  "next_task_ids": [
+    "P1-QUALIFY-01"
+  ],
+  "development_control": "docs/development/development_control.json",
+  "current_development_findings": [
+    "The previous frontier had no explicit link to remaining P1 exit criteria.",
+    "The historical room/diagnosis mechanisms already have bounded evidence; they are not discarded or labeled absent.",
+    "The current ordinary TaskDriver room path and original final review contract remain to be qualified.",
+    "Tooling/input-scoped evidence survives unrelated application changes; application claims need their current implementation."
+  ]
 }

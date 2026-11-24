@@ -1,0 +1,44 @@
+{
+  "schema": "imaginery.development-guard-verification.v1",
+  "basis_kind": "inputs",
+  "source_commit": "cdab317630d0365be85827812f81b2fa33445568",
+  "implementation_hash": "71c2e05a8524a706628354ecf3732b7dd65aa390a663b6e780b905970bd7542b",
+  "covers": [
+    "DEV-GUARD-01",
+    "DEV-CONTINUITY"
+  ],
+  "inputs": [
+    {
+      "path": "tools/development_guard.py",
+      "sha256": "6377fd6a77766a9937bacb476ad924612092f76c8a0f82f432d91cb4ac4b6d8e"
+    },
+    {
+      "path": "tests/test_development_guard.py",
+      "sha256": "0eadb985ca6d39c010d30959520823fa22d4d80ca6b2e9df1d207d6a4eb2dba3"
+    },
+    {
+      "path": ".github/workflows/development-control.yml",
+      "sha256": "7640171b5fa03e277e5264c73c9968ae4c8442ebfc1951e97a72ddb4301fb381"
+    },
+    {
+      "path": "docs/development/development_control.md",
+      "sha256": "3fc94e81a8a67196b82f911885cb7f39fb0827e183541cdf0927b1a654dba762"
+    },
+    {
+      "path": "evidence/development-control-v051/guard-test-summary.json",
+      "sha256": "449c3ca3301e44df4e7cf9810e0aa613c03c32b509424f9ba90c1bc011e4a34b"
+    },
+    {
+      "path": "evidence/development-control-v051/guard-tests.txt",
+      "sha256": "cef83e7f127bce99fe0480404a60666310e33a77ea9f6ac8f6a24943e58a64b3"
+    }
+  ],
+  "results": {
+    "test_exit_code": 0,
+    "tests_run": 23,
+    "scoped_diff_pass": true,
+    "startup_selected_task": "P1-QUALIFY-01"
+  },
+  "scope_method": "Actual Git diff against exact materialized-file snapshot plus explicit new metadata paths; full upstream overlay independently verified at publication.",
+  "notes": "The current repository CLI is exercised after sealing this record; its actual outputs are retained separately. No application feature or phase acceptance is asserted."
+}

@@ -1,0 +1,8 @@
+{
+  "status": "corrected",
+  "phase": "local metadata preparation",
+  "error": "AttributeError: dict has no attribute append",
+  "cause": "Historical published_update_history was a dictionary, not a list.",
+  "effect": "Version and control files were written; execution current_update was not yet changed; no remote publication occurred.",
+  "repair": "Preserve original history container and add the prior record using its version key."
+}

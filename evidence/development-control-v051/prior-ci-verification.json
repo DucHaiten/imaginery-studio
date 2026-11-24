@@ -1,0 +1,45 @@
+{
+  "schema": "imaginery.prior-ci-verification.v1",
+  "verified_commit": "cdab317630d0365be85827812f81b2fa33445568",
+  "repository_version": "v0.5.1-progress.15",
+  "observed_date": "2026-11-24",
+  "runs": [
+    {
+      "id": 45252414088,
+      "name": "Application update on preserved Windows runtime",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DucHaiten/imaginery-studio/actions/runs/45252414088"
+    },
+    {
+      "id": 45252414217,
+      "name": "Complete v0.5 Windows runtime and application",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DucHaiten/imaginery-studio/actions/runs/45252414217"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "application-version",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "windows-update",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "application-version",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "windows-complete",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "scope": "Version checkout jobs passed. Legacy 0.4.0 and 0.5.0 Windows packaging jobs were skipped by their existing version conditions. This does not qualify Windows 0.5.1."
+}

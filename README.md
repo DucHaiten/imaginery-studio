@@ -1,6 +1,18 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.15](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.16](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Nối công việc tiếp tục với tiêu chí và bằng chứng
+
+Bổ sung bộ kiểm điều phối phát triển: đầu việc phải có tiêu chí gốc, phụ thuộc, phạm vi sửa và điều kiện kết thúc; bằng chứng được đối chiếu nội dung và implementation. Lệnh `python tools/development_guard.py next` trả về công việc hiện hành. Trước xuất bản, bộ kiểm so diff thực với phạm vi đã khai; GitHub Actions chạy kiểm tra này trên push và pull request.
+
+Đối chiếu xác nhận vòng dựng phòng, sửa checkpoint, chẩn đoán và mở/xuất đã có bằng chứng lịch sử. Phần cần kiểm tiếp là đường TaskDriver procedural thông thường trên bản mã hiện tại, với các kiểm cuối vốn có. Công việc được chọn là P1-QUALIFY-01; full_P1_complete, full_P2_complete và product_accepted vẫn false. Nhánh độc lập đủ điều kiện vẫn được phép khi có căn cứ lựa chọn.
+
+Mốc này thay công cụ điều phối, chỉ mục và CI. Mã ứng dụng cùng toàn bộ nguồn, ảnh và video đã công bố giữ nguyên. Hai workflow sửa ở progress.15 đã hoàn thành thành công; các job đóng gói Windows phiên bản cũ được bỏ qua đúng điều kiện hiện có.
+
+[Quy trình tiếp tục](docs/development/development_control.md) · [Đối chiếu P1](docs/development/p1_exit_reconciliation_2026_11_24.md) · [Chỉ mục có kiểm](docs/development/development_control.json) · [Bằng chứng mốc này](evidence/development-control-v051/qualification-decision.json)
+
+Phiên bản repo: [v0.5.1-progress.15](https://github.com/DucHaiten/imaginery-studio/blob/cdab317630d0365be85827812f81b2fa33445568/REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Sửa lỗi hết dung lượng khi kiểm phiên bản trên GitHub Actions
 

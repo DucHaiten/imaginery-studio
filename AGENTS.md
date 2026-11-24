@@ -5,6 +5,29 @@ and the relevant original design and acceptance documents before choosing work.
 The accepted goal is IS-MASTER-2026-11-22-R1. A portrait is one benchmark in a
 general Studio for editable assets, scenes, creatures, motion, film and games.
 
+## Executable continuation check
+
+Read `docs/development/development_control.md` and run
+`python tools/development_guard.py next` at the start of a development session.
+The selected task in `docs/development/development_control.json` is the current
+frontier; older work indexes remain historical evidence, not competing queues.
+Run `python tools/development_guard.py admit --task TASK_ID` before starting a
+task. Preserve its original requirement links, dependency checks, finite exit
+checks and declared file scope. If observed output changes the next decision,
+update this control record and explain the evidence before selecting new work.
+
+Independent ready work is allowed by the existing qualification policy. Record
+why a different-phase task is selected and what its prerequisites prove; do not
+turn phase labels into a blanket sequential barrier. First reconcile retained
+evidence with the exact phase exit before declaring an implementation missing.
+
+Before publication run `python tools/development_guard.py check --base BASE_SHA`
+and the focused guard tests. Record completed publication tasks separately from
+the next task. Actual changed paths, including deletions, must belong to the
+declared completed work. The CI workflow performs the same structural check.
+It does not replace actual output reviews or prove semantic relevance by itself.
+User instructions remain authoritative and require no repeated authorization.
+
 ## Current user qualification policy
 
 Read `docs/development/qualification_policy_2026_11_23.md` for the user's
