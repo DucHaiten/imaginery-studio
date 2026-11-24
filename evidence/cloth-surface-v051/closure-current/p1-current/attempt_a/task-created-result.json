@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "id": "9f4acd18117b459da22da5b517d54d66",
+  "project_id": "project_bba15ef347dc",
+  "intent": "Construct an editable room 4.8 m wide, 4.6 m deep and 2.9 m high with a door, table, chair, lamp, window and curtain. Stop at blockout, retain a 40 mm local tabletop edit through structure and detail, preserve the door swing and curtain clearances, diagnose a controlled appearance fault, pause and continue the same source in a fresh process, and deliver independently checked GLB and portable scene. Review the seven declared native views for the simple procedural room specification.",
+  "steps": [
+    {
+      "id": "verify",
+      "operation": "verification.run",
+      "args": {
+        "loop_id": "613f64c7e87043aab169025687577bf3",
+        "max_steps": 128
+      },
+      "depends_on": [],
+      "reads": []
+    },
+    {
+      "id": "publish_model",
+      "operation": "workflow.publish",
+      "args": {
+        "receipt_path": {
+          "$result": "verify.outputs.model.receipt_path"
+        },
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/exports/room.glb"
+      },
+      "depends_on": [
+        "verify"
+      ],
+      "reads": []
+    },
+    {
+      "id": "publish_portable",
+      "operation": "workflow.publish",
+      "args": {
+        "receipt_path": {
+          "$result": "verify.outputs.portable.receipt_path"
+        },
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/exports/room.imaginery.zip"
+      },
+      "depends_on": [
+        "publish_model",
+        "verify"
+      ],
+      "reads": []
+    }
+  ],
+  "created_at": 1795506628.3469996,
+  "status": "ready",
+  "results": {},
+  "items": {
+    "verify": {
+      "status": "pending",
+      "created_at": 1795506628.3469996,
+      "attempts": []
+    },
+    "publish_model": {
+      "status": "pending",
+      "created_at": 1795506628.3469996,
+      "attempts": []
+    },
+    "publish_portable": {
+      "status": "pending",
+      "created_at": 1795506628.3469996,
+      "attempts": []
+    }
+  },
+  "original_requirements": [
+    "verification.run",
+    "authoring.produce",
+    "production.inspect_project",
+    "authoring.inspect",
+    "workflow.observe",
+    "production.inspect_views",
+    "production.review_request",
+    "production.inspect_review",
+    "production.export_candidate",
+    "production.inspect_export",
+    "production.inspect_portable",
+    "workflow.check"
+  ],
+  "source_basis": {
+    "source_hash": "423146638b1e23d2d25e7e544e176490d6146c88b1574b2b4a48aebb3c936eb8",
+    "assets": [],
+    "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+    "content_fingerprint": "7c118b983f89c0338691d96d41512b1e12786a0e4909ff65bd1740fa13f03a17",
+    "fingerprint": "cac95c5a3ad97de211ff058ed11de9bdf52271b5b5906655b00fcfa2701f8f7e"
+  },
+  "host_mode": "INTERACTIVE_PULL_ONLY",
+  "generation": 0,
+  "verification_loop": {
+    "loop_id": "613f64c7e87043aab169025687577bf3",
+    "contract_hash": "f3a4c7d50a4d759c08315b61bc72281a66a4ab43f29c144add94b8979f7cd20a"
+  },
+  "production_contract": {
+    "intent": "Construct an editable room 4.8 m wide, 4.6 m deep and 2.9 m high with a door, table, chair, lamp, window and curtain. Stop at blockout, retain a 40 mm local tabletop edit through structure and detail, preserve the door swing and curtain clearances, diagnose a controlled appearance fault, pause and continue the same source in a fresh process, and deliver independently checked GLB and portable scene. Review the seven declared native views for the simple procedural room specification.",
+    "source_goal_ref": "task:original-owner-text",
+    "requirements": [
+      {
+        "id": "editable_structure",
+        "text": "Create the requested registered recipe as editable source geometry with retained manual changes.",
+        "source_ref": "builtin:procedural-production-v051#editable_structure"
+      },
+      {
+        "id": "spatial_relations",
+        "text": "Complete every declared spatial relation on the current source, including any required continuous motion clearance.",
+        "source_ref": "builtin:procedural-production-v051#spatial_relations"
+      },
+      {
+        "id": "material_channels",
+        "text": "Retain source materials, coordinates and all referenced asset bytes.",
+        "source_ref": "builtin:procedural-production-v051#material_channels"
+      },
+      {
+        "id": "native_views",
+        "text": "Retain seven actual native views of the current source for inspection.",
+        "source_ref": "builtin:procedural-production-v051#native_views"
+      },
+      {
+        "id": "visual_appearance",
+        "text": "Two identified host reviews inspect the current required views, without unresolved required visible defects.",
+        "source_ref": "builtin:procedural-production-v051#visual_appearance"
+      },
+      {
+        "id": "consumer_glb",
+        "text": "Independently decode the GLB candidate and compare it with the compiled source geometry and material channels.",
+        "source_ref": "builtin:procedural-production-v051#consumer_glb"
+      },
+      {
+        "id": "portable_project",
+        "text": "Relocate and reopen the project archive with all its source assets.",
+        "source_ref": "builtin:procedural-production-v051#portable_project"
+      }
+    ],
+    "gates": [
+      {
+        "id": "build",
+        "requirement_ids": [
+          "editable_structure",
+          "spatial_relations",
+          "material_channels"
+        ],
+        "depends_on": [],
+        "reads": [],
+        "effects": [
+          "entities",
+          "materials",
+          "camera",
+          "lights",
+          "assets"
+        ],
+        "work": [
+          {
+            "operation": "authoring.produce",
+            "args": {
+              "producer": "procedural",
+              "producer_args": {
+                "recipe": "room",
+                "prefix": "room",
+                "room": {
+                  "width_m": 4.8,
+                  "depth_m": 4.6,
+                  "height_m": 2.9
+                }
+              }
+            },
+            "dependencies": [
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/authoring_production.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/authoring_session.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/authoring_geometry.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/authoring_relations.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/authoring_sweep.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/authoring_surface_paint.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/cps.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/geometry.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/geometry_v050.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/meshes.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/narrative.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/operation_reads.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/physics.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/procedural_progress.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/room_authoring.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/store.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/surface_domain.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/surface_paint.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/workflow.py"
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "id": "geometry.actual",
+            "operation": "production.inspect_project",
+            "args": {
+              "profile": "procedural"
+            },
+            "requirement_ids": [
+              "editable_structure",
+              "material_channels"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          },
+          {
+            "id": "session.actual",
+            "operation": "authoring.inspect",
+            "args": {
+              "session_id": {
+                "$result": "build.session_id"
+              }
+            },
+            "requirement_ids": [
+              "editable_structure",
+              "spatial_relations"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              },
+              {
+                "path": "producer_complete",
+                "equals": true
+              },
+              {
+                "path": "current.matches_checkpoint",
+                "equals": true
+              },
+              {
+                "path": "spatial_report.status",
+                "equals": "pass"
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          }
+        ],
+        "consumes": []
+      },
+      {
+        "id": "observe",
+        "requirement_ids": [
+          "native_views"
+        ],
+        "depends_on": [
+          "build"
+        ],
+        "consumes": [
+          "build"
+        ],
+        "reads": [
+          "$source"
+        ],
+        "effects": [],
+        "work": [
+          {
+            "operation": "workflow.observe",
+            "args": {}
+          }
+        ],
+        "checks": [
+          {
+            "id": "views.actual",
+            "operation": "production.inspect_views",
+            "args": {
+              "minimum_views": 7
+            },
+            "requirement_ids": [
+              "native_views"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          }
+        ]
+      },
+      {
+        "id": "visual_review",
+        "requirement_ids": [
+          "visual_appearance"
+        ],
+        "depends_on": [
+          "observe"
+        ],
+        "consumes": [
+          "observe"
+        ],
+        "reads": [
+          "$source"
+        ],
+        "effects": [],
+        "dependencies": [
+          "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/production_reviews/index.json"
+        ],
+        "work": [
+          {
+            "operation": "production.review_request",
+            "args": {},
+            "dependencies": [
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/production_reviews/index.json"
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "id": "visual.actual",
+            "operation": "production.inspect_review",
+            "args": {},
+            "requirement_ids": [
+              "visual_appearance"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": [
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/production_reviews/index.json"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "model",
+        "requirement_ids": [
+          "consumer_glb"
+        ],
+        "depends_on": [
+          "visual_review"
+        ],
+        "consumes": [
+          "build"
+        ],
+        "reads": [
+          "$source"
+        ],
+        "effects": [],
+        "work": [
+          {
+            "operation": "production.export_candidate",
+            "args": {
+              "kind": "glb",
+              "require_material_fidelity": true
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "model.consumer",
+            "operation": "production.inspect_export",
+            "args": {
+              "path": {
+                "$result": "model.path"
+              },
+              "receipt_path": {
+                "$result": "model.receipt_path"
+              },
+              "require_material_fidelity": true
+            },
+            "requirement_ids": [
+              "consumer_glb"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              },
+              {
+                "path": "artifact.path",
+                "file": {
+                  "min_bytes": 64
+                }
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          }
+        ]
+      },
+      {
+        "id": "portable",
+        "requirement_ids": [
+          "portable_project"
+        ],
+        "depends_on": [
+          "model"
+        ],
+        "consumes": [
+          "build"
+        ],
+        "reads": [
+          "$source"
+        ],
+        "effects": [],
+        "work": [
+          {
+            "operation": "production.export_candidate",
+            "args": {
+              "kind": "project",
+              "require_material_fidelity": true
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "portable.consumer",
+            "operation": "production.inspect_portable",
+            "args": {
+              "path": {
+                "$result": "portable.path"
+              },
+              "receipt_path": {
+                "$result": "portable.receipt_path"
+              },
+              "require_material_fidelity": true
+            },
+            "requirement_ids": [
+              "portable_project"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              },
+              {
+                "path": "artifact.path",
+                "file": {
+                  "min_bytes": 64
+                }
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          }
+        ]
+      }
+    ],
+    "final_checks": [
+      {
+        "id": "final.geometry.actual",
+        "operation": "production.inspect_project",
+        "args": {
+          "profile": "procedural"
+        },
+        "requirement_ids": [
+          "editable_structure",
+          "material_channels"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.session.actual",
+        "operation": "authoring.inspect",
+        "args": {
+          "session_id": {
+            "$result": "build.session_id"
+          }
+        },
+        "requirement_ids": [
+          "editable_structure",
+          "spatial_relations"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          },
+          {
+            "path": "producer_complete",
+            "equals": true
+          },
+          {
+            "path": "current.matches_checkpoint",
+            "equals": true
+          },
+          {
+            "path": "spatial_report.status",
+            "equals": "pass"
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.views.actual",
+        "operation": "production.inspect_views",
+        "args": {
+          "minimum_views": 7
+        },
+        "requirement_ids": [
+          "native_views"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.visual.actual",
+        "operation": "production.inspect_review",
+        "args": {},
+        "requirement_ids": [
+          "visual_appearance"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": [
+          "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/production_reviews/index.json"
+        ]
+      },
+      {
+        "id": "final.model.consumer",
+        "operation": "production.inspect_export",
+        "args": {
+          "path": {
+            "$result": "model.path"
+          },
+          "receipt_path": {
+            "$result": "model.receipt_path"
+          },
+          "require_material_fidelity": true
+        },
+        "requirement_ids": [
+          "consumer_glb"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          },
+          {
+            "path": "artifact.path",
+            "file": {
+              "min_bytes": 64
+            }
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.portable.consumer",
+        "operation": "production.inspect_portable",
+        "args": {
+          "path": {
+            "$result": "portable.path"
+          },
+          "receipt_path": {
+            "$result": "portable.receipt_path"
+          },
+          "require_material_fidelity": true
+        },
+        "requirement_ids": [
+          "portable_project"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          },
+          {
+            "path": "artifact.path",
+            "file": {
+              "min_bytes": 64
+            }
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.owner_goal",
+        "operation": "workflow.check",
+        "args": {
+          "observe": false
+        },
+        "requirement_ids": [
+          "editable_structure",
+          "spatial_relations",
+          "material_channels",
+          "native_views",
+          "visual_appearance",
+          "consumer_glb",
+          "portable_project"
+        ],
+        "assertions": [
+          {
+            "path": "status",
+            "equals": "accepted"
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      }
+    ]
+  }
+}

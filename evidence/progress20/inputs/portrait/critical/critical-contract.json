@@ -1,0 +1,111 @@
+{
+  "schema": "imaginery.retained-portrait-region-contract.v1",
+  "hidden_entities": [],
+  "presentation_reason": "The retained support remains visible; its placement is an explicit authored relation to the extended source body.",
+  "settings": {
+    "width": 640,
+    "height": 640,
+    "spp": 24,
+    "batch_spp": 1,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "threads": 2,
+    "seed": 183,
+    "integrator": "path",
+    "max_depth": 5,
+    "denoise": false,
+    "aov": false,
+    "transparent_background": false
+  },
+  "sample_times": [
+    0.0,
+    0.317,
+    0.5208333333333334,
+    0.913,
+    1.3583673469387756,
+    1.8
+  ],
+  "support_entity_id": "support",
+  "extension_request": {
+    "actor_id": "face-actor",
+    "source_part_id": "anatomy",
+    "part_id": "upper-torso",
+    "profile": "makehuman_hm08",
+    "bottom_z_m": -0.42,
+    "base_joint_id": "joint_0",
+    "rebind_existing_performance": true,
+    "normal_correction_max_samples": 512,
+    "max_angle_error_degrees": 0.5
+  },
+  "portable_observation": {
+    "name": "front-critical",
+    "time_seconds": 0.5208333333333334,
+    "camera": {
+      "position": [
+        0.00034750252962112427,
+        -0.9631548819283839,
+        -0.01637817919254303
+      ],
+      "target": [
+        0.00034750252962112427,
+        0.07828000374138355,
+        -0.01637817919254303
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 32.0,
+      "near_clip": 5.365576787693337e-05,
+      "far_clip": 3.724223279516436,
+      "aperture_radius": 0.0,
+      "focus_distance": 1.0414348856697675,
+      "exposure": 0.0,
+      "profile": "neutral",
+      "distortion": 0.0,
+      "chromatic_aberration": 0.0,
+      "grain": 0.0,
+      "shutter": 0.0,
+      "vignette": 0.0
+    }
+  },
+  "observations": [
+    {
+      "name": "front-critical",
+      "time_seconds": 0.5208333333333334,
+      "camera": {
+        "position": [
+          0.00034750252962112427,
+          -0.9631548819283839,
+          -0.01637817919254303
+        ],
+        "target": [
+          0.00034750252962112427,
+          0.07828000374138355,
+          -0.01637817919254303
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 32.0,
+        "near_clip": 5.365576787693337e-05,
+        "far_clip": 3.724223279516436,
+        "aperture_radius": 0.0,
+        "focus_distance": 1.0414348856697675,
+        "exposure": 0.0,
+        "profile": "neutral",
+        "distortion": 0.0,
+        "chromatic_aberration": 0.0,
+        "grain": 0.0,
+        "shutter": 0.0,
+        "vignette": 0.0
+      }
+    }
+  ],
+  "detail_rig": "attempt_b/camera-rig.json",
+  "full_body_rig": "pending separate bound wide rig before judging the full added region",
+  "product_accepted": false
+}

@@ -1,0 +1,133 @@
+{
+  "passed": true,
+  "checks": {
+    "private_material_isolated": true,
+    "private_material_derived": true,
+    "base_color_factor_is_one": true,
+    "roughness_factor_is_one": true,
+    "base_color_embedded_pixels_exact": true,
+    "base_color_texture_transform_exact": true,
+    "base_color_sampling_exact": true,
+    "roughness_embedded_pixels_exact": true,
+    "roughness_texture_transform_exact": true,
+    "roughness_sampling_exact": true
+  },
+  "channels": {
+    "base_color": {
+      "actual_shape": [
+        1024,
+        1024,
+        3
+      ],
+      "expected_shape": [
+        1024,
+        1024,
+        3
+      ],
+      "maximum_encoded_channel_error": 0,
+      "texture_transform": {
+        "scale": [
+          0.29850747118444504,
+          0.42158516393136963
+        ],
+        "offset": [
+          -0.0,
+          -0.0
+        ],
+        "rotation": 0.0
+      },
+      "source_map": {
+        "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/project/textures/surface_paint/1b4aafbcd28dd366ae69f748328e0c110a2591715169b66bcd9ede0af4a418f4/base_color.exr",
+        "sha256": "98fc6fd81fdb4fc4bc58eec6a7a507ad927d6dc6498af383acac55dc459a26a7",
+        "bytes": 534899
+      }
+    },
+    "roughness": {
+      "actual_shape": [
+        1024,
+        1024
+      ],
+      "expected_shape": [
+        1024,
+        1024
+      ],
+      "maximum_encoded_channel_error": 0,
+      "texture_transform": {
+        "scale": [
+          0.29850747118444504,
+          0.42158516393136963
+        ],
+        "offset": [
+          -0.0,
+          -0.0
+        ],
+        "rotation": 0.0
+      },
+      "source_map": {
+        "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/project/textures/surface_paint/1b4aafbcd28dd366ae69f748328e0c110a2591715169b66bcd9ede0af4a418f4/roughness.exr",
+        "sha256": "d7732c76b4cb3053b54c83212d8cb88a6732d343528ad350826d1ae4a19999a7",
+        "bytes": 279729
+      }
+    }
+  },
+  "source_material": {
+    "anisotropic": 0,
+    "base_color": [
+      0.17,
+      0.32,
+      0.34
+    ],
+    "clearcoat": 0,
+    "fields": {},
+    "id": "room-material-cloth-paint-1b4aafbcd28dd366ae69",
+    "ior": 1.5,
+    "metallic": 0,
+    "name": "Room cloth",
+    "opacity": 1,
+    "roughness": 0.92,
+    "sheen": 0,
+    "surface_paint": {
+      "domain_id": "surface-5a8d1096d6d9d9083fd59e9c1d35a8839f863750a00fcfed76d744c9437c7ec7",
+      "manifest": "textures/surface_paint/1b4aafbcd28dd366ae69f748328e0c110a2591715169b66bcd9ede0af4a418f4/manifest.json",
+      "stroke_count": 4
+    },
+    "textures": {
+      "base_color": {
+        "color_space": "linear",
+        "filter": "bilinear",
+        "path": "textures/surface_paint/1b4aafbcd28dd366ae69f748328e0c110a2591715169b66bcd9ede0af4a418f4/base_color.exr",
+        "sha256": "98fc6fd81fdb4fc4bc58eec6a7a507ad927d6dc6498af383acac55dc459a26a7",
+        "uv_offset": [
+          -0.0,
+          -0.0
+        ],
+        "uv_scale": [
+          0.29850747118444504,
+          0.42158516393136963
+        ],
+        "wrap": "clamp"
+      },
+      "roughness": {
+        "color_space": "linear",
+        "filter": "bilinear",
+        "path": "textures/surface_paint/1b4aafbcd28dd366ae69f748328e0c110a2591715169b66bcd9ede0af4a418f4/roughness.exr",
+        "sha256": "d7732c76b4cb3053b54c83212d8cb88a6732d343528ad350826d1ae4a19999a7",
+        "uv_offset": [
+          -0.0,
+          -0.0
+        ],
+        "uv_scale": [
+          0.29850747118444504,
+          0.42158516393136963
+        ],
+        "wrap": "clamp"
+      }
+    },
+    "transmission": 0,
+    "type": "principled"
+  },
+  "source_entity_id": "room-curtain",
+  "source_part_id": "curtain",
+  "exported_material_id": "room-material-cloth-paint-1b4aafbcd28dd366ae69",
+  "quantization": "8-bit PNG: RGB sRGB and roughness linear; scalar EXR uses the declared 16-bit intermediate"
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "imaginery.actual-host-image-review.v1",
+  "reviewer": "ChatGPT continuity agent /root/continuity_audit",
+  "reviewed_at_utc": "2026-11-24T11:25:20.133979+00:00",
+  "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "images": [
+    {
+      "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/fine-front-light-A.png",
+      "sha256": "e87d6e69ee606b189524d3c18c6998faba5a222931a76e9468f150b7d8379fab",
+      "bytes": 210883,
+      "observation": "Pale cyan front has stronger vertical folds after refinement. The red horizontal stroke remains continuous and bends slightly with the folds. A localized darker wedge is visible in the lower part of the left fold."
+    },
+    {
+      "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/fine-grazing-light-A.png",
+      "sha256": "40c41b96453770772798487cd59f6e5dfb89efe1a24e8485d472cca8b4a438e6",
+      "bytes": 210922,
+      "observation": "Oblique front shows the red stroke following the curved surface across the folds, with a continuous outer silhouette. The lower left fold contains a darker band/wedge; this baseline image does not establish final shading quality."
+    },
+    {
+      "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/fine-edge-light-A.png",
+      "sha256": "3ee5d86cb91efe93ca848c1defb1c71a4671ea4d30d24f6e78470b4d739913ec",
+      "bytes": 154477,
+      "observation": "The prescribed close edge view shows cyan surface strips against the gray background and narrow dark vertical bands. It is a tightly cropped edge observation; closed topology and3mm thickness are established by the original measured checks, not inferred from the crop."
+    },
+    {
+      "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/fine-back-light-B.png",
+      "sha256": "52f765159d9e685f975e77944970966fb450af7f6011f9d9e5800f149fbf1463",
+      "bytes": 214976,
+      "observation": "The gold diagonal remains on the back face under the opposite light, from upper left toward lower right. The lamp occludes part of the lower right cloth. Vertical folds remain visible and localized darker bands occur near the lower left folds."
+    },
+    {
+      "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/fine-front-light-B.png",
+      "sha256": "a405f7f666ed3c711910ef8056c7d2a9d52f11a859b976ef1bdc21198dc1ab7c",
+      "bytes": 189863,
+      "observation": "The front is dark teal under the opposite light while retaining the same red horizontal stroke and continuous lower hem. Fine fold contrast is reduced compared with front light A."
+    },
+    {
+      "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/fine-reference.png",
+      "sha256": "bf7adf83f3530cc31771b26d9bdb8c5bb2c1db7fe8fb602ad84da15ed9c9718a",
+      "bytes": 314924,
+      "observation": "The undenoised diagnosis reference contains visible sampling noise. It retains the front red stroke, the cyan panel and vertical folds from the light A view, and is the image paired with the raw film used for the pre-fault ROI bounds."
+    }
+  ],
+  "observations": "All six prescribed fine native PNGs were directly inspected. Paint face assignment, deformation and illumination response are visible. Local dark fold and edge bands remain recorded as baseline appearance; this prerequisite is not a final normal-repair or whole-product visual acceptance.",
+  "measured_retention": {
+    "coarse_geometry_samples_exact": true,
+    "paint_stack_exact": true,
+    "domain_id_exact": true,
+    "chart_ids_exact": true,
+    "coarse_metric_coordinates_exact": true,
+    "compiled_paint_maps_exact": true,
+    "source_materials_exact": true,
+    "protected_entities_exact": true,
+    "thickness_3_mm": true,
+    "original_two_relations_pass": true
+  },
+  "decision": "continue original finite illumination diagnosis",
+  "full_P2_complete": false,
+  "product_accepted": false
+}

@@ -43,7 +43,7 @@ def validate_edit_request(request):
     adopt = request.get('adopt_current', False)
     if type(adopt) is not bool:
         reject('adopt_type', 'adopt_current must be boolean')
-    names = ('patches', 'geometry_edits', 'geometry_brushes', 'uv_edits', 'uv_atlas', 'topology_refinements', 'surface_domains', 'surface_strokes', 'material_coordinates')
+    names = ('patches', 'geometry_edits', 'geometry_brushes', 'uv_edits', 'uv_atlas', 'topology_refinements', 'surface_domains', 'surface_strokes', 'material_coordinates', 'cloth_refinements')
     lists = {key: request.get(key, []) for key in names}
     if any(not isinstance(value, list) for value in lists.values()):
         reject('edit_lists', 'Authoring edits must be explicit lists')
@@ -89,6 +89,12 @@ def validate_edit_request(request):
             validate_requests(lists['material_coordinates'])
         except (ValueError, TypeError) as exc:
             reject('material_coordinate_envelope', str(exc))
+    if lists['cloth_refinements']:
+        from .cloth_normals import validate_requests
+        try:
+            validate_requests(lists['cloth_refinements'])
+        except (ValueError, TypeError) as exc:
+            reject('cloth_refinement_envelope', str(exc))
     protected = request.get('protect_fields', [])
     if (not isinstance(protected, list) or any(not isinstance(value, str) or not value for value in protected)
             or len(set(protected)) != len(protected)):

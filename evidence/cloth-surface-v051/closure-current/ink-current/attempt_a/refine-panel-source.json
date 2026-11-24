@@ -1,0 +1,740 @@
+{
+  "schema_version": 1,
+  "id": "project_63072d3a400d",
+  "name": "Ink shared-source instrument housing",
+  "revision": 5,
+  "seed": 27183,
+  "units": "m",
+  "up_axis": "Z",
+  "entities": [
+    {
+      "id": "instrument",
+      "kind": "mesh",
+      "name": "Inspection instrument",
+      "material": "shell",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "params": {
+        "surface_paint": {
+          "schema": "imaginery.surface-paint.v051",
+          "parts": [
+            {
+              "part_id": "face-panel",
+              "domain_id": "surface-46feb13a75754c0932561aceb44361167cf22aa877f491b82e543265cfd874c6",
+              "strokes": [
+                {
+                  "stroke_id": "red-inspection-stripe",
+                  "uv_path_m": [
+                    [
+                      0.026,
+                      0.052
+                    ],
+                    [
+                      0.34,
+                      0.052
+                    ]
+                  ],
+                  "radius_m": 0.013,
+                  "opacity": 1.0,
+                  "falloff": "smoothstep",
+                  "base_color": [
+                    0.75,
+                    0.018,
+                    0.012
+                  ],
+                  "roughness": 0.82
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "geometry": {
+        "parts": [
+          {
+            "id": "housing-shell",
+            "path": "geometry/source/housing-shell.ply",
+            "format": "ply",
+            "material": "shell",
+            "artifact_sha256": "3e357cbe126cb253bf44c01c172913fa0883b67bcd5c0e5de1c99f0f2b05618d"
+          },
+          {
+            "id": "face-panel",
+            "path": "geometry/authoring/mesh-c2a4d11e79bb7aa465f66b843d5358b42460e4f8006d206661a6b4682586262c.ply",
+            "format": "ply",
+            "material": "panel",
+            "artifact_sha256": "c2a4d11e79bb7aa465f66b843d5358b42460e4f8006d206661a6b4682586262c",
+            "surface_domain": {
+              "path": "geometry/surface_domains/domain-e989f69f4dfaef036e2aebc4058da22c8faf5d1dc3e149a848409f7ae28166ef.json",
+              "sha256": "e989f69f4dfaef036e2aebc4058da22c8faf5d1dc3e149a848409f7ae28166ef",
+              "immutable": true
+            },
+            "bounds": [
+              [
+                -0.1899999976158142,
+                -0.061000000685453415,
+                0.09000000357627869
+              ],
+              [
+                0.1899999976158142,
+                -0.061000000685453415,
+                0.3499999940395355
+              ]
+            ],
+            "vertices": 126,
+            "triangles": 210,
+            "mesh_validation": {
+              "status": "pass",
+              "vertices": 126,
+              "triangles": 210,
+              "degeneracy_policy": "reject",
+              "degenerate_triangles": 0,
+              "bounds": [
+                [
+                  -0.1899999976158142,
+                  -0.061000000685453415,
+                  0.09000000357627869
+                ],
+                [
+                  0.1899999976158142,
+                  -0.061000000685453415,
+                  0.3499999940395355
+                ]
+              ],
+              "authored_normals": true,
+              "authored_uv": true
+            },
+            "authoring": {
+              "surface_edit": {
+                "operation": "triangle_centroid_split",
+                "selected_face_indices": [
+                  19,
+                  40,
+                  41,
+                  42,
+                  43,
+                  45,
+                  64,
+                  66,
+                  67
+                ],
+                "new_vertex_indices": [
+                  117,
+                  118,
+                  119,
+                  120,
+                  121,
+                  122,
+                  123,
+                  124,
+                  125
+                ],
+                "selected_face_children": [
+                  [
+                    19,
+                    192,
+                    193
+                  ],
+                  [
+                    40,
+                    194,
+                    195
+                  ],
+                  [
+                    41,
+                    196,
+                    197
+                  ],
+                  [
+                    42,
+                    198,
+                    199
+                  ],
+                  [
+                    43,
+                    200,
+                    201
+                  ],
+                  [
+                    45,
+                    202,
+                    203
+                  ],
+                  [
+                    64,
+                    204,
+                    205
+                  ],
+                  [
+                    66,
+                    206,
+                    207
+                  ],
+                  [
+                    67,
+                    208,
+                    209
+                  ]
+                ],
+                "input_vertices": 117,
+                "output_vertices": 126,
+                "input_triangles": 192,
+                "output_triangles": 210,
+                "old_positions_unchanged": true,
+                "old_uv_unchanged": true,
+                "old_normals_unchanged": true,
+                "unselected_faces_unchanged": true,
+                "boundary_edges_unchanged": true,
+                "surface_error": {
+                  "coordinate_space": "entity_local_m",
+                  "source_to_output_m_upper": 9.934107462565105e-09,
+                  "output_to_source_m_upper": 9.934107462565105e-09,
+                  "max_surface_error_m": 1e-06,
+                  "per_new_vertex_l1_error_m_upper": [
+                    4.967053731282553e-09,
+                    7.450580596923828e-09,
+                    7.450580596923828e-09,
+                    7.450580596923828e-09,
+                    7.450580596923828e-09,
+                    9.934107462565105e-09,
+                    7.450580596923828e-09,
+                    7.450580596923828e-09,
+                    7.450580596923828e-09
+                  ],
+                  "method": "Exact-rational Float32 centroid residual and piecewise-linear barycentric correspondence",
+                  "proof": "Three canonical barycentric child domains partition each parent. On either mapped triangle, displacement is the centroid residual times its barycentric coefficient in [0,1]. The maximum L1 residual therefore bounds both directed whole-surface distances.",
+                  "surface_scope": "All points on every serialized triangle; unchanged triangles have zero displacement"
+                },
+                "uv_interpolation_l1_error_upper": 2.1109978357950847e-08,
+                "normal_interpolation": {
+                  "stored_convention": "Float32 arithmetic mean of the three authored normal rows; no pre-normalization",
+                  "native_ply_convention": "Mitsuba normalizes each loaded vertex normal before barycentric shading interpolation",
+                  "ideal_normal_field_angle_bound_rad": 0.0,
+                  "per_selected_face_ideal_angle_bound_rad": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "bound_scope": "Real-arithmetic normalize-on-load model; native Float32 interpolation and radiance require separate observations",
+                  "radiance_bit_identical": false,
+                  "old_normal_rows_unchanged": true
+                },
+                "validation": {
+                  "status": "pass",
+                  "precision": "Float32 positions, normals and UV",
+                  "degenerate_triangles": 0,
+                  "orientation_preserved": true,
+                  "final_quality": "not_assessed"
+                },
+                "entity_id": "instrument",
+                "part_id": "face-panel",
+                "before_path": "geometry/authoring/mesh-d31e613c1a35752d4c9b5979ff782adbe7f76cccfea31f0081818c52147b7321.ply",
+                "before_sha256": "d31e613c1a35752d4c9b5979ff782adbe7f76cccfea31f0081818c52147b7321",
+                "topology_before": {
+                  "method": "exact-position-welded triangle edges and vertex fans",
+                  "weld_tolerance_m": 0,
+                  "boundary_edges": 40,
+                  "nonmanifold_edges": 0,
+                  "inconsistent_winding_edges": 0,
+                  "components": 1,
+                  "nonmanifold_vertices": 0,
+                  "closed": false,
+                  "edge_examples": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      9
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      4,
+                      5
+                    ],
+                    [
+                      5,
+                      6
+                    ],
+                    [
+                      6,
+                      7
+                    ]
+                  ],
+                  "self_intersection": "not_evaluated"
+                },
+                "topology_after": {
+                  "method": "exact-position-welded triangle edges and vertex fans",
+                  "weld_tolerance_m": 0,
+                  "boundary_edges": 40,
+                  "nonmanifold_edges": 0,
+                  "inconsistent_winding_edges": 0,
+                  "components": 1,
+                  "nonmanifold_vertices": 0,
+                  "closed": false,
+                  "edge_examples": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      9
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      4,
+                      5
+                    ],
+                    [
+                      5,
+                      6
+                    ],
+                    [
+                      6,
+                      7
+                    ]
+                  ],
+                  "self_intersection": "not_evaluated"
+                },
+                "collision_validation": {
+                  "self_intersections": 0,
+                  "candidate_pairs_tested": 395,
+                  "scope": "Every child triangle against the entire edited part"
+                },
+                "after_path": "geometry/authoring/mesh-c2a4d11e79bb7aa465f66b843d5358b42460e4f8006d206661a6b4682586262c.ply",
+                "after_sha256": "c2a4d11e79bb7aa465f66b843d5358b42460e4f8006d206661a6b4682586262c",
+                "surface_domain": {
+                  "path": "geometry/surface_domains/domain-e989f69f4dfaef036e2aebc4058da22c8faf5d1dc3e149a848409f7ae28166ef.json",
+                  "sha256": "e989f69f4dfaef036e2aebc4058da22c8faf5d1dc3e149a848409f7ae28166ef",
+                  "immutable": true
+                },
+                "correspondence": {
+                  "path": "geometry/authoring/topology/refinement-10d9524dfe83a90229836447137b0dacb65f8a05503ed9c32e5389345bc2b21d.json",
+                  "sha256": "10d9524dfe83a90229836447137b0dacb65f8a05503ed9c32e5389345bc2b21d",
+                  "immutable": true
+                }
+              },
+              "topology_refinement": {
+                "schema": "imaginery.surface-topology-correspondence.v051",
+                "version": 2,
+                "witness": {
+                  "path": "geometry/authoring/topology/refinement-10d9524dfe83a90229836447137b0dacb65f8a05503ed9c32e5389345bc2b21d.json",
+                  "sha256": "10d9524dfe83a90229836447137b0dacb65f8a05503ed9c32e5389345bc2b21d",
+                  "immutable": true
+                },
+                "depth": 2
+              }
+            }
+          },
+          {
+            "id": "trim-left",
+            "path": "geometry/source/trim-left.ply",
+            "format": "ply",
+            "material": "trim",
+            "artifact_sha256": "5dcef886a7a0a7364de4cf14ec966a3b2ec39869edafa32241fdfb6adb5fc1a4"
+          },
+          {
+            "id": "trim-right",
+            "path": "geometry/source/trim-right.ply",
+            "format": "ply",
+            "material": "trim",
+            "artifact_sha256": "6001616d380e9305f35e0c4900407d437b68db187b81f7a5a7f0b385e4037464"
+          },
+          {
+            "id": "trim-top",
+            "path": "geometry/source/trim-top.ply",
+            "format": "ply",
+            "material": "trim",
+            "artifact_sha256": "23b69f81d7cbef6229561922c147a33b5dcf8b3521324210ebbd89557e457a36"
+          },
+          {
+            "id": "trim-bottom",
+            "path": "geometry/source/trim-bottom.ply",
+            "format": "ply",
+            "material": "trim",
+            "artifact_sha256": "6a8dae12f2b79ebd170edf787ba700cb82be4c028b525699011260e6bc9bb0da"
+          },
+          {
+            "id": "foot-left",
+            "path": "geometry/source/foot-left.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "74ed39febd34adb8654c4994d79e2da2df3f04898789ebbddceb365c173f76b7"
+          },
+          {
+            "id": "foot-right",
+            "path": "geometry/source/foot-right.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "304917de5a34b427af966e1fbfc992d1603f11bf686d78d1964e7f92f63cd031"
+          },
+          {
+            "id": "handle-left",
+            "path": "geometry/source/handle-left.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "d29f4ed8b846cdc6e6964c9379a8eb7824931090acb8754c77aac8d6181bf567"
+          },
+          {
+            "id": "handle-right",
+            "path": "geometry/source/handle-right.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "44f24443eb259e0e6fcc0188233f7be98b0d8c51a4afe33f4d03c939227b9092"
+          },
+          {
+            "id": "handle-top",
+            "path": "geometry/source/handle-top.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "c7fdcd1b0a1b15b20faf1b1dd0010063655df5d4eac4f8ebe1e661a8786f4b18"
+          },
+          {
+            "id": "button-left",
+            "path": "geometry/source/button-left.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "cd3b207462508d306b1a197fed6358c6cde0d09d6d0924703d684acdb58d9615"
+          },
+          {
+            "id": "button-right",
+            "path": "geometry/source/button-right.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "8f32549c3fffe8d035ea382c8931817d6f7fa18b4c2ce34fe0c372f2f204a02a"
+          },
+          {
+            "id": "service-side-tab",
+            "path": "geometry/source/service-side-tab.ply",
+            "format": "ply",
+            "material": "trim",
+            "artifact_sha256": "94c15b44de6ebdf773fd88a74f2ac61bf53505be31a66ece38a2222479d82d71"
+          }
+        ],
+        "render_parts": true,
+        "bounds": [
+          [
+            -0.20999999344348907,
+            -0.07599999755620956,
+            0.0
+          ],
+          [
+            0.2240000069141388,
+            0.06499999761581421,
+            0.4740000069141388
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ground",
+      "kind": "mesh",
+      "name": "Ground",
+      "material": "floor",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "params": {},
+      "geometry": {
+        "id": "ground",
+        "path": "geometry/source/ground.ply",
+        "format": "ply",
+        "material": "floor",
+        "artifact_sha256": "194f098bf2bae75f4994e4caee5b3868bbd05b214d713657a4ce5deaee33441b"
+      }
+    }
+  ],
+  "materials": {
+    "default": {
+      "id": "default",
+      "name": "Neutral plaster",
+      "type": "principled",
+      "base_color": [
+        0.65,
+        0.64,
+        0.59
+      ],
+      "roughness": 0.65,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "shell": {
+      "id": "shell",
+      "name": "shell",
+      "type": "principled",
+      "base_color": [
+        0.025,
+        0.23,
+        0.27
+      ],
+      "roughness": 0.34,
+      "metallic": 0.28,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "trim": {
+      "id": "trim",
+      "name": "trim",
+      "type": "principled",
+      "base_color": [
+        0.56,
+        0.59,
+        0.6
+      ],
+      "roughness": 0.28,
+      "metallic": 0.65,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "rubber": {
+      "id": "rubber",
+      "name": "rubber",
+      "type": "principled",
+      "base_color": [
+        0.025,
+        0.033,
+        0.041
+      ],
+      "roughness": 0.76,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "panel": {
+      "id": "panel",
+      "name": "panel",
+      "type": "principled",
+      "base_color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.48,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {
+        "base_color": {
+          "path": "textures/source/panel-albedo.png",
+          "uv_scale": [
+            2.6315789473684212,
+            3.846153846153846
+          ],
+          "wrap": "clamp",
+          "filter": "bilinear"
+        },
+        "roughness": {
+          "path": "textures/source/panel-roughness.png",
+          "uv_scale": [
+            2.6315789473684212,
+            3.846153846153846
+          ],
+          "wrap": "clamp",
+          "filter": "bilinear"
+        },
+        "normal": {
+          "path": "textures/source/panel-normal.png",
+          "uv_scale": [
+            2.6315789473684212,
+            3.846153846153846
+          ],
+          "wrap": "clamp",
+          "filter": "bilinear"
+        }
+      },
+      "fields": {}
+    },
+    "floor": {
+      "id": "floor",
+      "name": "floor",
+      "type": "principled",
+      "base_color": [
+        0.13,
+        0.15,
+        0.18
+      ],
+      "roughness": 0.85,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    }
+  },
+  "lights": [
+    {
+      "id": "key",
+      "type": "point",
+      "position": [
+        0.45,
+        -0.65,
+        0.95
+      ],
+      "color": [
+        1,
+        0.92,
+        0.79
+      ],
+      "intensity": 12
+    }
+  ],
+  "environment": {
+    "type": "constant",
+    "color": [
+      0.68,
+      0.75,
+      0.86
+    ],
+    "strength": 0.7
+  },
+  "camera": {
+    "position": [
+      0.68,
+      -1.05,
+      0.69
+    ],
+    "target": [
+      0,
+      0,
+      0.245
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 37,
+    "near_clip": 0.02,
+    "far_clip": 1000,
+    "aperture_radius": 0,
+    "focus_distance": 10,
+    "exposure": 0,
+    "profile": "neutral",
+    "distortion": 0,
+    "chromatic_aberration": 0,
+    "grain": 0,
+    "shutter": 0
+  },
+  "render": {
+    "width": 960,
+    "height": 540,
+    "spp": 32,
+    "seed": 1,
+    "max_depth": 12,
+    "integrator": "path",
+    "denoise": false,
+    "batch_spp": 8,
+    "tile_size": 512
+  },
+  "timeline": {
+    "duration": 15,
+    "fps": 30,
+    "time": 0,
+    "tracks": []
+  },
+  "assets": [],
+  "references": [],
+  "selection": [],
+  "exports": {
+    "image_width": 3840,
+    "image_height": 2160,
+    "image_spp": 256,
+    "video_width": 3840,
+    "video_height": 2160,
+    "video_spp": 256,
+    "fps": 30,
+    "duration": 15,
+    "video_reconstruction": "r2",
+    "video_temporal_samples": 4,
+    "video_warmup_frames": 4
+  },
+  "annotations": []
+}

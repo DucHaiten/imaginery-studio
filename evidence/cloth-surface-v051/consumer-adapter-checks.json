@@ -1,0 +1,86 @@
+{
+  "schema": "imaginery.cloth-consumer-adapter-checks.v1",
+  "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+  "harness": {
+    "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/tools/qualify_cloth_surface_v051.py",
+    "sha256": "a876e85c6267f268c971b020ab55a3a41c0a8e2a87ba6fd67961f36a610c936b",
+    "bytes": 50781
+  },
+  "checker": {
+    "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/consumer_adapter_checks.py",
+    "sha256": "7bb54161fc5ec54de835644a269c79366d1f06ee8e57e14654c6fc20fa7e4995",
+    "bytes": 4426
+  },
+  "source": {
+    "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/final-source.json",
+    "sha256": "35e7360535ca86d8b8d3c0aa06d730dbb00141e6219d4dec67861d9888d6aa38",
+    "bytes": 154140
+  },
+  "glb": {
+    "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/candidates/cloth-room-ad2cb69fb31b.glb",
+    "sha256": "7379c977c5057bdfadf69f20195a5d7c0ca6e0ce616d72aeb3d86fa5a89219de",
+    "bytes": 565568
+  },
+  "material_proof": {
+    "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/embedded-materials.json",
+    "sha256": "5b76aa4c775fe50072e4549a49816a0a831f87c4bca5b9f5fa5cb8cdb0163758",
+    "bytes": 3916
+  },
+  "results": {
+    "actual_full_room_glb_passes": true,
+    "all_37_parts_pass": true,
+    "six_semantic_kinds_retained": true,
+    "six_invalid_inputs_rejected_without_source_mutation": true,
+    "earlier_phase_rebind_rejected": true,
+    "missing_continuation_rejected": true,
+    "source_and_existing_evidence_unchanged": true
+  },
+  "counts": {
+    "source_parts": 37,
+    "glb_mesh_nodes": 37,
+    "raw_primitives": 37,
+    "trimesh_instances": 37,
+    "source_vertices": 9141,
+    "source_triangles": 14756,
+    "compared_trimesh_instances": 37
+  },
+  "rejections": [
+    {
+      "case": "stale_params",
+      "error_type": "AssertionError",
+      "detail": "{'retained_source_parameters': False}",
+      "source_unchanged": true
+    },
+    {
+      "case": "wrong_source_identity",
+      "error_type": "AssertionError",
+      "detail": "{'retained_source_identity': False}",
+      "source_unchanged": true
+    },
+    {
+      "case": "unsupported_kind",
+      "error_type": "AssertionError",
+      "detail": "{'bounded_parametric_room_kind': False, 'retained_source_kind': False}",
+      "source_unchanged": true
+    },
+    {
+      "case": "inactive_parts",
+      "error_type": "AssertionError",
+      "detail": "{'active_retained_parts': False}",
+      "source_unchanged": true
+    },
+    {
+      "case": "wrong_part_owner",
+      "error_type": "AssertionError",
+      "detail": "{'retained_part_owner': False}",
+      "source_unchanged": true
+    },
+    {
+      "case": "external_ply",
+      "error_type": "AssertionError",
+      "detail": "{'retained_part_is_local': False}",
+      "source_unchanged": true
+    }
+  ],
+  "scope": "Read-only actual GLB adapter and refusal cases. Portable export/reopen is executed separately by the explicitly pinned consumer continuation."
+}

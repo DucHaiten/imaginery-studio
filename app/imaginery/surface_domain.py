@@ -384,6 +384,118 @@ def _subset_document(reader, parent, parent_ref, input_ref, output_ref,
                 'removed_faces': removed.tolist()}}
 
 
+def preflight_cloth_grid_surface_domain(parent, original, output, *, old_grid, new_grid, chart_layout):
+    """Reconstruct a bounded cloth's metric charts before any producer write.
+
+    A cloth chart is a retained rectangular parameter field. The producer
+    interpolates its main grids bilinearly and its four thin edge strips
+    linearly, using exact rational weights and Float32 ties-to-even rounding.
+    This is deliberately separate from generic triangle-fan refinement.
+    """
+    from .room_authoring import _cloth_grid_stencils, _interpolate_cloth_grid
+    try:
+        stencils = _cloth_grid_stencils(old_grid, new_grid, chart_layout)
+    except (TypeError, ValueError) as exc:
+        raise SurfaceDomainError(str(exc)) from exc
+    parent_uv = _uv(parent['uv_m'], len(original['vertices']))
+    source_labels = _chart_components(original['faces'])
+    output_labels = _chart_components(output['faces'])
+    if (len(parent['chart_ids']) != 6 or parent['face_chart_ids'] != source_labels or
+            max(source_labels, default=-1) != 5 or max(output_labels, default=-1) != 5):
+        raise SurfaceDomainError('Cloth grid correspondence requires its six complete retained charts')
+    uv = _interpolate_cloth_grid(parent_uv, stencils, exact=True)
+    if len(uv) != len(output['vertices']):
+        raise SurfaceDomainError('Cloth grid coordinates do not match the output mesh')
+    _domain_triangles(output, uv)
+    if not np.array_equal(uv[stencils[3]], parent_uv):
+        raise SurfaceDomainError('Cloth grid correspondence lost an authored metric sample')
+    return uv, output_labels, stencils[3]
+
+
+def _cloth_grid_document(reader, parent, parent_ref, input_ref, output_ref, *,
+                         input_baseline, cloth, from_grid, to_grid, chart_layout):
+    from .room_authoring import _refined_cloth_arrays
+    parameters = {'width_m', 'height_m', 'thickness_m', 'fold_depth_m', 'fold_count'}
+    if not isinstance(cloth, dict) or set(cloth) != parameters:
+        raise SurfaceDomainError('Cloth grid witness requires its exact five generating parameters')
+    if any(isinstance(value, bool) or not isinstance(value, (int, float)) or
+           not math.isfinite(value) or value <= 0 for value in cloth.values()):
+        raise SurfaceDomainError('Cloth grid generating parameters must be positive finite numbers')
+    for grid in (from_grid, to_grid):
+        if not isinstance(grid, (list, tuple)) or len(grid) != 2:
+            raise SurfaceDomainError('Cloth grid witness requires two integer dimensions')
+        for size in grid:
+            _integer(size, 'cloth grid dimension', minimum=1, maximum=64)
+    original, output = reader.mesh(input_ref), reader.mesh(output_ref)
+    _same_topology(reader.mesh(parent['mesh']), original)
+    baseline_ref = reader.pinned(input_baseline, domain=True)
+    try:
+        with np.load(io.BytesIO(reader.payloads[reader.root / baseline_ref['path']][1]), allow_pickle=False) as retained:
+            if set(retained.files) != {'vertices', 'faces', 'uv'}:
+                raise SurfaceDomainError('Cloth input baseline has an unsupported channel closure')
+            baseline = {key: retained[key].copy() for key in retained.files}
+        expected, _, _ = _refined_cloth_arrays(original, baseline, cloth, tuple(from_grid),
+                                             tuple(to_grid), chart_layout)
+    except (TypeError, ValueError, OSError, KeyError) as exc:
+        if isinstance(exc, SurfaceDomainError):
+            raise
+        raise SurfaceDomainError('Cloth producer correspondence failed: ' + str(exc)) from exc
+    for key in ('vertices', 'faces', 'uv'):
+        if not np.array_equal(output[key], expected[key]):
+            raise SurfaceDomainError('Cloth producer correspondence does not reconstruct output ' + key)
+    uv, labels, coarse_to_fine = preflight_cloth_grid_surface_domain(parent, original, output,
+        old_grid=from_grid, new_grid=to_grid, chart_layout=chart_layout)
+    generation = _integer(parent['generation'], 'generation', maximum=MAX_GENERATIONS - 2) + 1
+    return {'schema': SCHEMA, 'domain_id': parent['domain_id'], 'owner': copy.deepcopy(parent['owner']),
+            'source_uv_units': parent['source_uv_units'], 'metre_scale': list(parent['metre_scale']),
+            'uv_m': uv.tolist(), 'face_chart_ids': labels, 'chart_ids': list(parent['chart_ids']),
+            'generation': generation, 'mesh': output['reference'],
+            'root': reader.pinned(parent['root'], domain=True) if parent['root'] else parent_ref,
+            'parent': parent_ref, 'mapping': {'operation': 'room_cloth_grid_v1',
+                'input_mesh': original['reference'], 'input_baseline': baseline_ref,
+                'cloth': {key: float(cloth[key]) for key in sorted(parameters)},
+                'from_grid': list(from_grid), 'to_grid': list(to_grid), 'chart_layout': chart_layout,
+                'coarse_to_fine': coarse_to_fine.tolist()}}
+
+
+def _cloth_normal_document(reader, parent, parent_ref, input_ref, output_ref, *,
+                           input_baseline, cloth, from_grid, to_grid, normal_policy):
+    """Reconstruct a stored curved surface and its view-independent normals."""
+    from .cloth_normals import PARAMETERS, POLICY, preflight_domain, refine_arrays
+    if (normal_policy != POLICY or not isinstance(cloth, dict) or set(cloth) != set(PARAMETERS) or
+            any(isinstance(v, bool) or not isinstance(v, (int, float)) or
+                not math.isfinite(v) or v <= 0 for v in cloth.values())):
+        raise SurfaceDomainError('Cloth normal witness requires its exact policy and generating parameters')
+    original, output = reader.mesh(input_ref), reader.mesh(output_ref)
+    _same_topology(reader.mesh(parent['mesh']), original)
+    baseline_ref = reader.pinned(input_baseline, domain=True)
+    try:
+        with np.load(io.BytesIO(reader.payloads[reader.root / baseline_ref['path']][1]), allow_pickle=False) as archive:
+            if set(archive.files) != {'vertices', 'faces', 'uv'}:
+                raise SurfaceDomainError('Cloth normal baseline has an unsupported channel closure')
+            baseline = {key: archive[key].copy() for key in archive.files}
+        expected, _, _ = refine_arrays(original, baseline, cloth, from_grid, to_grid)
+        for key in ('vertices', 'faces', 'normals', 'uv'):
+            if not np.array_equal(output[key], expected[key]):
+                raise SurfaceDomainError('Cloth normal correspondence does not reconstruct output ' + key)
+        uv, labels, retained = preflight_domain(parent, original, output, from_grid, to_grid)
+    except (ValueError, TypeError, OSError, KeyError) as exc:
+        if isinstance(exc, SurfaceDomainError):
+            raise
+        raise SurfaceDomainError('Cloth normal correspondence failed: ' + str(exc)) from exc
+    generation = _integer(parent['generation'], 'generation', maximum=MAX_GENERATIONS - 2) + 1
+    return {'schema': SCHEMA, 'domain_id': parent['domain_id'], 'owner': copy.deepcopy(parent['owner']),
+            'source_uv_units': parent['source_uv_units'], 'metre_scale': list(parent['metre_scale']),
+            'uv_m': uv.tolist(), 'face_chart_ids': labels, 'chart_ids': list(parent['chart_ids']),
+            'generation': generation, 'mesh': output['reference'],
+            'root': reader.pinned(parent['root'], domain=True) if parent['root'] else parent_ref,
+            'parent': parent_ref, 'mapping': {'operation': 'room_cloth_normal_grid_v1',
+                'input_mesh': original['reference'], 'input_baseline': baseline_ref,
+                'cloth': {key: float(cloth[key]) for key in sorted(PARAMETERS)},
+                'from_grid': list(from_grid), 'to_grid': list(to_grid), 'normal_policy': normal_policy,
+                'coarse_to_fine': retained.tolist()}}
+
+
 def _validate(reader, reference=None, *, document=None, owner=None, mesh_ref=None):
     chain, seen = [], set()
     ref = None
@@ -422,6 +534,18 @@ def _validate(reader, reference=None, *, document=None, owner=None, mesh_ref=Non
                   and mapping['operation'] == 'face_subset'):
                 expected = _subset_document(reader, previous, previous_ref, mapping['input_mesh'], doc['mesh'],
                     mapping['face_sources'], mapping['removed_faces'])
+            elif (set(mapping) == {'operation', 'input_mesh', 'input_baseline', 'cloth', 'from_grid',
+                                  'to_grid', 'chart_layout', 'coarse_to_fine'}
+                  and mapping['operation'] == 'room_cloth_grid_v1'):
+                expected = _cloth_grid_document(reader, previous, previous_ref, mapping['input_mesh'], doc['mesh'],
+                    input_baseline=mapping['input_baseline'], cloth=mapping['cloth'],
+                    from_grid=mapping['from_grid'], to_grid=mapping['to_grid'], chart_layout=mapping['chart_layout'])
+            elif (set(mapping) == {'operation', 'input_mesh', 'input_baseline', 'cloth', 'from_grid',
+                                  'to_grid', 'normal_policy', 'coarse_to_fine'}
+                  and mapping['operation'] == 'room_cloth_normal_grid_v1'):
+                expected = _cloth_normal_document(reader, previous, previous_ref, mapping['input_mesh'], doc['mesh'],
+                    input_baseline=mapping['input_baseline'], cloth=mapping['cloth'],
+                    from_grid=mapping['from_grid'], to_grid=mapping['to_grid'], normal_policy=mapping['normal_policy'])
             else:
                 raise SurfaceDomainError('Derived domain has incomplete or unsupported correspondence data')
         for key in _DOC_KEYS - {'mesh', 'root', 'parent', 'mapping'}:
@@ -437,6 +561,8 @@ def _validate(reader, reference=None, *, document=None, owner=None, mesh_ref=Non
         elif doc['mapping'] is not None:
             actual = copy.deepcopy(doc['mapping'])
             actual['input_mesh'] = reader.pinned(actual['input_mesh'], domain=True)
+            if actual.get('operation') in {'room_cloth_grid_v1', 'room_cloth_normal_grid_v1'}:
+                actual['input_baseline'] = reader.pinned(actual['input_baseline'], domain=True)
             if not _same_witness_value(actual, expected['mapping']):
                 raise SurfaceDomainError('Surface-domain mapping differs from its retained reconstruction')
         else:
@@ -512,6 +638,40 @@ def remap_surface_domain(root, domain_ref, input_mesh_ref, output_mesh_ref, *, e
     reference = reader.pinned(domain_ref, domain=True)
     document = _mapped_document(reader, parent, reference, input_mesh_ref, output_mesh_ref,
                                 vertex_sources, barycentric_sources, face_sources)
+    reader.stable()
+    return _persist_bytes(root, 'domain-', '.json', _json_bytes(document))
+
+
+def remap_surface_domain_cloth_grid(root, domain_ref, input_mesh_ref, output_mesh_ref, *,
+                                    entity_id, part_id=None, input_baseline, cloth,
+                                    from_grid, to_grid, chart_layout):
+    """Retain the existing room producer's complete six-chart refinement.
+
+    The sealed input baseline and generating parameters reconstruct the exact
+    geometry and presentation UV, including all authored coarse displacement
+    and UV samples. The metric field is derived independently from the parent
+    domain; existing paint therefore keeps its stable domain identity.
+    """
+    reader = _Reader(root)
+    parent = _validate(reader, domain_ref, owner=_owner(entity_id, part_id), mesh_ref=input_mesh_ref)
+    reference = reader.pinned(domain_ref, domain=True)
+    parameters = {key: cloth[key] for key in ('width_m', 'height_m', 'thickness_m', 'fold_depth_m', 'fold_count')}
+    document = _cloth_grid_document(reader, parent, reference, input_mesh_ref, output_mesh_ref,
+        input_baseline=input_baseline, cloth=parameters, from_grid=from_grid, to_grid=to_grid,
+        chart_layout=chart_layout)
+    reader.stable()
+    return _persist_bytes(root, 'domain-', '.json', _json_bytes(document))
+
+
+def remap_surface_domain_cloth_normals(root, domain_ref, input_mesh_ref, output_mesh_ref, *,
+                                       entity_id, part_id=None, input_baseline, cloth,
+                                       from_grid, to_grid, normal_policy):
+    reader = _Reader(root)
+    parent = _validate(reader, domain_ref, owner=_owner(entity_id, part_id), mesh_ref=input_mesh_ref)
+    parent_ref = reader.pinned(domain_ref, domain=True)
+    document = _cloth_normal_document(reader, parent, parent_ref, input_mesh_ref, output_mesh_ref,
+        input_baseline=input_baseline, cloth=cloth, from_grid=from_grid, to_grid=to_grid,
+        normal_policy=normal_policy)
     reader.stable()
     return _persist_bytes(root, 'domain-', '.json', _json_bytes(document))
 

@@ -1,0 +1,208 @@
+{
+  "schema": "imaginery.p1-runtime-readiness.v1",
+  "python": "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+  "python_version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "repo": "/workspace/scratch/e8855f2a97a5/imaginery-studio",
+  "prior_verified_payload_root": "/workspace/scratch/d700dbeb6130/imaginery-studio",
+  "render_threads": 2,
+  "modules": {
+    "mitsuba": {
+      "path": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/mitsuba/mitsuba_alias.cpython-312-x86_64-linux-gnu.so",
+      "version": "3.9.1"
+    },
+    "drjit": {
+      "path": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/drjit/__init__.py",
+      "version": "1.5.0"
+    },
+    "numpy": {
+      "path": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/numpy/__init__.py",
+      "version": "2.5.5"
+    },
+    "trimesh": {
+      "path": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/trimesh/__init__.py",
+      "version": "4.8.3"
+    },
+    "scipy": {
+      "path": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/scipy/__init__.py",
+      "version": "1.18.1"
+    },
+    "pygltflib": {
+      "path": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/pygltflib/__init__.py",
+      "version": "1.16.5"
+    },
+    "fcl": {
+      "path": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/fcl/__init__.py",
+      "version": "0.7.0.8"
+    },
+    "PIL": {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/PIL/__init__.py",
+      "version": "13.0.0"
+    }
+  },
+  "native_inputs": [
+    {
+      "path": "app/imaginery/_r2_filter_linux.json",
+      "bytes": 1210,
+      "sha256": "6146a94ede49cecd72bb4df61f86e33bdac1e8c20758a55f335edefd59a28af6"
+    },
+    {
+      "path": "app/imaginery/_r2_filter_linux.so",
+      "bytes": 286864,
+      "sha256": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba"
+    },
+    {
+      "path": "app/imaginery/native/exr_threadpool/BUILD.json",
+      "bytes": 1937,
+      "sha256": "bf7d39d28e631e6d74502faed679c3a5ac353e888f4ed7efa0fc7a6b5381bcd5"
+    },
+    {
+      "path": "app/imaginery/native/exr_threadpool/MITSUBA-LICENSE.txt",
+      "bytes": 2190,
+      "sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c"
+    },
+    {
+      "path": "app/imaginery/native/exr_threadpool/UPSTREAM.json",
+      "bytes": 667,
+      "sha256": "369c8421eac65eac1e7e5b510a570bc75df5aea957b4237e346ea608803f3ef1"
+    },
+    {
+      "path": "app/imaginery/native/exr_threadpool/imaginery_exr_threadpool.cpp",
+      "bytes": 1650,
+      "sha256": "158279bc6558db64f3ec7b9b4c8b4e3328962aa83089e18e39a20ca17728fdad"
+    },
+    {
+      "path": "app/imaginery/native/exr_threadpool/imaginery_exr_threadpool.so",
+      "bytes": 18800,
+      "sha256": "3f78d2a5ed8421ca96016954bf6c36552ca39528e3b51a89df611736b2c59c9c"
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/MITSUBA-LICENSE.txt",
+      "bytes": 2190,
+      "sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c"
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/PLUGIN.json",
+      "bytes": 2660,
+      "sha256": "474e2ea4e72071739ca237bb52c219c2668e54330e55449a99abd3bf1bffb86b"
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/SOURCES.json",
+      "bytes": 1061,
+      "sha256": "317f802d6b1587208dcddcc11be8e8e3c1c04488d6db2c6b41aeb1f6d9975a0c"
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/imaginery_null_volpath.cpp",
+      "bytes": 28396,
+      "sha256": "5c92580cf66f7f88efd90104ffcf3a0d67f5c8c2de5ec93829e3c4b0a69a49cb"
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/null-surface-offset.patch",
+      "bytes": 4658,
+      "sha256": "5cf7896754e7253951bb6187a5d86ed987636ef059d453657b256deca5c2b9d0"
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/plugins/imaginery_null_volpath.so",
+      "bytes": 662056,
+      "sha256": "bf064cffceaa6d33ad72eafabaf5aa3efd8c3d14ab81963aeaa35cef87f460f8"
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/upstream_volpath.cpp",
+      "bytes": 26696,
+      "sha256": "658588c6f8691a06edb2b7e06dc140a5598c9492735279080b6ed9238b9f7aff"
+    },
+    {
+      "path": "app/imaginery/r2_filter_native.cpp",
+      "bytes": 8339,
+      "sha256": "76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2"
+    }
+  ],
+  "manifest_checks": [
+    {
+      "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/native/exr_threadpool/imaginery_exr_threadpool.cpp",
+      "bytes": 1650,
+      "sha256": "158279bc6558db64f3ec7b9b4c8b4e3328962aa83089e18e39a20ca17728fdad"
+    },
+    {
+      "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/native/exr_threadpool/MITSUBA-LICENSE.txt",
+      "bytes": 2190,
+      "sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c"
+    },
+    {
+      "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/native/exr_threadpool/imaginery_exr_threadpool.so",
+      "bytes": 18800,
+      "sha256": "3f78d2a5ed8421ca96016954bf6c36552ca39528e3b51a89df611736b2c59c9c"
+    },
+    {
+      "path": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/mitsuba/libIlmThread-mitsuba.so",
+      "bytes": 49416,
+      "sha256": "828e50afb3b54fea030f01ed038f8100d06437a3e1412093f08c9b23f6d1a281"
+    },
+    {
+      "path": "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/drjit/libnanothread.so",
+      "bytes": 38176,
+      "sha256": "01d3f46abc8da50e86e736174c18ee45dd8e3f77c260093602144f383273ff2b"
+    },
+    {
+      "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/native/null_surface_transport/plugins/imaginery_null_volpath.so",
+      "bytes": 662056,
+      "sha256": "bf064cffceaa6d33ad72eafabaf5aa3efd8c3d14ab81963aeaa35cef87f460f8"
+    },
+    {
+      "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/native/null_surface_transport/MITSUBA-LICENSE.txt",
+      "bytes": 2190,
+      "sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c"
+    },
+    {
+      "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/native/null_surface_transport/imaginery_null_volpath.cpp",
+      "bytes": 28396,
+      "sha256": "5c92580cf66f7f88efd90104ffcf3a0d67f5c8c2de5ec93829e3c4b0a69a49cb"
+    },
+    {
+      "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/native/null_surface_transport/null-surface-offset.patch",
+      "bytes": 4658,
+      "sha256": "5cf7896754e7253951bb6187a5d86ed987636ef059d453657b256deca5c2b9d0"
+    },
+    {
+      "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/native/null_surface_transport/upstream_volpath.cpp",
+      "bytes": 26696,
+      "sha256": "658588c6f8691a06edb2b7e06dc140a5598c9492735279080b6ed9238b9f7aff"
+    }
+  ],
+  "r2": {
+    "available": true,
+    "name": "C++ CPU row-parallel",
+    "abi": 1,
+    "source_sha256": "76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2",
+    "library_sha256": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "authorship": "Original Imaginery implementation; no third-party kernel source"
+  },
+  "null_surface_transport": {
+    "plugin": "imaginery_null_volpath",
+    "sha256": "bf064cffceaa6d33ad72eafabaf5aa3efd8c3d14ab81963aeaa35cef87f460f8",
+    "binary": "native/null_surface_transport/plugins/imaginery_null_volpath.so",
+    "source_manifest_sha256": "317f802d6b1587208dcddcc11be8e8e3c1c04488d6db2c6b41aeb1f6d9975a0c",
+    "upstream": "Mitsuba 3.9.1 volpath",
+    "variant": "llvm_ad_rgb",
+    "surface_offset_unit_roundoffs": 16,
+    "upstream_surface_offset_unit_roundoffs": 1500,
+    "offset_policy": "(1 + max(abs(surface_position_m))) * Float32 unit roundoff * 16 along the geometric normal",
+    "scope": "Surface ray origin copies only; native geometry, shading normals, MIS, BSDF and medium transport retained"
+  },
+  "checks": {
+    "retained_native_payload_bytes_exact": true,
+    "runtime_manifest_inputs_match": true,
+    "native_integrator_actually_loaded": true,
+    "r2_abi_and_source_loaded": true,
+    "two_native_cpu_threads": true,
+    "native_inputs_unchanged_after_initialization": true
+  },
+  "runtime_files_copied": [],
+  "runtime_rebuilt": false,
+  "application_basis_sealed": false,
+  "P1_execution_started": false,
+  "scope": "Native dependency and load readiness only; no render, P1 qualification or application acceptance claim.",
+  "elapsed_seconds": 0.7632032399997115
+}

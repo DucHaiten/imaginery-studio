@@ -1,0 +1,242 @@
+{
+  "operation": "diagnosis.create",
+  "arguments": {
+    "authoring": {
+      "session_id": "df3d70a73b114b43ab1bf7de53589e74",
+      "base_revision": 10,
+      "expected_checkpoint": "2475f7de861b46ecb7dc853f4bfa71a2"
+    },
+    "observations": [
+      {
+        "id": "cloth-red",
+        "kind": "image_roi",
+        "roi": [
+          75,
+          70,
+          234,
+          340
+        ],
+        "metric": "mean_linear_red",
+        "bounds": [
+          0.2809165231744628,
+          0.30432623343900134
+        ],
+        "role": "Reference cloth appearance sealed before the controlled light fault"
+      },
+      {
+        "id": "cloth-green",
+        "kind": "image_roi",
+        "roi": [
+          75,
+          70,
+          234,
+          340
+        ],
+        "metric": "mean_linear_green",
+        "bounds": [
+          0.47413575570525807,
+          0.5136470686806962
+        ],
+        "role": "Reference cloth appearance sealed before the controlled light fault"
+      },
+      {
+        "id": "cloth-blue",
+        "kind": "image_roi",
+        "roi": [
+          75,
+          70,
+          234,
+          340
+        ],
+        "metric": "mean_linear_blue",
+        "bounds": [
+          0.49355190013888467,
+          0.5346812251504584
+        ],
+        "role": "Reference cloth appearance sealed before the controlled light fault"
+      },
+      {
+        "id": "stripe-red",
+        "kind": "image_roi",
+        "roi": [
+          85,
+          130,
+          214,
+          85
+        ],
+        "metric": "mean_linear_red",
+        "bounds": [
+          0.3631364608463709,
+          0.3933978325835685
+        ],
+        "role": "Reference cloth appearance sealed before the controlled light fault"
+      },
+      {
+        "id": "stripe-green",
+        "kind": "image_roi",
+        "roi": [
+          85,
+          130,
+          214,
+          85
+        ],
+        "metric": "mean_linear_green",
+        "bounds": [
+          0.5033249389101608,
+          0.5452686838193408
+        ],
+        "role": "Reference cloth appearance sealed before the controlled light fault"
+      },
+      {
+        "id": "stripe-blue",
+        "kind": "image_roi",
+        "roi": [
+          85,
+          130,
+          214,
+          85
+        ],
+        "metric": "mean_linear_blue",
+        "bounds": [
+          0.5198274562859548,
+          0.563146410976451
+        ],
+        "role": "Reference cloth appearance sealed before the controlled light fault"
+      },
+      {
+        "id": "lower-red",
+        "kind": "image_roi",
+        "roi": [
+          100,
+          280,
+          184,
+          100
+        ],
+        "metric": "mean_linear_red",
+        "bounds": [
+          0.21945052289101094,
+          0.23773806646526183
+        ],
+        "role": "Reference cloth appearance sealed before the controlled light fault"
+      },
+      {
+        "id": "lower-green",
+        "kind": "image_roi",
+        "roi": [
+          100,
+          280,
+          184,
+          100
+        ],
+        "metric": "mean_linear_green",
+        "bounds": [
+          0.4059536007401736,
+          0.43978306746852136
+        ],
+        "role": "Reference cloth appearance sealed before the controlled light fault"
+      },
+      {
+        "id": "lower-blue",
+        "kind": "image_roi",
+        "roi": [
+          100,
+          280,
+          184,
+          100
+        ],
+        "metric": "mean_linear_blue",
+        "bounds": [
+          0.42789113079257635,
+          0.463548725025291
+        ],
+        "role": "Reference cloth appearance sealed before the controlled light fault"
+      },
+      {
+        "id": "anchor-room-curtain",
+        "entity_id": "room-curtain",
+        "local_point": [
+          0,
+          0,
+          0
+        ],
+        "expected_world": [
+          0.55,
+          1.99,
+          2.6799999999999997
+        ],
+        "tolerance_m": 1e-06,
+        "role": "Protected geometry anchor"
+      },
+      {
+        "id": "anchor-room-curtain-rod",
+        "entity_id": "room-curtain-rod",
+        "local_point": [
+          0,
+          0,
+          0
+        ],
+        "expected_world": [
+          0.55,
+          1.99,
+          2.6999999999999997
+        ],
+        "tolerance_m": 1e-06,
+        "role": "Protected geometry anchor"
+      },
+      {
+        "id": "anchor-room-table-top",
+        "entity_id": "room-table-top",
+        "local_point": [
+          0,
+          0,
+          0
+        ],
+        "expected_world": [
+          0.65,
+          0.55,
+          0.0
+        ],
+        "tolerance_m": 1e-06,
+        "role": "Protected geometry anchor"
+      }
+    ],
+    "render": {
+      "camera": {
+        "position": [
+          0.55,
+          5.8,
+          1.57
+        ],
+        "target": [
+          0.55,
+          1.99,
+          1.57
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 39
+      },
+      "settings": {
+        "width": 384,
+        "height": 480,
+        "spp": 48,
+        "batch_spp": 16,
+        "seed": 173,
+        "backend": "mitsuba",
+        "device": "cpu",
+        "integrator": "path",
+        "max_depth": 5,
+        "denoise": false,
+        "aov": false,
+        "tile_size": 256,
+        "transparent_background": false,
+        "release_native_before_postprocess": true
+      },
+      "time": 0,
+      "evaluate": false
+    }
+  }
+}

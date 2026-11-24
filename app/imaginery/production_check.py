@@ -728,12 +728,16 @@ def inspect_export(store, args):
                     _block(report, 'animated_consumer_pose_not_evaluated', 'Animated/skinned export needs a declared consumer pose-time comparison', binding=list(binding))
                     continue
                 matrix = row['matrix']
+                expected_faces = row['faces']
+                if ((gltf.extras or {}).get('export_mode') in {'source', 'static_snapshot'}
+                        and np.linalg.det(matrix[:3, :3]) < 0):
+                    expected_faces = expected_faces[:, [0, 2, 1]]
                 target = (row['vertices'] @ matrix[:3, :3].T + matrix[:3, 3]) @ z_to_y.T
                 consumed_vertices = vertices @ node_matrix[:3, :3].T + node_matrix[:3, 3]
                 tolerance = max(float(np.ptp(target, axis=0).max()) * 3e-6, 2e-7)
                 error = 0.
                 for start in range(0, len(faces), 8192):
-                    difference = consumed_vertices[faces[start:start + 8192]] - target[row['faces'][start:start + 8192]]
+                    difference = consumed_vertices[faces[start:start + 8192]] - target[expected_faces[start:start + 8192]]
                     error = max(error, float(np.max(abs(difference))))
                 max_error = max(max_error, error)
                 compared += 1
@@ -745,14 +749,25 @@ def inspect_export(store, args):
                     normals = _gltf_array(gltf, primitive.attributes.NORMAL)
                     if normals.shape != vertices.shape or not np.isfinite(normals).all() or np.min(np.linalg.norm(normals, axis=1)) < .9:
                         _block(report, 'export_normals_invalid', 'Independent decoded normals are invalid', binding=list(binding))
-                    elif row['normals'] is not None:
+                    elif row['normals'] is not None or row['part'].get('face_normals', False):
                         actual_normals = normals @ np.linalg.inv(node_matrix[:3, :3])
                         actual_normals /= np.linalg.norm(actual_normals, axis=1)[:, None]
-                        expected_normals = row['normals'] @ np.linalg.inv(matrix[:3, :3]) @ z_to_y.T
-                        expected_normals /= np.linalg.norm(expected_normals, axis=1)[:, None]
+                        if row['part'].get('face_normals', False):
+                            source_triangles = row['vertices'][row['faces']].astype(np.float64)
+                            geometric = np.cross(source_triangles[:, 1] - source_triangles[:, 0],
+                                                 source_triangles[:, 2] - source_triangles[:, 0])
+                            geometric = geometric @ np.linalg.inv(matrix[:3, :3]) @ z_to_y.T
+                            lengths = np.linalg.norm(geometric, axis=1)
+                            if np.any(lengths == 0):
+                                raise ValueError('Native face-normal policy has a zero-area source triangle')
+                            expected_corner_normals = np.repeat((geometric / lengths[:, None])[:, None, :], 3, axis=1)
+                        else:
+                            expected_normals = row['normals'] @ np.linalg.inv(matrix[:3, :3]) @ z_to_y.T
+                            expected_normals /= np.linalg.norm(expected_normals, axis=1)[:, None]
+                            expected_corner_normals = expected_normals[expected_faces]
                         normal_error = 0.
                         for start in range(0, len(faces), 8192):
-                            normal_error = max(normal_error, float(np.max(abs(actual_normals[faces[start:start + 8192]] - expected_normals[row['faces'][start:start + 8192]]))))
+                            normal_error = max(normal_error, float(np.max(abs(actual_normals[faces[start:start + 8192]] - expected_corner_normals[start:start + 8192]))))
                         if normal_error > 2e-5:
                             _block(report, 'export_normal_values_changed', 'Consumer normal directions differ from the current native mesh', binding=list(binding), maximum_error=normal_error)
                 if source['materials'][row['material_id']].get('textures') and primitive.attributes.TEXCOORD_0 is None:
@@ -761,7 +776,7 @@ def inspect_export(store, args):
                     actual_uv = _gltf_array(gltf, primitive.attributes.TEXCOORD_0)
                     uv_error = 0.
                     for start in range(0, len(faces), 8192):
-                        uv_error = max(uv_error, float(np.max(abs(actual_uv[faces[start:start + 8192]] - row['uv'][row['faces'][start:start + 8192]]))))
+                        uv_error = max(uv_error, float(np.max(abs(actual_uv[faces[start:start + 8192]] - row['uv'][expected_faces[start:start + 8192]]))))
                     if not np.isfinite(actual_uv).all() or uv_error > 2e-6:
                         _block(report, 'export_uv_values_changed', 'Consumer texture coordinates differ from the native mesh', binding=list(binding), maximum_error=uv_error)
         if set(bindings) - consumed:

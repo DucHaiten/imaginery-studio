@@ -130,6 +130,7 @@ TOOLS={
  'world.connect':'Bind an authenticated TCP peer to one world actor with ordered authoritative input',
  'actor.smooth_surface':'Smooth one explicitly owned attached quad cage with retained source and UV correspondence, preserving live parent control',
  'actor.attach_surface':'Bind editable surface cards to explicit live parent vertex skin, facial controls and joint clocks, retaining the separate parent source',
+ 'actor.extend_region':'Continue a cropped animated actor with exact retained source triangles, owned seam controls and posed seam normals in one reversible revision',
  'actor.rig':'Generate a skeleton from mesh geometry and declared anatomical/generic requirements',
  'actor.skin':'Compute and normalize skinning weights for an actual mesh and skeleton',
  'actor.pose':'Evaluate forward kinematics and deform mesh in the declared rest frame',
@@ -183,6 +184,9 @@ TOOLS={
 }
 
 def dispatch(service,name,args):
+    if name=='actor.extend_region':
+        from .actor_region_extension import dispatch_extension
+        return dispatch_extension(service,args)
     if name=='ink.observe':
         from .ink_observation import observe
         return observe(service,args)

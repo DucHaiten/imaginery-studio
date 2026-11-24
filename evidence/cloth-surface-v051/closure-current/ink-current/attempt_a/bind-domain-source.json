@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "id": "project_63072d3a400d",
+  "name": "Ink shared-source instrument housing",
+  "revision": 1,
+  "seed": 27183,
+  "units": "m",
+  "up_axis": "Z",
+  "entities": [
+    {
+      "id": "instrument",
+      "kind": "mesh",
+      "name": "Inspection instrument",
+      "material": "shell",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "params": {},
+      "geometry": {
+        "parts": [
+          {
+            "id": "housing-shell",
+            "path": "geometry/source/housing-shell.ply",
+            "format": "ply",
+            "material": "shell",
+            "artifact_sha256": "3e357cbe126cb253bf44c01c172913fa0883b67bcd5c0e5de1c99f0f2b05618d"
+          },
+          {
+            "id": "face-panel",
+            "path": "geometry/source/face-panel.ply",
+            "format": "ply",
+            "material": "panel",
+            "artifact_sha256": "d281a4dd40c8b2266e7ff326d592c7693b09a335cc4cab9a334fdaad7e076dbb",
+            "surface_domain": {
+              "path": "geometry/surface_domains/domain-4793491832e59c1cf5380a4d7a328dad2c77ba1359d799f5dc888b6451554a8a.json",
+              "sha256": "4793491832e59c1cf5380a4d7a328dad2c77ba1359d799f5dc888b6451554a8a",
+              "immutable": true
+            }
+          },
+          {
+            "id": "trim-left",
+            "path": "geometry/source/trim-left.ply",
+            "format": "ply",
+            "material": "trim",
+            "artifact_sha256": "5dcef886a7a0a7364de4cf14ec966a3b2ec39869edafa32241fdfb6adb5fc1a4"
+          },
+          {
+            "id": "trim-right",
+            "path": "geometry/source/trim-right.ply",
+            "format": "ply",
+            "material": "trim",
+            "artifact_sha256": "6001616d380e9305f35e0c4900407d437b68db187b81f7a5a7f0b385e4037464"
+          },
+          {
+            "id": "trim-top",
+            "path": "geometry/source/trim-top.ply",
+            "format": "ply",
+            "material": "trim",
+            "artifact_sha256": "23b69f81d7cbef6229561922c147a33b5dcf8b3521324210ebbd89557e457a36"
+          },
+          {
+            "id": "trim-bottom",
+            "path": "geometry/source/trim-bottom.ply",
+            "format": "ply",
+            "material": "trim",
+            "artifact_sha256": "6a8dae12f2b79ebd170edf787ba700cb82be4c028b525699011260e6bc9bb0da"
+          },
+          {
+            "id": "foot-left",
+            "path": "geometry/source/foot-left.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "74ed39febd34adb8654c4994d79e2da2df3f04898789ebbddceb365c173f76b7"
+          },
+          {
+            "id": "foot-right",
+            "path": "geometry/source/foot-right.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "304917de5a34b427af966e1fbfc992d1603f11bf686d78d1964e7f92f63cd031"
+          },
+          {
+            "id": "handle-left",
+            "path": "geometry/source/handle-left.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "d29f4ed8b846cdc6e6964c9379a8eb7824931090acb8754c77aac8d6181bf567"
+          },
+          {
+            "id": "handle-right",
+            "path": "geometry/source/handle-right.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "44f24443eb259e0e6fcc0188233f7be98b0d8c51a4afe33f4d03c939227b9092"
+          },
+          {
+            "id": "handle-top",
+            "path": "geometry/source/handle-top.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "c7fdcd1b0a1b15b20faf1b1dd0010063655df5d4eac4f8ebe1e661a8786f4b18"
+          },
+          {
+            "id": "button-left",
+            "path": "geometry/source/button-left.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "cd3b207462508d306b1a197fed6358c6cde0d09d6d0924703d684acdb58d9615"
+          },
+          {
+            "id": "button-right",
+            "path": "geometry/source/button-right.ply",
+            "format": "ply",
+            "material": "rubber",
+            "artifact_sha256": "8f32549c3fffe8d035ea382c8931817d6f7fa18b4c2ce34fe0c372f2f204a02a"
+          }
+        ],
+        "render_parts": true
+      }
+    },
+    {
+      "id": "ground",
+      "kind": "mesh",
+      "name": "Ground",
+      "material": "floor",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "params": {},
+      "geometry": {
+        "id": "ground",
+        "path": "geometry/source/ground.ply",
+        "format": "ply",
+        "material": "floor",
+        "artifact_sha256": "194f098bf2bae75f4994e4caee5b3868bbd05b214d713657a4ce5deaee33441b"
+      }
+    }
+  ],
+  "materials": {
+    "default": {
+      "id": "default",
+      "name": "Neutral plaster",
+      "type": "principled",
+      "base_color": [
+        0.65,
+        0.64,
+        0.59
+      ],
+      "roughness": 0.65,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "shell": {
+      "id": "shell",
+      "name": "shell",
+      "type": "principled",
+      "base_color": [
+        0.025,
+        0.23,
+        0.27
+      ],
+      "roughness": 0.34,
+      "metallic": 0.28,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "trim": {
+      "id": "trim",
+      "name": "trim",
+      "type": "principled",
+      "base_color": [
+        0.56,
+        0.59,
+        0.6
+      ],
+      "roughness": 0.28,
+      "metallic": 0.65,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "rubber": {
+      "id": "rubber",
+      "name": "rubber",
+      "type": "principled",
+      "base_color": [
+        0.025,
+        0.033,
+        0.041
+      ],
+      "roughness": 0.76,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "panel": {
+      "id": "panel",
+      "name": "panel",
+      "type": "principled",
+      "base_color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.48,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {
+        "base_color": {
+          "path": "textures/source/panel-albedo.png",
+          "uv_scale": [
+            2.6315789473684212,
+            3.846153846153846
+          ],
+          "wrap": "clamp",
+          "filter": "bilinear"
+        },
+        "roughness": {
+          "path": "textures/source/panel-roughness.png",
+          "uv_scale": [
+            2.6315789473684212,
+            3.846153846153846
+          ],
+          "wrap": "clamp",
+          "filter": "bilinear"
+        },
+        "normal": {
+          "path": "textures/source/panel-normal.png",
+          "uv_scale": [
+            2.6315789473684212,
+            3.846153846153846
+          ],
+          "wrap": "clamp",
+          "filter": "bilinear"
+        }
+      },
+      "fields": {}
+    },
+    "floor": {
+      "id": "floor",
+      "name": "floor",
+      "type": "principled",
+      "base_color": [
+        0.13,
+        0.15,
+        0.18
+      ],
+      "roughness": 0.85,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    }
+  },
+  "lights": [
+    {
+      "id": "key",
+      "type": "point",
+      "position": [
+        0.45,
+        -0.65,
+        0.95
+      ],
+      "color": [
+        1,
+        0.92,
+        0.79
+      ],
+      "intensity": 12
+    }
+  ],
+  "environment": {
+    "type": "constant",
+    "color": [
+      0.68,
+      0.75,
+      0.86
+    ],
+    "strength": 0.7
+  },
+  "camera": {
+    "position": [
+      0.68,
+      -1.05,
+      0.69
+    ],
+    "target": [
+      0,
+      0,
+      0.245
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 37,
+    "near_clip": 0.02,
+    "far_clip": 1000,
+    "aperture_radius": 0,
+    "focus_distance": 10,
+    "exposure": 0,
+    "profile": "neutral",
+    "distortion": 0,
+    "chromatic_aberration": 0,
+    "grain": 0,
+    "shutter": 0
+  },
+  "render": {
+    "width": 960,
+    "height": 540,
+    "spp": 32,
+    "seed": 1,
+    "max_depth": 12,
+    "integrator": "path",
+    "denoise": false,
+    "batch_spp": 8,
+    "tile_size": 512
+  },
+  "timeline": {
+    "duration": 15,
+    "fps": 30,
+    "time": 0,
+    "tracks": []
+  },
+  "assets": [],
+  "references": [],
+  "selection": [],
+  "exports": {
+    "image_width": 3840,
+    "image_height": 2160,
+    "image_spp": 256,
+    "video_width": 3840,
+    "video_height": 2160,
+    "video_spp": 256,
+    "fps": 30,
+    "duration": 15,
+    "video_reconstruction": "r2",
+    "video_temporal_samples": 4,
+    "video_warmup_frames": 4
+  },
+  "annotations": []
+}

@@ -1,0 +1,901 @@
+{
+  "schema": "imaginery.independent-portrait-final-visual-review.v1",
+  "review_status": "complete_for_bounded_retained_portrait_surface_task",
+  "reviewed_by": "/root/cloth_visual_review",
+  "created_at_utc": "2026-11-24T12:19:31.477796+00:00",
+  "method": "Direct visual inspection of all ten original PNG paths: eight current-basis images reviewed as four before/after pairs, then separately opened critical original and fresh-portable PNGs. Historical baseline equivalence and critical PNG/EXR equality were independently verified by complete-file comparisons and SHA256 bindings. EXRs were byte-compared, not visually inspected. Numerical consumer reports were read and bound, not reexecuted by this visual reviewer.",
+  "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "prior_interim_review": {
+    "path": "/home/agent/imaginery-5e2d/portrait/independent-visual-review-four-after-interim.json",
+    "bytes": 18052,
+    "sha256": "917cf7eb85bc6d352ee4406f6a49bc88a87c882ff0c04a1b0d150e171ce93de8"
+  },
+  "contract": {
+    "path": "/home/agent/imaginery-5e2d/portrait/region-contract.json",
+    "bytes": 5098,
+    "sha256": "21e15d92ca217372e8e872bdfd0d2099788881a5fb1c3f305874c1a25b0dfc57"
+  },
+  "reviewed_scope": "Cropped neck/shoulder continuation and visible support placement, preserving the displayed face, paint and hair. These images do not qualify a finished full character, unseen lower boundaries, motion continuity, or full P2.",
+  "basis_notes": [
+    "All four current baseline receipts explicitly bind application 26fd; front/profile/back/elevated after observations bind the same application through receipts or the recovered original front invocation.",
+    "Every before/after pair has an exactly matching camera, zero-second clock and 640x640 dimensions. Current baseline frame metadata matches the retained 24-sample CPU rendering contract.",
+    "The four current baseline PNGs and linear EXRs are byte-exact to their historical e502 counterparts, independently verified here. Historical images remain historical evidence and are not relabeled as new executions.",
+    "The visual comparison shows the outcome of the authored source continuation and support placement under the matched renderer and camera basis. Image inspection alone does not prove byte-exact preservation of source mesh, skinning, paint assets or allowed edit scope; those require the separate structural receipts.",
+    "The recovered current front is one successful observation from a parent run that later terminated. This review does not reclassify that whole run as successful.",
+    "The completed critical pair now supplies the previously pending native original/portable observation. Its exact bytes and completed provenance are bound separately from the numerical-only summary; no historical failed receipt was changed."
+  ],
+  "images": [
+    {
+      "view_id": "current-baseline-front",
+      "path": "/home/agent/imaginery-5e2d/portrait/current-baseline-front/frame.png",
+      "bytes": 370305,
+      "sha256": "1d157efbda4c86c818d09957332f7bea689873b63ce60e2e449c52cce916ac4f",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "basis_class": "current_application_before",
+      "receipt": {
+        "path": "/home/agent/imaginery-5e2d/portrait/current-baseline-front/receipt.json",
+        "bytes": 3046,
+        "sha256": "84ff6fc7edc9f153746f57e74674caf6758df1b20ad58d7b718e71a8950af9b3"
+      },
+      "frame_metadata": {
+        "path": "/home/agent/imaginery-5e2d/portrait/current-baseline-front/frame.json",
+        "bytes": 22352,
+        "sha256": "8a47e0ad09925866f25e5589f4e48d296e118d752d299d84955f95fe21ebf908"
+      },
+      "directly_viewed_original_png": true,
+      "observations": [
+        "Head and neck end in a thin, wide shoulder-shaped sheet with an exposed irregular lower silhouette directly above the dark blue plane. A torso does not continue below that rim.",
+        "The red bent cheek stroke, green eyes, brows and brown hair are visible. Small black gaps or notches break the central fringe-to-forehead boundary.",
+        "A dark blue horizontal band sits around the low front of the neck. Its lower edge and shadow are visible above the open shoulder rim."
+      ]
+    },
+    {
+      "view_id": "current-after-front",
+      "path": "/home/agent/imaginery-5e2d/portrait/completed-front/frame.png",
+      "bytes": 322406,
+      "sha256": "46b384096bebc9303489d88cf3d2f42dc01c75de0ba16eee7c7ed8975289d057",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "basis_class": "current_application_after",
+      "application_binding_note": "Recovered original execution-level invocation explicitly pins application 26fd, source hash, configuration and dependencies. This completed recovered after-front image is accepted as one observation only; its subsequently terminated parent run is not called successful.",
+      "receipt": {
+        "path": "/home/agent/imaginery-5e2d/portrait/completed-front/receipt.json",
+        "bytes": 1898,
+        "sha256": "b5815861d34da759fbb7648fa0b3a5960f9005d579c5eeed3a0ada6d0072155b"
+      },
+      "directly_viewed_original_png": true,
+      "observations": [
+        "The neck now continues into a broad chest and rounded shoulders, with upper arms extending to the side and bottom crop. The previously exposed thin shoulder rim is no longer present inside the inspected region.",
+        "No open crack or disconnected patch is visible at the neck-to-chest and neck-to-shoulder transitions at this image resolution.",
+        "The red bent cheek stroke, green eyes, eyebrows and brown hair silhouette visually correspond to the inherited front image. This visual observation does not establish byte-level source preservation.",
+        "The same small black gaps or notches remain under the central fringe at the forehead. The dark blue neck band and a darker, angular strip immediately below it remain conspicuous.",
+        "The blue support plane is visible only near the lower side margins of the enlarged torso. The torso and arms continue outside the frame, so their full lower boundaries are not reviewed."
+      ],
+      "application_binding_source": {
+        "path": "/home/agent/imaginery-5e2d/portrait/completed-front/original-invocation.json",
+        "bytes": 56076,
+        "sha256": "f994a3b070575dec40635722b526d153e719719b511c1b34bcaaaedb6afe5a53"
+      },
+      "directly_reinspected_in_current_basis_pair": true
+    },
+    {
+      "view_id": "current-baseline-profile",
+      "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-profile/baseline-profile/native/frame.png",
+      "bytes": 393749,
+      "sha256": "88d5b86ebd03b243ee57450a180b27e2c39477f0f08b90dd03c62d2414e0d7a9",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "basis_class": "current_application_before",
+      "receipt": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-profile/baseline-profile/receipt.json",
+        "bytes": 2235,
+        "sha256": "4ad7d881c2105b087f82f6a43b341549355f24a4eeca5cf624de84cd133a5110"
+      },
+      "frame_metadata": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-profile/baseline-profile/native/frame.json",
+        "bytes": 22362,
+        "sha256": "1b2def4e0f95818ee2e41abc1daabd3e9e763065ba8b05577d7e5d07a4fb9aaf"
+      },
+      "directly_viewed_original_png": true,
+      "observations": [
+        "The neck slopes into a short shoulder flap with a visibly open dark underside; no chest or upper arm continues to the bottom of the view.",
+        "The dark blue neck band projects forward away from the throat outline, with its rim visible against the background.",
+        "The face profile, ear and hair cap remain readable, and the red cheek stroke is visible close to the nose."
+      ]
+    },
+    {
+      "view_id": "current-after-profile",
+      "path": "/home/agent/imaginery-5e2d/portrait/completed-profile/frame.png",
+      "bytes": 252658,
+      "sha256": "1b8bdcf4acfd3fd7488f811981050474843aae28f3672a9ec3fc581fa7308154",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "basis_class": "current_application_after",
+      "application_binding_note": "Application hash is explicit in this completed receipt.",
+      "receipt": {
+        "path": "/home/agent/imaginery-5e2d/portrait/completed-profile/receipt.json",
+        "bytes": 2067,
+        "sha256": "efa3ad5b2cd31dca75dee4b5ca20fb38b466a78b3800de77213cffbbac23477a"
+      },
+      "directly_viewed_original_png": true,
+      "observations": [
+        "The neck now continues downward into the chest, rounded shoulder and upper arm without the inherited exposed shoulder flap or black open underside in the inspected region.",
+        "The face profile, red cheek stroke, ear and hair silhouette visually correspond to the inherited profile. No new visible face or hair discontinuity is apparent at this resolution.",
+        "The dark blue neck band still projects forward from the throat, retaining a flat, detached-looking collar appearance against the background. A darker angular patch remains below its attachment area.",
+        "The blue support plane meets the image only near the lower torso crop. The lower torso and arm are outside the frame, and full-body or final support contact cannot be judged."
+      ],
+      "directly_reinspected_in_current_basis_pair": true
+    },
+    {
+      "view_id": "current-baseline-back",
+      "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-back/baseline-back/native/frame.png",
+      "bytes": 386870,
+      "sha256": "503b5742b6a0c49cdb65f938633e772560afc7acb446c1a9e91636d88377697b",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "basis_class": "current_application_before",
+      "receipt": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-back/baseline-back/receipt.json",
+        "bytes": 2210,
+        "sha256": "cf3b263d623994af8ea6f82275f4be380de31b66fd7879c852c12a2b2514f949"
+      },
+      "frame_metadata": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-back/baseline-back/native/frame.json",
+        "bytes": 22323,
+        "sha256": "d642acc0879c77b9be216ccf3d74b9f7936cc7a3dc13da94752baa6bf86e3dae"
+      },
+      "directly_viewed_original_png": true,
+      "observations": [
+        "The nape flows into a narrow bilateral shoulder sheet whose jagged lower edge and dark underside are exposed above the blue support plane.",
+        "The back hair silhouette and both ears are visible. The sheet terminates without a back or upper arms continuing below it.",
+        "The rear view does not show the face paint or the front neck band; it cannot establish their preservation."
+      ]
+    },
+    {
+      "view_id": "current-after-back",
+      "path": "/home/agent/imaginery-5e2d/portrait/completed-back/frame.png",
+      "bytes": 314992,
+      "sha256": "d48dc1f10dee26c5ada56f65a68ab7fb0b059dff072d7adeb630eccd991960b8",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "basis_class": "current_application_after",
+      "application_binding_source": {
+        "path": "/home/agent/imaginery-5e2d/portrait/completed-back/receipt.json",
+        "bytes": 2110,
+        "sha256": "0274c3a478bfd0a1c82480382f0b6b37cda5d09771b6cf9ab7295d0129fdf507"
+      },
+      "receipt": {
+        "path": "/home/agent/imaginery-5e2d/portrait/completed-back/receipt.json",
+        "bytes": 2110,
+        "sha256": "0274c3a478bfd0a1c82480382f0b6b37cda5d09771b6cf9ab7295d0129fdf507"
+      },
+      "directly_viewed_original_png": true,
+      "observations": [
+        "The nape continues into a full upper back and rounded shoulders with upper arms extending beyond the image crop. The inherited exposed shoulder-sheet rim and black open underside are absent in the reviewed neck and shoulder region.",
+        "No open crack is visible where the nape joins the upper back or where the neck meets the shoulder slopes at this resolution.",
+        "The rear hair volume, nape hairline and both ears visually correspond to the inherited back view. This rear camera cannot assess the red cheek paint or front collar.",
+        "Two darker patches are visible on the upper back below the shoulder line. Their exact origin cannot be determined from this grainy single view; they are recorded rather than treated as repaired or certified skin shading.",
+        "The blue support plane remains visible in narrow lower-side regions. The lower back and arms continue out of frame, so this image does not show their full termination or contact."
+      ],
+      "directly_reinspected_in_current_basis_pair": true
+    },
+    {
+      "view_id": "current-baseline-elevated",
+      "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-elevated/baseline-elevated/native/frame.png",
+      "bytes": 651911,
+      "sha256": "321795d61fa1b3d74097e2cbcf8e7463aec9506778bf132e0d9d3a580713b87e",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "basis_class": "current_application_before",
+      "receipt": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-elevated/baseline-elevated/receipt.json",
+        "bytes": 2242,
+        "sha256": "c3833f37882b585843b131c5537c3a495ce30ceecb7fd05895c79b7d28698275"
+      },
+      "frame_metadata": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-elevated/baseline-elevated/native/frame.json",
+        "bytes": 22376,
+        "sha256": "9409d04ee130ca2d080342f9788af952145008a55bf23132d7317f7f442971a4"
+      },
+      "directly_viewed_original_png": true,
+      "observations": [
+        "The elevated camera exposes the abrupt cropped shoulder sheet on both sides of the head, with the blue plane immediately beyond its lower perimeter.",
+        "The dark neck band is visible beneath the chin. The red cheek stroke remains visible, and black notches remain along the central forehead fringe.",
+        "Hair volume and strand texture are visible from above, but the image contains substantial sampling grain."
+      ]
+    },
+    {
+      "view_id": "current-after-elevated",
+      "path": "/home/agent/imaginery-5e2d/portrait/current-comparison-b/after-elevated/after-elevated/native/frame.png",
+      "bytes": 549707,
+      "sha256": "e05e1604c2494240a7f9c9fcd340ed400cc36413ca379f4ce7db2ec5f2500abb",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "basis_class": "current_application_after",
+      "application_binding_source": {
+        "path": "/home/agent/imaginery-5e2d/portrait/current-comparison-b/after-elevated/after-elevated/receipt.json",
+        "bytes": 2195,
+        "sha256": "123f48b8fabea674f7f18eaea379242db89686daa4d14b216ba3e4de648a0597"
+      },
+      "receipt": {
+        "path": "/home/agent/imaginery-5e2d/portrait/current-comparison-b/after-elevated/after-elevated/receipt.json",
+        "bytes": 2195,
+        "sha256": "123f48b8fabea674f7f18eaea379242db89686daa4d14b216ba3e4de648a0597"
+      },
+      "directly_viewed_original_png": true,
+      "observations": [
+        "The elevated view shows connected shoulder masses, chest and upper arms surrounding the neck, replacing the inherited thin shoulder sheet. No open neck-to-shoulder crack is apparent in the reviewed region.",
+        "The brown hair volume, visible facial features and red cheek paint visually correspond to the inherited elevated view. The small dark central-forehead fringe notches remain visible.",
+        "The dark blue band is still visible under the chin and around the lower front neck. Its presence and conspicuous placement have not been resolved by the torso continuation.",
+        "The elevated frame exposes an abrupt stepped cut at the arm termination near the left image edge and a truncated lower torso at the bottom. Those are retained crop or regional-extension boundaries and are not accepted as finished full-character anatomy.",
+        "The blue support plane is visible around the torso and below the arms. This camera reveals a large cast shadow; full lower-body contact or a complete standing character is not shown."
+      ],
+      "directly_reinspected_in_current_basis_pair": true
+    },
+    {
+      "view_id": "critical-original",
+      "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/native/frame.png",
+      "bytes": 324112,
+      "sha256": "06e16d52df8ddf0653770fae30167d3f728469c24d914fdf3e272bef6ec0e6a8",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "basis_class": "current_application_critical_original",
+      "directly_viewed_original_png": true,
+      "receipt": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/receipt.json",
+        "bytes": 2236,
+        "sha256": "9e05040a10435d27b146c842f8989f57ca106ab4f8a9cdd0e45ac7b6036ce1d3"
+      },
+      "frame_metadata": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/native/frame.json",
+        "bytes": 23410,
+        "sha256": "11a382d2c4118ef1300a1e5226340f90f2b2f96ef820a7c914b536a2b2ab97db"
+      },
+      "preparation": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/prepare.json",
+        "bytes": 46027,
+        "sha256": "46edea383b3d19d926933303bdeca2e1881bb59cd50b9d4cafb0abd4f251c559"
+      },
+      "time_seconds": 0.5208333333333334,
+      "observations": [
+        "The critical original image shows the retained expressive pose with narrowed or closed eyelids and an open mouth. The red cheek stroke, brows and brown hair remain visible.",
+        "The neck continues into the chest and both shoulders, with no open neck-to-shoulder crack apparent at the reviewed resolution. The torso and upper arms continue beyond the image crop.",
+        "Small black gaps remain beneath the central forehead fringe. The navy collar and darker angular strip beneath it remain conspicuous.",
+        "The original PNG visually agrees with the independently opened portable PNG in pose, silhouette, red paint, hair, collar, shoulder shading and sampling pattern."
+      ]
+    },
+    {
+      "view_id": "critical-portable",
+      "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/portable/front-critical/native/frame.png",
+      "bytes": 324112,
+      "sha256": "06e16d52df8ddf0653770fae30167d3f728469c24d914fdf3e272bef6ec0e6a8",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "basis_class": "current_application_critical_portable",
+      "directly_viewed_original_png": true,
+      "receipt": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/portable/front-critical/receipt.json",
+        "bytes": 2237,
+        "sha256": "948731ca0661a757390f1c485e3fcc30194d91f4feded15f5b31ab70526e0d03"
+      },
+      "frame_metadata": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/portable/front-critical/native/frame.json",
+        "bytes": 23409,
+        "sha256": "2afaf9573388c8362a899bb78e12e468d42d7f71d4bb2216fb3dc36bec5775ab"
+      },
+      "preparation": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/portable/front-critical/prepare.json",
+        "bytes": 47677,
+        "sha256": "9c9d2da1c437e13961226c699bcee7ad39b7c6c2a3eafd6ec14ec68f0d4a6f24"
+      },
+      "time_seconds": 0.5208333333333334,
+      "observations": [
+        "The fresh-portable image shows the same narrowed or closed eyelids, open mouth, red cheek stroke, brows and brown hair as the critical original image.",
+        "The cropped neck, chest and shoulder continuation has the same visible silhouette and shading, with no portable-only opening or disconnected surface apparent.",
+        "The same central forehead fringe gaps and navy neck band persist. Reopening preserves these residuals rather than resolving them.",
+        "No visible original-versus-portable difference is apparent in the inspected PNGs. Complete-file comparison independently confirms identical PNG bytes and identical linear EXR bytes."
+      ]
+    }
+  ],
+  "paired_observations": [
+    {
+      "view": "front",
+      "before_view_id": "current-baseline-front",
+      "after_view_id": "current-after-front",
+      "before_image_sha256": "1d157efbda4c86c818d09957332f7bea689873b63ce60e2e449c52cce916ac4f",
+      "after_image_sha256": "46b384096bebc9303489d88cf3d2f42dc01c75de0ba16eee7c7ed8975289d057",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "camera_exact_match": true,
+      "time_seconds_exact_match": true,
+      "time_seconds": 0.0,
+      "dimensions_exact_match": true,
+      "baseline_frame_settings_match_contract": true,
+      "finding": "observed_clear_for_cropped_neck_shoulder_continuation",
+      "observations": {
+        "before": "The neck ends in a thin, broad shoulder sheet with an exposed wavy lower rim and dark open underside above the blue plane.",
+        "after": "The neck continues into chest, rounded shoulders and upper arms; the previously exposed shoulder-sheet rim is absent in the reviewed region, with no visible open neck-to-torso crack.",
+        "preserved": "Face proportions, eyes, brows, red cheek stroke and brown hair silhouette visually correspond between the matched views.",
+        "support": "The blue support plane remains visible, but its horizon is lower behind the enlarged torso; no support obstruction crosses the reviewed neck or shoulder joins.",
+        "residual": "Small black gaps remain beneath the central forehead fringe. The blue neck band and darker strip below it remain visible."
+      }
+    },
+    {
+      "view": "profile",
+      "before_view_id": "current-baseline-profile",
+      "after_view_id": "current-after-profile",
+      "before_image_sha256": "88d5b86ebd03b243ee57450a180b27e2c39477f0f08b90dd03c62d2414e0d7a9",
+      "after_image_sha256": "1b8bdcf4acfd3fd7488f811981050474843aae28f3672a9ec3fc581fa7308154",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "camera_exact_match": true,
+      "time_seconds_exact_match": true,
+      "time_seconds": 0.0,
+      "dimensions_exact_match": true,
+      "baseline_frame_settings_match_contract": true,
+      "finding": "observed_clear_for_cropped_neck_shoulder_continuation",
+      "observations": {
+        "before": "The short shoulder flap ends in a dark exposed underside below the neck, with no continuing chest or upper arm.",
+        "after": "A chest, rounded shoulder and upper arm continue below the neck; the earlier open shoulder-flap termination is absent within this region.",
+        "preserved": "The nose, mouth, cheek paint, ear and hair profile visually correspond between the matched views.",
+        "support": "The blue plane appears near the lower torso crop after continuation, leaving the neck-to-shoulder profile visible.",
+        "residual": "The dark blue neck band still projects forward from the throat with a detached-looking collar silhouette; a darker angular patch remains below it."
+      }
+    },
+    {
+      "view": "back",
+      "before_view_id": "current-baseline-back",
+      "after_view_id": "current-after-back",
+      "before_image_sha256": "503b5742b6a0c49cdb65f938633e772560afc7acb446c1a9e91636d88377697b",
+      "after_image_sha256": "d48dc1f10dee26c5ada56f65a68ab7fb0b059dff072d7adeb630eccd991960b8",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "camera_exact_match": true,
+      "time_seconds_exact_match": true,
+      "time_seconds": 0.0,
+      "dimensions_exact_match": true,
+      "baseline_frame_settings_match_contract": true,
+      "finding": "observed_clear_for_cropped_neck_shoulder_continuation",
+      "observations": {
+        "before": "The nape ends in a narrow shoulder sheet with an exposed jagged lower edge and no continuing back or upper arms.",
+        "after": "The nape continues into an upper back, rounded shoulders and upper arms, with no visible open seam at the neck or shoulder slopes.",
+        "preserved": "The rear hair volume, nape hairline and ears visually correspond between the matched views. Face paint is not visible from this camera.",
+        "support": "The blue plane remains visible at the lower side margins below the broadened upper body; lower-body contact is not visible.",
+        "residual": "Two darker patches remain visible on the upper back. The image does not establish whether their cause is texture, geometric shading or another factor."
+      }
+    },
+    {
+      "view": "elevated",
+      "before_view_id": "current-baseline-elevated",
+      "after_view_id": "current-after-elevated",
+      "before_image_sha256": "321795d61fa1b3d74097e2cbcf8e7463aec9506778bf132e0d9d3a580713b87e",
+      "after_image_sha256": "e05e1604c2494240a7f9c9fcd340ed400cc36413ca379f4ce7db2ec5f2500abb",
+      "application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "camera_exact_match": true,
+      "time_seconds_exact_match": true,
+      "time_seconds": 0.0,
+      "dimensions_exact_match": true,
+      "baseline_frame_settings_match_contract": true,
+      "finding": "observed_clear_for_cropped_neck_shoulder_continuation",
+      "observations": {
+        "before": "The shoulder sheet ends immediately beside and below the neck, exposing the surrounding blue plane and the abrupt regional cut.",
+        "after": "Connected shoulder masses, chest and upper arms surround the neck, with no visible open neck-to-shoulder gap in the inspected area.",
+        "preserved": "The brown hair volume, facial features and red cheek paint visually correspond between the matched views.",
+        "support": "The blue support plane remains visible around the larger torso and beneath the arms, including the cast shadow; complete lower-body support contact is not shown.",
+        "residual": "Forehead fringe gaps and the blue band under the chin remain. A stepped arm termination near the left edge and truncated lower torso remain visible regional boundaries."
+      }
+    }
+  ],
+  "historical_baseline_equivalence": [
+    {
+      "view": "front",
+      "historical_application_sha256": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+      "current_application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "current_png": {
+        "path": "/home/agent/imaginery-5e2d/portrait/current-baseline-front/frame.png",
+        "bytes": 370305,
+        "sha256": "1d157efbda4c86c818d09957332f7bea689873b63ce60e2e449c52cce916ac4f"
+      },
+      "historical_png": {
+        "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/portrait-surface-v051/attempt_b/observations/baseline-front/frame.png",
+        "bytes": 370305,
+        "sha256": "1d157efbda4c86c818d09957332f7bea689873b63ce60e2e449c52cce916ac4f"
+      },
+      "png_byte_exact": true,
+      "current_exr": {
+        "path": "/home/agent/imaginery-5e2d/portrait/current-baseline-front/linear.exr",
+        "bytes": 2225449,
+        "sha256": "5451328d5e15a11beb6db3bb8c38652322356e7059f2eab3cdb1c634d2ffd98b"
+      },
+      "historical_exr": {
+        "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/portrait-surface-v051/attempt_b/observations/baseline-front/linear.exr",
+        "bytes": 2225449,
+        "sha256": "5451328d5e15a11beb6db3bb8c38652322356e7059f2eab3cdb1c634d2ffd98b"
+      },
+      "exr_byte_exact": true,
+      "exr_visually_inspected": false,
+      "method": "Independent byte comparison and SHA256 hashing of retained files."
+    },
+    {
+      "view": "profile",
+      "historical_application_sha256": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+      "current_application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "current_png": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-profile/baseline-profile/native/frame.png",
+        "bytes": 393749,
+        "sha256": "88d5b86ebd03b243ee57450a180b27e2c39477f0f08b90dd03c62d2414e0d7a9"
+      },
+      "historical_png": {
+        "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/portrait-surface-v051/attempt_b/observations/baseline-profile/frame.png",
+        "bytes": 393749,
+        "sha256": "88d5b86ebd03b243ee57450a180b27e2c39477f0f08b90dd03c62d2414e0d7a9"
+      },
+      "png_byte_exact": true,
+      "current_exr": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-profile/baseline-profile/native/linear.exr",
+        "bytes": 2434390,
+        "sha256": "296f6b0c9e63b7e04540be9be3f6e5b5a6347d021e1abc24e00a38eee6e9b179"
+      },
+      "historical_exr": {
+        "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/portrait-surface-v051/attempt_b/observations/baseline-profile/linear.exr",
+        "bytes": 2434390,
+        "sha256": "296f6b0c9e63b7e04540be9be3f6e5b5a6347d021e1abc24e00a38eee6e9b179"
+      },
+      "exr_byte_exact": true,
+      "exr_visually_inspected": false,
+      "method": "Independent byte comparison and SHA256 hashing of retained files."
+    },
+    {
+      "view": "back",
+      "historical_application_sha256": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+      "current_application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "current_png": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-back/baseline-back/native/frame.png",
+        "bytes": 386870,
+        "sha256": "503b5742b6a0c49cdb65f938633e772560afc7acb446c1a9e91636d88377697b"
+      },
+      "historical_png": {
+        "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/portrait-surface-v051/attempt_b/observations/baseline-back/frame.png",
+        "bytes": 386870,
+        "sha256": "503b5742b6a0c49cdb65f938633e772560afc7acb446c1a9e91636d88377697b"
+      },
+      "png_byte_exact": true,
+      "current_exr": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-back/baseline-back/native/linear.exr",
+        "bytes": 2279635,
+        "sha256": "abbcfcd3c9fbfe1dcd20ad7c2ad0879451709264cf199a2535c85d9961cd82cd"
+      },
+      "historical_exr": {
+        "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/portrait-surface-v051/attempt_b/observations/baseline-back/linear.exr",
+        "bytes": 2279635,
+        "sha256": "abbcfcd3c9fbfe1dcd20ad7c2ad0879451709264cf199a2535c85d9961cd82cd"
+      },
+      "exr_byte_exact": true,
+      "exr_visually_inspected": false,
+      "method": "Independent byte comparison and SHA256 hashing of retained files."
+    },
+    {
+      "view": "elevated",
+      "historical_application_sha256": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+      "current_application_sha256": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "current_png": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-elevated/baseline-elevated/native/frame.png",
+        "bytes": 651911,
+        "sha256": "321795d61fa1b3d74097e2cbcf8e7463aec9506778bf132e0d9d3a580713b87e"
+      },
+      "historical_png": {
+        "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/portrait-surface-v051/attempt_b/observations/baseline-elevated/frame.png",
+        "bytes": 651911,
+        "sha256": "321795d61fa1b3d74097e2cbcf8e7463aec9506778bf132e0d9d3a580713b87e"
+      },
+      "png_byte_exact": true,
+      "current_exr": {
+        "path": "/workspace/library-files/imaginery-task-5e2d/native-baselines/baseline-elevated/baseline-elevated/native/linear.exr",
+        "bytes": 4054103,
+        "sha256": "c3576702f105d38009f5cfe4bc8ac860ac125945b416419027fb69fc524cd3f5"
+      },
+      "historical_exr": {
+        "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/portrait-surface-v051/attempt_b/observations/baseline-elevated/linear.exr",
+        "bytes": 4054103,
+        "sha256": "c3576702f105d38009f5cfe4bc8ac860ac125945b416419027fb69fc524cd3f5"
+      },
+      "exr_byte_exact": true,
+      "exr_visually_inspected": false,
+      "method": "Independent byte comparison and SHA256 hashing of retained files."
+    }
+  ],
+  "exact_pending_hair_task_quote": "Small black gaps remain along the central forehead fringe in the front and elevated views.",
+  "residuals": [
+    {
+      "id": "central_forehead_fringe_gaps",
+      "observation": "Small black gaps remain along the central forehead fringe in the front and elevated views.",
+      "visible_in": [
+        "current-baseline-front",
+        "current-after-front",
+        "current-baseline-elevated",
+        "current-after-elevated",
+        "critical-original",
+        "critical-portable"
+      ],
+      "resolved": false
+    },
+    {
+      "id": "forward_neck_band",
+      "observation": "The dark blue neck band still protrudes forward from the throat in profile, retaining a detached-looking collar placement and darker strip below it.",
+      "resolved": false
+    },
+    {
+      "id": "upper_back_dark_patches",
+      "observation": "Two darker upper-back patches are visible in the current back image; their cause is uncertain from the image alone.",
+      "resolved": false
+    },
+    {
+      "id": "regional_terminations",
+      "observation": "The elevated after view shows a stepped arm termination near the left edge and a truncated lower torso. They are recorded regional boundaries, not a finished full-character result.",
+      "resolved": false
+    },
+    {
+      "id": "sampling_grain",
+      "observation": "Visible sampling grain remains in the reviewed 24-sample PNGs, including both critical images; fine skin, hair-edge and subtle mark quality is bounded by the inspected resolution.",
+      "resolved": false
+    }
+  ],
+  "results": {
+    "current_basis_four_view_visual_comparison_complete": true,
+    "cropped_neck_shoulder_continuation_observed": true,
+    "exposed_original_shoulder_rim_removed_in_reviewed_region": true,
+    "face_paint_hair_visual_correspondence_observed": true,
+    "support_visible_and_reviewed_neck_region_unobscured": true,
+    "forehead_fringe_defect_resolved": false,
+    "collar_placement_resolved": false,
+    "critical_original_portable_pair_review_complete": true,
+    "critical_png_byte_exact": true,
+    "critical_linear_exr_byte_exact": true
+  },
+  "bounded_geometry_accepted": true,
+  "bounded_final_delivery_acceptance": true,
+  "pending_images": [],
+  "full_character_accepted": false,
+  "full_P2_complete": false,
+  "product_accepted": false,
+  "reviewer": "/root/cloth_visual_review",
+  "passed": true,
+  "current_basis_review": {
+    "path": "/home/agent/imaginery-5e2d/portrait/independent-visual-review-current-basis.json",
+    "bytes": 30696,
+    "sha256": "0a7e667639366c2eed8c3ddeaa8d59af55317599d75d4c57e52c456c5d80d7ab"
+  },
+  "observations": [
+    "The four current-basis after views show the previously cropped neck/shoulder boundary continuing into chest, upper back and upper arms without a visible open crack in the reviewed region.",
+    "The exposed original shoulder-sheet rim and dark open underside are absent from the inspected continuation; the visible support plane has been moved below the enlarged region.",
+    "Face shape, red cheek paint and hair remain visually corresponding in the matched views. At the critical animated time, both native images show the same narrowed or closed eyelids and open mouth.",
+    "The critical original and fresh-portable PNGs show no visible difference, and their complete PNG and linear EXR bytes are independently equal.",
+    "Small black gaps remain along the central forehead fringe in the front and elevated views.",
+    "The blue collar remains conspicuous and projects forward in profile. Two darker upper-back patches and regional arm/torso terminations remain recorded residuals.",
+    "The acceptance applies to the retained cropped neck/shoulder continuation and its declared delivered observation only. It does not establish a finished character or full P2."
+  ],
+  "critical_pair": {
+    "comparison_report": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/comparison.json",
+      "bytes": 7170,
+      "sha256": "ff86b4f176405101f2a5d032a97b982a60659c770795aa214d071e566c8e3552"
+    },
+    "contract_derivation": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/contract-derivation.json",
+      "bytes": 1289,
+      "sha256": "57d6f254c1a4b7252c771f78f90eb2a610b8bab067810586c17b8e695c04579a"
+    },
+    "derived_contract": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/critical-contract.json",
+      "bytes": 2763,
+      "sha256": "afd583a8c282b2942ee636bc44c01b15683d7b447cca79a537418694cd3f8d4e"
+    },
+    "observation": {
+      "name": "front-critical",
+      "time_seconds": 0.5208333333333334,
+      "camera": {
+        "position": [
+          0.00034750252962112427,
+          -0.9631548819283839,
+          -0.01637817919254303
+        ],
+        "target": [
+          0.00034750252962112427,
+          0.07828000374138355,
+          -0.01637817919254303
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 32.0,
+        "near_clip": 5.365576787693337e-05,
+        "far_clip": 3.724223279516436,
+        "aperture_radius": 0.0,
+        "focus_distance": 1.0414348856697675,
+        "exposure": 0.0,
+        "profile": "neutral",
+        "distortion": 0.0,
+        "chromatic_aberration": 0.0,
+        "grain": 0.0,
+        "shutter": 0.0,
+        "vignette": 0.0
+      }
+    },
+    "settings": {
+      "width": 640,
+      "height": 640,
+      "spp": 24,
+      "batch_spp": 1,
+      "backend": "mitsuba",
+      "device": "cpu",
+      "threads": 2,
+      "seed": 183,
+      "integrator": "path",
+      "max_depth": 5,
+      "denoise": false,
+      "aov": false,
+      "transparent_background": false
+    },
+    "observations": {
+      "original": {
+        "png": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/native/frame.png",
+          "bytes": 324112,
+          "sha256": "06e16d52df8ddf0653770fae30167d3f728469c24d914fdf3e272bef6ec0e6a8"
+        },
+        "linear_exr": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/native/linear.exr",
+          "bytes": 1901752,
+          "sha256": "3566658af403eb646f3f8cd59fe26a5a72a1c872a2465e45fffe252a94b61cf6"
+        },
+        "metadata": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/native/frame.json",
+          "bytes": 23410,
+          "sha256": "11a382d2c4118ef1300a1e5226340f90f2b2f96ef820a7c914b536a2b2ab97db"
+        },
+        "receipt": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/receipt.json",
+          "bytes": 2236,
+          "sha256": "9e05040a10435d27b146c842f8989f57ca106ab4f8a9cdd0e45ac7b6036ce1d3"
+        },
+        "preparation": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/prepare.json",
+          "bytes": 46027,
+          "sha256": "46edea383b3d19d926933303bdeca2e1881bb59cd50b9d4cafb0abd4f251c559"
+        },
+        "source_binding": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-final/source/project.json",
+          "sha256": "e63c437d752539f689276e6b3f89a78f548fc6535b6f9ba84dd6239be1fdef16",
+          "bytes": 12474580
+        },
+        "frame_source_id": "project_3286cb8aca83",
+        "frame_revision": 67,
+        "metadata_snapshot_sha256": "662f1a9a1cc36d5fd708bf9361da69080e5bb23a4a65ffe07be09fc133855054",
+        "snapshot_reference_from_completed_receipt": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/snapshot.json",
+          "sha256": "2adbd760ae76e0a9d2b5e611bc96b028b1a5ca5582cce84e0ef3ad023a56e1bb",
+          "bytes": 41016636
+        }
+      },
+      "portable": {
+        "png": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/portable/front-critical/native/frame.png",
+          "bytes": 324112,
+          "sha256": "06e16d52df8ddf0653770fae30167d3f728469c24d914fdf3e272bef6ec0e6a8"
+        },
+        "linear_exr": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/portable/front-critical/native/linear.exr",
+          "bytes": 1901752,
+          "sha256": "3566658af403eb646f3f8cd59fe26a5a72a1c872a2465e45fffe252a94b61cf6"
+        },
+        "metadata": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/portable/front-critical/native/frame.json",
+          "bytes": 23409,
+          "sha256": "2afaf9573388c8362a899bb78e12e468d42d7f71d4bb2216fb3dc36bec5775ab"
+        },
+        "receipt": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/portable/front-critical/receipt.json",
+          "bytes": 2237,
+          "sha256": "948731ca0661a757390f1c485e3fcc30194d91f4feded15f5b31ab70526e0d03"
+        },
+        "preparation": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/portable/front-critical/prepare.json",
+          "bytes": 47677,
+          "sha256": "9c9d2da1c437e13961226c699bcee7ad39b7c6c2a3eafd6ec14ec68f0d4a6f24"
+        },
+        "source_binding": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-final/reopened/project/project.json",
+          "sha256": "386fa45779dbf1278ab00c6992570e9c42a0a0d6e84d964a7e5f072bf9e1bac6",
+          "bytes": 12459760
+        },
+        "frame_source_id": "project_3286cb8aca83",
+        "frame_revision": 67,
+        "metadata_snapshot_sha256": "f619459354b6a8df9d9593347f71d6cbb8807091154f44ba26f12bb2779bf6e2",
+        "snapshot_reference_from_completed_receipt": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/portable/front-critical/snapshot.json",
+          "sha256": "edbf7d409317e1b7d5d1418e424fd56fb9abed64f6f622f936652f541980b5e2",
+          "bytes": 41016636
+        }
+      }
+    },
+    "both_original_pngs_directly_viewed": true,
+    "actual_complete_png_bytes_equal": true,
+    "actual_complete_linear_exr_bytes_equal": true,
+    "actual_png_sha256": "06e16d52df8ddf0653770fae30167d3f728469c24d914fdf3e272bef6ec0e6a8",
+    "actual_png_bytes": 324112,
+    "actual_linear_exr_sha256": "3566658af403eb646f3f8cd59fe26a5a72a1c872a2465e45fffe252a94b61cf6",
+    "actual_linear_exr_bytes": 1901752,
+    "camera_time_settings_match_retained_contract": true,
+    "source_identity_revision_match": true,
+    "exr_visually_inspected": false,
+    "visual_finding": "observed_clear_original_portable_agreement_with_retained_residuals"
+  },
+  "numeric_companion_evidence": {
+    "scope": "Read and authenticated report records; no numerical consumer reexecution by this reviewer. Root builds the final numeric aggregate separately.",
+    "author_result": {
+      "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/portrait-surface-v051/current/author-final/result.json",
+      "bytes": 118625,
+      "sha256": "71888e1021c4007d51724b77ca56668bf770a8ec33a1827ab2f7aabd8791b71e"
+    },
+    "source_preservation": {
+      "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/portrait-surface-v051/current/author-final/source-preservation.json",
+      "bytes": 2932,
+      "sha256": "3ed70309614bcd684c81eff5d6eae22f5ef0cdda5a72538c84c6d83d8336a322"
+    },
+    "support_placement": {
+      "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/portrait-surface-v051/current/author-final/support-placement.json",
+      "bytes": 2596,
+      "sha256": "ab23800573a23f398694608632b18bdc4da154cf169540f0d1dc73a2788ea2ec"
+    },
+    "numeric_summary": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-final/numeric-summary.json",
+      "bytes": 3492,
+      "sha256": "ab14bacfd8bae9fa90c5d74e75c4b2b5f857c53316e9ee6e34030f4900989f3c"
+    },
+    "numeric_summary_passed": true,
+    "numeric_summary_original_full_delivery_flag_preserved": false,
+    "sample_times": [
+      0.0,
+      0.317,
+      0.5208333333333334,
+      0.913,
+      1.3583673469387756,
+      1.8
+    ],
+    "consumers": {
+      "parent": {
+        "report": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-final/independent-parent.json",
+          "sha256": "111fc41d347aaac0088145eba6e1cff1419314dc3d779e3190fb6059a83b7fc6",
+          "bytes": 115436
+        },
+        "reported_passed": true,
+        "scope": "Original parent actor geometry and declared attachment ownership only",
+        "independently_reexecuted_by_visual_reviewer": false
+      },
+      "attachments": {
+        "report": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-final/independent-attachments.json",
+          "sha256": "df2f6c0313a53c349a43284e16dfe96a474a3d80e25986485afb13042360077d",
+          "bytes": 7277
+        },
+        "reported_passed": true,
+        "scope": null,
+        "independently_reexecuted_by_visual_reviewer": false
+      },
+      "support": {
+        "report": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-final/independent-support.json",
+          "sha256": "b5ed5dae4bf4880b372b35a76d2a6147eb31af6a7a027c9b2353f418f6a461cc",
+          "bytes": 3588
+        },
+        "reported_passed": true,
+        "scope": "Source PLY decoded with Trimesh; GLB accessors and static world placement independently decoded inside the actual animated delivery. Material channels checked by the companion material consumer.",
+        "independently_reexecuted_by_visual_reviewer": false
+      },
+      "materials": {
+        "report": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-final/independent-materials.json",
+          "sha256": "df399c6341c705e9652829bab7da8d0ed2d3d163088085010647bcd7d7201429",
+          "bytes": 34793
+        },
+        "reported_passed": true,
+        "scope": "Actual compiled native material channels versus independently decoded GLB images, factors and sampling",
+        "independently_reexecuted_by_visual_reviewer": false
+      }
+    },
+    "portable_samples": [
+      {
+        "report": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-final/portable-samples/sample-00/result.json",
+          "sha256": "c15cc15504ab013b04b83bac75c1ac55ef103ad5cdd67df0726fe164152f01c6",
+          "bytes": 965
+        },
+        "time_seconds": 0.0,
+        "reported_passed": true
+      },
+      {
+        "report": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-final/portable-samples/sample-01/result.json",
+          "sha256": "0680c687ce0f355fd8ea24ca02e451d030a929984188898e6a6bf13d221bb44a",
+          "bytes": 967
+        },
+        "time_seconds": 0.317,
+        "reported_passed": true
+      },
+      {
+        "report": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-final/portable-samples/sample-02/result.json",
+          "sha256": "64e3cdcebc0dc83b9da0b7f9ed7ab0d4eeacd89495feaed57f0e4e552196f57c",
+          "bytes": 981
+        },
+        "time_seconds": 0.5208333333333334,
+        "reported_passed": true
+      },
+      {
+        "report": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-final/portable-samples/sample-03/result.json",
+          "sha256": "e2be663a67c4bebf983767ed5039dd8ee46aa5b35d9829fb511a1ebbab7be970",
+          "bytes": 968
+        },
+        "time_seconds": 0.913,
+        "reported_passed": true
+      },
+      {
+        "report": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-final/portable-samples/sample-04/result.json",
+          "sha256": "ba29984bf551f6632209f5cf8ec3646657f92d8af746dc12bca19f1488306e65",
+          "bytes": 981
+        },
+        "time_seconds": 1.3583673469387756,
+        "reported_passed": true
+      },
+      {
+        "report": {
+          "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-final/portable-samples/sample-05/result.json",
+          "sha256": "61629bf0cc50ec336f04293b2c757dde48d9e58d48c0bbb5da06ac03f8563a2b",
+          "bytes": 966
+        },
+        "time_seconds": 1.8,
+        "reported_passed": true
+      }
+    ],
+    "driver_b": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-driver-final-b/driver-result.json",
+      "bytes": 4828,
+      "sha256": "fae0d7607cbba73dc7824a6d4013be95a075243cb3c78a2ccc9c97404496dd82"
+    },
+    "driver_b_original_passed": false,
+    "driver_c": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/portrait-delivery-driver-final-c/driver-result.json",
+      "bytes": 4329,
+      "sha256": "e675e9fdcb73a95f356757b3bbf17d6578f7a273ba132ca32ff528486eadfc88"
+    },
+    "driver_c_passed": true,
+    "successful_original_phase_count_across_b_and_c": 20,
+    "failed_driver_rewritten_as_success": false,
+    "source_preservation_reported_old_vertices": 16568,
+    "source_preservation_reported_old_triangles": 27316,
+    "source_preservation_reported_maximum_join_gap_m": 0.0,
+    "support_reported_vertical_translation_m": -0.24244141578674316,
+    "support_reported_sampled_nonpenetration": true
+  },
+  "original_five_exit_evidence_mapping": [
+    {
+      "exit_check": "retained_portrait_source_identity_and_dependencies_verified",
+      "visual_review_contribution": "Numerical provenance and dependency reports provide this proof; the visual review binds the observed outputs to their current execution receipts.",
+      "numeric_aggregate_owner": "/root; this observation report does not replace primitive numerical checks"
+    },
+    {
+      "exit_check": "current_portrait_front_profile_back_elevated_views_actually_reviewed",
+      "visual_review_contribution": "All eight current-basis before/after PNGs were directly inspected, and all four matched pairs remain recorded.",
+      "numeric_aggregate_owner": "/root; this observation report does not replace primitive numerical checks"
+    },
+    {
+      "exit_check": "one_owned_correction_preserves_manual_paint_and_unrelated_source",
+      "visual_review_contribution": "The visible face, red paint and hair correspond across the paired views; exact source preservation is supplied by the separate authored numerical report.",
+      "numeric_aggregate_owner": "/root; this observation report does not replace primitive numerical checks"
+    },
+    {
+      "exit_check": "portrait_native_glb_portable_surface_agreement",
+      "visual_review_contribution": "Completed original six-time independent consumer reports and fresh portable fingerprint results were read as companion evidence. Both actual critical native PNGs were directly inspected and complete PNG/EXR files independently compared byte-exact.",
+      "numeric_aggregate_owner": "/root; this observation report does not replace primitive numerical checks"
+    },
+    {
+      "exit_check": "same_sealed_observations_remeasured_after_causal_repair",
+      "visual_review_contribution": "The four before/after pairs are current-app matched at the original camera/time/dimensions; all four new baseline PNGs and EXRs reproduce their historically labeled e502 counterparts exactly.",
+      "numeric_aggregate_owner": "/root; this observation report does not replace primitive numerical checks"
+    }
+  ],
+  "acceptance_scope": "Passed actual-observation evidence for the original bounded retained-portrait surface task, using the separate completed primitive numerical reports as companions. Existing hair, collar, back-patch and regional-boundary residuals are not claimed repaired."
+}

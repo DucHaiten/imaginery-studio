@@ -1,0 +1,76 @@
+{
+  "schema": "imaginery.current-cloth-regression-summary.v1",
+  "task_id": "P2-CLOTH-SURFACE-01",
+  "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+  "results": [
+    {
+      "path": "evidence/cloth-surface-v051/tests/current-cloth-room-regression.json",
+      "sha256": "9cfe1f345856a924f18938e1c156fccbf73899c489997cea7c87cb8bf4cbd52e",
+      "counts": {
+        "tests": 36,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/tests/current-domain-production-regression.json",
+      "sha256": "c62c11105580b964628ec122729642dae9d9ba4175aba20d40d1897ff5887a1f",
+      "counts": {
+        "tests": 64,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": true
+    }
+  ],
+  "distinct_test_count": 100,
+  "test_and_imported_helper_inputs": [
+    {
+      "path": "tests/test_asset_topology_v051.py",
+      "sha256": "9c75164d0849d24dddb7fdbbc5f13b602029b04ba78890b6949c43d140e51ffd"
+    },
+    {
+      "path": "tests/test_cloth_surface_v051.py",
+      "sha256": "c247070e57e065eceddc125d3e8181b4b76a1abfe15eac0bd75a3df4977b9c73"
+    },
+    {
+      "path": "tests/test_procedural_authoring_v051.py",
+      "sha256": "51bc5895d5a00f37237af591838f1c36c68cbb08e32b3bc7e2781aa92126e89f"
+    },
+    {
+      "path": "tests/test_procedural_production_v051.py",
+      "sha256": "9640a842ad3a0ce2ff41eaace8f8c99b97093f1d34e860cf615539a061b95619"
+    },
+    {
+      "path": "tests/test_room_authoring_v051.py",
+      "sha256": "1bfca1209c2069b9f0d7eba4f61d10c5999b4196342bcaf03e4dfc6183a2807e"
+    },
+    {
+      "path": "tests/test_surface_domain_integration_v051.py",
+      "sha256": "4a3dfd716441cdb56877afe6db4208d0a72837cd5223e11e797a0f2451472819"
+    },
+    {
+      "path": "tests/test_surface_domain_v051.py",
+      "sha256": "03451d24faa3438b284f4900226fdbbee2fbcbc99f280c189cb93c15ecd27d6f"
+    },
+    {
+      "path": "tests/test_surface_paint_integration_v051.py",
+      "sha256": "00d62fb7b9f9ae35d9d1b6ed458a097e7e5f9db3a7eb69f08c7775f94d1e74ee"
+    }
+  ],
+  "passed": true,
+  "fixed_finding": {
+    "file": "app/imaginery/room_authoring.py",
+    "change": "Declare the actual room and cloth helper bodies through the existing IMPLEMENTATION_MODULES registry.",
+    "observed_before": "Changing the reported surface_domain.py hash left procedural_progress._implementation(room) unchanged.",
+    "observed_after": "Three ordinary service regressions reject changed domain, binding and stroke-validator helpers before source/geometry writes, then resume the same checkpoint after restoring the admitted implementation."
+  },
+  "remaining_review_obligations": [
+    "The final task decision must bind actual dedicated front/back/edge/grazing views under both lights and the portable room image. The harness numeric summary does not supply that visual decision.",
+    "The prior harness passes unsupported resource-only fields into diagnosis. Root is retaining the earlier attempt and sealing a fresh harness with supported diagnostic fields and explicit tile size; this does not change the application basis."
+  ],
+  "scope": "Focused current-basis code and source/consumer control regressions. No product visual approval or full P2 acceptance is inferred."
+}

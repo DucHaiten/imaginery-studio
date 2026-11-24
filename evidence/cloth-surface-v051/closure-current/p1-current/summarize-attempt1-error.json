@@ -1,0 +1,11 @@
+{
+  "stage": "publication_receipt_assembly",
+  "exit_code": 1,
+  "error_type": "AssertionError",
+  "error_at_line": 77,
+  "failed_source_sha256": "44b003c2ea2ec98cb52e0368b94aa08fe7d186ce1c611f8515437a085a503693",
+  "cause": "Original verification uses phase=final_check for final accepted receipts; the initial summarizer required phase=check for every accepted receipt. All original18 qualification phases and13 named checks had already passed.",
+  "correction": "Require final_check only for __final__ and check for ordinary gates, retaining the original status/round checks.",
+  "application_changed": false,
+  "qualification_outputs_changed": false
+}

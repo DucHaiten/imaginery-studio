@@ -213,6 +213,13 @@ def _read(actor, root, *, _capture_admission=False):
         if binding.get('normal_basis') != normals['identity']:
             raise ValueError('Facial target normal basis is absent, stale or altered')
         arrays['target_normals'] = normals
+    if actor.get('region_extension'):
+        # Region ownership remains authoritative when a normal-correction
+        # track is absent. Native composition and animated export share this
+        # read; pass the admitted arrays so region validation need not reread
+        # this facial composition recursively.
+        from .actor_region_extension import validate_extension
+        validate_extension(actor, root, arrays)
     if _capture_admission:
         return binding, arrays, _FaceReadAdmission(_FACE_ADMISSION_KEY, actor, binding, arrays, root)
     return binding, arrays

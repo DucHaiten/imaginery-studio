@@ -1,0 +1,629 @@
+{
+  "status": "completed",
+  "revision": 67,
+  "source_id": "project_3286cb8aca83",
+  "snapshot_sha256": "662f1a9a1cc36d5fd708bf9361da69080e5bb23a4a65ffe07be09fc133855054",
+  "camera": {
+    "position": [
+      0.00034750252962112427,
+      -0.9631548819283839,
+      -0.01637817919254303
+    ],
+    "target": [
+      0.00034750252962112427,
+      0.07828000374138355,
+      -0.01637817919254303
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 32.0,
+    "near_clip": 5.365576787693337e-05,
+    "far_clip": 3.724223279516436,
+    "aperture_radius": 0.0,
+    "focus_distance": 1.0414348856697675,
+    "exposure": 0.0,
+    "profile": "neutral",
+    "distortion": 0.0,
+    "chromatic_aberration": 0.0,
+    "grain": 0.0,
+    "shutter": 0.0,
+    "vignette": 0.0
+  },
+  "display_profile": {
+    "distortion": 0.0,
+    "chromatic_aberration": 0.0,
+    "grain": 0.0,
+    "vignette": 0.0,
+    "contrast": 1.0,
+    "name": "neutral",
+    "exposure_ev": 0.0,
+    "view_transform": "fixed ACES fitted RGB curve then sRGB OETF",
+    "auto_exposure": false,
+    "lens_crop_scale": 1,
+    "lens_edge_policy": "inscribed lens crop; no stretched edge pixels"
+  },
+  "dimensions": [
+    640,
+    640
+  ],
+  "width": 640,
+  "height": 640,
+  "settings": {
+    "width": 640,
+    "height": 640,
+    "spp": 24,
+    "seed": 183,
+    "max_depth": 5,
+    "integrator": "path",
+    "denoise": false,
+    "batch_spp": 1,
+    "tile_size": 512,
+    "aov": false,
+    "transparent_background": false,
+    "release_native_before_postprocess": "auto",
+    "backend": "mitsuba",
+    "device": "cpu"
+  },
+  "paths": {
+    "snapshot": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/native/snapshot.json",
+    "metadata": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/native/frame.json",
+    "preview": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/native/preview.png",
+    "progress": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/native/progress.json",
+    "linear_exr": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/native/linear.exr",
+    "png": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/native/frame.png"
+  },
+  "renderer": {
+    "name": "Mitsuba",
+    "version": "3.9.1",
+    "drjit_version": "1.5.0",
+    "implementation_sha256": "7bc1053ca2d27de978eaa6cabb32e066665acd001304bd8f52fa738a603d5480",
+    "native_core_identity": null,
+    "exr_threadpool_backend": {
+      "installed": false,
+      "observed_native_threads": 2,
+      "dispatch": "upstream_with_available_workers"
+    },
+    "variant": "llvm_ad_rgb",
+    "device": "CPU · Mitsuba LLVM/Embree",
+    "backend": "mitsuba",
+    "device_type": "cpu",
+    "device_selection": {
+      "id": "mitsuba:cpu",
+      "backend": "mitsuba",
+      "device": "cpu",
+      "device_type": "cpu",
+      "device_index": null,
+      "variant": "llvm_ad_rgb",
+      "label": "CPU · Mitsuba LLVM/Embree",
+      "name": "x86_64",
+      "vendor": "CPU",
+      "available": true,
+      "hardware_render_verified": true,
+      "requested_backend": "mitsuba",
+      "requested_device": "cpu",
+      "automatic_cpu_selection": false,
+      "required_features": [],
+      "feature_rejections": []
+    },
+    "native_curve_backend": null,
+    "native_null_surface_backend": null,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "thread_count": 2,
+    "thread_configuration": {
+      "requested": 2,
+      "request_source": "settings",
+      "environment_limit": 2,
+      "configured": 2,
+      "scope": "Dr.Jit CPU worker pool",
+      "observed": 2,
+      "native_api": "drjit.thread_count",
+      "request_honored": true
+    }
+  },
+  "scene_audit": {
+    "materials": {
+      "collar-blue": {
+        "source_type": "principled",
+        "source_id": "collar-blue",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      },
+      "oral-teeth": {
+        "source_type": "principled",
+        "source_id": "oral-teeth",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [
+            "base_color"
+          ],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      },
+      "oral-tongue": {
+        "source_type": "principled",
+        "source_id": "oral-tongue",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [
+            "base_color"
+          ],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      },
+      "face-actor-ocular-lid-skin": {
+        "source_type": "principled",
+        "source_id": "face-actor-ocular-lid-skin",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [
+            "base_color",
+            "roughness"
+          ],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "two_sided_mapping": "native twosided reflection adapter",
+        "bsdf_plugin": "twosided"
+      },
+      "ocular-sclera": {
+        "source_type": "principled",
+        "source_id": "ocular-sclera",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [
+            "base_color"
+          ],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      },
+      "ocular-iris": {
+        "source_type": "principled",
+        "source_id": "ocular-iris",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [
+            "base_color"
+          ],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      },
+      "ocular-pupil": {
+        "source_type": "principled",
+        "source_id": "ocular-pupil",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      },
+      "face-actor-scalp-hair-material": {
+        "source_type": "principled",
+        "source_id": "face-actor-scalp-hair-material",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [
+            "base_color",
+            "opacity"
+          ],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "two_sided_mapping": "native twosided reflection adapter",
+        "bsdf_plugin": "mask"
+      },
+      "face-actor-eyebrows-material": {
+        "source_type": "principled",
+        "source_id": "face-actor-eyebrows-material",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [
+            "base_color",
+            "opacity"
+          ],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "two_sided_mapping": "native twosided reflection adapter",
+        "bsdf_plugin": "mask"
+      },
+      "upper-torso-skin": {
+        "source_type": "principled",
+        "source_id": "upper-torso-skin",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [
+            "base_color",
+            "roughness"
+          ],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      },
+      "skin-grid-paint-9ec9ab25995e29de8404": {
+        "source_type": "principled",
+        "source_id": "skin-grid-paint-9ec9ab25995e29de8404",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [
+            "base_color",
+            "roughness"
+          ],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      }
+    },
+    "shapes": {
+      "[\"anatomical-specimen\",\"anatomy\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "anatomy",
+        "material_id": "skin-grid-paint-9ec9ab25995e29de8404",
+        "source_path": "geometry/material_coordinates/839462590aeec2c22da2e623112a02d399cb23543ac5ac2d35b00819dc5c1a20.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"collar\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "collar",
+        "material_id": "collar-blue",
+        "source_path": "geometry/actor-e23ab0007629a8d414072792/part-29a4e700cee234e0b263.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"eye-0\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "eye-0",
+        "material_id": "ocular-sclera",
+        "source_path": "geometry/material_coordinates/48e2dda91992db099eb9bf23d518b308b380d2c1c2d5fcf055bb3144295e0e2b.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"eye-1\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "eye-1",
+        "material_id": "ocular-sclera",
+        "source_path": "geometry/material_coordinates/1b6c902817bf79d5f7a97851cf3da45d5d5d13a98c4b0bec72e1f3f7d03641b1.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"oral-upper-teeth\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "oral-upper-teeth",
+        "material_id": "oral-teeth",
+        "source_path": "geometry/actor-e23ab0007629a8d414072792/part-eae64b38963a29600166.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"oral-lower-teeth\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "oral-lower-teeth",
+        "material_id": "oral-teeth",
+        "source_path": "geometry/actor-e23ab0007629a8d414072792/part-6d9a840c11d8c5d351c7.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"oral-lining\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "oral-lining",
+        "material_id": "oral-teeth",
+        "source_path": "geometry/actor-e23ab0007629a8d414072792/part-acbfd7da7079610076ac.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"oral-tongue\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "oral-tongue",
+        "material_id": "oral-tongue",
+        "source_path": "geometry/actor-e23ab0007629a8d414072792/part-71fb3bed5f21a0f48fb8.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"ocular-left-upper-lid\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "ocular-left-upper-lid",
+        "material_id": "face-actor-ocular-lid-skin",
+        "source_path": "geometry/material_coordinates/957e74c2294f4fa8569a2925208f7bb1035f74fb2dd066653828699600e0c3a8.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"ocular-left-lower-lid\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "ocular-left-lower-lid",
+        "material_id": "face-actor-ocular-lid-skin",
+        "source_path": "geometry/material_coordinates/0669cd4fc73815d4fc9eba5f1de09e92d151a1047447ad0441ee1eae87505fbf.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"ocular-left-iris\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "ocular-left-iris",
+        "material_id": "ocular-iris",
+        "source_path": "geometry/material_coordinates/98c9fada0a8838dc35d27d965516e96833f56b6b4cdf4a656dcf70d4bd5ac67f.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"ocular-left-pupil\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "ocular-left-pupil",
+        "material_id": "ocular-pupil",
+        "source_path": "geometry/actor-e23ab0007629a8d414072792/part-95f9bc5a7e04e8dad8ff.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"ocular-right-upper-lid\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "ocular-right-upper-lid",
+        "material_id": "face-actor-ocular-lid-skin",
+        "source_path": "geometry/material_coordinates/7c9d5baef5d6db813f0c3471e8cd0efc5bd7d09949dd4bb09f57d9005c3971e6.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"ocular-right-lower-lid\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "ocular-right-lower-lid",
+        "material_id": "face-actor-ocular-lid-skin",
+        "source_path": "geometry/material_coordinates/4841fb2f66209f43159573ced7eb9a2d2db2787626754a566f04d5252b5e33e4.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"ocular-right-iris\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "ocular-right-iris",
+        "material_id": "ocular-iris",
+        "source_path": "geometry/material_coordinates/44a47402ea1de3bbc640640a4c6a62136195e245fcc7ad521c47e9d2c6676c3a.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"ocular-right-pupil\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "ocular-right-pupil",
+        "material_id": "ocular-pupil",
+        "source_path": "geometry/actor-e23ab0007629a8d414072792/part-8bf45b309a74bdf79d1f.ply",
+        "native_type": "ply"
+      },
+      "[\"anatomical-specimen\",\"upper-torso\"]": {
+        "entity_id": "anatomical-specimen",
+        "part_id": "upper-torso",
+        "material_id": "upper-torso-skin",
+        "source_path": "geometry/actor-e23ab0007629a8d414072792/part-3644a326d7d224427508.ply",
+        "native_type": "ply"
+      },
+      "[\"support\",null]": {
+        "entity_id": "support",
+        "part_id": null,
+        "material_id": "collar-blue",
+        "source_path": "/workspace/library-files/imaginery-task-5e2d/portrait-critical-pair/original/front-critical/project/input/files/0e090012a9ec698ac9e9/floor.ply",
+        "native_type": "ply"
+      },
+      "[\"face-actor-scalp-hair\",\"face-actor-scalp-hair/cards\"]": {
+        "entity_id": "face-actor-scalp-hair",
+        "part_id": "face-actor-scalp-hair/cards",
+        "material_id": "face-actor-scalp-hair-material",
+        "source_path": "geometry/actor-a069328ce9f243e829d5a52a/part-dab7d57b60f954199f96.ply",
+        "native_type": "ply"
+      },
+      "[\"face-actor-eyebrows\",\"face-actor-eyebrows/cards\"]": {
+        "entity_id": "face-actor-eyebrows",
+        "part_id": "face-actor-eyebrows/cards",
+        "material_id": "face-actor-eyebrows-material",
+        "source_path": "geometry/actor-00ab5e952fcb301e10e8a2f0/part-755fce5a88e8cc1fec1f.ply",
+        "native_type": "ply"
+      }
+    },
+    "lights": {
+      "key": {
+        "type": "point",
+        "emission_direction": "local +Z",
+        "intensity": 0.65,
+        "quantity": "RGB radiant intensity"
+      },
+      "rim": {
+        "type": "point",
+        "emission_direction": "local +Z",
+        "intensity": 0.38,
+        "quantity": "RGB radiant intensity"
+      }
+    },
+    "coordinate_system": "metres, right handed, Z up",
+    "rotation_order": "local X then Y then Z, degrees",
+    "camera_fov_axis": "vertical",
+    "integrator_selection": {
+      "requested": "path",
+      "native": "path",
+      "has_participating_media": false,
+      "has_null_surfaces": true,
+      "null_surface_material_ids": [
+        "face-actor-eyebrows-material",
+        "face-actor-scalp-hair-material"
+      ],
+      "reason": "explicit surface path request with null-transmitting surfaces",
+      "native_plugin": "path"
+    },
+    "unused_source_materials_not_loaded": [
+      "default",
+      "eye-neutral",
+      "skin-grid"
+    ],
+    "directional_emitters": [],
+    "shape_index_mapping": [
+      {
+        "index": 1,
+        "native_id": "[\"anatomical-specimen\",\"anatomy\"]"
+      },
+      {
+        "index": 2,
+        "native_id": "[\"anatomical-specimen\",\"collar\"]"
+      },
+      {
+        "index": 3,
+        "native_id": "[\"anatomical-specimen\",\"eye-0\"]"
+      },
+      {
+        "index": 4,
+        "native_id": "[\"anatomical-specimen\",\"eye-1\"]"
+      },
+      {
+        "index": 5,
+        "native_id": "[\"anatomical-specimen\",\"oral-upper-teeth\"]"
+      },
+      {
+        "index": 6,
+        "native_id": "[\"anatomical-specimen\",\"oral-lower-teeth\"]"
+      },
+      {
+        "index": 7,
+        "native_id": "[\"anatomical-specimen\",\"oral-lining\"]"
+      },
+      {
+        "index": 8,
+        "native_id": "[\"anatomical-specimen\",\"oral-tongue\"]"
+      },
+      {
+        "index": 9,
+        "native_id": "[\"anatomical-specimen\",\"ocular-left-upper-lid\"]"
+      },
+      {
+        "index": 10,
+        "native_id": "[\"anatomical-specimen\",\"ocular-left-lower-lid\"]"
+      },
+      {
+        "index": 11,
+        "native_id": "[\"anatomical-specimen\",\"ocular-left-iris\"]"
+      },
+      {
+        "index": 12,
+        "native_id": "[\"anatomical-specimen\",\"ocular-left-pupil\"]"
+      },
+      {
+        "index": 13,
+        "native_id": "[\"anatomical-specimen\",\"ocular-right-upper-lid\"]"
+      },
+      {
+        "index": 14,
+        "native_id": "[\"anatomical-specimen\",\"ocular-right-lower-lid\"]"
+      },
+      {
+        "index": 15,
+        "native_id": "[\"anatomical-specimen\",\"ocular-right-iris\"]"
+      },
+      {
+        "index": 16,
+        "native_id": "[\"anatomical-specimen\",\"ocular-right-pupil\"]"
+      },
+      {
+        "index": 17,
+        "native_id": "[\"anatomical-specimen\",\"upper-torso\"]"
+      },
+      {
+        "index": 18,
+        "native_id": "[\"support\",null]"
+      },
+      {
+        "index": 19,
+        "native_id": "[\"face-actor-scalp-hair\",\"face-actor-scalp-hair/cards\"]"
+      },
+      {
+        "index": 20,
+        "native_id": "[\"face-actor-eyebrows\",\"face-actor-eyebrows/cards\"]"
+      }
+    ],
+    "shape_index_warning": "AOV indices may mix under partial pixel coverage; exact selection uses a native camera ray and source IDs.",
+    "unique_native_bitmap_objects": 11,
+    "scene_cache": {
+      "hit": false,
+      "content_sha256": "647de999ba25a53d1520509bf4091a4589ea8664a0af2d7f6cf5fe783bd62eba",
+      "camera_pose_updated": true,
+      "key_excludes": "camera pose, display controls, source revision, sampling count and random seed",
+      "asset_validation": "resolved path, byte size and modification timestamp"
+    }
+  },
+  "color": {
+    "raw_exr": "linear RGB scene radiance, no exposure or lens effects",
+    "png": "fixed camera exposure + ACES fitted + sRGB + selected display profile"
+  },
+  "motion_blur": {
+    "applied": false,
+    "shutter_seconds_requested": 0.0,
+    "method": "instantaneous source snapshot; timeline motion blur requires external temporal supersampling"
+  },
+  "memory": {
+    "released_before_postprocess": false,
+    "release_native_before_postprocess_policy": "auto",
+    "automatic_release_pixel_threshold": 8000000,
+    "peak_rss_bytes": 682438656,
+    "scope": "this native worker process"
+  },
+  "sampling": {
+    "requested_spp": 24,
+    "max_wavefront_samples_per_batch": 1048576,
+    "tile_size": 512,
+    "complete_pixel_samples": 9830400,
+    "cpu_packet": {
+      "width": 16,
+      "measured": true,
+      "fallback": false,
+      "query": "imaginery_llvm_packet_width",
+      "build_sha256": "decc0691561d84fb888df5a6e42414d8760995215fb192adfe0306387922d7c4",
+      "binary_sha256": "80d691388d0c93457e06e3b734845a4cf363d62b178261dfd065d17d6e09b4a1",
+      "core_sha256": "2f5f713cfdb816c3a70baa449afc1474cb578d4fa2f8871912e27a91c6efc8eb",
+      "thread_count_unchanged": true,
+      "scope": "active verified LLVM CPU packet width"
+    },
+    "batch_policy": "power_of_two_within_cpu_packet",
+    "batch_seed_sequence": "seed + global_batch_index * 104729, modulo 4294967296",
+    "batch_spp_histogram": {
+      "1": 96
+    },
+    "tile_mapping": "opaque tile coordinates delegated to the unchanged native full-frame camera; no upscaling",
+    "native_batches": 96
+  },
+  "timing": {
+    "build_seconds": 3.4563806609985477,
+    "render_seconds_synchronized": 3.8303902660190943,
+    "total_seconds": 7.795472840996808
+  },
+  "finite": true,
+  "mean_linear_rgb": [
+    0.23304688930511475,
+    0.22623318433761597,
+    0.24580392241477966
+  ]
+}

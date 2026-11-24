@@ -1,0 +1,143 @@
+{
+  "archive_outside_repository": "/workspace/scratch/e8855f2a97a5/cloth-closure-package/cloth-surface-closure-evidence.zip",
+  "archive_sha256": "e8700272941a73a904ebded8d943b33fcf0d892155c7e4eb1b87062c4340bc3f",
+  "content_manifest_sha256": "df4080a5e95241a5ed89dcc03fcc7050b5f8b6e9fb4f79d03a260308fa6ce5b8",
+  "directory_count": 3406,
+  "every_original_and_restored_file_matches_archive": true,
+  "file_count": 16449,
+  "fresh_process_restore": {
+    "destination": "/workspace/scratch/e8855f2a97a5/cloth-closure-package/fresh-roundtrip-recovered",
+    "restored_files": 16449
+  },
+  "fresh_process_verify": {
+    "unique_payloads": 3476,
+    "verified_files": 16449
+  },
+  "helper_sha256": "35506d4e6638ab8a74eecce9527d2dc482aab34924c7e544ddbf34cc270c4d7c",
+  "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+  "part_count": 114,
+  "passed": true,
+  "processes": [
+    {
+      "command": [
+        "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+        "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/package-evidence-closure.py",
+        "pack",
+        "/workspace/scratch/e8855f2a97a5/cloth-closure-package/selected-evidence",
+        "/workspace/scratch/e8855f2a97a5/cloth-closure-package/cloth-surface-closure-evidence.zip",
+        "--prefix",
+        "evidence/cloth-surface-v051/closure-snapshot"
+      ],
+      "elapsed_seconds": 36.28465328999846,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"archive_bytes\": 475617082, \"archive_sha256\": \"e8700272941a73a904ebded8d943b33fcf0d892155c7e4eb1b87062c4340bc3f\", \"directory_count\": 3406, \"excluded_paths\": [], \"file_count\": 16449, \"manifest_sha256\": \"df4080a5e95241a5ed89dcc03fcc7050b5f8b6e9fb4f79d03a260308fa6ce5b8\", \"schema\": \"imaginery.content-addressed-evidence.v1\", \"source_bytes\": 1260695898, \"unique_payload_bytes\": 720708975, \"unique_payloads\": 3476}\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+        "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/package-evidence-closure.py",
+        "verify",
+        "/workspace/scratch/e8855f2a97a5/cloth-closure-package/rejoined-cloth-surface-closure-evidence.zip"
+      ],
+      "elapsed_seconds": 3.3983046829998784,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"verified_files\": 16449, \"unique_payloads\": 3476}\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+        "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/package-evidence-closure.py",
+        "restore",
+        "/workspace/scratch/e8855f2a97a5/cloth-closure-package/rejoined-cloth-surface-closure-evidence.zip",
+        "/workspace/scratch/e8855f2a97a5/cloth-closure-package/fresh-roundtrip"
+      ],
+      "elapsed_seconds": 14.750643920000584,
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/package-evidence-closure.py\", line 149, in <module>\n    result = pack(args.source, args.destination, args.prefix, args.exclude) if args.action == \"pack\" else restore(args.source, args.destination)\n                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/package-evidence-closure.py\", line 132, in restore\n    shutil.copyfileobj(stream, sink, 1024 * 1024)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py\", line 204, in copyfileobj\n    fdst_write(buf)\nOSError: [Errno 28] No space left on device\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+        "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/package-evidence-closure.py",
+        "verify",
+        "/workspace/scratch/e8855f2a97a5/cloth-closure-package/rejoined-cloth-surface-closure-evidence.zip"
+      ],
+      "elapsed_seconds": 3.339602867001304,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"verified_files\": 16449, \"unique_payloads\": 3476}\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+        "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/package-evidence-closure.py",
+        "restore",
+        "/workspace/scratch/e8855f2a97a5/cloth-closure-package/rejoined-cloth-surface-closure-evidence.zip",
+        "/workspace/scratch/e8855f2a97a5/cloth-closure-package/fresh-roundtrip-recovered"
+      ],
+      "elapsed_seconds": 14.94299077100004,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"destination\": \"/workspace/scratch/e8855f2a97a5/cloth-closure-package/fresh-roundtrip-recovered\", \"restored_files\": 16449}\n"
+    }
+  ],
+  "rejoined_sha256": "e8700272941a73a904ebded8d943b33fcf0d892155c7e4eb1b87062c4340bc3f",
+  "roundtrip": {
+    "complete_path_sets_exact": true,
+    "directories_verified": 3406,
+    "every_file_sha256_size_and_mode_exact": true,
+    "files_verified": 16449,
+    "generated_manifest_files_verified": 1,
+    "original_source_files_verified": 16448
+  },
+  "schema": "imaginery.closure-evidence-verification.v1",
+  "source_inventory_sha256": "90174899c06d074f40f6ba493dc62848eeed5848a50ea71934975a1eff44c9cc",
+  "source_unchanged_after_pack_and_roundtrip": true,
+  "split_part_bytes": 4194304,
+  "storage_recovery": {
+    "elapsed_seconds": 46.93450780800049,
+    "new_fresh_restore_destination": "/workspace/scratch/e8855f2a97a5/cloth-closure-package/fresh-roundtrip-recovered",
+    "original_archive_and_content_manifest_unchanged": true,
+    "original_failed_process": {
+      "path": "/workspace/scratch/e8855f2a97a5/cloth-closure-package/restore-rejoined-process.json",
+      "receipt": {
+        "command": [
+          "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+          "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/package-evidence-closure.py",
+          "restore",
+          "/workspace/scratch/e8855f2a97a5/cloth-closure-package/rejoined-cloth-surface-closure-evidence.zip",
+          "/workspace/scratch/e8855f2a97a5/cloth-closure-package/fresh-roundtrip"
+        ],
+        "elapsed_seconds": 14.750643920000584,
+        "exit_code": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/package-evidence-closure.py\", line 149, in <module>\n    result = pack(args.source, args.destination, args.prefix, args.exclude) if args.action == \"pack\" else restore(args.source, args.destination)\n                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/package-evidence-closure.py\", line 132, in restore\n    shutil.copyfileobj(stream, sink, 1024 * 1024)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py\", line 204, in copyfileobj\n    fdst_write(buf)\nOSError: [Errno 28] No space left on device\n",
+        "stdout": ""
+      },
+      "sha256": "216cc47648f3b1c2a1ac05716ff542c44f5aa8212e814563691ebf220542dc77"
+    },
+    "original_packaging_helper_unchanged": true,
+    "original_source_inventory_unchanged": true,
+    "passed": true,
+    "preserved_temporary_outputs": [
+      {
+        "action": "cross_device_move_of_our_temporary_output_only",
+        "original_path": "/workspace/scratch/e8855f2a97a5/cloth-closure-package/selected-evidence",
+        "preserved_at": "/tmp/imaginery-cloth-closure-recovery-e8855f2a97a5/selected-evidence"
+      },
+      {
+        "action": "cross_device_move_of_our_temporary_output_only",
+        "original_path": "/workspace/scratch/e8855f2a97a5/cloth-closure-package/fresh-roundtrip",
+        "preserved_at": "/tmp/imaginery-cloth-closure-recovery-e8855f2a97a5/failed-partial-roundtrip"
+      }
+    ],
+    "reason": "Original fresh restore exhausted the workspace filesystem after packing and independent verification passed.",
+    "schema": "imaginery.closure-packaging-recovery.v1",
+    "script_path": "/tmp/imaginery-cloth-closure-recovery-e8855f2a97a5/recover-closure-archive.py",
+    "script_sha256": "a1e5d121b2ae85b2879f95b7a7b7fd31ffb4599f5392df677aff156c32353695",
+    "script_source": "#!/usr/bin/env python3\n\"\"\"Finish the sealed closure archive after a capacity-only restore failure.\"\"\"\nfrom __future__ import annotations\n\nimport hashlib\nimport importlib.util\nimport json\nfrom pathlib import Path\nimport shutil\nimport sys\nimport time\nimport zipfile\n\n\nREPOSITORY = Path('/workspace/scratch/e8855f2a97a5/imaginery-studio')\nSOURCE = REPOSITORY / 'evidence/cloth-surface-v051'\nOUTPUT = Path('/workspace/scratch/e8855f2a97a5/cloth-closure-package')\nRECOVERY = Path('/tmp/imaginery-cloth-closure-recovery-e8855f2a97a5')\nEXPECTED = 'e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55'\n\n\ndef main():\n    started = time.monotonic()\n    sys.dont_write_bytecode = True\n    spec = importlib.util.spec_from_file_location('sealed_closure_archiver', SOURCE / 'prepare-closure-archive.py')\n    p = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(p)\n    entries = p.selection([])\n    before = p.inventory(entries, hash_files=True)\n    stage = OUTPUT / 'selected-evidence'\n    selection_record = json.loads((stage / 'archive-selection-closure.json').read_text())\n    if hashlib.sha256(p.encoded(before)).hexdigest() != selection_record['source_inventory_sha256']:\n        raise ValueError('Original evidence changed since the sealed package inventory')\n    if selection_record['selections'] != entries:\n        raise ValueError('Selected evidence paths changed since packing')\n    p.check_completion(EXPECTED)\n    if any((SOURCE / name).exists() for name in p.OUTPUT_FILES | {'archive-closure'}):\n        raise FileExistsError('Publication outputs already exist')\n    failed_path = OUTPUT / 'restore-rejoined-process.json'\n    failed_bytes = failed_path.read_bytes()\n    failed = json.loads(failed_bytes)\n    if failed['exit_code'] != 1 or 'OSError: [Errno 28] No space left on device' not in failed['stderr']:\n        raise ValueError('This recovery is only for the retained capacity failure')\n    packed = json.loads((OUTPUT / 'pack-process.json').read_text())\n    verified_before = json.loads((OUTPUT / 'verify-rejoined-process.json').read_text())\n    if packed['exit_code'] != 0 or verified_before['exit_code'] != 0:\n        raise ValueError('Original pack and verification must already have passed')\n    summary = json.loads(packed['stdout'])\n    archive = OUTPUT / 'cloth-surface-closure-evidence.zip'\n    reconstructed = OUTPUT / 'rejoined-cloth-surface-closure-evidence.zip'\n    for path in (archive, reconstructed):\n        if path.stat().st_size != summary['archive_bytes'] or p.sha256(path) != summary['archive_sha256']:\n            raise ValueError('A retained archive no longer matches its original successful pack')\n    with zipfile.ZipFile(archive) as packaged:\n        content_bytes = packaged.read('manifest.json')\n        content = json.loads(content_bytes)\n    if hashlib.sha256(content_bytes).hexdigest() != summary['manifest_sha256'] or content['excluded_paths']:\n        raise ValueError('Retained content manifest no longer matches the original pack')\n    moves = []\n    for original, destination in (\n        (stage, RECOVERY / 'selected-evidence'),\n        (OUTPUT / 'fresh-roundtrip', RECOVERY / 'failed-partial-roundtrip'),\n    ):\n        if not original.is_dir() or original.is_symlink() or destination.exists():\n            raise ValueError('Unexpected temporary recovery path state: ' + str(original))\n        shutil.move(str(original), str(destination))\n        moves.append({'original_path': str(original), 'preserved_at': str(destination),\n                      'action': 'cross_device_move_of_our_temporary_output_only'})\n        print(json.dumps({'temporary_output_preserved_at': str(destination)}), flush=True)\n    stage = RECOVERY / 'selected-evidence'\n    parts = []\n    combined, combined_bytes = hashlib.sha256(), 0\n    paths = sorted((OUTPUT / 'parts').glob('part-*.bin'))\n    for index, path in enumerate(paths, 1):\n        if path.name != 'part-' + str(index).zfill(3) + '.bin':\n            raise ValueError('Split part sequence is incomplete')\n        size = path.stat().st_size\n        if size > p.PART_SIZE or (index < len(paths) and size != p.PART_SIZE):\n            raise ValueError('Split part has unexpected byte length')\n        parts.append({'path': 'archive-closure/' + path.name, 'size': size, 'sha256': p.sha256(path)})\n        with path.open('rb') as stream:\n            for block in iter(lambda: stream.read(1024 * 1024), b''):\n                combined.update(block)\n                combined_bytes += len(block)\n    if not parts or combined.hexdigest() != summary['archive_sha256'] or combined_bytes != archive.stat().st_size:\n        raise ValueError('Existing split parts differ from the packed and verified archive')\n    verified, verify_process = p.run_helper(OUTPUT, 'verify-rejoined-recovery', 'verify', reconstructed)\n    restored = OUTPUT / 'fresh-roundtrip-recovered'\n    if restored.exists():\n        raise FileExistsError(restored)\n    restored_result, restore_process = p.run_helper(OUTPUT, 'restore-rejoined-recovery', 'restore', reconstructed, restored)\n    comparison = p.compare_restore(stage, restored, content, before)\n    if p.inventory(entries, hash_files=True) != before or p.selection([]) != entries:\n        raise ValueError('Original source evidence changed during recovery')\n    p.check_completion(EXPECTED)\n    if failed_path.read_bytes() != failed_bytes:\n        raise ValueError('Original failed restore receipt changed')\n    recovery = {'schema': 'imaginery.closure-packaging-recovery.v1',\n        'reason': 'Original fresh restore exhausted the workspace filesystem after packing and independent verification passed.',\n        'original_failed_process': {'path': str(failed_path), 'sha256': hashlib.sha256(failed_bytes).hexdigest(),\n                                    'receipt': failed},\n        'preserved_temporary_outputs': moves,\n        'new_fresh_restore_destination': str(restored),\n        'script_path': str(Path(__file__).resolve()), 'script_sha256': p.sha256(__file__),\n        'script_source': Path(__file__).read_text(),\n        'original_archive_and_content_manifest_unchanged': True,\n        'original_packaging_helper_unchanged': p.HELPER.read_bytes() == (SOURCE / 'package-evidence.py').read_bytes(),\n        'original_source_inventory_unchanged': True,\n        'elapsed_seconds': time.monotonic() - started, 'passed': True}\n    if not recovery['original_packaging_helper_unchanged']:\n        raise ValueError('Pinned content-addressed packaging helper changed')\n    verification = {'schema': 'imaginery.closure-evidence-verification.v1',\n        'implementation_hash': EXPECTED, 'helper_sha256': p.sha256(p.HELPER),\n        'archive_sha256': summary['archive_sha256'], 'content_manifest_sha256': summary['manifest_sha256'],\n        'file_count': summary['file_count'], 'directory_count': summary['directory_count'],\n        'unique_payloads': summary['unique_payloads'],\n        'every_original_and_restored_file_matches_archive': True,\n        'archive_outside_repository': str(archive), 'split_part_bytes': p.PART_SIZE,\n        'rejoined_sha256': p.sha256(reconstructed), 'fresh_process_verify': verified,\n        'fresh_process_restore': restored_result, 'roundtrip': comparison,\n        'source_inventory_sha256': selection_record['source_inventory_sha256'],\n        'source_unchanged_after_pack_and_roundtrip': True, 'part_count': len(parts),\n        'processes': [packed, verified_before, failed, verify_process, restore_process],\n        'storage_recovery': recovery, 'passed': True}\n    verification_bytes = p.encoded(verification)\n    manifest = {'schema': 'imaginery.evidence-archive-parts.v1',\n        'archive': {'name': archive.name, 'size': archive.stat().st_size, 'sha256': summary['archive_sha256']},\n        'part_count': len(parts), 'parts': parts, 'part_size_bytes': p.PART_SIZE,\n        'content_manifest_sha256': summary['manifest_sha256'],\n        'content_file_count': summary['file_count'], 'content_unique_payloads': summary['unique_payloads'],\n        'source_bytes': summary['source_bytes'], 'unique_payload_bytes': summary['unique_payload_bytes'],\n        'excluded_paths': [], 'archive_virtual_prefix': p.PREFIX, 'selection': selection_record,\n        'verification': {'path': 'archive-roundtrip-closure.json',\n                         'sha256': hashlib.sha256(verification_bytes).hexdigest(), 'passed': True},\n        'restore_helper': {'path': p.HELPER.name, 'sha256': p.sha256(p.HELPER)},\n        'scope': 'Full selected current raw/source/history evidence with inherited snapshots in their own namespace. Later publication wrappers and storage recovery receipts are retained separately.'}\n    destination_parts = SOURCE / 'archive-closure'\n    destination_parts.mkdir()\n    for row in parts:\n        name = Path(row['path']).name\n        with (OUTPUT / 'parts' / name).open('rb') as stream, (destination_parts / name).open('xb') as sink:\n            shutil.copyfileobj(stream, sink, 1024 * 1024)\n        if p.sha256(destination_parts / name) != row['sha256']:\n            raise ValueError('Copied publication part differs from its verified split part')\n    p.write_new(SOURCE / 'archive-roundtrip-closure.json', verification_bytes)\n    p.write_new(SOURCE / 'evidence-archive-manifest-closure.json', p.encoded(manifest))\n    direct = SOURCE / 'closure-current/tests'\n    direct.mkdir(parents=True, exist_ok=True)\n    p.write_new(direct / 'closure-packaging-failed-restore.json', failed_bytes)\n    p.write_new(direct / 'closure-packaging-recovery.py', Path(__file__).read_bytes())\n    p.write_new(direct / 'closure-packaging-recovery.json', p.encoded(recovery))\n    print(json.dumps({'status': 'recovered_packaged_and_freshly_restored',\n        'archive_sha256': summary['archive_sha256'], 'archive_bytes': archive.stat().st_size,\n        'part_count': len(parts), 'file_count': summary['file_count'],\n        'unique_payloads': summary['unique_payloads'], 'roundtrip': comparison,\n        'manifest_sha256': p.sha256(SOURCE / 'evidence-archive-manifest-closure.json'),\n        'roundtrip_sha256': p.sha256(SOURCE / 'archive-roundtrip-closure.json'),\n        'original_source_unchanged': True, 'recovery_failure_retained': True}, indent=2), flush=True)\n\n\nif __name__ == '__main__':\n    main()\n"
+  },
+  "unique_payloads": 3476
+}

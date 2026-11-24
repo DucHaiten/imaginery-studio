@@ -1,0 +1,171 @@
+{
+  "schema": "imaginery.cloth-surface-work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "task_id": "P2-CLOTH-SURFACE-01",
+  "basis_commit": "a3360a525353b00891a6d2c6f08073fb36c01880",
+  "state": "current_implementation_qualification_in_progress",
+  "scope": "One existing procedural room curtain, closed front/back/edge material charts, retained coarse geometry and paint through the existing detail producer, native/GLB/portable consumers and one finite causal repair.",
+  "original_requirements": [
+    "P2-EXIT",
+    "INK-SHARED-SOURCE"
+  ],
+  "selection_evidence": "evidence/ink-surface-v051/p2-next-frontier.json",
+  "constraints": [
+    "Continue the existing ProjectStore, StudioService and AuthoringSession with one authoritative source.",
+    "Preserve prior recipe v2 sources, evidence and application identities; new recipe chart behavior has a new version.",
+    "Preserve accepted coarse samples, paint stack and material-domain identity, support relationships, 3 mm default thickness and 10 mm sill clearance.",
+    "Do not invent visual reviews. Bind actual native image observations to their source and implementation.",
+    "Full P2 and final character/game/film acceptance remain open."
+  ],
+  "steps": [
+    {
+      "id": "CF01",
+      "objective": "Repair closed-cloth material coordinates and producer transport",
+      "inputs": [
+        "app/imaginery/room_authoring.py",
+        "app/imaginery/surface_domain.py",
+        "evidence/ink-surface-v051/p2-next-frontier.json"
+      ],
+      "action": "Declare valid cloth charts and explicit bounded coarse-to-fine correspondence while preserving legacy sources.",
+      "deliverable": "Existing ordinary room producer and surface-domain paths",
+      "depends_on": [],
+      "checks": [
+        "closed_cloth_metric_charts",
+        "cloth_paint_and_geometry_refinement_retention"
+      ],
+      "state": "implemented_qualification_in_progress"
+    },
+    {
+      "id": "CF02",
+      "objective": "Exercise valid and rejected source operations",
+      "inputs": [
+        "CF01"
+      ],
+      "action": "Run ordinary owned-operation and adversarial retention tests against actual source writes.",
+      "deliverable": "tests/test_cloth_surface_v051.py and retained results",
+      "depends_on": [
+        "CF01"
+      ],
+      "checks": [
+        "nondegenerate_separate_charts",
+        "exact_coarse_samples",
+        "paint_retained",
+        "invalid_mapping_rejected_without_source_mutation"
+      ],
+      "state": "in_progress"
+    },
+    {
+      "id": "CF03",
+      "objective": "Observe the painted cloth through real producer checkpoints",
+      "inputs": [
+        "CF01",
+        "CF02",
+        "ordinary room recipe"
+      ],
+      "action": "Create, bind, paint, nudge paired coarse samples, inspect actual native views and continue the owned producer.",
+      "deliverable": "tools/qualify_cloth_surface_v051.py and retained native run",
+      "depends_on": [
+        "CF01",
+        "CF02"
+      ],
+      "checks": [
+        "cloth_paint_and_geometry_refinement_retention",
+        "front_back_edge_grazing_views",
+        "two_light_directions"
+      ],
+      "state": "in_progress"
+    },
+    {
+      "id": "CF04",
+      "objective": "Prove consumer and portable agreement",
+      "inputs": [
+        "CF03"
+      ],
+      "action": "Independently decode GLB positions, faces, UV and embedded maps, then reopen the exported portable project in a fresh process and compare source/material/native outputs.",
+      "deliverable": "GLB, portable project and consumer receipts",
+      "depends_on": [
+        "CF03"
+      ],
+      "checks": [
+        "cloth_native_glb_portable_agreement"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "CF05",
+      "objective": "Probe and repair a controlled appearance fault",
+      "inputs": [
+        "CF03"
+      ],
+      "action": "Seal reference bounds, intervene on a cloth/material/light observation, compare finite candidates and apply the measured owned repair through existing diagnosis APIs.",
+      "deliverable": "Diagnosis source, raw native films, sealed observations and repair receipt",
+      "depends_on": [
+        "CF03"
+      ],
+      "checks": [
+        "cloth_multiview_causal_repair"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "CF06",
+      "objective": "Requalify affected retained prerequisite paths",
+      "inputs": [
+        "CF01",
+        "CF02"
+      ],
+      "action": "Run focused regressions and current implementation P1/Ink qualifications with actual host image review where required.",
+      "deliverable": "Current implementation prerequisite evidence and immutable historical references",
+      "depends_on": [
+        "CF01",
+        "CF02"
+      ],
+      "checks": [
+        "current_prerequisite_basis",
+        "original_P1_contract",
+        "shared_rigid_source_preserved"
+      ],
+      "state": "in_progress"
+    },
+    {
+      "id": "CF07",
+      "objective": "Publish a traceable bounded progress milestone",
+      "inputs": [
+        "CF03",
+        "CF04",
+        "CF05",
+        "CF06"
+      ],
+      "action": "Review actual outputs, update scope/evidence/frontier, verify exact overlay and remote HEAD, publish progress.20 and inspect hosted checks.",
+      "deliverable": "Repository progress.20 with retained evidence and current continuation",
+      "depends_on": [
+        "CF03",
+        "CF04",
+        "CF05",
+        "CF06"
+      ],
+      "checks": [
+        "four_task_exit_checks",
+        "scope_guard",
+        "hosted_CI"
+      ],
+      "state": "pending"
+    }
+  ],
+  "acceptance": {
+    "closed_cloth_metric_charts": false,
+    "cloth_paint_and_geometry_refinement_retention": false,
+    "cloth_native_glb_portable_agreement": false,
+    "cloth_multiview_causal_repair": false
+  },
+  "full_P2_complete": false,
+  "product_accepted": false,
+  "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+  "resume": {
+    "base_published_commit": "a3360a525353b00891a6d2c6f08073fb36c01880",
+    "inherited_implementation_hash": "26dc3aacdb88dd52c90af7a108dfdbc9477e21d25ff22f68f6f2b9df4e717f67",
+    "current_attempt": "evidence/cloth-surface-v051/attempt_c",
+    "reason": "Independent review found room recipe identity omitted material-domain and stroke-validator helper bodies. Declare actual implementation dependencies; run new complete cloth/P1/Ink proofs. Prior attempts remain on original basis.",
+    "snapshot_session_status": "requires_adoption after relocation; fresh ordinary sessions used for current proof"
+  }
+}

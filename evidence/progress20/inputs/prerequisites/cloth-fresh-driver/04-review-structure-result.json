@@ -1,0 +1,52 @@
+{
+  "phase": "review",
+  "label": "04-review-structure",
+  "command": [
+    "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+    "/home/agent/imaginery-5e2d/repo/tools/qualify_cloth_surface_v051.py",
+    "review",
+    "--output",
+    "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh",
+    "--review",
+    "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh-driver/structure-host-review.json"
+  ],
+  "cwd": "/home/agent/imaginery-5e2d/repo",
+  "implementation_before": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "harness": {
+    "path": "/home/agent/imaginery-5e2d/repo/tools/qualify_cloth_surface_v051.py",
+    "bytes": 50781,
+    "sha256": "a876e85c6267f268c971b020ab55a3a41c0a8e2a87ba6fd67961f36a610c936b"
+  },
+  "driver": {
+    "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh-driver/run_phase.py",
+    "bytes": 3133,
+    "sha256": "90c988c42d5d5414ffb70cd7073854ae5c85a7788952564485ca6961fd554464"
+  },
+  "environment": {
+    "PYTHONPATH": "/home/agent/imaginery-5e2d/repo/app:/home/agent/imaginery-5e2d/repo/tools",
+    "IMAGINERY_ROOT": "/home/agent/imaginery-5e2d/repo",
+    "IMAGINERY_RENDER_THREADS": "2",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh-driver/system-temp"
+  },
+  "review": {
+    "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh-driver/structure-host-review.json",
+    "bytes": 930,
+    "sha256": "232570206edfea5c114bda9cb88a0fd901fb84cb432f382fd1763c090afb3994"
+  },
+  "source_scope": "Fresh original cloth qualifier, no copied old project or relabeled receipt.",
+  "implementation_after": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "harness_after": {
+    "path": "/home/agent/imaginery-5e2d/repo/tools/qualify_cloth_surface_v051.py",
+    "bytes": 50781,
+    "sha256": "a876e85c6267f268c971b020ab55a3a41c0a8e2a87ba6fd67961f36a610c936b"
+  },
+  "returncode": 0,
+  "elapsed_seconds": 1.3105105670001649,
+  "log": {
+    "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh-driver/04-review-structure.log",
+    "bytes": 142898,
+    "sha256": "18d3265fcf6f110b4d41eca871e7957ed22eb91f3b0dcf9601af5e0e51d4219a"
+  },
+  "passed": true
+}

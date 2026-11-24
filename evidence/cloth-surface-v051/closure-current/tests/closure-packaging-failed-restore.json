@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+    "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/package-evidence-closure.py",
+    "restore",
+    "/workspace/scratch/e8855f2a97a5/cloth-closure-package/rejoined-cloth-surface-closure-evidence.zip",
+    "/workspace/scratch/e8855f2a97a5/cloth-closure-package/fresh-roundtrip"
+  ],
+  "elapsed_seconds": 14.750643920000584,
+  "exit_code": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/package-evidence-closure.py\", line 149, in <module>\n    result = pack(args.source, args.destination, args.prefix, args.exclude) if args.action == \"pack\" else restore(args.source, args.destination)\n                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/package-evidence-closure.py\", line 132, in restore\n    shutil.copyfileobj(stream, sink, 1024 * 1024)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py\", line 204, in copyfileobj\n    fdst_write(buf)\nOSError: [Errno 28] No space left on device\n",
+  "stdout": ""
+}

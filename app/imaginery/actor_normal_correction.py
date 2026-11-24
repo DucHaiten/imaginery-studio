@@ -52,7 +52,12 @@ def _input_identity(actor):
     # and every physical rig/skin/control input remain part of this identity.
     keys = ('entity_id', 'rest_mesh', 'rig', 'skin', 'pose', 'root_translation',
             'motions', 'deformation', 'facial_composition', 'oral_region', 'ocular_region')
-    return digest(_semantic({key: actor.get(key) for key in keys}))
+    inputs = {key: actor.get(key) for key in keys}
+    # Existing actors retain their previous identity byte for byte. An owned
+    # source continuation is an additional physical input only when present.
+    if actor.get('region_extension'):
+        inputs['region_extension'] = actor['region_extension']
+    return digest(_semantic(inputs))
 
 
 def _admit_profile(actor):
@@ -123,19 +128,27 @@ def _unit(value, label):
     return value / length[..., None]
 
 
-def _area_directions(vertices, faces, owned):
+def _area_directions(vertices, faces, owned, seam_groups=()):
     triangles = vertices[faces]
     area = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
     result = np.zeros_like(vertices, dtype=np.float64)
     for corner in range(3):
         np.add.at(result, faces[:, corner], area)
-    selected = result[owned]
-    length = np.linalg.norm(selected, axis=1)
     # Area has units of square metres. Detect genuine cancellation/degeneracy
     # relative to the incident area, rather than imposing a specimen scale.
     mass = np.zeros(len(vertices), dtype=np.float64)
     for corner in range(3):
         np.add.at(mass, faces[:, corner], np.linalg.norm(area, axis=1))
+    for group in seam_groups:
+        # Groups were admitted from exact retained source correspondence, skin
+        # and morph rows. Summing physical incident areas bridges part and UV
+        # aliases without changing either part's original normal array.
+        if np.any(owned[group]) and not np.all(owned[group]):
+            raise ValueError('Normal correction must own every side of a declared region seam')
+        result[group] = result[group].sum(axis=0)
+        mass[group] = mass[group].sum()
+    selected = result[owned]
+    length = np.linalg.norm(selected, axis=1)
     if (not np.isfinite(selected).all() or np.any(mass[owned] == 0)
             or np.any(length <= np.finfo(float).eps * mass[owned] * 32)):
         raise ValueError('Normal correction posed surface has degenerate or cancelling normal support')
@@ -159,7 +172,7 @@ def _solve(matrix, normals, target):
     return correction, float(least.min()), float((greatest / least).max())
 
 
-def _evaluator(actor, face_binding, face_arrays, owned):
+def _evaluator(actor, face_binding, face_arrays, owned, seam_groups=()):
     """Cache validated inputs once; evaluate the same face/control/FK order."""
     from .actors import forward_kinematics, sample_motion
     from .face_body_composition import _sample
@@ -204,7 +217,7 @@ def _evaluator(actor, face_binding, face_arrays, owned):
         homogeneous = np.column_stack((positions, np.ones(len(base))))
         posed = np.einsum('nk,nkij,nj->ni', shares, palette[indices], homogeneous)[:, :3]
         matrix = np.einsum('nk,nkij->nij', shares[owned], palette[indices[owned], :3, :3])
-        target = _area_directions(posed, faces, owned)
+        target = _area_directions(posed, faces, owned, seam_groups)
         pre = pre[owned]
         correction, minimum, condition = _solve(matrix, pre, target)
         value = {'matrix': matrix, 'normal': pre, 'target': target, 'delta': correction,
@@ -258,7 +271,11 @@ def bake(actor, snapshot, root, args):
     original_times, times = _clock(face_binding, face_arrays, original)
     if len(times) > cap:
         raise ValueError('Normal correction source clock exceeds max_samples before adaptive refinement')
-    evaluate, cache = _evaluator(original, face_binding, face_arrays, owned)
+    seam_groups = ()
+    if original.get('region_extension'):
+        from .actor_region_extension import validate_extension
+        seam_groups = validate_extension(original, root, face_arrays)
+    evaluate, cache = _evaluator(original, face_binding, face_arrays, owned, seam_groups)
     samples = {seconds: evaluate(seconds)['delta'] for seconds in times}
     intervals = list(zip(times[:-1], times[1:])); validated = []
     while intervals:
@@ -340,7 +357,7 @@ def _read_checked(actor, root, admitted_face=None):
     if binding.get('identity') != _binding_identity(binding):
         raise ValueError('Normal correction binding identity changed')
     if admitted_face is None:
-        _admit(actor, root)
+        face_binding, face_arrays = _admit(actor, root)
     else:
         from .face_body_composition import _consume_face_admission
         _admit_profile(actor)
@@ -349,6 +366,11 @@ def _read_checked(actor, root, admitted_face=None):
     if binding.get('source_input_identity') != _input_identity(actor):
         raise ValueError('Normal correction source inputs changed; explicitly bake a new correction')
     names, owned = _ownership(actor, binding.get('part_ids'))
+    if actor.get('region_extension'):
+        from .actor_region_extension import validate_extension
+        for group in validate_extension(actor, root, face_arrays):
+            if np.any(owned[group]) and not np.all(owned[group]):
+                raise ValueError('Normal correction must own every side of a declared region seam')
     if names != binding['part_ids']:
         raise ValueError('Normal correction part ownership order is not canonical')
     reference = binding.get('deformation', {}); path = (Path(root) / reference.get('path', '')).resolve()

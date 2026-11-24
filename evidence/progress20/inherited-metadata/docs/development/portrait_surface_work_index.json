@@ -1,0 +1,151 @@
+{
+  "schema": "imaginery.portrait-surface-work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "task_id": "P2-PORTRAIT-SURFACE-01",
+  "state": "admitted_before_implementation",
+  "application_basis": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+  "original_requirements": [
+    "P2-EXIT"
+  ],
+  "selection_evidence": "evidence/portrait-surface-v051/selection.json",
+  "scope": "Restore the retained portrait and observe its dedicated views. Continue its demonstrated cropped neck/shoulder boundary from the authenticated full source, retaining all old geometry/paint/skin/facial controls; repair the resulting related support placement, verify seam positions/normals through actual native/animated GLB/portable consumers. No full-body rig or finished-character acceptance.",
+  "steps": [
+    {
+      "id": "PS01",
+      "objective": "Authenticate the retained portrait and complete source dependencies",
+      "depends_on": [],
+      "inputs": [
+        "portable archive",
+        "indexed identity"
+      ],
+      "action": "Validate archive manifest before restoration and bind actual source and dependency identities.",
+      "deliverable": "input-validation.json",
+      "checks": [
+        "retained_portrait_source_identity_and_dependencies_verified"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "PS02",
+      "objective": "Inspect current dedicated views",
+      "depends_on": [
+        "PS01"
+      ],
+      "inputs": [
+        "restored source",
+        "fixed current implementation"
+      ],
+      "action": "Render and actually inspect front, profile, back and elevated at fixed settings and pose; pin one observed cause to test.",
+      "deliverable": "native views and actual host review",
+      "checks": [
+        "current_portrait_front_profile_back_elevated_views_actually_reviewed"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "PS03",
+      "objective": "Test and repair one owned cause",
+      "depends_on": [
+        "PS02"
+      ],
+      "inputs": [
+        "actual baseline observations",
+        "sealed finite cause controls"
+      ],
+      "action": "Compare a finite cause control, apply the supported ordinary owned correction, and verify retained source/paint/unrelated data.",
+      "deliverable": "repair request and source-preservation receipt",
+      "checks": [
+        "one_owned_correction_preserves_manual_paint_and_unrelated_source",
+        "same_sealed_observations_remeasured_after_causal_repair"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "PS04",
+      "objective": "Verify actual delivered consumers",
+      "depends_on": [
+        "PS03"
+      ],
+      "inputs": [
+        "corrected source",
+        "native packets"
+      ],
+      "action": "Decode actual GLB geometry/normals/UV/material values independently and restore a portable export in a fresh process, comparing the fixed observation.",
+      "deliverable": "independent consumer and portable receipts",
+      "checks": [
+        "portrait_native_glb_portable_surface_agreement"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "PS05",
+      "objective": "Reconcile and publish the bounded progress",
+      "depends_on": [
+        "PS01",
+        "PS02",
+        "PS03",
+        "PS04"
+      ],
+      "inputs": [
+        "five task checks",
+        "live upstream"
+      ],
+      "action": "Reconcile concurrent changes and current implementation, rerun affected gates, retain observations, update the authoritative version and check hosted CI.",
+      "deliverable": "published progress and exact continuation",
+      "checks": [
+        "all five task exit checks"
+      ],
+      "state": "pending"
+    }
+  ],
+  "acceptance": {
+    "retained_portrait_source_identity_and_dependencies_verified": false,
+    "current_portrait_front_profile_back_elevated_views_actually_reviewed": false,
+    "one_owned_correction_preserves_manual_paint_and_unrelated_source": false,
+    "portrait_native_glb_portable_surface_agreement": false,
+    "same_sealed_observations_remeasured_after_causal_repair": false
+  },
+  "full_P2_complete": false,
+  "product_accepted": false,
+  "causal_selection": {
+    "recorded_at": "2026-11-24T09:18:19.938264+00:00",
+    "observations": [
+      "Retained native front image shows cut shoulder/neck boundary and gaps above the diagnostic support. Current four dedicated views are rendering before implementation.",
+      "Read-only comparison at t0 and .5208333 finds negligible neutral shoulder normal change and a 42-degree neck error if the existing correction is removed. The whole-part normal-subset hypothesis is rejected.",
+      "A retained unfinished generic region-extension implementation uses exact full-source triangles and a witnessed boundary; its prior v2 has no current-basis native/GLB/portable qualification. It will be adopted only after focused validation and reexecuted from the authenticated baseline."
+    ],
+    "implementation_files": [
+      "AGENTS.md",
+      "README.md",
+      "REPOSITORY_VERSION.json",
+      "docs/development/MASTER_GOAL.md",
+      "docs/development/execution_index.json",
+      "docs/development/development_control.json",
+      "docs/development/portrait_surface_work_index.json",
+      "app/imaginery/portrait_progress.py",
+      "app/imaginery/portrait_repair.py",
+      "app/imaginery/reconstruction_portrait.py",
+      "app/imaginery/actor_surface.py",
+      "app/imaginery/actor_normal_correction.py",
+      "app/imaginery/authoring_session.py",
+      "tests/test_portrait_surface_v051.py",
+      "tests/test_portrait_progress_v051.py",
+      "tests/test_actor_surface_v051.py",
+      "tools/qualify_retained_portrait_surface_v051.py",
+      "evidence/portrait-surface-v051/",
+      "app/imaginery/actor_region_extension.py",
+      "app/imaginery/extension_routes.py",
+      "app/imaginery/tool_schemas_v050.py",
+      "tests/test_actor_region_extension_v051.py",
+      "tests/test_actor_normal_correction_v051.py",
+      "tools/qualify_region_extension_v051.py",
+      "docs/development/portrait_region_api_v051.md",
+      "app/imaginery/face_body_composition.py"
+    ],
+    "candidate_policy": "One retained-source geometric continuation at the existing planned upper-torso crop. Test a no-normal counterfactual only as rejected diagnostic evidence; do not implement it.",
+    "related_source_adjustment": "Move only the existing support vertically to the declared final lower boundary if required to eliminate a measured intersection. Preserve its geometry/material and every unrelated entity.",
+    "full_P2_complete": false,
+    "product_accepted": false,
+    "consumer_gap": "Read-only audit reproduced that deleting optional normal_correction bypassed region-extension dependency validation. Add unconditional region validation at the common face-source read boundary with already-admitted arrays, so native and export consumers reject changed source even without a correction."
+  }
+}

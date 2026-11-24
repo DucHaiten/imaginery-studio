@@ -1,0 +1,68 @@
+{
+  "schema": "imaginery.cloth-start-continuation.v1",
+  "reason": "Original first preview completed native film but its denoise worker exited with SIGKILL. Original request, error, job, raw film, and initial invocation remain retained. Root recovered reproducible pip cache memory before this continuation.",
+  "scope": "Resume the same owned session using the original helper functions and the unchanged remainder of start. Only the retry observation label is new; render settings and every original check are preserved.",
+  "implementation_before": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "harness": {
+    "path": "/home/agent/imaginery-5e2d/repo/tools/qualify_cloth_surface_v051.py",
+    "sha256": "a876e85c6267f268c971b020ab55a3a41c0a8e2a87ba6fd67961f36a610c936b",
+    "bytes": 50781
+  },
+  "driver": {
+    "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh-driver/resume_start_after_resource.py",
+    "sha256": "d4b1ca837cf56ddf3ade8fb0a992cee2b7d9f3b54d5d2cce3e3dde0c12427d2b",
+    "bytes": 5477
+  },
+  "original_failed_phase": {
+    "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh-driver/01-start-result.json",
+    "sha256": "4c5848a116c8cc51228b4c1dd1160a73a92caefa634ba899c56fa0da54b365ee",
+    "bytes": 1879
+  },
+  "failed_request": {
+    "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/coarse-unpainted-front-request.json",
+    "sha256": "f40089e45877424b680d2eac030795c84219e0d7c59770ae701aec3a8b86958f",
+    "bytes": 830
+  },
+  "failed_error": {
+    "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/coarse-unpainted-front-error.json",
+    "sha256": "f95f927b0aacaff0fd3d44bb9d237a4ef0bdfc4aff98ce7554691adae450d34e",
+    "bytes": 154
+  },
+  "command": [
+    "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+    "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh-driver/resume_start_after_resource.py"
+  ],
+  "cwd": "/home/agent/imaginery-5e2d/repo",
+  "retry_label": "coarse-unpainted-front-resource-retry",
+  "settings": {
+    "width": 480,
+    "height": 600,
+    "spp": 24,
+    "batch_spp": 8,
+    "seed": 173,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "integrator": "path",
+    "max_depth": 5,
+    "denoise": true,
+    "aov": false,
+    "threads": 2,
+    "memory_budget_bytes": 2000000000
+  },
+  "environment": {
+    "IMAGINERY_ROOT": "/home/agent/imaginery-5e2d/repo",
+    "IMAGINERY_RENDER_THREADS": "2",
+    "IMAGINERY_RESOURCE_STATE": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/resources",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh-driver/system-temp"
+  },
+  "implementation_after": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "elapsed_seconds": 25.37048892099847,
+  "passed": true,
+  "error": null,
+  "state": {
+    "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/state.json",
+    "sha256": "39d9b64cee893780735852a0ce2620327061126e8d70637c003c9f6487862fe4",
+    "bytes": 115697
+  }
+}

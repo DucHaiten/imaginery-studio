@@ -1,0 +1,244 @@
+{
+  "schema": "imaginery.actor-attachment-independent-consumer.v1",
+  "passed": true,
+  "glb_sha256": "c55735bde35422f207476a72e7f868995b5e3f6ac6d711ba091346b75545ae58",
+  "limits": {
+    "position_m": 1e-06,
+    "normal_component": 2e-06
+  },
+  "checks": {
+    "native_glb_actual_corners": true,
+    "raw_source_binding_exact": true,
+    "off_key_sample_present": true,
+    "current_source_unchanged": true,
+    "dependency_bytes_unchanged": true
+  },
+  "attachments": [
+    {
+      "attachment_id": "face-actor-scalp-hair",
+      "entity_id": "face-actor-scalp-hair",
+      "profile": "surface_weight_lbs",
+      "vertices": 28962,
+      "targets": 41,
+      "parts": 1,
+      "raw_source_geometry_uv_skin_and_morphs_exact": true,
+      "parent_joint_channels_exact": true,
+      "parent_face_clock_exact": true,
+      "rest_offset_distance_m": {
+        "minimum": 4.676026690571405e-07,
+        "median": 0.006907257369610939,
+        "maximum": 0.022045064314911513
+      },
+      "ownership_policy": {
+        "excluded_joint_ids": [
+          "face-actor/ocular/left/carrier",
+          "face-actor/ocular/left/pitch",
+          "face-actor/ocular/left/yaw",
+          "face-actor/ocular/right/carrier",
+          "face-actor/ocular/right/pitch",
+          "face-actor/ocular/right/yaw",
+          "face-actor/oral/jaw"
+        ],
+        "candidate_scope": "parent-part triangles whose three vertices satisfy the excluded-joint policy",
+        "selection": "closest fully eligible parent triangle; exact convex barycentric coordinates; lowest-face tie break",
+        "excluded_support_must_remain_zero": true,
+        "skin_support": "at most four distinct positive joint influences after convex aggregation; reject rather than truncate"
+      }
+    },
+    {
+      "attachment_id": "face-actor-eyebrows",
+      "entity_id": "face-actor-eyebrows",
+      "profile": "vertex_lbs",
+      "vertices": 126,
+      "targets": 41,
+      "parts": 1,
+      "raw_source_geometry_uv_skin_and_morphs_exact": true,
+      "parent_joint_channels_exact": true,
+      "parent_face_clock_exact": true,
+      "rest_offset_distance_m": {
+        "minimum": 0.00026756904680314025,
+        "median": 0.0020315547359085247,
+        "maximum": 0.003808632839184773
+      },
+      "ownership_policy": {
+        "excluded_joint_ids": [
+          "face-actor/ocular/left/carrier",
+          "face-actor/ocular/left/pitch",
+          "face-actor/ocular/left/yaw",
+          "face-actor/ocular/right/carrier",
+          "face-actor/ocular/right/pitch",
+          "face-actor/ocular/right/yaw",
+          "face-actor/oral/jaw"
+        ],
+        "candidate_scope": "original parent-part vertices incident to its current source triangles",
+        "selection": "nearest eligible original anatomy vertex; deterministic lowest-index tie break",
+        "excluded_support_must_remain_zero": true
+      }
+    }
+  ],
+  "failures": [],
+  "samples": [
+    {
+      "time_seconds": 0.0,
+      "parts": [
+        {
+          "entity_id": "face-actor-scalp-hair",
+          "part_id": "cards",
+          "position_max_m": 1.2689923681300226e-08,
+          "normal_component_max": 4.309018092341077e-08,
+          "checks": {
+            "position": true,
+            "normal": true,
+            "uv_exact": true
+          }
+        },
+        {
+          "entity_id": "face-actor-eyebrows",
+          "part_id": "cards",
+          "position_max_m": 9.88242676346329e-09,
+          "normal_component_max": 3.8710226024640804e-08,
+          "checks": {
+            "position": true,
+            "normal": true,
+            "uv_exact": true
+          }
+        }
+      ]
+    },
+    {
+      "time_seconds": 0.317,
+      "parts": [
+        {
+          "entity_id": "face-actor-scalp-hair",
+          "part_id": "cards",
+          "position_max_m": 1.921715619985418e-08,
+          "normal_component_max": 6.050127565604413e-08,
+          "checks": {
+            "position": true,
+            "normal": true,
+            "uv_exact": true
+          }
+        },
+        {
+          "entity_id": "face-actor-eyebrows",
+          "part_id": "cards",
+          "position_max_m": 1.0658135413119535e-08,
+          "normal_component_max": 5.5950087674006e-08,
+          "checks": {
+            "position": true,
+            "normal": true,
+            "uv_exact": true
+          }
+        }
+      ]
+    },
+    {
+      "time_seconds": 0.5208333333333334,
+      "parts": [
+        {
+          "entity_id": "face-actor-scalp-hair",
+          "part_id": "cards",
+          "position_max_m": 1.6991349946279035e-08,
+          "normal_component_max": 5.4466812282605304e-08,
+          "checks": {
+            "position": true,
+            "normal": true,
+            "uv_exact": true
+          }
+        },
+        {
+          "entity_id": "face-actor-eyebrows",
+          "part_id": "cards",
+          "position_max_m": 9.765643949912477e-09,
+          "normal_component_max": 4.634653660851029e-08,
+          "checks": {
+            "position": true,
+            "normal": true,
+            "uv_exact": true
+          }
+        }
+      ]
+    },
+    {
+      "time_seconds": 0.913,
+      "parts": [
+        {
+          "entity_id": "face-actor-scalp-hair",
+          "part_id": "cards",
+          "position_max_m": 1.8013731278325678e-08,
+          "normal_component_max": 4.970787781388708e-08,
+          "checks": {
+            "position": true,
+            "normal": true,
+            "uv_exact": true
+          }
+        },
+        {
+          "entity_id": "face-actor-eyebrows",
+          "part_id": "cards",
+          "position_max_m": 6.568872698886894e-09,
+          "normal_component_max": 4.2983480441627364e-08,
+          "checks": {
+            "position": true,
+            "normal": true,
+            "uv_exact": true
+          }
+        }
+      ]
+    },
+    {
+      "time_seconds": 1.3583673469387756,
+      "parts": [
+        {
+          "entity_id": "face-actor-scalp-hair",
+          "part_id": "cards",
+          "position_max_m": 1.9214560468829523e-08,
+          "normal_component_max": 4.7337906705635646e-08,
+          "checks": {
+            "position": true,
+            "normal": true,
+            "uv_exact": true
+          }
+        },
+        {
+          "entity_id": "face-actor-eyebrows",
+          "part_id": "cards",
+          "position_max_m": 6.528155618275424e-09,
+          "normal_component_max": 3.670174897330014e-08,
+          "checks": {
+            "position": true,
+            "normal": true,
+            "uv_exact": true
+          }
+        }
+      ]
+    },
+    {
+      "time_seconds": 1.8,
+      "parts": [
+        {
+          "entity_id": "face-actor-scalp-hair",
+          "part_id": "cards",
+          "position_max_m": 1.2689923681300226e-08,
+          "normal_component_max": 4.309018092341077e-08,
+          "checks": {
+            "position": true,
+            "normal": true,
+            "uv_exact": true
+          }
+        },
+        {
+          "entity_id": "face-actor-eyebrows",
+          "part_id": "cards",
+          "position_max_m": 9.88242676346329e-09,
+          "normal_component_max": 3.8710226024640804e-08,
+          "checks": {
+            "position": true,
+            "normal": true,
+            "uv_exact": true
+          }
+        }
+      ]
+    }
+  ]
+}

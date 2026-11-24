@@ -1,0 +1,132 @@
+{
+  "schema": "imaginery.p2-frontier-reconciliation.v1",
+  "reviewer": "/root/ink_current",
+  "created_at_utc": "2026-11-24T07:53:24.421735+00:00",
+  "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+  "preceding_published_commit": "a3360a525353b00891a6d2c6f08073fb36c01880",
+  "purpose": "Select a bounded dependency-ready continuation after the current closed-cloth slice, preserving the original P2 obligations and historical source.",
+  "original_P2": {
+    "id": "P2",
+    "title": "Tạo tài sản có cấu trúc, vật liệu và chi tiết ổn định",
+    "wps": [
+      "WP03",
+      "WP04",
+      "WP05",
+      "WP09",
+      "WP10"
+    ],
+    "work": "Hoàn thiện tham chiếu đa loại, khối thô, bộ phận, bề dày, lớp, UV/SurfaceDomain, mật độ cục bộ và các phép thử nguyên nhân. Chạy asset cứng, vải và chân dung trên cùng cơ chế quan sát/sửa.",
+    "result": "Tài sản quay được nhiều góc, chỉnh được từng phần, giữ chi tiết khi đổi camera, ánh sáng và kích thước phạm vi dự án.",
+    "exit": "Đạt hình học và bề mặt trên các góc kiểm riêng; source và bản xuất thống nhất; nguyên nhân lỗi được thử và sửa có bằng chứng.",
+    "next": "Khung điều khiển và biểu cảm được tích hợp từ lưới thô, không chờ hoàn thành texture cuối."
+  },
+  "inspected_source_records": [
+    {
+      "path": "docs/development/master_plan_contract.json",
+      "sha256": "5207026b558baa7e3200fd0c067376f9af042bb531e8c966a8dcdfa39a7cd61a",
+      "bytes": 24818
+    },
+    {
+      "path": "docs/development/qualification_policy_2026_11_23.md",
+      "sha256": "6e30e7b785b8317048ec5ff2f273e6eb300ebf44dc53c8d1aae92b6633657557",
+      "bytes": 12534
+    },
+    {
+      "path": "evidence/ink-surface-v051/p2-next-frontier.json",
+      "sha256": "2ccc8297216d2d2dfbe41941c41c98fa132648377ff4131127bf0c47c5462681",
+      "bytes": 10376
+    },
+    {
+      "path": "docs/development/attachment_smoothing_work_index.json",
+      "sha256": "865697909e4a1aa80d2b58104cecd37e44a56be64ebbd351953646c05bb1ad7d",
+      "bytes": 16309
+    },
+    {
+      "path": "docs/development/character_refinement_work_index.json",
+      "sha256": "190b2f98d2caf4911ad6be3e59a4cc3a3804c0d541fa3eec7d5aad24812c2c2c",
+      "bytes": 10785
+    },
+    {
+      "path": "tools/qualify_portrait_v051.py",
+      "sha256": "537747b5756dd4fd97c5387255e5cafcad6ac8bcc3d15c5867c30ea631ae6c97",
+      "bytes": 6028
+    }
+  ],
+  "coverage": [
+    {
+      "category": "rigid source and Ink observation",
+      "current_evidence": {
+        "path": "evidence/cloth-surface-v051/ink-current/execution-receipt.json",
+        "sha256": "bcaa19c5cd90c5f37029a372f7014a7dc905e57fdb8af90735625f7ba0e95544",
+        "bytes": 2560
+      },
+      "current_results": {
+        "editable_source_splat_mesh_join": true,
+        "surface_edit_retention": true
+      },
+      "reviewed_native_and_ink_images": 13,
+      "render_reproduction": {
+        "path": "evidence/cloth-surface-v051/ink-current/prior-render-reproduction.json",
+        "sha256": "eaad9365ec7fae86833cd6d3826a41dad7966e8b55473fa290a195a3f344bb0a",
+        "bytes": 15931
+      },
+      "scope": "Bounded rigid source, owned paint, addition, atlas, local refinement/edit and portable consumers; sparse Ink coverage remains visible."
+    },
+    {
+      "category": "cloth",
+      "current_task": "P2-CLOTH-SURFACE-01",
+      "scope": "Parent-owned current qualification joins the existing closed curtain to metric charts and paint-preserving producer refinement. Its final decision and current outputs are retained separately.",
+      "qualification_status_at_this_record": "parent_run_in_progress"
+    },
+    {
+      "category": "portrait",
+      "retained_scope": "Existing editable cropped character with metric material data, oral/ocular/body controls, corrected normals and smoothed hair attachment. Its dedicated current-basis P2 multiview source/export and repair evidence has not been established by this cloth/Ink run.",
+      "retained_source_reference": {
+        "path": "/workspace/scratch/198e010cbf7a/smoothing_work/author_a/observation-project/project.json",
+        "bytes": 11294408,
+        "sha256": "1c6c74df4a275c20049672cfea54de31c8e7da3dd3254fea36446d579b43623a"
+      },
+      "retention_manifest": "evidence/attachment-smoothing-v051/retained-development/transport-manifest.json",
+      "local_retention_manifest_present": false,
+      "source_bytes_verified_in_this_review": false,
+      "fresh_character_views_observed_in_this_review": false
+    }
+  ],
+  "selected_next_task": {
+    "proposed_id": "P2-PORTRAIT-SURFACE-01",
+    "title": "Qualify and repair one retained portrait surface through the current ordinary observation and consumer paths",
+    "original_requirement_ids": [
+      "P2-EXIT"
+    ],
+    "depends_on": [
+      "P2-CLOTH-SURFACE-01",
+      "P1-QUALIFY-01",
+      "INK-SOURCE-01"
+    ],
+    "finite_scope": "One existing retained portrait source and one selected source-owned surface or geometric correction. Reuse native observations, independent GLB consumption and portable reopening on the current application.",
+    "first_step": "Restore the latest retained source and its declared dependencies from the indexed archive, verify its source hash and provenance, then inspect dedicated views before choosing the concrete correction. The known progress14 smoothed source hash is a retained anchor, not automatic proof that no later compatible source exists.",
+    "acceptance_checks": [
+      "retained_portrait_source_identity_and_dependencies_verified",
+      "current_portrait_front_profile_back_elevated_views_actually_reviewed",
+      "one_owned_correction_preserves_manual_paint_and_unrelated_source",
+      "portrait_native_glb_portable_surface_agreement",
+      "same_sealed_observations_remeasured_after_causal_repair"
+    ],
+    "existing_paths": [
+      "app/imaginery/portrait_progress.py",
+      "app/imaginery/actor_surface.py",
+      "app/imaginery/actor_normal_correction.py",
+      "app/imaginery/authoring.py",
+      "tools/consume_asset_exports_v051.py",
+      "docs/development/attachment_smoothing_work_index.json"
+    ],
+    "continuation_note": "The old qualify_portrait_v051.py reconstructs a new portrait from an invocation. It is not a continuation harness for the retained composite character; reuse or extend the current ordinary APIs around the retained source.",
+    "scope_limits": [
+      "This selection does not reopen every character/body/film/game benchmark.",
+      "Source or control changes require fresh affected evidence; old proofs keep their original identities.",
+      "Full P2 can be declared only after its complete original exit is reconciled across the actual current covered categories."
+    ]
+  },
+  "full_P2_complete": false,
+  "product_accepted": false
+}

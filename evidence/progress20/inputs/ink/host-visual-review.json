@@ -1,0 +1,83 @@
+{
+  "schema": "imaginery.ink-host-visual-review.v1",
+  "reviewer": "/root/cloth_code_review",
+  "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "method": "Opened each original PNG through tools.view_image and visually compared the displayed images. No generated substitutes or unviewed images are claimed.",
+  "images": [
+    {
+      "path": "native-unpainted.png",
+      "sha256": "87796e80c88cc44fac78874c0a358044afe198a69f42e94c98ff4086e0d08d66",
+      "observation": "Cream instrument panel, turquoise case, dark handle and feet are solid and continuous; scale arc, red pointer, top tick marks, frame and two top fasteners are visible."
+    },
+    {
+      "path": "native-painted.png",
+      "sha256": "4695b9f7ed70aa8bde73618541b652cfcb764b99f1e57056c4ed68f2a048a499",
+      "observation": "A red horizontal painted stroke crosses the lower panel while the scale arc, pointer, frame, case, handle and feet remain in place."
+    },
+    {
+      "path": "native-final.png",
+      "sha256": "914f7a6dcea99873c53b38519bdef4f62dba37945c40bc6cac69c3716b2f83cb",
+      "observation": "The red stroke remains on the deformed lower-right panel, with local ridges confined to that region; the added white side tab is visible on the right case; other major parts remain continuous."
+    },
+    {
+      "path": "ink-unpainted.png",
+      "sha256": "0843e214460cbdb5eefbec5095603e1d16702ce9e014b493f72712c95aa757f6",
+      "observation": "The preview depicts the same case, handle, feet, panel border, scale and pointer with flatter shading and sparse small coverage gaps."
+    },
+    {
+      "path": "ink-painted.png",
+      "sha256": "33f6f73a409f71e7d7a58be56df9a4c8886c563f345c5d8d2df07fe1eef1dc3b",
+      "observation": "The lower-panel red stroke is visible in the same panel location as the native painted image; preview silhouette and rigid parts stay in place."
+    },
+    {
+      "path": "ink-added-part.png",
+      "sha256": "066607c8fc76db751cabef35e79b50d31038eb6d1740fa2cf4542efc9b48d3b7",
+      "observation": "The added pale side tab is visible at the right case while the red painted stroke, panel border and instrument silhouette remain visible."
+    },
+    {
+      "path": "ink-atlas.png",
+      "sha256": "066607c8fc76db751cabef35e79b50d31038eb6d1740fa2cf4542efc9b48d3b7",
+      "observation": "The side tab and painted lower-panel stroke remain after the atlas operation; handle, feet, panel border and scale retain their visible positions."
+    },
+    {
+      "path": "ink-final.png",
+      "sha256": "c9ed8367b6afac33229d9a0459be53d4c6fcff3725e70440e3ca550fa3d43e02",
+      "observation": "Local lower-right panel distortion carries the red stroke with it; the white side tab, case, handle and feet remain visible. Small sparse preview coverage gaps remain."
+    },
+    {
+      "path": "ink-coarse.png",
+      "sha256": "647a2e04b69d584a1feef854b77cec078cbf32dfb9f648ebbbc2a9a794b30547",
+      "observation": "The coarse-density ablation contains large triangular gaps across the face and is visually incomplete; the handle, feet, case silhouette and portions of the red stroke remain visible."
+    },
+    {
+      "path": "ink-fine.png",
+      "sha256": "32b6fe5d887a009149d070ea08b2a57ea25754acf8411f577ec2b95eeb4609cf",
+      "observation": "Increasing preview density fills most coarse gaps and restores continuous face coverage across the central panel; a few turquoise gaps remain near the top edge. The red stroke and side tab remain."
+    },
+    {
+      "path": "ink-camera.png",
+      "sha256": "07c92499e400d20c932c1e6bfe5483a8bd0cac70a656d0470280ce0c8af5998a",
+      "observation": "The alternate view shows the opposite case side and retained lower red stroke; diagonal undersampling gaps are visible across the panel from this view."
+    },
+    {
+      "path": "ink-lighting.png",
+      "sha256": "120ab2a6c49adc90c4d2d246a82bc1fa7c315c748bef38481092662c2218b947",
+      "observation": "The alternate illumination darkens the face and handle while retaining the instrument silhouette, lower red stroke and right side tab."
+    },
+    {
+      "path": "ink-portable-reopened.png",
+      "sha256": "c9ed8367b6afac33229d9a0459be53d4c6fcff3725e70440e3ca550fa3d43e02",
+      "observation": "The reopened preview visibly matches the final preview, including the retained red stroke, local lower-right deformation, right side tab, handle and feet."
+    }
+  ],
+  "finding": "The visible native and default Ink images support the shared-source, retained-paint, part-addition and local-edit measurements. Coarse-density and alternate-camera preview coverage gaps are observed limitations; this review does not certify production image quality.",
+  "preview_limitations_observed": [
+    "Coarse density leaves large triangular holes across the panel.",
+    "Alternate camera exposes diagonal coverage gaps.",
+    "Fine/default preview still has sparse small edge or surface gaps."
+  ],
+  "full_P2_complete": false,
+  "product_accepted": false,
+  "qualification_summary_sha256": "10d4e697c8afa9016e419225bfc3aa5cf9d892f6bbd3bd18b829f51fc98ad33f",
+  "portable_reopen_summary_sha256": "77d55583ec70b6b760c4feba542d1afd2dbadea0d0766b2e8260932f92c60860"
+}

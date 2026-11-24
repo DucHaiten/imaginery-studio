@@ -1389,6 +1389,15 @@ def _serialized_native_render(function):
     return call
 
 
+def _native_batch_spp(remaining, cap, cpu_packet_width=None):
+    """Keep each LLVM pixel's samples inside packet-aligned native work items."""
+    count = min(remaining, cap)
+    if cpu_packet_width is None:
+        return count
+    count = min(count, cpu_packet_width)
+    return 1 << (int(count).bit_length() - 1)
+
+
 @_serialized_native_render
 def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_path=None):
     """Render a source snapshot on the requested native CPU or GPU device.
@@ -1428,6 +1437,10 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
     profile = _profile(camera)
     scene, audit, s = _render_scene(source, project_dir, s)
     actual_threads = int(dr.thread_count())
+    cpu_packet = None
+    if selection['variant'].startswith('llvm'):
+        from .native_exr import llvm_packet_width
+        cpu_packet = llvm_packet_width(mi, dr)
     thread_configuration = dict(_RENDER_THREAD_CONFIGURATION.get(), observed=actual_threads,
                                 native_api='drjit.thread_count')
     thread_configuration['request_honored'] = (thread_configuration['requested'] is None
@@ -1468,6 +1481,10 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
                          "automatic_release_pixel_threshold": 8000000},
               "sampling": {"requested_spp": s["spp"], "max_wavefront_samples_per_batch": 1048576,
               "tile_size": tile_size, "complete_pixel_samples": 0,
+              "cpu_packet": cpu_packet,
+              "batch_policy": "power_of_two_within_cpu_packet" if cpu_packet else "native_wavefront_cap",
+              "batch_seed_sequence": "seed + global_batch_index * 104729, modulo 4294967296",
+              "batch_spp_histogram": {},
               "tile_mapping": "opaque tile coordinates delegated to the unchanged native full-frame camera; no upscaling"}, "timing": {"build_seconds": build_seconds}}
     def progress(event):
         event.update(revision=result["revision"], elapsed_seconds=time.perf_counter() - start)
@@ -1496,7 +1513,8 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
                 done = 0
                 while done < s["spp"]:
                     cancelled()
-                    spp = min(cap, s["spp"] - done)
+                    spp = _native_batch_spp(s["spp"] - done, cap,
+                                            cpu_packet['width'] if cpu_packet else None)
                     batch_seed = (int(s["seed"]) + batch_counter * 104729) & 0xFFFFFFFF
                     t0 = time.perf_counter()
                     rendered = mi.render(scene, sensor=tile_sensor, spp=spp, seed=batch_seed)
@@ -1541,6 +1559,8 @@ def render_snapshot(snapshot, project_dir, output_dir, settings=None, cancel_pat
                     done += spp
                     completed += w * h * spp
                     batch_counter += 1
+                    histogram = result['sampling']['batch_spp_histogram']
+                    histogram[str(spp)] = histogram.get(str(spp), 0) + 1
                     image[y:y+h, x:x+w] = tile / done
                     if alpha is not None:alpha[y:y+h,x:x+w]=tile_alpha/done
                     progress({"event": "render_progress", "fraction": completed / total_work,

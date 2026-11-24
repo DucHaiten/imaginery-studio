@@ -1,0 +1,61 @@
+{
+  "schema": "imaginery.progress-qualification.v1",
+  "repository_version": "v0.5.1-progress.20",
+  "decision": "Qualify the current closed-cloth source and room producer helper identity; retain original P1 and shared Ink obligations through fresh actual consumers.",
+  "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+  "proofs": [
+    {
+      "path": "evidence/cloth-surface-v051/closure-current/p1-qualification.json",
+      "sha256": "886ec6ae9014732986fa31c0b5105c20c7f4f0e8520cf6970789d985f5e8082d"
+    },
+    {
+      "path": "evidence/cloth-surface-v051/closure-current/ink-qualification.json",
+      "sha256": "c5cd34f85a9fdbd58a41c1822121ef19a4a081bfa1a3ed65797cd0383c7185ad"
+    },
+    {
+      "path": "evidence/cloth-surface-v051/closure-current/cloth-qualification.json",
+      "sha256": "123f93a8675b7e4c7228915231ac597fc810892e1f914ea54fc2b6af416706f3"
+    }
+  ],
+  "tests": {
+    "current_implementation_cases": 100,
+    "continuation_guard_cases": 23,
+    "total_distinct_cases": 123
+  },
+  "test_receipts": [
+    {
+      "path": "evidence/cloth-surface-v051/closure-current/tests/current-regression-summary.json",
+      "sha256": "0c69af414dd6c5c786273126370995b63c14d26dae0687553da00ccc098a2a33",
+      "bytes": 3336
+    },
+    {
+      "path": "evidence/cloth-surface-v051/closure-current/tests/closure-development-guard.json",
+      "sha256": "dd0d176b70d39be5d4c21500b517060f8444886cee390ee580f167efd6e34321",
+      "bytes": 441
+    }
+  ],
+  "actual_cloth_review": {
+    "path": "evidence/cloth-surface-v051/closure-current/attempt_d/host-final-review.json",
+    "sha256": "d8d0797e771eb8923dd845b87294df3dc627377183d5618f49d152649887b6de",
+    "bytes": 6527
+  },
+  "prior_cloth_task_already_completed": false,
+  "scope": "closed_cloth_metric_surface_retention_and_room_producer_dependency_identity",
+  "next_task": "P2-PORTRAIT-SURFACE-01",
+  "next_selection": {
+    "path": "evidence/cloth-surface-v051/p2-next-frontier-closure.json",
+    "sha256": "4f178305614aab2eb00999c3cee03b823ba9a3f623574aa7022a958e0e2b2eee",
+    "bytes": 6963
+  },
+  "previous_published_commit": "a3360a525353b00891a6d2c6f08073fb36c01880",
+  "previous_published_tree": "de5665ebc16cbc42d8743e332090d5cff3b0536a",
+  "application_changed": true,
+  "application_version_changed": false,
+  "project_schema_changed": false,
+  "historical_evidence_rewritten": false,
+  "scope_guard_status": "Must be run against the exact proposed upstream overlay before ref update.",
+  "hosted_ci_status": "Pending checks on the resulting publication commit.",
+  "full_P1_complete": true,
+  "full_P2_complete": false,
+  "product_accepted": false
+}

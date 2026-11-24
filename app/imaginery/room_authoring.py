@@ -25,9 +25,17 @@ from .store import digest, validate_source
 
 
 SCHEMA = 'imaginery.room-authoring.v051'
-VERSION = 2
+VERSION = 3
+# Procedural checkpoints and production contracts share this body registry.
+# Include the cloth witness/paint validators and their invoked helpers so a
+# resumed producer cannot consume changed code under an earlier identity.
+IMPLEMENTATION_MODULES = ('authoring_geometry', 'authoring_surface_paint',
+                          'surface_domain', 'surface_paint', 'cloth_normals', 'geometry',
+                          'geometry_v050', 'meshes', 'physics', 'store',
+                          'workflow', 'cps', 'narrative', 'operation_reads')
 _COARSE_GRID = (12, 16)
 _DETAIL_GRID = (48, 64)
+_CLOTH_CHART_LAYOUT = 'closed_six_chart_v1'
 
 
 def _number(value, name, *, positive=True):
@@ -251,7 +259,22 @@ def _cylinder(root, entity_id, part_id, radius, length, material, **kwargs):
     return _mesh(root, entity_id, part_id, arrays, material, **kwargs)
 
 
-def _cloth_arrays(config, grid):
+def _cloth_edge_chains(grid):
+    nu, nv = grid
+    return [list(range(nu + 1)),
+            [j * (nu + 1) + nu for j in range(nv + 1)],
+            [nv * (nu + 1) + i for i in range(nu, -1, -1)],
+            [j * (nu + 1) for j in range(nv, -1, -1)]]
+
+
+def _cloth_half_count(grid, chart_layout):
+    nu, nv = grid
+    return (nu + 1) * (nv + 1) + (2 * nu + 2 * nv + 4 if chart_layout else 0)
+
+
+def _cloth_arrays(config, grid, *, chart_layout=_CLOTH_CHART_LAYOUT):
+    if chart_layout not in (None, _CLOTH_CHART_LAYOUT):
+        raise ValueError('Unsupported retained cloth chart layout')
     nu, nv = grid
     u, v = np.meshgrid(np.linspace(0, 1, nu + 1), np.linspace(0, 1, nv + 1))
     phase = math.tau * config['fold_count'] * u + .16 * np.sin(v * math.pi)
@@ -263,6 +286,11 @@ def _cloth_arrays(config, grid):
     # straight and rests on the bottom of the rod, including at the coarse stage.
     front = np.column_stack([x.ravel(), (y + config['thickness_m'] / 2).ravel(), z.ravel()])
     back = np.column_stack([x.ravel(), (y - config['thickness_m'] / 2).ravel(), z.ravel()])
+    if chart_layout:
+        # Preserve the primary grid indexing, with explicit seam aliases at the
+        # end of each half. Corresponding front/back indices still pair exactly.
+        aliases = np.concatenate([np.arange(len(front)), *[np.asarray(row) for row in _cloth_edge_chains(grid)]])
+        front, back = front[aliases], back[aliases]
     vertices = np.vstack([front, back])
     n = len(front)
     faces = []
@@ -270,13 +298,112 @@ def _cloth_arrays(config, grid):
         for i in range(nu):
             a = j * (nu + 1) + i; b = a + 1; c = a + nu + 1; d = c + 1
             faces.extend([[a, b, c], [b, d, c], [n + a, n + c, n + b], [n + b, n + c, n + d]])
-    perimeter = (list(range(nu + 1)) + [j * (nu + 1) + nu for j in range(1, nv + 1)] +
-                 [nv * (nu + 1) + i for i in range(nu - 1, -1, -1)] + [j * (nu + 1) for j in range(nv - 1, 0, -1)])
-    for a, b in zip(perimeter, perimeter[1:] + perimeter[:1]):
-        faces.extend([[a, n + a, b], [b, n + a, n + b]])
-    uv = np.tile(np.column_stack([u.ravel() * config['width_m'], v.ravel() * config['height_m']]), (2, 1))
+    primary_uv = np.column_stack([u.ravel() * config['width_m'], v.ravel() * config['height_m']])
+    if chart_layout:
+        front_uv, back_uv = [primary_uv], [primary_uv + [config['width_m'] + .05, 0]]
+        offset = len(primary_uv)
+        for edge, chain in enumerate(_cloth_edge_chains(grid)):
+            for i in range(len(chain) - 1):
+                a, b = offset + i, offset + i + 1
+                faces.extend([[a, n + a, b], [b, n + a, n + b]])
+            length = config['width_m'] if edge % 2 == 0 else config['height_m']
+            along = np.linspace(0, length, len(chain))
+            row = config['height_m'] + .05 + edge * (config['thickness_m'] + .02)
+            front_uv.append(np.column_stack([along, np.full(len(chain), row)]))
+            back_uv.append(np.column_stack([along, np.full(len(chain), row + config['thickness_m'])]))
+            offset += len(chain)
+        uv = np.vstack([*front_uv, *back_uv])
+    else:
+        # Legacy v2 retained sources have one shared perimeter and remain
+        # consumable without silently rewriting their authored chart or mesh.
+        perimeter = (list(range(nu + 1)) + [j * (nu + 1) + nu for j in range(1, nv + 1)] +
+                     [nv * (nu + 1) + i for i in range(nu - 1, -1, -1)] + [j * (nu + 1) for j in range(nv - 1, 0, -1)])
+        for a, b in zip(perimeter, perimeter[1:] + perimeter[:1]):
+            faces.extend([[a, n + a, b], [b, n + a, n + b]])
+        uv = np.tile(primary_uv, (2, 1))
     checked = validate_mesh_arrays(vertices, faces, uv=uv, require_closed=True)
     return tuple(checked[k] for k in ('vertices', 'faces', 'normals', 'uv'))
+
+
+def _cloth_grid_stencils(old_grid, new_grid, chart_layout):
+    """Exact bounded grid weights, including the four independent edge charts."""
+    if (tuple(old_grid) != _COARSE_GRID or tuple(new_grid) != _DETAIL_GRID or
+            chart_layout != _CLOTH_CHART_LAYOUT):
+        raise ValueError('Cloth correspondence requires the retained six-chart 12x16 to 48x64 grids')
+    nu, nv = old_grid; du, dv = new_grid
+    ru, rv = du // nu, dv // nv; denominator = ru * rv
+    old_half, new_half = _cloth_half_count(old_grid, chart_layout), _cloth_half_count(new_grid, chart_layout)
+    indices, numerators = [], []
+    coarse_to_fine = []
+    for side in range(2):
+        for j in range(dv + 1):
+            v = min(j // rv, nv - 1); vf = j - v * rv
+            for i in range(du + 1):
+                u = min(i // ru, nu - 1); uf = i - u * ru
+                a = side * old_half + v * (nu + 1) + u
+                indices.append([a, a + 1, a + nu + 1, a + nu + 2])
+                numerators.append([(ru - uf) * (rv - vf), uf * (rv - vf), (ru - uf) * vf, uf * vf])
+        for j in range(nv + 1):
+            for i in range(nu + 1):
+                coarse_to_fine.append(side * new_half + j * rv * (du + 1) + i * ru)
+        old_offset, new_offset = (nu + 1) * (nv + 1), (du + 1) * (dv + 1)
+        for edge in range(4):
+            old_segments, new_segments = (nu, du) if edge % 2 == 0 else (nv, dv)
+            ratio = new_segments // old_segments
+            for i in range(new_segments + 1):
+                u = min(i // ratio, old_segments - 1); uf = i - u * ratio
+                a = side * old_half + old_offset + u
+                indices.append([a, a + 1, a, a])
+                numerators.append([(ratio - uf) * denominator // ratio, uf * denominator // ratio, 0, 0])
+            coarse_to_fine.extend(side * new_half + new_offset + i * ratio for i in range(old_segments + 1))
+            old_offset += old_segments + 1; new_offset += new_segments + 1
+    return (np.asarray(indices, dtype=np.int64), np.asarray(numerators, dtype=np.int64),
+            denominator, np.asarray(coarse_to_fine, dtype=np.int64))
+
+
+def _interpolate_cloth_grid(values, stencils, *, exact=False):
+    indices, numerators, denominator, coarse_to_fine = stencils
+    values = np.asarray(values)
+    if exact:
+        from fractions import Fraction
+        from .surface_domain import _rounded_fraction
+        # Memoize repeated stencils/coordinates: regular chart axes repeat many
+        # times, while the witness still derives every value from source bytes.
+        memo = {}
+        output = np.empty((len(indices), values.shape[1]), dtype='<f4')
+        for index, (vertices, weights) in enumerate(zip(indices, numerators)):
+            for axis in range(values.shape[1]):
+                key = tuple((float(values[v, axis]), int(w)) for v, w in zip(vertices, weights) if w)
+                if key not in memo:
+                    total = sum((Fraction.from_float(v) * w for v, w in key), Fraction(0)) / denominator
+                    memo[key] = _rounded_fraction(total)
+                output[index, axis] = memo[key]
+    else:
+        output = (values[indices].astype(float) * numerators[:, :, None]).sum(axis=1) / denominator
+    output[coarse_to_fine] = values
+    return output
+
+
+def _refined_cloth_arrays(current, baseline, cloth, old_grid, new_grid, chart_layout):
+    """Reconstruct this producer's explicit, bounded parameter correspondence."""
+    stencils = _cloth_grid_stencils(old_grid, new_grid, chart_layout)
+    expected = _cloth_arrays(cloth, old_grid, chart_layout=chart_layout)
+    for key, array in [('vertices', expected[0]), ('faces', expected[1]), ('uv', expected[3])]:
+        if not np.array_equal(baseline.get(key), array):
+            raise ValueError('Retained cloth baseline differs from its declared producer inputs')
+    if (len(current['vertices']) != len(expected[0]) or
+            not np.array_equal(current['faces'], expected[1]) or current['uv'] is None):
+        raise ValueError('Cloth topology has changed without its exact grid correspondence')
+    # In particular, moving only one side of a UV seam must not silently tear
+    # the closed shell. The editable vertex operation itself remains generic.
+    validate_mesh_arrays(current['vertices'], current['faces'], uv=current['uv'], require_closed=True)
+    fresh = _cloth_arrays(cloth, new_grid, chart_layout=chart_layout)
+    delta = current['vertices'].astype(float) - baseline['vertices'].astype(float)
+    vertices = fresh[0].astype(float) + _interpolate_cloth_grid(delta, stencils)
+    vertices[stencils[3]] = current['vertices']
+    uv = _interpolate_cloth_grid(current['uv'], stencils, exact=True)
+    arrays = validate_mesh_arrays(vertices, fresh[1], uv=uv, require_closed=True)
+    return arrays, fresh, stencils
 
 
 def _materials(proposal, config):
@@ -449,13 +576,15 @@ def _blockout(proposal, config, root):
     changes.append(add(_cylinder(root, eid('lamp-base'), 'lamp_base', lamp['base_radius_m'], .04, mat('metal'),
                                  position=lamp_position, rotation=lamp['rotation_deg'], parent=table['id'])))
     curtain = config['curtain']
+    cloth_half = _cloth_half_count(_COARSE_GRID, _CLOTH_CHART_LAYOUT)
     changes.append(add(_mesh(root, eid('curtain'), 'curtain', _cloth_arrays(curtain, _COARSE_GRID), mat('cloth'),
                              position=curtain['position_m'], rotation=curtain['rotation_deg'], parent=eid('floor'),
                              meta={'grid': list(_COARSE_GRID), 'cloth': curtain,
+                                   'cloth_chart_layout': _CLOTH_CHART_LAYOUT,
+                                   'cloth_chart_units': 'metres',
                                    'support': {'entity_id': eid('curtain-rod'), 'surface': 'cylinder_bottom',
                                                'top_front_vertex_indices': list(range(_COARSE_GRID[0] + 1)),
-                                               'top_back_vertex_indices': list(range((_COARSE_GRID[0] + 1) * (_COARSE_GRID[1] + 1),
-                                                                                    (_COARSE_GRID[0] + 1) * (_COARSE_GRID[1] + 1) + _COARSE_GRID[0] + 1))}})))
+                                               'top_back_vertex_indices': list(range(cloth_half, cloth_half + _COARSE_GRID[0] + 1))}})))
     changes.append(add(_cylinder(root, eid('curtain-rod'), 'curtain_rod', .02, curtain['width_m'] + .22, mat('metal'),
                                  position=[0, 0, .02], rotation=[0, 90, 0], parent=eid('curtain'))))
     return [c for c in changes if c]
@@ -530,7 +659,11 @@ def _structure(proposal, config, root):
             a = j * segments + i; b = j * segments + (i + 1) % segments
             c = ((j + 1) % 4) * segments + i; d = ((j + 1) % 4) * segments + (i + 1) % segments
             faces.extend([[a, b, c], [b, d, c]])
-    add(_mesh(root, eid('lamp-shade'), 'lamp_shade', (vertices, faces, None, uv), mat('shade'), parent=base['id']))
+    shade = _mesh(root, eid('lamp-shade'), 'lamp_shade', (vertices, faces, None, uv), mat('shade'), parent=base['id'])
+    # The closed shade has hard outer/rim/inner boundaries. Retain the rigid
+    # geometric face policy rather than averaging normals across those turns.
+    shade['geometry']['face_normals'] = True
+    add(shade)
     # Rod and wall reads already belong to this chunk. Subdividing the cloth
     # does not change either support and cannot dirty an earlier chunk.
     for bracket in _curtain_brackets(proposal, config, root, mat('metal')):
@@ -539,6 +672,91 @@ def _structure(proposal, config, root):
 
 
 def _refine_curtain(proposal, config, root):
+    entity = _lookup(proposal, config['prefix'] + '-curtain')
+    meta = entity['params']['room_authoring']
+    if meta.get('cloth_chart_layout') is None:
+        return _refine_curtain_legacy(proposal, config, root)
+    if meta['cloth_chart_layout'] != _CLOTH_CHART_LAYOUT:
+        raise ValueError('Unsupported retained cloth chart layout')
+    part = active_geometry_parts(entity)[0]
+    if part is not entity['geometry'] or len(active_geometry_parts(entity)) != 1:
+        raise ValueError('Cloth refinement requires its one retained primary mesh')
+    current = _read(part, root)
+    domain_ref = part.get('surface_domain')
+    domain = None
+    if domain_ref is not None:
+        from .surface_domain import read_surface_domain
+        domain = read_surface_domain(root, domain_ref, entity_id=entity['id'], part_id=part.get('id'),
+                                     mesh_ref={'path': current['path'], 'sha256': current['sha256'], 'immutable': True})
+    # Validate a retained paint owner even on a replay that no longer changes
+    # geometry. A mismatched domain must never ride through a producer write.
+    from .authoring_surface_paint import _bindings
+    for binding in _bindings(entity):
+        if (domain is None or binding['part_id'] != part.get('id') or
+                binding['domain_id'] != domain['domain_id']):
+            raise ValueError('Retained cloth paint belongs to a different surface domain')
+    old_grid = tuple(meta['grid'])
+    if meta.get('normal_refinement') is not None:
+        from .cloth_normals import validate_retained_policy
+        validate_retained_policy(entity, current, root)
+        return None, {'mode': 'retained_smooth_cloth_refinement', 'edited_mesh_preserved': True,
+                      'normal_policy': meta['normal_refinement']['normal_policy']}
+    if old_grid == _DETAIL_GRID:
+        return None, {'mode': 'already_refined', 'edited_mesh_preserved': True}
+    baseline = _baseline(meta, root)
+    arrays, fresh, stencils = _refined_cloth_arrays(current, baseline, meta['cloth'], old_grid,
+                                                  _DETAIL_GRID, meta['cloth_chart_layout'])
+    # Do not retain a new mesh until the entire current ancestry and proposed
+    # coordinate interpolation have passed their in-memory preflight.
+    if domain is not None:
+        from .surface_domain import preflight_cloth_grid_surface_domain
+        preflight_cloth_grid_surface_domain(domain, current, arrays, old_grid=old_grid,
+                                           new_grid=_DETAIL_GRID, chart_layout=meta['cloth_chart_layout'])
+    path, sha = _persist(arrays, root)
+    output_ref = {'path': path, 'sha256': sha, 'immutable': True}
+    new_domain_ref = None
+    if domain is not None:
+        from .surface_domain import remap_surface_domain_cloth_grid
+        new_domain_ref = remap_surface_domain_cloth_grid(root, domain_ref,
+            {'path': current['path'], 'sha256': current['sha256'], 'immutable': True}, output_ref,
+            entity_id=entity['id'], part_id=part.get('id'), input_baseline=meta['baseline'],
+            cloth=meta['cloth'], from_grid=list(old_grid), to_grid=list(_DETAIL_GRID),
+            chart_layout=meta['cloth_chart_layout'])
+    baseline_asset = _npz_asset(root, vertices=fresh[0], faces=fresh[1], uv=fresh[3])
+    baseline_arrays = validate_mesh_arrays(fresh[0], fresh[1], uv=fresh[3], require_closed=True)
+    _, baseline_sha = _persist(baseline_arrays, root)
+    previous_asset = copy.deepcopy(meta['baseline'])
+    coarse_to_fine = stencils[3].tolist()
+    part.update(path=path, artifact_sha256=sha, vertices=len(arrays['vertices']),
+                triangles=len(arrays['faces']), bounds=arrays['report']['bounds'])
+    if new_domain_ref is not None:
+        part['surface_domain'] = new_domain_ref
+    meta.update(grid=list(_DETAIL_GRID), baseline=baseline_asset, baseline_artifact_sha256=baseline_sha,
+                coarse_baseline=previous_asset,
+                refinement={'from_grid': list(old_grid), 'to_grid': list(_DETAIL_GRID),
+                            'coarse_to_fine': coarse_to_fine, 'consumed_mesh_sha256': current['sha256'],
+                            'preserved_samples': len(coarse_to_fine),
+                            'chart_layout': meta['cloth_chart_layout'],
+                            'uv_rule': 'exact_rational_bilinear_grid_and_linear_edge_interpolation',
+                            'input_surface_domain': copy.deepcopy(domain_ref),
+                            'output_surface_domain': copy.deepcopy(new_domain_ref)})
+    du, dv = _DETAIL_GRID
+    half = _cloth_half_count(_DETAIL_GRID, _CLOTH_CHART_LAYOUT)
+    meta['support']['top_front_vertex_indices'] = list(range(du + 1))
+    meta['support']['top_back_vertex_indices'] = list(range(half, half + du + 1))
+    return entity['id'], {'mode': 'bilinear_authored_displacement_with_retained_metric_charts',
+        'coarse_vertices': len(current['vertices']), 'detail_vertices': len(arrays['vertices']),
+        'preserved_samples': len(coarse_to_fine),
+        'preserved_samples_max_error_m': float(np.max(np.abs(arrays['vertices'][coarse_to_fine] - current['vertices']))),
+        'preserved_presentation_uv_samples_exact': bool(np.array_equal(arrays['uv'][coarse_to_fine], current['uv'])),
+        'edited_coarse_indices': np.flatnonzero(np.any(current['vertices'] != baseline['vertices'], axis=1)).tolist(),
+        'surface_domain_id': domain['domain_id'] if domain is not None else None,
+        'surface_domain_remapped': new_domain_ref is not None,
+        'paint_bindings_preserved': len(_bindings(entity)), 'chart_count': 6}
+
+
+def _refine_curtain_legacy(proposal, config, root):
+    """Consume old v2 source without applying a hidden seam/chart migration."""
     entity = _lookup(proposal, config['prefix'] + '-curtain')
     meta = entity['params']['room_authoring']; old_grid = tuple(meta['grid'])
     if old_grid == _DETAIL_GRID:
@@ -549,7 +767,9 @@ def _refine_curtain(proposal, config, root):
     if not np.array_equal(current['faces'], baseline['faces']) or len(current['vertices']) != len(baseline['vertices']):
         raise ValueError('Curtain topology has changed without a refinement correspondence')
     nu, nv = old_grid; du, dv = _DETAIL_GRID; n = (nu + 1) * (nv + 1)
-    fresh = _cloth_arrays(meta['cloth'], _DETAIL_GRID)
+    if entity['geometry'].get('surface_domain') is not None or entity.get('params', {}).get('surface_paint') is not None:
+        raise ValueError('Legacy cloth requires an explicit source-chart migration before domain refinement')
+    fresh = _cloth_arrays(meta['cloth'], _DETAIL_GRID, chart_layout=None)
     vertices = fresh[0].astype(float)
     displacement = (current['vertices'].astype(float) - baseline['vertices'].astype(float)).reshape(2, nv + 1, nu + 1, 3)
     target_u = np.linspace(0, nu, du + 1); target_v = np.linspace(0, nv, dv + 1)

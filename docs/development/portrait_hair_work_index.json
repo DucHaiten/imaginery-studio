@@ -1,0 +1,96 @@
+{
+  "schema": "imaginery.portrait-hair-work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "task_id": "P2-PORTRAIT-HAIR-01",
+  "state": "pending_not_implemented",
+  "implementation_started": false,
+  "application_basis": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "original_requirements": [
+    "P2-EXIT"
+  ],
+  "depends_on": [
+    "P2-PORTRAIT-SURFACE-01",
+    "P2-CLOTH-NORMAL-01"
+  ],
+  "selection_evidence": {
+    "path": "evidence/progress20/inputs/portrait/host-final-review.json",
+    "sha256": "003222a837612b14b6d786fdcbe71b22b39c909e0abf118f69fd40220342d7b0",
+    "bytes": 52775
+  },
+  "selection_observation": "Small black gaps remain along the central forehead fringe in the front and elevated views.",
+  "reason": "The final portrait review at evidence/progress20/inputs/portrait/host-final-review.json records: Small black gaps remain along the central forehead fringe in the front and elevated views. Diagnose and repair the visible central forehead fringe gaps on the retained source through the common observation, owned-edit, native, GLB and portable path. Preserve the face, paint, rig and other attachments.",
+  "scope": "Diagnose the visible central forehead fringe gaps on the same retained portrait. Pin the current source, pose, four dedicated cameras and render settings before any edit. Test at most three declared source-owned candidates and stop at the first candidate meeting every sealed criterion. Preserve the face, existing manual paint, rig and all other attachments; verify native, independent GLB and fresh portable consumers.",
+  "candidate_budget": 3,
+  "steps": [
+    {
+      "id": "PH01",
+      "depends_on": [],
+      "objective": "Authenticate the retained final portrait and bind the visible gap",
+      "action": "Read the exact final source, attachments, paint, rig and final review. Retain hashes and seal the same pose, four cameras, settings and measurable gap observations before edits.",
+      "checks": [
+        "retained_hair_source_and_forehead_gap_bound",
+        "front_profile_back_elevated_fringe_observations_actually_reviewed"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "PH02",
+      "depends_on": [
+        "PH01"
+      ],
+      "objective": "Diagnose a finite source-owned correction",
+      "action": "Declare at most three bounded candidates and their expected measurable effect before executing any edit. Use the common observation and owned-edit route; reject candidates that alter protected source.",
+      "checks": [
+        "finite_owned_fringe_repair_closes_measured_gaps",
+        "face_paint_rig_and_other_attachments_preserved"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "PH03",
+      "depends_on": [
+        "PH02"
+      ],
+      "objective": "Verify the selected correction through real consumers",
+      "action": "Repeat the sealed native views, independently read the actual exported GLB, and open a portable bundle in a fresh process. Compare the corrected gap and all protected source and attachment fields.",
+      "checks": [
+        "hair_native_glb_portable_surface_agreement"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "PH04",
+      "depends_on": [
+        "PH01",
+        "PH02",
+        "PH03"
+      ],
+      "objective": "Record the bounded qualification and next observed frontier",
+      "action": "Retain failures and actual image review. Close only the five declared checks and reconcile the original P2 obligations without claiming full product acceptance.",
+      "checks": [
+        "retained_hair_source_and_forehead_gap_bound",
+        "front_profile_back_elevated_fringe_observations_actually_reviewed",
+        "finite_owned_fringe_repair_closes_measured_gaps",
+        "face_paint_rig_and_other_attachments_preserved",
+        "hair_native_glb_portable_surface_agreement"
+      ],
+      "state": "pending"
+    }
+  ],
+  "acceptance_details": {
+    "retained_hair_source_and_forehead_gap_bound": "Authenticate all retained source dependencies and seal the central fringe ROI, visible-gap component definition, pose, four cameras and original render settings before editing. The detector and target may not be relaxed after observing a candidate.",
+    "front_profile_back_elevated_fringe_observations_actually_reviewed": "Directly inspect all four baseline and all four selected-candidate native views and retain their byte identities and actual observations.",
+    "finite_owned_fringe_repair_closes_measured_gaps": "Evaluate at most three predeclared source-owned candidates. The selected candidate has zero remaining instances of the sealed central fringe gap defect in the front and elevated target ROIs, with actual image review confirming the measured interpretation.",
+    "face_paint_rig_and_other_attachments_preserved": "There are zero differences in the protected face geometry, existing paint data, rig, other attachment source records and unrelated source fields. Only declared owned hair changes, their validated derived references and the normal revision bookkeeping may change.",
+    "hair_native_glb_portable_surface_agreement": "All existing independent source/GLB checks pass without widening their tolerances. A fresh portable consumer preserves the selected source and dependencies and reproduces the fixed native PNG and raw film exactly."
+  },
+  "acceptance": {
+    "retained_hair_source_and_forehead_gap_bound": false,
+    "front_profile_back_elevated_fringe_observations_actually_reviewed": false,
+    "finite_owned_fringe_repair_closes_measured_gaps": false,
+    "face_paint_rig_and_other_attachments_preserved": false,
+    "hair_native_glb_portable_surface_agreement": false
+  },
+  "full_P2_complete": false,
+  "product_accepted": false
+}

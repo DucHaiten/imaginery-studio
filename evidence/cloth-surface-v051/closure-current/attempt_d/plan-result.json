@@ -1,0 +1,399 @@
+{
+  "schema": "imaginery.authoring-session.v051",
+  "session_id": "df3d70a73b114b43ab1bf7de53589e74",
+  "status": "ready_to_advance",
+  "base_revision": 0,
+  "checkpoint_id": "179dcf3fc5194712b1cfa6fa2f6e9e19",
+  "stage": "planned",
+  "next_stage": "room:blockout",
+  "can_advance": true,
+  "has_geometry": false,
+  "needs_observation": false,
+  "expected_checkpoint": "179dcf3fc5194712b1cfa6fa2f6e9e19",
+  "checkpoint": {
+    "id": "179dcf3fc5194712b1cfa6fa2f6e9e19",
+    "parent_id": "e46a0e23be21476db69c470a72502282",
+    "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/history/authoring/df3d70a73b114b43ab1bf7de53589e74/checkpoints/179dcf3fc5194712b1cfa6fa2f6e9e19/source.json",
+    "source_hash": "b51de8deb3cbb8e8658a02f628c80d01697787a7b3de601134cc42d93669115b",
+    "revision": 0,
+    "basis": {
+      "source_hash": "8db1d315fbce079c0bc644138f535de890d3ff6343bc77f3a6d92fba566371a7",
+      "assets": [],
+      "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+      "content_fingerprint": "5f43d706ec2e784746d57555c553454eebd33cd823f6633bba899236ad236ab3",
+      "fingerprint": "031b77ae38376d513d0193edea200a01e66594bfeabb554a51178df3729591b7"
+    },
+    "retained_manifest": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/history/authoring/df3d70a73b114b43ab1bf7de53589e74/checkpoints/179dcf3fc5194712b1cfa6fa2f6e9e19/retained/closure.json",
+    "action_id": "cloth-plan",
+    "created_at": 1795506908.527155,
+    "relation_contract_hash": "278d54e71ace6f5e79fcfa65a1792f15825469674a101b885ddc147218b2ed98"
+  },
+  "current": {
+    "revision": 0,
+    "basis": {
+      "source_hash": "8db1d315fbce079c0bc644138f535de890d3ff6343bc77f3a6d92fba566371a7",
+      "assets": [],
+      "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+      "content_fingerprint": "5f43d706ec2e784746d57555c553454eebd33cd823f6633bba899236ad236ab3",
+      "fingerprint": "031b77ae38376d513d0193edea200a01e66594bfeabb554a51178df3729591b7"
+    },
+    "matches_checkpoint": true,
+    "project_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/project.json",
+    "entities": [],
+    "entity_count": 0,
+    "camera": {
+      "position": [
+        7,
+        -10,
+        5
+      ],
+      "target": [
+        0,
+        0,
+        1.5
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 52,
+      "near_clip": 0.02,
+      "far_clip": 1000,
+      "aperture_radius": 0,
+      "focus_distance": 10,
+      "exposure": 0,
+      "profile": "neutral",
+      "distortion": 0,
+      "chromatic_aberration": 0,
+      "grain": 0,
+      "shutter": 0
+    }
+  },
+  "producer": {
+    "progress_id": "523b9b4207d44fa6954ccd77b0c4fbb2",
+    "checkpoint_id": "5eb00b6b7e1dc5b5aa9387424e3f526830e8d1292acc560255f2b0bd8592bda6",
+    "parent_checkpoint_id": null,
+    "recipe": "room",
+    "plan_id": "room:room-recipe",
+    "plan_version": 3,
+    "plan_fingerprint": "17907bc4a157edc2551a67210ab198aa2d4e2cc67631ed74c8beabe57b4d8f01",
+    "stage": "planned",
+    "next_stage": "room:blockout",
+    "complete": false,
+    "status": "paused",
+    "owned_entity_ids": {
+      "count": 37,
+      "sample": [
+        "room-floor",
+        "room-wall-front",
+        "room-wall-back",
+        "room-wall-left",
+        "room-wall-right",
+        "room-window-sill",
+        "room-door-leaf",
+        "room-table-top"
+      ],
+      "summary_truncated": true
+    },
+    "owned_light_ids": [
+      "room-lamp-light"
+    ],
+    "material_ids": [],
+    "chunks": [
+      {
+        "id": "room:blockout",
+        "depends_on": [],
+        "reads": [],
+        "writes": [
+          "room-floor",
+          "room-wall-front",
+          "room-wall-back",
+          "room-wall-left",
+          "room-wall-right",
+          "room-window-sill",
+          "room-door-leaf",
+          "room-table-top",
+          "room-chair-seat",
+          "room-lamp-base",
+          "room-curtain",
+          "room-curtain-rod"
+        ],
+        "light_writes": [
+          "room-lamp-light"
+        ],
+        "status": "dirty",
+        "dirty_reasons": [
+          "not_built"
+        ]
+      },
+      {
+        "id": "room:structure",
+        "depends_on": [
+          "room:blockout"
+        ],
+        "reads": [
+          "/entities/room-floor",
+          "/entities/room-wall-front",
+          "/entities/room-wall-back",
+          "/entities/room-door-leaf",
+          "/entities/room-table-top",
+          "/entities/room-chair-seat",
+          "/entities/room-lamp-base",
+          "/entities/room-curtain-rod",
+          "/entities/room-curtain/position",
+          "/entities/room-curtain/rotation",
+          "/entities/room-curtain/scale"
+        ],
+        "writes": [
+          "room-door-frame",
+          "room-hinge-low",
+          "room-hinge-high",
+          "room-window-frame",
+          "room-table-leg-0",
+          "room-table-leg-1",
+          "room-table-leg-2",
+          "room-table-leg-3",
+          "room-table-apron-front",
+          "room-table-apron-back",
+          "room-table-apron-left",
+          "room-table-apron-right",
+          "room-chair-leg-0",
+          "room-chair-leg-1",
+          "room-chair-leg-2",
+          "room-chair-leg-3",
+          "room-chair-back",
+          "room-lamp-stem",
+          "room-lamp-shade",
+          "room-curtain-bracket-left",
+          "room-curtain-bracket-right",
+          "room-lamp-base",
+          "room-window-sill"
+        ],
+        "light_writes": [
+          "room-lamp-light"
+        ],
+        "status": "dirty",
+        "dirty_reasons": [
+          "not_built",
+          "dependency_dirty"
+        ]
+      },
+      {
+        "id": "room:detail",
+        "depends_on": [
+          "room:structure"
+        ],
+        "reads": [
+          "/entities/room-floor",
+          "/entities/room-table-top",
+          "/entities/room-door-leaf",
+          "/entities/room-lamp-base",
+          "/entities/room-lamp-stem",
+          "/entities/room-curtain"
+        ],
+        "writes": [
+          "room-door-handle",
+          "room-table-drawer",
+          "room-table-pull",
+          "room-lamp-bulb",
+          "room-curtain"
+        ],
+        "light_writes": [
+          "room-lamp-light"
+        ],
+        "status": "dirty",
+        "dirty_reasons": [
+          "not_built",
+          "dependency_dirty"
+        ]
+      }
+    ],
+    "dirty_chunk_ids": [
+      "room:blockout",
+      "room:structure",
+      "room:detail"
+    ],
+    "reused_chunk_ids": [],
+    "executed_chunk_id": null,
+    "measurements": {},
+    "consumed_source_hash": "b51de8deb3cbb8e8658a02f628c80d01697787a7b3de601134cc42d93669115b",
+    "consumed_revision": 0,
+    "checkpoint_path": "history/procedural/523b9b4207d44fa6954ccd77b0c4fbb2/checkpoints/5eb00b6b7e1dc5b5aa9387424e3f526830e8d1292acc560255f2b0bd8592bda6.json",
+    "visual_acceptance": "pending_host_review",
+    "resume_status": "ready"
+  },
+  "producer_complete": false,
+  "spatial_relations": [
+    {
+      "id": "room-door-table",
+      "kind": "swept_clearance",
+      "a": {
+        "entity_id": "room-door-leaf"
+      },
+      "b": {
+        "entity_id": "room-table-top"
+      },
+      "min_m": 0.01,
+      "motion": {
+        "axis_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "pivot_local": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "from_degrees": 0.0,
+        "to_degrees": 95.0,
+        "max_step_degrees": 10.0,
+        "max_samples": 256
+      }
+    },
+    {
+      "id": "room-curtain-window-sill",
+      "kind": "clearance",
+      "a": {
+        "entity_id": "room-curtain"
+      },
+      "b": {
+        "entity_id": "room-window-sill"
+      },
+      "min_m": 0.01
+    }
+  ],
+  "spatial_report": {
+    "schema": "imaginery.authoring-relations.v051",
+    "status": "deferred",
+    "checks": [
+      {
+        "id": "room-door-table",
+        "kind": "swept_clearance",
+        "relation": {
+          "id": "room-door-table",
+          "kind": "swept_clearance",
+          "a": {
+            "entity_id": "room-door-leaf"
+          },
+          "b": {
+            "entity_id": "room-table-top"
+          },
+          "min_m": 0.01,
+          "motion": {
+            "axis_world": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "pivot_local": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "from_degrees": 0.0,
+            "to_degrees": 95.0,
+            "max_step_degrees": 10.0,
+            "max_samples": 256
+          }
+        },
+        "reused": false,
+        "status": "deferred",
+        "reason": "awaiting_owned_geometry",
+        "missing_entity_ids": [
+          "room-door-leaf",
+          "room-table-top"
+        ],
+        "elapsed_seconds": 2.0811001377296634e-05
+      },
+      {
+        "id": "room-curtain-window-sill",
+        "kind": "clearance",
+        "relation": {
+          "id": "room-curtain-window-sill",
+          "kind": "clearance",
+          "a": {
+            "entity_id": "room-curtain"
+          },
+          "b": {
+            "entity_id": "room-window-sill"
+          },
+          "min_m": 0.01
+        },
+        "reused": false,
+        "status": "deferred",
+        "reason": "awaiting_owned_geometry",
+        "missing_entity_ids": [
+          "room-curtain",
+          "room-window-sill"
+        ],
+        "elapsed_seconds": 6.729998858645558e-06
+      }
+    ],
+    "requested_count": 2,
+    "measured_count": 0,
+    "reused_count": 0,
+    "elapsed_seconds": 0.004150726999796461,
+    "scope": "only declared source relations; final visual and product acceptance remain separate"
+  },
+  "spatial_report_current": true,
+  "owned_entity_ids": [
+    "room-floor",
+    "room-wall-front",
+    "room-wall-back",
+    "room-wall-left",
+    "room-wall-right",
+    "room-window-sill",
+    "room-door-leaf",
+    "room-table-top",
+    "room-chair-seat",
+    "room-lamp-base",
+    "room-curtain",
+    "room-curtain-rod",
+    "room-door-frame",
+    "room-hinge-low",
+    "room-hinge-high",
+    "room-window-frame",
+    "room-table-leg-0",
+    "room-table-leg-1",
+    "room-table-leg-2",
+    "room-table-leg-3",
+    "room-table-apron-front",
+    "room-table-apron-back",
+    "room-table-apron-left",
+    "room-table-apron-right",
+    "room-chair-leg-0",
+    "room-chair-leg-1",
+    "room-chair-leg-2",
+    "room-chair-leg-3",
+    "room-chair-back",
+    "room-lamp-stem",
+    "room-lamp-shade",
+    "room-curtain-bracket-left",
+    "room-curtain-bracket-right",
+    "room-door-handle",
+    "room-table-drawer",
+    "room-table-pull",
+    "room-lamp-bulb"
+  ],
+  "owned_light_ids": [
+    "room-lamp-light"
+  ],
+  "editable_material_ids": [],
+  "paused": false,
+  "pause_reason": null,
+  "protected_fields": [],
+  "observations": [],
+  "observation_count": 0,
+  "review": null,
+  "stage_error": null,
+  "last_error": null,
+  "pending_controls": [
+    {
+      "operation": "authoring.advance"
+    }
+  ],
+  "goal_status": "not_assessed",
+  "scope": "Editable intermediate project; producer completion does not accept the original product goal."
+}

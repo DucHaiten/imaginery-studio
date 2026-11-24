@@ -241,6 +241,49 @@ def test_repeated_chunks_are_idempotent_and_keep_a_later_detail_edit(tmp_path, b
     assert entity(final, 'room-curtain') == retained
 
 
+def test_hollow_shade_native_and_delivered_normals_follow_its_faces(tmp_path, blockout):
+    from imaginery import renderer
+    from imaginery.assets import export_glb
+    import consume_asset_exports_v051 as consumer
+
+    _, plan, source = blockout
+    source = execute_chunk(plan['chunks'][1], source, tmp_path)['source']
+    shade = entity(source, 'room-lamp-shade')
+    mesh = arrays(source, tmp_path, shade['id'])
+    payload = (tmp_path / shade['geometry']['path']).read_bytes()
+    triangles = mesh['vertices'][mesh['faces']].astype(float)
+    expected = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+    expected /= np.linalg.norm(expected, axis=1)[:, None]
+
+    isolated = copy.deepcopy(source)
+    isolated['entities'] = [copy.deepcopy(shade)]
+    isolated['entities'][0].update(parent=None, position=[0, 0, 0], rotation=[0, 0, 0], scale=[1, 1, 1])
+    scene, _, _ = renderer._build(isolated, tmp_path, {'width': 32, 'height': 32, 'spp': 1, 'threads': 2})
+    mi, _ = renderer._runtime()
+    origins = triangles.mean(axis=1) + expected * .0001
+    hits = scene.ray_intersect(mi.Ray3f(mi.Point3f(origins.T), mi.Vector3f(-expected.T)))
+    assert np.asarray(hits.is_valid()).all()
+    np.testing.assert_array_equal(np.asarray(hits.prim_index), np.arange(len(mesh['faces'])))
+    np.testing.assert_allclose(np.asarray(hits.sh_frame.n).T, expected, rtol=0, atol=.000001)
+    np.testing.assert_allclose(np.asarray(hits.n).T, expected, rtol=0, atol=.000001)
+
+    output = tmp_path / 'room-shade.glb'
+    export_glb(isolated, tmp_path, output, export_mode='source', source_snapshot=isolated)
+    report = consumer.compare_glb(isolated, tmp_path, output)
+    assert report['passed'], report
+    assert report['parts'][0]['checks']['raw_world_normals']
+    assert report['parts'][0]['checks']['independent_trimesh_instance']
+    assert (tmp_path / shade['geometry']['path']).read_bytes() == payload
+    repeated = execute_chunk(plan['chunks'][1], source, tmp_path)['source']
+    assert entity(repeated, 'room-lamp-shade') == shade
+    assert entity(repeated, 'room-curtain') == entity(source, 'room-curtain')
+    # A retained authored policy remains authoritative on recipe replay.
+    entity(repeated, 'room-lamp-shade')['geometry']['face_normals'] = False
+    retained = copy.deepcopy(entity(repeated, 'room-lamp-shade'))
+    continued = execute_chunk(plan['chunks'][1], repeated, tmp_path)['source']
+    assert entity(continued, 'room-lamp-shade') == retained
+
+
 def test_baseline_tampering_is_rejected_without_mutating_the_current_source(tmp_path, blockout):
     _, plan, source = blockout
     source = execute_chunk(plan['chunks'][1], source, tmp_path)['source']

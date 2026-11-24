@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/e8855f2a97a5/imaginery-studio/tools/qualify_cloth_surface_v051.py", line 598, in <module>
+    main()
+  File "/workspace/scratch/e8855f2a97a5/imaginery-studio/tools/qualify_cloth_surface_v051.py", line 593, in main
+    result = function(output, args.review) if args.phase in {'review', 'repair'} else function(output)
+                                                                                      ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e8855f2a97a5/imaginery-studio/tools/qualify_cloth_surface_v051.py", line 528, in finish
+    retain(output / 'independent-glb.json', independent); require({'independent_glb_passes': independent['passed']})
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e8855f2a97a5/imaginery-studio/tools/qualify_cloth_surface_v051.py", line 87, in require
+    raise AssertionError(failed)
+AssertionError: {'independent_glb_passes': False}

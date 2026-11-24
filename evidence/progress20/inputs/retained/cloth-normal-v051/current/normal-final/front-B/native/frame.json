@@ -1,0 +1,654 @@
+{
+  "status": "completed",
+  "revision": 13,
+  "source_id": "project_41555d1103e7",
+  "snapshot_sha256": "dd0211e0a07398977c5d1e329fe8a216739c1dd461427514f048b6fbba4c7bff",
+  "camera": {
+    "position": [
+      0.55,
+      5.8,
+      1.57
+    ],
+    "target": [
+      0.55,
+      1.99,
+      1.57
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 39,
+    "near_clip": 0.02,
+    "far_clip": 1000,
+    "aperture_radius": 0,
+    "focus_distance": 10,
+    "exposure": 0,
+    "profile": "neutral",
+    "distortion": 0,
+    "chromatic_aberration": 0,
+    "grain": 0,
+    "shutter": 0
+  },
+  "display_profile": {
+    "distortion": 0.0,
+    "chromatic_aberration": 0.0,
+    "grain": 0.0,
+    "vignette": 0.0,
+    "contrast": 1.0,
+    "name": "neutral",
+    "exposure_ev": 0.0,
+    "view_transform": "fixed ACES fitted RGB curve then sRGB OETF",
+    "auto_exposure": false,
+    "lens_crop_scale": 1,
+    "lens_edge_policy": "inscribed lens crop; no stretched edge pixels"
+  },
+  "dimensions": [
+    640,
+    800
+  ],
+  "width": 640,
+  "height": 800,
+  "settings": {
+    "width": 640,
+    "height": 800,
+    "spp": 48,
+    "seed": 173,
+    "max_depth": 5,
+    "integrator": "path",
+    "denoise": true,
+    "batch_spp": 16,
+    "tile_size": 512,
+    "aov": false,
+    "transparent_background": false,
+    "release_native_before_postprocess": "auto",
+    "backend": "mitsuba",
+    "device": "cpu"
+  },
+  "paths": {
+    "snapshot": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/front-B/native/snapshot.json",
+    "metadata": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/front-B/native/frame.json",
+    "preview": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/front-B/native/preview.png",
+    "progress": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/front-B/native/progress.json",
+    "linear_exr": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/front-B/native/linear.exr",
+    "png": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/front-B/native/frame.png",
+    "denoised_exr": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/front-B/native/denoised.exr",
+    "raw_png": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/front-B/native/raw.png"
+  },
+  "renderer": {
+    "name": "Mitsuba",
+    "version": "3.9.1",
+    "drjit_version": "1.5.0",
+    "implementation_sha256": "7bc1053ca2d27de978eaa6cabb32e066665acd001304bd8f52fa738a603d5480",
+    "native_core_identity": null,
+    "exr_threadpool_backend": {
+      "installed": false,
+      "observed_native_threads": 2,
+      "dispatch": "upstream_with_available_workers"
+    },
+    "variant": "llvm_ad_rgb",
+    "device": "CPU · Mitsuba LLVM/Embree",
+    "backend": "mitsuba",
+    "device_type": "cpu",
+    "device_selection": {
+      "id": "mitsuba:cpu",
+      "backend": "mitsuba",
+      "device": "cpu",
+      "device_type": "cpu",
+      "device_index": null,
+      "variant": "llvm_ad_rgb",
+      "label": "CPU · Mitsuba LLVM/Embree",
+      "name": "x86_64",
+      "vendor": "CPU",
+      "available": true,
+      "hardware_render_verified": true,
+      "requested_backend": "mitsuba",
+      "requested_device": "cpu",
+      "automatic_cpu_selection": false,
+      "required_features": [],
+      "feature_rejections": []
+    },
+    "native_curve_backend": null,
+    "native_null_surface_backend": null,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "thread_count": 2,
+    "thread_configuration": {
+      "requested": 2,
+      "request_source": "settings",
+      "environment_limit": 2,
+      "configured": 2,
+      "scope": "Dr.Jit CPU worker pool",
+      "observed": 2,
+      "native_api": "drjit.thread_count",
+      "request_honored": true
+    }
+  },
+  "scene_audit": {
+    "materials": {
+      "room-material-floor": {
+        "source_type": "principled",
+        "source_id": "room-material-floor",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      },
+      "room-material-wood": {
+        "source_type": "principled",
+        "source_id": "room-material-wood",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      },
+      "room-material-metal": {
+        "source_type": "principled",
+        "source_id": "room-material-metal",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      },
+      "room-material-shade": {
+        "source_type": "principled",
+        "source_id": "room-material-shade",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      },
+      "room-material-bulb": {
+        "source_type": "principled",
+        "source_id": "room-material-bulb",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      },
+      "room-material-cloth-paint-1b4aafbcd28dd366ae69": {
+        "source_type": "principled",
+        "source_id": "room-material-cloth-paint-1b4aafbcd28dd366ae69",
+        "field_manifest": null,
+        "parameterization": "Mitsuba native, not full OpenPBR",
+        "texture_factors": {
+          "values": {},
+          "default": 1,
+          "applied_channels": [
+            "base_color",
+            "roughness"
+          ],
+          "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+        },
+        "unapplied_texture_layers": [],
+        "bsdf_plugin": "principled"
+      }
+    },
+    "shapes": {
+      "[\"room-floor\",null]": {
+        "entity_id": "room-floor",
+        "part_id": null,
+        "material_id": "room-material-floor",
+        "source_path": "geometry/authoring/mesh-96826f287975cc19e97f3d3c52887d8001ae53a9a4e59eeff04329b83f1f8af7.ply",
+        "native_type": "ply"
+      },
+      "[\"room-door-leaf\",null]": {
+        "entity_id": "room-door-leaf",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93.ply",
+        "native_type": "ply"
+      },
+      "[\"room-table-top\",null]": {
+        "entity_id": "room-table-top",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-82119cb4592f8c247d92666dd0f9a175f0b3532b5687b293ac9a4a6d11b73e37.ply",
+        "native_type": "ply"
+      },
+      "[\"room-chair-seat\",null]": {
+        "entity_id": "room-chair-seat",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-473a1b65392ce0914cce44dfe7eed29272d6f2e564347497b49d442d32ac4600.ply",
+        "native_type": "ply"
+      },
+      "[\"room-lamp-base\",null]": {
+        "entity_id": "room-lamp-base",
+        "part_id": null,
+        "material_id": "room-material-metal",
+        "source_path": "geometry/authoring/mesh-1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501.ply",
+        "native_type": "ply"
+      },
+      "[\"room-curtain\",null]": {
+        "entity_id": "room-curtain",
+        "part_id": null,
+        "material_id": "room-material-cloth-paint-1b4aafbcd28dd366ae69",
+        "source_path": "geometry/surface_domains/material-6587266e0dec8575da945f1dc7a9b14bf8edb5e3b4ee8ae4d5d1abb26329e390.ply",
+        "native_type": "ply"
+      },
+      "[\"room-curtain-rod\",null]": {
+        "entity_id": "room-curtain-rod",
+        "part_id": null,
+        "material_id": "room-material-metal",
+        "source_path": "geometry/authoring/mesh-b4a6a648fb5a0b64307b6ee47f8526498e42509b80c83f118909ff44828a811c.ply",
+        "native_type": "ply"
+      },
+      "[\"room-hinge-low\",null]": {
+        "entity_id": "room-hinge-low",
+        "part_id": null,
+        "material_id": "room-material-metal",
+        "source_path": "geometry/authoring/mesh-a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282.ply",
+        "native_type": "ply"
+      },
+      "[\"room-hinge-high\",null]": {
+        "entity_id": "room-hinge-high",
+        "part_id": null,
+        "material_id": "room-material-metal",
+        "source_path": "geometry/authoring/mesh-a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282.ply",
+        "native_type": "ply"
+      },
+      "[\"room-table-leg-0\",null]": {
+        "entity_id": "room-table-leg-0",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply",
+        "native_type": "ply"
+      },
+      "[\"room-table-leg-1\",null]": {
+        "entity_id": "room-table-leg-1",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply",
+        "native_type": "ply"
+      },
+      "[\"room-table-leg-2\",null]": {
+        "entity_id": "room-table-leg-2",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply",
+        "native_type": "ply"
+      },
+      "[\"room-table-leg-3\",null]": {
+        "entity_id": "room-table-leg-3",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply",
+        "native_type": "ply"
+      },
+      "[\"room-table-apron-front\",null]": {
+        "entity_id": "room-table-apron-front",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225.ply",
+        "native_type": "ply"
+      },
+      "[\"room-table-apron-back\",null]": {
+        "entity_id": "room-table-apron-back",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225.ply",
+        "native_type": "ply"
+      },
+      "[\"room-table-apron-left\",null]": {
+        "entity_id": "room-table-apron-left",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100.ply",
+        "native_type": "ply"
+      },
+      "[\"room-table-apron-right\",null]": {
+        "entity_id": "room-table-apron-right",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100.ply",
+        "native_type": "ply"
+      },
+      "[\"room-chair-leg-0\",null]": {
+        "entity_id": "room-chair-leg-0",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply",
+        "native_type": "ply"
+      },
+      "[\"room-chair-leg-1\",null]": {
+        "entity_id": "room-chair-leg-1",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply",
+        "native_type": "ply"
+      },
+      "[\"room-chair-leg-2\",null]": {
+        "entity_id": "room-chair-leg-2",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply",
+        "native_type": "ply"
+      },
+      "[\"room-chair-leg-3\",null]": {
+        "entity_id": "room-chair-leg-3",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply",
+        "native_type": "ply"
+      },
+      "[\"room-chair-back\",null]": {
+        "entity_id": "room-chair-back",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-f3668887f7ab33d4bfea8deb49be485041cbc1093484a0d2f16beed5fce3efe7.ply",
+        "native_type": "ply"
+      },
+      "[\"room-lamp-stem\",null]": {
+        "entity_id": "room-lamp-stem",
+        "part_id": null,
+        "material_id": "room-material-metal",
+        "source_path": "geometry/authoring/mesh-d6c5e06de61e2993ae08783ee927b482fa14500ed460377cad42e4f8a99c11da.ply",
+        "native_type": "ply"
+      },
+      "[\"room-lamp-shade\",null]": {
+        "entity_id": "room-lamp-shade",
+        "part_id": null,
+        "material_id": "room-material-shade",
+        "source_path": "geometry/authoring/mesh-5d1800dd1d81a9b3f39d41cefea31a560686845648a31c35ba1720263fd3a6e9.ply",
+        "native_type": "ply"
+      },
+      "[\"room-curtain-bracket-left\",null]": {
+        "entity_id": "room-curtain-bracket-left",
+        "part_id": null,
+        "material_id": "room-material-metal",
+        "source_path": "geometry/authoring/mesh-d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7.ply",
+        "native_type": "ply"
+      },
+      "[\"room-curtain-bracket-right\",null]": {
+        "entity_id": "room-curtain-bracket-right",
+        "part_id": null,
+        "material_id": "room-material-metal",
+        "source_path": "geometry/authoring/mesh-d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7.ply",
+        "native_type": "ply"
+      },
+      "[\"room-door-handle\",null]": {
+        "entity_id": "room-door-handle",
+        "part_id": null,
+        "material_id": "room-material-metal",
+        "source_path": "geometry/authoring/mesh-9c09607955c0c76d132aec324460a1a8f43007b3c036234853361b208f2a9f5a.ply",
+        "native_type": "ply"
+      },
+      "[\"room-table-drawer\",null]": {
+        "entity_id": "room-table-drawer",
+        "part_id": null,
+        "material_id": "room-material-wood",
+        "source_path": "geometry/authoring/mesh-62d5737b575334aecf722b460563170d11191f8e15afb3c9ce978094aac77184.ply",
+        "native_type": "ply"
+      },
+      "[\"room-table-pull\",null]": {
+        "entity_id": "room-table-pull",
+        "part_id": null,
+        "material_id": "room-material-metal",
+        "source_path": "geometry/authoring/mesh-fdff0bb6967edc101e5f1169c5c3271470d88636d87a282cf295153e8de1b10a.ply",
+        "native_type": "ply"
+      },
+      "[\"room-lamp-bulb\",null]": {
+        "entity_id": "room-lamp-bulb",
+        "part_id": null,
+        "material_id": "room-material-bulb",
+        "source_path": "geometry/authoring/mesh-1b69b51be715aebacb608cc61429f1a9b1c19a61f91eaa3a82784c04c25be892.ply",
+        "native_type": "ply"
+      }
+    },
+    "lights": {
+      "room-lamp-light": {
+        "type": "point",
+        "emission_direction": "local +Z",
+        "intensity": 95.0,
+        "quantity": "RGB radiant intensity"
+      }
+    },
+    "coordinate_system": "metres, right handed, Z up",
+    "rotation_order": "local X then Y then Z, degrees",
+    "camera_fov_axis": "vertical",
+    "integrator_selection": {
+      "requested": "path",
+      "native": "path",
+      "has_participating_media": false,
+      "has_null_surfaces": false,
+      "null_surface_material_ids": [],
+      "reason": "opaque surface path transport is equivalent without media or null transmission",
+      "native_plugin": "path"
+    },
+    "unused_source_materials_not_loaded": [
+      "default",
+      "room-material-cloth",
+      "room-material-plaster"
+    ],
+    "directional_emitters": [],
+    "shape_index_mapping": [
+      {
+        "index": 1,
+        "native_id": "[\"room-floor\",null]"
+      },
+      {
+        "index": 2,
+        "native_id": "[\"room-door-leaf\",null]"
+      },
+      {
+        "index": 3,
+        "native_id": "[\"room-table-top\",null]"
+      },
+      {
+        "index": 4,
+        "native_id": "[\"room-chair-seat\",null]"
+      },
+      {
+        "index": 5,
+        "native_id": "[\"room-lamp-base\",null]"
+      },
+      {
+        "index": 6,
+        "native_id": "[\"room-curtain\",null]"
+      },
+      {
+        "index": 7,
+        "native_id": "[\"room-curtain-rod\",null]"
+      },
+      {
+        "index": 8,
+        "native_id": "[\"room-hinge-low\",null]"
+      },
+      {
+        "index": 9,
+        "native_id": "[\"room-hinge-high\",null]"
+      },
+      {
+        "index": 10,
+        "native_id": "[\"room-table-leg-0\",null]"
+      },
+      {
+        "index": 11,
+        "native_id": "[\"room-table-leg-1\",null]"
+      },
+      {
+        "index": 12,
+        "native_id": "[\"room-table-leg-2\",null]"
+      },
+      {
+        "index": 13,
+        "native_id": "[\"room-table-leg-3\",null]"
+      },
+      {
+        "index": 14,
+        "native_id": "[\"room-table-apron-front\",null]"
+      },
+      {
+        "index": 15,
+        "native_id": "[\"room-table-apron-back\",null]"
+      },
+      {
+        "index": 16,
+        "native_id": "[\"room-table-apron-left\",null]"
+      },
+      {
+        "index": 17,
+        "native_id": "[\"room-table-apron-right\",null]"
+      },
+      {
+        "index": 18,
+        "native_id": "[\"room-chair-leg-0\",null]"
+      },
+      {
+        "index": 19,
+        "native_id": "[\"room-chair-leg-1\",null]"
+      },
+      {
+        "index": 20,
+        "native_id": "[\"room-chair-leg-2\",null]"
+      },
+      {
+        "index": 21,
+        "native_id": "[\"room-chair-leg-3\",null]"
+      },
+      {
+        "index": 22,
+        "native_id": "[\"room-chair-back\",null]"
+      },
+      {
+        "index": 23,
+        "native_id": "[\"room-lamp-stem\",null]"
+      },
+      {
+        "index": 24,
+        "native_id": "[\"room-lamp-shade\",null]"
+      },
+      {
+        "index": 25,
+        "native_id": "[\"room-curtain-bracket-left\",null]"
+      },
+      {
+        "index": 26,
+        "native_id": "[\"room-curtain-bracket-right\",null]"
+      },
+      {
+        "index": 27,
+        "native_id": "[\"room-door-handle\",null]"
+      },
+      {
+        "index": 28,
+        "native_id": "[\"room-table-drawer\",null]"
+      },
+      {
+        "index": 29,
+        "native_id": "[\"room-table-pull\",null]"
+      },
+      {
+        "index": 30,
+        "native_id": "[\"room-lamp-bulb\",null]"
+      }
+    ],
+    "shape_index_warning": "AOV indices may mix under partial pixel coverage; exact selection uses a native camera ray and source IDs.",
+    "unique_native_bitmap_objects": 2,
+    "scene_cache": {
+      "hit": false,
+      "content_sha256": "a03483ad65cee5a8588843fec089201cdd1d6bb1f8622caa72806b16c19b211d",
+      "camera_pose_updated": true,
+      "key_excludes": "camera pose, display controls, source revision, sampling count and random seed",
+      "asset_validation": "resolved path, byte size and modification timestamp"
+    }
+  },
+  "color": {
+    "raw_exr": "linear RGB scene radiance, no exposure or lens effects",
+    "png": "fixed camera exposure + ACES fitted + sRGB + selected display profile"
+  },
+  "motion_blur": {
+    "applied": false,
+    "shutter_seconds_requested": 0,
+    "method": "instantaneous source snapshot; timeline motion blur requires external temporal supersampling"
+  },
+  "memory": {
+    "released_before_postprocess": false,
+    "release_native_before_postprocess_policy": "auto",
+    "automatic_release_pixel_threshold": 8000000,
+    "peak_rss_bytes": 683020288,
+    "scope": "this native worker process"
+  },
+  "sampling": {
+    "requested_spp": 48,
+    "max_wavefront_samples_per_batch": 1048576,
+    "tile_size": 512,
+    "complete_pixel_samples": 24576000,
+    "cpu_packet": {
+      "width": 16,
+      "measured": true,
+      "fallback": false,
+      "query": "imaginery_llvm_packet_width",
+      "build_sha256": "decc0691561d84fb888df5a6e42414d8760995215fb192adfe0306387922d7c4",
+      "binary_sha256": "80d691388d0c93457e06e3b734845a4cf363d62b178261dfd065d17d6e09b4a1",
+      "core_sha256": "2f5f713cfdb816c3a70baa449afc1474cb578d4fa2f8871912e27a91c6efc8eb",
+      "thread_count_unchanged": true,
+      "scope": "active verified LLVM CPU packet width"
+    },
+    "batch_policy": "power_of_two_within_cpu_packet",
+    "batch_seed_sequence": "seed + global_batch_index * 104729, modulo 4294967296",
+    "batch_spp_histogram": {
+      "4": 24,
+      "16": 6
+    },
+    "tile_mapping": "opaque tile coordinates delegated to the unchanged native full-frame camera; no upscaling",
+    "native_batches": 30
+  },
+  "timing": {
+    "build_seconds": 0.18377596699792775,
+    "render_seconds_synchronized": 13.832626292005443,
+    "total_seconds": 16.08971619499789
+  },
+  "denoise": {
+    "algorithm": "Intel Open Image Denoise RT",
+    "binding_version": "2.5.1.0",
+    "device": "CPU",
+    "hdr": true,
+    "quality": "high",
+    "clean_aux": false,
+    "auxiliary": [
+      "albedo",
+      "normal"
+    ],
+    "raw_linear_unchanged": true,
+    "seconds_synchronized": 0.5449134940026852,
+    "nature": "learned denoising postprocess; raw Monte Carlo radiance remains a separate file"
+  },
+  "finite": true,
+  "mean_linear_rgb": [
+    0.11585499346256256,
+    0.15204834938049316,
+    0.18469317257404327
+  ]
+}

@@ -1,6 +1,26 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.19](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.20](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Rèm, nguồn chân dung và mở lại trên cùng bản mã
+
+P1, Ink, miền bề mặt rèm, sửa pháp tuyến rèm, bề mặt chân dung và đối chiếu render CPU đã được kiểm trên cùng bản mã hiện hành. Mỗi phạm vi giữ nguyên các điều kiện hoàn thành gốc, nguồn đo và nhận xét ảnh thực.
+
+Nguồn rèm giữ hình học, miền bề mặt và nét sơn qua chỉnh sửa, GLB và dự án mở lại. Nguồn chân dung đi qua các góc quan sát riêng, phép sửa có chủ sở hữu, bộ đọc GLB độc lập và tiến trình mở portable mới. Các lượt lỗi, kết quả cũ và bản mã đã tạo ra chúng được giữ trong hồ sơ.
+
+P1 đã hoàn thành theo hợp đồng gốc. P2 tổng thể và nghiệm thu sản phẩm còn mở. Điểm tiếp tục là chẩn đoán và sửa các khe tóc mái ở giữa trán đã ghi trong ảnh chân dung cuối, giữ khuôn mặt, nét sơn, rig và các attachment khác. Mốc này chưa triển khai việc tóc mới.
+
+![Retained portrait before the bounded torso extension](evidence/progress20/inputs/portrait/current-baseline-front/frame.png)
+
+![Retained portrait after the bounded torso extension](evidence/progress20/inputs/portrait/completed-front/frame.png)
+
+![Retained cloth edge before the owned normal repair](evidence/progress20/inputs/retained/cloth-normal-v051/current/normal-final/baseline-edge-A/native/frame.png)
+
+![Retained cloth edge after the owned normal repair](evidence/progress20/inputs/retained/cloth-normal-v051/current/normal-final/edge-A/native/frame.png)
+
+[Bằng chứng hiện hành](evidence/progress20/qualification-decision.json) · [Nhận xét chân dung cuối](evidence/progress20/inputs/portrait/host-final-review.json) · [Công việc hiện hành](docs/development/development_control.json) · [Kế hoạch tóc mái](docs/development/portrait_hair_work_index.json)
+
+Phiên bản repo: [v0.5.1-progress.19](https://github.com/DucHaiten/imaginery-studio/blob/a3360a525353b00891a6d2c6f08073fb36c01880/REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Ink quan sát cùng nguồn đồ vật chỉnh sửa được
 

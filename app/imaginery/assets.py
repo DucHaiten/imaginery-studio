@@ -1774,6 +1774,12 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
         raise AssetError("Export preflight: duplicate entity IDs")
     tracks = _export_tracks(authored, by_id) if mode == "animated" else []
     actor_by_entity = {actor['entity_id']: actor for actor in authored.get('actors', {}).values()} if mode != 'static_snapshot' else {}
+    for entity_id in actor_by_entity:
+        candidates = [by_id[entity_id], authored_ids.get(entity_id, by_id[entity_id])]
+        if any(part.get('face_normals', False) for candidate in candidates
+               for part in active_geometry_parts(candidate)):
+            raise AssetError('Native actor face_normals require an explicit static_snapshot; '
+                             'deforming face-corner normal evaluation is not exported')
     actor_surface_rests = {}
     for actor in authored.get('actors', {}).values():
         entity_id = actor['entity_id']
@@ -1827,6 +1833,9 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
             source = part.get("path")
             if source and Path(source).suffix.lower() not in {".ply", ".obj", ".curves", ".hair"}:
                 raise AssetError(f"Geometry export preflight: unsupported mesh format {Path(source).suffix.lower()}: {source}; no GLB adapter is registered")
+            if part.get('face_normals', False) and (not source or Path(source).suffix.lower() not in {'.ply', '.obj'}):
+                raise AssetError('face_normals export requires an explicit rigid PLY or OBJ mesh; '
+                                 'this geometry has no matching native face-normal adapter')
             mid = effective_material_id(entity, part)
             if mid not in materials:
                 raise AssetError(f"Export preflight: unknown material {mid} on {entity['id']}")
@@ -1856,6 +1865,11 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
         if mode == "static_snapshot":
             limits.append({"asset": meta["asset_id"], "feature": "source_deformation", "status": "explicit static_snapshot flatten", "skins": len(doc.get("skins", [])), "animations": len(doc.get("animations", []))})
             continue
+        if any(part.get('face_normals', False) for entity in imported
+               for candidate in (entity, authored_ids.get(entity['id'], entity))
+               for part in active_geometry_parts(candidate)):
+            raise AssetError('Imported deformation with face_normals requires an explicit static_snapshot; '
+                             'source skin or morph normals cannot represent geometric face normals')
         if any(part.get('surface_domain') is not None or part.get('material_coordinates') is not None
                for entity in imported
                for candidate in (entity, authored_ids.get(entity['id'], entity))
@@ -1949,6 +1963,21 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
                 vertices, faces, normals, uv = _read_mesh_source(project / source) if source else _native_geometry(entity)
             checked = validate_mesh_arrays(vertices, faces, normals, uv)
             vertices, faces, normals, uv = (checked[key] for key in ("vertices", "faces", "normals", "uv"))
+            face_normals = bool(part.get('face_normals', False))
+            if face_normals:
+                # Native PLY/OBJ loading discards stored smooth normals under
+                # this source flag. A GLB has one normal per vertex, so retain
+                # each oriented source corner and its UV with a separate vertex.
+                # Derive normals before world conversion; the usual inverse
+                # transform and reflected winding handling below apply once.
+                corners = faces.ravel()
+                triangles_local = vertices[faces].astype(np.float64)
+                flat_normals = _normalise(np.cross(triangles_local[:, 1] - triangles_local[:, 0],
+                                                    triangles_local[:, 2] - triangles_local[:, 0]))
+                vertices = vertices[corners]
+                normals = np.repeat(flat_normals, 3, axis=0)
+                uv = None if uv is None else uv[corners]
+                faces = np.arange(len(corners), dtype=np.int32).reshape(-1, 3)
             mid = effective_material_id(entity, part)
             if uv is None and materials[mid].get("textures"):
                 diagnostic = {"entity": entity["id"], "material": mid, "feature": "TEXCOORD_0", "status": "mapping-required"}
@@ -1964,6 +1993,8 @@ def export_glb(compiled_snapshot, project_dir, output_path, preserve_animation=T
             if uv is not None:
                 attributes["TEXCOORD_0"] = builder.accessor(uv, "VEC2", target=34962)
             primitives.append({"attributes": attributes, "indices": builder.accessor(faces.ravel(), "SCALAR", 5125, target=34963), "mode": 4, "material": material_indices[mid], "extras": {"source_entity_id": entity["id"], "source_part_id": part.get("id")}})
+            if face_normals:
+                primitives[-1]['extras']['imaginery_normal_policy'] = 'geometric_face_corners'
             if actor:
                 primitives[-1]['extras']['imaginery_actor_vertex_start'] = part['vertex_start']
                 if actor_vertex_indices is not None:

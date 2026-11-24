@@ -1,0 +1,219 @@
+{
+  "schema": "imaginery.progress20-metadata-build-attempt.v1",
+  "attempt": "a",
+  "recorded_at_utc": "2026-11-24T12:41:15.429808+00:00",
+  "application_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "status": "failed_before_apply",
+  "reported_execution": {
+    "observation_source": "Parent root observed tools.write_stdin output for session 68210 and supplied the exact command and traceback. No separate stdout/stderr log was saved.",
+    "session_id": 68210,
+    "exit_code": 1,
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/agent/imaginery-5e2d/repo/app",
+      "IMAGINERY_ROOT": "/home/agent/imaginery-5e2d/repo"
+    },
+    "argv": [
+      "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+      "/home/agent/imaginery-5e2d/metadata-reconciliation/reconcile_progress20.py",
+      "--manifest",
+      "/workspace/library-files/imaginery-task-5e2d/archive-build/final-manifest/manifest.json",
+      "--apply",
+      "--report",
+      "/workspace/library-files/imaginery-task-5e2d/archive-build/final-manifest/metadata-applied.json"
+    ],
+    "apply_requested": true,
+    "apply_entered": false,
+    "traceback": "line 752 main; line 734 Reconciliation(args.manifest).build(); line 481 self.update_execution(control, decision_record, history); line 544 execution.setdefault(historic, []).append(copy.deepcopy(execution[current])); AttributeError: 'dict' object has no attribute 'append'",
+    "error_type": "AttributeError",
+    "error_message": "'dict' object has no attribute 'append'",
+    "failure_field": "native_checkpoint_history"
+  },
+  "original_generator": {
+    "path": "/home/agent/imaginery-5e2d/metadata-reconciliation/reconcile_progress20.py",
+    "sha256": "462df2e98bb06939f718664a38b67ec58a34564426787422b7e1389b06d8cf69",
+    "bytes": 56097
+  },
+  "original_manifest": {
+    "path": "/workspace/library-files/imaginery-task-5e2d/archive-build/final-manifest/manifest.json",
+    "sha256": "b584c4fb78f5df40340ee3ec7305cf03fa3b035472c8e2c6cd9234e5b76f1747",
+    "bytes": 203747
+  },
+  "independent_post_failure_checks": {
+    "inherited_metadata_unchanged": [
+      {
+        "path": "REPOSITORY_VERSION.json",
+        "saved_source": "/home/agent/imaginery-5e2d/final-evidence/inherited-unpublished-metadata/REPOSITORY_VERSION.json",
+        "current_source": "/home/agent/imaginery-5e2d/repo/REPOSITORY_VERSION.json",
+        "sha256": "95d965b7d7902192c13b9b80489c23c0d612382f86df30b8c909655c2bb09fa8",
+        "bytes": 2280,
+        "unchanged": true
+      },
+      {
+        "path": "README.md",
+        "saved_source": "/home/agent/imaginery-5e2d/final-evidence/inherited-unpublished-metadata/README.md",
+        "current_source": "/home/agent/imaginery-5e2d/repo/README.md",
+        "sha256": "5c1ba054edb16bc9293a7400d57475435a344ec214796d1704f21fc6a5fad7c9",
+        "bytes": 56335,
+        "unchanged": true
+      },
+      {
+        "path": "docs/development/development_control.json",
+        "saved_source": "/home/agent/imaginery-5e2d/final-evidence/inherited-unpublished-metadata/docs/development/development_control.json",
+        "current_source": "/home/agent/imaginery-5e2d/repo/docs/development/development_control.json",
+        "sha256": "4820a5a75ab056031662fcb847ff49e990d32851215e7511812f9025d66b9210",
+        "bytes": 728878,
+        "unchanged": true
+      },
+      {
+        "path": "docs/development/MASTER_GOAL.md",
+        "saved_source": "/home/agent/imaginery-5e2d/final-evidence/inherited-unpublished-metadata/docs/development/MASTER_GOAL.md",
+        "current_source": "/home/agent/imaginery-5e2d/repo/docs/development/MASTER_GOAL.md",
+        "sha256": "b8229b5ef3145fb41c69f4dae23b917a2fd808c777bf9908a702a776f3a61554",
+        "bytes": 17539,
+        "unchanged": true
+      },
+      {
+        "path": "docs/development/execution_index.json",
+        "saved_source": "/home/agent/imaginery-5e2d/final-evidence/inherited-unpublished-metadata/docs/development/execution_index.json",
+        "current_source": "/home/agent/imaginery-5e2d/repo/docs/development/execution_index.json",
+        "sha256": "89b0abc7c11ef6305c10eb683815e5670c9c020b6f3bb629f4fcd1c4a04575de",
+        "bytes": 123321,
+        "unchanged": true
+      },
+      {
+        "path": "docs/development/cloth_surface_work_index.json",
+        "saved_source": "/home/agent/imaginery-5e2d/final-evidence/inherited-unpublished-metadata/docs/development/cloth_surface_work_index.json",
+        "current_source": "/home/agent/imaginery-5e2d/repo/docs/development/cloth_surface_work_index.json",
+        "sha256": "2bf6d856a648cfbabe0b84bdc5e648e8ad0714cd60b748702b730c55ddfa5cda",
+        "bytes": 14836,
+        "unchanged": true
+      },
+      {
+        "path": "docs/development/cloth_normal_work_index.json",
+        "saved_source": "/home/agent/imaginery-5e2d/final-evidence/inherited-unpublished-metadata/docs/development/cloth_normal_work_index.json",
+        "current_source": "/home/agent/imaginery-5e2d/repo/docs/development/cloth_normal_work_index.json",
+        "sha256": "461cfb6ae4ff1211ad658bf681fe0364f596964d53aad1efa59ed88a061ab586",
+        "bytes": 15460,
+        "unchanged": true
+      },
+      {
+        "path": "docs/development/portrait_surface_work_index.json",
+        "saved_source": "/home/agent/imaginery-5e2d/final-evidence/inherited-unpublished-metadata/docs/development/portrait_surface_work_index.json",
+        "current_source": "/home/agent/imaginery-5e2d/repo/docs/development/portrait_surface_work_index.json",
+        "sha256": "033b09ad35d0bbc1e3b9187b6c424261f53b2fd09281a528b1425480f2085e16",
+        "bytes": 6955,
+        "unchanged": true
+      },
+      {
+        "path": "docs/development/cpu_render_replay_work_index.json",
+        "saved_source": "/home/agent/imaginery-5e2d/final-evidence/inherited-unpublished-metadata/docs/development/cpu_render_replay_work_index.json",
+        "current_source": "/home/agent/imaginery-5e2d/repo/docs/development/cpu_render_replay_work_index.json",
+        "sha256": "94b22c43e258959573c3ec5e88890d5bafa77c4318500ba713fd695b2fbb7ce1",
+        "bytes": 2053,
+        "unchanged": true
+      }
+    ],
+    "publication_root_absent": true,
+    "new_hair_index_absent": true,
+    "original_generator_sha_unchanged": true,
+    "original_manifest_sha_unchanged": true
+  },
+  "repair": {
+    "fixed_generator": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/archive-build/metadata-repair/reconcile_progress20_v2.py",
+      "sha256": "d4d59eb2e48f40faaad443c854113ebf7c8ef1ec3ade6a4fad5246c83052c3a1",
+      "bytes": 56605
+    },
+    "scope": "One history append helper and four existing call-site replacements; archived original remains unchanged.",
+    "prior_dict_history_preserved_as_one_intact_record": true,
+    "prior_list_entries_preserved_in_original_order": true,
+    "existing_criteria_input_validation_and_apply_logic_unchanged": true,
+    "actual_history_field_checks": [
+      {
+        "path": "docs/development/execution_index.json",
+        "field": "continuation_history",
+        "prior_type": "list",
+        "preserved_original_structural_value": true,
+        "unrelated_fields_unchanged": true,
+        "appended_record_exact": true
+      },
+      {
+        "path": "docs/development/execution_index.json",
+        "field": "verification_history",
+        "prior_type": "dict",
+        "preserved_original_structural_value": true,
+        "unrelated_fields_unchanged": true,
+        "appended_record_exact": true
+      },
+      {
+        "path": "docs/development/execution_index.json",
+        "field": "native_checkpoint_history",
+        "prior_type": "dict",
+        "preserved_original_structural_value": true,
+        "unrelated_fields_unchanged": true,
+        "appended_record_exact": true
+      },
+      {
+        "path": "docs/development/execution_index.json",
+        "field": "current_diagnosis_checkpoint_history",
+        "prior_type": "dict",
+        "preserved_original_structural_value": true,
+        "unrelated_fields_unchanged": true,
+        "appended_record_exact": true
+      },
+      {
+        "path": "docs/development/development_control.json",
+        "field": "reconciliation_history",
+        "prior_type": "absent",
+        "preserved_original_structural_value": true,
+        "unrelated_fields_unchanged": true,
+        "appended_record_exact": true
+      },
+      {
+        "path": "docs/development/ink_surface_work_index.json",
+        "field": "qualification_history",
+        "prior_type": "absent",
+        "preserved_original_structural_value": true,
+        "unrelated_fields_unchanged": true,
+        "appended_record_exact": true
+      },
+      {
+        "path": "docs/development/cloth_surface_work_index.json",
+        "field": "qualification_history",
+        "prior_type": "absent",
+        "preserved_original_structural_value": true,
+        "unrelated_fields_unchanged": true,
+        "appended_record_exact": true
+      },
+      {
+        "path": "docs/development/cloth_normal_work_index.json",
+        "field": "qualification_history",
+        "prior_type": "absent",
+        "preserved_original_structural_value": true,
+        "unrelated_fields_unchanged": true,
+        "appended_record_exact": true
+      },
+      {
+        "path": "docs/development/cpu_render_replay_work_index.json",
+        "field": "qualification_history",
+        "prior_type": "absent",
+        "preserved_original_structural_value": true,
+        "unrelated_fields_unchanged": true,
+        "appended_record_exact": true
+      },
+      {
+        "path": "docs/development/portrait_surface_work_index.json",
+        "field": "qualification_history",
+        "prior_type": "absent",
+        "preserved_original_structural_value": true,
+        "unrelated_fields_unchanged": true,
+        "appended_record_exact": true
+      }
+    ]
+  },
+  "metadata_applied_by_recording_agent": false,
+  "native_or_regression_tests_executed_by_recording_agent": false,
+  "prior_failure_rewritten_as_success": false,
+  "remote_mutations": false
+}

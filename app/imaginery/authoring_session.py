@@ -603,11 +603,12 @@ class AuthoringSession:
             surface_domains = request.get('surface_domains', [])
             surface_strokes = request.get('surface_strokes', [])
             material_coordinates = request.get('material_coordinates', [])
-            if any(not isinstance(value, list) for value in (patches, edits, brushes, uv_edits, uv_atlas, topology_refinements, surface_domains, surface_strokes, material_coordinates)):
+            cloth_refinements = request.get('cloth_refinements', [])
+            if any(not isinstance(value, list) for value in (patches, edits, brushes, uv_edits, uv_atlas, topology_refinements, surface_domains, surface_strokes, material_coordinates, cloth_refinements)):
                 raise ValueError('Authoring edits must be explicit lists')
-            if sum(bool(value) for value in (edits, brushes, uv_edits, uv_atlas, topology_refinements, surface_domains, surface_strokes, material_coordinates)) > 1:
+            if sum(bool(value) for value in (edits, brushes, uv_edits, uv_atlas, topology_refinements, surface_domains, surface_strokes, material_coordinates, cloth_refinements)) > 1:
                 raise ValueError('Choose one geometry edit, brush, UV edit, UV atlas, topology refinement, surface binding or surface stroke transaction')
-            if adopt and (patches or edits or brushes or uv_edits or uv_atlas or topology_refinements or surface_domains or surface_strokes or material_coordinates):
+            if adopt and (patches or edits or brushes or uv_edits or uv_atlas or topology_refinements or surface_domains or surface_strokes or material_coordinates or cloth_refinements):
                 raise ValueError('Adopting current source cannot also submit a new mutation')
             proposal = copy.deepcopy(source)
             measurements = []
@@ -617,6 +618,7 @@ class AuthoringSession:
             surface_measurements = []
             surface_paint_measurements = []
             material_coordinate_measurements = []
+            cloth_measurements = []
             for item in patches:
                 if not isinstance(item, dict) or set(item) != {'target', 'patch'} or not isinstance(item['patch'], dict):
                     raise ValueError('Authoring patch needs one target and object patch')
@@ -683,6 +685,13 @@ class AuthoringSession:
                 outcome = apply_topology_refinements(proposal, self.root, topology_refinements)
                 proposal = outcome['source']
                 topology_measurements = outcome['measurements']
+            if cloth_refinements:
+                if any(edit['entity_id'] not in state['owned_entity_ids'] for edit in cloth_refinements):
+                    raise ValueError('Cloth refinement targets an unrelated entity')
+                from .cloth_normals import apply_cloth_refinements
+                outcome = apply_cloth_refinements(proposal, self.root, cloth_refinements)
+                proposal = outcome['source']
+                cloth_measurements = outcome['measurements']
             if surface_domains:
                 if any(edit.get('entity_id') not in state['owned_entity_ids'] for edit in surface_domains):
                     raise ValueError('Surface binding targets an unrelated entity')
@@ -709,7 +718,7 @@ class AuthoringSession:
             protected = copy.deepcopy(state['protected_fields'])
             for pointer in _strings(request.get('protect_fields', []), 'protect_fields'):
                 protected[pointer] = digest(_field(proposal, pointer))
-            if not adopt and not patches and not edits and not uv_edits and not uv_atlas and not topology_refinements and not surface_domains and not surface_strokes and not material_coordinates and protected == state['protected_fields']:
+            if not adopt and not patches and not edits and not uv_edits and not uv_atlas and not topology_refinements and not surface_domains and not surface_strokes and not material_coordinates and not cloth_refinements and protected == state['protected_fields']:
                 raise ValueError('Authoring edit needs a change or explicit protected field')
             # Adoption accepts the live source as-is after comparing it with the old checkpoint.
             producer = state['producer']
@@ -725,7 +734,8 @@ class AuthoringSession:
                                                  **({'topology_measurements': topology_measurements} if topology_refinements else {}),
                                                  **({'surface_measurements': surface_measurements} if surface_domains else {}),
                                                  **({'surface_paint_measurements': surface_paint_measurements} if surface_strokes else {}),
-                                                 **({'material_coordinate_measurements': material_coordinate_measurements} if material_coordinates else {})))
+                                                 **({'material_coordinate_measurements': material_coordinate_measurements} if material_coordinates else {}),
+                                                 **({'cloth_measurements': cloth_measurements} if cloth_refinements else {})))
 
     def observe(self, request):
         with exclusive_file_lock(self._folder(request['session_id']) / 'session.lock'):

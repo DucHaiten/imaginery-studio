@@ -1,0 +1,33 @@
+{
+  "reviewer": "ChatGPT primary agent /root",
+  "selected_trial": "light-repair",
+  "images": [
+    {
+      "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/fine-reference.png",
+      "sha256": "acb5d40e9fda81df6132a9b7ca28e482ac6e0af8544a1b82450eacd1a9bd9abf",
+      "bytes": 314920
+    },
+    {
+      "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/diagnosis/fault.png",
+      "sha256": "69e1a660674e469854b891692305103f6aa3356bf9f8e76c31585ed76f497e69",
+      "bytes": 229466
+    },
+    {
+      "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/diagnosis/material-control.png",
+      "sha256": "04ad7352461fdd3d6d96c482f1d547e24dd358792db4a0d568a3097836a347fa",
+      "bytes": 237681
+    },
+    {
+      "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/diagnosis/light-repair.png",
+      "sha256": "66b4f687cb4ef4dab5b79996cdd8bf5a87ab6694e05ae441edc41808224744b0",
+      "bytes": 314916
+    }
+  ],
+  "observations": [
+    "Directly viewed fine-reference.png, fault.png, material-control.png and light-repair.png from attempt_d at native dimensions.",
+    "Reference has a cyan folded sheet and distinct continuous red stroke. The controlled high-intensity fault washes most cloth nearly white and weakens the red stroke.",
+    "Changing roughness while keeping the light fault leaves broad white clipping and washed fold contrast; this candidate does not visually restore the reference.",
+    "The light-repair candidate restores cyan colour, red-stroke contrast and darker folds, matching the visible reference arrangement. Native sample noise is retained because this comparison uses unfiltered raw renders.",
+    "Select the measured light-repair candidate within this finite intervention. This does not establish that lighting is the unique cause of every appearance fault."
+  ]
+}

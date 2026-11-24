@@ -1,0 +1,742 @@
+{
+  "id": "render_ae18a744951d",
+  "kind": "render",
+  "status": "completed",
+  "source_id": "project_41555d1103e7",
+  "revision": 5,
+  "requested_revision": 5,
+  "actual_source_revision": 5,
+  "project_dir": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project",
+  "output_dir": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d",
+  "created_at": 1795506930.0472944,
+  "started_at": 1795506930.049839,
+  "finished_at": 1795506935.445347,
+  "settings": {
+    "width": 480,
+    "height": 600,
+    "spp": 24,
+    "batch_spp": 8,
+    "integrator": "path",
+    "max_depth": 5,
+    "denoise": true,
+    "aov": false,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "seed": 173,
+    "threads": 2,
+    "memory_budget_bytes": 2000000000
+  },
+  "progress": {
+    "event": "render_finished",
+    "status": "completed",
+    "fraction": 1.0,
+    "revision": 5,
+    "elapsed_seconds": 4.010165103998588,
+    "peak_rss_bytes": 422944768
+  },
+  "error": null,
+  "result": {
+    "status": "completed",
+    "revision": 5,
+    "source_id": "project_41555d1103e7",
+    "snapshot_sha256": "6a56e4e3d1fc80441e5eadbe0b625a1d701f6f6bf452719228b19124fcc9cfbc",
+    "camera": {
+      "position": [
+        0.55,
+        5.8,
+        1.57
+      ],
+      "target": [
+        0.55,
+        1.99,
+        1.57
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 39,
+      "near_clip": 0.02,
+      "far_clip": 1000,
+      "aperture_radius": 0,
+      "focus_distance": 10,
+      "exposure": 0,
+      "profile": "neutral",
+      "distortion": 0,
+      "chromatic_aberration": 0,
+      "grain": 0,
+      "shutter": 0
+    },
+    "display_profile": {
+      "distortion": 0.0,
+      "chromatic_aberration": 0.0,
+      "grain": 0.0,
+      "vignette": 0.0,
+      "contrast": 1.0,
+      "name": "neutral",
+      "exposure_ev": 0.0,
+      "view_transform": "fixed ACES fitted RGB curve then sRGB OETF",
+      "auto_exposure": false,
+      "lens_crop_scale": 1,
+      "lens_edge_policy": "inscribed lens crop; no stretched edge pixels"
+    },
+    "dimensions": [
+      480,
+      600
+    ],
+    "width": 480,
+    "height": 600,
+    "settings": {
+      "width": 480,
+      "height": 600,
+      "spp": 24,
+      "seed": 173,
+      "max_depth": 5,
+      "integrator": "path",
+      "denoise": true,
+      "batch_spp": 8,
+      "tile_size": 512,
+      "aov": false,
+      "transparent_background": false,
+      "release_native_before_postprocess": "auto",
+      "backend": "mitsuba",
+      "device": "cpu"
+    },
+    "paths": {
+      "snapshot": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/snapshot.json",
+      "metadata": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/frame.json",
+      "preview": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/preview.png",
+      "progress": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/progress.json",
+      "linear_exr": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/linear.exr",
+      "png": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/frame.png",
+      "denoised_exr": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/denoised.exr",
+      "raw_png": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/raw.png"
+    },
+    "renderer": {
+      "name": "Mitsuba",
+      "version": "3.9.1",
+      "drjit_version": "1.5.0",
+      "implementation_sha256": "a563d33823cd89892c8b30d98d46d9e3f3042d3a32202b0aea51405e8879befc",
+      "native_core_identity": null,
+      "exr_threadpool_backend": {
+        "installed": false,
+        "observed_native_threads": 2,
+        "dispatch": "upstream_with_available_workers"
+      },
+      "variant": "llvm_ad_rgb",
+      "device": "CPU · Mitsuba LLVM/Embree",
+      "backend": "mitsuba",
+      "device_type": "cpu",
+      "device_selection": {
+        "id": "mitsuba:cpu",
+        "backend": "mitsuba",
+        "device": "cpu",
+        "device_type": "cpu",
+        "device_index": null,
+        "variant": "llvm_ad_rgb",
+        "label": "CPU · Mitsuba LLVM/Embree",
+        "name": "x86_64",
+        "vendor": "CPU",
+        "available": true,
+        "hardware_render_verified": true,
+        "requested_backend": "mitsuba",
+        "requested_device": "cpu",
+        "automatic_cpu_selection": false,
+        "required_features": [],
+        "feature_rejections": []
+      },
+      "native_curve_backend": null,
+      "native_null_surface_backend": null,
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "thread_count": 2,
+      "thread_configuration": {
+        "requested": 2,
+        "request_source": "settings",
+        "environment_limit": 2,
+        "configured": 2,
+        "scope": "Dr.Jit CPU worker pool",
+        "observed": 2,
+        "native_api": "drjit.thread_count",
+        "request_honored": true
+      }
+    },
+    "scene_audit": {
+      "materials": {
+        "room-material-floor": {
+          "source_type": "principled",
+          "source_id": "room-material-floor",
+          "field_manifest": null,
+          "parameterization": "Mitsuba native, not full OpenPBR",
+          "texture_factors": {
+            "values": {},
+            "default": 1,
+            "applied_channels": [],
+            "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+          },
+          "unapplied_texture_layers": [],
+          "bsdf_plugin": "principled"
+        },
+        "room-material-wood": {
+          "source_type": "principled",
+          "source_id": "room-material-wood",
+          "field_manifest": null,
+          "parameterization": "Mitsuba native, not full OpenPBR",
+          "texture_factors": {
+            "values": {},
+            "default": 1,
+            "applied_channels": [],
+            "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+          },
+          "unapplied_texture_layers": [],
+          "bsdf_plugin": "principled"
+        },
+        "room-material-metal": {
+          "source_type": "principled",
+          "source_id": "room-material-metal",
+          "field_manifest": null,
+          "parameterization": "Mitsuba native, not full OpenPBR",
+          "texture_factors": {
+            "values": {},
+            "default": 1,
+            "applied_channels": [],
+            "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+          },
+          "unapplied_texture_layers": [],
+          "bsdf_plugin": "principled"
+        },
+        "room-material-cloth-paint-1b4aafbcd28dd366ae69": {
+          "source_type": "principled",
+          "source_id": "room-material-cloth-paint-1b4aafbcd28dd366ae69",
+          "field_manifest": null,
+          "parameterization": "Mitsuba native, not full OpenPBR",
+          "texture_factors": {
+            "values": {},
+            "default": 1,
+            "applied_channels": [
+              "base_color",
+              "roughness"
+            ],
+            "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+          },
+          "unapplied_texture_layers": [],
+          "bsdf_plugin": "principled"
+        }
+      },
+      "shapes": {
+        "[\"room-floor\",null]": {
+          "entity_id": "room-floor",
+          "part_id": null,
+          "material_id": "room-material-floor",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/compiled-input/files/9ee993c20fca31e3ee13/mesh-96826f287975cc19e97f3d3c52887d8001ae53a9a4e59eeff04329b83f1f8af7.ply",
+          "native_type": "ply"
+        },
+        "[\"room-door-leaf\",null]": {
+          "entity_id": "room-door-leaf",
+          "part_id": null,
+          "material_id": "room-material-wood",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/compiled-input/files/9ee993c20fca31e3ee13/mesh-10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93.ply",
+          "native_type": "ply"
+        },
+        "[\"room-table-top\",null]": {
+          "entity_id": "room-table-top",
+          "part_id": null,
+          "material_id": "room-material-wood",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/compiled-input/files/9ee993c20fca31e3ee13/mesh-82119cb4592f8c247d92666dd0f9a175f0b3532b5687b293ac9a4a6d11b73e37.ply",
+          "native_type": "ply"
+        },
+        "[\"room-chair-seat\",null]": {
+          "entity_id": "room-chair-seat",
+          "part_id": null,
+          "material_id": "room-material-wood",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/compiled-input/files/9ee993c20fca31e3ee13/mesh-473a1b65392ce0914cce44dfe7eed29272d6f2e564347497b49d442d32ac4600.ply",
+          "native_type": "ply"
+        },
+        "[\"room-lamp-base\",null]": {
+          "entity_id": "room-lamp-base",
+          "part_id": null,
+          "material_id": "room-material-metal",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/compiled-input/files/9ee993c20fca31e3ee13/mesh-1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501.ply",
+          "native_type": "ply"
+        },
+        "[\"room-curtain\",null]": {
+          "entity_id": "room-curtain",
+          "part_id": null,
+          "material_id": "room-material-cloth-paint-1b4aafbcd28dd366ae69",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/compiled-input/files/5fbe4606ff5d625ccc1a/material-e926cb42583da605e91530dceb1acec1335d289c2fde0b642dbff9327a02dd27.ply",
+          "native_type": "ply"
+        },
+        "[\"room-curtain-rod\",null]": {
+          "entity_id": "room-curtain-rod",
+          "part_id": null,
+          "material_id": "room-material-metal",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/compiled-input/files/9ee993c20fca31e3ee13/mesh-b4a6a648fb5a0b64307b6ee47f8526498e42509b80c83f118909ff44828a811c.ply",
+          "native_type": "ply"
+        }
+      },
+      "lights": {
+        "room-lamp-light": {
+          "type": "point",
+          "emission_direction": "local +Z",
+          "intensity": 95.0,
+          "quantity": "RGB radiant intensity"
+        }
+      },
+      "coordinate_system": "metres, right handed, Z up",
+      "rotation_order": "local X then Y then Z, degrees",
+      "camera_fov_axis": "vertical",
+      "integrator_selection": {
+        "requested": "path",
+        "native": "path",
+        "has_participating_media": false,
+        "has_null_surfaces": false,
+        "null_surface_material_ids": [],
+        "reason": "opaque surface path transport is equivalent without media or null transmission",
+        "native_plugin": "path"
+      },
+      "unused_source_materials_not_loaded": [
+        "default",
+        "room-material-bulb",
+        "room-material-cloth",
+        "room-material-plaster",
+        "room-material-shade"
+      ],
+      "directional_emitters": [],
+      "shape_index_mapping": [
+        {
+          "index": 1,
+          "native_id": "[\"room-floor\",null]"
+        },
+        {
+          "index": 2,
+          "native_id": "[\"room-door-leaf\",null]"
+        },
+        {
+          "index": 3,
+          "native_id": "[\"room-table-top\",null]"
+        },
+        {
+          "index": 4,
+          "native_id": "[\"room-chair-seat\",null]"
+        },
+        {
+          "index": 5,
+          "native_id": "[\"room-lamp-base\",null]"
+        },
+        {
+          "index": 6,
+          "native_id": "[\"room-curtain\",null]"
+        },
+        {
+          "index": 7,
+          "native_id": "[\"room-curtain-rod\",null]"
+        }
+      ],
+      "shape_index_warning": "AOV indices may mix under partial pixel coverage; exact selection uses a native camera ray and source IDs.",
+      "unique_native_bitmap_objects": 2,
+      "scene_cache": {
+        "hit": false,
+        "content_sha256": "f35b55352fe63c5f434cbdfe7c3f140f7f6a2a52a4fd3f88d0d03aa42adc98ee",
+        "camera_pose_updated": true,
+        "key_excludes": "camera pose, display controls, source revision, sampling count and random seed",
+        "asset_validation": "resolved path, byte size and modification timestamp"
+      }
+    },
+    "color": {
+      "raw_exr": "linear RGB scene radiance, no exposure or lens effects",
+      "png": "fixed camera exposure + ACES fitted + sRGB + selected display profile"
+    },
+    "motion_blur": {
+      "applied": false,
+      "shutter_seconds_requested": 0,
+      "method": "instantaneous source snapshot; timeline motion blur requires external temporal supersampling"
+    },
+    "memory": {
+      "released_before_postprocess": false,
+      "release_native_before_postprocess_policy": "auto",
+      "automatic_release_pixel_threshold": 8000000,
+      "peak_rss_bytes": 422944768,
+      "scope": "this native worker process"
+    },
+    "sampling": {
+      "requested_spp": 24,
+      "max_wavefront_samples_per_batch": 1048576,
+      "tile_size": 512,
+      "complete_pixel_samples": 6912000,
+      "tile_mapping": "opaque tile coordinates delegated to the unchanged native full-frame camera; no upscaling",
+      "native_batches": 9
+    },
+    "timing": {
+      "build_seconds": 0.14700969399928,
+      "render_seconds_synchronized": 2.551958015999844,
+      "total_seconds": 4.009329941000033
+    },
+    "denoise": {
+      "algorithm": "Intel Open Image Denoise RT",
+      "binding_version": "2.5.1.0",
+      "device": "CPU",
+      "hdr": true,
+      "quality": "high",
+      "clean_aux": false,
+      "auxiliary": [
+        "albedo",
+        "normal"
+      ],
+      "raw_linear_unchanged": true,
+      "seconds_synchronized": 0.3727031340004032,
+      "nature": "learned denoising postprocess; raw Monte Carlo radiance remains a separate file"
+    },
+    "finite": true,
+    "mean_linear_rgb": [
+      0.2679294943809509,
+      0.4104051887989044,
+      0.43621930480003357
+    ]
+  },
+  "cancel_requested": false,
+  "basis": {
+    "source_hash": "7cdd141b59fa2262702cc35f8c861c3bf550efef7d39cd97e327d0167bfc50f6",
+    "assets": [
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93.ply",
+        "sha256": "10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501.ply",
+        "sha256": "1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501",
+        "bytes": 6254
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-473a1b65392ce0914cce44dfe7eed29272d6f2e564347497b49d442d32ac4600.ply",
+        "sha256": "473a1b65392ce0914cce44dfe7eed29272d6f2e564347497b49d442d32ac4600",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-745b66efb8773c179b2922de29a2f8c49938a151e31483a8a8b060abc8eac57c.ply",
+        "sha256": "745b66efb8773c179b2922de29a2f8c49938a151e31483a8a8b060abc8eac57c",
+        "bytes": 29726
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-82119cb4592f8c247d92666dd0f9a175f0b3532b5687b293ac9a4a6d11b73e37.ply",
+        "sha256": "82119cb4592f8c247d92666dd0f9a175f0b3532b5687b293ac9a4a6d11b73e37",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-96826f287975cc19e97f3d3c52887d8001ae53a9a4e59eeff04329b83f1f8af7.ply",
+        "sha256": "96826f287975cc19e97f3d3c52887d8001ae53a9a4e59eeff04329b83f1f8af7",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-b4a6a648fb5a0b64307b6ee47f8526498e42509b80c83f118909ff44828a811c.ply",
+        "sha256": "b4a6a648fb5a0b64307b6ee47f8526498e42509b80c83f118909ff44828a811c",
+        "bytes": 6254
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-bafefdd95fba5383368eab953da6812cf30f717fe51d0c730df16306674ba20d.ply",
+        "sha256": "bafefdd95fba5383368eab953da6812cf30f717fe51d0c730df16306674ba20d",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-fe5499f61b57196a6d8b99f242a2361e44fadb4a346707388b7be6dc609ecc7b.ply",
+        "sha256": "fe5499f61b57196a6d8b99f242a2361e44fadb4a346707388b7be6dc609ecc7b",
+        "bytes": 29726
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-324b3688ac6b9c78e0e4ffa86f345d83cf21e5b0c2a44d687eb4ba6c21f5e45d.npz",
+        "sha256": "324b3688ac6b9c78e0e4ffa86f345d83cf21e5b0c2a44d687eb4ba6c21f5e45d",
+        "bytes": 4964
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-362b3dc752669d03e1e112adb09e7dbc345336698bf346f85d5835ecfd11f80d.npz",
+        "sha256": "362b3dc752669d03e1e112adb09e7dbc345336698bf346f85d5835ecfd11f80d",
+        "bytes": 1372
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-78bde98d246f3e086f80bd1008925314ccf6e7e6f3498a72c662d7ba30fc3155.npz",
+        "sha256": "78bde98d246f3e086f80bd1008925314ccf6e7e6f3498a72c662d7ba30fc3155",
+        "bytes": 22548
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-7d1626dd91b9045a2601efef4f4c438894ac7b53ddd3db5fe6d0a5cf653ddafd.npz",
+        "sha256": "7d1626dd91b9045a2601efef4f4c438894ac7b53ddd3db5fe6d0a5cf653ddafd",
+        "bytes": 4964
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-9da53b508b655ec2156a48fe05bd6d7d9a9d1c4b8b40d77e80017f9bc3266193.npz",
+        "sha256": "9da53b508b655ec2156a48fe05bd6d7d9a9d1c4b8b40d77e80017f9bc3266193",
+        "bytes": 1372
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-9dcc685893b25e9293ebbc1ae77c1b1905398e7e504d2fc33025acd261e6b614.npz",
+        "sha256": "9dcc685893b25e9293ebbc1ae77c1b1905398e7e504d2fc33025acd261e6b614",
+        "bytes": 1372
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-b59918e8e690530791c3d9e4b04146b36ed5313b64436b60ad278266aba2f144.npz",
+        "sha256": "b59918e8e690530791c3d9e4b04146b36ed5313b64436b60ad278266aba2f144",
+        "bytes": 1372
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-bbcc7883cc5647f3c5c02ff35a7aa3f5f08c33cd1badbb3eef42bab391d9a38e.npz",
+        "sha256": "bbcc7883cc5647f3c5c02ff35a7aa3f5f08c33cd1badbb3eef42bab391d9a38e",
+        "bytes": 1372
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-back-3d2fe651b629e3e7823c/mesh.ply",
+        "sha256": "0f60415a3e96baad9321bdfb67e73e98a1c308ee4b2b92771f9cd7e3ba155b5a",
+        "bytes": 7279
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-back-3d2fe651b629e3e7823c/part-body-2dcf8842.ply",
+        "sha256": "0f60415a3e96baad9321bdfb67e73e98a1c308ee4b2b92771f9cd7e3ba155b5a",
+        "bytes": 7279
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-front-08d37c763b269404eecb/mesh.ply",
+        "sha256": "ef4782df2d68cfa4793c37b87a18bf187d8434f1d101a887781a5600b58afa3e",
+        "bytes": 5099
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-front-08d37c763b269404eecb/part-body-2dcf8842.ply",
+        "sha256": "ef4782df2d68cfa4793c37b87a18bf187d8434f1d101a887781a5600b58afa3e",
+        "bytes": 5099
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-left-70276c205d8fec0e8df4/mesh.ply",
+        "sha256": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+        "bytes": 1610
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-left-70276c205d8fec0e8df4/part-body-2dcf8842.ply",
+        "sha256": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+        "bytes": 1610
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-right-665868a896ccf52f1be6/mesh.ply",
+        "sha256": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+        "bytes": 1610
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-right-665868a896ccf52f1be6/part-body-2dcf8842.ply",
+        "sha256": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+        "bytes": 1610
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/surface_domains/domain-99bff9a6533d213f0eafab18d53834986bc92b7afc02e1b2e9f658c582c4ce5c.json",
+        "sha256": "99bff9a6533d213f0eafab18d53834986bc92b7afc02e1b2e9f658c582c4ce5c",
+        "bytes": 18037
+      }
+    ],
+    "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+    "geometry_compiler_sha256": "d0808ebfba5cd5549930ad012b65aa8f3bc42730c9f5dd1983e2433c30acb2bc",
+    "content_fingerprint": "943ee6756048150f11fc35db4256d4b9099cfee05092fe4a76c0309e1e8ae794",
+    "fingerprint": "5c5538e787ba26f20d413b50c984196c4c0a669e412cd37a36985a3fc233813b"
+  },
+  "input_basis": {
+    "source_hash": "7cdd141b59fa2262702cc35f8c861c3bf550efef7d39cd97e327d0167bfc50f6",
+    "assets": [
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93.ply",
+        "sha256": "10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501.ply",
+        "sha256": "1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501",
+        "bytes": 6254
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-473a1b65392ce0914cce44dfe7eed29272d6f2e564347497b49d442d32ac4600.ply",
+        "sha256": "473a1b65392ce0914cce44dfe7eed29272d6f2e564347497b49d442d32ac4600",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-745b66efb8773c179b2922de29a2f8c49938a151e31483a8a8b060abc8eac57c.ply",
+        "sha256": "745b66efb8773c179b2922de29a2f8c49938a151e31483a8a8b060abc8eac57c",
+        "bytes": 29726
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-82119cb4592f8c247d92666dd0f9a175f0b3532b5687b293ac9a4a6d11b73e37.ply",
+        "sha256": "82119cb4592f8c247d92666dd0f9a175f0b3532b5687b293ac9a4a6d11b73e37",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-96826f287975cc19e97f3d3c52887d8001ae53a9a4e59eeff04329b83f1f8af7.ply",
+        "sha256": "96826f287975cc19e97f3d3c52887d8001ae53a9a4e59eeff04329b83f1f8af7",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-b4a6a648fb5a0b64307b6ee47f8526498e42509b80c83f118909ff44828a811c.ply",
+        "sha256": "b4a6a648fb5a0b64307b6ee47f8526498e42509b80c83f118909ff44828a811c",
+        "bytes": 6254
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-bafefdd95fba5383368eab953da6812cf30f717fe51d0c730df16306674ba20d.ply",
+        "sha256": "bafefdd95fba5383368eab953da6812cf30f717fe51d0c730df16306674ba20d",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/authoring/mesh-fe5499f61b57196a6d8b99f242a2361e44fadb4a346707388b7be6dc609ecc7b.ply",
+        "sha256": "fe5499f61b57196a6d8b99f242a2361e44fadb4a346707388b7be6dc609ecc7b",
+        "bytes": 29726
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-324b3688ac6b9c78e0e4ffa86f345d83cf21e5b0c2a44d687eb4ba6c21f5e45d.npz",
+        "sha256": "324b3688ac6b9c78e0e4ffa86f345d83cf21e5b0c2a44d687eb4ba6c21f5e45d",
+        "bytes": 4964
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-362b3dc752669d03e1e112adb09e7dbc345336698bf346f85d5835ecfd11f80d.npz",
+        "sha256": "362b3dc752669d03e1e112adb09e7dbc345336698bf346f85d5835ecfd11f80d",
+        "bytes": 1372
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-78bde98d246f3e086f80bd1008925314ccf6e7e6f3498a72c662d7ba30fc3155.npz",
+        "sha256": "78bde98d246f3e086f80bd1008925314ccf6e7e6f3498a72c662d7ba30fc3155",
+        "bytes": 22548
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-7d1626dd91b9045a2601efef4f4c438894ac7b53ddd3db5fe6d0a5cf653ddafd.npz",
+        "sha256": "7d1626dd91b9045a2601efef4f4c438894ac7b53ddd3db5fe6d0a5cf653ddafd",
+        "bytes": 4964
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-9da53b508b655ec2156a48fe05bd6d7d9a9d1c4b8b40d77e80017f9bc3266193.npz",
+        "sha256": "9da53b508b655ec2156a48fe05bd6d7d9a9d1c4b8b40d77e80017f9bc3266193",
+        "bytes": 1372
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-9dcc685893b25e9293ebbc1ae77c1b1905398e7e504d2fc33025acd261e6b614.npz",
+        "sha256": "9dcc685893b25e9293ebbc1ae77c1b1905398e7e504d2fc33025acd261e6b614",
+        "bytes": 1372
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-b59918e8e690530791c3d9e4b04146b36ed5313b64436b60ad278266aba2f144.npz",
+        "sha256": "b59918e8e690530791c3d9e4b04146b36ed5313b64436b60ad278266aba2f144",
+        "bytes": 1372
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-authoring/baseline-bbcc7883cc5647f3c5c02ff35a7aa3f5f08c33cd1badbb3eef42bab391d9a38e.npz",
+        "sha256": "bbcc7883cc5647f3c5c02ff35a7aa3f5f08c33cd1badbb3eef42bab391d9a38e",
+        "bytes": 1372
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-back-3d2fe651b629e3e7823c/mesh.ply",
+        "sha256": "0f60415a3e96baad9321bdfb67e73e98a1c308ee4b2b92771f9cd7e3ba155b5a",
+        "bytes": 7279
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-back-3d2fe651b629e3e7823c/part-body-2dcf8842.ply",
+        "sha256": "0f60415a3e96baad9321bdfb67e73e98a1c308ee4b2b92771f9cd7e3ba155b5a",
+        "bytes": 7279
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-front-08d37c763b269404eecb/mesh.ply",
+        "sha256": "ef4782df2d68cfa4793c37b87a18bf187d8434f1d101a887781a5600b58afa3e",
+        "bytes": 5099
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-front-08d37c763b269404eecb/part-body-2dcf8842.ply",
+        "sha256": "ef4782df2d68cfa4793c37b87a18bf187d8434f1d101a887781a5600b58afa3e",
+        "bytes": 5099
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-left-70276c205d8fec0e8df4/mesh.ply",
+        "sha256": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+        "bytes": 1610
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-left-70276c205d8fec0e8df4/part-body-2dcf8842.ply",
+        "sha256": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+        "bytes": 1610
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-right-665868a896ccf52f1be6/mesh.ply",
+        "sha256": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+        "bytes": 1610
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/room-wall-right-665868a896ccf52f1be6/part-body-2dcf8842.ply",
+        "sha256": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+        "bytes": 1610
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/geometry/surface_domains/domain-99bff9a6533d213f0eafab18d53834986bc92b7afc02e1b2e9f658c582c4ce5c.json",
+        "sha256": "99bff9a6533d213f0eafab18d53834986bc92b7afc02e1b2e9f658c582c4ce5c",
+        "bytes": 18037
+      }
+    ],
+    "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+    "geometry_compiler_sha256": "d0808ebfba5cd5549930ad012b65aa8f3bc42730c9f5dd1983e2433c30acb2bc",
+    "content_fingerprint": "943ee6756048150f11fc35db4256d4b9099cfee05092fe4a76c0309e1e8ae794",
+    "fingerprint": "5c5538e787ba26f20d413b50c984196c4c0a669e412cd37a36985a3fc233813b"
+  },
+  "retained_source_manifest": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/input/closure.json",
+  "input_manifest": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/input/closure.json",
+  "detached": false,
+  "resource_lineage": {
+    "lineage_id": "4e2ccef7075d47f7b5b2f020fa2f4fe3",
+    "owner_scope": "native-job:/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project",
+    "work_id": "render_ae18a744951d",
+    "label": "render_ae18a744951d",
+    "parent_lineage": null,
+    "root_lineage": "4e2ccef7075d47f7b5b2f020fa2f4fe3",
+    "age_sequence": 3,
+    "ready_at": 1795506929.209907,
+    "created_at": 1795506929.2099073
+  },
+  "owner_pid": 14,
+  "owner_identity": "linux:14:1269747",
+  "resource_policy": "FIFO CPU/RAM/VRAM reservations shared by processes and projects; measured worker RSS bound; resident idle cache remains accounted and evictable",
+  "compile_content_hash": "4638027ddef69d4911a9d786355ae57bfc7894e27180c458ece97f17251276fa",
+  "camera_override": {
+    "position": [
+      0.55,
+      5.8,
+      1.57
+    ],
+    "target": [
+      0.55,
+      1.99,
+      1.57
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 39
+  },
+  "released_idle_cache_before_compile": true,
+  "resource_admission": {
+    "owner_pid": 14,
+    "owner_identity": "linux:14:1269747",
+    "resources": {
+      "cpu": 2,
+      "ram_bytes": 2000000000,
+      "vram_bytes": 0
+    },
+    "label": "render:render_ae18a744951d",
+    "state": "active",
+    "admitted_at": 1795506930.1740859,
+    "wait_seconds": 0.001463194999814732,
+    "sequence": 4,
+    "lineage_id": "4e2ccef7075d47f7b5b2f020fa2f4fe3",
+    "lineage_age_sequence": 3,
+    "lineage_root": "4e2ccef7075d47f7b5b2f020fa2f4fe3"
+  },
+  "compiled_manifest": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/compiled-input/closure.json",
+  "retained_compiled_manifest": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/project/renders/render_ae18a744951d/compiled-input/closure.json",
+  "worker_pid": 420,
+  "worker_reused": false,
+  "peak_worker_rss_bytes": 423972864,
+  "output_artifacts": {
+    "frame.png": "53d6941f254ac61ba014e6985eb41213840145e166ff7509c5c65dcffd3ba403",
+    "frame.json": "8e39b792299453eb8d11564221f73fc099d940091d559187b676354231104dab",
+    "snapshot.json": "efb9f8b56bb78fc08462fa47d822da7573a6a0aaededc035242404b8b8e36078"
+  },
+  "current_revision": 5,
+  "is_current": true,
+  "owner_alive": true
+}

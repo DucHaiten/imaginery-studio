@@ -1,0 +1,257 @@
+{
+  "schema": "imaginery.cloth-surface-qualification.v1",
+  "task_id": "P2-CLOTH-SURFACE-01",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "harness": {
+    "path": "/home/agent/imaginery-5e2d/repo/tools/qualify_cloth_surface_v051.py",
+    "sha256": "a876e85c6267f268c971b020ab55a3a41c0a8e2a87ba6fd67961f36a610c936b",
+    "bytes": 50781
+  },
+  "process_instance": "6dc4bc672b3740e0a42414d71f064b26",
+  "settings": {
+    "width": 640,
+    "height": 800,
+    "spp": 48,
+    "batch_spp": 16,
+    "seed": 173,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "integrator": "path",
+    "max_depth": 5,
+    "denoise": true,
+    "aov": false,
+    "threads": 2,
+    "memory_budget_bytes": 2000000000
+  },
+  "preview_settings": {
+    "width": 480,
+    "height": 600,
+    "spp": 24,
+    "batch_spp": 8,
+    "seed": 173,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "integrator": "path",
+    "max_depth": 5,
+    "denoise": true,
+    "aov": false,
+    "threads": 2,
+    "memory_budget_bytes": 2000000000
+  },
+  "diagnosis_settings": {
+    "width": 384,
+    "height": 480,
+    "spp": 48,
+    "batch_spp": 16,
+    "seed": 173,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "integrator": "path",
+    "max_depth": 5,
+    "denoise": false,
+    "aov": false,
+    "tile_size": 256,
+    "transparent_background": false,
+    "release_native_before_postprocess": true
+  },
+  "cameras": {
+    "front": {
+      "position": [
+        0.55,
+        5.8,
+        1.57
+      ],
+      "target": [
+        0.55,
+        1.99,
+        1.57
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 39
+    },
+    "back": {
+      "position": [
+        0.55,
+        -1.8,
+        1.57
+      ],
+      "target": [
+        0.55,
+        1.99,
+        1.57
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 39
+    },
+    "grazing": {
+      "position": [
+        2.7,
+        3.7,
+        1.55
+      ],
+      "target": [
+        0.55,
+        1.99,
+        1.55
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 42
+    },
+    "edge": {
+      "position": [
+        1.64,
+        2.042,
+        1.4
+      ],
+      "target": [
+        1.3868,
+        2.0325,
+        1.4
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 12,
+      "near_clip": 0.001
+    },
+    "room": {
+      "position": [
+        1.68,
+        -1.472,
+        1.65
+      ],
+      "target": [
+        0,
+        0.55,
+        1.1
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 66
+    }
+  },
+  "lights": {
+    "A": {
+      "position": [
+        -1.8,
+        4.6,
+        3.4
+      ],
+      "color": [
+        1.0,
+        0.95,
+        0.86
+      ],
+      "intensity": 95.0
+    },
+    "B": {
+      "position": [
+        2.5,
+        -0.3,
+        3.1
+      ],
+      "color": [
+        0.88,
+        0.95,
+        1.0
+      ],
+      "intensity": 95.0
+    }
+  },
+  "strokes": [
+    {
+      "stroke_id": "front-red-stripe",
+      "uv_path_m": [
+        [
+          0.2,
+          0.75
+        ],
+        [
+          1.45,
+          0.75
+        ]
+      ],
+      "radius_m": 0.035,
+      "opacity": 1,
+      "falloff": "smoothstep",
+      "base_color": [
+        0.72,
+        0.022,
+        0.014
+      ]
+    },
+    {
+      "stroke_id": "back-gold-diagonal",
+      "uv_path_m": [
+        [
+          1.95,
+          0.45
+        ],
+        [
+          3.1,
+          1.7
+        ]
+      ],
+      "radius_m": 0.035,
+      "opacity": 1,
+      "falloff": "smoothstep",
+      "base_color": [
+        0.78,
+        0.48,
+        0.045
+      ]
+    },
+    {
+      "stroke_id": "front-satin-patch",
+      "uv_path_m": [
+        [
+          0.82,
+          1.42
+        ]
+      ],
+      "radius_m": 0.24,
+      "opacity": 1,
+      "falloff": "smoothstep",
+      "roughness": 0.065
+    },
+    {
+      "stroke_id": "back-satin-patch",
+      "uv_path_m": [
+        [
+          2.52,
+          1.42
+        ]
+      ],
+      "radius_m": 0.24,
+      "opacity": 1,
+      "falloff": "smoothstep",
+      "roughness": 0.065
+    }
+  ],
+  "geometry_edit_m": [
+    0.014,
+    -0.008,
+    0
+  ],
+  "inspection_visibility": "Temporarily hide four owned walls for dedicated cloth views; restore their exact visible values before final room render and export.",
+  "full_P2_complete": false,
+  "product_accepted": false
+}

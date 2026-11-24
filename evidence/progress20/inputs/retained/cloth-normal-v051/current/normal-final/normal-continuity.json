@@ -1,0 +1,245 @@
+{
+  "schema": "imaginery.cloth-normal-continuity.v1",
+  "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "source_contract": {
+    "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/contract.json",
+    "sha256": "6ac4669470f8acfd8f4bd448b7165cbd5ad73996e50a0ec395f9814a5c5303ef",
+    "bytes": 3720
+  },
+  "measurement_script": {
+    "path": "/workspace/library-files/imaginery-task-565b/cloth-diagnosis/measure_cloth_normal_continuity.py",
+    "sha256": "027558eb21ee63ec82940e3b7096d425a9b2e604b267d20d0d045fce4b04d378",
+    "bytes": 5183
+  },
+  "source_records": {
+    "before": {
+      "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/before-source.json",
+      "sha256": "15e0b811fa9eb2712be6d9eadc201b76958cb3b009e07572b116fef5bfd18892",
+      "bytes": 154140
+    },
+    "after": {
+      "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/after-source.json",
+      "sha256": "926d0dd67949516da7a48ba0043f06c09e36bdc9e8bd2241f2ce90e59019bdc9",
+      "bytes": 312209
+    }
+  },
+  "method": "Read stored PLY normals; normalize only for angular measurement; measure every unique mesh edge within front/back chart and every triangle-corner alignment to its geometric normal. Physical rim charts are excluded from smooth-region statistics.",
+  "baseline": {
+    "mesh": {
+      "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/project/geometry/authoring/mesh-954c8224dd5ea756cc5cd46fd8b7915b4a0def17ac24c517d5bef27f92fae721.ply",
+      "sha256": "954c8224dd5ea756cc5cd46fd8b7915b4a0def17ac24c517d5bef27f92fae721",
+      "bytes": 384305
+    },
+    "domain": {
+      "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/project/geometry/surface_domains/domain-47485b8ae2a230a4e2a9795c3825a1a4cf3258891271fe8681b6a440edf5fe43.json",
+      "sha256": "47485b8ae2a230a4e2a9795c3825a1a4cf3258891271fe8681b6a440edf5fe43",
+      "bytes": 226803
+    },
+    "source_digest": "3512fec83ad51adfd38ff6032eaecad6a987a7b34cdf2dc13bc4fbbe31665530",
+    "entity_face_normals": false,
+    "part_face_normals": false,
+    "normal_policy": null,
+    "smooth_regions": {
+      "front": {
+        "chart_id": "surface-5a8d1096d6d9d9083fd59e9c1d35a8839f863750a00fcfed76d744c9437c7ec7:chart:0",
+        "face_count": 6144,
+        "vertex_count": 3185,
+        "unique_within_chart_edges": 9328,
+        "stored_unit_length_absolute_error": {
+          "count": 3185,
+          "minimum": 1.0684453322085119e-11,
+          "median": 1.3897244910410222e-08,
+          "mean": 1.4463283991567367e-08,
+          "percentile_95": 2.8969711562965018e-08,
+          "percentile_99": 3.397943094007871e-08,
+          "maximum": 4.083296523127444e-08
+        },
+        "neighbor_normal_dot": {
+          "count": 9328,
+          "minimum": 0.8468381649132954,
+          "median": 0.9973300842219928,
+          "mean": 0.9781190631111399,
+          "percentile_95": 0.9999967861129184,
+          "percentile_99": 0.9999997489663804,
+          "maximum": 0.9999999978395985
+        },
+        "neighbor_normal_angle_degrees": {
+          "count": 9328,
+          "minimum": 0.003766212910933371,
+          "median": 4.187772398209721,
+          "mean": 8.07956614641296,
+          "percentile_95": 27.12495024013913,
+          "percentile_99": 30.757489769913477,
+          "maximum": 32.13058181866311
+        },
+        "face_corner_normal_geometric_alignment_dot": {
+          "count": 18432,
+          "minimum": 0.9496619831608374,
+          "median": 0.9960838923154754,
+          "mean": 0.9904312478675882,
+          "percentile_95": 0.9999812132719033,
+          "percentile_99": 0.9999988673869616,
+          "maximum": 1.0
+        },
+        "reversed_neighbor_pairs": 0,
+        "reversed_face_corner_normals": 0,
+        "physical_rim_charts_excluded": true
+      },
+      "back": {
+        "chart_id": "surface-5a8d1096d6d9d9083fd59e9c1d35a8839f863750a00fcfed76d744c9437c7ec7:chart:1",
+        "face_count": 6144,
+        "vertex_count": 3185,
+        "unique_within_chart_edges": 9328,
+        "stored_unit_length_absolute_error": {
+          "count": 3185,
+          "minimum": 2.5945912085489908e-11,
+          "median": 1.3770225404385883e-08,
+          "mean": 1.4329328809717287e-08,
+          "percentile_95": 2.855076894903163e-08,
+          "percentile_99": 3.304640575407798e-08,
+          "maximum": 3.9204570922990456e-08
+        },
+        "neighbor_normal_dot": {
+          "count": 9328,
+          "minimum": 0.8468381423060927,
+          "median": 0.9973300845909351,
+          "mean": 0.9781190630330342,
+          "percentile_95": 0.9999967861588074,
+          "percentile_99": 0.9999997489619641,
+          "maximum": 0.9999999978397048
+        },
+        "neighbor_normal_angle_degrees": {
+          "count": 9328,
+          "minimum": 0.0037661202020219855,
+          "median": 4.187772108779965,
+          "mean": 8.07956614227501,
+          "percentile_95": 27.124949387036754,
+          "percentile_99": 30.757490613605047,
+          "maximum": 32.13058425411607
+        },
+        "face_corner_normal_geometric_alignment_dot": {
+          "count": 18432,
+          "minimum": 0.9496619845119509,
+          "median": 0.9960838918147525,
+          "mean": 0.9904312478515602,
+          "percentile_95": 0.9999812132458291,
+          "percentile_99": 0.9999988673629873,
+          "maximum": 1.0
+        },
+        "reversed_neighbor_pairs": 0,
+        "reversed_face_corner_normals": 0,
+        "physical_rim_charts_excluded": true
+      }
+    }
+  },
+  "candidate": {
+    "mesh": {
+      "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/project/geometry/authoring/mesh-4f62170d0216b5cab468473ef34bfefe47c9d5c3bead022600392e4b465b599a.ply",
+      "sha256": "4f62170d0216b5cab468473ef34bfefe47c9d5c3bead022600392e4b465b599a",
+      "bytes": 2960755
+    },
+    "domain": {
+      "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/project/geometry/surface_domains/domain-68deba8df3549af474bee699b9d3cab56a53274251a7105d57358acd44a04ff7.json",
+      "sha256": "68deba8df3549af474bee699b9d3cab56a53274251a7105d57358acd44a04ff7",
+      "bytes": 1773833
+    },
+    "source_digest": "b2d371b6a7a8ced9dd8afc051ecbaaeb07da553f395a16375ed48b9a1e5be260",
+    "entity_face_normals": false,
+    "part_face_normals": false,
+    "normal_policy": "angle_weighted_actual_mesh_v1",
+    "smooth_regions": {
+      "front": {
+        "chart_id": "surface-5a8d1096d6d9d9083fd59e9c1d35a8839f863750a00fcfed76d744c9437c7ec7:chart:0",
+        "face_count": 49152,
+        "vertex_count": 25025,
+        "unique_within_chart_edges": 74176,
+        "stored_unit_length_absolute_error": {
+          "count": 25025,
+          "minimum": 3.19122506198255e-12,
+          "median": 1.3907221596554109e-08,
+          "mean": 1.44202893234039e-08,
+          "percentile_95": 2.8959201792133624e-08,
+          "percentile_99": 3.405565078828941e-08,
+          "maximum": 4.1435438191683716e-08
+        },
+        "neighbor_normal_dot": {
+          "count": 74176,
+          "minimum": 0.9896136421989015,
+          "median": 0.9998626095195566,
+          "mean": 0.9994904104673352,
+          "percentile_95": 0.9999980700297151,
+          "percentile_99": 0.999999812270307,
+          "maximum": 0.9999999999808062
+        },
+        "neighbor_normal_angle_degrees": {
+          "count": 74176,
+          "minimum": 0.00035499123831361594,
+          "median": 0.9497754142599272,
+          "mean": 1.3541317029313746,
+          "percentile_95": 4.063244940069884,
+          "percentile_99": 4.794116311038509,
+          "maximum": 8.265057564252224
+        },
+        "face_corner_normal_geometric_alignment_dot": {
+          "count": 147456,
+          "minimum": 0.9926954336872438,
+          "median": 0.9999003680136427,
+          "mean": 0.9997980321255179,
+          "percentile_95": 0.9999989847876906,
+          "percentile_99": 0.999999935217635,
+          "maximum": 1.0
+        },
+        "reversed_neighbor_pairs": 0,
+        "reversed_face_corner_normals": 0,
+        "physical_rim_charts_excluded": true
+      },
+      "back": {
+        "chart_id": "surface-5a8d1096d6d9d9083fd59e9c1d35a8839f863750a00fcfed76d744c9437c7ec7:chart:1",
+        "face_count": 49152,
+        "vertex_count": 25025,
+        "unique_within_chart_edges": 74176,
+        "stored_unit_length_absolute_error": {
+          "count": 25025,
+          "minimum": 9.625633623500107e-13,
+          "median": 1.3679911869957095e-08,
+          "mean": 1.4317726367979317e-08,
+          "percentile_95": 2.8769282778284833e-08,
+          "percentile_99": 3.3745443017707536e-08,
+          "maximum": 4.140460041490712e-08
+        },
+        "neighbor_normal_dot": {
+          "count": 74176,
+          "minimum": 0.9896136945847025,
+          "median": 0.9998626095160167,
+          "mean": 0.9994904104728793,
+          "percentile_95": 0.9999980698733785,
+          "percentile_99": 0.9999998123818193,
+          "maximum": 0.9999999999805872
+        },
+        "neighbor_normal_angle_degrees": {
+          "count": 74176,
+          "minimum": 0.00035701114417151925,
+          "median": 0.9497754264962655,
+          "mean": 1.354131695926033,
+          "percentile_95": 4.06322770482854,
+          "percentile_99": 4.794111915754753,
+          "maximum": 8.26503668472064
+        },
+        "face_corner_normal_geometric_alignment_dot": {
+          "count": 147456,
+          "minimum": 0.9926954827241237,
+          "median": 0.9999003709366874,
+          "mean": 0.99979803213057,
+          "percentile_95": 0.9999989848505421,
+          "percentile_99": 0.9999999352291271,
+          "maximum": 1.0
+        },
+        "reversed_neighbor_pairs": 0,
+        "reversed_face_corner_normals": 0,
+        "physical_rim_charts_excluded": true
+      }
+    }
+  },
+  "acceptance_threshold_added": false,
+  "actual_visual_review_replaced": false
+}

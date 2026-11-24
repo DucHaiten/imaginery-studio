@@ -34,20 +34,22 @@ def main():
                '-I' + str(mi_root / 'include/OpenEXR'), '-I' + str(dr_root / 'include'),
                str(root / 'imaginery_exr_threadpool.cpp'),
                '-L' + str(mi_root), '-L' + str(dr_root),
-               '-lIlmThread-mitsuba', '-lnanothread', '-o', str(binary)]
+               '-lIlmThread-mitsuba', '-lnanothread', '-ldrjit-core', '-o', str(binary)]
     result = subprocess.run(command, capture_output=True, text=True)
     (root / 'build.log').write_text(result.stdout + result.stderr)
     if result.returncode:
         raise RuntimeError('Native EXR build failed; inspect build.log')
     dependencies = [{'module': name, **record(path)} for name, path in [
         ('mitsuba', mi_root / 'libIlmThread-mitsuba.so'),
-        ('drjit', dr_root / 'libnanothread.so')]]
+        ('drjit', dr_root / 'libnanothread.so'),
+        ('drjit', dr_root / 'libdrjit-core.so')]]
     receipt = {'schema': 'imaginery.native-exr-threadpool.v1',
                'platform': platform.system(), 'architecture': platform.machine(),
                'mitsuba': mi.__version__, 'drjit': dr.__version__, 'command': command,
                'sources': [record(root / name) for name in
                            ['imaginery_exr_threadpool.cpp', 'MITSUBA-LICENSE.txt']],
                'dependencies': dependencies, 'binary': record(binary),
+               'read_only_queries': ['imaginery_llvm_packet_width'],
                'producer_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                'runtime_qualification': 'Build only; actual tests and render consumers establish runtime behavior.'}
     (root / 'BUILD.json').write_text(json.dumps(receipt, indent=2, allow_nan=False) + '\n')

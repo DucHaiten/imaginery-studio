@@ -1,0 +1,62 @@
+Publication overlay and exact-base guard manifest preparation
+
+Builder:
+/workspace/library-files/imaginery-task-5e2d/publication-overlay-preparation/build_publication_overlay.py
+
+Pinned input bindings:
+/workspace/library-files/imaginery-task-5e2d/publication-overlay-preparation/builder-inputs.json
+
+Current state:
+Only the 11 lightweight fixture checks have run. No final metadata apply report
+has been supplied. No actual final overlay, guard stage, guard result, commit,
+or remote-ref mutation is claimed by this preparation.
+
+After the six proofs and full raw archive are sealed and the metadata generator
+has actually applied them, invoke the builder with the actual apply report and
+a fresh disk output directory. These are command arguments, not preexecuted work:
+
+python /workspace/library-files/imaginery-task-5e2d/publication-overlay-preparation/build_publication_overlay.py
+  --apply-report ACTUAL_APPLIED_METADATA_REPORT_JSON
+  --output-dir /workspace/library-files/imaginery-task-5e2d/final-overlay-attempt-a
+  --stage /workspace/library-files/imaginery-task-5e2d/final-exact-base-guard-stage
+
+Additional final upload-receipt directories or ledgers can be supplied using
+repeatable --receipt-dir and --receipt-ledger arguments. The builder already
+reads /home/agent/imaginery-5e2d/upload-receipts, the retained task96bb/uploads,
+and the pinned aggregate old-upload ledger. Every accepted upload must have
+uploaded_sha, returned_sha or result.structuredContent.sha equal to the measured
+Git blob SHA. Legacy attestation-only records remain provenance, never coverage.
+
+Exit 0 means every changed blob has parent-object or explicit returned-SHA
+coverage and guard-manifest.json is ready for the unchanged sparse-stage helper.
+Exit 2 means authenticated candidate manifests and pending-upload-queue.json
+were written, but some returned-SHA receipts are missing. No final guard
+manifest is emitted in that case. Upload the exact queue bytes using the
+existing owner workflow and rerun the builder into a new output directory.
+Exit 1 indicates a concrete source/schema/identity/storage mismatch.
+
+The generated guard-invocation.json contains the exact argv for the unchanged
+prepare_sparse_guard_stage.py. It requests the actual parent a3360a5..., a fresh
+disk stage, --run-guard, a 1-byte hardlink threshold and the bounded 128 MiB copy
+budget. This builder does not execute that argv. It confirms that every new
+archive part can be hardlinked on that disk filesystem; old closure entries
+remain index-only unless the real guard explicitly needs a direct file.
+
+The target is the complete 7,352-path parent plus the exact 719 retained closure
+paths, 31 frozen code deltas, frozen documentation deltas, applied metadata and
+explicit final direct evidence. The 132 absent sparse paths are preserved. The
+original R2 library keeps its parent Git blob and mode 100755 even though its
+local source file is 100644. Current inputs outside evidence/progress20 cannot
+silently add undeclared application changes. No filesystem symlink is staged.
+
+Before the stage is emitted, the builder verifies all bytes against their
+recorded SHA256 and Git blob SHA, checks all 20 immutable P1-AUDIT/GUARD input
+origins, includes all four parent ignore/attribute rules, reconstructs every
+parent subtree, derives the final expected Git tree SHA, and confirms all
+measured source file identities remain unchanged through manifest completion.
+The final remote tree response must equal expected_target_tree. The owner still
+rechecks live remote HEAD before the expected-SHA publication and records actual
+guard/hosted CI results separately.
+
+The existing successful fixture report is fixtures-a/fixture-result.json. These
+fixtures are local Git/path/hash/receipt checks, not product qualification.

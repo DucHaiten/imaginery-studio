@@ -1,0 +1,73 @@
+Final raw evidence selection and freeze boundary
+
+The owner runs the selection builder only after every native, delivery, review,
+numeric reconciliation and source-helper writer has stopped. The builder has
+not been run against the production evidence as part of its preparation.
+
+Seal the final source membership on disk:
+
+python /home/agent/imaginery-5e2d/publication-prep/build_final_raw_selection.py seal --runs-stopped --freeze-note 'All current native, delivery, review, numeric and helper writers are stopped; all selected roots and existing home upload receipts remain frozen through packing.' --output-dir /workspace/library-files/imaginery-task-5e2d/archive-build/final-raw-selection
+
+Then perform the actual complete content inventory and compare its source
+membership/stat identities with the sealed layout:
+
+python /home/agent/imaginery-5e2d/publication-prep/stream_evidence.py inventory /workspace/library-files/imaginery-task-5e2d/archive-build/final-raw-selection/selection.json /workspace/library-files/imaginery-task-5e2d/archive-build/final-raw-inventory.json
+
+python /home/agent/imaginery-5e2d/publication-prep/build_final_raw_selection.py check-layout --selection /workspace/library-files/imaginery-task-5e2d/archive-build/final-raw-selection/selection.json --inventory /workspace/library-files/imaginery-task-5e2d/archive-build/final-raw-inventory.json --report /workspace/library-files/imaginery-task-5e2d/archive-build/frozen-layout-check.json
+
+Only after that check, stream the unchanged content-addressed packer directly
+to new disk parts. No complete joined archive or expanded restoration is made:
+
+python /home/agent/imaginery-5e2d/publication-prep/stream_evidence.py pack /workspace/library-files/imaginery-task-5e2d/archive-build/final-raw-inventory.json /workspace/library-files/imaginery-task-5e2d/archive-build/final-raw-parts --part-bytes 4194304 --compression-level 6
+
+The root-owned /home/agent/imaginery-5e2d/verify_final_archive.py then invokes
+the unchanged stream verifier, checks exact inventory-manifest equality, and
+writes a full part/payload verification receipt OUTSIDE final-raw-parts.
+The strict parts directory may contain only index.json and declared part files.
+
+Coverage
+
+- Every root and explicit source from raw-selection.json remains, including all
+  failed attempts and exact historical Git source-basis blobs.
+- The changed mutable work-plan.json receives a specifically recorded current
+  pin. Original provisional pin and raw-selection.json remain retained; no
+  application source or immutable proof pin may be refreshed.
+- Current portrait, all prerequisite runs/failures, fixture-validation,
+  final-evidence and metadata-reconciliation are included.
+- All top-level root helpers/logs and publication/guard helper sources/reports
+  are included, together with existing HOME/upload-receipts.
+- Disk native-baselines, all portrait-delivery and driver roots, the final
+  portrait-critical-pair, retained archives, and the closed overlay builder
+  sources/configuration/fixtures are included.
+- Approved root relocations are resolved to their actual disk directories.
+  Original virtual prefixes and source-path history are preserved. Nested
+  sources and virtual collisions receive explicit recorded handling; file
+  content deduplication happens later in the unchanged content inventory.
+- The prior 114-part closure archive already preserves the restored old
+  closure. Its 2.3 GB restoration and historical staging copies are excluded.
+  Their relocation receipts remain included. RAM offload is never selected
+  wholesale, so it does not reintroduce those old copies.
+- A single acyclic source-layout.json is included from the excluded output
+  directory. The final selection, inventory, archive, verification, assembly
+  reports and manifest are never included in their own raw archive.
+
+Freeze boundary
+
+Do not write into selected raw roots, final-evidence, metadata-reconciliation,
+publication-prep, guard-preparation, publication-overlay-preparation or
+HOME/upload-receipts after sealing. Do not edit, chmod, relocate or remove their
+source files until packing finishes. The unchanged packer verifies source stat
+identity and root membership again before and after streaming.
+
+The final manifest assembler and its outputs are prepared under the excluded
+DISK/archive-build directory. Metadata reconciliation reports and later overlay
+reports must also be written there. Later upload receipts must use excluded
+DISK/publication-upload-receipts. Publication staging and guard stages remain
+outside all raw roots. The new raw archive index and verification are direct
+publication inputs after packing, never raw-archive inputs.
+
+The selection report gives logical source bytes, distinct filesystem-inode
+bytes plus pinned Git-blob bytes, available output disk space, and the top 20
+logical files. These are not content-unique or compression estimates. The
+complete inventory provides exact deduplicated bytes; only the actual pack
+provides compressed size. No full filesystem restore is claimed.

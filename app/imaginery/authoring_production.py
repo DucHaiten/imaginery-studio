@@ -49,7 +49,7 @@ def _identity(service,args):
     modules=('authoring_production.py','authoring_session.py','authoring_requests.py','authoring_step.py',
              'authoring_geometry.py','authoring_uv.py','authoring_topology.py','authoring_surface_domain.py','surface_domain.py','authoring_surface_paint.py','surface_paint.py',
              'portrait_progress.py','reconstruction_portrait.py','reconstruction_images.py',
-             'procedural_progress.py','room_authoring.py','authoring_relations.py','authoring_sweep.py')
+             'procedural_progress.py','room_authoring.py','cloth_normals.py','authoring_relations.py','authoring_sweep.py')
     bodies={name:file_sha256(Path(__file__).with_name(name)) for name in modules}
     if args.get('producer') == 'procedural':
         from .procedural_progress import recipe_implementation_paths

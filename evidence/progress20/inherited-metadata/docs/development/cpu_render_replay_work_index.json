@@ -1,0 +1,63 @@
+{
+  "schema": "imaginery.cpu-render-replay-work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "task_id": "RENDER-CPU-REPLAY-01",
+  "state": "admitted_before_renderer_implementation",
+  "steps": [
+    {
+      "id": "CR01",
+      "objective": "Bind actual scheduler and replay failure",
+      "inputs": [
+        "native headers/runtime",
+        "retained exact mismatch"
+      ],
+      "action": "Record native task and packet widths plus actual unequal pixels.",
+      "deliverable": "frozen diagnosis",
+      "depends_on": [],
+      "checks": [
+        "active_native_packet_width_measured"
+      ]
+    },
+    {
+      "id": "CR02",
+      "objective": "Implement bounded CPU scheduling",
+      "inputs": [
+        "CR01"
+      ],
+      "action": "Expose verified native packet width and align power-of-two sample batches; keep sample totals and record new deterministic schedule.",
+      "deliverable": "native wrapper, renderer and focused tests",
+      "depends_on": [
+        "CR01"
+      ],
+      "checks": [
+        "cpu_batches_keep_pixel_samples_within_native_task_spans",
+        "requested_total_samples_and_seed_schedule_reported"
+      ]
+    },
+    {
+      "id": "CR03",
+      "objective": "Verify actual replay and affected consumers",
+      "inputs": [
+        "CR02"
+      ],
+      "action": "Run exact original/portable pair with frozen settings and native regression gates.",
+      "deliverable": "raw/display byte comparisons and tests",
+      "depends_on": [
+        "CR02"
+      ],
+      "checks": [
+        "exact_current_original_portable_render_replay",
+        "existing_native_exr_and_renderer_regressions_pass"
+      ]
+    }
+  ],
+  "acceptance": {
+    "active_native_packet_width_measured": false,
+    "cpu_batches_keep_pixel_samples_within_native_task_spans": false,
+    "requested_total_samples_and_seed_schedule_reported": false,
+    "exact_current_original_portable_render_replay": false,
+    "existing_native_exr_and_renderer_regressions_pass": false
+  },
+  "full_P6_complete": false,
+  "product_accepted": false
+}

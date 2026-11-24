@@ -18,7 +18,7 @@ from .file_lock import exclusive_file_lock
 from .store import atomic_json, digest, merge_dict
 
 SCHEMA = 'imaginery.authoring-step.v051'
-EDIT_FIELDS = {'patches', 'geometry_edits', 'geometry_brushes', 'uv_edits', 'uv_atlas', 'topology_refinements', 'surface_domains', 'surface_strokes', 'material_coordinates'}
+EDIT_FIELDS = {'patches', 'geometry_edits', 'geometry_brushes', 'uv_edits', 'uv_atlas', 'topology_refinements', 'surface_domains', 'surface_strokes', 'material_coordinates', 'cloth_refinements'}
 OBSERVATION_FIELDS = {'settings', 'camera', 'timeout_seconds', 'pick', 'x', 'y', 'roi'}
 
 

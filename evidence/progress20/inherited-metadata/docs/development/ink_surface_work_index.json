@@ -1,0 +1,141 @@
+{
+  "schema": "imaginery.ink-surface-work.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "task_id": "INK-SOURCE-01",
+  "original_requirement_ids": [
+    "INK-SHARED-SOURCE",
+    "P2-EXIT"
+  ],
+  "outcome": "A current rigid authored object can be observed through Ink and native consumers while geometry, metric paint and editable source survive subsequent edits and reopen.",
+  "source_policy": "ProjectStore and AuthoringSession own the source. Selected compiled GLB and Ink previews are immutable derived inputs/observations, never competing editable scenes.",
+  "qualification_scope": "One bounded object; the two selected task exit checks. P2 overall and final products remain open.",
+  "basis_progress": "v0.5.1-progress.18",
+  "local_baseline_commit": "873df0fa43c17a0d9da99b57fa7d825e17abfbc2",
+  "steps": [
+    {
+      "id": "INK-01",
+      "objective": "Expose a retained ordinary Ink observation from authoritative rigid source",
+      "inputs": [
+        "ProjectStore snapshot",
+        "prepare_snapshot",
+        "export_glb",
+        "pinned Ink assetSurfaces and CPU render"
+      ],
+      "actions": [
+        "Validate finite profile and selected owner",
+        "Freeze authored and compiled input closures",
+        "Export static selected object/part without source mutation",
+        "Run separately identified Ink worker and validate outputs/source freshness"
+      ],
+      "deliverables": [
+        "ink.observe route",
+        "immutable GLB/PNG/receipt",
+        "worker and dependency identity"
+      ],
+      "dependencies": [
+        "P1-QUALIFY-01"
+      ],
+      "checks": [
+        "actual Ink pixels",
+        "source remains byte-identical",
+        "stale/overbudget input rejected",
+        "worker bytes included in implementation basis"
+      ],
+      "status": "verified_before_publication"
+    },
+    {
+      "id": "INK-02",
+      "objective": "Demonstrate shared-source surface edit retention through consumers",
+      "inputs": [
+        "INK-01 route",
+        "existing metric SurfaceDomain, paint, atlas and refinement routes"
+      ],
+      "actions": [
+        "Use a bounded authored multi-part object",
+        "Paint and modify geometry via ordinary authoring",
+        "Add a new source part after painting and independently verify all existing source and material bytes",
+        "Compare native/Ink current outputs and exact source dependencies",
+        "Change atlas, refinement, sample spacing, camera and light",
+        "Reopen portable source in a fresh process and repeat observation"
+      ],
+      "deliverables": [
+        "qualification runner",
+        "retained intermediate/final artifacts",
+        "independent source/GLB consumer measurements"
+      ],
+      "dependencies": [
+        "INK-01"
+      ],
+      "checks": [
+        "editable_source_splat_mesh_join",
+        "surface_edit_retention",
+        "unchanged protected source",
+        "deterministic reopened Ink output"
+      ],
+      "status": "verified_before_publication"
+    },
+    {
+      "id": "INK-03",
+      "objective": "Publish measured continuation with valid original obligations",
+      "inputs": [
+        "INK-01",
+        "INK-02",
+        "original P1 current build qualification"
+      ],
+      "actions": [
+        "Record actual limits and measurements",
+        "Revalidate affected application-bound evidence on final implementation",
+        "Update control and progress version",
+        "Apply exact upstream tree overlay and verify hosted CI"
+      ],
+      "deliverables": [
+        "versioned implementation",
+        "qualification and continuation index"
+      ],
+      "dependencies": [
+        "INK-02"
+      ],
+      "checks": [
+        "focused regressions",
+        "actual changed path scope",
+        "current source and evidence identities",
+        "hosted workflows"
+      ],
+      "status": "local_verification_complete_hosted_ci_checked_after_publication"
+    }
+  ],
+  "profile_limits_to_measure": [
+    "Pinned consumer GLB/mesh budgets",
+    "Source rounding to 10 micrometres in current GLB consumer",
+    "Per-channel texture resampling and limited material response",
+    "Preview translation to grounded Y-up coordinates",
+    "Finite splat count and image dimensions"
+  ],
+  "acceptance_policy": "Passing automated invariants closes only measured mechanisms. Actual rendered images are reviewed separately; no claim of native PBR equivalence or full P2 acceptance.",
+  "upstream_basis_commit": "d4f6a1cb2442168f63246de5a886948e6e9a49ac",
+  "implementation_hash": "e95f915898121ca13fb0592f0d64fe1de97f297a8e727c52365ae4eb29f437c5",
+  "observed_repairs": [
+    {
+      "id": "INK-REPAIR-01",
+      "finding": "Selected compound part lost its effective compiled paint material after flattening.",
+      "change": "Resolve effective material while original compound ownership exists, then set flattened entity material.",
+      "check": "Independent selected-part GLB color, roughness and normal channel comparison."
+    },
+    {
+      "id": "INK-REPAIR-02",
+      "finding": "Generic execution proofs could reuse an earlier Ink image after source changes.",
+      "change": "Bind ink.observe to current-source semantics and retain source manifest/receipt file hashes.",
+      "check": "Actual required-operation proof invalidates after source change or artifact tamper."
+    }
+  ],
+  "status": "completed",
+  "qualification_proof": "evidence/ink-surface-v051/qualification-progress19.json",
+  "p1_revalidation": "evidence/ink-surface-v051/p1-qualification-progress19.json",
+  "completed_results": {
+    "editable_source_splat_mesh_join": true,
+    "surface_edit_retention": true
+  },
+  "next_selected_task": "P2-CLOTH-SURFACE-01",
+  "full_P2_complete": false,
+  "product_accepted": false
+}

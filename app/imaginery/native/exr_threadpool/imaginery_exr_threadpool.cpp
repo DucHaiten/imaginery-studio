@@ -2,6 +2,7 @@
 // See MITSUBA-LICENSE.txt. The task dispatch changes only the serial condition.
 #include <IlmThreadPool.h>
 #include <nanothread/nanothread.h>
+#include <drjit-core/jit.h>
 #include <algorithm>
 #include <mutex>
 #include <stdexcept>
@@ -52,4 +53,10 @@ extern "C" IMAGINERY_EXPORT int imaginery_install_exr_threadpool() noexcept {
     } catch (...) {
         return 0;
     }
+}
+
+// A read-only query from the same verified core already used by Dr.Jit.
+// Calling it does not install the EXR provider or change the native pool.
+extern "C" IMAGINERY_EXPORT uint32_t imaginery_llvm_packet_width() noexcept {
+    return jit_llvm_vector_width();
 }

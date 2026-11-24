@@ -1,0 +1,339 @@
+{
+  "schema": "imaginery.cloth-normal-work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "task_id": "P2-CLOTH-NORMAL-01",
+  "recorded_at": "2026-11-24T15:28:35.501691+07:00",
+  "basis_commit": "a3360a525353b00891a6d2c6f08073fb36c01880",
+  "application_basis_before_implementation": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+  "state": "qualified_for_progress20_publication",
+  "scope": "Repair the demonstrated grazing shading-normal failure on the same retained, edited and painted six-chart curtain. Keep source geometry and its normal policy explicit, make native and exported effective normals agree, and retain smooth front/back folds. The observed flat-normal counterfactual is diagnostic evidence only.",
+  "original_requirements": [
+    "P2-EXIT"
+  ],
+  "selection_evidence": "evidence/cloth-normal-v051/selection.json",
+  "candidate_budget": {
+    "revised_before_candidate_implementation": true,
+    "maximum_candidate_variants": 3,
+    "prior_grids": [
+      [
+        48,
+        64
+      ],
+      [
+        96,
+        128
+      ],
+      [
+        192,
+        256
+      ]
+    ],
+    "selected_grids": [
+      [
+        48,
+        64
+      ],
+      [
+        192,
+        64
+      ],
+      [
+        384,
+        64
+      ]
+    ],
+    "reason": "The read-only native memory probe found remaining inverted smooth normals at 192 by 64 and none in its sampled unedited baseline at 384 by 64. Horizontal curvature carries the five fold cycles, so the finite candidate budget now concentrates sampling along that axis while preserving every existing 48 by 64 sample. This is a candidate-selection inference, not final proof.",
+    "reported_probe": {
+      "reporter": "/root/normal_diagnosis",
+      "method": "Native ray intersections in memory, using the unedited retained parametric baseline, camera, transform and existing normal convention. No authoritative source was modified.",
+      "baseline_cloth_hit_rays": 1340,
+      "reported_results": [
+        {
+          "grid": [
+            48,
+            64
+          ],
+          "forward_geometry_backward_shading_samples": 25
+        },
+        {
+          "grid": [
+            96,
+            64
+          ],
+          "forward_geometry_backward_shading_samples": 24
+        },
+        {
+          "grid": [
+            192,
+            64
+          ],
+          "forward_geometry_backward_shading_samples": 1
+        },
+        {
+          "grid": [
+            384,
+            64
+          ],
+          "forward_geometry_backward_shading_samples": 0
+        },
+        {
+          "grid": [
+            768,
+            64
+          ],
+          "forward_geometry_backward_shading_samples": 0
+        }
+      ],
+      "scope_limit": "Reported agent execution informs candidate selection only. Exact extended ray coordinates and an executed-harness receipt must be retained before those 1340 hits are used as a task acceptance claim. The edited source, material images, operation, GLB and portable output are unqualified."
+    },
+    "candidates": [
+      {
+        "id": "authored_normal_field",
+        "grid": [
+          48,
+          64
+        ],
+        "status": "not_implemented_or_qualified",
+        "policy": "Evaluate one explicit view-independent authored normal field on the actual retained edited mesh. Preserve positions, oriented faces and UVs exactly, with smooth front/back regions and explicit physical edge boundaries. Record stored/native/exported normal correspondence.",
+        "exit_observation": "The original pinned grazing samples and actual matched front/back images must pass; an analytic field alone is not presumed sufficient."
+      },
+      {
+        "id": "retained_fold_refinement_4x_horizontal",
+        "grid": [
+          192,
+          64
+        ],
+        "status": "not_implemented_or_qualified",
+        "policy": "Resample the actual retained parametric fold surface at four times the horizontal source density. Transport authored displacement and overwrite all original 48 by 64 samples and seam aliases exactly. Keep vertical density and all chart/material coordinates.",
+        "exit_observation": "Check the same finite ray set and images, plus independently reconstructed geometry/domain correspondence. This candidate may retain a grazing failure."
+      },
+      {
+        "id": "retained_fold_refinement_8x_horizontal",
+        "grid": [
+          384,
+          64
+        ],
+        "status": "not_implemented_or_qualified",
+        "policy": "At most one further horizontal actual-surface refinement, eight times the original horizontal density, under the same source normal/correspondence policy and exact retained sample requirements.",
+        "exit_observation": "Check the same frozen rays and all matched images. A passing unedited in-memory probe is not acceptance of the edited source or delivery."
+      }
+    ],
+    "controls": [
+      "Retain the exact current smooth-normal source and its failing edge view.",
+      "Retain geometry.face_normals=true as an isolated native control; its faceted result is not an accepted final repair."
+    ],
+    "consumer_contract": "A normal policy is part of the retained mesh representation. Native rendering and strict GLB delivery must consume equivalent normals. If face_normals is supported in export, encode equivalent face-corner normals with explicit vertex/UV correspondence; otherwise strict export must reject that unsupported policy instead of silently emitting stored smooth normals. Native-only camera-dependent flips or BSDF corrections without an equivalent delivered representation cannot satisfy the task."
+  },
+  "steps": [
+    {
+      "id": "CN01",
+      "objective": "Authenticate and reproduce the inherited normal failure",
+      "depends_on": [],
+      "inputs": [
+        "selection.json",
+        "selection-inputs/diagnosis.json",
+        "frozen painted cloth and content-addressed dependencies"
+      ],
+      "action": "Verify content identities in the isolated workspace and rerun pinned native rays with the current application. Preserve original smooth and flat controls.",
+      "deliverable": "Current-basis failure reproduction, exact settings and immutable source/harness manifest",
+      "checks": [
+        "cloth_grazing_failure_causally_repaired"
+      ],
+      "state": "verified_on_current_application"
+    },
+    {
+      "id": "CN02",
+      "objective": "Implement an owned source operation with exact retained correspondence",
+      "depends_on": [
+        "CN01"
+      ],
+      "inputs": [
+        "CN01",
+        "existing AuthoringSession mesh/domain producer paths",
+        "fixed candidate budget"
+      ],
+      "action": "Add cloth_refinements through existing request/session ownership. Store source/normal derivation and correspondence witness; validate stale or invalid input before writes and preserve unrelated source.",
+      "deliverable": "Reusable operation and focused positive/adversarial tests",
+      "checks": [
+        "cloth_smooth_normal_policy_retained",
+        "cloth_domain_paint_geometry_preserved"
+      ],
+      "state": "verified_on_current_application"
+    },
+    {
+      "id": "CN03",
+      "objective": "Select one finite candidate through matched normal and image observations",
+      "depends_on": [
+        "CN02"
+      ],
+      "inputs": [
+        "CN01",
+        "CN02",
+        "three declared candidates",
+        "four original cameras and two lights"
+      ],
+      "action": "Evaluate the finite candidates in order with fixed settings. Check retained rays, normal continuity, actual smooth-fold images, paint placement and topology. Stop optional candidates once a candidate meets every pinned check.",
+      "deliverable": "Per-candidate receipts and one selected source with actual image review",
+      "checks": [
+        "cloth_grazing_failure_causally_repaired",
+        "cloth_smooth_normal_policy_retained",
+        "cloth_domain_paint_geometry_preserved"
+      ],
+      "state": "verified_on_current_application"
+    },
+    {
+      "id": "CN04",
+      "objective": "Verify effective normal agreement in the delivered GLB",
+      "depends_on": [
+        "CN03"
+      ],
+      "inputs": [
+        "selected source",
+        "native mesh",
+        "actual exported GLB"
+      ],
+      "action": "Decode source/corner correspondence independently, compare transformed normals/positions/UV/winding/material ownership and rerender fixed neutral front/edge controls. Test the supported or explicitly rejected strict face-normal policy.",
+      "deliverable": "Independent GLB normal/geometry/material report and controlled images",
+      "checks": [
+        "cloth_native_glb_normal_fidelity",
+        "cloth_domain_paint_geometry_preserved"
+      ],
+      "state": "verified_on_current_application"
+    },
+    {
+      "id": "CN05",
+      "objective": "Verify ordinary replay, portable reopening and affected regression obligations",
+      "depends_on": [
+        "CN03",
+        "CN04"
+      ],
+      "inputs": [
+        "selected source operation",
+        "portable bundle",
+        "final application"
+      ],
+      "action": "Exercise idempotent owned replay, stale correspondence rejection and fresh-process reopening. Compare maps and the fixed raw/PNG pair. Execute focused regression and existing current-prerequisite gates required by actual code changes.",
+      "deliverable": "Portable/source retention evidence and final-basis gate receipts",
+      "checks": [
+        "cloth_normal_portable_replay_verified",
+        "cloth_domain_paint_geometry_preserved"
+      ],
+      "state": "verified_on_current_application"
+    },
+    {
+      "id": "CN06",
+      "objective": "Publish bounded normal progress with actual evidence and exact upstream preservation",
+      "depends_on": [
+        "CN01",
+        "CN02",
+        "CN03",
+        "CN04",
+        "CN05"
+      ],
+      "inputs": [
+        "five task exits",
+        "reconciled live upstream",
+        "retained prior closures"
+      ],
+      "action": "Reconcile concurrent publications, preserve earlier evidence, update current wrappers/continuation and version from live HEAD, check exact overlay scope and hosted checks.",
+      "deliverable": "Reviewable repository progress publication and retained next frontier",
+      "checks": [
+        "cloth_grazing_failure_causally_repaired",
+        "cloth_smooth_normal_policy_retained",
+        "cloth_native_glb_normal_fidelity",
+        "cloth_domain_paint_geometry_preserved",
+        "cloth_normal_portable_replay_verified"
+      ],
+      "state": "prepared_for_publication"
+    }
+  ],
+  "acceptance": {
+    "cloth_grazing_failure_causally_repaired": true,
+    "cloth_smooth_normal_policy_retained": true,
+    "cloth_native_glb_normal_fidelity": true,
+    "cloth_domain_paint_geometry_preserved": true,
+    "cloth_normal_portable_replay_verified": true
+  },
+  "acceptance_details": [
+    "Authenticate the frozen authored source, compiled snapshot, PLY, domain, paint, original native EXR and both control images. Retain all failed controls and the current diagnosis unchanged. Reproduce the inherited failure before selecting a candidate; record application and harness identities.",
+    "Pin the selected source-normal derivation and finite candidate budget before judging results. Normal-only work must preserve source positions, oriented triangles and UVs exactly. If actual-surface refinement is selected, reconstruct its correspondence independently and preserve every current source sample exactly; keep the closed welded shell, six chart identities, 3 mm paired thickness, support and declared clearance.",
+    "Reuse the exact front, back, grazing and edge cameras plus lights A and B from the retained cloth contract, with the same renderer settings. Trace all 33 retained rays, including the 17 failing black samples, and all cloth hits on columns 390 through 455 at rows 100, 400 and 700 in the pinned edge view. Record geometric/effective shading normals, hit identity and raw RGB. Eliminate the demonstrated normal-caused black bands in this finite set without moving the camera, brightening the material, changing the light or using denoising to conceal them. Newly missed rays after geometry refinement must be explicitly reconciled rather than omitted.",
+    "Independently inspect the eight matched front/back/grazing/edge and light-A/light-B native images, including raw radiance and final PNGs. Front/back fold shading must remain smooth without the planar bands of the flat control. Report normal continuity/alignment statistics within smooth regions and actual image observations; do not infer visual smoothness solely from a zero black-pixel count.",
+    "Preserve the authored red front stripe, gold back stroke, roughness patches, domain identity, chart IDs and all presentation/material coordinates under the chosen correspondence. Recompile the original paint stack and compare the retained material samples and compiled paint textures. Preserve all other room entities, materials, source clock and timeline.",
+    "Decode the actual delivered GLB independently. Compare effective transformed normals with the selected retained normal policy within 1 part per million per normal component and positions within 1 micrometre, accounting explicitly for any face-corner duplication. Check UVs, chart-bound material samples, triangle winding and primitive ownership. Rerender a fixed front and edge normal-isolation control from independently decoded GLB geometry with the same neutral material, camera and light to show that delivery does not reintroduce the artifact.",
+    "Exercise the ordinary owned authoring/producer path, idempotent replay and a fresh portable reopen. The selected normal policy and authored edits must survive all three. Invalid or stale normal/source correspondence must reject before source mutation; an unsupported strict export normal mode must fail explicitly. Reproduce one fixed native raw/PNG pair from the relocated project and retain source/consumer identities.",
+    "Run focused cloth, domain, owned-operation and export-consumer regressions on the final application basis. Retain the unchanged required current P1, Ink and cloth prerequisite evidence under the existing development guard rules; if application bytes change, requalify affected active obligations without relabelling old results. No unrelated character, game, film or R2 suite is added to this task. Qualify only the declared camera/light/source set and delivery paths."
+  ],
+  "constraints": [
+    "No blanket integrator, BSDF, renderer or R2/history rewrite; no temporal.py work.",
+    "No replacement cloth, new material look, camera shift, exposure change or removal of retained failing samples to hide the fault.",
+    "No flat-face control accepted as completed smooth-cloth appearance.",
+    "No P3 character expansion and no simultaneous portrait implementation.",
+    "No full P2 or final product acceptance from this one bounded normal repair."
+  ],
+  "implementation_route": "Use existing authoring.edit/step and AuthoringSession with a cloth_refinements edit list. Declare EDIT_FIELDS, request/tool schemas and producer implementation dependencies; retain a source correspondence witness and one authoritative scene.",
+  "preserved_portrait_task": "P2-PORTRAIT-SURFACE-01",
+  "full_P2_complete": false,
+  "product_accepted": false,
+  "qualification_history": [
+    {
+      "prior_metadata": {
+        "path": "evidence/progress20/inherited-metadata/docs/development/cloth_normal_work_index.json",
+        "sha256": "461cfb6ae4ff1211ad658bf681fe0364f596964d53aad1efa59ed88a061ab586",
+        "bytes": 15460
+      },
+      "prior_implementation_hash": null,
+      "superseded_current_fields": {
+        "local_publication_state": "Progress.20 metadata and proof wrappers are prepared locally as the admitted e502 baseline. This record does not claim a remote progress.20 publication or hosted CI."
+      }
+    }
+  ],
+  "status": "completed",
+  "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "application_basis": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "application_implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "repository_progress_version": "v0.5.1-progress.20",
+  "repository_version": "v0.5.1-progress.20",
+  "qualification_proof": "evidence/progress20/proofs/cloth-normal-qualification.json",
+  "completed_results": {
+    "cloth_grazing_failure_causally_repaired": true,
+    "cloth_smooth_normal_policy_retained": true,
+    "cloth_native_glb_normal_fidelity": true,
+    "cloth_domain_paint_geometry_preserved": true,
+    "cloth_normal_portable_replay_verified": true
+  },
+  "next_selected_task": "P2-PORTRAIT-HAIR-01",
+  "next_task": "P2-PORTRAIT-HAIR-01",
+  "next_selection": "evidence/progress20/inputs/portrait/host-final-review.json",
+  "current_proof": "evidence/progress20/proofs/cloth-normal-qualification.json",
+  "current_P1_proof": "evidence/progress20/proofs/p1-qualification.json",
+  "current_Ink_proof": "evidence/progress20/proofs/ink-qualification.json",
+  "p1_revalidation": "evidence/progress20/proofs/p1-qualification.json",
+  "qualification_decision": "evidence/progress20/qualification-decision.json",
+  "actual_visual_review": [
+    {
+      "path": "evidence/progress20/inputs/cloth-normal/host-visual-review.json",
+      "sha256": "9ece3ae8d11f6162873e56e8242c681ced47a21e4ed8b8ed3dbaf4aaaf1ad8e1",
+      "bytes": 21622
+    }
+  ],
+  "publication_state": "prepared_for_publication",
+  "hosted_ci_status": "not_claimed_before_publication",
+  "local_publication_state": "The original task exits are qualified on the frozen final application. Final metadata is prepared for the exact-base guard and publication; no hosted CI result is claimed.",
+  "current_qualification": {
+    "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+    "proof": {
+      "path": "evidence/progress20/proofs/cloth-normal-qualification.json",
+      "sha256": "b6e2d56f8337275a91e9e5be7d31bc93c60c3d583df1743f3f7ad57b4956805f",
+      "bytes": 209194
+    },
+    "actual_reviews": [
+      {
+        "path": "evidence/progress20/inputs/cloth-normal/host-visual-review.json",
+        "sha256": "9ece3ae8d11f6162873e56e8242c681ced47a21e4ed8b8ed3dbaf4aaaf1ad8e1",
+        "bytes": 21622
+      }
+    ],
+    "original_exit_checks_unchanged": true
+  }
+}

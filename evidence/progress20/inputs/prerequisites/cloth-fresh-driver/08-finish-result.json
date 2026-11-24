@@ -1,0 +1,46 @@
+{
+  "phase": "finish",
+  "label": "08-finish",
+  "command": [
+    "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+    "/home/agent/imaginery-5e2d/repo/tools/qualify_cloth_surface_v051.py",
+    "finish",
+    "--output",
+    "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh"
+  ],
+  "cwd": "/home/agent/imaginery-5e2d/repo",
+  "implementation_before": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "harness": {
+    "path": "/home/agent/imaginery-5e2d/repo/tools/qualify_cloth_surface_v051.py",
+    "bytes": 50781,
+    "sha256": "a876e85c6267f268c971b020ab55a3a41c0a8e2a87ba6fd67961f36a610c936b"
+  },
+  "driver": {
+    "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh-driver/run_phase.py",
+    "bytes": 3133,
+    "sha256": "90c988c42d5d5414ffb70cd7073854ae5c85a7788952564485ca6961fd554464"
+  },
+  "environment": {
+    "PYTHONPATH": "/home/agent/imaginery-5e2d/repo/app:/home/agent/imaginery-5e2d/repo/tools",
+    "IMAGINERY_ROOT": "/home/agent/imaginery-5e2d/repo",
+    "IMAGINERY_RENDER_THREADS": "2",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh-driver/system-temp"
+  },
+  "review": null,
+  "source_scope": "Fresh original cloth qualifier, no copied old project or relabeled receipt.",
+  "implementation_after": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "harness_after": {
+    "path": "/home/agent/imaginery-5e2d/repo/tools/qualify_cloth_surface_v051.py",
+    "bytes": 50781,
+    "sha256": "a876e85c6267f268c971b020ab55a3a41c0a8e2a87ba6fd67961f36a610c936b"
+  },
+  "returncode": 1,
+  "elapsed_seconds": 69.40197768399958,
+  "log": {
+    "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh-driver/08-finish.log",
+    "bytes": 1027,
+    "sha256": "6ff7ba0051b37f87e5f47beee56e7d4880271692c01b3ab7e365b61b2efd0d58"
+  },
+  "passed": false
+}

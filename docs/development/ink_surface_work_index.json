@@ -9,8 +9,6 @@
   "outcome": "A current rigid authored object can be observed through Ink and native consumers while geometry, metric paint and editable source survive subsequent edits and reopen.",
   "source_policy": "ProjectStore and AuthoringSession own the source. Selected compiled GLB and Ink previews are immutable derived inputs/observations, never competing editable scenes.",
   "qualification_scope": "One bounded object; the two selected task exit checks. P2 overall and final products remain open.",
-  "basis_progress": "v0.5.1-progress.18",
-  "local_baseline_commit": "873df0fa43c17a0d9da99b57fa7d825e17abfbc2",
   "steps": [
     {
       "id": "INK-01",
@@ -41,7 +39,8 @@
         "stale/overbudget input rejected",
         "worker bytes included in implementation basis"
       ],
-      "status": "verified_before_publication"
+      "status": "verified_on_current_application",
+      "state": "verified_on_current_application"
     },
     {
       "id": "INK-02",
@@ -72,7 +71,8 @@
         "unchanged protected source",
         "deterministic reopened Ink output"
       ],
-      "status": "verified_before_publication"
+      "status": "verified_on_current_application",
+      "state": "verified_on_current_application"
     },
     {
       "id": "INK-03",
@@ -101,7 +101,8 @@
         "current source and evidence identities",
         "hosted workflows"
       ],
-      "status": "local_verification_complete_hosted_ci_checked_after_publication"
+      "status": "prepared_for_publication",
+      "state": "prepared_for_publication"
     }
   ],
   "profile_limits_to_measure": [
@@ -112,8 +113,7 @@
     "Finite splat count and image dimensions"
   ],
   "acceptance_policy": "Passing automated invariants closes only measured mechanisms. Actual rendered images are reviewed separately; no claim of native PBR equivalence or full P2 acceptance.",
-  "upstream_basis_commit": "d4f6a1cb2442168f63246de5a886948e6e9a49ac",
-  "implementation_hash": "e95f915898121ca13fb0592f0d64fe1de97f297a8e727c52365ae4eb29f437c5",
+  "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
   "observed_repairs": [
     {
       "id": "INK-REPAIR-01",
@@ -129,13 +129,71 @@
     }
   ],
   "status": "completed",
-  "qualification_proof": "evidence/ink-surface-v051/qualification-progress19.json",
-  "p1_revalidation": "evidence/ink-surface-v051/p1-qualification-progress19.json",
+  "qualification_proof": "evidence/progress20/proofs/ink-qualification.json",
   "completed_results": {
     "editable_source_splat_mesh_join": true,
     "surface_edit_retention": true
   },
-  "next_selected_task": "P2-CLOTH-SURFACE-01",
+  "next_selected_task": "P2-PORTRAIT-HAIR-01",
   "full_P2_complete": false,
-  "product_accepted": false
+  "product_accepted": false,
+  "qualification_history": [
+    {
+      "prior_metadata": {
+        "path": "evidence/progress20/inherited-metadata/docs/development/ink_surface_work_index.json",
+        "sha256": "9cb29102c6e0bb25673657daccae070daf2c0b0be95fb2dc885fd10c2f0aeeea",
+        "bytes": 5767
+      },
+      "prior_implementation_hash": "e95f915898121ca13fb0592f0d64fe1de97f297a8e727c52365ae4eb29f437c5",
+      "superseded_current_fields": {
+        "basis_progress": "v0.5.1-progress.18",
+        "local_baseline_commit": "873df0fa43c17a0d9da99b57fa7d825e17abfbc2",
+        "upstream_basis_commit": "d4f6a1cb2442168f63246de5a886948e6e9a49ac",
+        "p1_revalidation": "evidence/ink-surface-v051/p1-qualification-progress19.json"
+      }
+    }
+  ],
+  "state": "qualified_for_progress20_publication",
+  "application_basis": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "application_implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "basis_commit": "a3360a525353b00891a6d2c6f08073fb36c01880",
+  "repository_progress_version": "v0.5.1-progress.20",
+  "repository_version": "v0.5.1-progress.20",
+  "acceptance": {
+    "editable_source_splat_mesh_join": true,
+    "surface_edit_retention": true
+  },
+  "next_task": "P2-PORTRAIT-HAIR-01",
+  "next_selection": "evidence/progress20/inputs/portrait/host-final-review.json",
+  "current_proof": "evidence/progress20/proofs/ink-qualification.json",
+  "current_P1_proof": "evidence/progress20/proofs/p1-qualification.json",
+  "current_Ink_proof": "evidence/progress20/proofs/ink-qualification.json",
+  "p1_revalidation": "evidence/progress20/proofs/p1-qualification.json",
+  "qualification_decision": "evidence/progress20/qualification-decision.json",
+  "actual_visual_review": [
+    {
+      "path": "evidence/progress20/inputs/ink/host-visual-review.json",
+      "sha256": "e00ac736652d1010f241464cfaad5744f68ccf9011fdf95fe56a37275b558aab",
+      "bytes": 5210
+    }
+  ],
+  "publication_state": "prepared_for_publication",
+  "hosted_ci_status": "not_claimed_before_publication",
+  "local_publication_state": "The original task exits are qualified on the frozen final application. Final metadata is prepared for the exact-base guard and publication; no hosted CI result is claimed.",
+  "current_qualification": {
+    "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+    "proof": {
+      "path": "evidence/progress20/proofs/ink-qualification.json",
+      "sha256": "0c932a3edc06da6f2defdd200186eb2e81b073128258d02305113ab44cb70cde",
+      "bytes": 209030
+    },
+    "actual_reviews": [
+      {
+        "path": "evidence/progress20/inputs/ink/host-visual-review.json",
+        "sha256": "e00ac736652d1010f241464cfaad5744f68ccf9011fdf95fe56a37275b558aab",
+        "bytes": 5210
+      }
+    ],
+    "original_exit_checks_unchanged": true
+  }
 }

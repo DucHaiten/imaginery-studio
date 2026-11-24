@@ -1,0 +1,115 @@
+{
+  "schema": "imaginery.cpu-render-replay-work-index.v1",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "task_id": "RENDER-CPU-REPLAY-01",
+  "state": "qualified_for_progress20_publication",
+  "steps": [
+    {
+      "id": "CR01",
+      "objective": "Bind actual scheduler and replay failure",
+      "inputs": [
+        "native headers/runtime",
+        "retained exact mismatch"
+      ],
+      "action": "Record native task and packet widths plus actual unequal pixels.",
+      "deliverable": "frozen diagnosis",
+      "depends_on": [],
+      "checks": [
+        "active_native_packet_width_measured"
+      ],
+      "state": "verified_on_current_application"
+    },
+    {
+      "id": "CR02",
+      "objective": "Implement bounded CPU scheduling",
+      "inputs": [
+        "CR01"
+      ],
+      "action": "Expose verified native packet width and align power-of-two sample batches; keep sample totals and record new deterministic schedule.",
+      "deliverable": "native wrapper, renderer and focused tests",
+      "depends_on": [
+        "CR01"
+      ],
+      "checks": [
+        "cpu_batches_keep_pixel_samples_within_native_task_spans",
+        "requested_total_samples_and_seed_schedule_reported"
+      ],
+      "state": "verified_on_current_application"
+    },
+    {
+      "id": "CR03",
+      "objective": "Verify actual replay and affected consumers",
+      "inputs": [
+        "CR02"
+      ],
+      "action": "Run exact original/portable pair with frozen settings and native regression gates.",
+      "deliverable": "raw/display byte comparisons and tests",
+      "depends_on": [
+        "CR02"
+      ],
+      "checks": [
+        "exact_current_original_portable_render_replay",
+        "existing_native_exr_and_renderer_regressions_pass"
+      ],
+      "state": "verified_on_current_application"
+    }
+  ],
+  "acceptance": {
+    "active_native_packet_width_measured": true,
+    "cpu_batches_keep_pixel_samples_within_native_task_spans": true,
+    "requested_total_samples_and_seed_schedule_reported": true,
+    "exact_current_original_portable_render_replay": true,
+    "existing_native_exr_and_renderer_regressions_pass": true
+  },
+  "full_P6_complete": false,
+  "product_accepted": false,
+  "qualification_history": [
+    {
+      "prior_metadata": {
+        "path": "evidence/progress20/inherited-metadata/docs/development/cpu_render_replay_work_index.json",
+        "sha256": "94b22c43e258959573c3ec5e88890d5bafa77c4318500ba713fd695b2fbb7ce1",
+        "bytes": 2053
+      },
+      "prior_implementation_hash": null,
+      "superseded_current_fields": {}
+    }
+  ],
+  "status": "completed",
+  "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "application_basis": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "application_implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "basis_commit": "a3360a525353b00891a6d2c6f08073fb36c01880",
+  "repository_progress_version": "v0.5.1-progress.20",
+  "repository_version": "v0.5.1-progress.20",
+  "qualification_proof": "evidence/progress20/proofs/cpu-replay-qualification.json",
+  "completed_results": {
+    "active_native_packet_width_measured": true,
+    "cpu_batches_keep_pixel_samples_within_native_task_spans": true,
+    "requested_total_samples_and_seed_schedule_reported": true,
+    "exact_current_original_portable_render_replay": true,
+    "existing_native_exr_and_renderer_regressions_pass": true
+  },
+  "next_selected_task": "P2-PORTRAIT-HAIR-01",
+  "next_task": "P2-PORTRAIT-HAIR-01",
+  "next_selection": "evidence/progress20/inputs/portrait/host-final-review.json",
+  "current_proof": "evidence/progress20/proofs/cpu-replay-qualification.json",
+  "current_P1_proof": "evidence/progress20/proofs/p1-qualification.json",
+  "current_Ink_proof": "evidence/progress20/proofs/ink-qualification.json",
+  "p1_revalidation": "evidence/progress20/proofs/p1-qualification.json",
+  "qualification_decision": "evidence/progress20/qualification-decision.json",
+  "actual_visual_review": [],
+  "full_P2_complete": false,
+  "publication_state": "prepared_for_publication",
+  "hosted_ci_status": "not_claimed_before_publication",
+  "local_publication_state": "The original task exits are qualified on the frozen final application. Final metadata is prepared for the exact-base guard and publication; no hosted CI result is claimed.",
+  "current_qualification": {
+    "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+    "proof": {
+      "path": "evidence/progress20/proofs/cpu-replay-qualification.json",
+      "sha256": "b139bc74c7f13c569ca034dd633f0e7610933e525c0062d5e64be5040303f413",
+      "bytes": 209085
+    },
+    "actual_reviews": [],
+    "original_exit_checks_unchanged": true
+  }
+}

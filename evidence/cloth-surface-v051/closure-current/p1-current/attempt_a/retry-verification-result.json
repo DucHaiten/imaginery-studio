@@ -1,0 +1,982 @@
+{
+  "schema_version": 1,
+  "id": "9f4acd18117b459da22da5b517d54d66",
+  "project_id": "project_bba15ef347dc",
+  "intent": "Construct an editable room 4.8 m wide, 4.6 m deep and 2.9 m high with a door, table, chair, lamp, window and curtain. Stop at blockout, retain a 40 mm local tabletop edit through structure and detail, preserve the door swing and curtain clearances, diagnose a controlled appearance fault, pause and continue the same source in a fresh process, and deliver independently checked GLB and portable scene. Review the seven declared native views for the simple procedural room specification.",
+  "steps": [
+    {
+      "id": "verify",
+      "operation": "verification.run",
+      "args": {
+        "loop_id": "613f64c7e87043aab169025687577bf3",
+        "max_steps": 128
+      },
+      "depends_on": [],
+      "reads": []
+    },
+    {
+      "id": "publish_model",
+      "operation": "workflow.publish",
+      "args": {
+        "receipt_path": {
+          "$result": "verify.outputs.model.receipt_path"
+        },
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/exports/room.glb"
+      },
+      "depends_on": [
+        "verify"
+      ],
+      "reads": []
+    },
+    {
+      "id": "publish_portable",
+      "operation": "workflow.publish",
+      "args": {
+        "receipt_path": {
+          "$result": "verify.outputs.portable.receipt_path"
+        },
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/exports/room.imaginery.zip"
+      },
+      "depends_on": [
+        "publish_model",
+        "verify"
+      ],
+      "reads": []
+    }
+  ],
+  "created_at": 1795506628.3469996,
+  "status": "ready",
+  "results": {},
+  "items": {
+    "verify": {
+      "status": "pending",
+      "created_at": 1795506628.3469996,
+      "attempts": [
+        {
+          "input_basis": {
+            "scope_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "args_hash": "715ea629609ad12841f7c1c9e3556c15bc72c31b6c45c221e94592066c4a1d7d",
+            "files": {},
+            "implementation_hash": "00e9ddc9e2441979c77e354c902b6578986adf1f6b47ab0f8ebdeba79b20ed46",
+            "runtime_implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+            "external_dependencies": {}
+          },
+          "args_hash": "715ea629609ad12841f7c1c9e3556c15bc72c31b6c45c221e94592066c4a1d7d",
+          "started_at": 1795506628.6212735,
+          "finished_at": 1795506633.189285,
+          "elapsed_seconds": 4.560306049999781,
+          "generation": 1,
+          "status": "waiting_host",
+          "output_hash": "15e980aae64dd6f703ac5429e85b79753c972c65b773c6dcf4304760a63a77b9"
+        },
+        {
+          "input_basis": {
+            "scope_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "args_hash": "715ea629609ad12841f7c1c9e3556c15bc72c31b6c45c221e94592066c4a1d7d",
+            "files": {},
+            "implementation_hash": "00e9ddc9e2441979c77e354c902b6578986adf1f6b47ab0f8ebdeba79b20ed46",
+            "runtime_implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+            "external_dependencies": {}
+          },
+          "args_hash": "715ea629609ad12841f7c1c9e3556c15bc72c31b6c45c221e94592066c4a1d7d",
+          "started_at": 1795506697.7928886,
+          "finished_at": 1795506701.5204968,
+          "elapsed_seconds": 3.71785318000002,
+          "generation": 2,
+          "status": "waiting_host",
+          "output_hash": "3b9eaf7956b2557bf62cfd14dc820e4dd5b2b8f53f20955eb7823308b6990a49"
+        },
+        {
+          "input_basis": {
+            "scope_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "args_hash": "715ea629609ad12841f7c1c9e3556c15bc72c31b6c45c221e94592066c4a1d7d",
+            "files": {},
+            "implementation_hash": "00e9ddc9e2441979c77e354c902b6578986adf1f6b47ab0f8ebdeba79b20ed46",
+            "runtime_implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+            "external_dependencies": {}
+          },
+          "args_hash": "715ea629609ad12841f7c1c9e3556c15bc72c31b6c45c221e94592066c4a1d7d",
+          "started_at": 1795506841.3493779,
+          "finished_at": 1795506845.9012396,
+          "elapsed_seconds": 4.513051615000222,
+          "generation": 3,
+          "status": "waiting_host",
+          "output_hash": "6b33710f0ff78b17b8ff71fff776bd201d82bd3d1c07397e5dc1edbc41b06458"
+        },
+        {
+          "input_basis": {
+            "scope_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "args_hash": "715ea629609ad12841f7c1c9e3556c15bc72c31b6c45c221e94592066c4a1d7d",
+            "files": {},
+            "implementation_hash": "00e9ddc9e2441979c77e354c902b6578986adf1f6b47ab0f8ebdeba79b20ed46",
+            "runtime_implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+            "external_dependencies": {}
+          },
+          "args_hash": "715ea629609ad12841f7c1c9e3556c15bc72c31b6c45c221e94592066c4a1d7d",
+          "started_at": 1795506867.0514903,
+          "finished_at": 1795507179.9057822,
+          "elapsed_seconds": 312.8496771810005,
+          "generation": 4,
+          "status": "failed",
+          "error": "Verification stopped at visual_review with status needs_repair",
+          "verification_summary": {
+            "schema": "imaginery.verification-host-summary/1",
+            "loop_id": "613f64c7e87043aab169025687577bf3",
+            "status": "needs_repair",
+            "accepted": false,
+            "contract_hash": "f3a4c7d50a4d759c08315b61bc72281a66a4ab43f29c144add94b8979f7cd20a",
+            "source_goal_ref": "task:original-owner-text",
+            "current_gate": "visual_review",
+            "gate_count": 5,
+            "accepted_gate_count": 2,
+            "remaining_gate_count": 3,
+            "remaining_gate_ids": [
+              "visual_review",
+              "model",
+              "portable"
+            ],
+            "omitted_remaining_gate_count": 0,
+            "blocker_count": 1,
+            "blockers": [
+              {
+                "failure_id": "06e0cc17b8bb45da91593c86f0f30f65",
+                "kind": "check_failed",
+                "gate_id": "visual_review",
+                "cause_scope": "observed_local_failure_boundary",
+                "repair_gate_ids": [
+                  "visual_review"
+                ],
+                "repair_gate_count": 1,
+                "omitted_repair_gate_count": 0,
+                "earliest_unresolved_gate": "visual_review",
+                "requires_repair": true,
+                "findings": [
+                  {
+                    "kind": "checker_findings",
+                    "field": "blockers",
+                    "observed": {
+                      "items": [
+                        {
+                          "kind": "missing_visual_reviewers",
+                          "required": 2,
+                          "observed": 0
+                        }
+                      ],
+                      "total_count": 1,
+                      "omitted_count": 0
+                    }
+                  },
+                  {
+                    "kind": "assertion_failed",
+                    "assertion": {
+                      "path": "blocker_count",
+                      "predicate": "equals",
+                      "expected": 0,
+                      "observed": 1,
+                      "passed": false,
+                      "error": null
+                    }
+                  }
+                ],
+                "finding_count": 2,
+                "omitted_finding_count": 0,
+                "trace": {
+                  "history_event_count": 45,
+                  "history_head_hash": "9dbd01e66676a58d7d5d249dd02022fb69e3331d7892b8b2abf9b4194be49b04",
+                  "candidate_cause_gate_count": 3
+                },
+                "actual_result_handle": {
+                  "loop_id": "613f64c7e87043aab169025687577bf3",
+                  "receipt_id": "216e2db2d5dd4823859219bf57b7edef",
+                  "receipt_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/216e2db2d5dd4823859219bf57b7edef.json",
+                  "receipt_hash": "7eac2a8effcaff04211df49d86fec46ff70b488f9de6448e6a7010564ecf0cab",
+                  "selector": "blockers"
+                },
+                "actual_checker_blockers": [
+                  {
+                    "kind": "missing_visual_reviewers",
+                    "required": 2,
+                    "observed": 0
+                  }
+                ],
+                "actual_checker_blocker_count": 1,
+                "omitted_checker_blocker_count": 0
+              }
+            ],
+            "omitted_failure_count": 0,
+            "context_error": null,
+            "history": {
+              "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3",
+              "head_sequence": 46,
+              "head_hash": "78ddacccb6e8c8240498c589f5128b7583103365082e4bfc87ce1e92185dbdc0"
+            },
+            "full_history_retained": true,
+            "scope": "Bounded control projection; exact contract, results and attempts remain in owned history",
+            "summary_bytes": 2387
+          }
+        }
+      ],
+      "resource_lineage": {
+        "lineage_id": "8907d19f4e8340b18c0f8fd75228153a",
+        "owner_scope": "task:05aa39a8448ae03bd7b9fa5cf1392775ca2fd78d4c25cad6a350e3199579ce9d",
+        "work_id": "verify",
+        "label": "verify",
+        "parent_lineage": null,
+        "root_lineage": "8907d19f4e8340b18c0f8fd75228153a",
+        "age_sequence": 1,
+        "ready_at": 1795506628.5473535,
+        "created_at": 1795506628.5473537
+      },
+      "resolution": {
+        "need": {
+          "operation": "verification.run"
+        },
+        "provider": {
+          "id": "verification.run",
+          "version": "0.5.1",
+          "command": "verification.run",
+          "module": "verification_loop",
+          "domain": "verified-production",
+          "input_type": "object",
+          "output_type": "object",
+          "units": "m",
+          "frame": "Z_UP",
+          "implementation_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/verification_loop.py",
+          "implementation_hash": "00e9ddc9e2441979c77e354c902b6578986adf1f6b47ab0f8ebdeba79b20ed46",
+          "state": "BODY_IMPLEMENTED",
+          "cost": 1,
+          "scope": "see command schema and per-invocation measurements",
+          "kind": "builtin",
+          "mismatch": []
+        },
+        "rejected": [],
+        "query_basis": "016e0356adbde1c8d4703e74923f910b1759af70c151dffba19200dd988b0157",
+        "status": "resolved"
+      },
+      "proof_preparation": {
+        "status": "outside_profile",
+        "scope": "Actual owned numerical Factory invocation, declared predicates and immutable argument support; no whole-kernel or owner-quality qualification.",
+        "reason": "Only pure-declared Factory numerical arguments are admitted by this collector"
+      },
+      "started_at": 1795506867.0514903,
+      "artifact_hashes": {
+        "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/25ce2eb71d5e4a048427fdb37498572b.json": "4b72f54c5aedc0a4f257195a5dc0576f2e003ce657604bac77749d4d7125db3b",
+        "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/9806049a8dd74a9ca33cf1600a294985.json": "2555a0fa7dc26bedeab44c4921d68e5086d5376ab6e1219917908eaecfbc8f5a",
+        "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/c02de150b86e4bfc9c2e70c568c6ec40.json": "f805cb65dd70196d446971e627089eada43bef9c9c85d688556c1db998369bbd",
+        "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/cps_ncl_context.json": "e758d6b8e7eb0e9ad2b55db8906190b05af11acda2d2a6097889afcd58b17c57"
+      },
+      "invalidated_reason": "explicit scoped repair"
+    },
+    "publish_model": {
+      "status": "pending",
+      "created_at": 1795506628.3469996,
+      "attempts": [],
+      "invalidated_reason": "explicit scoped repair"
+    },
+    "publish_portable": {
+      "status": "pending",
+      "created_at": 1795506628.3469996,
+      "attempts": [],
+      "invalidated_reason": "explicit scoped repair"
+    }
+  },
+  "original_requirements": [
+    "verification.run",
+    "authoring.produce",
+    "production.inspect_project",
+    "authoring.inspect",
+    "workflow.observe",
+    "production.inspect_views",
+    "production.review_request",
+    "production.inspect_review",
+    "production.export_candidate",
+    "production.inspect_export",
+    "production.inspect_portable",
+    "workflow.check"
+  ],
+  "source_basis": {
+    "source_hash": "423146638b1e23d2d25e7e544e176490d6146c88b1574b2b4a48aebb3c936eb8",
+    "assets": [],
+    "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+    "content_fingerprint": "7c118b983f89c0338691d96d41512b1e12786a0e4909ff65bd1740fa13f03a17",
+    "fingerprint": "cac95c5a3ad97de211ff058ed11de9bdf52271b5b5906655b00fcfa2701f8f7e"
+  },
+  "host_mode": "INTERACTIVE_PULL_ONLY",
+  "generation": 4,
+  "verification_loop": {
+    "loop_id": "613f64c7e87043aab169025687577bf3",
+    "contract_hash": "f3a4c7d50a4d759c08315b61bc72281a66a4ab43f29c144add94b8979f7cd20a"
+  },
+  "production_contract": {
+    "intent": "Construct an editable room 4.8 m wide, 4.6 m deep and 2.9 m high with a door, table, chair, lamp, window and curtain. Stop at blockout, retain a 40 mm local tabletop edit through structure and detail, preserve the door swing and curtain clearances, diagnose a controlled appearance fault, pause and continue the same source in a fresh process, and deliver independently checked GLB and portable scene. Review the seven declared native views for the simple procedural room specification.",
+    "source_goal_ref": "task:original-owner-text",
+    "requirements": [
+      {
+        "id": "editable_structure",
+        "text": "Create the requested registered recipe as editable source geometry with retained manual changes.",
+        "source_ref": "builtin:procedural-production-v051#editable_structure"
+      },
+      {
+        "id": "spatial_relations",
+        "text": "Complete every declared spatial relation on the current source, including any required continuous motion clearance.",
+        "source_ref": "builtin:procedural-production-v051#spatial_relations"
+      },
+      {
+        "id": "material_channels",
+        "text": "Retain source materials, coordinates and all referenced asset bytes.",
+        "source_ref": "builtin:procedural-production-v051#material_channels"
+      },
+      {
+        "id": "native_views",
+        "text": "Retain seven actual native views of the current source for inspection.",
+        "source_ref": "builtin:procedural-production-v051#native_views"
+      },
+      {
+        "id": "visual_appearance",
+        "text": "Two identified host reviews inspect the current required views, without unresolved required visible defects.",
+        "source_ref": "builtin:procedural-production-v051#visual_appearance"
+      },
+      {
+        "id": "consumer_glb",
+        "text": "Independently decode the GLB candidate and compare it with the compiled source geometry and material channels.",
+        "source_ref": "builtin:procedural-production-v051#consumer_glb"
+      },
+      {
+        "id": "portable_project",
+        "text": "Relocate and reopen the project archive with all its source assets.",
+        "source_ref": "builtin:procedural-production-v051#portable_project"
+      }
+    ],
+    "gates": [
+      {
+        "id": "build",
+        "requirement_ids": [
+          "editable_structure",
+          "spatial_relations",
+          "material_channels"
+        ],
+        "depends_on": [],
+        "reads": [],
+        "effects": [
+          "entities",
+          "materials",
+          "camera",
+          "lights",
+          "assets"
+        ],
+        "work": [
+          {
+            "operation": "authoring.produce",
+            "args": {
+              "producer": "procedural",
+              "producer_args": {
+                "recipe": "room",
+                "prefix": "room",
+                "room": {
+                  "width_m": 4.8,
+                  "depth_m": 4.6,
+                  "height_m": 2.9
+                }
+              }
+            },
+            "dependencies": [
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/authoring_production.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/authoring_session.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/authoring_geometry.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/authoring_relations.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/authoring_sweep.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/authoring_surface_paint.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/cps.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/geometry.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/geometry_v050.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/meshes.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/narrative.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/operation_reads.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/physics.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/procedural_progress.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/room_authoring.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/store.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/surface_domain.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/surface_paint.py",
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/app/imaginery/workflow.py"
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "id": "geometry.actual",
+            "operation": "production.inspect_project",
+            "args": {
+              "profile": "procedural"
+            },
+            "requirement_ids": [
+              "editable_structure",
+              "material_channels"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          },
+          {
+            "id": "session.actual",
+            "operation": "authoring.inspect",
+            "args": {
+              "session_id": {
+                "$result": "build.session_id"
+              }
+            },
+            "requirement_ids": [
+              "editable_structure",
+              "spatial_relations"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              },
+              {
+                "path": "producer_complete",
+                "equals": true
+              },
+              {
+                "path": "current.matches_checkpoint",
+                "equals": true
+              },
+              {
+                "path": "spatial_report.status",
+                "equals": "pass"
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          }
+        ],
+        "consumes": []
+      },
+      {
+        "id": "observe",
+        "requirement_ids": [
+          "native_views"
+        ],
+        "depends_on": [
+          "build"
+        ],
+        "consumes": [
+          "build"
+        ],
+        "reads": [
+          "$source"
+        ],
+        "effects": [],
+        "work": [
+          {
+            "operation": "workflow.observe",
+            "args": {}
+          }
+        ],
+        "checks": [
+          {
+            "id": "views.actual",
+            "operation": "production.inspect_views",
+            "args": {
+              "minimum_views": 7
+            },
+            "requirement_ids": [
+              "native_views"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          }
+        ]
+      },
+      {
+        "id": "visual_review",
+        "requirement_ids": [
+          "visual_appearance"
+        ],
+        "depends_on": [
+          "observe"
+        ],
+        "consumes": [
+          "observe"
+        ],
+        "reads": [
+          "$source"
+        ],
+        "effects": [],
+        "dependencies": [
+          "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/production_reviews/index.json"
+        ],
+        "work": [
+          {
+            "operation": "production.review_request",
+            "args": {},
+            "dependencies": [
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/production_reviews/index.json"
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "id": "visual.actual",
+            "operation": "production.inspect_review",
+            "args": {},
+            "requirement_ids": [
+              "visual_appearance"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": [
+              "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/production_reviews/index.json"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "model",
+        "requirement_ids": [
+          "consumer_glb"
+        ],
+        "depends_on": [
+          "visual_review"
+        ],
+        "consumes": [
+          "build"
+        ],
+        "reads": [
+          "$source"
+        ],
+        "effects": [],
+        "work": [
+          {
+            "operation": "production.export_candidate",
+            "args": {
+              "kind": "glb",
+              "require_material_fidelity": true
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "model.consumer",
+            "operation": "production.inspect_export",
+            "args": {
+              "path": {
+                "$result": "model.path"
+              },
+              "receipt_path": {
+                "$result": "model.receipt_path"
+              },
+              "require_material_fidelity": true
+            },
+            "requirement_ids": [
+              "consumer_glb"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              },
+              {
+                "path": "artifact.path",
+                "file": {
+                  "min_bytes": 64
+                }
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          }
+        ]
+      },
+      {
+        "id": "portable",
+        "requirement_ids": [
+          "portable_project"
+        ],
+        "depends_on": [
+          "model"
+        ],
+        "consumes": [
+          "build"
+        ],
+        "reads": [
+          "$source"
+        ],
+        "effects": [],
+        "work": [
+          {
+            "operation": "production.export_candidate",
+            "args": {
+              "kind": "project",
+              "require_material_fidelity": true
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "portable.consumer",
+            "operation": "production.inspect_portable",
+            "args": {
+              "path": {
+                "$result": "portable.path"
+              },
+              "receipt_path": {
+                "$result": "portable.receipt_path"
+              },
+              "require_material_fidelity": true
+            },
+            "requirement_ids": [
+              "portable_project"
+            ],
+            "assertions": [
+              {
+                "path": "blocker_count",
+                "equals": 0
+              },
+              {
+                "path": "artifact.path",
+                "file": {
+                  "min_bytes": 64
+                }
+              }
+            ],
+            "reads": [
+              "$source"
+            ],
+            "consumes": [],
+            "dependencies": []
+          }
+        ]
+      }
+    ],
+    "final_checks": [
+      {
+        "id": "final.geometry.actual",
+        "operation": "production.inspect_project",
+        "args": {
+          "profile": "procedural"
+        },
+        "requirement_ids": [
+          "editable_structure",
+          "material_channels"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.session.actual",
+        "operation": "authoring.inspect",
+        "args": {
+          "session_id": {
+            "$result": "build.session_id"
+          }
+        },
+        "requirement_ids": [
+          "editable_structure",
+          "spatial_relations"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          },
+          {
+            "path": "producer_complete",
+            "equals": true
+          },
+          {
+            "path": "current.matches_checkpoint",
+            "equals": true
+          },
+          {
+            "path": "spatial_report.status",
+            "equals": "pass"
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.views.actual",
+        "operation": "production.inspect_views",
+        "args": {
+          "minimum_views": 7
+        },
+        "requirement_ids": [
+          "native_views"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.visual.actual",
+        "operation": "production.inspect_review",
+        "args": {},
+        "requirement_ids": [
+          "visual_appearance"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": [
+          "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/production_reviews/index.json"
+        ]
+      },
+      {
+        "id": "final.model.consumer",
+        "operation": "production.inspect_export",
+        "args": {
+          "path": {
+            "$result": "model.path"
+          },
+          "receipt_path": {
+            "$result": "model.receipt_path"
+          },
+          "require_material_fidelity": true
+        },
+        "requirement_ids": [
+          "consumer_glb"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          },
+          {
+            "path": "artifact.path",
+            "file": {
+              "min_bytes": 64
+            }
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.portable.consumer",
+        "operation": "production.inspect_portable",
+        "args": {
+          "path": {
+            "$result": "portable.path"
+          },
+          "receipt_path": {
+            "$result": "portable.receipt_path"
+          },
+          "require_material_fidelity": true
+        },
+        "requirement_ids": [
+          "portable_project"
+        ],
+        "assertions": [
+          {
+            "path": "blocker_count",
+            "equals": 0
+          },
+          {
+            "path": "artifact.path",
+            "file": {
+              "min_bytes": 64
+            }
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      },
+      {
+        "id": "final.owner_goal",
+        "operation": "workflow.check",
+        "args": {
+          "observe": false
+        },
+        "requirement_ids": [
+          "editable_structure",
+          "spatial_relations",
+          "material_channels",
+          "native_views",
+          "visual_appearance",
+          "consumer_glb",
+          "portable_project"
+        ],
+        "assertions": [
+          {
+            "path": "status",
+            "equals": "accepted"
+          }
+        ],
+        "reads": [
+          "$source"
+        ],
+        "consumes": [],
+        "dependencies": []
+      }
+    ]
+  },
+  "verification_summary": {
+    "schema": "imaginery.verification-host-summary/1",
+    "loop_id": "613f64c7e87043aab169025687577bf3",
+    "status": "needs_repair",
+    "accepted": false,
+    "contract_hash": "f3a4c7d50a4d759c08315b61bc72281a66a4ab43f29c144add94b8979f7cd20a",
+    "source_goal_ref": "task:original-owner-text",
+    "current_gate": "visual_review",
+    "gate_count": 5,
+    "accepted_gate_count": 2,
+    "remaining_gate_count": 3,
+    "remaining_gate_ids": [
+      "visual_review",
+      "model",
+      "portable"
+    ],
+    "omitted_remaining_gate_count": 0,
+    "blocker_count": 1,
+    "blockers": [
+      {
+        "failure_id": "06e0cc17b8bb45da91593c86f0f30f65",
+        "kind": "check_failed",
+        "gate_id": "visual_review",
+        "cause_scope": "observed_local_failure_boundary",
+        "repair_gate_ids": [
+          "visual_review"
+        ],
+        "repair_gate_count": 1,
+        "omitted_repair_gate_count": 0,
+        "earliest_unresolved_gate": "visual_review",
+        "requires_repair": true,
+        "findings": [
+          {
+            "kind": "checker_findings",
+            "field": "blockers",
+            "observed": {
+              "items": [
+                {
+                  "kind": "missing_visual_reviewers",
+                  "required": 2,
+                  "observed": 0
+                }
+              ],
+              "total_count": 1,
+              "omitted_count": 0
+            }
+          },
+          {
+            "kind": "assertion_failed",
+            "assertion": {
+              "path": "blocker_count",
+              "predicate": "equals",
+              "expected": 0,
+              "observed": 1,
+              "passed": false,
+              "error": null
+            }
+          }
+        ],
+        "finding_count": 2,
+        "omitted_finding_count": 0,
+        "trace": {
+          "history_event_count": 45,
+          "history_head_hash": "9dbd01e66676a58d7d5d249dd02022fb69e3331d7892b8b2abf9b4194be49b04",
+          "candidate_cause_gate_count": 3
+        },
+        "actual_result_handle": {
+          "loop_id": "613f64c7e87043aab169025687577bf3",
+          "receipt_id": "216e2db2d5dd4823859219bf57b7edef",
+          "receipt_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/216e2db2d5dd4823859219bf57b7edef.json",
+          "receipt_hash": "7eac2a8effcaff04211df49d86fec46ff70b488f9de6448e6a7010564ecf0cab",
+          "selector": "blockers"
+        },
+        "actual_checker_blockers": [
+          {
+            "kind": "missing_visual_reviewers",
+            "required": 2,
+            "observed": 0
+          }
+        ],
+        "actual_checker_blocker_count": 1,
+        "omitted_checker_blocker_count": 0
+      }
+    ],
+    "omitted_failure_count": 0,
+    "context_error": null,
+    "history": {
+      "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3",
+      "head_sequence": 46,
+      "head_hash": "78ddacccb6e8c8240498c589f5128b7583103365082e4bfc87ce1e92185dbdc0"
+    },
+    "full_history_retained": true,
+    "scope": "Bounded control projection; exact contract, results and attempts remain in owned history",
+    "summary_bytes": 2387
+  },
+  "last_run_seconds": 313.20740818599916,
+  "updated_at": 1795507180.214874,
+  "invalidated_steps": [
+    "publish_model",
+    "publish_portable",
+    "verify"
+  ]
+}

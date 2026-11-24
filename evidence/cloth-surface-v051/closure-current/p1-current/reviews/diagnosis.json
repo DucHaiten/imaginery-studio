@@ -1,0 +1,37 @@
+{
+  "reviewer": "qualification-review-current-cloth-host",
+  "selected_trial": "lighting",
+  "images": [
+    {
+      "path": "reference.png",
+      "sha256": "838a5f63c2a12749ab74dde684e0066b16f1249344d87b7059340206bf2dc4dc"
+    },
+    {
+      "path": "material-change.png",
+      "sha256": "e7bedc3e221e0cda5888206a36d6428d4bcfcfa33c0cb83af74b3eccc9aa0f5a"
+    },
+    {
+      "path": "fault.png",
+      "sha256": "14ea39c8c7a919e00cfab889eb4bb9a2bb6c35fd51fe3af93c5c41d02cdfa941"
+    },
+    {
+      "path": "trial-geometry.png",
+      "sha256": "51aec1b6bb506876bdfe5e1aa3174837fd2a2099b23ee6647fcd0b689251f74b"
+    },
+    {
+      "path": "trial-material.png",
+      "sha256": "25208aff16eeacc87f4abf5eee3b13ceffabdf846d1c555ab32e5d27ed14f40e"
+    },
+    {
+      "path": "trial-lighting.png",
+      "sha256": "6bb2721a19961d6c1d5a8795b0bb2dcddceb48547a3d87da9bb6e2955fae9ab6"
+    }
+  ],
+  "observations": [
+    "I opened all six original current PNGs directly: reference, material-change, fault, trial-geometry, trial-material and trial-lighting.",
+    "The material-change view colors the table, chair and sill pale green while the curtain stays cyan and the arrangement stays fixed. The separate reference has warm furniture surfaces.",
+    "The fault view shows a broad white tabletop patch and a white lower-curtain band. Moving the geometry leaves those bright regions and adds an illuminated stripe across the left wall. The material trial darkens the furniture but leaves the overbright band on the curtain.",
+    "The lighting trial restores warm tabletop color, cyan toward the curtain hem and the reference wall illumination without the altered lampshade shape or darkened furniture.",
+    "The visible changes agree with the retained raw ROI and protected-anchor checks: the measured lighting trial is the only trial passing the sealed original observations. I select that trial for the owned repair; these observations concern the controlled appearance fault in this simple room."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "imaginery.cloth-diagnosis-host-review.v1",
+  "reviewer": "ChatGPT continuity agent /root/continuity_audit",
+  "reviewed_at_utc": "2026-11-24T11:26:19.034046+00:00",
+  "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "selected_trial": "light-repair",
+  "images": [
+    {
+      "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/fine-reference.png",
+      "sha256": "bf7adf83f3530cc31771b26d9bdb8c5bb2c1db7fe8fb602ad84da15ed9c9718a",
+      "bytes": 314924
+    },
+    {
+      "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/diagnosis/fault.png",
+      "sha256": "0f634b7e8e1cb17e983e35eb307e537639849a837601dd5d005f6a9aa40cc204",
+      "bytes": 229466
+    },
+    {
+      "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/diagnosis/material-control.png",
+      "sha256": "c85c6eabaf20169de8d71ce23a66fb9373980fb9329fe96fe4069497dee8aa92",
+      "bytes": 237689
+    },
+    {
+      "path": "/home/agent/imaginery-5e2d/prerequisites/cloth-fresh/diagnosis/light-repair.png",
+      "sha256": "5c6dd113d127fa5c7e8b2d987383e70d5c7dbe38f09f0a0be9c22e2713fee14b",
+      "bytes": 314920
+    }
+  ],
+  "observations": [
+    "I directly inspected the reference PNG and all three prescribed diagnosis PNGs. The reference has a cyan panel, red stripe and visible vertical fold shading, with undenoised sampling noise.",
+    "The controlled light fault makes most of the panel nearly white and reduces the red stripe to a pale line; the floor and cabinet are also substantially brighter.",
+    "The material-control trial still shows the pale, near-white cloth and bright surroundings. It does not restore the reference exposure or fold contrast.",
+    "The light-repair trial restores the cyan color, darker folds and red stripe appearance seen in the reference. I select the existing measured light-repair trial. This is a selection among the sealed finite probes, not a claim of a unique universal cause."
+  ],
+  "measured_checks": {
+    "fault_outside_sealed_bounds": true,
+    "material_control_fails_sealed_bounds": true,
+    "light_repair_passes_sealed_bounds": true,
+    "probes_preserve_live_source": true
+  },
+  "full_P2_complete": false,
+  "product_accepted": false
+}

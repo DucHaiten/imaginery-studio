@@ -1,0 +1,4811 @@
+{
+  "schema": "imaginery.cloth-legacy-compatibility.v1",
+  "implementation_hash": "26dc3aacdb88dd52c90af7a108dfdbc9477e21d25ff22f68f6f2b9df4e717f67",
+  "legacy_publication_commit": "a3360a525353b00891a6d2c6f08073fb36c01880",
+  "legacy_source_path": "app/imaginery/room_authoring.py",
+  "legacy_source_sha256": "c9e1a82f01c615b70b3de10c1b585c492e353f6235fee0e0548ef6b0312bf2e3",
+  "runner_sha256": "c67ec7c2617bcf0b40a43d06869128c18336d79a77196a9379235233864a01e6",
+  "runtime": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "executable": "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "numpy": "2.5.5"
+  },
+  "recipe_arguments": {},
+  "configuration": {
+    "prefix": "room",
+    "variant": "room",
+    "room": {
+      "width_m": 4.8,
+      "depth_m": 4.6,
+      "height_m": 2.9,
+      "wall_thickness_m": 0.18,
+      "floor_thickness_m": 0.16,
+      "position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "door": {
+      "center_x_m": -1.1,
+      "width_m": 0.95,
+      "height_m": 2.15,
+      "thickness_m": 0.04,
+      "gap_m": 0.012,
+      "angle_deg": 0.0,
+      "swing_deg": 95.0
+    },
+    "table": {
+      "size_m": [
+        1.6,
+        0.8,
+        0.76
+      ],
+      "top_thickness_m": 0.045,
+      "leg_width_m": 0.065,
+      "position_m": [
+        0.65,
+        0.55,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "chair": {
+      "size_m": [
+        0.48,
+        0.48,
+        0.46
+      ],
+      "seat_thickness_m": 0.045,
+      "back_height_m": 0.47,
+      "leg_width_m": 0.045,
+      "position_m": [
+        0.65,
+        -0.25,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "lamp": {
+      "height_m": 0.52,
+      "base_radius_m": 0.105,
+      "shade_radius_m": 0.18,
+      "intensity": 4.0,
+      "position_m": [
+        0.4,
+        0.16,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.78,
+        0.51
+      ]
+    },
+    "curtain": {
+      "width_m": 1.65,
+      "height_m": 2.25,
+      "thickness_m": 0.003,
+      "fold_depth_m": 0.055,
+      "fold_count": 5.0,
+      "position_m": [
+        0.55,
+        1.99,
+        2.6799999999999997
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "window": {
+      "x": 0.55,
+      "z": 0.75,
+      "width": 2.0,
+      "height": 1.75
+    }
+  },
+  "input_source": {
+    "schema_version": 1,
+    "id": "project_0673a8075851",
+    "name": "Legacy closure",
+    "revision": 0,
+    "seed": 27183,
+    "units": "m",
+    "up_axis": "Z",
+    "entities": [
+      {
+        "id": "room-floor",
+        "name": "Room Floor",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": null,
+        "material": "room-material-floor",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "floor",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-b59918e8e690530791c3d9e4b04146b36ed5313b64436b60ad278266aba2f144.npz",
+              "sha256": "b59918e8e690530791c3d9e4b04146b36ed5313b64436b60ad278266aba2f144",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "96826f287975cc19e97f3d3c52887d8001ae53a9a4e59eeff04329b83f1f8af7",
+            "generated_transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": null
+            }
+          }
+        },
+        "geometry": {
+          "id": "floor",
+          "path": "geometry/authoring/mesh-96826f287975cc19e97f3d3c52887d8001ae53a9a4e59eeff04329b83f1f8af7.ply",
+          "format": "ply",
+          "artifact_sha256": "96826f287975cc19e97f3d3c52887d8001ae53a9a4e59eeff04329b83f1f8af7",
+          "source_entity_id": "room-floor",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -2.4000000953674316,
+              -2.299999952316284,
+              -0.1599999964237213
+            ],
+            [
+              2.4000000953674316,
+              2.299999952316284,
+              0.0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-wall-front",
+        "name": "Room Wall Front",
+        "kind": "wall",
+        "material": "room-material-plaster",
+        "visible": true,
+        "position": [
+          0,
+          -2.3,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-floor",
+        "tags": [],
+        "params": {
+          "width": 4.8,
+          "height": 2.9,
+          "thickness": 0.18,
+          "openings": [
+            {
+              "id": "room-entry",
+              "kind": "door",
+              "x": -1.1,
+              "width": 0.95,
+              "height": 2.15
+            }
+          ]
+        },
+        "geometry": {
+          "schema_version": 1,
+          "adapter_version": 1,
+          "engine": "ink-source-mesh",
+          "upstream_commit": "14f79c2d062b101fe5f8f69db46ae7f71b801d4a",
+          "source_entity_id": "room-wall-front",
+          "source_kind": "wall",
+          "source": {
+            "id": "room-wall-front",
+            "kind": "wall",
+            "params": {
+              "width": 4.8,
+              "height": 2.9,
+              "thickness": 0.18,
+              "openings": [
+                {
+                  "id": "room-entry",
+                  "kind": "door",
+                  "x": -1.1,
+                  "width": 0.95,
+                  "height": 2.15
+                }
+              ]
+            },
+            "material": "room-material-plaster",
+            "seed": 27183
+          },
+          "units": "m",
+          "up_axis": "Z",
+          "uv_units": "m",
+          "format": "ply",
+          "path": "geometry/room-wall-front-58ed0d2f60a9945f3110/mesh.ply",
+          "binary_path": "geometry/room-wall-front-58ed0d2f60a9945f3110/mesh.bin",
+          "glb_path": "geometry/room-wall-front-58ed0d2f60a9945f3110/mesh.glb",
+          "glb_up_axis": "Y",
+          "glb_materials": "material names retained; project material maps are supplied separately",
+          "manifest_path": "geometry/room-wall-front-58ed0d2f60a9945f3110/manifest.json",
+          "render_parts": true,
+          "parts": [
+            {
+              "id": "room-wall-front/body",
+              "source_entity_id": "room-wall-front",
+              "name": "body",
+              "material": "room-material-plaster",
+              "path": "geometry/room-wall-front-58ed0d2f60a9945f3110/part-body-2dcf8842.ply",
+              "vertex_count": 132,
+              "triangle_count": 44,
+              "surfaces": [
+                "front",
+                "back",
+                "edge/left",
+                "opening/room-entry/right",
+                "edge/bottom",
+                "edge/top",
+                "opening/room-entry/bottom",
+                "opening/room-entry/left",
+                "edge/right"
+              ]
+            }
+          ],
+          "vertex_count": 132,
+          "triangle_count": 44,
+          "bounds": {
+            "min": [
+              -2.4,
+              -0.09,
+              0
+            ],
+            "max": [
+              2.4,
+              0.09,
+              2.9
+            ]
+          },
+          "layout": {
+            "positions": {
+              "offset": 0,
+              "byte_length": 1584,
+              "dtype": "<f4",
+              "components": 3
+            },
+            "normals": {
+              "offset": 1584,
+              "byte_length": 1584,
+              "dtype": "<f4",
+              "components": 3
+            },
+            "uv": {
+              "offset": 3168,
+              "byte_length": 1056,
+              "dtype": "<f4",
+              "components": 2
+            },
+            "indices": {
+              "offset": 4224,
+              "byte_length": 528,
+              "dtype": "<u4",
+              "components": 3
+            }
+          },
+          "byte_length": 4752,
+          "sha256": "88410849fa0591c652dcd602cb80fe457c4dc9ec4c4149927fc998c8e36dc09d",
+          "groups": [
+            {
+              "owner": "room-wall-front",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 0,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 6,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "edge/left",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 12,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "opening/room-entry/right",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 18,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "edge/bottom",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 24,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 30,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 36,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "edge/left",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 42,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "edge/top",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 48,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 54,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 60,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "opening/room-entry/bottom",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 66,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "edge/top",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 72,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 78,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 84,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "opening/room-entry/left",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 90,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "edge/right",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 96,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "edge/bottom",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 102,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 108,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 114,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "edge/right",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 120,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-front",
+              "surface": "edge/top",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 126,
+              "count": 6
+            }
+          ],
+          "features": {
+            "openings": [
+              {
+                "id": "room-entry",
+                "kind": "door",
+                "x0": -1.5750000000000002,
+                "x1": -0.6250000000000001,
+                "z0": 0,
+                "z1": 2.15
+              }
+            ],
+            "displacements": []
+          },
+          "pixel_bake": false,
+          "generation_seconds": 0.009668960999999997,
+          "render_mesh_validation": [
+            {
+              "artifact": "mesh.ply",
+              "status": "pass",
+              "vertices": 132,
+              "triangles": 44,
+              "degeneracy_policy": "reject",
+              "degenerate_triangles": 0,
+              "bounds": [
+                [
+                  -2.4000000953674316,
+                  -0.09000000357627869,
+                  0.0
+                ],
+                [
+                  2.4000000953674316,
+                  0.09000000357627869,
+                  2.9000000953674316
+                ]
+              ],
+              "authored_normals": true,
+              "authored_uv": true
+            },
+            {
+              "artifact": "part-body-2dcf8842.ply",
+              "status": "pass",
+              "vertices": 132,
+              "triangles": 44,
+              "degeneracy_policy": "reject",
+              "degenerate_triangles": 0,
+              "bounds": [
+                [
+                  -2.4000000953674316,
+                  -0.09000000357627869,
+                  0.0
+                ],
+                [
+                  2.4000000953674316,
+                  0.09000000357627869,
+                  2.9000000953674316
+                ]
+              ],
+              "authored_normals": true,
+              "authored_uv": true
+            }
+          ],
+          "artifact_hashes": {
+            "mesh.ply": "ef4782df2d68cfa4793c37b87a18bf187d8434f1d101a887781a5600b58afa3e",
+            "mesh.bin": "88410849fa0591c652dcd602cb80fe457c4dc9ec4c4149927fc998c8e36dc09d",
+            "mesh.glb": "4a73cdf09c4d568502d8adad4028d168691ad31257c3276b27df5a28bfa7368c",
+            "part-body-2dcf8842.ply": "ef4782df2d68cfa4793c37b87a18bf187d8434f1d101a887781a5600b58afa3e"
+          },
+          "compiler_identity": "5b679b35150396f68398010e366bc24771205d9148986b2791f19bce14a9de0e",
+          "mesh_validation": {
+            "status": "pass",
+            "vertices": 132,
+            "triangles": 44,
+            "degeneracy_policy": "reject",
+            "degenerate_triangles": 0,
+            "bounds": [
+              [
+                -2.4000000953674316,
+                -0.09000000357627869,
+                0.0
+              ],
+              [
+                2.4000000953674316,
+                0.09000000357627869,
+                2.9000000953674316
+              ]
+            ],
+            "authored_normals": true,
+            "authored_uv": true
+          },
+          "manifest_payload_sha256": "a1e515b468a198c5ee43babb18c141fae390eda2b7635f8b5ddb796d0315ce97",
+          "cache_key": "58ed0d2f60a9945f3110e7d3e7379985e07d39e8314ec01c76bd7795b00d062c"
+        }
+      },
+      {
+        "id": "room-wall-back",
+        "name": "Room Wall Back",
+        "kind": "wall",
+        "material": "room-material-plaster",
+        "visible": true,
+        "position": [
+          0,
+          2.3,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-floor",
+        "tags": [],
+        "params": {
+          "width": 4.8,
+          "height": 2.9,
+          "thickness": 0.18,
+          "openings": [
+            {
+              "id": "room-window",
+              "kind": "window",
+              "x": 0.55,
+              "z": 0.75,
+              "width": 2.0,
+              "height": 1.75
+            }
+          ]
+        },
+        "geometry": {
+          "schema_version": 1,
+          "adapter_version": 1,
+          "engine": "ink-source-mesh",
+          "upstream_commit": "14f79c2d062b101fe5f8f69db46ae7f71b801d4a",
+          "source_entity_id": "room-wall-back",
+          "source_kind": "wall",
+          "source": {
+            "id": "room-wall-back",
+            "kind": "wall",
+            "params": {
+              "width": 4.8,
+              "height": 2.9,
+              "thickness": 0.18,
+              "openings": [
+                {
+                  "id": "room-window",
+                  "kind": "window",
+                  "x": 0.55,
+                  "z": 0.75,
+                  "width": 2,
+                  "height": 1.75
+                }
+              ]
+            },
+            "material": "room-material-plaster",
+            "seed": 27183
+          },
+          "units": "m",
+          "up_axis": "Z",
+          "uv_units": "m",
+          "format": "ply",
+          "path": "geometry/room-wall-back-9895ddc9b7569a6eee13/mesh.ply",
+          "binary_path": "geometry/room-wall-back-9895ddc9b7569a6eee13/mesh.bin",
+          "glb_path": "geometry/room-wall-back-9895ddc9b7569a6eee13/mesh.glb",
+          "glb_up_axis": "Y",
+          "glb_materials": "material names retained; project material maps are supplied separately",
+          "manifest_path": "geometry/room-wall-back-9895ddc9b7569a6eee13/manifest.json",
+          "render_parts": true,
+          "parts": [
+            {
+              "id": "room-wall-back/body",
+              "source_entity_id": "room-wall-back",
+              "name": "body",
+              "material": "room-material-plaster",
+              "path": "geometry/room-wall-back-9895ddc9b7569a6eee13/part-body-2dcf8842.ply",
+              "vertex_count": 192,
+              "triangle_count": 64,
+              "surfaces": [
+                "front",
+                "back",
+                "edge/left",
+                "edge/bottom",
+                "opening/room-window/right",
+                "edge/top",
+                "opening/room-window/top",
+                "opening/room-window/bottom",
+                "edge/right",
+                "opening/room-window/left"
+              ]
+            }
+          ],
+          "vertex_count": 192,
+          "triangle_count": 64,
+          "bounds": {
+            "min": [
+              -2.4,
+              -0.09,
+              0
+            ],
+            "max": [
+              2.4,
+              0.09,
+              2.9
+            ]
+          },
+          "layout": {
+            "positions": {
+              "offset": 0,
+              "byte_length": 2304,
+              "dtype": "<f4",
+              "components": 3
+            },
+            "normals": {
+              "offset": 2304,
+              "byte_length": 2304,
+              "dtype": "<f4",
+              "components": 3
+            },
+            "uv": {
+              "offset": 4608,
+              "byte_length": 1536,
+              "dtype": "<f4",
+              "components": 2
+            },
+            "indices": {
+              "offset": 6144,
+              "byte_length": 768,
+              "dtype": "<u4",
+              "components": 3
+            }
+          },
+          "byte_length": 6912,
+          "sha256": "4497000a453fd3d2f2f7f8255e714c34c3bfed478a1a75c64d22ff966bdd798c",
+          "groups": [
+            {
+              "owner": "room-wall-back",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 0,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 6,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "edge/left",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 12,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "edge/bottom",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 18,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 24,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 30,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "edge/left",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 36,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "opening/room-window/right",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 42,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 48,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 54,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "edge/left",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 60,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "edge/top",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 66,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 72,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 78,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "edge/bottom",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 84,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "opening/room-window/top",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 90,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 96,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 102,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "opening/room-window/bottom",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 108,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "edge/top",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 114,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 120,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 126,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "edge/right",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 132,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "edge/bottom",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 138,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 144,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 150,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "opening/room-window/left",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 156,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "edge/right",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 162,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 168,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 174,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "edge/right",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 180,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-back",
+              "surface": "edge/top",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 186,
+              "count": 6
+            }
+          ],
+          "features": {
+            "openings": [
+              {
+                "id": "room-window",
+                "kind": "window",
+                "x0": -0.44999999999999996,
+                "x1": 1.55,
+                "z0": 0.75,
+                "z1": 2.5
+              }
+            ],
+            "displacements": []
+          },
+          "pixel_bake": false,
+          "generation_seconds": 0.009755482000000001,
+          "render_mesh_validation": [
+            {
+              "artifact": "mesh.ply",
+              "status": "pass",
+              "vertices": 192,
+              "triangles": 64,
+              "degeneracy_policy": "reject",
+              "degenerate_triangles": 0,
+              "bounds": [
+                [
+                  -2.4000000953674316,
+                  -0.09000000357627869,
+                  0.0
+                ],
+                [
+                  2.4000000953674316,
+                  0.09000000357627869,
+                  2.9000000953674316
+                ]
+              ],
+              "authored_normals": true,
+              "authored_uv": true
+            },
+            {
+              "artifact": "part-body-2dcf8842.ply",
+              "status": "pass",
+              "vertices": 192,
+              "triangles": 64,
+              "degeneracy_policy": "reject",
+              "degenerate_triangles": 0,
+              "bounds": [
+                [
+                  -2.4000000953674316,
+                  -0.09000000357627869,
+                  0.0
+                ],
+                [
+                  2.4000000953674316,
+                  0.09000000357627869,
+                  2.9000000953674316
+                ]
+              ],
+              "authored_normals": true,
+              "authored_uv": true
+            }
+          ],
+          "artifact_hashes": {
+            "mesh.ply": "0f60415a3e96baad9321bdfb67e73e98a1c308ee4b2b92771f9cd7e3ba155b5a",
+            "mesh.bin": "4497000a453fd3d2f2f7f8255e714c34c3bfed478a1a75c64d22ff966bdd798c",
+            "mesh.glb": "2c28440c87bfd03bcbb07e81c71c097e5ff0edb46cece1648f75cafafc3df8f0",
+            "part-body-2dcf8842.ply": "0f60415a3e96baad9321bdfb67e73e98a1c308ee4b2b92771f9cd7e3ba155b5a"
+          },
+          "compiler_identity": "5b679b35150396f68398010e366bc24771205d9148986b2791f19bce14a9de0e",
+          "mesh_validation": {
+            "status": "pass",
+            "vertices": 192,
+            "triangles": 64,
+            "degeneracy_policy": "reject",
+            "degenerate_triangles": 0,
+            "bounds": [
+              [
+                -2.4000000953674316,
+                -0.09000000357627869,
+                0.0
+              ],
+              [
+                2.4000000953674316,
+                0.09000000357627869,
+                2.9000000953674316
+              ]
+            ],
+            "authored_normals": true,
+            "authored_uv": true
+          },
+          "manifest_payload_sha256": "e5e4d54217e00b983eb1457702803af97537357bbb00b2b0df0c714146a4b0ef",
+          "cache_key": "9895ddc9b7569a6eee13314fddfc6336aad175f915fa11b04471e2be88229ca3"
+        }
+      },
+      {
+        "id": "room-wall-left",
+        "name": "Room Wall Left",
+        "kind": "wall",
+        "material": "room-material-plaster",
+        "visible": true,
+        "position": [
+          -2.4,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-floor",
+        "tags": [],
+        "params": {
+          "width": 4.42,
+          "height": 2.9,
+          "thickness": 0.18,
+          "openings": []
+        },
+        "geometry": {
+          "schema_version": 1,
+          "adapter_version": 1,
+          "engine": "ink-source-mesh",
+          "upstream_commit": "14f79c2d062b101fe5f8f69db46ae7f71b801d4a",
+          "source_entity_id": "room-wall-left",
+          "source_kind": "wall",
+          "source": {
+            "id": "room-wall-left",
+            "kind": "wall",
+            "params": {
+              "width": 4.42,
+              "height": 2.9,
+              "thickness": 0.18,
+              "openings": []
+            },
+            "material": "room-material-plaster",
+            "seed": 27183
+          },
+          "units": "m",
+          "up_axis": "Z",
+          "uv_units": "m",
+          "format": "ply",
+          "path": "geometry/room-wall-left-1382bce82fa6b7a91ccb/mesh.ply",
+          "binary_path": "geometry/room-wall-left-1382bce82fa6b7a91ccb/mesh.bin",
+          "glb_path": "geometry/room-wall-left-1382bce82fa6b7a91ccb/mesh.glb",
+          "glb_up_axis": "Y",
+          "glb_materials": "material names retained; project material maps are supplied separately",
+          "manifest_path": "geometry/room-wall-left-1382bce82fa6b7a91ccb/manifest.json",
+          "render_parts": true,
+          "parts": [
+            {
+              "id": "room-wall-left/body",
+              "source_entity_id": "room-wall-left",
+              "name": "body",
+              "material": "room-material-plaster",
+              "path": "geometry/room-wall-left-1382bce82fa6b7a91ccb/part-body-2dcf8842.ply",
+              "vertex_count": 36,
+              "triangle_count": 12,
+              "surfaces": [
+                "front",
+                "back",
+                "edge/left",
+                "edge/right",
+                "edge/bottom",
+                "edge/top"
+              ]
+            }
+          ],
+          "vertex_count": 36,
+          "triangle_count": 12,
+          "bounds": {
+            "min": [
+              -2.21,
+              -0.09,
+              0
+            ],
+            "max": [
+              2.21,
+              0.09,
+              2.9
+            ]
+          },
+          "layout": {
+            "positions": {
+              "offset": 0,
+              "byte_length": 432,
+              "dtype": "<f4",
+              "components": 3
+            },
+            "normals": {
+              "offset": 432,
+              "byte_length": 432,
+              "dtype": "<f4",
+              "components": 3
+            },
+            "uv": {
+              "offset": 864,
+              "byte_length": 288,
+              "dtype": "<f4",
+              "components": 2
+            },
+            "indices": {
+              "offset": 1152,
+              "byte_length": 144,
+              "dtype": "<u4",
+              "components": 3
+            }
+          },
+          "byte_length": 1296,
+          "sha256": "e38f19650c2b563cf33adbfd4732c30afbe2c687d0c6784d086916c40559f817",
+          "groups": [
+            {
+              "owner": "room-wall-left",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 0,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-left",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 6,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-left",
+              "surface": "edge/left",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 12,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-left",
+              "surface": "edge/right",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 18,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-left",
+              "surface": "edge/bottom",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 24,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-left",
+              "surface": "edge/top",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 30,
+              "count": 6
+            }
+          ],
+          "features": {
+            "openings": [],
+            "displacements": []
+          },
+          "pixel_bake": false,
+          "generation_seconds": 0.007282050999999996,
+          "render_mesh_validation": [
+            {
+              "artifact": "mesh.ply",
+              "status": "pass",
+              "vertices": 36,
+              "triangles": 12,
+              "degeneracy_policy": "reject",
+              "degenerate_triangles": 0,
+              "bounds": [
+                [
+                  -2.2100000381469727,
+                  -0.09000000357627869,
+                  0.0
+                ],
+                [
+                  2.2100000381469727,
+                  0.09000000357627869,
+                  2.9000000953674316
+                ]
+              ],
+              "authored_normals": true,
+              "authored_uv": true
+            },
+            {
+              "artifact": "part-body-2dcf8842.ply",
+              "status": "pass",
+              "vertices": 36,
+              "triangles": 12,
+              "degeneracy_policy": "reject",
+              "degenerate_triangles": 0,
+              "bounds": [
+                [
+                  -2.2100000381469727,
+                  -0.09000000357627869,
+                  0.0
+                ],
+                [
+                  2.2100000381469727,
+                  0.09000000357627869,
+                  2.9000000953674316
+                ]
+              ],
+              "authored_normals": true,
+              "authored_uv": true
+            }
+          ],
+          "artifact_hashes": {
+            "mesh.ply": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+            "mesh.bin": "e38f19650c2b563cf33adbfd4732c30afbe2c687d0c6784d086916c40559f817",
+            "mesh.glb": "cda27d9caf376f5bb647d113308b75a6878f240156526792bca051f2ba46db9a",
+            "part-body-2dcf8842.ply": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3"
+          },
+          "compiler_identity": "5b679b35150396f68398010e366bc24771205d9148986b2791f19bce14a9de0e",
+          "mesh_validation": {
+            "status": "pass",
+            "vertices": 36,
+            "triangles": 12,
+            "degeneracy_policy": "reject",
+            "degenerate_triangles": 0,
+            "bounds": [
+              [
+                -2.2100000381469727,
+                -0.09000000357627869,
+                0.0
+              ],
+              [
+                2.2100000381469727,
+                0.09000000357627869,
+                2.9000000953674316
+              ]
+            ],
+            "authored_normals": true,
+            "authored_uv": true
+          },
+          "manifest_payload_sha256": "4c03259888a6c0abd65669bbaf1c45622ef86b08312364b0f109ac32fc815775",
+          "cache_key": "1382bce82fa6b7a91ccbb5b55b5813adc0cd9ce60cbb16c82ddccf2156c9aa59"
+        }
+      },
+      {
+        "id": "room-wall-right",
+        "name": "Room Wall Right",
+        "kind": "wall",
+        "material": "room-material-plaster",
+        "visible": true,
+        "position": [
+          2.4,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-floor",
+        "tags": [],
+        "params": {
+          "width": 4.42,
+          "height": 2.9,
+          "thickness": 0.18,
+          "openings": []
+        },
+        "geometry": {
+          "schema_version": 1,
+          "adapter_version": 1,
+          "engine": "ink-source-mesh",
+          "upstream_commit": "14f79c2d062b101fe5f8f69db46ae7f71b801d4a",
+          "source_entity_id": "room-wall-right",
+          "source_kind": "wall",
+          "source": {
+            "id": "room-wall-right",
+            "kind": "wall",
+            "params": {
+              "width": 4.42,
+              "height": 2.9,
+              "thickness": 0.18,
+              "openings": []
+            },
+            "material": "room-material-plaster",
+            "seed": 27183
+          },
+          "units": "m",
+          "up_axis": "Z",
+          "uv_units": "m",
+          "format": "ply",
+          "path": "geometry/room-wall-right-5e96e90d1b448cddab33/mesh.ply",
+          "binary_path": "geometry/room-wall-right-5e96e90d1b448cddab33/mesh.bin",
+          "glb_path": "geometry/room-wall-right-5e96e90d1b448cddab33/mesh.glb",
+          "glb_up_axis": "Y",
+          "glb_materials": "material names retained; project material maps are supplied separately",
+          "manifest_path": "geometry/room-wall-right-5e96e90d1b448cddab33/manifest.json",
+          "render_parts": true,
+          "parts": [
+            {
+              "id": "room-wall-right/body",
+              "source_entity_id": "room-wall-right",
+              "name": "body",
+              "material": "room-material-plaster",
+              "path": "geometry/room-wall-right-5e96e90d1b448cddab33/part-body-2dcf8842.ply",
+              "vertex_count": 36,
+              "triangle_count": 12,
+              "surfaces": [
+                "front",
+                "back",
+                "edge/left",
+                "edge/right",
+                "edge/bottom",
+                "edge/top"
+              ]
+            }
+          ],
+          "vertex_count": 36,
+          "triangle_count": 12,
+          "bounds": {
+            "min": [
+              -2.21,
+              -0.09,
+              0
+            ],
+            "max": [
+              2.21,
+              0.09,
+              2.9
+            ]
+          },
+          "layout": {
+            "positions": {
+              "offset": 0,
+              "byte_length": 432,
+              "dtype": "<f4",
+              "components": 3
+            },
+            "normals": {
+              "offset": 432,
+              "byte_length": 432,
+              "dtype": "<f4",
+              "components": 3
+            },
+            "uv": {
+              "offset": 864,
+              "byte_length": 288,
+              "dtype": "<f4",
+              "components": 2
+            },
+            "indices": {
+              "offset": 1152,
+              "byte_length": 144,
+              "dtype": "<u4",
+              "components": 3
+            }
+          },
+          "byte_length": 1296,
+          "sha256": "e38f19650c2b563cf33adbfd4732c30afbe2c687d0c6784d086916c40559f817",
+          "groups": [
+            {
+              "owner": "room-wall-right",
+              "surface": "front",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 0,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-right",
+              "surface": "back",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 6,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-right",
+              "surface": "edge/left",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 12,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-right",
+              "surface": "edge/right",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 18,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-right",
+              "surface": "edge/bottom",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 24,
+              "count": 6
+            },
+            {
+              "owner": "room-wall-right",
+              "surface": "edge/top",
+              "material": "room-material-plaster",
+              "part": "body",
+              "start": 30,
+              "count": 6
+            }
+          ],
+          "features": {
+            "openings": [],
+            "displacements": []
+          },
+          "pixel_bake": false,
+          "generation_seconds": 0.0069962330000000175,
+          "render_mesh_validation": [
+            {
+              "artifact": "mesh.ply",
+              "status": "pass",
+              "vertices": 36,
+              "triangles": 12,
+              "degeneracy_policy": "reject",
+              "degenerate_triangles": 0,
+              "bounds": [
+                [
+                  -2.2100000381469727,
+                  -0.09000000357627869,
+                  0.0
+                ],
+                [
+                  2.2100000381469727,
+                  0.09000000357627869,
+                  2.9000000953674316
+                ]
+              ],
+              "authored_normals": true,
+              "authored_uv": true
+            },
+            {
+              "artifact": "part-body-2dcf8842.ply",
+              "status": "pass",
+              "vertices": 36,
+              "triangles": 12,
+              "degeneracy_policy": "reject",
+              "degenerate_triangles": 0,
+              "bounds": [
+                [
+                  -2.2100000381469727,
+                  -0.09000000357627869,
+                  0.0
+                ],
+                [
+                  2.2100000381469727,
+                  0.09000000357627869,
+                  2.9000000953674316
+                ]
+              ],
+              "authored_normals": true,
+              "authored_uv": true
+            }
+          ],
+          "artifact_hashes": {
+            "mesh.ply": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3",
+            "mesh.bin": "e38f19650c2b563cf33adbfd4732c30afbe2c687d0c6784d086916c40559f817",
+            "mesh.glb": "fe96cbd01ec04bc0873b3de9edf68718cb83db6583d93a73e7712d03f9775325",
+            "part-body-2dcf8842.ply": "f115d8857a8021f9b8eb61b495a7f9679d86a9c849c1df940f697a87baf271c3"
+          },
+          "compiler_identity": "5b679b35150396f68398010e366bc24771205d9148986b2791f19bce14a9de0e",
+          "mesh_validation": {
+            "status": "pass",
+            "vertices": 36,
+            "triangles": 12,
+            "degeneracy_policy": "reject",
+            "degenerate_triangles": 0,
+            "bounds": [
+              [
+                -2.2100000381469727,
+                -0.09000000357627869,
+                0.0
+              ],
+              [
+                2.2100000381469727,
+                0.09000000357627869,
+                2.9000000953674316
+              ]
+            ],
+            "authored_normals": true,
+            "authored_uv": true
+          },
+          "manifest_payload_sha256": "3f2a4a1f078cbef95debe5cb16081206e63670e6698f4f53f17a4f3fdf84affc",
+          "cache_key": "5e96e90d1b448cddab33f5738272c91999e1bcc72d3b6719a88364494d0c3836"
+        }
+      },
+      {
+        "id": "room-window-sill",
+        "name": "Room Window Sill",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.55,
+          -0.035,
+          0.725
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-wall-back",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "window_sill",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-bbcc7883cc5647f3c5c02ff35a7aa3f5f08c33cd1badbb3eef42bab391d9a38e.npz",
+              "sha256": "bbcc7883cc5647f3c5c02ff35a7aa3f5f08c33cd1badbb3eef42bab391d9a38e",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "bafefdd95fba5383368eab953da6812cf30f717fe51d0c730df16306674ba20d",
+            "generated_transform": {
+              "position": [
+                0.55,
+                -0.035,
+                0.725
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-wall-back"
+            }
+          }
+        },
+        "geometry": {
+          "id": "window_sill",
+          "path": "geometry/authoring/mesh-bafefdd95fba5383368eab953da6812cf30f717fe51d0c730df16306674ba20d.ply",
+          "format": "ply",
+          "artifact_sha256": "bafefdd95fba5383368eab953da6812cf30f717fe51d0c730df16306674ba20d",
+          "source_entity_id": "room-window-sill",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -1.0800000429153442,
+              -0.17000000178813934,
+              -0.02250000089406967
+            ],
+            [
+              1.0800000429153442,
+              0.17000000178813934,
+              0.02250000089406967
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-door-leaf",
+        "name": "Room Door Leaf",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          -1.5630000000000002,
+          -2.21,
+          0.012
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-floor",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "door_leaf",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-362b3dc752669d03e1e112adb09e7dbc345336698bf346f85d5835ecfd11f80d.npz",
+              "sha256": "362b3dc752669d03e1e112adb09e7dbc345336698bf346f85d5835ecfd11f80d",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93",
+            "generated_transform": {
+              "position": [
+                -1.5630000000000002,
+                -2.21,
+                0.012
+              ],
+              "rotation": [
+                0,
+                0,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-floor"
+            },
+            "hinge": {
+              "axis_local": [
+                0,
+                0,
+                1
+              ],
+              "pivot_local": [
+                0,
+                0,
+                0
+              ],
+              "closed_rotation": [
+                0,
+                0,
+                0
+              ],
+              "swing_deg": 95.0,
+              "opening_entity_id": "room-wall-front",
+              "opening_id": "room-entry"
+            }
+          }
+        },
+        "geometry": {
+          "id": "door_leaf",
+          "path": "geometry/authoring/mesh-10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93.ply",
+          "format": "ply",
+          "artifact_sha256": "10371379d3111d75367eba8adb06d5a9d01ea08d386cc9b4a8f113e3a37a9e93",
+          "source_entity_id": "room-door-leaf",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              0.0,
+              -0.019999999552965164,
+              0.0
+            ],
+            [
+              0.9259999990463257,
+              0.019999999552965164,
+              2.125999927520752
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-table-top",
+        "name": "Room Table Top",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.65,
+          0.55,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-floor",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "table_top",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-9dcc685893b25e9293ebbc1ae77c1b1905398e7e504d2fc33025acd261e6b614.npz",
+              "sha256": "9dcc685893b25e9293ebbc1ae77c1b1905398e7e504d2fc33025acd261e6b614",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "82119cb4592f8c247d92666dd0f9a175f0b3532b5687b293ac9a4a6d11b73e37",
+            "generated_transform": {
+              "position": [
+                0.65,
+                0.55,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-floor"
+            },
+            "dimensions_m": [
+              1.6,
+              0.8,
+              0.76
+            ],
+            "support_local_z_m": 0
+          }
+        },
+        "geometry": {
+          "id": "table_top",
+          "path": "geometry/authoring/mesh-82119cb4592f8c247d92666dd0f9a175f0b3532b5687b293ac9a4a6d11b73e37.ply",
+          "format": "ply",
+          "artifact_sha256": "82119cb4592f8c247d92666dd0f9a175f0b3532b5687b293ac9a4a6d11b73e37",
+          "source_entity_id": "room-table-top",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.800000011920929,
+              -0.4000000059604645,
+              0.7150000333786011
+            ],
+            [
+              0.800000011920929,
+              0.4000000059604645,
+              0.7599999904632568
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-chair-seat",
+        "name": "Room Chair Seat",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.65,
+          -0.25,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-floor",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "chair_seat",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-9da53b508b655ec2156a48fe05bd6d7d9a9d1c4b8b40d77e80017f9bc3266193.npz",
+              "sha256": "9da53b508b655ec2156a48fe05bd6d7d9a9d1c4b8b40d77e80017f9bc3266193",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "473a1b65392ce0914cce44dfe7eed29272d6f2e564347497b49d442d32ac4600",
+            "generated_transform": {
+              "position": [
+                0.65,
+                -0.25,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-floor"
+            },
+            "dimensions_m": [
+              0.48,
+              0.48,
+              0.46
+            ],
+            "support_local_z_m": 0
+          }
+        },
+        "geometry": {
+          "id": "chair_seat",
+          "path": "geometry/authoring/mesh-473a1b65392ce0914cce44dfe7eed29272d6f2e564347497b49d442d32ac4600.ply",
+          "format": "ply",
+          "artifact_sha256": "473a1b65392ce0914cce44dfe7eed29272d6f2e564347497b49d442d32ac4600",
+          "source_entity_id": "room-chair-seat",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.23999999463558197,
+              -0.23999999463558197,
+              0.41499999165534973
+            ],
+            [
+              0.23999999463558197,
+              0.23999999463558197,
+              0.46000000834465027
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-lamp-base",
+        "name": "Room Lamp Base",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.4,
+          0.16,
+          0.7799999904632569
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-table-top",
+        "material": "room-material-metal",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "lamp_base",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-7d1626dd91b9045a2601efef4f4c438894ac7b53ddd3db5fe6d0a5cf653ddafd.npz",
+              "sha256": "7d1626dd91b9045a2601efef4f4c438894ac7b53ddd3db5fe6d0a5cf653ddafd",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501",
+            "generated_transform": {
+              "position": [
+                0.4,
+                0.16,
+                0.7799999904632569
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-table-top"
+            }
+          }
+        },
+        "geometry": {
+          "id": "lamp_base",
+          "path": "geometry/authoring/mesh-1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501.ply",
+          "format": "ply",
+          "artifact_sha256": "1d9f85cf9bdf082780f8d0addfd4ed8e9ec6d8961471109ce8ad0bb04971b501",
+          "source_entity_id": "room-lamp-base",
+          "vertices": 134,
+          "triangles": 128,
+          "bounds": [
+            [
+              -0.10499999672174454,
+              -0.10499999672174454,
+              -0.019999999552965164
+            ],
+            [
+              0.10499999672174454,
+              0.10499999672174454,
+              0.019999999552965164
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-curtain",
+        "name": "Room Curtain",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.55,
+          1.99,
+          2.6799999999999997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-floor",
+        "material": "room-material-cloth",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "curtain",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-1065498d534c6ca7e2b4b89c6135cd2bb7e8a86efeead60c3862d760eb55bb93.npz",
+              "sha256": "1065498d534c6ca7e2b4b89c6135cd2bb7e8a86efeead60c3862d760eb55bb93",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "057a7f44ee7fbb9e5fd7f161d0dd8436fe098e3c3803398e9675336da04840ab",
+            "generated_transform": {
+              "position": [
+                0.55,
+                1.99,
+                2.6799999999999997
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-floor"
+            },
+            "grid": [
+              12,
+              16
+            ],
+            "cloth": {
+              "width_m": 1.65,
+              "height_m": 2.25,
+              "thickness_m": 0.003,
+              "fold_depth_m": 0.055,
+              "fold_count": 5.0,
+              "position_m": [
+                0.55,
+                1.99,
+                2.6799999999999997
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "support": {
+              "entity_id": "room-curtain-rod",
+              "surface": "cylinder_bottom",
+              "top_front_vertex_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "top_back_vertex_indices": [
+                221,
+                222,
+                223,
+                224,
+                225,
+                226,
+                227,
+                228,
+                229,
+                230,
+                231,
+                232,
+                233
+              ]
+            }
+          }
+        },
+        "geometry": {
+          "id": "curtain",
+          "path": "geometry/authoring/mesh-057a7f44ee7fbb9e5fd7f161d0dd8436fe098e3c3803398e9675336da04840ab.ply",
+          "format": "ply",
+          "artifact_sha256": "057a7f44ee7fbb9e5fd7f161d0dd8436fe098e3c3803398e9675336da04840ab",
+          "source_entity_id": "room-curtain",
+          "vertices": 442,
+          "triangles": 880,
+          "bounds": [
+            [
+              -0.8456249833106995,
+              -0.05649999901652336,
+              -2.25
+            ],
+            [
+              0.8456249833106995,
+              0.05649999901652336,
+              0.0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-curtain-rod",
+        "name": "Room Curtain Rod",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0,
+          0,
+          0.02
+        ],
+        "rotation": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-curtain",
+        "material": "room-material-metal",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "curtain_rod",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-324b3688ac6b9c78e0e4ffa86f345d83cf21e5b0c2a44d687eb4ba6c21f5e45d.npz",
+              "sha256": "324b3688ac6b9c78e0e4ffa86f345d83cf21e5b0c2a44d687eb4ba6c21f5e45d",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "b4a6a648fb5a0b64307b6ee47f8526498e42509b80c83f118909ff44828a811c",
+            "generated_transform": {
+              "position": [
+                0,
+                0,
+                0.02
+              ],
+              "rotation": [
+                0,
+                90,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-curtain"
+            }
+          }
+        },
+        "geometry": {
+          "id": "curtain_rod",
+          "path": "geometry/authoring/mesh-b4a6a648fb5a0b64307b6ee47f8526498e42509b80c83f118909ff44828a811c.ply",
+          "format": "ply",
+          "artifact_sha256": "b4a6a648fb5a0b64307b6ee47f8526498e42509b80c83f118909ff44828a811c",
+          "source_entity_id": "room-curtain-rod",
+          "vertices": 134,
+          "triangles": 128,
+          "bounds": [
+            [
+              -0.019999999552965164,
+              -0.019999999552965164,
+              -0.9350000023841858
+            ],
+            [
+              0.019999999552965164,
+              0.019999999552965164,
+              0.9350000023841858
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-door-frame",
+        "name": "Room Door Frame",
+        "kind": "frame",
+        "material": "room-material-wood",
+        "visible": true,
+        "position": [
+          -1.1,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-wall-front",
+        "tags": [],
+        "params": {
+          "width": 1.06,
+          "height": 2.205,
+          "border": 0.055,
+          "depth": 0.1,
+          "open_bottom": true,
+          "opening_binding": {
+            "wall_id": "room-wall-front",
+            "opening_id": "room-entry",
+            "role": "frame",
+            "border": 0.055,
+            "depth": 0.1,
+            "offset_y": 0
+          }
+        },
+        "geometry": {
+          "schema_version": 1,
+          "adapter_version": 1,
+          "engine": "ink-source-mesh",
+          "upstream_commit": "14f79c2d062b101fe5f8f69db46ae7f71b801d4a",
+          "source_entity_id": "room-door-frame",
+          "source_kind": "frame",
+          "source": {
+            "id": "room-door-frame",
+            "kind": "frame",
+            "params": {
+              "width": 1.06,
+              "height": 2.205,
+              "border": 0.055,
+              "depth": 0.1,
+              "open_bottom": true,
+              "opening_binding": {
+                "wall_id": "room-wall-front",
+                "opening_id": "room-entry",
+                "role": "frame",
+                "border": 0.055,
+                "depth": 0.1,
+                "offset_y": 0
+              }
+            },
+            "material": "room-material-wood",
+            "seed": 27183
+          },
+          "units": "m",
+          "up_axis": "Z",
+          "uv_units": "m",
+          "format": "ply",
+          "path": "geometry/room-door-frame-c4e1329ae8a2a4ad8637/mesh.ply",
+          "binary_path": "geometry/room-door-frame-c4e1329ae8a2a4ad8637/mesh.bin",
+          "glb_path": "geometry/room-door-frame-c4e1329ae8a2a4ad8637/mesh.glb",
+          "glb_up_axis": "Y",
+          "glb_materials": "material names retained; project material maps are supplied separately",
+          "manifest_path": "geometry/room-door-frame-c4e1329ae8a2a4ad8637/manifest.json",
+          "render_parts": true,
+          "parts": [
+            {
+              "id": "room-door-frame/body",
+              "source_entity_id": "room-door-frame",
+              "name": "body",
+              "material": "room-material-wood",
+              "path": "geometry/room-door-frame-c4e1329ae8a2a4ad8637/part-body-fda723ca.ply",
+              "vertex_count": 84,
+              "triangle_count": 28,
+              "surfaces": [
+                "front",
+                "back",
+                "edge/0/0",
+                "edge/0/1",
+                "edge/0/2",
+                "edge/0/3",
+                "edge/0/4",
+                "edge/0/5",
+                "edge/0/6",
+                "edge/0/7"
+              ]
+            }
+          ],
+          "vertex_count": 84,
+          "triangle_count": 28,
+          "bounds": {
+            "min": [
+              -0.53,
+              -0.05,
+              0
+            ],
+            "max": [
+              0.53,
+              0.05,
+              2.205
+            ]
+          },
+          "layout": {
+            "positions": {
+              "offset": 0,
+              "byte_length": 1008,
+              "dtype": "<f4",
+              "components": 3
+            },
+            "normals": {
+              "offset": 1008,
+              "byte_length": 1008,
+              "dtype": "<f4",
+              "components": 3
+            },
+            "uv": {
+              "offset": 2016,
+              "byte_length": 672,
+              "dtype": "<f4",
+              "components": 2
+            },
+            "indices": {
+              "offset": 2688,
+              "byte_length": 336,
+              "dtype": "<u4",
+              "components": 3
+            }
+          },
+          "byte_length": 3024,
+          "sha256": "b57944339cc8f71aaeaa9cfdd967ffc2488e1ff695717410a9c037780709a6dc",
+          "groups": [
+            {
+              "owner": "room-door-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 0,
+              "count": 3
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 3,
+              "count": 3
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 6,
+              "count": 3
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 9,
+              "count": 3
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 12,
+              "count": 3
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 15,
+              "count": 3
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 18,
+              "count": 3
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 21,
+              "count": 3
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 24,
+              "count": 3
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 27,
+              "count": 3
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 30,
+              "count": 3
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 33,
+              "count": 3
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "edge/0/0",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 36,
+              "count": 6
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "edge/0/1",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 42,
+              "count": 6
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "edge/0/2",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 48,
+              "count": 6
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "edge/0/3",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 54,
+              "count": 6
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "edge/0/4",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 60,
+              "count": 6
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "edge/0/5",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 66,
+              "count": 6
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "edge/0/6",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 72,
+              "count": 6
+            },
+            {
+              "owner": "room-door-frame",
+              "surface": "edge/0/7",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 78,
+              "count": 6
+            }
+          ],
+          "features": {
+            "profile": "rectangular",
+            "border_m": 0.055,
+            "open_bottom": true
+          },
+          "pixel_bake": false,
+          "generation_seconds": 0.011297432999999983,
+          "render_mesh_validation": [
+            {
+              "artifact": "mesh.ply",
+              "status": "pass",
+              "vertices": 84,
+              "triangles": 28,
+              "degeneracy_policy": "reject",
+              "degenerate_triangles": 0,
+              "bounds": [
+                [
+                  -0.5299999713897705,
+                  -0.05000000074505806,
+                  0.0
+                ],
+                [
+                  0.5299999713897705,
+                  0.05000000074505806,
+                  2.2049999237060547
+                ]
+              ],
+              "authored_normals": true,
+              "authored_uv": true
+            },
+            {
+              "artifact": "part-body-fda723ca.ply",
+              "status": "pass",
+              "vertices": 84,
+              "triangles": 28,
+              "degeneracy_policy": "reject",
+              "degenerate_triangles": 0,
+              "bounds": [
+                [
+                  -0.5299999713897705,
+                  -0.05000000074505806,
+                  0.0
+                ],
+                [
+                  0.5299999713897705,
+                  0.05000000074505806,
+                  2.2049999237060547
+                ]
+              ],
+              "authored_normals": true,
+              "authored_uv": true
+            }
+          ],
+          "artifact_hashes": {
+            "mesh.ply": "6e398d6eba04d6dfecc0eb976be1dd69b19d94f1d0a762ef21d710270f005694",
+            "mesh.bin": "b57944339cc8f71aaeaa9cfdd967ffc2488e1ff695717410a9c037780709a6dc",
+            "mesh.glb": "02fe4f565f13042817100367532490a0eb1eef393f287f2312331833a14910ad",
+            "part-body-fda723ca.ply": "6e398d6eba04d6dfecc0eb976be1dd69b19d94f1d0a762ef21d710270f005694"
+          },
+          "compiler_identity": "5b679b35150396f68398010e366bc24771205d9148986b2791f19bce14a9de0e",
+          "mesh_validation": {
+            "status": "pass",
+            "vertices": 84,
+            "triangles": 28,
+            "degeneracy_policy": "reject",
+            "degenerate_triangles": 0,
+            "bounds": [
+              [
+                -0.5299999713897705,
+                -0.05000000074505806,
+                0.0
+              ],
+              [
+                0.5299999713897705,
+                0.05000000074505806,
+                2.2049999237060547
+              ]
+            ],
+            "authored_normals": true,
+            "authored_uv": true
+          },
+          "manifest_payload_sha256": "bcf2aed4b26d88b4895203bee4a79f5d52374b8271bffd82edada6f087e273fd",
+          "cache_key": "c4e1329ae8a2a4ad86370fcb9aa13c7857703f65fc250fa5a58861f354b655e3"
+        }
+      },
+      {
+        "id": "room-window-frame",
+        "name": "Room Window Frame",
+        "kind": "frame",
+        "material": "room-material-wood",
+        "visible": true,
+        "position": [
+          0.55,
+          0,
+          0.695
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-wall-back",
+        "tags": [],
+        "params": {
+          "width": 2.11,
+          "height": 1.86,
+          "border": 0.055,
+          "depth": 0.1,
+          "open_bottom": false,
+          "opening_binding": {
+            "wall_id": "room-wall-back",
+            "opening_id": "room-window",
+            "role": "frame",
+            "border": 0.055,
+            "depth": 0.1,
+            "offset_y": 0
+          }
+        },
+        "geometry": {
+          "schema_version": 1,
+          "adapter_version": 1,
+          "engine": "ink-source-mesh",
+          "upstream_commit": "14f79c2d062b101fe5f8f69db46ae7f71b801d4a",
+          "source_entity_id": "room-window-frame",
+          "source_kind": "frame",
+          "source": {
+            "id": "room-window-frame",
+            "kind": "frame",
+            "params": {
+              "width": 2.11,
+              "height": 1.86,
+              "border": 0.055,
+              "depth": 0.1,
+              "open_bottom": false,
+              "opening_binding": {
+                "wall_id": "room-wall-back",
+                "opening_id": "room-window",
+                "role": "frame",
+                "border": 0.055,
+                "depth": 0.1,
+                "offset_y": 0
+              }
+            },
+            "material": "room-material-wood",
+            "seed": 27183
+          },
+          "units": "m",
+          "up_axis": "Z",
+          "uv_units": "m",
+          "format": "ply",
+          "path": "geometry/room-window-frame-f28c8ca91dc5d3b0b6e2/mesh.ply",
+          "binary_path": "geometry/room-window-frame-f28c8ca91dc5d3b0b6e2/mesh.bin",
+          "glb_path": "geometry/room-window-frame-f28c8ca91dc5d3b0b6e2/mesh.glb",
+          "glb_up_axis": "Y",
+          "glb_materials": "material names retained; project material maps are supplied separately",
+          "manifest_path": "geometry/room-window-frame-f28c8ca91dc5d3b0b6e2/manifest.json",
+          "render_parts": true,
+          "parts": [
+            {
+              "id": "room-window-frame/body",
+              "source_entity_id": "room-window-frame",
+              "name": "body",
+              "material": "room-material-wood",
+              "path": "geometry/room-window-frame-f28c8ca91dc5d3b0b6e2/part-body-fda723ca.ply",
+              "vertex_count": 96,
+              "triangle_count": 32,
+              "surfaces": [
+                "front",
+                "back",
+                "edge/0/0",
+                "edge/0/1",
+                "edge/0/2",
+                "edge/0/3",
+                "edge/1/0",
+                "edge/1/1",
+                "edge/1/2",
+                "edge/1/3"
+              ]
+            }
+          ],
+          "vertex_count": 96,
+          "triangle_count": 32,
+          "bounds": {
+            "min": [
+              -1.055,
+              -0.05,
+              0
+            ],
+            "max": [
+              1.055,
+              0.05,
+              1.86
+            ]
+          },
+          "layout": {
+            "positions": {
+              "offset": 0,
+              "byte_length": 1152,
+              "dtype": "<f4",
+              "components": 3
+            },
+            "normals": {
+              "offset": 1152,
+              "byte_length": 1152,
+              "dtype": "<f4",
+              "components": 3
+            },
+            "uv": {
+              "offset": 2304,
+              "byte_length": 768,
+              "dtype": "<f4",
+              "components": 2
+            },
+            "indices": {
+              "offset": 3072,
+              "byte_length": 384,
+              "dtype": "<u4",
+              "components": 3
+            }
+          },
+          "byte_length": 3456,
+          "sha256": "f9a8a5a6293cba430f10970dfc6132669977c3d7a0661ebf3fdd47926cdfa925",
+          "groups": [
+            {
+              "owner": "room-window-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 0,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 3,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 6,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 9,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 12,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 15,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 18,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 21,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 24,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 27,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 30,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 33,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 36,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 39,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "front",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 42,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "back",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 45,
+              "count": 3
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "edge/0/0",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 48,
+              "count": 6
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "edge/0/1",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 54,
+              "count": 6
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "edge/0/2",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 60,
+              "count": 6
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "edge/0/3",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 66,
+              "count": 6
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "edge/1/0",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 72,
+              "count": 6
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "edge/1/1",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 78,
+              "count": 6
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "edge/1/2",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 84,
+              "count": 6
+            },
+            {
+              "owner": "room-window-frame",
+              "surface": "edge/1/3",
+              "material": "room-material-wood",
+              "part": "body",
+              "start": 90,
+              "count": 6
+            }
+          ],
+          "features": {
+            "profile": "rectangular",
+            "border_m": 0.055,
+            "open_bottom": false
+          },
+          "pixel_bake": false,
+          "generation_seconds": 0.018047386000000016,
+          "render_mesh_validation": [
+            {
+              "artifact": "mesh.ply",
+              "status": "pass",
+              "vertices": 96,
+              "triangles": 32,
+              "degeneracy_policy": "reject",
+              "degenerate_triangles": 0,
+              "bounds": [
+                [
+                  -1.0549999475479126,
+                  -0.05000000074505806,
+                  0.0
+                ],
+                [
+                  1.0549999475479126,
+                  0.05000000074505806,
+                  1.8600000143051147
+                ]
+              ],
+              "authored_normals": true,
+              "authored_uv": true
+            },
+            {
+              "artifact": "part-body-fda723ca.ply",
+              "status": "pass",
+              "vertices": 96,
+              "triangles": 32,
+              "degeneracy_policy": "reject",
+              "degenerate_triangles": 0,
+              "bounds": [
+                [
+                  -1.0549999475479126,
+                  -0.05000000074505806,
+                  0.0
+                ],
+                [
+                  1.0549999475479126,
+                  0.05000000074505806,
+                  1.8600000143051147
+                ]
+              ],
+              "authored_normals": true,
+              "authored_uv": true
+            }
+          ],
+          "artifact_hashes": {
+            "mesh.ply": "d6aafc7600263bbd2826ca629f56c17f0b37d192245566e6ba785139a4d2e35c",
+            "mesh.bin": "f9a8a5a6293cba430f10970dfc6132669977c3d7a0661ebf3fdd47926cdfa925",
+            "mesh.glb": "6aa65e2c9af18f1151ea032ea7e29004d7469fef522376de8d03537c94f2770b",
+            "part-body-fda723ca.ply": "d6aafc7600263bbd2826ca629f56c17f0b37d192245566e6ba785139a4d2e35c"
+          },
+          "compiler_identity": "5b679b35150396f68398010e366bc24771205d9148986b2791f19bce14a9de0e",
+          "mesh_validation": {
+            "status": "pass",
+            "vertices": 96,
+            "triangles": 32,
+            "degeneracy_policy": "reject",
+            "degenerate_triangles": 0,
+            "bounds": [
+              [
+                -1.0549999475479126,
+                -0.05000000074505806,
+                0.0
+              ],
+              [
+                1.0549999475479126,
+                0.05000000074505806,
+                1.8600000143051147
+              ]
+            ],
+            "authored_normals": true,
+            "authored_uv": true
+          },
+          "manifest_payload_sha256": "1eea006a4f7967da148687c2354c29c589f8a6f9e045b6b6187e250c609a80d5",
+          "cache_key": "f28c8ca91dc5d3b0b6e200d9f17a5fdb83040ef98f61d91c348a0cad413de514"
+        }
+      },
+      {
+        "id": "room-hinge-low",
+        "name": "Room Hinge Low",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0,
+          0,
+          0.22
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-door-leaf",
+        "material": "room-material-metal",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "hinge_low",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-97c366e9b545b98ebdd355810bfa097fb779e1f5d19d3d545b374f16a42c4d54.npz",
+              "sha256": "97c366e9b545b98ebdd355810bfa097fb779e1f5d19d3d545b374f16a42c4d54",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282",
+            "generated_transform": {
+              "position": [
+                0,
+                0,
+                0.22
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-door-leaf"
+            }
+          }
+        },
+        "geometry": {
+          "id": "hinge_low",
+          "path": "geometry/authoring/mesh-a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282.ply",
+          "format": "ply",
+          "artifact_sha256": "a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282",
+          "source_entity_id": "room-hinge-low",
+          "vertices": 134,
+          "triangles": 128,
+          "bounds": [
+            [
+              -0.01600000075995922,
+              -0.01600000075995922,
+              -0.054999999701976776
+            ],
+            [
+              0.01600000075995922,
+              0.01600000075995922,
+              0.054999999701976776
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-hinge-high",
+        "name": "Room Hinge High",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0,
+          0,
+          1.905999927520752
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-door-leaf",
+        "material": "room-material-metal",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "hinge_high",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-97c366e9b545b98ebdd355810bfa097fb779e1f5d19d3d545b374f16a42c4d54.npz",
+              "sha256": "97c366e9b545b98ebdd355810bfa097fb779e1f5d19d3d545b374f16a42c4d54",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282",
+            "generated_transform": {
+              "position": [
+                0,
+                0,
+                1.905999927520752
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-door-leaf"
+            }
+          }
+        },
+        "geometry": {
+          "id": "hinge_high",
+          "path": "geometry/authoring/mesh-a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282.ply",
+          "format": "ply",
+          "artifact_sha256": "a0783f0bc63dcbc1b72a1a8bd72e1d666b11d5d04445080248569bf161a14282",
+          "source_entity_id": "room-hinge-high",
+          "vertices": 134,
+          "triangles": 128,
+          "bounds": [
+            [
+              -0.01600000075995922,
+              -0.01600000075995922,
+              -0.054999999701976776
+            ],
+            [
+              0.01600000075995922,
+              0.01600000075995922,
+              0.054999999701976776
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-table-leg-0",
+        "name": "Room Table Leg 0",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          -0.735000011920929,
+          -0.3350000059604645,
+          0.35750001668930054
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-table-top",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "table_leg_0",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-49be300d5f0979deb467d57c1e4829b8e5e5081c47eb5e78d9cdc3c85b1b90fa.npz",
+              "sha256": "49be300d5f0979deb467d57c1e4829b8e5e5081c47eb5e78d9cdc3c85b1b90fa",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+            "generated_transform": {
+              "position": [
+                -0.735000011920929,
+                -0.3350000059604645,
+                0.35750001668930054
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-table-top"
+            }
+          }
+        },
+        "geometry": {
+          "id": "table_leg_0",
+          "path": "geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply",
+          "format": "ply",
+          "artifact_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+          "source_entity_id": "room-table-leg-0",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.032499998807907104,
+              -0.032499998807907104,
+              -0.35750001668930054
+            ],
+            [
+              0.032499998807907104,
+              0.032499998807907104,
+              0.35750001668930054
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-table-leg-1",
+        "name": "Room Table Leg 1",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.735000011920929,
+          -0.3350000059604645,
+          0.35750001668930054
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-table-top",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "table_leg_1",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-49be300d5f0979deb467d57c1e4829b8e5e5081c47eb5e78d9cdc3c85b1b90fa.npz",
+              "sha256": "49be300d5f0979deb467d57c1e4829b8e5e5081c47eb5e78d9cdc3c85b1b90fa",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+            "generated_transform": {
+              "position": [
+                0.735000011920929,
+                -0.3350000059604645,
+                0.35750001668930054
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-table-top"
+            }
+          }
+        },
+        "geometry": {
+          "id": "table_leg_1",
+          "path": "geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply",
+          "format": "ply",
+          "artifact_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+          "source_entity_id": "room-table-leg-1",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.032499998807907104,
+              -0.032499998807907104,
+              -0.35750001668930054
+            ],
+            [
+              0.032499998807907104,
+              0.032499998807907104,
+              0.35750001668930054
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-table-leg-2",
+        "name": "Room Table Leg 2",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.735000011920929,
+          0.3350000059604645,
+          0.35750001668930054
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-table-top",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "table_leg_2",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-49be300d5f0979deb467d57c1e4829b8e5e5081c47eb5e78d9cdc3c85b1b90fa.npz",
+              "sha256": "49be300d5f0979deb467d57c1e4829b8e5e5081c47eb5e78d9cdc3c85b1b90fa",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+            "generated_transform": {
+              "position": [
+                0.735000011920929,
+                0.3350000059604645,
+                0.35750001668930054
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-table-top"
+            }
+          }
+        },
+        "geometry": {
+          "id": "table_leg_2",
+          "path": "geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply",
+          "format": "ply",
+          "artifact_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+          "source_entity_id": "room-table-leg-2",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.032499998807907104,
+              -0.032499998807907104,
+              -0.35750001668930054
+            ],
+            [
+              0.032499998807907104,
+              0.032499998807907104,
+              0.35750001668930054
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-table-leg-3",
+        "name": "Room Table Leg 3",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          -0.735000011920929,
+          0.3350000059604645,
+          0.35750001668930054
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-table-top",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "table_leg_3",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-49be300d5f0979deb467d57c1e4829b8e5e5081c47eb5e78d9cdc3c85b1b90fa.npz",
+              "sha256": "49be300d5f0979deb467d57c1e4829b8e5e5081c47eb5e78d9cdc3c85b1b90fa",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+            "generated_transform": {
+              "position": [
+                -0.735000011920929,
+                0.3350000059604645,
+                0.35750001668930054
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-table-top"
+            }
+          }
+        },
+        "geometry": {
+          "id": "table_leg_3",
+          "path": "geometry/authoring/mesh-21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a.ply",
+          "format": "ply",
+          "artifact_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+          "source_entity_id": "room-table-leg-3",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.032499998807907104,
+              -0.032499998807907104,
+              -0.35750001668930054
+            ],
+            [
+              0.032499998807907104,
+              0.032499998807907104,
+              0.35750001668930054
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-table-apron-front",
+        "name": "Room Table Apron Front",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.0,
+          -0.3350000059604645,
+          0.660000033378601
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-table-top",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "table_apron_front",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-022734938bbd3eeea2fe2dbb7d6cb75984f28f7f39d136822c54afdf6b165fc7.npz",
+              "sha256": "022734938bbd3eeea2fe2dbb7d6cb75984f28f7f39d136822c54afdf6b165fc7",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225",
+            "generated_transform": {
+              "position": [
+                0.0,
+                -0.3350000059604645,
+                0.660000033378601
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-table-top"
+            }
+          }
+        },
+        "geometry": {
+          "id": "table_apron_front",
+          "path": "geometry/authoring/mesh-3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225.ply",
+          "format": "ply",
+          "artifact_sha256": "3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225",
+          "source_entity_id": "room-table-apron-front",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.7350000143051147,
+              -0.017875000834465027,
+              -0.054999999701976776
+            ],
+            [
+              0.7350000143051147,
+              0.017875000834465027,
+              0.054999999701976776
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-table-apron-back",
+        "name": "Room Table Apron Back",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.0,
+          0.3350000059604645,
+          0.660000033378601
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-table-top",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "table_apron_back",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-022734938bbd3eeea2fe2dbb7d6cb75984f28f7f39d136822c54afdf6b165fc7.npz",
+              "sha256": "022734938bbd3eeea2fe2dbb7d6cb75984f28f7f39d136822c54afdf6b165fc7",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225",
+            "generated_transform": {
+              "position": [
+                0.0,
+                0.3350000059604645,
+                0.660000033378601
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-table-top"
+            }
+          }
+        },
+        "geometry": {
+          "id": "table_apron_back",
+          "path": "geometry/authoring/mesh-3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225.ply",
+          "format": "ply",
+          "artifact_sha256": "3aba3e6439f18f0a770b98ee6c2a6d174fb4a97f3b19bb9c8e5e574f99577225",
+          "source_entity_id": "room-table-apron-back",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.7350000143051147,
+              -0.017875000834465027,
+              -0.054999999701976776
+            ],
+            [
+              0.7350000143051147,
+              0.017875000834465027,
+              0.054999999701976776
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-table-apron-left",
+        "name": "Room Table Apron Left",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          -0.735000011920929,
+          0.0,
+          0.660000033378601
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-table-top",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "table_apron_left",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-df6b55cbe9e93379d7981132209dc5a1cd3dc8fb863c05505f33da007149da62.npz",
+              "sha256": "df6b55cbe9e93379d7981132209dc5a1cd3dc8fb863c05505f33da007149da62",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100",
+            "generated_transform": {
+              "position": [
+                -0.735000011920929,
+                0.0,
+                0.660000033378601
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-table-top"
+            }
+          }
+        },
+        "geometry": {
+          "id": "table_apron_left",
+          "path": "geometry/authoring/mesh-8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100.ply",
+          "format": "ply",
+          "artifact_sha256": "8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100",
+          "source_entity_id": "room-table-apron-left",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.017875000834465027,
+              -0.33500000834465027,
+              -0.054999999701976776
+            ],
+            [
+              0.017875000834465027,
+              0.33500000834465027,
+              0.054999999701976776
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-table-apron-right",
+        "name": "Room Table Apron Right",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.735000011920929,
+          0.0,
+          0.660000033378601
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-table-top",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "table_apron_right",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-df6b55cbe9e93379d7981132209dc5a1cd3dc8fb863c05505f33da007149da62.npz",
+              "sha256": "df6b55cbe9e93379d7981132209dc5a1cd3dc8fb863c05505f33da007149da62",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100",
+            "generated_transform": {
+              "position": [
+                0.735000011920929,
+                0.0,
+                0.660000033378601
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-table-top"
+            }
+          }
+        },
+        "geometry": {
+          "id": "table_apron_right",
+          "path": "geometry/authoring/mesh-8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100.ply",
+          "format": "ply",
+          "artifact_sha256": "8b138a6f65d030e5bdc7a8e27a669e731e881e5fb3a3ff785f9b859ad02b0100",
+          "source_entity_id": "room-table-apron-right",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.017875000834465027,
+              -0.33500000834465027,
+              -0.054999999701976776
+            ],
+            [
+              0.017875000834465027,
+              0.33500000834465027,
+              0.054999999701976776
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-chair-leg-0",
+        "name": "Room Chair Leg 0",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          -0.19499999463558199,
+          -0.19499999463558199,
+          0.20749999582767487
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-chair-seat",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "chair_leg_0",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-64fdb3e751d820b71305ec29d15bd30172af6696d2497471a57d53309cb23732.npz",
+              "sha256": "64fdb3e751d820b71305ec29d15bd30172af6696d2497471a57d53309cb23732",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+            "generated_transform": {
+              "position": [
+                -0.19499999463558199,
+                -0.19499999463558199,
+                0.20749999582767487
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-chair-seat"
+            }
+          }
+        },
+        "geometry": {
+          "id": "chair_leg_0",
+          "path": "geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply",
+          "format": "ply",
+          "artifact_sha256": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+          "source_entity_id": "room-chair-leg-0",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.02250000089406967,
+              -0.02250000089406967,
+              -0.20749999582767487
+            ],
+            [
+              0.02250000089406967,
+              0.02250000089406967,
+              0.20749999582767487
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-chair-leg-1",
+        "name": "Room Chair Leg 1",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.19499999463558199,
+          -0.19499999463558199,
+          0.20749999582767487
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-chair-seat",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "chair_leg_1",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-64fdb3e751d820b71305ec29d15bd30172af6696d2497471a57d53309cb23732.npz",
+              "sha256": "64fdb3e751d820b71305ec29d15bd30172af6696d2497471a57d53309cb23732",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+            "generated_transform": {
+              "position": [
+                0.19499999463558199,
+                -0.19499999463558199,
+                0.20749999582767487
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-chair-seat"
+            }
+          }
+        },
+        "geometry": {
+          "id": "chair_leg_1",
+          "path": "geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply",
+          "format": "ply",
+          "artifact_sha256": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+          "source_entity_id": "room-chair-leg-1",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.02250000089406967,
+              -0.02250000089406967,
+              -0.20749999582767487
+            ],
+            [
+              0.02250000089406967,
+              0.02250000089406967,
+              0.20749999582767487
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-chair-leg-2",
+        "name": "Room Chair Leg 2",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.19499999463558199,
+          0.19499999463558199,
+          0.20749999582767487
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-chair-seat",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "chair_leg_2",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-64fdb3e751d820b71305ec29d15bd30172af6696d2497471a57d53309cb23732.npz",
+              "sha256": "64fdb3e751d820b71305ec29d15bd30172af6696d2497471a57d53309cb23732",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+            "generated_transform": {
+              "position": [
+                0.19499999463558199,
+                0.19499999463558199,
+                0.20749999582767487
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-chair-seat"
+            }
+          }
+        },
+        "geometry": {
+          "id": "chair_leg_2",
+          "path": "geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply",
+          "format": "ply",
+          "artifact_sha256": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+          "source_entity_id": "room-chair-leg-2",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.02250000089406967,
+              -0.02250000089406967,
+              -0.20749999582767487
+            ],
+            [
+              0.02250000089406967,
+              0.02250000089406967,
+              0.20749999582767487
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-chair-leg-3",
+        "name": "Room Chair Leg 3",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          -0.19499999463558199,
+          0.19499999463558199,
+          0.20749999582767487
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-chair-seat",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "chair_leg_3",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-64fdb3e751d820b71305ec29d15bd30172af6696d2497471a57d53309cb23732.npz",
+              "sha256": "64fdb3e751d820b71305ec29d15bd30172af6696d2497471a57d53309cb23732",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+            "generated_transform": {
+              "position": [
+                -0.19499999463558199,
+                0.19499999463558199,
+                0.20749999582767487
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-chair-seat"
+            }
+          }
+        },
+        "geometry": {
+          "id": "chair_leg_3",
+          "path": "geometry/authoring/mesh-0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4.ply",
+          "format": "ply",
+          "artifact_sha256": "0103a8eb16ef543bbc14e1cdc38e3eea7ca0caa78f8ca84296b8af825de3dff4",
+          "source_entity_id": "room-chair-leg-3",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.02250000089406967,
+              -0.02250000089406967,
+              -0.20749999582767487
+            ],
+            [
+              0.02250000089406967,
+              0.02250000089406967,
+              0.20749999582767487
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-chair-back",
+        "name": "Room Chair Back",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.0,
+          -0.21999999463558198,
+          0.6950000083446503
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-chair-seat",
+        "material": "room-material-wood",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "chair_back",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-30d498f393a11f27ea61bbf94d38dd30d47384245319d266c6787377937e1dd3.npz",
+              "sha256": "30d498f393a11f27ea61bbf94d38dd30d47384245319d266c6787377937e1dd3",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "f3668887f7ab33d4bfea8deb49be485041cbc1093484a0d2f16beed5fce3efe7",
+            "generated_transform": {
+              "position": [
+                0.0,
+                -0.21999999463558198,
+                0.6950000083446503
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-chair-seat"
+            }
+          }
+        },
+        "geometry": {
+          "id": "chair_back",
+          "path": "geometry/authoring/mesh-f3668887f7ab33d4bfea8deb49be485041cbc1093484a0d2f16beed5fce3efe7.ply",
+          "format": "ply",
+          "artifact_sha256": "f3668887f7ab33d4bfea8deb49be485041cbc1093484a0d2f16beed5fce3efe7",
+          "source_entity_id": "room-chair-back",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.23999999463558197,
+              -0.019999999552965164,
+              -0.23499999940395355
+            ],
+            [
+              0.23999999463558197,
+              0.019999999552965164,
+              0.23499999940395355
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-lamp-stem",
+        "name": "Room Lamp Stem",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0,
+          0,
+          0.19999999955296516
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-lamp-base",
+        "material": "room-material-metal",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "lamp_stem",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-81fa6abeca445433e64058de390040a60bcdd7709b91dcf5749d4956d2443974.npz",
+              "sha256": "81fa6abeca445433e64058de390040a60bcdd7709b91dcf5749d4956d2443974",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "d6c5e06de61e2993ae08783ee927b482fa14500ed460377cad42e4f8a99c11da",
+            "generated_transform": {
+              "position": [
+                0,
+                0,
+                0.19999999955296516
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-lamp-base"
+            }
+          }
+        },
+        "geometry": {
+          "id": "lamp_stem",
+          "path": "geometry/authoring/mesh-d6c5e06de61e2993ae08783ee927b482fa14500ed460377cad42e4f8a99c11da.ply",
+          "format": "ply",
+          "artifact_sha256": "d6c5e06de61e2993ae08783ee927b482fa14500ed460377cad42e4f8a99c11da",
+          "source_entity_id": "room-lamp-stem",
+          "vertices": 134,
+          "triangles": 128,
+          "bounds": [
+            [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              -0.18000000715255737
+            ],
+            [
+              0.013000000268220901,
+              0.013000000268220901,
+              0.18000000715255737
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-lamp-shade",
+        "name": "Room Lamp Shade",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-lamp-base",
+        "material": "room-material-shade",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "lamp_shade",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-b343c1c709d5298f9556f8a2bef6c2b716ded7b8f7f5f41a3e544c3bc95a7322.npz",
+              "sha256": "b343c1c709d5298f9556f8a2bef6c2b716ded7b8f7f5f41a3e544c3bc95a7322",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "5d1800dd1d81a9b3f39d41cefea31a560686845648a31c35ba1720263fd3a6e9",
+            "generated_transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-lamp-base"
+            }
+          }
+        },
+        "geometry": {
+          "id": "lamp_shade",
+          "path": "geometry/authoring/mesh-5d1800dd1d81a9b3f39d41cefea31a560686845648a31c35ba1720263fd3a6e9.ply",
+          "format": "ply",
+          "artifact_sha256": "5d1800dd1d81a9b3f39d41cefea31a560686845648a31c35ba1720263fd3a6e9",
+          "source_entity_id": "room-lamp-shade",
+          "vertices": 192,
+          "triangles": 384,
+          "bounds": [
+            [
+              -0.18000000715255737,
+              -0.18000000715255737,
+              0.3199999928474426
+            ],
+            [
+              0.18000000715255737,
+              0.18000000715255737,
+              0.5199999809265137
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-curtain-bracket-left",
+        "name": "Room Curtain Bracket Left",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          -0.8950000023841858,
+          0.11150000000000004,
+          0.020000000000000018
+        ],
+        "rotation": [
+          0.0,
+          0,
+          -0.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-curtain",
+        "material": "room-material-metal",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "curtain_bracket_left",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-2d0e9452e5757e85b62b1350f2fe1b56ec543814a79de0cc6ed235b3255f0ec9.npz",
+              "sha256": "2d0e9452e5757e85b62b1350f2fe1b56ec543814a79de0cc6ed235b3255f0ec9",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7",
+            "generated_transform": {
+              "position": [
+                -0.8950000023841858,
+                0.11150000000000004,
+                0.020000000000000018
+              ],
+              "rotation": [
+                0.0,
+                0,
+                -0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-curtain"
+            },
+            "support": {
+              "rod_entity_id": "room-curtain-rod",
+              "wall_entity_id": "room-wall-back",
+              "wall_surface_world_m": [
+                -0.3450000023841857,
+                2.21,
+                2.6999999999999997
+              ],
+              "wall_embed_m": 0.003
+            }
+          }
+        },
+        "geometry": {
+          "id": "curtain_bracket_left",
+          "path": "geometry/authoring/mesh-d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7.ply",
+          "format": "ply",
+          "artifact_sha256": "d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7",
+          "source_entity_id": "room-curtain-bracket-left",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.02250000089406967,
+              -0.11150000244379044,
+              -0.02250000089406967
+            ],
+            [
+              0.02250000089406967,
+              0.11150000244379044,
+              0.02250000089406967
+            ]
+          ]
+        }
+      },
+      {
+        "id": "room-curtain-bracket-right",
+        "name": "Room Curtain Bracket Right",
+        "kind": "mesh",
+        "visible": true,
+        "position": [
+          0.8950000023841858,
+          0.11150000000000004,
+          0.020000000000000018
+        ],
+        "rotation": [
+          0.0,
+          0,
+          -0.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "parent": "room-curtain",
+        "material": "room-material-metal",
+        "tags": [],
+        "params": {
+          "room_authoring": {
+            "schema": "imaginery.room-authoring.v051",
+            "version": 2,
+            "part_id": "curtain_bracket_right",
+            "baseline": {
+              "path": "geometry/room-authoring/baseline-2d0e9452e5757e85b62b1350f2fe1b56ec543814a79de0cc6ed235b3255f0ec9.npz",
+              "sha256": "2d0e9452e5757e85b62b1350f2fe1b56ec543814a79de0cc6ed235b3255f0ec9",
+              "immutable": true
+            },
+            "baseline_artifact_sha256": "d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7",
+            "generated_transform": {
+              "position": [
+                0.8950000023841858,
+                0.11150000000000004,
+                0.020000000000000018
+              ],
+              "rotation": [
+                0.0,
+                0,
+                -0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "parent": "room-curtain"
+            },
+            "support": {
+              "rod_entity_id": "room-curtain-rod",
+              "wall_entity_id": "room-wall-back",
+              "wall_surface_world_m": [
+                1.4450000023841858,
+                2.21,
+                2.6999999999999997
+              ],
+              "wall_embed_m": 0.003
+            }
+          }
+        },
+        "geometry": {
+          "id": "curtain_bracket_right",
+          "path": "geometry/authoring/mesh-d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7.ply",
+          "format": "ply",
+          "artifact_sha256": "d0eea981e313e0f9d26d640a675235df73befd3e006bf2d9c46888570d62bcb7",
+          "source_entity_id": "room-curtain-bracket-right",
+          "vertices": 24,
+          "triangles": 12,
+          "bounds": [
+            [
+              -0.02250000089406967,
+              -0.11150000244379044,
+              -0.02250000089406967
+            ],
+            [
+              0.02250000089406967,
+              0.11150000244379044,
+              0.02250000089406967
+            ]
+          ]
+        }
+      }
+    ],
+    "materials": {
+      "default": {
+        "id": "default",
+        "name": "Neutral plaster",
+        "type": "principled",
+        "base_color": [
+          0.65,
+          0.64,
+          0.59
+        ],
+        "roughness": 0.65,
+        "metallic": 0,
+        "ior": 1.5,
+        "clearcoat": 0,
+        "anisotropic": 0,
+        "sheen": 0,
+        "opacity": 1,
+        "transmission": 0,
+        "textures": {},
+        "fields": {}
+      },
+      "room-material-plaster": {
+        "id": "room-material-plaster",
+        "name": "Room plaster",
+        "type": "principled",
+        "base_color": [
+          0.64,
+          0.62,
+          0.53
+        ],
+        "roughness": 0.82,
+        "metallic": 0,
+        "ior": 1.5,
+        "clearcoat": 0,
+        "anisotropic": 0,
+        "sheen": 0,
+        "opacity": 1,
+        "transmission": 0,
+        "textures": {},
+        "fields": {}
+      },
+      "room-material-floor": {
+        "id": "room-material-floor",
+        "name": "Room floor",
+        "type": "principled",
+        "base_color": [
+          0.22,
+          0.13,
+          0.065
+        ],
+        "roughness": 0.52,
+        "metallic": 0,
+        "ior": 1.5,
+        "clearcoat": 0,
+        "anisotropic": 0,
+        "sheen": 0,
+        "opacity": 1,
+        "transmission": 0,
+        "textures": {},
+        "fields": {}
+      },
+      "room-material-wood": {
+        "id": "room-material-wood",
+        "name": "Room wood",
+        "type": "principled",
+        "base_color": [
+          0.31,
+          0.17,
+          0.065
+        ],
+        "roughness": 0.42,
+        "metallic": 0,
+        "ior": 1.5,
+        "clearcoat": 0,
+        "anisotropic": 0,
+        "sheen": 0,
+        "opacity": 1,
+        "transmission": 0,
+        "textures": {},
+        "fields": {}
+      },
+      "room-material-metal": {
+        "id": "room-material-metal",
+        "name": "Room metal",
+        "type": "principled",
+        "base_color": [
+          0.12,
+          0.13,
+          0.14
+        ],
+        "roughness": 0.3,
+        "metallic": 0.72,
+        "ior": 1.5,
+        "clearcoat": 0,
+        "anisotropic": 0,
+        "sheen": 0,
+        "opacity": 1,
+        "transmission": 0,
+        "textures": {},
+        "fields": {}
+      },
+      "room-material-cloth": {
+        "id": "room-material-cloth",
+        "name": "Room cloth",
+        "type": "principled",
+        "base_color": [
+          0.17,
+          0.32,
+          0.34
+        ],
+        "roughness": 0.92,
+        "metallic": 0,
+        "ior": 1.5,
+        "clearcoat": 0,
+        "anisotropic": 0,
+        "sheen": 0,
+        "opacity": 1,
+        "transmission": 0,
+        "textures": {},
+        "fields": {}
+      },
+      "room-material-shade": {
+        "id": "room-material-shade",
+        "name": "Room shade",
+        "type": "principled",
+        "base_color": [
+          0.78,
+          0.62,
+          0.36
+        ],
+        "roughness": 0.75,
+        "metallic": 0,
+        "ior": 1.5,
+        "clearcoat": 0,
+        "anisotropic": 0,
+        "sheen": 0,
+        "opacity": 1,
+        "transmission": 0,
+        "textures": {},
+        "fields": {}
+      },
+      "room-material-bulb": {
+        "id": "room-material-bulb",
+        "name": "Room bulb",
+        "type": "principled",
+        "base_color": [
+          0.9,
+          0.81,
+          0.6
+        ],
+        "roughness": 0.25,
+        "metallic": 0,
+        "ior": 1.5,
+        "clearcoat": 0,
+        "anisotropic": 0,
+        "sheen": 0,
+        "opacity": 1,
+        "transmission": 0,
+        "textures": {},
+        "fields": {},
+        "emission_color": [
+          1.0,
+          0.78,
+          0.51
+        ],
+        "emission_strength": 2.0
+      }
+    },
+    "lights": [
+      {
+        "id": "room-lamp-light",
+        "name": "Room lamp",
+        "type": "point",
+        "enabled": true,
+        "position": [
+          1.05,
+          0.7100000000000001,
+          1.119999990463257
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "color": [
+          1.0,
+          0.78,
+          0.51
+        ],
+        "intensity": 4.0,
+        "room_authoring": {
+          "entity_id": "room-lamp-base",
+          "generated_position": [
+            1.05,
+            0.7100000000000001,
+            1.119999990463257
+          ]
+        }
+      }
+    ],
+    "environment": {
+      "type": "constant",
+      "color": [
+        0.5,
+        0.62,
+        0.8
+      ],
+      "strength": 0.5
+    },
+    "camera": {
+      "position": [
+        7,
+        -10,
+        5
+      ],
+      "target": [
+        0,
+        0,
+        1.5
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 52,
+      "near_clip": 0.02,
+      "far_clip": 1000,
+      "aperture_radius": 0,
+      "focus_distance": 10,
+      "exposure": 0,
+      "profile": "neutral",
+      "distortion": 0,
+      "chromatic_aberration": 0,
+      "grain": 0,
+      "shutter": 0
+    },
+    "render": {
+      "width": 960,
+      "height": 540,
+      "spp": 32,
+      "seed": 1,
+      "max_depth": 12,
+      "integrator": "path",
+      "denoise": false,
+      "batch_spp": 8,
+      "tile_size": 512
+    },
+    "timeline": {
+      "duration": 15,
+      "fps": 30,
+      "time": 0,
+      "tracks": []
+    },
+    "assets": [],
+    "references": [],
+    "selection": [],
+    "exports": {
+      "image_width": 3840,
+      "image_height": 2160,
+      "image_spp": 256,
+      "video_width": 3840,
+      "video_height": 2160,
+      "video_spp": 256,
+      "fps": 30,
+      "duration": 15,
+      "video_reconstruction": "r2",
+      "video_temporal_samples": 4,
+      "video_warmup_frames": 4
+    },
+    "annotations": []
+  },
+  "input_source_sha256": "fbbf5d5c55b61eae7dafb9e39c10db16aba4d2459b6d2f04e7abe5cdea27e35b",
+  "original_result_source_sha256": "ab10e074bd3cb0a48ebdd34435f57d5034f567f8b445ee3b268560226fdec60e",
+  "current_result_source_sha256": "d866a005d9ba3188b593a0c03638eb2eadced8adbc9a4dcb05acaf8bdbbf420c",
+  "original_curtain_mesh_sha256": "d598835ae2bc93bcac6c71a147c0f5e7c7ab3ded00353793dc3c2f59aabc8022",
+  "current_curtain_mesh_sha256": "d598835ae2bc93bcac6c71a147c0f5e7c7ab3ded00353793dc3c2f59aabc8022",
+  "results": {
+    "curtain_entity_exact": true,
+    "channels_exact": {
+      "vertices": true,
+      "faces": true,
+      "normals": true,
+      "uv": true
+    },
+    "cloth_ply_sha256_exact": true,
+    "input_source_unmodified": true,
+    "retained_recipe_version": 2,
+    "retained_vertices": 6370,
+    "retained_triangles": 12736
+  },
+  "passed": true,
+  "scope": "Actual retained v2 curtain continuation only. New separately generated entities can record the current recipe version; no whole-scene byte-equivalence claim."
+}

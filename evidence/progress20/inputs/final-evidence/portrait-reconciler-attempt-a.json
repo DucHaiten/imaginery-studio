@@ -1,0 +1,16 @@
+{
+  "schema": "imaginery.reconciliation-attempt.v1",
+  "helper": {
+    "path": "/home/agent/imaginery-5e2d/reconcile_portrait_current_executed_v3.py",
+    "sha256": "486d2f80a0defc6f28af8ea68f257f9b822243af61915d0e36967771661a92ed",
+    "bytes": 19173
+  },
+  "observed_unified_exec_session": 93085,
+  "exit_code": 1,
+  "exception": "AssertionError",
+  "line": 162,
+  "assertion": "original fingerprint JSON file SHA256 equals portable fingerprint JSON file SHA256",
+  "finding": "Only sample 0 serializes shader object keys in a different order. All six decoded fingerprint objects are exactly equal; samples 1 through 5 also serialize byte-identically. The original consumer compares decoded fingerprint objects.",
+  "application_or_consumer_changed": false,
+  "qualification_written": false
+}

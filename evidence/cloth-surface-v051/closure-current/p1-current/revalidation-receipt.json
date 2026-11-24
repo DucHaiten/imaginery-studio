@@ -1,0 +1,880 @@
+{
+  "schema": "imaginery.p1-current-implementation-revalidation.v1",
+  "basis_kind": "application",
+  "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+  "covers": [
+    "P1-QUALIFY-01",
+    "P1-A01",
+    "P1-A02",
+    "P1-A03",
+    "P1-A04",
+    "P1-A05",
+    "P1-A06",
+    "P1-EXIT"
+  ],
+  "scope": "Fresh complete original ordinary P1 room execution on the corrected cloth-surface application. Original probes and task contract unchanged; both AI hosts actually inspected all seven current final images.",
+  "prior_published_commit": "a3360a525353b00891a6d2c6f08073fb36c01880",
+  "original_evidence_relabelled": false,
+  "original_probe_hashes": {
+    "tools/qualify_p1_ordinary_room_v051.py": "f1ca8152d3ee6804137853347294632a0327af86cd02f345b740147000026a07",
+    "tools/qualify_room_authoring_v051.py": "8a11309be43944c20d6ece74307e8049ce83ede9a8300b55b9ad765cbaddb4bf",
+    "tools/qualify_room_space_v051.py": "55a2770f9b10cd09e1600f30139a0680302e137fb2e592e6341c013e89ccb234",
+    "tools/probe_spatial_authoring_v051.py": "d4db0239327732724d30d25b4df9c51b6087c9fcb89c18e7849979ea7f91b654"
+  },
+  "expected_implementation_reparameterized_only_in_new_runner": true,
+  "source_id": "project_bba15ef347dc",
+  "source_revision": 17,
+  "task_id": "9f4acd18117b459da22da5b517d54d66",
+  "session_id": "f899a03c408d4ae58f931d157b9c2c46",
+  "loop_id": "613f64c7e87043aab169025687577bf3",
+  "checks": {
+    "original_contract_unchanged": true,
+    "original_goal_unchanged": true,
+    "original_intent_unchanged": true,
+    "implementation_unchanged": true,
+    "source_recipe_part_camera_identity": true,
+    "blockout_checkpoint_local_edit": true,
+    "manual_edit_survives_detail": true,
+    "door_relation_collider_paths_two_views": true,
+    "material_light_invalidation_diagnosis": true,
+    "fresh_process_continue_independent_exports": true,
+    "same_source_continuation": true,
+    "ordinary_task_final_checks": true,
+    "two_actual_host_reviews": true
+  },
+  "results": {
+    "original_nine_exit_checks_passed": true,
+    "original_contract_unchanged": true,
+    "original_requirements": 7,
+    "original_gates": 5,
+    "original_final_checks": 7,
+    "independent_rounds": 2,
+    "passing_check_invocations": 26,
+    "actual_reviewers": 2,
+    "actual_review_observations": 56,
+    "final_native_views": 7,
+    "all_18_process_invocations_passed": true,
+    "fresh_process_portable_checks_passed": true,
+    "independent_glb_checks_passed": true,
+    "original_probe_bytes_unchanged": true,
+    "current_application_identity_matches_seal": true
+  },
+  "phase_metrics": {
+    "invocations": 18,
+    "successful_command_seconds": 583.3281541049964,
+    "includes_host_review_time": false,
+    "includes_environment_preparation": false,
+    "includes_publication": false,
+    "final_native_render_seconds": 284.8839056491852,
+    "final_native_peak_rss_bytes": 723124224,
+    "render_threads": 2
+  },
+  "reviews": [
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/reviews/final-workflow.json",
+      "sha256": "723906b7ffdbb2aa16efcd7c30d11b9fb65b2bb1997fa68bade500d94547431f",
+      "bytes": 12718,
+      "reviewer": "qualification-review-current-cloth-host",
+      "observations": 28,
+      "defects": 0,
+      "uncertain": 0,
+      "actual_full_size_inspection": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/reviews/final-independent.json",
+      "sha256": "9d058667b7ba8dacb606355490933d27d3d22702619137356b53f955dafbf372",
+      "bytes": 10869,
+      "reviewer": "ChatGPT primary agent /root independent second review",
+      "observations": 28,
+      "defects": 0,
+      "uncertain": 0,
+      "actual_full_size_inspection": true
+    }
+  ],
+  "final_images": [
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/final-images/doorway.png",
+      "sha256": "1be615fad5e281a5af562ddec7d1fd4bb395a156adfd3354fa60140ef6124d50",
+      "bytes": 292527,
+      "id": "doorway",
+      "source_frame": "evidence/cloth-surface-v051/p1-current/attempt_a/project/renders/render_e968c59bd656/frame.png",
+      "dimensions": [
+        960,
+        720
+      ],
+      "job_id": "render_e968c59bd656"
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/final-images/interior.png",
+      "sha256": "b7ac17d631efce2846d24314935a8697c3566af0e3f95a05b7d224af126e3ab7",
+      "bytes": 345972,
+      "id": "interior",
+      "source_frame": "evidence/cloth-surface-v051/p1-current/attempt_a/project/renders/render_20af1b76a0b6/frame.png",
+      "dimensions": [
+        960,
+        720
+      ],
+      "job_id": "render_20af1b76a0b6"
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/final-images/low_table.png",
+      "sha256": "31312e1765d159246f632ef8044d16a52835d57a93cf940994625a2c5ca84e3c",
+      "bytes": 382295,
+      "id": "low_table",
+      "source_frame": "evidence/cloth-surface-v051/p1-current/attempt_a/project/renders/render_d42cb54403fa/frame.png",
+      "dimensions": [
+        960,
+        720
+      ],
+      "job_id": "render_d42cb54403fa"
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/final-images/reverse.png",
+      "sha256": "15dbee198a36268bcffb8f99ba5b206e4f8eec750caf14a81b456dfcd5fc414d",
+      "bytes": 303735,
+      "id": "reverse",
+      "source_frame": "evidence/cloth-surface-v051/p1-current/attempt_a/project/renders/render_1bf4dbad63bd/frame.png",
+      "dimensions": [
+        960,
+        720
+      ],
+      "job_id": "render_1bf4dbad63bd"
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/final-images/table_detail.png",
+      "sha256": "06e00d5840d51088b2f6fa5c9cee63230bdc70d22e5f9b612ce9b07f1b58ceca",
+      "bytes": 400351,
+      "id": "table_detail",
+      "source_frame": "evidence/cloth-surface-v051/p1-current/attempt_a/project/renders/render_66a729b4c235/frame.png",
+      "dimensions": [
+        960,
+        720
+      ],
+      "job_id": "render_66a729b4c235"
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/final-images/top.png",
+      "sha256": "0a458bd993c0c08167d9e0c71bee3c50a49c6592990cce247b97dafb2cae1492",
+      "bytes": 299304,
+      "id": "top",
+      "source_frame": "evidence/cloth-surface-v051/p1-current/attempt_a/project/renders/render_2d7c749260fc/frame.png",
+      "dimensions": [
+        960,
+        720
+      ],
+      "job_id": "render_2d7c749260fc"
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/final-images/window.png",
+      "sha256": "4224ea43fd89f2b3bb9e8ac73d28bc888aa1cc3b0dbc8246dd046e8620da0070",
+      "bytes": 277084,
+      "id": "window",
+      "source_frame": "evidence/cloth-surface-v051/p1-current/attempt_a/project/renders/render_cc32e81ee449/frame.png",
+      "dimensions": [
+        960,
+        720
+      ],
+      "job_id": "render_cc32e81ee449"
+    }
+  ],
+  "exports": [
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/exports/room.glb",
+      "sha256": "af218a4e3e71b28b68bbada8ad65bee65334c526a86508bfff5ff3e88d6a77c2",
+      "bytes": 509324,
+      "consumer_receipt": "evidence/cloth-surface-v051/p1-current/attempt_a/model-result.json"
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/exports/room.imaginery.zip",
+      "sha256": "3ec9318a94d452e8d14a7c5e52233b5fa200ee70710bf5513e0ea7e9648b10b7",
+      "bytes": 855561,
+      "consumer_receipt": "evidence/cloth-surface-v051/p1-current/attempt_a/bundle-result.json"
+    }
+  ],
+  "independent_glb": {
+    "consumer": "pygltflib with independent NumPy accessors and Trimesh scene decoding",
+    "checks": {
+      "finite_positions": true,
+      "positions_match_within_2_um": true,
+      "faces_bitwise_equal": true,
+      "raw_uv_bitwise_equal": true,
+      "independent_scene_not_empty": true,
+      "independent_scene_finite": true
+    },
+    "sha256": "af218a4e3e71b28b68bbada8ad65bee65334c526a86508bfff5ff3e88d6a77c2",
+    "max_world_position_error_m": 4.430032772246304e-08,
+    "comparison_tolerance_m": 2e-06,
+    "vertices": 24,
+    "triangles": 12,
+    "scene_meshes": 37,
+    "node": 7,
+    "scope": "Static geometry/UV correspondence; full material fidelity and final visual acceptance are not asserted."
+  },
+  "portable_summary": {
+    "phase": "portable-source-opened-in-new-process",
+    "process_id": 1515,
+    "checks": {
+      "vertices_identical": true,
+      "faces_identical": true,
+      "uv_identical": true,
+      "project_identity_preserved": true,
+      "source_revision_preserved": true,
+      "entity_ids_preserved": true,
+      "camera_preserved": true,
+      "lights_preserved": true,
+      "no_external_project_dependencies": true,
+      "native_job_basis_matches_relocated_source": true,
+      "native_mesh_within_relocated_project": true,
+      "native_render_has_current_revision": true,
+      "native_image_delivered_exactly": true,
+      "native_consumed_edited_mesh": true
+    },
+    "archive_sha256": "3ec9318a94d452e8d14a7c5e52233b5fa200ee70710bf5513e0ea7e9648b10b7",
+    "archive_files": 61,
+    "dependency_files": 58,
+    "source_id": "project_bba15ef347dc",
+    "source_revision": 17,
+    "job_id": "render_bfd97e12c71b",
+    "image": "portable-reopened.png",
+    "host_review_supplied": false,
+    "live_authoring_session_relocated": false,
+    "scope": "Editable project/source/assets and a native frame; the portable bundle does not claim to move an active authoring session or its reviews.",
+    "probe_sha256": "8a11309be43944c20d6ece74307e8049ce83ede9a8300b55b9ad765cbaddb4bf",
+    "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+    "final_acceptance_supplied": false
+  },
+  "passing_check_receipts": [
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/9de7cdd03c614fa79401e8b3e14d0c55.json",
+      "sha256": "9ffcf863e3758bd0798d341e6d4c2251e0f4923ec5546a8849573cd04febfd6d",
+      "bytes": 123828,
+      "id": "9de7cdd03c614fa79401e8b3e14d0c55",
+      "gate_id": "build",
+      "round": 1,
+      "check_id": "geometry.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/aeb69f880ca1449d953b918c6740ea2d.json",
+      "sha256": "74c11b0dae15a5ca891bdc999f1f9e7926d24cd3caba6b462587309edbc608ec",
+      "bytes": 95726,
+      "id": "aeb69f880ca1449d953b918c6740ea2d",
+      "gate_id": "build",
+      "round": 1,
+      "check_id": "session.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/447db593eb224738879e995842148ac6.json",
+      "sha256": "29c58f09877140997ba761c2b4513018452dcb3a302fd7fed23fa9591c006592",
+      "bytes": 123828,
+      "id": "447db593eb224738879e995842148ac6",
+      "gate_id": "build",
+      "round": 2,
+      "check_id": "geometry.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/76865c9a8d48406081f426974593c643.json",
+      "sha256": "a21a4f792a344c10322ee413a95fa970c8cebee5d2c3bef6c5413d33866a90b6",
+      "bytes": 95726,
+      "id": "76865c9a8d48406081f426974593c643",
+      "gate_id": "build",
+      "round": 2,
+      "check_id": "session.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/7925c73d224046b3b4a06f2a173ba50a.json",
+      "sha256": "15ead325d3a631152eb05bdec89b31a94fa657cf4a2be7eee280bf6dc9a95d54",
+      "bytes": 87736,
+      "id": "7925c73d224046b3b4a06f2a173ba50a",
+      "gate_id": "observe",
+      "round": 1,
+      "check_id": "views.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/4c42c15588ad417a9f51a2cb9013c566.json",
+      "sha256": "d9ea6890c3e6ffdd1b0a5f35fcf6bd0040b4d54384cd115610c930776ec7fb70",
+      "bytes": 87736,
+      "id": "4c42c15588ad417a9f51a2cb9013c566",
+      "gate_id": "observe",
+      "round": 2,
+      "check_id": "views.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/021ed63577ad4bd39654c2465aed96f2.json",
+      "sha256": "99d31cc32a43a0dd6d1353267ee85e3befb2d05bc6c818fdfc0aa3d25fd6604c",
+      "bytes": 66083,
+      "id": "021ed63577ad4bd39654c2465aed96f2",
+      "gate_id": "visual_review",
+      "round": 1,
+      "check_id": "visual.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/6df3af64908a4c5d983e8fa7d3eef206.json",
+      "sha256": "062319467ccade5c91451bb19120bb49b0a2d83d074d83a3c7b414ab216f15b2",
+      "bytes": 66083,
+      "id": "6df3af64908a4c5d983e8fa7d3eef206",
+      "gate_id": "visual_review",
+      "round": 2,
+      "check_id": "visual.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/c6b34860c84b49d5893ff6eb49e06649.json",
+      "sha256": "062d8aa665adc1f41b6b4e42a1968e985a56dbe91103b3f38bb13ac95b70254f",
+      "bytes": 79462,
+      "id": "c6b34860c84b49d5893ff6eb49e06649",
+      "gate_id": "model",
+      "round": 1,
+      "check_id": "model.consumer",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/c37399d73397440da1eb213b331508b7.json",
+      "sha256": "c2322b95b229e053a96e52db5121759916bf17b14aff72c68a95e7dae1ea449a",
+      "bytes": 79462,
+      "id": "c37399d73397440da1eb213b331508b7",
+      "gate_id": "model",
+      "round": 2,
+      "check_id": "model.consumer",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/f931e36fc5514606b0774a4c0c896473.json",
+      "sha256": "25ffe5bf31a4178f8bf2070096a3d2c250919fe1d8746631319ae4bb25f510ff",
+      "bytes": 41753,
+      "id": "f931e36fc5514606b0774a4c0c896473",
+      "gate_id": "portable",
+      "round": 1,
+      "check_id": "portable.consumer",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/cc7da83b7d7f4590a3e93eb32e2f6dac.json",
+      "sha256": "8629921d46f101f12e47ba323498e16b48b0ff829c6e80b5db245cc6731dd860",
+      "bytes": 41753,
+      "id": "cc7da83b7d7f4590a3e93eb32e2f6dac",
+      "gate_id": "portable",
+      "round": 2,
+      "check_id": "portable.consumer",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/2ff4690954694ce8b13e361cf45ad3b6.json",
+      "sha256": "93065541c8754be7e8a8c96b2524fcce8e59808de689cfb109cb0400ef36fd47",
+      "bytes": 124026,
+      "id": "2ff4690954694ce8b13e361cf45ad3b6",
+      "gate_id": "__final__",
+      "round": 1,
+      "check_id": "final.geometry.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/447f4d3306ab4fed94b81a51173fe845.json",
+      "sha256": "3046b52ca54fe4b59d60da96f2201f95f755e82e8a44ed782e4900dcc61f95ce",
+      "bytes": 95924,
+      "id": "447f4d3306ab4fed94b81a51173fe845",
+      "gate_id": "__final__",
+      "round": 1,
+      "check_id": "final.session.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/c8c055a4d8b04652a55daee93c7dde40.json",
+      "sha256": "37c2e285307c152c13ac431982da692262eca10fdc6073af13538fb3c7e52102",
+      "bytes": 87754,
+      "id": "c8c055a4d8b04652a55daee93c7dde40",
+      "gate_id": "__final__",
+      "round": 1,
+      "check_id": "final.views.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/8312a49c8ebc45cb96bfa5db5ab778b6.json",
+      "sha256": "3f97c3fe8d074635a681463d227e3c50f2f586cd90642505b1b592a33f303c49",
+      "bytes": 65913,
+      "id": "8312a49c8ebc45cb96bfa5db5ab778b6",
+      "gate_id": "__final__",
+      "round": 1,
+      "check_id": "final.visual.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/3a8aaa46685d4f6995d364f338a1b0ff.json",
+      "sha256": "647d93cd11ffd5102bf8af2d7d19cb7b901e8404b52b56f9f9e286e00d77643f",
+      "bytes": 79652,
+      "id": "3a8aaa46685d4f6995d364f338a1b0ff",
+      "gate_id": "__final__",
+      "round": 1,
+      "check_id": "final.model.consumer",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/bc95a8caf63c445ba2cf10626c062ea5.json",
+      "sha256": "9f3bbff6590613ade5a65784a3fffd87c4ef5adf967b655e80e390b091ae28f5",
+      "bytes": 41940,
+      "id": "bc95a8caf63c445ba2cf10626c062ea5",
+      "gate_id": "__final__",
+      "round": 1,
+      "check_id": "final.portable.consumer",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/dfcc0e80d1184d08bfb2d24883f091a3.json",
+      "sha256": "c70d884b0d6466fe1aa2adf9be44c0af29e385f1391542d26f3a2d3e8ec18e53",
+      "bytes": 619369,
+      "id": "dfcc0e80d1184d08bfb2d24883f091a3",
+      "gate_id": "__final__",
+      "round": 1,
+      "check_id": "final.owner_goal",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/2f6a95dffc7c485ead4c7470a5080a1c.json",
+      "sha256": "f0c57b8d3a18806ef99310872958a1aaac9c10d64d34ef75bf7f0d3dcb76fe97",
+      "bytes": 124026,
+      "id": "2f6a95dffc7c485ead4c7470a5080a1c",
+      "gate_id": "__final__",
+      "round": 2,
+      "check_id": "final.geometry.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/230cbf94831c4eda820a8e7df4468220.json",
+      "sha256": "6de959ef52efb8a9882c4028988dd98584cfb385756db4a8a03e14f9800b55f3",
+      "bytes": 95924,
+      "id": "230cbf94831c4eda820a8e7df4468220",
+      "gate_id": "__final__",
+      "round": 2,
+      "check_id": "final.session.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/fe11a72190e14e4081bacc5ae9410b88.json",
+      "sha256": "5733ae06a4230add9e598e4537f12c7e3b4227921da9af3de9fc52d61dec8b9b",
+      "bytes": 87754,
+      "id": "fe11a72190e14e4081bacc5ae9410b88",
+      "gate_id": "__final__",
+      "round": 2,
+      "check_id": "final.views.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/c55dbc979bbf4082b8633277e63b2301.json",
+      "sha256": "840b96b01c78db2429302a12b87883504eff767b0f0208cedabe047c31d8ac62",
+      "bytes": 65913,
+      "id": "c55dbc979bbf4082b8633277e63b2301",
+      "gate_id": "__final__",
+      "round": 2,
+      "check_id": "final.visual.actual",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/5bb9d63a2c1746e8b0afb1a031e75547.json",
+      "sha256": "bdb1ae74de4125d8d2fbf35981e9f812b468b2330609025665e8d748f34e0963",
+      "bytes": 79652,
+      "id": "5bb9d63a2c1746e8b0afb1a031e75547",
+      "gate_id": "__final__",
+      "round": 2,
+      "check_id": "final.model.consumer",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/605fc8756f2d458d8c422add977b6ace.json",
+      "sha256": "471774c0bdfed761c045cbf10699a24f5a2d1c9fa7cbfaa3f8c059770fabb2af",
+      "bytes": 41940,
+      "id": "605fc8756f2d458d8c422add977b6ace",
+      "gate_id": "__final__",
+      "round": 2,
+      "check_id": "final.portable.consumer",
+      "passed": true
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/project/history/verification_loops/613f64c7e87043aab169025687577bf3/receipts/74bd00a174be4ad1adf00a2d72cb53d2.json",
+      "sha256": "c915537328deac81e94f0af187cc4c3a9aadeab27d9b8295fb8c6a80d688c70e",
+      "bytes": 619370,
+      "id": "74bd00a174be4ad1adf00a2d72cb53d2",
+      "gate_id": "__final__",
+      "round": 2,
+      "check_id": "final.owner_goal",
+      "passed": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/actual-review-inspection-result.json",
+      "sha256": "83b5bf124f3534ee88b93d5c995dfd9aa63358f6c4929477d0eb2af2f3713d43",
+      "bytes": 27048
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/bundle-result.json",
+      "sha256": "0323068aee059775f8a718057bbcc206919432d06663ad35beda34ccf61bd767",
+      "bytes": 690431
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/completed-loop.json",
+      "sha256": "f0e64f9bb02899de5d847d96c0a5db0aa37471b8862b955a86574d02d8b318d0",
+      "bytes": 319391
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/create-summary.json",
+      "sha256": "6415a0802f52dcc2a0648f6013390819d21c28f140ddc467426fedba070de398",
+      "bytes": 9135
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/diagnosis/apply-summary.json",
+      "sha256": "28b03a43b6c832cfcb098f9d50cbd8a52232a71a57eecc374076564eefadbde8",
+      "bytes": 40824
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/diagnosis/prepare-summary.json",
+      "sha256": "8aa48e0dfd4b5c641dc0a763765d57796438b8256210f0466ba885302931e1c9",
+      "bytes": 3990
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/edit-summary.json",
+      "sha256": "5688642296a32b5d8ca556c764d918f69a09f12cddd5dead85015115a023ea1e",
+      "bytes": 131042
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/final-review-request-result.json",
+      "sha256": "ba4db4c5360c5602f86c22c4dbe76d938157cdde7f90b22f3ad6f0e96a08b184",
+      "bytes": 8534
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/final-source.json",
+      "sha256": "05ef16d5b9e4b83242cd62616cb82a1f9aafb5ab11d0d826f38862d1aa4e9aad",
+      "bytes": 157695
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/final-space-summary.json",
+      "sha256": "1087b82e7ccb4079f7451345e882c2b74cce6009ad713a6766fa0a2980365318",
+      "bytes": 267
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/finish-summary.json",
+      "sha256": "b975a685bc5405df0793f6e6f333b5ccce72e504ac01c8eb9f44446f003748b7",
+      "bytes": 620
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/independent-glb-arrays.json",
+      "sha256": "881c8de790953b65db1f8820ad5be45f290a6d757ff6ec13dcdd8eb57d5ae4d0",
+      "bytes": 684
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/model-result.json",
+      "sha256": "761ffe62a127974896d43a86c24964ca996e75d2b3ec1ca3a701fe7379137ffb",
+      "bytes": 691710
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/pause-summary.json",
+      "sha256": "5d8e956634b0febf9b1314ca904ebab22f7c25fc9b04f6ec57b91d79b8c666db",
+      "bytes": 556
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/portable-reopen-summary.json",
+      "sha256": "c9e5f05a6551a66004396ddfd25537ab2e42259eeafe8a04e81a6a2be79e35dd",
+      "bytes": 1357
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/qualification-summary.json",
+      "sha256": "b7f70e644fab74cb2545dafeeca97f40d8f0526c5aeab56fbfa30dbec7e627af",
+      "bytes": 7568
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/reopen-summary.json",
+      "sha256": "7c200865bb654b0fb7432d88ceec7809f2c2ccbff7d49523514bf359c135286b",
+      "bytes": 775
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-advance-2440d5562009413ba4b1a92bc9f74528.json",
+      "sha256": "877630d877fa46dfb7156d24e553bb09401f00286d252d1e35d68a32c1ddee91",
+      "bytes": 1452
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-advance-566c889278bb449d8ac7abfd75627912.json",
+      "sha256": "ca7964a53b8d9a226d57bafee2471bdfc3d8663c0dd4e594619bd6d0f3c958b6",
+      "bytes": 1453
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-advance-f02dcdf5a75d4203842363d2441a3612.json",
+      "sha256": "3e2752d03b383cb6eaada9168780a84d4c8b42fa6652cd234dcb1bb83125391e",
+      "bytes": 1453
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-audit-eb2beb05e7204016833dde35f0968729.json",
+      "sha256": "e041f8c212f8032cc9d0c4308fd428cbcc5db60ba645dde9ad584a68a8694f3b",
+      "bytes": 1450
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-create-76743d1de4e64409839ce05f0c64ff47.json",
+      "sha256": "2b3615c339cd4dc7a40ece2a4628845f84b314b274973219ad9c316789725d47",
+      "bytes": 1450
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-diagnosis-apply-35d609d59dc24f6ab33f5ae3cf192e51.json",
+      "sha256": "841024220911a07d502be2daa5f7f69ff8aab42352646dde757a8b2ca5e6bc5b",
+      "bytes": 1553
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-diagnosis-prepare-10a33c2f726b4664aa7c431adb31d341.json",
+      "sha256": "a3674e57954c85dd094f1cf3c88af158486ff007b4f1c1fdcac45a5f8c7ef39c",
+      "bytes": 1473
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-edit-e71d925fd84c436084e323d69f535f17.json",
+      "sha256": "e5d74b6103e4bddcecab237a200697e0570fea91646720929f21e23e1bad5f94",
+      "bytes": 1446
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-final-review-755cb7f15c7b4b478b84ea57bcb3e041.json",
+      "sha256": "039d13ae822bae6c6334e81f2c5f8d4d2631e43afc7ec42da44831c567e6f1f1",
+      "bytes": 1554
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-final-review-ce57a7485ad74efc90ea5ccba375af43.json",
+      "sha256": "b62fd3aafbdb30c1e5336e789febdd4708558806c5d6ee03a6732267743623aa",
+      "bytes": 1552
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-finish-6f18971debd646b6ae1d0802ae425bae.json",
+      "sha256": "6139cc0f25ac267d8a536c5e49f2d681bcdadb3c9d2be16555a5f2d25c14f417",
+      "bytes": 1450
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-pause-78872ee1795d4ff7b129482356098f65.json",
+      "sha256": "803a34367dd231ba23f0a1f7d0f8912f56a19204860de54ae5e6e890e3366514",
+      "bytes": 1450
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-portable-reopen-dad416e4bab9467baf7ca6b8449bbb93.json",
+      "sha256": "45757604d18811b6038ab1d627b81b8ab8c7e10474086f52eefbb00dda9f1342",
+      "bytes": 1470
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-reopen-5a877dce849d48628113febba0bae967.json",
+      "sha256": "66197aa773c97fab687cd9f308fc32b25c4ac0adf24d988810cb588e2c14b3b8",
+      "bytes": 1452
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-review-509b82904ff44d449893084a387c6265.json",
+      "sha256": "34c01c5fff3644a9a4dae0ee2835e5699d10d788099a4c0c153e1637b92025b5",
+      "bytes": 1545
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-review-5e8878261cd4455695bb16cc37009aaf.json",
+      "sha256": "a33c244c5894d9003391415e04f647754f4ba415d9fef2ac09196b7670adfadd",
+      "bytes": 1533
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-review-6042bda487dd44f1aa4574132640a0ec.json",
+      "sha256": "4a9325baf37535bfeb4ce053e1ff3a48685c8193ee2d20cac77ecbd825d8055a",
+      "bytes": 1544
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/runner-space-fd83098648b2466aab5a7f767dee93bd.json",
+      "sha256": "b17e696b43098e3a64d6e535d3228b47c4b007d522f13acd1ecb2fa06e0a331e",
+      "bytes": 1450
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/sealed-goal.json",
+      "sha256": "35e9ca32ddf81c856b9266ce747951abea16ae5b0aa0d08805be1ccff61f3b51",
+      "bytes": 4026
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/space-summary.json",
+      "sha256": "128effb29f5d881999edce66b9f11da484bf2046c2546d4816b9a15f56dc5e2f",
+      "bytes": 1214
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/attempt_a/task-created-result.json",
+      "sha256": "fe199b45cbe4a45f9a9089af15a3312d146f919a7ae5e63f745d45bf4ebf6e5c",
+      "bytes": 19536
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/01-create.log",
+      "sha256": "9032b98ba41ff559f58ec1240eaee156ef3285e2a00343ec0798732dcc22e1d9",
+      "bytes": 8206
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/02-edit.log",
+      "sha256": "3cc974b830518932f9bdf3130c6c499639e18975cdcef246e5ca2e25cb4659d5",
+      "bytes": 62331
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/03-pause.log",
+      "sha256": "5fa4012d8d144aae18fe2a73afc9ec7f84fa6187462a1214b5f24542e37882a8",
+      "bytes": 588
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/04-reopen.log",
+      "sha256": "0bea2f80843974b690aa45cc0ab39e91724e5c04f76da4dcabfdcba60965aaeb",
+      "bytes": 780
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/05-review.log",
+      "sha256": "eccaaeb712b7a393e32292362c1a5521d06b8ba8b42fe5fba18444265be5fc12",
+      "bytes": 1630
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/06-advance.log",
+      "sha256": "2329953ea387efbd872d98ba1569537445272909eed3f72f235b93398ba4e4a3",
+      "bytes": 955
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/07-space.log",
+      "sha256": "6f75e8011fc59fd07434396d63be5b6e2c07d8a669fb1d1f3cb6ea7124c10505",
+      "bytes": 1162
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/08-diagnosis-prepare.log",
+      "sha256": "6552aa4cc64ab441fa4c254111e1593d88ac678bd35c6d3529fe87a658112b60",
+      "bytes": 3535
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/09-diagnosis-apply.log",
+      "sha256": "87f0a43602f1f76503f96b43b94c98b47b3eb7451f57d490429d3344c2959400",
+      "bytes": 22609
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/10-review.log",
+      "sha256": "838a2e9361a2ec620f8a5af629f2a9a11117050c45b178add932c2e76f5f7269",
+      "bytes": 1568
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/11-advance.log",
+      "sha256": "f56a83c9e5d505d2123d11c20a7c7fff95e9891d082987cc30d438b65558237d",
+      "bytes": 956
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/12-review.log",
+      "sha256": "19ae220ed0ede633997741d44a5c2b0dc7dd18c5402dae906369ecc68dfaeec3",
+      "bytes": 1369
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/13-advance.log",
+      "sha256": "4d3011db3ede8660c2f0d8d7ae7d228f2929c11c4bc11d007794d7b0fc10028d",
+      "bytes": 1665
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/14-final-review.log",
+      "sha256": "275c7de8c98ddffcb462f615be9f8edbd5fa849cf1b9acc1c941c16105007e71",
+      "bytes": 719
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/15-final-review.log",
+      "sha256": "db9e9a2854c484d6c1cfbbe72c8cbc91cde34913e4cdcfee3e34ac3eee717fed",
+      "bytes": 719
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/16-finish.log",
+      "sha256": "7b99a3545e02ef04176e662c1fdd2803f11a9fa1bab59f2a6519440d25291316",
+      "bytes": 628
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/17-portable-reopen.log",
+      "sha256": "85cdefd38499380fe0a4b80bcf6582608fbf81867476e0eb44e0c8908c7d9011",
+      "bytes": 1342
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/logs/18-audit.log",
+      "sha256": "7f32a9cc049172e0860d42c649591921de2e5eb3872e7b3dc643509ad2f99438",
+      "bytes": 6441
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/plan.json",
+      "sha256": "b6865ef341c1436b900d26c3339215b6030d558c905750c4f837fe6e700ba894",
+      "bytes": 7013
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/reviews/blockout-inspected-images.json",
+      "sha256": "410c627655a7fba249d66313fc69f2e2896ba3a523f29ad63ea9c687e16c990a",
+      "bytes": 874
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/reviews/blockout.json",
+      "sha256": "cadf31db55b3bca03e842f9dc79d05a108761db11cd675ff7b8f9c0a52a10d21",
+      "bytes": 1194
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/reviews/diagnosis.json",
+      "sha256": "5e67fd8f536e34661382f209d8319d1291af50097141aa65a94a43d329e950b6",
+      "bytes": 2000
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/reviews/final-independent.json",
+      "sha256": "9d058667b7ba8dacb606355490933d27d3d22702619137356b53f955dafbf372",
+      "bytes": 10869
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/reviews/final-workflow.json",
+      "sha256": "723906b7ffdbb2aa16efcd7c30d11b9fb65b2bb1997fa68bade500d94547431f",
+      "bytes": 12718
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/reviews/structure-refreshed.json",
+      "sha256": "949ae3457561426530600c68c79ba3255af31430052cbf9a32f488de8cd5e71f",
+      "bytes": 934
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/reviews/structure-repaired.json",
+      "sha256": "585229e297cfba2f1d8b158c69939b5538c0f2a14ae0e16e8b09a5fcf8bd50f1",
+      "bytes": 1134
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/run_p1.py",
+      "sha256": "ee7f9c7a356d26dceb45566f81f49b744a7ee6bbb98feb56b5325dd5db982ee5",
+      "bytes": 4944
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/runtime-verification.json",
+      "sha256": "890e9b0edbe1d1df184a12dcbf6a1318a6137d874766162aa5996e2b1c11306d",
+      "bytes": 8892
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/sealed-basis.json",
+      "sha256": "19086937fdcc1d9a5b0884ed3559f2a015056166d87fe1f99e4bfaeb907a246a",
+      "bytes": 1195
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/summarize.py",
+      "sha256": "0f728d91fa08bd939be6475c724b4aabc02f7ff7f4cb0ce6f66f55f38aba2411",
+      "bytes": 9344
+    },
+    {
+      "path": "evidence/cloth-surface-v051/p1-current/verify_runtime.py",
+      "sha256": "4e53a34a72d42a688d0117cb83a8011e0c2d9777e8009b59abe423bd2438634b",
+      "bytes": 5196
+    },
+    {
+      "path": "tools/probe_spatial_authoring_v051.py",
+      "sha256": "d4db0239327732724d30d25b4df9c51b6087c9fcb89c18e7849979ea7f91b654",
+      "bytes": 35508
+    },
+    {
+      "path": "tools/qualify_p1_ordinary_room_v051.py",
+      "sha256": "f1ca8152d3ee6804137853347294632a0327af86cd02f345b740147000026a07",
+      "bytes": 48228
+    },
+    {
+      "path": "tools/qualify_room_authoring_v051.py",
+      "sha256": "8a11309be43944c20d6ece74307e8049ce83ede9a8300b55b9ad765cbaddb4bf",
+      "bytes": 36313
+    },
+    {
+      "path": "tools/qualify_room_space_v051.py",
+      "sha256": "55a2770f9b10cd09e1600f30139a0680302e137fb2e592e6341c013e89ccb234",
+      "bytes": 18687
+    }
+  ],
+  "input_scope": "Original qualification helpers, runtime readiness evidence, runner, execution receipts and actual review/consumer records. Publication proof also declares the full current application and dependency closure.",
+  "full_P1_complete": true,
+  "full_P2_complete": false,
+  "product_accepted": false,
+  "subtree_sealed_after_this_receipt": true
+}

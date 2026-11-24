@@ -30,7 +30,7 @@ Hướng dựng và hoàn thiện bề mặt dùng chung nguồn khối hoặc m
 
 ## Trạng thái phải đọc trước khi tiếp tục
 
-Điểm tiếp tục hiện hành được chọn trong [development_control.json](development_control.json), sau khi chạy `python tools/development_guard.py next`. Các đoạn theo phiên bản bên dưới giữ lịch sử từng mốc. Chúng không thay danh sách công việc hiện hành. [Đối chiếu P1 ngày 24/11/2026](p1_exit_reconciliation_2026_11_24.md) giữ căn cứ lựa chọn ban đầu. Progress.18 đã kiểm trọn đường TaskDriver phòng trên bản hiện hành và đóng exit P1 bằng [bằng chứng mới](../../evidence/p1-ordinary-room-v051/qualification-progress18.json). Progress.19 đã kiểm bước quan sát Ink trên đồ vật dùng chung nguồn và chạy lại trọn P1 trên implementation mới. Điểm hiện hành là P2-CLOTH-SURFACE-01, nối miền bề mặt và dữ liệu sơn qua refinement của tấm rèm đã có.
+Điểm tiếp tục hiện hành là P2-PORTRAIT-HAIR-01 trong [development_control.json](development_control.json). Mốc v0.5.1-progress.20 đã đối chiếu đủ điều kiện gốc của P1, Ink, miền bề mặt rèm, pháp tuyến rèm, bề mặt chân dung và render CPU trên cùng bản mã hiện hành. Nhận xét chân dung cuối ghi các khe tóc mái ở giữa trán; công việc mới sẽ chẩn đoán và sửa vùng này trên nguồn đã giữ, qua đường quan sát, owned edit, native, GLB và portable chung. Khuôn mặt, nét sơn, rig và các attachment khác phải được giữ. Chưa triển khai phép sửa tóc trong mốc này. P1 đã hoàn thành; P2 tổng thể và nghiệm thu sản phẩm còn mở.
 
 Đọc [chỉ mục triển khai](execution_index.json), [chính sách hiện hành](qualification_policy_2026_11_23.md), [hợp đồng kế hoạch đã xác nhận](master_plan_contract.json) và bằng chứng của mốc đang xử lý. Kiểm HEAD thực tế trước khi sửa mã. Giữ các lượt thất bại và đánh dấu kết quả bị mất hiệu lực khi source, implementation hoặc consumer đổi.
 
@@ -85,3 +85,11 @@ ink.observe đã quan sát nguồn lưới cứng qua cùng bước biên dịch
 P1 được thực thi lại bằng helper và hợp đồng gốc trên implementation mới, đạt chín điều kiện, hai lượt review đủ bảy góc, xuất GLB và mở lại dự án trong tiến trình mới. Bằng chứng progress.18 giữ nguyên danh tính. [Hồ sơ progress.19](../../evidence/ink-surface-v051/README.md) nối nguồn, số đo, ảnh, bản xuất và dữ liệu khôi phục.
 
 Đối chiếu P2 tìm thấy khe tích hợp cụ thể ở rèm phòng hiện có: UV của mặt trước và sau làm các tam giác cạnh có diện tích tọa độ bằng 0; phép gắn miền bề mặt bị từ chối, còn producer chưa chuyển miền và nét sơn qua lưới chi tiết. P2-CLOTH-SURFACE-01 xử lý một tấm rèm bằng các đường nguồn, native, GLB và portable đã tồn tại. Hình học bề dày, nếp gấp, giá đỡ và chỉnh sửa coarse của rèm được giữ làm nền. P2 toàn bộ cùng mục tiêu nhân vật, game và phim tiếp tục mở.
+
+
+## Điểm tiếp tục sau v0.5.1-progress.20
+
+Sáu phạm vi đã được kiểm bằng các bằng chứng gắn đúng implementation hiện hành. Các điều kiện P1/P2/P6 và sản phẩm gốc không đổi; bằng chứng e502 cùng các lượt chưa đạt được giữ nguyên. [Hồ sơ hợp nhất](../../evidence/progress20/qualification-decision.json) nối các phép đo, review ảnh thực và archive đã kiểm.
+
+Điểm tiếp tục hiện hành là P2-PORTRAIT-HAIR-01 trong [development_control.json](development_control.json). Mốc v0.5.1-progress.20 đã đối chiếu đủ điều kiện gốc của P1, Ink, miền bề mặt rèm, pháp tuyến rèm, bề mặt chân dung và render CPU trên cùng bản mã hiện hành. Nhận xét chân dung cuối ghi các khe tóc mái ở giữa trán; công việc mới sẽ chẩn đoán và sửa vùng này trên nguồn đã giữ, qua đường quan sát, owned edit, native, GLB và portable chung. Khuôn mặt, nét sơn, rig và các attachment khác phải được giữ. Chưa triển khai phép sửa tóc trong mốc này. P1 đã hoàn thành; P2 tổng thể và nghiệm thu sản phẩm còn mở.
+

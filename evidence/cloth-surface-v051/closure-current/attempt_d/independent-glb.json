@@ -1,0 +1,29 @@
+{
+  "schema": "imaginery.independent-static-asset-consumer.v051",
+  "passed": false,
+  "artifact": {
+    "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/attempt_d/candidates/cloth-room-ad2cb69fb31b.glb",
+    "bytes": 565568,
+    "sha256": "7379c977c5057bdfadf69f20195a5d7c0ca6e0ce616d72aeb3d86fa5a89219de"
+  },
+  "tolerances": {
+    "world_position_m": 2e-06,
+    "uv_unitless": 1e-07,
+    "transform_abs": 1e-09
+  },
+  "parts": [],
+  "failures": [
+    {
+      "code": "independent_consumer_error",
+      "type": "ValueError",
+      "detail": "Every visible source part must be an explicit native PLY: room-wall-front"
+    }
+  ],
+  "consumer": [
+    "Trimesh PLY decoder",
+    "pygltflib metadata with independent NumPy binary accessors",
+    "Trimesh complete GLB scene decoder"
+  ],
+  "visual_acceptance_claimed": false,
+  "full_material_fidelity_claimed": false
+}

@@ -1,0 +1,839 @@
+{
+  "id": "render_df7b0eb1e9f3",
+  "kind": "render",
+  "status": "completed",
+  "source_id": "project_63072d3a400d",
+  "revision": 6,
+  "requested_revision": 6,
+  "actual_source_revision": 6,
+  "project_dir": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project",
+  "output_dir": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3",
+  "created_at": 1795506673.1656575,
+  "started_at": 1795506673.1678026,
+  "finished_at": 1795506678.2675586,
+  "settings": {
+    "width": 640,
+    "height": 480,
+    "spp": 48,
+    "batch_spp": 16,
+    "integrator": "path",
+    "max_depth": 5,
+    "denoise": true,
+    "aov": false,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "seed": 173,
+    "threads": 2,
+    "memory_budget_bytes": 2000000000
+  },
+  "progress": {
+    "event": "render_finished",
+    "status": "completed",
+    "fraction": 1.0,
+    "revision": 6,
+    "elapsed_seconds": 4.248888513000566,
+    "peak_rss_bytes": 393146368
+  },
+  "error": null,
+  "result": {
+    "status": "completed",
+    "revision": 6,
+    "source_id": "project_63072d3a400d",
+    "snapshot_sha256": "c3c29b2e627832b615420394bc490898e867dffc45fec4a6b9186d7b1bb9f869",
+    "camera": {
+      "position": [
+        0.68,
+        -1.05,
+        0.69
+      ],
+      "target": [
+        0,
+        0,
+        0.245
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 37,
+      "near_clip": 0.02,
+      "far_clip": 1000,
+      "aperture_radius": 0,
+      "focus_distance": 10,
+      "exposure": 0,
+      "profile": "neutral",
+      "distortion": 0,
+      "chromatic_aberration": 0,
+      "grain": 0,
+      "shutter": 0
+    },
+    "display_profile": {
+      "distortion": 0.0,
+      "chromatic_aberration": 0.0,
+      "grain": 0.0,
+      "vignette": 0.0,
+      "contrast": 1.0,
+      "name": "neutral",
+      "exposure_ev": 0.0,
+      "view_transform": "fixed ACES fitted RGB curve then sRGB OETF",
+      "auto_exposure": false,
+      "lens_crop_scale": 1,
+      "lens_edge_policy": "inscribed lens crop; no stretched edge pixels"
+    },
+    "dimensions": [
+      640,
+      480
+    ],
+    "width": 640,
+    "height": 480,
+    "settings": {
+      "width": 640,
+      "height": 480,
+      "spp": 48,
+      "seed": 173,
+      "max_depth": 5,
+      "integrator": "path",
+      "denoise": true,
+      "batch_spp": 16,
+      "tile_size": 512,
+      "aov": false,
+      "transparent_background": false,
+      "release_native_before_postprocess": "auto",
+      "backend": "mitsuba",
+      "device": "cpu"
+    },
+    "paths": {
+      "snapshot": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/snapshot.json",
+      "metadata": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/frame.json",
+      "preview": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/preview.png",
+      "progress": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/progress.json",
+      "linear_exr": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/linear.exr",
+      "png": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/frame.png",
+      "denoised_exr": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/denoised.exr",
+      "raw_png": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/raw.png"
+    },
+    "renderer": {
+      "name": "Mitsuba",
+      "version": "3.9.1",
+      "drjit_version": "1.5.0",
+      "implementation_sha256": "a563d33823cd89892c8b30d98d46d9e3f3042d3a32202b0aea51405e8879befc",
+      "native_core_identity": null,
+      "exr_threadpool_backend": {
+        "installed": false,
+        "observed_native_threads": 2,
+        "dispatch": "upstream_with_available_workers"
+      },
+      "variant": "llvm_ad_rgb",
+      "device": "CPU · Mitsuba LLVM/Embree",
+      "backend": "mitsuba",
+      "device_type": "cpu",
+      "device_selection": {
+        "id": "mitsuba:cpu",
+        "backend": "mitsuba",
+        "device": "cpu",
+        "device_type": "cpu",
+        "device_index": null,
+        "variant": "llvm_ad_rgb",
+        "label": "CPU · Mitsuba LLVM/Embree",
+        "name": "x86_64",
+        "vendor": "CPU",
+        "available": true,
+        "hardware_render_verified": true,
+        "requested_backend": "mitsuba",
+        "requested_device": "cpu",
+        "automatic_cpu_selection": false,
+        "required_features": [],
+        "feature_rejections": []
+      },
+      "native_curve_backend": null,
+      "native_null_surface_backend": null,
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "thread_count": 2,
+      "thread_configuration": {
+        "requested": 2,
+        "request_source": "settings",
+        "environment_limit": 2,
+        "configured": 2,
+        "scope": "Dr.Jit CPU worker pool",
+        "observed": 2,
+        "native_api": "drjit.thread_count",
+        "request_honored": true
+      }
+    },
+    "scene_audit": {
+      "materials": {
+        "shell": {
+          "source_type": "principled",
+          "source_id": "shell",
+          "field_manifest": null,
+          "parameterization": "Mitsuba native, not full OpenPBR",
+          "texture_factors": {
+            "values": {},
+            "default": 1,
+            "applied_channels": [],
+            "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+          },
+          "unapplied_texture_layers": [],
+          "bsdf_plugin": "principled"
+        },
+        "trim": {
+          "source_type": "principled",
+          "source_id": "trim",
+          "field_manifest": null,
+          "parameterization": "Mitsuba native, not full OpenPBR",
+          "texture_factors": {
+            "values": {},
+            "default": 1,
+            "applied_channels": [],
+            "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+          },
+          "unapplied_texture_layers": [],
+          "bsdf_plugin": "principled"
+        },
+        "rubber": {
+          "source_type": "principled",
+          "source_id": "rubber",
+          "field_manifest": null,
+          "parameterization": "Mitsuba native, not full OpenPBR",
+          "texture_factors": {
+            "values": {},
+            "default": 1,
+            "applied_channels": [],
+            "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+          },
+          "unapplied_texture_layers": [],
+          "bsdf_plugin": "principled"
+        },
+        "floor": {
+          "source_type": "principled",
+          "source_id": "floor",
+          "field_manifest": null,
+          "parameterization": "Mitsuba native, not full OpenPBR",
+          "texture_factors": {
+            "values": {},
+            "default": 1,
+            "applied_channels": [],
+            "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+          },
+          "unapplied_texture_layers": [],
+          "bsdf_plugin": "principled"
+        },
+        "panel-paint-03a61a2783e4d774686f": {
+          "source_type": "principled",
+          "source_id": "panel-paint-03a61a2783e4d774686f",
+          "field_manifest": null,
+          "parameterization": "Mitsuba native, not full OpenPBR",
+          "texture_factors": {
+            "values": {},
+            "default": 1,
+            "applied_channels": [
+              "base_color",
+              "roughness"
+            ],
+            "mapping": "linear mapped value times explicit factor; reflectance/metallic/opacity clamped to [0,1], roughness to [0.001,1]; scalar material values remain map-absent fallbacks"
+          },
+          "unapplied_texture_layers": [],
+          "bsdf_plugin": "normalmap"
+        }
+      },
+      "shapes": {
+        "[\"instrument\",\"housing-shell\"]": {
+          "entity_id": "instrument",
+          "part_id": "housing-shell",
+          "material_id": "shell",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/housing-shell.ply",
+          "native_type": "ply"
+        },
+        "[\"instrument\",\"face-panel\"]": {
+          "entity_id": "instrument",
+          "part_id": "face-panel",
+          "material_id": "panel-paint-03a61a2783e4d774686f",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/992940dbb4eba3f5f293/material-611825d936cb2272ca0de1fb4630e2f06350446414a11803991c3c4c6b662caa.ply",
+          "native_type": "ply"
+        },
+        "[\"instrument\",\"trim-left\"]": {
+          "entity_id": "instrument",
+          "part_id": "trim-left",
+          "material_id": "trim",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/trim-left.ply",
+          "native_type": "ply"
+        },
+        "[\"instrument\",\"trim-right\"]": {
+          "entity_id": "instrument",
+          "part_id": "trim-right",
+          "material_id": "trim",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/trim-right.ply",
+          "native_type": "ply"
+        },
+        "[\"instrument\",\"trim-top\"]": {
+          "entity_id": "instrument",
+          "part_id": "trim-top",
+          "material_id": "trim",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/trim-top.ply",
+          "native_type": "ply"
+        },
+        "[\"instrument\",\"trim-bottom\"]": {
+          "entity_id": "instrument",
+          "part_id": "trim-bottom",
+          "material_id": "trim",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/trim-bottom.ply",
+          "native_type": "ply"
+        },
+        "[\"instrument\",\"foot-left\"]": {
+          "entity_id": "instrument",
+          "part_id": "foot-left",
+          "material_id": "rubber",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/foot-left.ply",
+          "native_type": "ply"
+        },
+        "[\"instrument\",\"foot-right\"]": {
+          "entity_id": "instrument",
+          "part_id": "foot-right",
+          "material_id": "rubber",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/foot-right.ply",
+          "native_type": "ply"
+        },
+        "[\"instrument\",\"handle-left\"]": {
+          "entity_id": "instrument",
+          "part_id": "handle-left",
+          "material_id": "rubber",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/handle-left.ply",
+          "native_type": "ply"
+        },
+        "[\"instrument\",\"handle-right\"]": {
+          "entity_id": "instrument",
+          "part_id": "handle-right",
+          "material_id": "rubber",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/handle-right.ply",
+          "native_type": "ply"
+        },
+        "[\"instrument\",\"handle-top\"]": {
+          "entity_id": "instrument",
+          "part_id": "handle-top",
+          "material_id": "rubber",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/handle-top.ply",
+          "native_type": "ply"
+        },
+        "[\"instrument\",\"button-left\"]": {
+          "entity_id": "instrument",
+          "part_id": "button-left",
+          "material_id": "rubber",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/button-left.ply",
+          "native_type": "ply"
+        },
+        "[\"instrument\",\"button-right\"]": {
+          "entity_id": "instrument",
+          "part_id": "button-right",
+          "material_id": "rubber",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/button-right.ply",
+          "native_type": "ply"
+        },
+        "[\"instrument\",\"service-side-tab\"]": {
+          "entity_id": "instrument",
+          "part_id": "service-side-tab",
+          "material_id": "trim",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/service-side-tab.ply",
+          "native_type": "ply"
+        },
+        "[\"ground\",null]": {
+          "entity_id": "ground",
+          "part_id": null,
+          "material_id": "floor",
+          "source_path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/files/928704d1355a861cdc55/ground.ply",
+          "native_type": "ply"
+        }
+      },
+      "lights": {
+        "key": {
+          "type": "point",
+          "emission_direction": "local +Z",
+          "intensity": 12.0,
+          "quantity": "RGB radiant intensity"
+        }
+      },
+      "coordinate_system": "metres, right handed, Z up",
+      "rotation_order": "local X then Y then Z, degrees",
+      "camera_fov_axis": "vertical",
+      "integrator_selection": {
+        "requested": "path",
+        "native": "path",
+        "has_participating_media": false,
+        "has_null_surfaces": false,
+        "null_surface_material_ids": [],
+        "reason": "opaque surface path transport is equivalent without media or null transmission",
+        "native_plugin": "path"
+      },
+      "unused_source_materials_not_loaded": [
+        "default",
+        "panel"
+      ],
+      "directional_emitters": [],
+      "shape_index_mapping": [
+        {
+          "index": 1,
+          "native_id": "[\"instrument\",\"housing-shell\"]"
+        },
+        {
+          "index": 2,
+          "native_id": "[\"instrument\",\"face-panel\"]"
+        },
+        {
+          "index": 3,
+          "native_id": "[\"instrument\",\"trim-left\"]"
+        },
+        {
+          "index": 4,
+          "native_id": "[\"instrument\",\"trim-right\"]"
+        },
+        {
+          "index": 5,
+          "native_id": "[\"instrument\",\"trim-top\"]"
+        },
+        {
+          "index": 6,
+          "native_id": "[\"instrument\",\"trim-bottom\"]"
+        },
+        {
+          "index": 7,
+          "native_id": "[\"instrument\",\"foot-left\"]"
+        },
+        {
+          "index": 8,
+          "native_id": "[\"instrument\",\"foot-right\"]"
+        },
+        {
+          "index": 9,
+          "native_id": "[\"instrument\",\"handle-left\"]"
+        },
+        {
+          "index": 10,
+          "native_id": "[\"instrument\",\"handle-right\"]"
+        },
+        {
+          "index": 11,
+          "native_id": "[\"instrument\",\"handle-top\"]"
+        },
+        {
+          "index": 12,
+          "native_id": "[\"instrument\",\"button-left\"]"
+        },
+        {
+          "index": 13,
+          "native_id": "[\"instrument\",\"button-right\"]"
+        },
+        {
+          "index": 14,
+          "native_id": "[\"instrument\",\"service-side-tab\"]"
+        },
+        {
+          "index": 15,
+          "native_id": "[\"ground\",null]"
+        }
+      ],
+      "shape_index_warning": "AOV indices may mix under partial pixel coverage; exact selection uses a native camera ray and source IDs.",
+      "unique_native_bitmap_objects": 3,
+      "scene_cache": {
+        "hit": false,
+        "content_sha256": "a05e719a3feb6d51941ce1d24e6b1d9306e5a922531a4ca02246c1f32552e816",
+        "camera_pose_updated": true,
+        "key_excludes": "camera pose, display controls, source revision, sampling count and random seed",
+        "asset_validation": "resolved path, byte size and modification timestamp"
+      }
+    },
+    "color": {
+      "raw_exr": "linear RGB scene radiance, no exposure or lens effects",
+      "png": "fixed camera exposure + ACES fitted + sRGB + selected display profile"
+    },
+    "motion_blur": {
+      "applied": false,
+      "shutter_seconds_requested": 0,
+      "method": "instantaneous source snapshot; timeline motion blur requires external temporal supersampling"
+    },
+    "memory": {
+      "released_before_postprocess": false,
+      "release_native_before_postprocess_policy": "auto",
+      "automatic_release_pixel_threshold": 8000000,
+      "peak_rss_bytes": 393146368,
+      "scope": "this native worker process"
+    },
+    "sampling": {
+      "requested_spp": 48,
+      "max_wavefront_samples_per_batch": 1048576,
+      "tile_size": 512,
+      "complete_pixel_samples": 14745600,
+      "tile_mapping": "opaque tile coordinates delegated to the unchanged native full-frame camera; no upscaling",
+      "native_batches": 15
+    },
+    "timing": {
+      "build_seconds": 0.04381730200111633,
+      "render_seconds_synchronized": 3.2337483350002003,
+      "total_seconds": 4.2475898249995225
+    },
+    "denoise": {
+      "algorithm": "Intel Open Image Denoise RT",
+      "binding_version": "2.5.1.0",
+      "device": "CPU",
+      "hdr": true,
+      "quality": "high",
+      "clean_aux": false,
+      "auxiliary": [
+        "albedo",
+        "normal"
+      ],
+      "raw_linear_unchanged": true,
+      "seconds_synchronized": 0.29569582200019795,
+      "nature": "learned denoising postprocess; raw Monte Carlo radiance remains a separate file"
+    },
+    "finite": true,
+    "mean_linear_rgb": [
+      0.49491485953330994,
+      0.5257537364959717,
+      0.5426759719848633
+    ]
+  },
+  "cancel_requested": false,
+  "basis": {
+    "source_hash": "45b2e1ba82a73ba662ab3fced9eab7b7878a69241b6905260b01bccf538e9f78",
+    "assets": [
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/authoring/mesh-c2a4d11e79bb7aa465f66b843d5358b42460e4f8006d206661a6b4682586262c.ply",
+        "sha256": "c2a4d11e79bb7aa465f66b843d5358b42460e4f8006d206661a6b4682586262c",
+        "bytes": 7064
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/authoring/mesh-d31e613c1a35752d4c9b5979ff782adbe7f76cccfea31f0081818c52147b7321.ply",
+        "sha256": "d31e613c1a35752d4c9b5979ff782adbe7f76cccfea31f0081818c52147b7321",
+        "bytes": 6542
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/authoring/mesh-f18bd60f7e8f6df5f8f43e8f7e7d104786b280730f7975a7b7d3b290083d1b75.ply",
+        "sha256": "f18bd60f7e8f6df5f8f43e8f7e7d104786b280730f7975a7b7d3b290083d1b75",
+        "bytes": 7064
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/authoring/topology/refinement-10d9524dfe83a90229836447137b0dacb65f8a05503ed9c32e5389345bc2b21d.json",
+        "sha256": "10d9524dfe83a90229836447137b0dacb65f8a05503ed9c32e5389345bc2b21d",
+        "bytes": 3686
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/authoring/topology/refinement-3ec9973777d174b67133c95d3772411832fa6eb43c209eda30e3e3332b6d9fae.json",
+        "sha256": "3ec9973777d174b67133c95d3772411832fa6eb43c209eda30e3e3332b6d9fae",
+        "bytes": 4477
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/button-left.ply",
+        "sha256": "cd3b207462508d306b1a197fed6358c6cde0d09d6d0924703d684acdb58d9615",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/button-right.ply",
+        "sha256": "8f32549c3fffe8d035ea382c8931817d6f7fa18b4c2ce34fe0c372f2f204a02a",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/face-panel.ply",
+        "sha256": "d281a4dd40c8b2266e7ff326d592c7693b09a335cc4cab9a334fdaad7e076dbb",
+        "bytes": 6542
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/foot-left.ply",
+        "sha256": "74ed39febd34adb8654c4994d79e2da2df3f04898789ebbddceb365c173f76b7",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/foot-right.ply",
+        "sha256": "304917de5a34b427af966e1fbfc992d1603f11bf686d78d1964e7f92f63cd031",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/ground.ply",
+        "sha256": "194f098bf2bae75f4994e4caee5b3868bbd05b214d713657a4ce5deaee33441b",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/handle-left.ply",
+        "sha256": "d29f4ed8b846cdc6e6964c9379a8eb7824931090acb8754c77aac8d6181bf567",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/handle-right.ply",
+        "sha256": "44f24443eb259e0e6fcc0188233f7be98b0d8c51a4afe33f4d03c939227b9092",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/handle-top.ply",
+        "sha256": "c7fdcd1b0a1b15b20faf1b1dd0010063655df5d4eac4f8ebe1e661a8786f4b18",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/housing-shell.ply",
+        "sha256": "3e357cbe126cb253bf44c01c172913fa0883b67bcd5c0e5de1c99f0f2b05618d",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/service-side-tab.ply",
+        "sha256": "94c15b44de6ebdf773fd88a74f2ac61bf53505be31a66ece38a2222479d82d71",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/trim-bottom.ply",
+        "sha256": "6a8dae12f2b79ebd170edf787ba700cb82be4c028b525699011260e6bc9bb0da",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/trim-left.ply",
+        "sha256": "5dcef886a7a0a7364de4cf14ec966a3b2ec39869edafa32241fdfb6adb5fc1a4",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/trim-right.ply",
+        "sha256": "6001616d380e9305f35e0c4900407d437b68db187b81f7a5a7f0b385e4037464",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/trim-top.ply",
+        "sha256": "23b69f81d7cbef6229561922c147a33b5dcf8b3521324210ebbd89557e457a36",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/surface_domains/domain-4793491832e59c1cf5380a4d7a328dad2c77ba1359d799f5dc888b6451554a8a.json",
+        "sha256": "4793491832e59c1cf5380a4d7a328dad2c77ba1359d799f5dc888b6451554a8a",
+        "bytes": 5476
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/surface_domains/domain-57baf5d053755da9a7eaf270ba97fd09d4004e3f1d5b491cad903845b633a21f.json",
+        "sha256": "57baf5d053755da9a7eaf270ba97fd09d4004e3f1d5b491cad903845b633a21f",
+        "bytes": 7162
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/surface_domains/domain-e989f69f4dfaef036e2aebc4058da22c8faf5d1dc3e149a848409f7ae28166ef.json",
+        "sha256": "e989f69f4dfaef036e2aebc4058da22c8faf5d1dc3e149a848409f7ae28166ef",
+        "bytes": 8446
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/textures/source/panel-albedo.png",
+        "sha256": "e0677079df4c8d63674e2fb4cbe07673db18a7812f510dd21f5053c3c95fcfcb",
+        "bytes": 831
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/textures/source/panel-normal.png",
+        "sha256": "2d4cf306b468e36a6888ba9f872f2d88d37c05ff9c63519464221b35b72ec614",
+        "bytes": 290
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/textures/source/panel-roughness.png",
+        "sha256": "9451d029d81ac8ef3f9ecac655c6b586371332d554935d701666975da0125158",
+        "bytes": 133
+      }
+    ],
+    "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+    "content_fingerprint": "b92c1127c13a5fdf94bab659d88c489668ce7493702cbc6eff4388c9540d87f5",
+    "fingerprint": "95958b8e7e6024e8ac5673ec2fe2ee654b9dd366cfc82b1780adabc987933255"
+  },
+  "input_basis": {
+    "source_hash": "45b2e1ba82a73ba662ab3fced9eab7b7878a69241b6905260b01bccf538e9f78",
+    "assets": [
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/authoring/mesh-c2a4d11e79bb7aa465f66b843d5358b42460e4f8006d206661a6b4682586262c.ply",
+        "sha256": "c2a4d11e79bb7aa465f66b843d5358b42460e4f8006d206661a6b4682586262c",
+        "bytes": 7064
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/authoring/mesh-d31e613c1a35752d4c9b5979ff782adbe7f76cccfea31f0081818c52147b7321.ply",
+        "sha256": "d31e613c1a35752d4c9b5979ff782adbe7f76cccfea31f0081818c52147b7321",
+        "bytes": 6542
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/authoring/mesh-f18bd60f7e8f6df5f8f43e8f7e7d104786b280730f7975a7b7d3b290083d1b75.ply",
+        "sha256": "f18bd60f7e8f6df5f8f43e8f7e7d104786b280730f7975a7b7d3b290083d1b75",
+        "bytes": 7064
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/authoring/topology/refinement-10d9524dfe83a90229836447137b0dacb65f8a05503ed9c32e5389345bc2b21d.json",
+        "sha256": "10d9524dfe83a90229836447137b0dacb65f8a05503ed9c32e5389345bc2b21d",
+        "bytes": 3686
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/authoring/topology/refinement-3ec9973777d174b67133c95d3772411832fa6eb43c209eda30e3e3332b6d9fae.json",
+        "sha256": "3ec9973777d174b67133c95d3772411832fa6eb43c209eda30e3e3332b6d9fae",
+        "bytes": 4477
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/button-left.ply",
+        "sha256": "cd3b207462508d306b1a197fed6358c6cde0d09d6d0924703d684acdb58d9615",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/button-right.ply",
+        "sha256": "8f32549c3fffe8d035ea382c8931817d6f7fa18b4c2ce34fe0c372f2f204a02a",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/face-panel.ply",
+        "sha256": "d281a4dd40c8b2266e7ff326d592c7693b09a335cc4cab9a334fdaad7e076dbb",
+        "bytes": 6542
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/foot-left.ply",
+        "sha256": "74ed39febd34adb8654c4994d79e2da2df3f04898789ebbddceb365c173f76b7",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/foot-right.ply",
+        "sha256": "304917de5a34b427af966e1fbfc992d1603f11bf686d78d1964e7f92f63cd031",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/ground.ply",
+        "sha256": "194f098bf2bae75f4994e4caee5b3868bbd05b214d713657a4ce5deaee33441b",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/handle-left.ply",
+        "sha256": "d29f4ed8b846cdc6e6964c9379a8eb7824931090acb8754c77aac8d6181bf567",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/handle-right.ply",
+        "sha256": "44f24443eb259e0e6fcc0188233f7be98b0d8c51a4afe33f4d03c939227b9092",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/handle-top.ply",
+        "sha256": "c7fdcd1b0a1b15b20faf1b1dd0010063655df5d4eac4f8ebe1e661a8786f4b18",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/housing-shell.ply",
+        "sha256": "3e357cbe126cb253bf44c01c172913fa0883b67bcd5c0e5de1c99f0f2b05618d",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/service-side-tab.ply",
+        "sha256": "94c15b44de6ebdf773fd88a74f2ac61bf53505be31a66ece38a2222479d82d71",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/trim-bottom.ply",
+        "sha256": "6a8dae12f2b79ebd170edf787ba700cb82be4c028b525699011260e6bc9bb0da",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/trim-left.ply",
+        "sha256": "5dcef886a7a0a7364de4cf14ec966a3b2ec39869edafa32241fdfb6adb5fc1a4",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/trim-right.ply",
+        "sha256": "6001616d380e9305f35e0c4900407d437b68db187b81f7a5a7f0b385e4037464",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/source/trim-top.ply",
+        "sha256": "23b69f81d7cbef6229561922c147a33b5dcf8b3521324210ebbd89557e457a36",
+        "bytes": 1224
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/surface_domains/domain-4793491832e59c1cf5380a4d7a328dad2c77ba1359d799f5dc888b6451554a8a.json",
+        "sha256": "4793491832e59c1cf5380a4d7a328dad2c77ba1359d799f5dc888b6451554a8a",
+        "bytes": 5476
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/surface_domains/domain-57baf5d053755da9a7eaf270ba97fd09d4004e3f1d5b491cad903845b633a21f.json",
+        "sha256": "57baf5d053755da9a7eaf270ba97fd09d4004e3f1d5b491cad903845b633a21f",
+        "bytes": 7162
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/geometry/surface_domains/domain-e989f69f4dfaef036e2aebc4058da22c8faf5d1dc3e149a848409f7ae28166ef.json",
+        "sha256": "e989f69f4dfaef036e2aebc4058da22c8faf5d1dc3e149a848409f7ae28166ef",
+        "bytes": 8446
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/textures/source/panel-albedo.png",
+        "sha256": "e0677079df4c8d63674e2fb4cbe07673db18a7812f510dd21f5053c3c95fcfcb",
+        "bytes": 831
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/textures/source/panel-normal.png",
+        "sha256": "2d4cf306b468e36a6888ba9f872f2d88d37c05ff9c63519464221b35b72ec614",
+        "bytes": 290
+      },
+      {
+        "path": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/textures/source/panel-roughness.png",
+        "sha256": "9451d029d81ac8ef3f9ecac655c6b586371332d554935d701666975da0125158",
+        "bytes": 133
+      }
+    ],
+    "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+    "content_fingerprint": "b92c1127c13a5fdf94bab659d88c489668ce7493702cbc6eff4388c9540d87f5",
+    "fingerprint": "95958b8e7e6024e8ac5673ec2fe2ee654b9dd366cfc82b1780adabc987933255"
+  },
+  "retained_source_manifest": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/input/closure.json",
+  "input_manifest": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/input/closure.json",
+  "detached": false,
+  "resource_lineage": {
+    "lineage_id": "73cd203a531a419d985e3121ed82e138",
+    "owner_scope": "native-job:/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project",
+    "work_id": "render_df7b0eb1e9f3",
+    "label": "render_df7b0eb1e9f3",
+    "parent_lineage": null,
+    "root_lineage": "73cd203a531a419d985e3121ed82e138",
+    "age_sequence": 10,
+    "ready_at": 1795506673.096236,
+    "created_at": 1795506673.0962362
+  },
+  "owner_pid": 6,
+  "owner_identity": "linux:6:1241222",
+  "resource_policy": "FIFO CPU/RAM/VRAM reservations shared by processes and projects; measured worker RSS bound; resident idle cache remains accounted and evictable",
+  "compile_content_hash": "b0352d608e73b5346ad53ac69f670cc118f125c86379df5e58ca03aed6f7feb5",
+  "camera_override": {
+    "position": [
+      0.68,
+      -1.05,
+      0.69
+    ],
+    "target": [
+      0,
+      0,
+      0.245
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 37
+  },
+  "released_idle_cache_before_compile": false,
+  "resource_admission": {
+    "owner_pid": 6,
+    "owner_identity": "linux:6:1241222",
+    "resources": {
+      "cpu": 2,
+      "ram_bytes": 2000000000,
+      "vram_bytes": 0
+    },
+    "label": "render:render_df7b0eb1e9f3",
+    "state": "active",
+    "admitted_at": 1795506673.3964772,
+    "wait_seconds": 0.00045605400009662844,
+    "sequence": 11,
+    "lineage_id": "73cd203a531a419d985e3121ed82e138",
+    "lineage_age_sequence": 10,
+    "lineage_root": "73cd203a531a419d985e3121ed82e138"
+  },
+  "compiled_manifest": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/closure.json",
+  "retained_compiled_manifest": "/workspace/scratch/e8855f2a97a5/imaginery-studio/evidence/cloth-surface-v051/ink-current/attempt_a/project/renders/render_df7b0eb1e9f3/compiled-input/closure.json",
+  "worker_pid": 167,
+  "worker_reused": false,
+  "peak_worker_rss_bytes": 393957376,
+  "output_artifacts": {
+    "frame.png": "914f7a6dcea99873c53b38519bdef4f62dba37945c40bc6cac69c3716b2f83cb",
+    "frame.json": "fb473aee734199b8669adc90f09c2d9e7b303145cf7a90b342495b3ea7ed1203",
+    "snapshot.json": "a12731196b2286d0af8967f5af903f2ae9dfbd54b3d7e0d21a7bbe82780d04e5"
+  },
+  "current_revision": 6,
+  "is_current": true,
+  "owner_alive": true
+}

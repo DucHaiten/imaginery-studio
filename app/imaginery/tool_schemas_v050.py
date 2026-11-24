@@ -89,6 +89,13 @@ def schemas():
             'max_surface_error_m':{'type':'number','minimum':0,
                 'description':'Maximum serialized geometric surface error in entity-local metres; instance scaling is not included in this bound.'}},
             'required':['entity_id','expected_mesh_sha256','face_indices','max_surface_error_m'],'additionalProperties':False}},
+        'cloth_refinements':{'type':'array','minItems':1,'maxItems':16,'items':{
+            'type':'object','properties':{'entity_id':text,'part_id':text,
+                'expected_mesh_sha256':{'type':'string','pattern':'^[0-9a-f]{64}$'},
+                'expected_domain_sha256':{'type':'string','pattern':'^[0-9a-f]{64}$'},
+                'to_grid':{'enum':[[192,64],[384,64]]}},
+            'required':['entity_id','expected_mesh_sha256','expected_domain_sha256','to_grid'],
+            'additionalProperties':False}},
         'surface_domains':{'type':'array','items':{'type':'object','properties':{
             'entity_id':text,'part_id':text,'expected_mesh_sha256':{'type':'string','pattern':'^[0-9a-f]{64}$'},
             'uv_units':{'enum':['metres','scaled']},
@@ -107,7 +114,7 @@ def schemas():
         'pick':boolean,'x':num,'y':num,'roi':{'type':'array','items':{'type':'integer'},'minItems':4,'maxItems':4}}
     add('authoring.observe',{**authoring_basis,**authoring_observation},authoring_required)
     add('authoring.step',{**authoring_basis,**{key:result['authoring.edit'][0][key] for key in
-        ('patches','geometry_edits','geometry_brushes','uv_edits','uv_atlas','topology_refinements','surface_domains','surface_strokes','material_coordinates')},'observation':{
+        ('patches','geometry_edits','geometry_brushes','uv_edits','uv_atlas','topology_refinements','surface_domains','surface_strokes','material_coordinates','cloth_refinements')},'observation':{
             'type':'object','properties':authoring_observation,'additionalProperties':False}},authoring_required)
     add('authoring.review',{**authoring_basis,'observation_ids':{'type':'array','items':text,'minItems':1},
         'decision':{'enum':['advance','revise']},'reviewer':text,'notes':text},
@@ -292,6 +299,17 @@ def schemas():
         'roughness':{'type':'number','minimum':0,'maximum':1},'exclude_joint_ids':strings,
         'anchor_vertex_indices':{'type':'array','items':integer,'minItems':1},
         'replace_identity':text,'expected_revision':integer},['actor_id','parent_part_id','entity_id'])
+    add('actor.extend_region',{'actor_id':text,'source_part_id':text,'part_id':text,'material_id':text,
+        'profile':{'enum':['explicit','makehuman_hm08']},
+        'definition':{'type':'object','properties':{'source':{'type':'object',
+            'properties':{'path':text,'sha256':{'type':'string','pattern':'^[0-9a-f]{64}$'}},
+            'required':['path','sha256'],'additionalProperties':True}},'required':['source'],
+            'description':'Explicit full-source NPZ: vertices, faces, uv_corners, original_triangle_indices and part_vertex_indices in actor rest coordinates.'},
+        'bottom_z_m':num,
+        'base_joint_id':text,'expected_rest_mesh_identity':text,'rebind_existing_performance':boolean,
+        'normal_correction_max_samples':{'type':'integer','minimum':2,'maximum':512},
+        'max_angle_error_degrees':{'type':'number','exclusiveMinimum':0,'maximum':15},
+        'expected_revision':integer},['actor_id','bottom_z_m','base_joint_id','rebind_existing_performance'])
     add('actor.rig',{'entity_id':text,'actor_id':text,'body_plan':text,'joint_count':integer,'height_m':positive,'radius_m':positive,'proportions':obj,'limits':obj,'skin_method':text})
     add('actor.skin',{'actor_id':text,'influences':integer,'method':text,'smoothing':num,'rebind_current':boolean},['actor_id'])
     add('actor.pose',{'actor_id':text,'pose':obj,'root_translation':vec,'motion_id':text,'time':num,'loop':boolean},['actor_id'])

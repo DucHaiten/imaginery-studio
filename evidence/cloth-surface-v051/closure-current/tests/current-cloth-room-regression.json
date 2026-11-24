@@ -1,0 +1,42 @@
+{
+  "schema": "imaginery.current-cloth-room-regression.v1",
+  "implementation_hash": "e502311fa9d81f98ed3a0068b83e620ea0337852cd39269575e9da056f2cff55",
+  "command": [
+    "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_cloth_surface_v051.py",
+    "tests/test_room_authoring_v051.py",
+    "--junitxml=/workspace/scratch/e8855f2a97a5/cloth-review-tests.xml"
+  ],
+  "working_directory": "/workspace/scratch/e8855f2a97a5/imaginery-studio",
+  "pythonpath": "app:tools",
+  "test_files": [
+    {
+      "path": "tests/test_cloth_surface_v051.py",
+      "sha256": "c247070e57e065eceddc125d3e8181b4b76a1abfe15eac0bd75a3df4977b9c73"
+    },
+    {
+      "path": "tests/test_room_authoring_v051.py",
+      "sha256": "1bfca1209c2069b9f0d7eba4f61d10c5999b4196342bcaf03e4dfc6183a2807e"
+    }
+  ],
+  "imported_helper_inputs": [],
+  "helper_closure_method": "Explicit import scan of both executed test modules; neither imports another test or tools helper. Application modules are bound by the complete implementation hash.",
+  "input_hash_timing": "Recorded after completion; application and the two test files remained frozen throughout this run.",
+  "application_basis_unchanged": true,
+  "counts": {
+    "tests": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "elapsed_seconds": 163.826,
+  "exit_code": 0,
+  "passed": true,
+  "log_capture": "Final native command output after incremental progress polling; initial progress dots are omitted. Full test identities and timing are retained in JUnit XML.",
+  "log_sha256": "63620ec276181dc3977c097adacad90a506497d8bd17f0f9afa11170af139467",
+  "xml_sha256": "fc386ad051ef2b78fbfd52e585fa104e5ebb5ccb6a6432da0155fbcdcd50e089",
+  "scope": "Six-chart cloth, retained geometry/material correspondence, rejection and recovery under changed helper bodies, existing room geometry/support/relations. No product visual acceptance."
+}

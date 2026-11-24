@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONVERSION = np.array([[1., 0., 0., 0.], [0., 0., 1., 0.],
                        [0., -1., 0., 0.], [0., 0., 0., 1.]])
 DEFAULT_TOLERANCES = {'world_position_m': .000002, 'uv_unitless': .0000001,
-                      'transform_abs': .000000001}
+                      'transform_abs': .000000001, 'normal_component': .000001}
 DEFAULT_SETTINGS = {'width': 384, 'height': 384, 'spp': 64,
                     'batch_spp': 16, 'denoise': True}
 
@@ -185,6 +185,7 @@ def source_geometry(source, root, *, retain=None, resolve_domains=True):
                 retained_path.write_bytes(payload)
             rows[binding] = {'entity_id': identity, 'part_id': part.get('id'), 'parent_id': entity.get('parent'),
                              'name': entity.get('name'), 'local': local, 'world': world,
+                             'face_normals': bool(part.get('face_normals', False)),
                              'material_id': (part.get('material') if uses_parts else None) or entity.get('material'),
                              'vertices': vertices, 'faces': faces, 'normals': normals,
                              'uv': uv, 'presentation_uv': presentation_uv, 'surface_domain': domain,
@@ -200,6 +201,7 @@ def source_record(row):
         'local_transform': row['local'].tolist(), 'world_transform': row['world'].tolist(),
         'vertices': array_record(row['vertices'], '<f4'), 'faces': array_record(row['faces'], '<u4'),
         'normals': array_record(row['normals'], '<f4'),
+        'normal_policy': 'geometric_face_corners' if row['face_normals'] else 'stored_vertex_normals',
         'uv': array_record(row['uv'], '<f4'),
         'presentation_uv': array_record(row['presentation_uv'], '<f4'),
         'surface_domain': row['surface_domain']}
@@ -290,7 +292,7 @@ def trimesh_instances(path):
             uv[:, 1] = 1 - uv[:, 1]
         result.append({'node_name': node, 'geometry_name': geometry_name, 'entity_id': identity,
                        'world': matrix, 'vertices': np.asarray(mesh.vertices),
-                       'faces': np.asarray(mesh.faces), 'uv': uv})
+                       'faces': np.asarray(mesh.faces), 'normals': np.asarray(mesh.vertex_normals), 'uv': uv})
     return scene, result
 
 
@@ -351,10 +353,25 @@ def compare_glb(source, root, path, tolerances=None, *, retain=None):
                         raise ValueError('GLB triangle indices must be unsigned complete triples')
                     faces = raw_faces.reshape(-1, 3)
                     uv = accessor(gltf, primitive.attributes.TEXCOORD_0) if primitive.attributes.TEXCOORD_0 is not None else None
-                    expected_world = row['vertices'] @ (CONVERSION @ row['world'])[:3, :3].T + (CONVERSION @ row['world'])[:3, 3]
+                    normals = accessor(gltf, primitive.attributes.NORMAL)
+                    expected_vertices, expected_faces = row['vertices'], row['faces']
+                    expected_uv, expected_normals = row['uv'], row['normals']
+                    if row['face_normals']:
+                        # Independently reconstruct the renderer's source flag.
+                        # The exporter is not used to derive expected arrays.
+                        triangles = expected_vertices[expected_faces].astype(np.float64)
+                        cross = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+                        lengths = np.linalg.norm(cross, axis=1)
+                        if np.any(lengths == 0):
+                            raise ValueError('A geometric face normal is undefined on a zero-area source triangle')
+                        corners = expected_faces.ravel()
+                        expected_vertices = expected_vertices[corners]
+                        expected_uv = None if expected_uv is None else expected_uv[corners]
+                        expected_normals = np.repeat(cross / lengths[:, None], 3, axis=0)
+                        expected_faces = np.arange(len(corners)).reshape(-1, 3)
+                    expected_world = expected_vertices @ (CONVERSION @ row['world'])[:3, :3].T + (CONVERSION @ row['world'])[:3, 3]
                     actual_world = positions @ node_row['world'][:3, :3].T + node_row['world'][:3, 3]
-                    expected_local = (row['vertices'] @ CONVERSION[:3, :3].T) if preserve else expected_world
-                    expected_faces = row['faces']
+                    expected_local = (expected_vertices @ CONVERSION[:3, :3].T) if preserve else expected_world
                     if not preserve and np.linalg.det(row['world'][:3, :3]) < 0:
                         expected_faces = expected_faces[:, [0, 2, 1]]
                     expected_node_local = CONVERSION @ row['local'] @ CONVERSION.T if preserve else np.eye(4)
@@ -370,17 +387,30 @@ def compare_glb(source, root, path, tolerances=None, *, retain=None):
                     checks.update({name: value['passed'] for name, value in measurements.items()})
                     checks['faces_exact'] = bool(np.array_equal(faces, expected_faces))
                     checks['indices_in_range'] = bool(faces.size and faces.max() < len(positions))
-                    checks['uv_presence'] = (uv is None) == (row['uv'] is None)
-                    if uv is not None and row['uv'] is not None:
-                        measurements['raw_uv'] = compare_values(uv, row['uv'], tolerances['uv_unitless'])
+                    checks['normal_values_valid'] = bool(normals.shape == positions.shape and np.isfinite(normals).all()
+                        and np.all(abs(np.linalg.norm(normals, axis=1) - 1) <= .00001))
+                    expected_world_normals = None
+                    if expected_normals is not None:
+                        expected_world_normals = expected_normals @ np.linalg.inv((CONVERSION @ row['world'])[:3, :3])
+                        expected_world_normals /= np.linalg.norm(expected_world_normals, axis=1)[:, None]
+                        actual_world_normals = normals @ np.linalg.inv(node_row['world'][:3, :3])
+                        actual_world_normals /= np.linalg.norm(actual_world_normals, axis=1)[:, None]
+                        measurements['raw_world_normals'] = compare_values(actual_world_normals, expected_world_normals,
+                            tolerances['normal_component'])
+                        checks['raw_world_normals'] = measurements['raw_world_normals']['passed']
+                    checks['uv_presence'] = (uv is None) == (expected_uv is None)
+                    if uv is not None and expected_uv is not None:
+                        measurements['raw_uv'] = compare_values(uv, expected_uv, tolerances['uv_unitless'])
                         checks['raw_uv'] = measurements['raw_uv']['passed']
                     material_id = None if primitive.material is None else (gltf.materials[primitive.material].extras or {}).get('imaginery_material_id')
                     checks['material_assignment'] = material_id == row['material_id']
                     row_report.update(measurements=measurements, exported_parent_id=parent_id,
                         exported_local_transform=node_row['local'].tolist(), exported_world_transform=node_row['world'].tolist(),
-                        decoded={'vertices': array_record(positions), 'faces': array_record(faces, '<u4'), 'uv': array_record(uv)})
+                        decoded={'vertices': array_record(positions), 'faces': array_record(faces, '<u4'),
+                                 'normals': array_record(normals), 'uv': array_record(uv)})
                     primitive_rows.append({'report': row_report, 'source': row, 'expected_world': expected_world,
-                                           'expected_faces': expected_faces, 'node_world': node_row['world']})
+                                           'expected_faces': expected_faces, 'expected_uv': expected_uv,
+                                           'expected_world_normals': expected_world_normals, 'node_world': node_row['world']})
                 except Exception as exc:
                     row_report['error'] = type(exc).__name__ + ': ' + str(exc)
                     row_report['checks']['decoded_without_error'] = False
@@ -401,9 +431,14 @@ def compare_glb(source, root, path, tolerances=None, *, retain=None):
                     'world_positions': compare_values(positions, primitive['expected_world'], tolerances['world_position_m'], vectors=True),
                     'world_transform': compare_values(consumer['world'], primitive['node_world'], tolerances['transform_abs']),
                     'faces_exact': bool(np.array_equal(consumer['faces'], primitive['expected_faces'])),
-                    'uv_presence': (consumer['uv'] is None) == (source_row['uv'] is None)}
-                if consumer['uv'] is not None and source_row['uv'] is not None:
-                    measurement['uv'] = compare_values(consumer['uv'], source_row['uv'], tolerances['uv_unitless'])
+                    'uv_presence': (consumer['uv'] is None) == (primitive['expected_uv'] is None)}
+                if consumer['uv'] is not None and primitive['expected_uv'] is not None:
+                    measurement['uv'] = compare_values(consumer['uv'], primitive['expected_uv'], tolerances['uv_unitless'])
+                if primitive['expected_world_normals'] is not None:
+                    actual_normals = consumer['normals'] @ np.linalg.inv(consumer['world'][:3, :3])
+                    actual_normals /= np.linalg.norm(actual_normals, axis=1)[:, None]
+                    measurement['world_normals'] = compare_values(actual_normals, primitive['expected_world_normals'],
+                                                                  tolerances['normal_component'])
                 comparisons[index, candidate] = measurement
                 if all(value['passed'] if isinstance(value, dict) else value for value in measurement.values()):
                     adjacency[index].append(candidate)
@@ -429,6 +464,7 @@ def compare_glb(source, root, path, tolerances=None, *, retain=None):
                 row_report['trimesh'] = {key: consumer[key] for key in ('node_name', 'geometry_name', 'entity_id')} | {
                     'measurements': comparisons[index, candidate], 'world_transform': consumer['world'].tolist(),
                     'vertices': array_record(consumer['vertices'], '<f4'), 'faces': array_record(consumer['faces'], '<u4'),
+                    'normals': array_record(consumer['normals'], '<f4'),
                     'uv_after_inverse_v_conversion': array_record(consumer['uv'], '<f4')}
             else:
                 row_report['trimesh_candidate_failures'] = [
@@ -535,6 +571,7 @@ def compare_relocated_source(original, original_root, relocated, relocated_root,
                 checks[key + '_exact'] = ((actual[key] is None and expected[key] is None) or
                                         actual[key] is not None and expected[key] is not None and bool(np.array_equal(actual[key], expected[key])))
             checks.update(surface_domain_exact=actual['surface_domain'] == expected['surface_domain'],
+                          normal_policy_exact=actual['face_normals'] == expected['face_normals'],
                           parent_id=actual['parent_id'] == expected['parent_id'],
                           material_id=actual['material_id'] == expected['material_id'],
                           local_transform_exact=bool(np.array_equal(actual['local'], expected['local'])),

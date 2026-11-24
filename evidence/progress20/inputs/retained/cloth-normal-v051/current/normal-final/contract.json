@@ -1,0 +1,184 @@
+{
+  "schema": "imaginery.cloth-normal-qualification.v1",
+  "task_id": "P2-CLOTH-NORMAL-01",
+  "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "harness": {
+    "path": "/workspace/library-files/imaginery-task-565b/repo/tools/qualify_cloth_normals_v051.py",
+    "sha256": "d31fe3768b4251a10d2328fb2d1bab1175969cb058f66a5ae34fd26d22ea2381",
+    "bytes": 24357
+  },
+  "helper_files": [
+    {
+      "path": "/workspace/library-files/imaginery-task-565b/repo/tools/qualify_cloth_surface_v051.py",
+      "sha256": "a876e85c6267f268c971b020ab55a3a41c0a8e2a87ba6fd67961f36a610c936b",
+      "bytes": 50781
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-565b/repo/tools/consume_asset_exports_v051.py",
+      "sha256": "092e9f34893b3ee9a6dd68bccacf86a5deb618f651389b1cb7707d22a9b068f9",
+      "bytes": 50253
+    }
+  ],
+  "input_bundle": {
+    "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/input.imaginery.zip",
+    "sha256": "23913e2324d5471d1534a4ab878bab999f16dcfcbf1bfb1d93d3b78e55497f32",
+    "bytes": 826936
+  },
+  "diagnosis": {
+    "path": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/inherited-diagnosis.json",
+    "sha256": "97d2c5545ae8fa58ef5e389c18bd8731369f4a4151514622b0d9025e5737c2ef",
+    "bytes": 63552
+  },
+  "process_instance": "7b0ec6e10fa0427fb5f4ef6817b9b6a9",
+  "settings": {
+    "width": 640,
+    "height": 800,
+    "spp": 48,
+    "batch_spp": 16,
+    "seed": 173,
+    "backend": "mitsuba",
+    "device": "cpu",
+    "integrator": "path",
+    "max_depth": 5,
+    "denoise": true,
+    "aov": false,
+    "threads": 2,
+    "memory_budget_bytes": 2000000000
+  },
+  "cameras": {
+    "front": {
+      "position": [
+        0.55,
+        5.8,
+        1.57
+      ],
+      "target": [
+        0.55,
+        1.99,
+        1.57
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 39
+    },
+    "back": {
+      "position": [
+        0.55,
+        -1.8,
+        1.57
+      ],
+      "target": [
+        0.55,
+        1.99,
+        1.57
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 39
+    },
+    "grazing": {
+      "position": [
+        2.7,
+        3.7,
+        1.55
+      ],
+      "target": [
+        0.55,
+        1.99,
+        1.55
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 42
+    },
+    "edge": {
+      "position": [
+        1.64,
+        2.042,
+        1.4
+      ],
+      "target": [
+        1.3868,
+        2.0325,
+        1.4
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 12,
+      "near_clip": 0.001
+    },
+    "room": {
+      "position": [
+        1.68,
+        -1.472,
+        1.65
+      ],
+      "target": [
+        0,
+        0.55,
+        1.1
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "fov": 66
+    }
+  },
+  "lights": {
+    "A": {
+      "position": [
+        -1.8,
+        4.6,
+        3.4
+      ],
+      "color": [
+        1.0,
+        0.95,
+        0.86
+      ],
+      "intensity": 95.0
+    },
+    "B": {
+      "position": [
+        2.5,
+        -0.3,
+        3.1
+      ],
+      "color": [
+        0.88,
+        0.95,
+        1.0
+      ],
+      "intensity": 95.0
+    }
+  },
+  "candidate": {
+    "grid": [
+      384,
+      64
+    ],
+    "policy": "angle_weighted_actual_mesh_v1"
+  },
+  "exit_checks": [
+    "cloth_grazing_failure_causally_repaired",
+    "cloth_smooth_normal_policy_retained",
+    "cloth_native_glb_normal_fidelity",
+    "cloth_domain_paint_geometry_preserved",
+    "cloth_normal_portable_replay_verified"
+  ],
+  "visual_review_automatically_generated": false
+}
