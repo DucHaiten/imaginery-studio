@@ -140,37 +140,42 @@
     "Original P1 room contract reexecuted on the new application with nine named checks, two actual seven-view host reviews and independent exported consumers."
   ],
   "verification": {
-    "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+    "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
     "proofs": {
       "P1-QUALIFY-01": {
-        "path": "evidence/progress20/proofs/p1-qualification.json",
-        "sha256": "b97afd825b79cdf334f2e287f37f330cec5878fcdd32fcb3119eb626ffe8a8d9",
-        "bytes": 209900
+        "path": "evidence/actor-region-mutation-v051/proofs/p1-qualification.json",
+        "sha256": "f4daa3b8bc858300fa080a116d7b019fcc8809e3d6c9273a3f1c06310a64274b",
+        "bytes": 334478
       },
       "INK-SOURCE-01": {
-        "path": "evidence/progress20/proofs/ink-qualification.json",
-        "sha256": "0c932a3edc06da6f2defdd200186eb2e81b073128258d02305113ab44cb70cde",
-        "bytes": 209030
+        "path": "evidence/actor-region-mutation-v051/proofs/ink-qualification.json",
+        "sha256": "992af3f7c5109cca1a957ae93f924461d1659b3849b3a38488c70f0b22c29b01",
+        "bytes": 328728
       },
       "P2-CLOTH-SURFACE-01": {
-        "path": "evidence/progress20/proofs/cloth-surface-qualification.json",
-        "sha256": "7a9303afab006f541283f0d78166b08e42664bb0ef8d257c10aadc3820f35712",
-        "bytes": 209207
+        "path": "evidence/actor-region-mutation-v051/proofs/cloth-surface-qualification.json",
+        "sha256": "69e987acbbae724143acea5a1aa30156b2af5ccce6dd1136aded1c34c8cdf133",
+        "bytes": 330230
       },
       "P2-CLOTH-NORMAL-01": {
-        "path": "evidence/progress20/proofs/cloth-normal-qualification.json",
-        "sha256": "b6e2d56f8337275a91e9e5be7d31bc93c60c3d583df1743f3f7ad57b4956805f",
-        "bytes": 209194
+        "path": "evidence/actor-region-mutation-v051/proofs/cloth-normal-qualification.json",
+        "sha256": "4ad9a5a3871d9451ae880dbbcf312bdcab9339e1cd15d4e28f2d21917bfa965d",
+        "bytes": 330862
       },
       "RENDER-CPU-REPLAY-01": {
-        "path": "evidence/progress20/proofs/cpu-replay-qualification.json",
-        "sha256": "b139bc74c7f13c569ca034dd633f0e7610933e525c0062d5e64be5040303f413",
-        "bytes": 209085
+        "path": "evidence/actor-region-mutation-v051/proofs/cpu-replay-qualification.json",
+        "sha256": "560445e060d91c13fe8d14e6bd2b08755b4815f99d6a0d03ed7b0a67597323d1",
+        "bytes": 333976
       },
       "P2-PORTRAIT-SURFACE-01": {
-        "path": "evidence/progress20/proofs/portrait-surface-qualification.json",
-        "sha256": "a2dd0b0a821fa33b6df2a6ba5aa48111e4486016871934a3a55d445fab33f073",
-        "bytes": 209364
+        "path": "evidence/actor-region-mutation-v051/proofs/portrait-surface-qualification.json",
+        "sha256": "f22dce645470610b0e1afc8f160e624ecf22d92b2dab39b0a5c2910d4a433d2b",
+        "bytes": 334031
+      },
+      "P2-ACTOR-REGION-MUTATION-01": {
+        "path": "evidence/actor-region-mutation-v051/proofs/actor-region-mutation-qualification.json",
+        "sha256": "be5c4e4377af71673005113d32ba2d6c86dca4f516e7a9bf6ed3f147c1d07b4f",
+        "bytes": 154892
       }
     },
     "task_results": {
@@ -215,24 +220,50 @@
         "one_owned_correction_preserves_manual_paint_and_unrelated_source": true,
         "portrait_native_glb_portable_surface_agreement": true,
         "same_sealed_observations_remeasured_after_causal_repair": true
+      },
+      "P2-ACTOR-REGION-MUTATION-01": {
+        "unsupported_actor_mutations_reject_before_source_commit": true,
+        "asset_producing_region_changes_reject_before_file_write": true,
+        "unchanged_operations_and_normal_rebakes_remain_valid": true,
+        "rejected_operations_preserve_project_revision_timeline_and_assets": true,
+        "original_extension_still_prepares_and_exports_after_rejections": true
       }
     },
-    "archive": {
-      "index": {
-        "path": "evidence/progress20/archive/index.json",
-        "sha256": "78e2defdd0555dec308af70b9baaa0895964485302ab2c84f8502d3803f6b4cf",
-        "bytes": 102624
-      },
-      "verification": {
-        "path": "evidence/progress20/archive-verification.json",
-        "sha256": "2ada776aa253913ce812cf58bd0bc1772e08849bd65e16fb4d35b5588156020e",
-        "bytes": 1940
-      },
-      "manifest_sha256": "b5c9cdbeeb8130b092ebe83b1cee8f9872c5a0ba5886fe670c2d8327d134e299",
-      "part_count": 585,
-      "bytes": 2450436917
+    "qualification_mode": "113 current actor/regression cases including 35 admission cases, 46 renderer cases, exact finite input preservation, actual retained transactions and sequential small extended-fixture before/reject/after export",
+    "current_sequential_mechanism": {
+      "path": "evidence/actor-region-mutation-v051/mechanism/atomic-source-export-result.json",
+      "sha256": "ba7b80eab1e6e3ab95a3d51b6cfe0c7125317a2b17d3325a2f04c3d144cd5a66",
+      "bytes": 100007
     },
-    "actual_reviews": {
+    "current_full_portrait_delivery": {
+      "scope": "New full retained portrait delivery on the current application in this environment",
+      "status": "blocked",
+      "passed": false,
+      "failure_count": 4,
+      "evidence": {
+        "path": "evidence/actor-region-mutation-v051/delivery/portrait/blocked-delivery-result.json",
+        "sha256": "cae53703af5523ed5fe8a6fd2b0c1ad8f5145036ce0bff012798e83b1fdcb844",
+        "bytes": 32708
+      },
+      "studio_service_export_succeeded": false,
+      "direct_production_export_succeeded": false,
+      "current_full_portrait_glb_qualified": false,
+      "current_full_portrait_portable_reopen_qualified": false,
+      "current_full_portrait_native_png_exr_pair_qualified": false,
+      "missing_qualification": [
+        "Current animated GLB artifact",
+        "Six-clock independent GLB parent/attachment corners, materials and support",
+        "Fresh portable bundle/reopen and six-clock comparison",
+        "Current original/portable native PNG+EXR pair"
+      ],
+      "historical_deliveries_remain_at_their_original_bases": true
+    },
+    "validation_scope_decision": {
+      "path": "evidence/actor-region-mutation-v051/validation-scope-decision.json",
+      "sha256": "3b37257fe0ca791e7d9817d2fa6590b59c98abdb6439687e61c5f65ebbc1a260",
+      "bytes": 6763
+    },
+    "historical_actual_reviews": {
       "P1-QUALIFY-01": [
         {
           "path": "evidence/progress20/inputs/p1/reviews/final-primary-actual.json",
@@ -280,14 +311,8 @@
         }
       ]
     },
-    "regression_records": [
-      {
-        "path": "evidence/progress20/inputs/regression-current.json",
-        "sha256": "21d13a3cf5b3f1ad7da47fd6dc942a30edbc6c1c12e1c01f06ee9ce72b405a68",
-        "bytes": 173103
-      }
-    ],
-    "continuation_guard": "Final exact-base guard and hosted CI are separate publication steps; this generator does not claim their execution."
+    "current_actual_image_review_performed": false,
+    "new_appearance_claim": false
   },
   "preserve": [
     "Historical portrait quality remains unaccepted",
@@ -301,7 +326,8 @@
     "Source carrier migration preserves old body key times, original pose entries, root motion, retained oral coefficients, source skin outside eye ownership and original material records."
   ],
   "open_obligations": [
-    "Original P1 is qualified on the final application. All six publication task scopes are complete; full P2 and final character, game and film acceptance remain open.",
+    "The bounded actor-region source-admission mechanism is qualified under its original five exits. The actual large retained-portrait export remains blocked in this environment after four host-killed attempts; fresh full-portrait GLB, portable reopen and native PNG/EXR comparison remain unqualified.",
+    "The retained hair task remains selected, and the original P2, P3, P6 and product exits stay open. Historical qualified deliveries and reviews retain their original implementation identities.",
     "Native CPU skin-normal actors now retain metric surface and paint through bounded animated export, including the explicit target_linear facial policy. Detailed character anatomy and articulation, imported deformation ownership, arbitrary topology migration and target GPU execution continue under the master goal.",
     "Bounded shared rigid-source Ink observation is integrated. Continuous splat surface coverage, broader editable-source categories and final material quality remain separately scoped.",
     "Active authoring-session relocation or recipe-code migration remains separate from the qualified portable scene.",
@@ -316,96 +342,147 @@
   ],
   "continuation_rule": "Run python tools/development_guard.py next; read its requirements, source contracts and retained evidence. Admit the selected task before changes, preserve dependencies and manual source, validate the actual publication diff and choose subsequent work by observed output. Independent-ready work remains allowed with recorded reason.",
   "findings_in_current_attempt": [
-    "The original P1 room, shared-source Ink and cloth surface qualifications pass on the same frozen final application, with actual image reviews retained separately.",
-    "The retained cloth normal repair passes its five original source, visual, native/GLB and portable checks.",
-    "The retained portrait surface repair passes its five original source, dedicated-view, owned-repair and consumer checks.",
-    "The bounded CPU packet scheduling and replay task passes its original five checks, including current original/portable equality.",
-    "Complete raw records, failed attempts, source bases and inherited unpublished metadata remain retained with authenticated archive and direct proof bindings.",
-    "The actual final portrait review selects the pending central forehead fringe repair. Full P2 and product acceptance remain open."
+    "A retained region extension could accept a changed actor control and leave a source rejected by its own consumer; shared commit admission now rejects that transaction.",
+    "Unsupported actor and facial asset producers are rejected before file creation; unchanged controls, scene edits, normal rebakes and extension undo/redo remain supported.",
+    "The exact 170-file application passes 113 scoped tests and 46 renderer regressions.",
+    "Five retained sources and ten clock samples preserve complete measured consumer inputs. Original reviews keep their original implementation identities.",
+    "An actual small extended fixture is exported through StudioService before and after public unsupported mutations are rejected; independent decoded consumers compare its unchanged animated geometry and materials.",
+    "The real retained portrait rejection and all six preparations pass. Four full-portrait GLB attempts were host-killed; no current full-portrait GLB, fresh portable reopen or native PNG/EXR pair is qualified.",
+    "The original central forehead fringe finding continues to select P2-PORTRAIT-HAIR-01. Full P2 and product acceptance remain open."
   ],
   "native_checkpoint": {
-    "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
-    "proofs": {
-      "P1-QUALIFY-01": {
-        "path": "evidence/progress20/proofs/p1-qualification.json",
-        "sha256": "b97afd825b79cdf334f2e287f37f330cec5878fcdd32fcb3119eb626ffe8a8d9",
-        "bytes": 209900
-      },
-      "INK-SOURCE-01": {
-        "path": "evidence/progress20/proofs/ink-qualification.json",
-        "sha256": "0c932a3edc06da6f2defdd200186eb2e81b073128258d02305113ab44cb70cde",
-        "bytes": 209030
-      },
-      "P2-CLOTH-SURFACE-01": {
-        "path": "evidence/progress20/proofs/cloth-surface-qualification.json",
-        "sha256": "7a9303afab006f541283f0d78166b08e42664bb0ef8d257c10aadc3820f35712",
-        "bytes": 209207
-      },
-      "P2-CLOTH-NORMAL-01": {
-        "path": "evidence/progress20/proofs/cloth-normal-qualification.json",
-        "sha256": "b6e2d56f8337275a91e9e5be7d31bc93c60c3d583df1743f3f7ad57b4956805f",
-        "bytes": 209194
-      },
-      "RENDER-CPU-REPLAY-01": {
-        "path": "evidence/progress20/proofs/cpu-replay-qualification.json",
-        "sha256": "b139bc74c7f13c569ca034dd633f0e7610933e525c0062d5e64be5040303f413",
-        "bytes": 209085
-      },
-      "P2-PORTRAIT-SURFACE-01": {
-        "path": "evidence/progress20/proofs/portrait-surface-qualification.json",
-        "sha256": "a2dd0b0a821fa33b6df2a6ba5aa48111e4486016871934a3a55d445fab33f073",
-        "bytes": 209364
-      }
+    "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+    "current_retained_rejection_and_six_preparations": {
+      "path": "evidence/actor-region-mutation-v051/delivery/portrait/blocked-delivery-result.json",
+      "sha256": "cae53703af5523ed5fe8a6fd2b0c1ad8f5145036ce0bff012798e83b1fdcb844",
+      "bytes": 32708
     },
-    "actual_portrait_review": {
-      "path": "evidence/progress20/inputs/portrait/host-final-review.json",
-      "sha256": "003222a837612b14b6d786fdcbe71b22b39c909e0abf118f69fd40220342d7b0",
-      "bytes": 52775
+    "current_sequential_mechanism_export": {
+      "path": "evidence/actor-region-mutation-v051/mechanism/atomic-source-export-result.json",
+      "sha256": "ba7b80eab1e6e3ab95a3d51b6cfe0c7125317a2b17d3325a2f04c3d144cd5a66",
+      "bytes": 100007
+    },
+    "current_full_portrait_delivery": {
+      "scope": "New full retained portrait delivery on the current application in this environment",
+      "status": "blocked",
+      "passed": false,
+      "failure_count": 4,
+      "evidence": {
+        "path": "evidence/actor-region-mutation-v051/delivery/portrait/blocked-delivery-result.json",
+        "sha256": "cae53703af5523ed5fe8a6fd2b0c1ad8f5145036ce0bff012798e83b1fdcb844",
+        "bytes": 32708
+      },
+      "studio_service_export_succeeded": false,
+      "direct_production_export_succeeded": false,
+      "current_full_portrait_glb_qualified": false,
+      "current_full_portrait_portable_reopen_qualified": false,
+      "current_full_portrait_native_png_exr_pair_qualified": false,
+      "missing_qualification": [
+        "Current animated GLB artifact",
+        "Six-clock independent GLB parent/attachment corners, materials and support",
+        "Fresh portable bundle/reopen and six-clock comparison",
+        "Current original/portable native PNG+EXR pair"
+      ],
+      "historical_deliveries_remain_at_their_original_bases": true
+    },
+    "complete_input_preservation": {
+      "path": "evidence/actor-region-mutation-v051/preservation/comparison.json",
+      "sha256": "3ee2af6e2c89c7dc9e744f82aec5961737860d45cd6af663c428bf422413f985",
+      "bytes": 57222
+    },
+    "retained_original_reviews": {
+      "P1-QUALIFY-01": [
+        {
+          "path": "evidence/progress20/inputs/p1/reviews/final-primary-actual.json",
+          "sha256": "560d5c7969414f1f8186077c1a77165eb58acf64363f2a336a712a0322028e96",
+          "bytes": 11442
+        },
+        {
+          "path": "evidence/progress20/inputs/p1/reviews/final-independent-visual.json",
+          "sha256": "98609adae1d0d73fde0895bbf92f47426a45abc378f1cbb8fe97c6727bf0df24",
+          "bytes": 12568
+        },
+        {
+          "path": "evidence/progress20/inputs/p1/reviews/portable-actual.json",
+          "sha256": "3365595bddbf4a21fc5c626d61063ae4140d16a6c4dc72696871f8220085220c",
+          "bytes": 894
+        }
+      ],
+      "INK-SOURCE-01": [
+        {
+          "path": "evidence/progress20/inputs/ink/host-visual-review.json",
+          "sha256": "e00ac736652d1010f241464cfaad5744f68ccf9011fdf95fe56a37275b558aab",
+          "bytes": 5210
+        }
+      ],
+      "P2-CLOTH-SURFACE-01": [
+        {
+          "path": "evidence/progress20/inputs/cloth-surface/host-final-review.json",
+          "sha256": "cdd08d404bea3c0ba28e74a2b1163fad6a5c363a1de1a0f4e6e82ccfb025e191",
+          "bytes": 10025
+        }
+      ],
+      "P2-CLOTH-NORMAL-01": [
+        {
+          "path": "evidence/progress20/inputs/cloth-normal/host-visual-review.json",
+          "sha256": "9ece3ae8d11f6162873e56e8242c681ced47a21e4ed8b8ed3dbaf4aaaf1ad8e1",
+          "bytes": 21622
+        }
+      ],
+      "RENDER-CPU-REPLAY-01": [],
+      "P2-PORTRAIT-SURFACE-01": [
+        {
+          "path": "evidence/progress20/inputs/portrait/host-final-review.json",
+          "sha256": "003222a837612b14b6d786fdcbe71b22b39c909e0abf118f69fd40220342d7b0",
+          "bytes": 52775
+        }
+      ]
     },
     "product_accepted": false
   },
   "completed_in_slice": [
-    "The original P1 room, shared-source Ink and cloth surface qualifications pass on the same frozen final application, with actual image reviews retained separately.",
-    "The retained cloth normal repair passes its five original source, visual, native/GLB and portable checks.",
-    "The retained portrait surface repair passes its five original source, dedicated-view, owned-repair and consumer checks.",
-    "The bounded CPU packet scheduling and replay task passes its original five checks, including current original/portable equality.",
-    "Complete raw records, failed attempts, source bases and inherited unpublished metadata remain retained with authenticated archive and direct proof bindings.",
-    "The actual final portrait review selects the pending central forehead fringe repair. Full P2 and product acceptance remain open."
+    "Atomic admission of unsupported extended-actor mutations before source or producer file writes, with a sequential small-fixture export before and after public rejections.",
+    "Current finite input-and-code preservation inference for all six previous qualification scopes; fresh full-portrait delivery remains blocked."
   ],
   "next_dependency_ready_work": [
     "P2-PORTRAIT-HAIR-01: The final portrait review at evidence/progress20/inputs/portrait/host-final-review.json records: Small black gaps remain along the central forehead fringe in the front and elevated views. Diagnose and repair the visible central forehead fringe gaps on the retained source through the common observation, owned-edit, native, GLB and portable path. Preserve the face, paint, rig and other attachments."
   ],
   "current_diagnosis_checkpoint": {
-    "state": "six_original_task_scopes_qualified_pending_hair_diagnosis",
-    "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
-    "normal_repair_qualified": true,
-    "portrait_surface_repair_qualified": true,
+    "state": "actor_region_source_admission_complete_pending_retained_hair_diagnosis",
+    "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+    "fix_task": "P2-ACTOR-REGION-MUTATION-01",
+    "qualification": {
+      "path": "evidence/actor-region-mutation-v051/proofs/actor-region-mutation-qualification.json",
+      "sha256": "be5c4e4377af71673005113d32ba2d6c86dca4f516e7a9bf6ed3f147c1d07b4f",
+      "bytes": 154892
+    },
+    "next_selection": "P2-PORTRAIT-HAIR-01",
     "selection_evidence": {
       "path": "evidence/progress20/inputs/portrait/host-final-review.json",
       "sha256": "003222a837612b14b6d786fdcbe71b22b39c909e0abf118f69fd40220342d7b0",
       "bytes": 52775
     },
-    "next_selection": "P2-PORTRAIT-HAIR-01",
     "hair_implementation_started": false
   },
   "active_work_index": "docs/development/development_control.json",
   "full_P2_complete": false,
   "current_qualification_policy": "docs/development/qualification_policy_2026_11_23.md",
-  "repository_progress_version": "v0.5.1-progress.20",
+  "repository_progress_version": "v0.5.1-progress.21",
   "current_update": {
-    "version": "v0.5.1-progress.20",
+    "version": "v0.5.1-progress.21",
     "publication_state": "prepared_for_publication",
-    "previous_published_commit": "a3360a525353b00891a6d2c6f08073fb36c01880",
+    "previous_published_commit": "7cdbd7bff1fe488fa5dc2a4eadc608b6ea11c573",
     "application_changed": true,
     "application_version": "0.5.1",
-    "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
-    "scope": "retained_cloth_normals_portrait_surface_cpu_replay_and_current_prerequisites",
-    "decision": "evidence/progress20/qualification-decision.json",
-    "decision_sha256": "978f0c6164e4a046090b91a9ea95eb03177c7c1a7fa6108a34d30a3e68decd34",
+    "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+    "scope": "extended_actor_admission_mechanism_and_finite_retained_scope_preservation",
+    "decision": "evidence/actor-region-mutation-v051/qualification-decision.json",
+    "decision_sha256": "59f6e245f9bc09217bc2d1aa87ceace2875223323a8d514317c19a108dc83114",
     "historical_evidence_rewritten": false,
+    "new_appearance_claim": false,
     "product_accepted": false,
     "published_commit_sha": null,
-    "publication_record": "Exact upstream and overlay must be checked before the expected-SHA ref update; hosted CI is recorded after publication."
+    "publication_record": "Prepared local overlay. Exact parent, unchanged guard, target tree and hosted CI are checked separately at publication."
   },
   "bounded_qualification": {
     "character_outcomes": 6,
@@ -428,13 +505,13 @@
     "film_modes_accepted": false,
     "progress_publication": "Publish bounded, verified advances before final target quality; increment the repository version on every publication.",
     "scope_rule": "Do not add old benchmark populations, areas or matrices to this representative set. Apply the dated user policy when older qualification scope differs.",
-    "current_milestone_scope": "retained_cloth_normals_portrait_surface_cpu_replay_and_current_prerequisites",
-    "current_milestone_decision": "evidence/progress20/qualification-decision.json",
+    "current_milestone_scope": "extended_actor_admission_mechanism_and_finite_retained_scope_preservation",
+    "current_milestone_decision": "evidence/actor-region-mutation-v051/qualification-decision.json",
     "full_P1_complete": true,
     "full_P2_complete": false,
     "product_accepted": false
   },
-  "upstream_checked": "a3360a525353b00891a6d2c6f08073fb36c01880",
+  "upstream_checked": "7cdbd7bff1fe488fa5dc2a4eadc608b6ea11c573",
   "published_update_history": {
     "v0.5.1-progress.6": {
       "version": "v0.5.1-progress.6",
@@ -695,6 +772,21 @@
       "published_commit_sha": "a3360a525353b00891a6d2c6f08073fb36c01880",
       "publication_record": "The containing commit is the publication identity; exact tree preservation and hosted Actions are checked after publication.",
       "published_tree_sha": "de5665ebc16cbc42d8743e332090d5cff3b0536a"
+    },
+    "v0.5.1-progress.20": {
+      "version": "v0.5.1-progress.20",
+      "publication_state": "prepared_for_publication",
+      "previous_published_commit": "a3360a525353b00891a6d2c6f08073fb36c01880",
+      "application_changed": true,
+      "application_version": "0.5.1",
+      "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "scope": "retained_cloth_normals_portrait_surface_cpu_replay_and_current_prerequisites",
+      "decision": "evidence/progress20/qualification-decision.json",
+      "decision_sha256": "978f0c6164e4a046090b91a9ea95eb03177c7c1a7fa6108a34d30a3e68decd34",
+      "historical_evidence_rewritten": false,
+      "product_accepted": false,
+      "published_commit_sha": null,
+      "publication_record": "Exact upstream and overlay must be checked before the expected-SHA ref update; hosted CI is recorded after publication."
     }
   },
   "verification_history": [
@@ -1719,13 +1811,163 @@
         "sha256": "1f9c87231de9057d7d1026eaf307a5b63328c99966683aa8b44b967b53ebefc4",
         "bytes": 19103
       }
+    },
+    {
+      "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "proofs": {
+        "P1-QUALIFY-01": {
+          "path": "evidence/progress20/proofs/p1-qualification.json",
+          "sha256": "b97afd825b79cdf334f2e287f37f330cec5878fcdd32fcb3119eb626ffe8a8d9",
+          "bytes": 209900
+        },
+        "INK-SOURCE-01": {
+          "path": "evidence/progress20/proofs/ink-qualification.json",
+          "sha256": "0c932a3edc06da6f2defdd200186eb2e81b073128258d02305113ab44cb70cde",
+          "bytes": 209030
+        },
+        "P2-CLOTH-SURFACE-01": {
+          "path": "evidence/progress20/proofs/cloth-surface-qualification.json",
+          "sha256": "7a9303afab006f541283f0d78166b08e42664bb0ef8d257c10aadc3820f35712",
+          "bytes": 209207
+        },
+        "P2-CLOTH-NORMAL-01": {
+          "path": "evidence/progress20/proofs/cloth-normal-qualification.json",
+          "sha256": "b6e2d56f8337275a91e9e5be7d31bc93c60c3d583df1743f3f7ad57b4956805f",
+          "bytes": 209194
+        },
+        "RENDER-CPU-REPLAY-01": {
+          "path": "evidence/progress20/proofs/cpu-replay-qualification.json",
+          "sha256": "b139bc74c7f13c569ca034dd633f0e7610933e525c0062d5e64be5040303f413",
+          "bytes": 209085
+        },
+        "P2-PORTRAIT-SURFACE-01": {
+          "path": "evidence/progress20/proofs/portrait-surface-qualification.json",
+          "sha256": "a2dd0b0a821fa33b6df2a6ba5aa48111e4486016871934a3a55d445fab33f073",
+          "bytes": 209364
+        }
+      },
+      "task_results": {
+        "P1-QUALIFY-01": {
+          "source_recipe_part_camera_identity": true,
+          "blockout_checkpoint_local_edit": true,
+          "manual_edit_survives_detail": true,
+          "door_relation_collider_paths_two_views": true,
+          "material_light_invalidation_diagnosis": true,
+          "fresh_process_continue_independent_exports": true,
+          "same_source_continuation": true,
+          "ordinary_task_final_checks": true,
+          "two_actual_host_reviews": true
+        },
+        "INK-SOURCE-01": {
+          "editable_source_splat_mesh_join": true,
+          "surface_edit_retention": true
+        },
+        "P2-CLOTH-SURFACE-01": {
+          "closed_cloth_metric_charts": true,
+          "cloth_paint_and_geometry_refinement_retention": true,
+          "cloth_native_glb_portable_agreement": true,
+          "cloth_multiview_causal_repair": true
+        },
+        "P2-CLOTH-NORMAL-01": {
+          "cloth_grazing_failure_causally_repaired": true,
+          "cloth_smooth_normal_policy_retained": true,
+          "cloth_native_glb_normal_fidelity": true,
+          "cloth_domain_paint_geometry_preserved": true,
+          "cloth_normal_portable_replay_verified": true
+        },
+        "RENDER-CPU-REPLAY-01": {
+          "active_native_packet_width_measured": true,
+          "cpu_batches_keep_pixel_samples_within_native_task_spans": true,
+          "requested_total_samples_and_seed_schedule_reported": true,
+          "exact_current_original_portable_render_replay": true,
+          "existing_native_exr_and_renderer_regressions_pass": true
+        },
+        "P2-PORTRAIT-SURFACE-01": {
+          "retained_portrait_source_identity_and_dependencies_verified": true,
+          "current_portrait_front_profile_back_elevated_views_actually_reviewed": true,
+          "one_owned_correction_preserves_manual_paint_and_unrelated_source": true,
+          "portrait_native_glb_portable_surface_agreement": true,
+          "same_sealed_observations_remeasured_after_causal_repair": true
+        }
+      },
+      "archive": {
+        "index": {
+          "path": "evidence/progress20/archive/index.json",
+          "sha256": "78e2defdd0555dec308af70b9baaa0895964485302ab2c84f8502d3803f6b4cf",
+          "bytes": 102624
+        },
+        "verification": {
+          "path": "evidence/progress20/archive-verification.json",
+          "sha256": "2ada776aa253913ce812cf58bd0bc1772e08849bd65e16fb4d35b5588156020e",
+          "bytes": 1940
+        },
+        "manifest_sha256": "b5c9cdbeeb8130b092ebe83b1cee8f9872c5a0ba5886fe670c2d8327d134e299",
+        "part_count": 585,
+        "bytes": 2450436917
+      },
+      "actual_reviews": {
+        "P1-QUALIFY-01": [
+          {
+            "path": "evidence/progress20/inputs/p1/reviews/final-primary-actual.json",
+            "sha256": "560d5c7969414f1f8186077c1a77165eb58acf64363f2a336a712a0322028e96",
+            "bytes": 11442
+          },
+          {
+            "path": "evidence/progress20/inputs/p1/reviews/final-independent-visual.json",
+            "sha256": "98609adae1d0d73fde0895bbf92f47426a45abc378f1cbb8fe97c6727bf0df24",
+            "bytes": 12568
+          },
+          {
+            "path": "evidence/progress20/inputs/p1/reviews/portable-actual.json",
+            "sha256": "3365595bddbf4a21fc5c626d61063ae4140d16a6c4dc72696871f8220085220c",
+            "bytes": 894
+          }
+        ],
+        "INK-SOURCE-01": [
+          {
+            "path": "evidence/progress20/inputs/ink/host-visual-review.json",
+            "sha256": "e00ac736652d1010f241464cfaad5744f68ccf9011fdf95fe56a37275b558aab",
+            "bytes": 5210
+          }
+        ],
+        "P2-CLOTH-SURFACE-01": [
+          {
+            "path": "evidence/progress20/inputs/cloth-surface/host-final-review.json",
+            "sha256": "cdd08d404bea3c0ba28e74a2b1163fad6a5c363a1de1a0f4e6e82ccfb025e191",
+            "bytes": 10025
+          }
+        ],
+        "P2-CLOTH-NORMAL-01": [
+          {
+            "path": "evidence/progress20/inputs/cloth-normal/host-visual-review.json",
+            "sha256": "9ece3ae8d11f6162873e56e8242c681ced47a21e4ed8b8ed3dbaf4aaaf1ad8e1",
+            "bytes": 21622
+          }
+        ],
+        "RENDER-CPU-REPLAY-01": [],
+        "P2-PORTRAIT-SURFACE-01": [
+          {
+            "path": "evidence/progress20/inputs/portrait/host-final-review.json",
+            "sha256": "003222a837612b14b6d786fdcbe71b22b39c909e0abf118f69fd40220342d7b0",
+            "bytes": 52775
+          }
+        ]
+      },
+      "regression_records": [
+        {
+          "path": "evidence/progress20/inputs/regression-current.json",
+          "sha256": "21d13a3cf5b3f1ad7da47fd6dc942a30edbc6c1c12e1c01f06ee9ce72b405a68",
+          "bytes": 173103
+        }
+      ],
+      "continuation_guard": "Final exact-base guard and hosted CI are separate publication steps; this generator does not claim their execution."
     }
   ],
   "previous_published_update": {
-    "version": "v0.5.1-progress.19",
-    "commit": "a3360a525353b00891a6d2c6f08073fb36c01880",
-    "tree": "de5665ebc16cbc42d8743e332090d5cff3b0536a",
-    "application_implementation_hash": "e95f915898121ca13fb0592f0d64fe1de97f297a8e727c52365ae4eb29f437c5"
+    "version": "v0.5.1-progress.20",
+    "commit": "7cdbd7bff1fe488fa5dc2a4eadc608b6ea11c573",
+    "tree": "95d085172866228d054af144e16c01687d940933",
+    "application_implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c"
   },
   "native_checkpoint_history": [
     {
@@ -1782,6 +2024,47 @@
       "actual_cloth_review": "evidence/cloth-surface-v051/closure-current/attempt_d/host-final-review.json",
       "raw_evidence": "evidence/cloth-surface-v051/evidence-archive-manifest-closure.json",
       "product_accepted": false
+    },
+    {
+      "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "proofs": {
+        "P1-QUALIFY-01": {
+          "path": "evidence/progress20/proofs/p1-qualification.json",
+          "sha256": "b97afd825b79cdf334f2e287f37f330cec5878fcdd32fcb3119eb626ffe8a8d9",
+          "bytes": 209900
+        },
+        "INK-SOURCE-01": {
+          "path": "evidence/progress20/proofs/ink-qualification.json",
+          "sha256": "0c932a3edc06da6f2defdd200186eb2e81b073128258d02305113ab44cb70cde",
+          "bytes": 209030
+        },
+        "P2-CLOTH-SURFACE-01": {
+          "path": "evidence/progress20/proofs/cloth-surface-qualification.json",
+          "sha256": "7a9303afab006f541283f0d78166b08e42664bb0ef8d257c10aadc3820f35712",
+          "bytes": 209207
+        },
+        "P2-CLOTH-NORMAL-01": {
+          "path": "evidence/progress20/proofs/cloth-normal-qualification.json",
+          "sha256": "b6e2d56f8337275a91e9e5be7d31bc93c60c3d583df1743f3f7ad57b4956805f",
+          "bytes": 209194
+        },
+        "RENDER-CPU-REPLAY-01": {
+          "path": "evidence/progress20/proofs/cpu-replay-qualification.json",
+          "sha256": "b139bc74c7f13c569ca034dd633f0e7610933e525c0062d5e64be5040303f413",
+          "bytes": 209085
+        },
+        "P2-PORTRAIT-SURFACE-01": {
+          "path": "evidence/progress20/proofs/portrait-surface-qualification.json",
+          "sha256": "a2dd0b0a821fa33b6df2a6ba5aa48111e4486016871934a3a55d445fab33f073",
+          "bytes": 209364
+        }
+      },
+      "actual_portrait_review": {
+        "path": "evidence/progress20/inputs/portrait/host-final-review.json",
+        "sha256": "003222a837612b14b6d786fdcbe71b22b39c909e0abf118f69fd40220342d7b0",
+        "bytes": 52775
+      },
+      "product_accepted": false
     }
   ],
   "diagnosis_checkpoint_history": {
@@ -1817,13 +2100,16 @@
     }
   },
   "infrastructure_followup": {
-    "priority_from_user": "Repair failed hosted checks before continuing application development",
-    "failed_run": "https://github.com/DucHaiten/imaginery-studio/actions/runs/45332299165",
-    "failure_retained": "evidence/development-control-v051/hosted-progress16-failure.json",
-    "repair_reproduction": "evidence/development-control-v051/git-rule-reproduction-progress17.json",
-    "actual_actions_result": "Corrected commit checked after publication",
-    "next_application_task": "P2-PORTRAIT-SURFACE-01",
-    "status": "Prior hosted evidence retained; current publication hosted checks are pending the resulting commit."
+    "previous_published_commit": "7cdbd7bff1fe488fa5dc2a4eadc608b6ea11c573",
+    "previous_publication_receipt": {
+      "path": "evidence/actor-region-mutation-v051/publication-history/progress20-published.json",
+      "sha256": "03bcb7e9ab3e436a87cbfdb0b0be5a764f33134667628b23ed3b8b066ccb3a27",
+      "bytes": 816
+    },
+    "previous_hosted_workflow_count": 3,
+    "previous_hosted_workflows_all_succeeded": true,
+    "next_application_task": "P2-PORTRAIT-HAIR-01",
+    "status": "Progress20 hosted checks passed. Progress21 hosted checks await its resulting commit."
   },
   "continuation_history": [
     {
@@ -2078,12 +2364,13 @@
   ],
   "development_control": "docs/development/development_control.json",
   "current_development_findings": [
-    "The original P1 room, shared-source Ink and cloth surface qualifications pass on the same frozen final application, with actual image reviews retained separately.",
-    "The retained cloth normal repair passes its five original source, visual, native/GLB and portable checks.",
-    "The retained portrait surface repair passes its five original source, dedicated-view, owned-repair and consumer checks.",
-    "The bounded CPU packet scheduling and replay task passes its original five checks, including current original/portable equality.",
-    "Complete raw records, failed attempts, source bases and inherited unpublished metadata remain retained with authenticated archive and direct proof bindings.",
-    "The actual final portrait review selects the pending central forehead fringe repair. Full P2 and product acceptance remain open."
+    "A retained region extension could accept a changed actor control and leave a source rejected by its own consumer; shared commit admission now rejects that transaction.",
+    "Unsupported actor and facial asset producers are rejected before file creation; unchanged controls, scene edits, normal rebakes and extension undo/redo remain supported.",
+    "The exact 170-file application passes 113 scoped tests and 46 renderer regressions.",
+    "Five retained sources and ten clock samples preserve complete measured consumer inputs. Original reviews keep their original implementation identities.",
+    "An actual small extended fixture is exported through StudioService before and after public unsupported mutations are rejected; independent decoded consumers compare its unchanged animated geometry and materials.",
+    "The real retained portrait rejection and all six preparations pass. Four full-portrait GLB attempts were host-killed; no current full-portrait GLB, fresh portable reopen or native PNG/EXR pair is qualified.",
+    "The original central forehead fringe finding continues to select P2-PORTRAIT-HAIR-01. Full P2 and product acceptance remain open."
   ],
   "current_diagnosis_checkpoint_history": [
     {
@@ -2106,15 +2393,23 @@
       "historical_diagnosis_implementation_hash": "26dc3aacdb88dd52c90af7a108dfdbc9477e21d25ff22f68f6f2b9df4e717f67",
       "normal_repair_qualified": false,
       "next_selection": "P2-CLOTH-NORMAL-01"
+    },
+    {
+      "state": "six_original_task_scopes_qualified_pending_hair_diagnosis",
+      "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "normal_repair_qualified": true,
+      "portrait_surface_repair_qualified": true,
+      "selection_evidence": {
+        "path": "evidence/progress20/inputs/portrait/host-final-review.json",
+        "sha256": "003222a837612b14b6d786fdcbe71b22b39c909e0abf118f69fd40220342d7b0",
+        "bytes": 52775
+      },
+      "next_selection": "P2-PORTRAIT-HAIR-01",
+      "hair_implementation_started": false
     }
   ],
   "completed_publication_tasks": [
-    "P1-QUALIFY-01",
-    "INK-SOURCE-01",
-    "P2-CLOTH-SURFACE-01",
-    "P2-CLOTH-NORMAL-01",
-    "RENDER-CPU-REPLAY-01",
-    "P2-PORTRAIT-SURFACE-01"
+    "P2-ACTOR-REGION-MUTATION-01"
   ],
   "reconciled_unpublished_metadata": [
     {
@@ -2169,11 +2464,17 @@
     }
   ],
   "completed_in_current_publication": [
-    "The original P1 room, shared-source Ink and cloth surface qualifications pass on the same frozen final application, with actual image reviews retained separately.",
-    "The retained cloth normal repair passes its five original source, visual, native/GLB and portable checks.",
-    "The retained portrait surface repair passes its five original source, dedicated-view, owned-repair and consumer checks.",
-    "The bounded CPU packet scheduling and replay task passes its original five checks, including current original/portable equality.",
-    "Complete raw records, failed attempts, source bases and inherited unpublished metadata remain retained with authenticated archive and direct proof bindings.",
-    "The actual final portrait review selects the pending central forehead fringe repair. Full P2 and product acceptance remain open."
+    "P2-ACTOR-REGION-MUTATION-01"
+  ],
+  "infrastructure_followup_history": [
+    {
+      "priority_from_user": "Repair failed hosted checks before continuing application development",
+      "failed_run": "https://github.com/DucHaiten/imaginery-studio/actions/runs/45332299165",
+      "failure_retained": "evidence/development-control-v051/hosted-progress16-failure.json",
+      "repair_reproduction": "evidence/development-control-v051/git-rule-reproduction-progress17.json",
+      "actual_actions_result": "Corrected commit checked after publication",
+      "next_application_task": "P2-PORTRAIT-SURFACE-01",
+      "status": "Prior hosted evidence retained; current publication hosted checks are pending the resulting commit."
+    }
   ]
 }

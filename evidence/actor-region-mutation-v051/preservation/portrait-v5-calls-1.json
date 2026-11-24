@@ -1,0 +1,68 @@
+[
+  {
+    "application": "baseline",
+    "source": "portrait",
+    "clock_index": 1,
+    "argv": [
+      "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+      "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py",
+      "worker",
+      "--application",
+      "baseline",
+      "--source",
+      "portrait",
+      "--clock-index",
+      "1",
+      "--expected-implementation",
+      "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c"
+    ],
+    "cwd": "/home/agent/imaginery-5e2d/repo",
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/agent/imaginery-5e2d/repo/app:/home/agent/imaginery-5e2d/repo/tools",
+      "IMAGINERY_ROOT": "/home/agent/imaginery-5e2d/repo",
+      "IMAGINERY_RENDER_THREADS": "2",
+      "IMAGINERY_PRESERVATION_NATIVE_SCENE": "0",
+      "IMAGINERY_PRESERVATION_WORK_ROOT": "/workspace/library-files/imaginery-0aea-preservation-temporary",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "2",
+      "MALLOC_ARENA_MAX": "2"
+    },
+    "exit_code": 0,
+    "log": "/home/agent/imaginery-0aea-preservation/logs/baseline-portrait-v5-01.log",
+    "elapsed_seconds": 45.724921326000185
+  },
+  {
+    "application": "candidate",
+    "source": "portrait",
+    "clock_index": 1,
+    "argv": [
+      "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+      "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py",
+      "worker",
+      "--application",
+      "candidate",
+      "--source",
+      "portrait",
+      "--clock-index",
+      "1",
+      "--expected-implementation",
+      "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
+    ],
+    "cwd": "/home/agent/imaginery-0aea-fix",
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/agent/imaginery-0aea-fix/app:/home/agent/imaginery-0aea-fix/tools",
+      "IMAGINERY_ROOT": "/home/agent/imaginery-0aea-fix",
+      "IMAGINERY_RENDER_THREADS": "2",
+      "IMAGINERY_PRESERVATION_NATIVE_SCENE": "0",
+      "IMAGINERY_PRESERVATION_WORK_ROOT": "/workspace/library-files/imaginery-0aea-preservation-temporary",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "2",
+      "MALLOC_ARENA_MAX": "2"
+    },
+    "exit_code": 0,
+    "log": "/home/agent/imaginery-0aea-preservation/logs/candidate-portrait-v5-01.log",
+    "elapsed_seconds": 43.75705587200355
+  }
+]

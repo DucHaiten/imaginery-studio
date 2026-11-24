@@ -1,0 +1,69 @@
+{
+  "schema": "imaginery.actor-admission-source-delta.v1",
+  "passed": true,
+  "baseline_implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "candidate_implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+  "baseline_file_count": 169,
+  "candidate_file_count": 170,
+  "changed_baseline_paths": [
+    "app/imaginery/actors.py",
+    "app/imaginery/face_performance.py",
+    "app/imaginery/service.py",
+    "app/imaginery/store.py"
+  ],
+  "added_paths": [
+    "app/imaginery/actor_region_admission.py"
+  ],
+  "removed_paths": [],
+  "unchanged_implementation_file_count": 165,
+  "function_comparisons": [
+    {
+      "path": "app/imaginery/actors.py",
+      "old_sha256": "fe1cc7e3736df27bfccde33d6ada52f69aae7e2cd574e03ca0e2e87d7921932c",
+      "new_sha256": "60f74aeb8672f41bbadce9de488d3d0580f11b32d8e070f5452f7a8d20cab43f",
+      "changed_functions": [
+        "dispatch_actor"
+      ],
+      "added_functions": [],
+      "removed_functions": [],
+      "identical_function_count": 23
+    },
+    {
+      "path": "app/imaginery/face_performance.py",
+      "old_sha256": "1f616b59947b267a8ebc336265ed8a8c47bcbe5902f442a944e210d4111a5d35",
+      "new_sha256": "5ede5ecb485e984546d921cb87ae45d703bd5f3febf0c93fea9559680688d72a",
+      "changed_functions": [
+        "_target"
+      ],
+      "added_functions": [
+        "target_entity_id"
+      ],
+      "removed_functions": [],
+      "identical_function_count": 8
+    },
+    {
+      "path": "app/imaginery/service.py",
+      "old_sha256": "8e880cf77d0cc946199fff78f841dd11ec763d2695dfa55f62a2ac86a1440dd7",
+      "new_sha256": "59785e05b6bfe549eea0835fe8b50df39122fc4508f721f403e5a6fb0045a14a",
+      "changed_functions": [
+        "StudioService._call",
+        "StudioService.call"
+      ],
+      "added_functions": [],
+      "removed_functions": [],
+      "identical_function_count": 6
+    },
+    {
+      "path": "app/imaginery/store.py",
+      "old_sha256": "cc6b40d6b6554b93503c78c0e1a4e801270c9a9530a24d456840b38449434851",
+      "new_sha256": "d32bd5bfd7fcb47a058520c03d592b5e61eb5c53dd0a6b09f85333ec547ccbd9",
+      "changed_functions": [
+        "ProjectStore._commit"
+      ],
+      "added_functions": [],
+      "removed_functions": [],
+      "identical_function_count": 25
+    }
+  ],
+  "scope": "Measured source and AST inventory. Behavioral preservation is established separately by executed input comparisons, retained transactions and actual delivery; AST equality alone is not a behavior claim."
+}

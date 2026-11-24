@@ -1,0 +1,117 @@
+{
+  "valid": true,
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "active_phase": "P2",
+  "selected_next": {
+    "id": "P2-ACTOR-REGION-MUTATION-01",
+    "phase": "P2",
+    "requirement_ids": [
+      "P2-EXIT"
+    ],
+    "depends_on": [
+      "P2-PORTRAIT-SURFACE-01"
+    ],
+    "status": "pending",
+    "reason": "Integrate the isolated correction for a reproduced post-extension actor mutation that commits a source rejected by its own consumer. Enforce atomic source admission, preserve supported edits and revalidate the six retained scopes on the changed application before publication.",
+    "exit_checks": [
+      "unsupported_actor_mutations_reject_before_source_commit",
+      "asset_producing_region_changes_reject_before_file_write",
+      "unchanged_operations_and_normal_rebakes_remain_valid",
+      "rejected_operations_preserve_project_revision_timeline_and_assets",
+      "original_extension_still_prepares_and_exports_after_rejections"
+    ],
+    "allowed_paths": [
+      "app/imaginery/actor_region_admission.py",
+      "app/imaginery/actors.py",
+      "app/imaginery/face_performance.py",
+      "app/imaginery/service.py",
+      "app/imaginery/store.py",
+      "tests/test_actor_region_admission_v051.py",
+      "docs/development/portrait_region_api_v051.md",
+      "README.md",
+      "REPOSITORY_VERSION.json",
+      "docs/development/MASTER_GOAL.md",
+      "docs/development/development_control.json",
+      "docs/development/execution_index.json",
+      "docs/development/actor_region_mutation_work_index.json",
+      "evidence/actor-region-mutation-v051/"
+    ],
+    "evidence": [],
+    "selection_evidence": "evidence/actor-region-mutation-v051/selection.json",
+    "work_index": "docs/development/actor_region_mutation_work_index.json",
+    "finite_scope": "Atomic rejection of unsupported extended-actor mutations and retention of existing consumers. No new motion/facial rebind or character appearance work.",
+    "admission_timing": "Admission is for integration of an isolated review proposal, after the baseline progress20 publication. The earlier isolated implementation/tests remain accurately recorded as preparation, not a published or admitted source update."
+  },
+  "claims": {
+    "full_P1_complete": true,
+    "full_P2_complete": false,
+    "product_accepted": false
+  },
+  "open_requirements": [
+    "P2-EXIT",
+    "P3-EXIT",
+    "P6-EXIT",
+    "PRODUCT-ACCEPTANCE"
+  ],
+  "waiting_tasks": [
+    {
+      "id": "CHARACTER-01",
+      "status": "blocked",
+      "reason": "Retained neck/shoulder, lids, optics, anatomy and acting work stays in the backlog. Re-select a bounded task with its dependencies and evidence after the P1 reconciliation; existing character source is preserved.",
+      "incomplete_dependencies": []
+    },
+    {
+      "id": "R2-REPLAY-01",
+      "status": "blocked",
+      "reason": "Retain the exact R2 replay and same-frame references. Deferred by current priority; a separate bounded renderer diagnosis may be admitted as independent-ready with a recorded reason.",
+      "incomplete_dependencies": []
+    },
+    {
+      "id": "P2-PORTRAIT-HAIR-01",
+      "status": "pending",
+      "reason": "The final portrait review at evidence/progress20/inputs/portrait/host-final-review.json records: Small black gaps remain along the central forehead fringe in the front and elevated views. Diagnose and repair the visible central forehead fringe gaps on the retained source through the common observation, owned-edit, native, GLB and portable path. Preserve the face, paint, rig and other attachments.",
+      "incomplete_dependencies": []
+    }
+  ],
+  "scope": "Structural choices and bound evidence identities; not semantic, visual or product acceptance.",
+  "admitted_task": {
+    "id": "P2-ACTOR-REGION-MUTATION-01",
+    "phase": "P2",
+    "requirement_ids": [
+      "P2-EXIT"
+    ],
+    "depends_on": [
+      "P2-PORTRAIT-SURFACE-01"
+    ],
+    "status": "pending",
+    "reason": "Integrate the isolated correction for a reproduced post-extension actor mutation that commits a source rejected by its own consumer. Enforce atomic source admission, preserve supported edits and revalidate the six retained scopes on the changed application before publication.",
+    "exit_checks": [
+      "unsupported_actor_mutations_reject_before_source_commit",
+      "asset_producing_region_changes_reject_before_file_write",
+      "unchanged_operations_and_normal_rebakes_remain_valid",
+      "rejected_operations_preserve_project_revision_timeline_and_assets",
+      "original_extension_still_prepares_and_exports_after_rejections"
+    ],
+    "allowed_paths": [
+      "app/imaginery/actor_region_admission.py",
+      "app/imaginery/actors.py",
+      "app/imaginery/face_performance.py",
+      "app/imaginery/service.py",
+      "app/imaginery/store.py",
+      "tests/test_actor_region_admission_v051.py",
+      "docs/development/portrait_region_api_v051.md",
+      "README.md",
+      "REPOSITORY_VERSION.json",
+      "docs/development/MASTER_GOAL.md",
+      "docs/development/development_control.json",
+      "docs/development/execution_index.json",
+      "docs/development/actor_region_mutation_work_index.json",
+      "evidence/actor-region-mutation-v051/"
+    ],
+    "evidence": [],
+    "selection_evidence": "evidence/actor-region-mutation-v051/selection.json",
+    "work_index": "docs/development/actor_region_mutation_work_index.json",
+    "finite_scope": "Atomic rejection of unsupported extended-actor mutations and retention of existing consumers. No new motion/facial rebind or character appearance work.",
+    "admission_timing": "Admission is for integration of an isolated review proposal, after the baseline progress20 publication. The earlier isolated implementation/tests remain accurately recorded as preparation, not a published or admitted source update."
+  }
+}

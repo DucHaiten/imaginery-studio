@@ -1,0 +1,301 @@
+{
+  "schema": "imaginery.finite-consumer-preservation-attempts.v1",
+  "failed_attempts": [
+    {
+      "id": "candidate-p1-missing-ink-runtime",
+      "application": "candidate",
+      "source_id": "p1",
+      "clock_indices": [
+        0
+      ],
+      "exit_code": 1,
+      "classification": "Setup failure: omitted vendor/ink/index.js before consumer preparation.",
+      "resolution": "Restored the exact unchanged baseline Ink runtime, verified all 491 files, then reran candidate P1 successfully.",
+      "harness": {
+        "path": "/home/agent/imaginery-0aea-preservation/consume_preservation.py",
+        "sha256": "b4fd2022e91ade3368ff94b0b9a971726973569d612ed75b6f536e199037eeef",
+        "bytes": 14482
+      },
+      "log": {
+        "path": "/home/agent/imaginery-0aea-preservation/logs/candidate-p1.log",
+        "sha256": "63ae73720d7b58dd1fec48c5a5e2a07f4a7d2894b87884e8ff33c67b35f3e0a9",
+        "bytes": 2135
+      },
+      "call_record": {
+        "path": "/home/agent/imaginery-0aea-preservation/execution-calls.json",
+        "sha256": "c73c12cc491ee18a61b77c1e6306e1eacf084959404992bc7cdfdb09683a3dbe",
+        "bytes": 857
+      },
+      "counted_as_passed": false,
+      "consumer_inequality_observed": false
+    },
+    {
+      "id": "baseline-portrait-all-clocks-native",
+      "application": "baseline",
+      "source_id": "portrait",
+      "clock_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "exit_code": -9,
+      "classification": "Executor reported SIGKILL during the all-clock attempt. Clock 0 progress was printed; no complete result was written.",
+      "resolution": "Kept partial log. Replaced only the evidence orchestration with isolated per-clock workers; application unchanged.",
+      "harness": {
+        "path": "/home/agent/imaginery-0aea-preservation/consume_preservation.py",
+        "sha256": "b4fd2022e91ade3368ff94b0b9a971726973569d612ed75b6f536e199037eeef",
+        "bytes": 14482
+      },
+      "log": {
+        "path": "/home/agent/imaginery-0aea-preservation/logs/baseline-portrait.log",
+        "sha256": "11b6a9d484e8fd1cf3df97d083ac71238c498f2dafd02fd962683493ef6068fe",
+        "bytes": 82
+      },
+      "call_record": null,
+      "counted_as_passed": false,
+      "consumer_inequality_observed": false
+    },
+    {
+      "id": "baseline-portrait-isolated-native",
+      "application": "baseline",
+      "source_id": "portrait",
+      "clock_indices": [
+        0
+      ],
+      "exit_code": -9,
+      "classification": "Isolated extra native-scene attempt exited with SIGKILL before a complete worker result.",
+      "resolution": "Extra portrait native scene construction was removed from the numeric revalidation scope. Actual native delivery is independently executed by the delivery worker.",
+      "harness": {
+        "path": "/home/agent/imaginery-0aea-preservation/consume_preservation_v2.py",
+        "sha256": "dd9c0d37a0cf8219974b468c38512dd4b8b35d1f2d53e3a3d1b682c6bedf88c4",
+        "bytes": 14720
+      },
+      "log": {
+        "path": "/home/agent/imaginery-0aea-preservation/logs/baseline-portrait-00-isolated.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "call_record": {
+        "path": "/home/agent/imaginery-0aea-preservation/portrait-isolated-calls.json",
+        "sha256": "940b5450e8eb52b7fdc4be0e7ec078d42e7b6cfc51697c1f87ff5824456e26a0",
+        "bytes": 616
+      },
+      "counted_as_passed": false,
+      "consumer_inequality_observed": false
+    },
+    {
+      "id": "candidate-portrait-v3-numeric",
+      "application": "candidate",
+      "source_id": "portrait",
+      "clock_indices": [
+        0
+      ],
+      "exit_code": -9,
+      "classification": "Numeric candidate clock 0 exited with SIGKILL. The corresponding baseline succeeded but remains an unpaired result.",
+      "resolution": "Replaced repeated parsing of the 59 MB retained archive inventory with a separately derived compact exact payload identity catalogue; both applications reran in v4.",
+      "harness": {
+        "path": "/home/agent/imaginery-0aea-preservation/consume_preservation_v3.py",
+        "sha256": "434c0dba83435b6174d1befed886beb9c3daec29b1f88e8e6776f9c7dcc189f1",
+        "bytes": 15393
+      },
+      "log": {
+        "path": "/home/agent/imaginery-0aea-preservation/logs/candidate-portrait-00-numeric.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "call_record": {
+        "path": "/home/agent/imaginery-0aea-preservation/portrait-numeric-calls.json",
+        "sha256": "6a5a8181751c26a3f514b2a6373f9082f6bac7adc3abd4ab5524aa441e81df61",
+        "bytes": 1226
+      },
+      "counted_as_passed": false,
+      "consumer_inequality_observed": false
+    },
+    {
+      "id": "baseline-portrait-v4-clock1",
+      "application": "baseline",
+      "source_id": "portrait",
+      "clock_indices": [
+        1
+      ],
+      "exit_code": -9,
+      "classification": "Numeric baseline clock 0.317 exited with SIGKILL before a complete result.",
+      "resolution": "Used the proven prior delivery source-release pattern, one clock per interpreter, disk capture and symmetric bounded allocator/BLAS settings in v5; all measurements remain exact comparisons.",
+      "harness": {
+        "path": "/home/agent/imaginery-0aea-preservation/consume_preservation_v4.py",
+        "sha256": "a93856b730d1ba7be7afbe91975100a570bb41702aa7b33781cd8290ea399c94",
+        "bytes": 15625
+      },
+      "log": {
+        "path": "/home/agent/imaginery-0aea-preservation/logs/baseline-portrait-v4-01.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "call_record": {
+        "path": "/home/agent/imaginery-0aea-preservation/portrait-v4-calls.json",
+        "sha256": "b3e669ef9fe0b615f080f60d77f1d137373c39e285fe8a7ae4f1ea78ce7f1cc9",
+        "bytes": 1922
+      },
+      "counted_as_passed": false,
+      "consumer_inequality_observed": false
+    },
+    {
+      "id": "candidate-portrait-v5-clock5-overlap",
+      "application": "candidate",
+      "source_id": "portrait",
+      "clock_indices": [
+        5
+      ],
+      "exit_code": -9,
+      "classification": "Candidate 1.8 s exited with SIGKILL during prepare_actor_geometry/compose_actor_rest while delivery capture and failed-pose work overlapped. Baseline 1.8 s completed.",
+      "resolution": "Delivery agent confirmed all of its processes stopped. The one missing candidate sample was rerun in isolation with the unchanged v5 worker and exactly the same environment; both attempts remain retained.",
+      "harness": {
+        "path": "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py",
+        "sha256": "7d3a245faa823ca34bafdf7fea81215020be3c0047d26e4e4f1655c35e9c9a3c",
+        "bytes": 17415
+      },
+      "log": {
+        "path": "/home/agent/imaginery-0aea-preservation/logs/candidate-portrait-v5-05.log",
+        "sha256": "8872896d1a577a859575f9e93702fb412d085c32a070e264389a0a8650e7790e",
+        "bytes": 3482
+      },
+      "call_record": {
+        "path": "/home/agent/imaginery-0aea-preservation/portrait-v5-calls-2-3-4-5.json",
+        "sha256": "6c1983a80a5f6c571984f8692fb9a4d073acdba2200d676fb938e9a20b91543c",
+        "bytes": 9529
+      },
+      "counted_as_passed": false,
+      "consumer_inequality_observed": false
+    }
+  ],
+  "failed_attempt_count": 6,
+  "call_records": [
+    {
+      "record": {
+        "path": "/home/agent/imaginery-0aea-preservation/execution-calls.json",
+        "sha256": "c73c12cc491ee18a61b77c1e6306e1eacf084959404992bc7cdfdb09683a3dbe",
+        "bytes": 857
+      },
+      "recorded_invocation_count": 1,
+      "exit_codes": [
+        1
+      ]
+    },
+    {
+      "record": {
+        "path": "/home/agent/imaginery-0aea-preservation/portrait-isolated-calls.json",
+        "sha256": "940b5450e8eb52b7fdc4be0e7ec078d42e7b6cfc51697c1f87ff5824456e26a0",
+        "bytes": 616
+      },
+      "recorded_invocation_count": 1,
+      "exit_codes": [
+        -9
+      ]
+    },
+    {
+      "record": {
+        "path": "/home/agent/imaginery-0aea-preservation/portrait-numeric-calls.json",
+        "sha256": "6a5a8181751c26a3f514b2a6373f9082f6bac7adc3abd4ab5524aa441e81df61",
+        "bytes": 1226
+      },
+      "recorded_invocation_count": 2,
+      "exit_codes": [
+        0,
+        -9
+      ]
+    },
+    {
+      "record": {
+        "path": "/home/agent/imaginery-0aea-preservation/portrait-v4-calls.json",
+        "sha256": "b3e669ef9fe0b615f080f60d77f1d137373c39e285fe8a7ae4f1ea78ce7f1cc9",
+        "bytes": 1922
+      },
+      "recorded_invocation_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        -9
+      ]
+    },
+    {
+      "record": {
+        "path": "/home/agent/imaginery-0aea-preservation/portrait-v5-calls-1.json",
+        "sha256": "ebe21178ddf3ec85d807e4066ff4b15b56bb99e0ef0c21a6fbf8cddbed968557",
+        "bytes": 2385
+      },
+      "recorded_invocation_count": 2,
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "record": {
+        "path": "/home/agent/imaginery-0aea-preservation/portrait-v5-calls-2-3-4-5.json",
+        "sha256": "6c1983a80a5f6c571984f8692fb9a4d073acdba2200d676fb938e9a20b91543c",
+        "bytes": 9529
+      },
+      "recorded_invocation_count": 8,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -9
+      ]
+    },
+    {
+      "record": {
+        "path": "/home/agent/imaginery-0aea-preservation/portrait-v5-isolated-retry-calls.json",
+        "sha256": "4a34b50ae75404795f21d21b743c89e2ea05284fc06d4aebafe4724e7496f3f3",
+        "bytes": 1379
+      },
+      "recorded_invocation_count": 1,
+      "exit_codes": [
+        0
+      ]
+    },
+    {
+      "record": {
+        "path": "/home/agent/imaginery-0aea-preservation/runtime-restored-candidate-calls.json",
+        "sha256": "76495225d1450a35ca05723927acc647896d981a62b93a0f1411c379fdd3f28b",
+        "bytes": 2215
+      },
+      "recorded_invocation_count": 4,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "unpaired_successful_results": [
+    {
+      "path": "/home/agent/imaginery-0aea-preservation/results/baseline-portrait-00.json",
+      "sha256": "3703217b0c9c30f0e1014bc28eb68cb660c89a4aed154bd4d9a334daf65c92d9",
+      "bytes": 196805
+    }
+  ],
+  "missing_runtime_resolution": {
+    "path": "/home/agent/imaginery-0aea-preservation/basis/ink-runtime-restoration.json",
+    "sha256": "6bcf62a518595bc2f84e887c7bdfad8584db98520161dd28f2dc397b93f6596a",
+    "bytes": 86566
+  },
+  "resource_cause_limit": "SIGKILL is the observed termination signal. Memory pressure motivated bounded execution; unavailable cgroup files prevent assigning a specific kernel memory-limit cause.",
+  "accepted_numeric_results": "Only the fully completed paired worker reports selected by compare_finite.py are accepted.",
+  "image_review_performed": false,
+  "historical_failure_logs_rewritten": false,
+  "periodic_diagnostic_stack_dumps": "Successful v5 workers call faulthandler.dump_traceback_later with repeat enabled. Its Timeout labels denote diagnostic dumps, not subprocess failures or a worker time limit.",
+  "executed_harness": {
+    "path": "/home/agent/imaginery-0aea-preservation/finalize_attempts.py",
+    "sha256": "5eb8a90fceaffa3662771053a49883aa2152137ba6e58dd2316603e3eff3adc2",
+    "bytes": 5524
+  }
+}

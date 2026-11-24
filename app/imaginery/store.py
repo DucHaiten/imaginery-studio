@@ -160,6 +160,8 @@ class ProjectStore:
         from .workflow import check_repair_scope,effect_report
         check_repair_scope(before,self.source,action)
         validate_source(self.source)
+        from .actor_region_admission import validate_transition
+        validate_transition(before,self.source,self.project_dir,history=action in {'undo','redo'})
         self.source['revision']=before['revision']+1
         if history:self.history.append({'state':before,'action':action,'args':clone(args)});self.redo_stack=[]
         entry={'id':new_id('commit'),'time':time.time(),'action':action,'args':clone(args),'changed_ids':changed_ids,'state':self.source,'state_hash':digest(self.source)}

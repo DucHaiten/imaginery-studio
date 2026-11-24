@@ -1,0 +1,46 @@
+{"runtime_limits": {"/sys/fs/cgroup/memory.max": "unavailable", "/sys/fs/cgroup/memory.events": "unavailable"}, "environment": {"IMAGINERY_ROOT": "/home/agent/imaginery-0aea-fix", "PYTHONPATH": "/home/agent/imaginery-0aea-fix/app:/home/agent/imaginery-0aea-fix/tools", "IMAGINERY_RENDER_THREADS": "2", "IMAGINERY_PRESERVATION_NATIVE_SCENE": "0", "IMAGINERY_PRESERVATION_WORK_ROOT": "/workspace/library-files/imaginery-0aea-preservation-temporary", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "2", "MALLOC_ARENA_MAX": "2"}}
+{"stage": "worker_start", "rss_peak_kib": 25392}
+{"stage": "source_loaded", "rss_peak_kib": 79524}
+{"stage": "original_dependency_closure", "rss_peak_kib": 134188}
+{"stage": "source_frozen", "rss_peak_kib": 327120}
+{"stage": "frozen_closure_bound", "rss_peak_kib": 327120}
+Timeout (0:00:12)!
+Thread 0x00007fc9d413d740 (most recent call first):
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 73 in _json_identity_reads_current
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 98 in _scoped_json_content_identity
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 115 in _json_content_identity
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 173 in _checked_reference
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/actor_region_extension.py", line 438 in validate_extension
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/face_body_composition.py", line 222 in _read
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/appearance_hair.py", line 464 in _parent_clock
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/appearance_hair.py", line 505 in resolve_attachments
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 92 in _prepare_snapshot
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+Timeout (0:00:12)!
+Thread 0x00007fc9d413d740 (most recent call first):
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/ocular_region.py", line 464 in validate_ocular_binding
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/face_body_composition.py", line 178 in _read
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/face_body_composition.py", line 245 in compose_actor_rest
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/actor_surface.py", line 239 in evaluate_actor
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/actor_surface.py", line 266 in compile_surface
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/authoring_surface_domain.py", line 123 in compile_surface_domains
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 96 in _prepare_snapshot
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+{"stage": "snapshot_prepared", "rss_peak_kib": 501148}
+Timeout (0:00:12)!
+Thread 0x00007fc9d413d740 (most recent call first):
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/provenance.py", line 238 in add
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/provenance.py", line 224 in walk
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/provenance.py", line 199 in __init__
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 146 in consumer_inputs
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 253 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+{"stage": "consumer_fingerprints_complete", "rss_peak_kib": 501148}
+{"source": "portrait", "application": "candidate", "time_seconds": 0.913, "parts": 20}

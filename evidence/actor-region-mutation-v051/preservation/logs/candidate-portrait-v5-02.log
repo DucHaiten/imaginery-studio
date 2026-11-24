@@ -1,0 +1,54 @@
+{"runtime_limits": {"/sys/fs/cgroup/memory.max": "unavailable", "/sys/fs/cgroup/memory.events": "unavailable"}, "environment": {"IMAGINERY_ROOT": "/home/agent/imaginery-0aea-fix", "PYTHONPATH": "/home/agent/imaginery-0aea-fix/app:/home/agent/imaginery-0aea-fix/tools", "IMAGINERY_RENDER_THREADS": "2", "IMAGINERY_PRESERVATION_NATIVE_SCENE": "0", "IMAGINERY_PRESERVATION_WORK_ROOT": "/workspace/library-files/imaginery-0aea-preservation-temporary", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "2", "MALLOC_ARENA_MAX": "2"}}
+{"stage": "worker_start", "rss_peak_kib": 25396}
+{"stage": "source_loaded", "rss_peak_kib": 79380}
+{"stage": "original_dependency_closure", "rss_peak_kib": 134172}
+{"stage": "source_frozen", "rss_peak_kib": 327068}
+{"stage": "frozen_closure_bound", "rss_peak_kib": 327068}
+Timeout (0:00:12)!
+Thread 0x00007f5388f4f740 (most recent call first):
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/actors.py", line 762 in _rest_from_entity
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/appearance_hair.py", line 426 in _read_binding
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/appearance_hair.py", line 494 in resolve_attachments
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 92 in _prepare_snapshot
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+Timeout (0:00:12)!
+Thread 0x00007f5388f4f740 (most recent call first):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 118 in deepcopy
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 196 in _deepcopy_list
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 136 in deepcopy
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 196 in _deepcopy_list
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 136 in deepcopy
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 221 in _deepcopy_dict
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 136 in deepcopy
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/face_body_composition.py", line 254 in compose_actor_rest
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/actors.py", line 797 in prepare_actor_geometry
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 94 in _prepare_snapshot
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+Timeout (0:00:12)!
+Thread 0x00007f5388f4f740 (most recent call first):
+  File "<frozen posixpath>", line 83 in join
+  File "<frozen posixpath>", line 466 in _joinrealpath
+  File "<frozen posixpath>", line 424 in realpath
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1240 in resolve
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/operation_reads.py", line 57 in validation_reads_current
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/actor_surface.py", line 106 in _capture
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/actor_surface.py", line 202 in validate_binding
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/actor_surface.py", line 224 in retained_surface
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/material_coordinates.py", line 115 in _retained_owner
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/material_coordinates.py", line 168 in part_coordinates
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/material_coordinates.py", line 189 in paint_coordinate_map
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/authoring_surface_paint.py", line 210 in compile_surface_paint
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 120 in _prepare_snapshot
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+{"stage": "snapshot_prepared", "rss_peak_kib": 485156}
+{"stage": "consumer_fingerprints_complete", "rss_peak_kib": 485156}
+{"source": "portrait", "application": "candidate", "time_seconds": 0.5208333333333334, "parts": 20}

@@ -1,0 +1,134 @@
+{
+  "schema": "imaginery.actor-region-mutation-fix.v1",
+  "task_id": "P2-ACTOR-REGION-MUTATION-01",
+  "goal_id": "IS-MASTER-2026-11-22-R1",
+  "basis_implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "source": "/home/agent/imaginery-5e2d/repo",
+  "frozen_source_writable": false,
+  "parent_authorization": "Prepare an isolated bounded maintenance fix after a reproduced public actor.pose commit invalidates the region extension consumer. Do not publish or change frozen progress.20 bytes.",
+  "requirement_ids": [
+    "P2-EXIT"
+  ],
+  "parent_task": {
+    "id": "P2-PORTRAIT-SURFACE-01",
+    "phase": "P2",
+    "requirement_ids": [
+      "P2-EXIT"
+    ],
+    "depends_on": [
+      "P1-QUALIFY-01",
+      "INK-SOURCE-01",
+      "P2-CLOTH-SURFACE-01"
+    ],
+    "status": "completed",
+    "reason": "The original five retained portrait surface exits, with current native, independently read GLB, fresh portable consumers and actual final image review.",
+    "exit_checks": [
+      "retained_portrait_source_identity_and_dependencies_verified",
+      "current_portrait_front_profile_back_elevated_views_actually_reviewed",
+      "one_owned_correction_preserves_manual_paint_and_unrelated_source",
+      "portrait_native_glb_portable_surface_agreement",
+      "same_sealed_observations_remeasured_after_causal_repair"
+    ],
+    "allowed_paths": [
+      "AGENTS.md",
+      "README.md",
+      "REPOSITORY_VERSION.json",
+      "docs/development/MASTER_GOAL.md",
+      "docs/development/execution_index.json",
+      "docs/development/development_control.json",
+      "docs/development/portrait_surface_work_index.json",
+      "app/imaginery/portrait_progress.py",
+      "app/imaginery/portrait_repair.py",
+      "app/imaginery/reconstruction_portrait.py",
+      "app/imaginery/actor_surface.py",
+      "app/imaginery/actor_normal_correction.py",
+      "app/imaginery/authoring_session.py",
+      "tests/test_portrait_surface_v051.py",
+      "tests/test_portrait_progress_v051.py",
+      "tests/test_actor_surface_v051.py",
+      "tools/qualify_retained_portrait_surface_v051.py",
+      "evidence/portrait-surface-v051/",
+      "app/imaginery/actor_region_extension.py",
+      "app/imaginery/extension_routes.py",
+      "app/imaginery/tool_schemas_v050.py",
+      "tests/test_actor_region_extension_v051.py",
+      "tests/test_actor_normal_correction_v051.py",
+      "tools/qualify_region_extension_v051.py",
+      "docs/development/portrait_region_api_v051.md",
+      "app/imaginery/face_body_composition.py",
+      "evidence/progress20/",
+      "docs/development/portrait_hair_work_index.json"
+    ],
+    "evidence": [
+      "PORTRAIT-SURFACE-CURRENT"
+    ],
+    "selection_evidence": "evidence/portrait-surface-v051/selection.json",
+    "work_index": "docs/development/portrait_surface_work_index.json",
+    "finite_scope": "Restore the retained portrait and observe its dedicated views. Continue its demonstrated cropped neck/shoulder boundary from the authenticated full source, retaining all old geometry/paint/skin/facial controls; repair the resulting related support placement, verify seam positions/normals through actual native/animated GLB/portable consumers. No full-body rig or finished-character acceptance.",
+    "selection_reason_at_admission": "Original P2 also requires a retained portrait on the common observation and repair path. Restore the indexed source and dependencies, inspect current dedicated views, then qualify one owned surface or geometric correction through native, independently decoded GLB and fresh portable reopening.",
+    "independent_ready_reason_at_admission": "The original P2 explicitly requires retained portrait observations and repair as well as rigid assets and cloth. All three declared prerequisite tasks validate against the isolated e502311f application. Cloth normal work continues in another checkout; this independent task starts from the authenticated retained portrait and does not write that checkout or its evidence. Reconcile live upstream and rerun affected current observations before publication.",
+    "shared_evidence_scope": "The progress20 namespace preserves common final application inputs, scoped proof wrappers, actual reviews, regression receipts, complete content-addressed raw evidence, archive tools and failure history for the six completed tasks.",
+    "completion": {
+      "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+      "proof": {
+        "path": "evidence/progress20/proofs/portrait-surface-qualification.json",
+        "sha256": "a2dd0b0a821fa33b6df2a6ba5aa48111e4486016871934a3a55d445fab33f073",
+        "bytes": 209364
+      },
+      "results": {
+        "retained_portrait_source_identity_and_dependencies_verified": true,
+        "current_portrait_front_profile_back_elevated_views_actually_reviewed": true,
+        "one_owned_correction_preserves_manual_paint_and_unrelated_source": true,
+        "portrait_native_glb_portable_surface_agreement": true,
+        "same_sealed_observations_remeasured_after_causal_repair": true
+      }
+    },
+    "continuation_metadata_scope": "The hair work index records the next bounded task selected by the actual final portrait review. It adds no hair implementation to this publication."
+  },
+  "exit_checks": [
+    "unsupported_actor_mutations_reject_before_source_commit",
+    "asset_producing_region_changes_reject_before_file_write",
+    "unchanged_operations_and_normal_rebakes_remain_valid",
+    "rejected_operations_preserve_project_revision_timeline_and_assets",
+    "original_extension_still_prepares_and_exports_after_rejections"
+  ],
+  "non_goals": [
+    "full_motion_or_facial_rebind",
+    "changing_historical_evidence",
+    "publication"
+  ],
+  "steps": [
+    {
+      "id": "AM01",
+      "objective": "Trace public mutation paths and existing source invariants",
+      "state": "complete"
+    },
+    {
+      "id": "AM02",
+      "objective": "Apply shared commit validation plus early producer admission in isolated source",
+      "state": "complete",
+      "depends_on": [
+        "AM01"
+      ]
+    },
+    {
+      "id": "AM03",
+      "objective": "Run targeted adversarial and positive operations using real extension fixture",
+      "state": "complete",
+      "depends_on": [
+        "AM02"
+      ]
+    },
+    {
+      "id": "AM04",
+      "objective": "Return exact patch and measured limitations without publication",
+      "state": "complete",
+      "depends_on": [
+        "AM03"
+      ]
+    }
+  ],
+  "initial_guard_observation": "Frozen sparse source guard rejects symlink evidence/development-control-v051/p1-audit.json; publication uses separately prepared exact-base stage. Isolated fix does not revise that frozen control record.",
+  "isolated_source": "/home/agent/imaginery-0aea-fix",
+  "result": "fix-result.json"
+}

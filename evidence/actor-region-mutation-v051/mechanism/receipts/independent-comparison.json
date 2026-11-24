@@ -1,0 +1,55 @@
+{
+  "schema": "imaginery.atomic-independent-glb-comparison.v1",
+  "passed": false,
+  "checks": {
+    "standard_gltf_document_exact": false,
+    "all_decoded_accessors_exact": true,
+    "all_embedded_images_exact": true,
+    "binary_chunk_exact": true,
+    "actual_skin_and_animation_present": true,
+    "both_independent_native_corner_and_material_consumers_passed": true
+  },
+  "byte_equal": false,
+  "full_json_document_equal": false,
+  "full_json_differences": [
+    {
+      "path": "$.animations[0].extras.imaginery_facial_composition.deformation.path",
+      "before": "/home/agent/imaginery-0aea-atomic/project/history/workflow/exports/70e5def802c0/consumer/files/ac4a280467d952e08fcb/deformation.npz",
+      "after": "/home/agent/imaginery-0aea-atomic/project/history/workflow/exports/d0d8a98e90bd/consumer/files/462f383d8b2b1d655cb8/deformation.npz"
+    },
+    {
+      "path": "$.images[3].name",
+      "before": "cloth-paint-63b7526749361ccad93b base",
+      "after": "cloth-paint-948e352740cd22c4c993 base"
+    },
+    {
+      "path": "$.images[4].name",
+      "before": "cloth-paint-63b7526749361ccad93b ORM",
+      "after": "cloth-paint-948e352740cd22c4c993 ORM"
+    },
+    {
+      "path": "$.materials[2].extras.imaginery_material_id",
+      "before": "cloth-paint-63b7526749361ccad93b",
+      "after": "cloth-paint-948e352740cd22c4c993"
+    },
+    {
+      "path": "$.materials[2].name",
+      "before": "cloth-paint-63b7526749361ccad93b",
+      "after": "cloth-paint-948e352740cd22c4c993"
+    },
+    {
+      "path": "$.meshes[0].extras.imaginery_normal_correction.deformation.path",
+      "before": "/home/agent/imaginery-0aea-atomic/project/history/workflow/exports/70e5def802c0/consumer/files/3b8f172d240ade481848/correction.npz",
+      "after": "/home/agent/imaginery-0aea-atomic/project/history/workflow/exports/d0d8a98e90bd/consumer/files/58a7173b46670354b058/correction.npz"
+    }
+  ],
+  "sample_times_seconds": [
+    0.0,
+    0.437,
+    1.0,
+    1.277,
+    2.0
+  ],
+  "extras_treatment": "All standard glTF fields compared exactly; all application extras differences disclosed. Source ownership, original skin/morph/correction bytes and material identities checked independently in both consumer reports.",
+  "visual_acceptance_claimed": false
+}

@@ -93,3 +93,12 @@ Sáu phạm vi đã được kiểm bằng các bằng chứng gắn đúng impl
 
 Điểm tiếp tục hiện hành là P2-PORTRAIT-HAIR-01 trong [development_control.json](development_control.json). Mốc v0.5.1-progress.20 đã đối chiếu đủ điều kiện gốc của P1, Ink, miền bề mặt rèm, pháp tuyến rèm, bề mặt chân dung và render CPU trên cùng bản mã hiện hành. Nhận xét chân dung cuối ghi các khe tóc mái ở giữa trán; công việc mới sẽ chẩn đoán và sửa vùng này trên nguồn đã giữ, qua đường quan sát, owned edit, native, GLB và portable chung. Khuôn mặt, nét sơn, rig và các attachment khác phải được giữ. Chưa triển khai phép sửa tóc trong mốc này. P1 đã hoàn thành; P2 tổng thể và nghiệm thu sản phẩm còn mở.
 
+## Điểm tiếp tục sau v0.5.1-progress.21
+
+Đã hoàn thành P2-ACTOR-REGION-MUTATION-01: thao tác làm sai điều kiện nguồn sau khi nối vùng bị từ chối trước khi ghi nguồn hoặc tạo tệp từ producer. Các chỉnh sửa hợp lệ, bake lại normal và undo/redo giữ đường vận hành hiện có. 113 ca nguồn và điều phối cùng 46 ca renderer đã đạt.
+
+Bốn lượt xuất GLB của toàn bộ chân dung đã lưu, gồm một lượt qua StudioService và ba lượt gọi trực tiếp bộ xuất hiện có, đều bị hệ thống dừng trong môi trường kiểm này. Chưa có GLB chân dung đầy đủ, lượt mở portable hay cặp PNG/EXR native mới được xác nhận trên bản mã hiện hành. Các lượt lỗi được giữ riêng; kết quả xuất của dự án kiểm cơ chế không thay cho các bước này.
+
+Một dự án kiểm cơ chế có vùng actor được nối đã xuất GLB có hoạt ảnh qua StudioService trước và sau các lần từ chối thao tác, rồi được đọc và đối chiếu độc lập. Trên chân dung đã lưu, phép đổi pose bị từ chối và sáu trạng thái thời gian vẫn chuẩn bị được. Năm dự án đã lưu được đối chiếu tại mười mẫu thời gian, kèm đối chiếu mã của bộ dựng cảnh và bộ xuất. Sáu phạm vi trước giữ các review ảnh đúng implementation cũ; hồ sơ mới ghi rõ suy luận bảo toàn từ dữ liệu đầu vào trùng khớp và mã không đổi, không coi đó là chạy lại các bài gốc. Không có tuyên bố cải thiện diện mạo mới. [Hồ sơ progress.21](../../evidence/actor-region-mutation-v051/qualification-decision.json) ghi đủ các căn cứ này.
+
+Chỉ mục tiếp tục chọn P2-PORTRAIT-HAIR-01 từ khe tóc mái giữa trán đã quan sát. Chưa triển khai sửa tóc ở mốc này. P1 hoàn thành; P2 tổng thể, P3, P6 và nghiệm thu sản phẩm còn mở theo hợp đồng gốc.

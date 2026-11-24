@@ -1,0 +1,63 @@
+{
+  "schema": "imaginery.numeric-scalar-decoder-equivalence.v1",
+  "passed": true,
+  "checks": {
+    "source_canonical_typed_values_exact": true,
+    "compiled_canonical_typed_values_exact": true,
+    "all_dict_and_list_containers_distinct": true,
+    "signed_zero_and_numeric_types_preserved": true,
+    "compiled_clock_matches_authored_current_clock": true
+  },
+  "ordinary_source": {
+    "path": "/home/agent/imaginery-0aea-delivery/portrait/ordinary-source-identity.json",
+    "sha256": "44dab6841f731bea622a054cea9d39379d80c0dbb7f3dc521bea23cb121c33ef",
+    "bytes": 955
+  },
+  "ordinary_compiled": {
+    "path": "/home/agent/imaginery-0aea-delivery/portrait/ordinary-compiled-identity.json",
+    "sha256": "7864f28af00c5cc7e1b299e6d825693e17385a1de7a8e95061d2d9ee88ff159b",
+    "bytes": 970
+  },
+  "source_identity": {
+    "canonical_value_sha256": "c6f2dbf96347cb7edde631a5de9076febf844e55a73f627f9e925a6c5bbbc7d1",
+    "type_profile": {
+      "dict": 1527,
+      "list": 122125,
+      "str": 3832,
+      "int": 168618,
+      "float": 221783,
+      "bool": 153,
+      "null": 10,
+      "negative_float_zero": 4
+    },
+    "canonical_encoding": "stdlib JSONEncoder: sorted keys, compact separators, ensure_ascii=False, allow_nan=False; streamed UTF-8 SHA256"
+  },
+  "compiled_identity": {
+    "canonical_value_sha256": "0e52ba8a0f780dfff91770d9114afae385dc9c1fbc446cc0529665a00afe97ac",
+    "type_profile": {
+      "dict": 1328,
+      "list": 379697,
+      "str": 4689,
+      "int": 654139,
+      "float": 659607,
+      "bool": 226,
+      "null": 49,
+      "negative_float_zero": 4
+    },
+    "canonical_encoding": "stdlib JSONEncoder: sorted keys, compact separators, ensure_ascii=False, allow_nan=False; streamed UTF-8 SHA256"
+  },
+  "scalar_counts": {
+    "float_tokens": 881390,
+    "int_tokens": 822757,
+    "unique_float_tokens": 415753,
+    "unique_int_tokens": 30356
+  },
+  "distinct_container_count": 504677,
+  "caches_cleared_before_export": true,
+  "decoder": {
+    "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded_export_scalars.py",
+    "sha256": "e6ad74b5ad6e65b46f0481fa988d64c7c29170cbd66bf192512f4eed55174f76",
+    "bytes": 8132
+  },
+  "method": "Unmodified json.load containers with token-keyed separate float/int callbacks returning builtin numeric objects; all caches cleared. No field omitted; no mutable container shared. Independent ordinary parsers ran in separate processes."
+}

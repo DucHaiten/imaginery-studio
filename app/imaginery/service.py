@@ -53,6 +53,11 @@ class StudioService:
         request=dict(args or {})
         from .operation_proofs import invocation,invocation_end
         self.store.refresh();before=self.store.snapshot()
+        if request.get('expected_revision') is not None and request['expected_revision']!=before['revision']:
+            from .store import RevisionConflict
+            raise RevisionConflict(f'Expected revision {request["expected_revision"]}; current is {before["revision"]}')
+        from .actor_region_admission import admit_operation
+        admit_operation(before,self.store.project_dir,name,request)
         proof_started=self.workflow.operations.begin(name,request,before)
         if name=='workflow.configure' and request.get('goal',{}).get('record_process'):
             if self.recording.status().get('status') not in {'recording','finalizing'}:
@@ -94,6 +99,9 @@ class StudioService:
             if source_basis(self.store.snapshot(),self.store.project_dir)['fingerprint']!=expected_basis:
                 from .store import RevisionConflict
                 raise RevisionConflict('Expected source/assets/implementation basis has changed')
+        if _external:
+            from .actor_region_admission import admit_operation
+            admit_operation(self.store.snapshot(),self.store.project_dir,name,args)
         # A retained native scene can occupy several GB. Heavy operations wait
         # for active renders and release that scene before loading another.
         if not _external and name in {'export.glb','project.bundle'}:

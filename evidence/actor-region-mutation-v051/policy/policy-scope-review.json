@@ -1,0 +1,763 @@
+{
+  "schema": "imaginery.bounded-mechanism-policy-scope-review.v1",
+  "basis_kind": "inputs",
+  "reviewer": "/root/audit_progress20",
+  "task_id": "P2-ACTOR-REGION-MUTATION-01",
+  "baseline_implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "candidate_implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+  "assessment_complete": true,
+  "bounded_mechanism_interpretation_permitted": true,
+  "sequential_fixture_proof_required": true,
+  "qualification_status": "conditional interpretation; the separate builder must require completed actual sequential fixture proof",
+  "task_completion_claimed_by_this_review": false,
+  "policy_inputs": {
+    "repository_agent_instructions": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/actor-mutation-admission-0aea/AGENTS.md",
+      "sha256": "33cc2a4e8ff8f39a62edfed109b98551b9c89e177b42342c64ba7d744c240fc4",
+      "bytes": 5427,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/repository_agent_instructions.md",
+        "sha256": "33cc2a4e8ff8f39a62edfed109b98551b9c89e177b42342c64ba7d744c240fc4",
+        "bytes": 5427
+      },
+      "repository_path": "AGENTS.md"
+    },
+    "qualification_policy": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/actor-mutation-admission-0aea/docs/development/qualification_policy_2026_11_23.md",
+      "sha256": "6e30e7b785b8317048ec5ff2f273e6eb300ebf44dc53c8d1aae92b6633657557",
+      "bytes": 12534,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/qualification_policy.md",
+        "sha256": "6e30e7b785b8317048ec5ff2f273e6eb300ebf44dc53c8d1aae92b6633657557",
+        "bytes": 12534
+      },
+      "repository_path": "docs/development/qualification_policy_2026_11_23.md"
+    },
+    "development_control_policy": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/actor-mutation-admission-0aea/docs/development/development_control.md",
+      "sha256": "3fc94e81a8a67196b82f911885cb7f39fb0827e183541cdf0927b1a654dba762",
+      "bytes": 5830,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/development_control_policy.md",
+        "sha256": "3fc94e81a8a67196b82f911885cb7f39fb0827e183541cdf0927b1a654dba762",
+        "bytes": 5830
+      },
+      "repository_path": "docs/development/development_control.md"
+    },
+    "master_contract": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/actor-mutation-admission-0aea/docs/development/master_plan_contract.json",
+      "sha256": "5207026b558baa7e3200fd0c067376f9af042bb531e8c966a8dcdfa39a7cd61a",
+      "bytes": 24818,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/master_contract.json",
+        "sha256": "5207026b558baa7e3200fd0c067376f9af042bb531e8c966a8dcdfa39a7cd61a",
+        "bytes": 24818
+      },
+      "repository_path": "docs/development/master_plan_contract.json"
+    },
+    "admitted_control": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/actor-mutation-admission-0aea/docs/development/development_control.json",
+      "sha256": "f88e8367cf5f53d9671691d3bb2f6a0516b2b838cab9c764edac568c879288ca",
+      "bytes": 1413488,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/admitted_control.json",
+        "sha256": "f88e8367cf5f53d9671691d3bb2f6a0516b2b838cab9c764edac568c879288ca",
+        "bytes": 1413488
+      },
+      "repository_path": "docs/development/development_control.json"
+    },
+    "admitted_work_index": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/actor-mutation-admission-0aea/docs/development/actor_region_mutation_work_index.json",
+      "sha256": "404decc950deb034a93fa9aea80b82d88448fe1d78044b3eb2dc97f775305ed7",
+      "bytes": 6802,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/admitted_work_index.json",
+        "sha256": "404decc950deb034a93fa9aea80b82d88448fe1d78044b3eb2dc97f775305ed7",
+        "bytes": 6802
+      },
+      "repository_path": "docs/development/actor_region_mutation_work_index.json"
+    },
+    "selection_observation": {
+      "path": "/workspace/library-files/imaginery-task-5e2d/actor-mutation-admission-0aea/evidence/actor-region-mutation-v051/selection.json",
+      "sha256": "9d49f4008ec23a1e388a98315e8cab655c1e8b6ee1cb89f3b97d29b17e11e030",
+      "bytes": 957,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/selection_observation.json",
+        "sha256": "9d49f4008ec23a1e388a98315e8cab655c1e8b6ee1cb89f3b97d29b17e11e030",
+        "bytes": 957
+      },
+      "repository_path": "evidence/actor-region-mutation-v051/selection.json"
+    },
+    "formal_admission": {
+      "path": "/home/agent/imaginery-0aea-fix/integration-admission.json",
+      "sha256": "b98cd892e2e247b038e52ba84d66197bf8bb3531aebad7f0885e5408ed8bb369",
+      "bytes": 5823,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/formal_admission.json",
+        "sha256": "b98cd892e2e247b038e52ba84d66197bf8bb3531aebad7f0885e5408ed8bb369",
+        "bytes": 5823
+      }
+    },
+    "admission_test_source": {
+      "path": "/home/agent/imaginery-0aea-fix/tests/test_actor_region_admission_v051.py",
+      "sha256": "b5c99a021387bad13366f43acc949cd0b394fac3ae67c868d5f143c718014481",
+      "bytes": 10978,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/admission_test_source.py",
+        "sha256": "b5c99a021387bad13366f43acc949cd0b394fac3ae67c868d5f143c718014481",
+        "bytes": 10978
+      }
+    },
+    "actor_tests": {
+      "path": "/home/agent/imaginery-0aea-fix/actor-control-final-tests.xml",
+      "sha256": "f9c65ef2e6f22b83fccb802af161636079d38b23f0b2207806a735205962f301",
+      "bytes": 17659,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/actor_tests.xml",
+        "sha256": "f9c65ef2e6f22b83fccb802af161636079d38b23f0b2207806a735205962f301",
+        "bytes": 17659
+      }
+    },
+    "renderer_tests": {
+      "path": "/home/agent/imaginery-0aea-delivery/renderer-final-tests.xml",
+      "sha256": "1e7fb1c06969b64bda4e95d66df9a773a65550b2fc59dbd2524b5ed2099b67f2",
+      "bytes": 6960,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/renderer_tests.xml",
+        "sha256": "1e7fb1c06969b64bda4e95d66df9a773a65550b2fc59dbd2524b5ed2099b67f2",
+        "bytes": 6960
+      }
+    },
+    "renderer_result": {
+      "path": "/home/agent/imaginery-0aea-delivery/renderer-test-result.json",
+      "sha256": "cb171485dcd2778f066a216cea6fc49d2228bc5f141109ab8409b59d2e8c212f",
+      "bytes": 1496,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/renderer_result.json",
+        "sha256": "cb171485dcd2778f066a216cea6fc49d2228bc5f141109ab8409b59d2e8c212f",
+        "bytes": 1496
+      }
+    },
+    "finite_preservation": {
+      "path": "/home/agent/imaginery-0aea-preservation/comparison.json",
+      "sha256": "3ee2af6e2c89c7dc9e744f82aec5961737860d45cd6af663c428bf422413f985",
+      "bytes": 57222,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/finite_preservation.json",
+        "sha256": "3ee2af6e2c89c7dc9e744f82aec5961737860d45cd6af663c428bf422413f985",
+        "bytes": 57222
+      }
+    },
+    "consumer_code_closure": {
+      "path": "/home/agent/imaginery-0aea-preservation/consumer-closure.json",
+      "sha256": "32f2a2350020b1fe844d81ad610cdaee76d4e96f55b13d220479cbcb62872e6d",
+      "bytes": 89822,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/consumer_code_closure.json",
+        "sha256": "32f2a2350020b1fe844d81ad610cdaee76d4e96f55b13d220479cbcb62872e6d",
+        "bytes": 89822
+      }
+    },
+    "retained_source_rejection": {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/source-transition-final.json",
+      "sha256": "963add0d11cc108f7f9ff0cc76e9646c74ce67f8c4caf59f5582876f4697663e",
+      "bytes": 62477,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/retained_source_rejection.json",
+        "sha256": "963add0d11cc108f7f9ff0cc76e9646c74ce67f8c4caf59f5582876f4697663e",
+        "bytes": 62477
+      }
+    },
+    "blocked_full_delivery": {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/blocked-delivery-result.json",
+      "sha256": "cae53703af5523ed5fe8a6fd2b0c1ad8f5145036ce0bff012798e83b1fdcb844",
+      "bytes": 32708,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/blocked_full_delivery.json",
+        "sha256": "cae53703af5523ed5fe8a6fd2b0c1ad8f5145036ce0bff012798e83b1fdcb844",
+        "bytes": 32708
+      }
+    },
+    "strict_full_delivery_contract": {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/critical-contract.json",
+      "sha256": "afd583a8c282b2942ee636bc44c01b15683d7b447cca79a537418694cd3f8d4e",
+      "bytes": 2763,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/strict_full_delivery_contract.json",
+        "sha256": "afd583a8c282b2942ee636bc44c01b15683d7b447cca79a537418694cd3f8d4e",
+        "bytes": 2763
+      }
+    },
+    "strict_full_delivery_builder": {
+      "path": "/home/agent/imaginery-0aea-publication/build_progress21.py",
+      "sha256": "c8c7293d1325d923efc07c265e551febb59fc71eff2b3f301b77a2836a0498d9",
+      "bytes": 61259,
+      "retained_copy": {
+        "path": "/home/agent/imaginery-0aea-policy-review/inputs/strict_full_delivery_builder.py",
+        "sha256": "c8c7293d1325d923efc07c265e551febb59fc71eff2b3f301b77a2836a0498d9",
+        "bytes": 61259
+      }
+    }
+  },
+  "policy_clauses": {
+    "qualification_policy": [
+      {
+        "section": "Thứ tự phát triển và đầu ra nhìn thấy được",
+        "line": 55,
+        "exact_text": "Mỗi lần cập nhật Git có một phiên bản tiến độ riêng, gắn commit và bản ghi phần đã thay đổi. Với mốc thay đổi hình ảnh hoặc sản phẩm, kèm ảnh, clip hoặc bản chạy thật để thấy kết quả. Mốc nền tảng ghi thao tác, đầu ra hoặc phép kiểm thực của cơ chế đã thay đổi; không dựng một bài thị giác không liên quan chỉ để đủ hình minh họa."
+      },
+      {
+        "section": "Điều kiện cập nhật tiến độ và nghiệm thu cuối",
+        "line": 61,
+        "exact_text": "Để cập nhật một mốc tiến độ, hoàn thành phần việc đã khai, kiểm đầu ra thật của phạm vi đó và kiểm hồi quy những đường bị tác động. Những thay đổi liên quan đến source, render, chuyển động hoặc export phải qua consumer tương ứng. Khi thay đổi làm bằng chứng cũ mất hiệu lực, ghi đúng phần cần kiểm lại. Không yêu cầu chạy mọi test, hoàn thành cả sáu tổ hợp nhân vật, toàn bộ game, phim và mọi benchmark cũ trước mỗi lần cập nhật Git."
+      },
+      {
+        "section": "Điều kiện cập nhật tiến độ và nghiệm thu cuối",
+        "line": 63,
+        "exact_text": "Bản ghi của mỗi phiên bản gồm mã phiên bản, commit, phạm vi thay đổi, đầu vào và implementation liên quan, phép kiểm đã chạy, đường dẫn đầu ra, kết luận đúng phạm vi và công việc đang tiếp nối. Kết quả chưa kiểm hoặc chưa đạt giữ đúng trạng thái đó."
+      },
+      {
+        "section": "Các nghĩa vụ kỹ thuật và bằng chứng tiếp tục giữ nguyên",
+        "line": 83,
+        "exact_text": "Quan sát phải gắn đúng implementation, revision, camera, thời gian và cấu hình liên quan. Người hoặc AI thực sự xem đầu ra được ghi đúng danh tính và phạm vi nhận xét. Các lượt thất bại, yêu cầu bị từ chối, dữ liệu đo gốc và bằng chứng lịch sử được giữ; kết quả cũ không được gán sang implementation mới."
+      },
+      {
+        "section": "Các nghĩa vụ kỹ thuật và bằng chứng tiếp tục giữ nguyên",
+        "line": 85,
+        "exact_text": "Việc lưu/mở, tiếp tục từ checkpoint, dependency closure và giải mã đầu ra được kiểm bằng tiến trình hoặc consumer thực phù hợp. Kiểm tự động, ảnh render và nhận xét thị giác cung cấp bằng chứng cho phạm vi mà chúng thực sự kiểm. Tài liệu này thay đổi chính sách chọn bài và xuất bản tiến độ, không xác nhận thêm năng lực hoặc kết quả nghiệm thu nào đã hoàn thành."
+      }
+    ],
+    "development_control_policy": [
+      {
+        "section": "Bằng chứng và điều kiện đóng",
+        "line": 17,
+        "exact_text": "Bằng chứng về ứng dụng dùng basis_kind=application và phải khớp implementation hiện hành. Bằng chứng về công cụ điều phối hoặc đối chiếu tài liệu dùng basis_kind=inputs: giữ implementation quan sát lúc lập bản ghi và đối chiếu byte của từng đầu vào thực đã dùng. Thay đổi ứng dụng không liên quan không buộc chạy lại review tài liệu; thay một đầu vào đã khai vẫn làm kiểm tra tương ứng không đạt. Chỉ bằng chứng application hiện hành mới đóng tiêu chí của pha sản phẩm."
+      },
+      {
+        "section": "Bằng chứng và điều kiện đóng",
+        "line": 19,
+        "exact_text": "Chỉ đóng một yêu cầu khi các phép kiểm của chính yêu cầu đó có bằng chứng hiện hành. Đổi implementation hoặc input liên quan phải xem lại hiệu lực bằng chứng. Các bản ghi lịch sử giữ nguyên hash và phạm vi của chúng; không gán chúng sang phiên bản mới. Chỉ mục hiện hành có thể trỏ tới bản ghi mới giải thích phần còn dùng được và phần cần chạy lại."
+      },
+      {
+        "section": "Bằng chứng và điều kiện đóng",
+        "line": 21,
+        "exact_text": "P1 chỉ hoàn tất khi bảy yêu cầu P1 đã đóng. Full P2 và nghiệm thu sản phẩm có yêu cầu riêng. Số test hoặc số file được xuất không thay cho điều kiện đóng. Bộ kiểm đọc bằng chứng và tính tính nhất quán của các tuyên bố; người hoặc AI review vẫn phải thực sự xem đầu ra khi hợp đồng yêu cầu."
+      }
+    ],
+    "master_completion_level": {
+      "pointer": "/completion_levels/0",
+      "value": {
+        "title": "Đạt một cơ chế",
+        "text": "Body thực chạy trên đầu vào đã khai, trả kết quả có nghĩa, có ca biến đổi và consumer kiểm được. Chỉ ghi đạt phạm vi đó."
+      }
+    },
+    "master_continuation_rules": {
+      "pointer": "/continuation/rules",
+      "value": [
+        "Mỗi đợt làm cập nhật chỉ mục từ output thật. Tiến độ đếm theo nghĩa vụ đã đóng, không theo số file hoặc số dòng code.",
+        "Đóng gói lại chưa làm mất bằng chứng còn hợp lệ; đổi input, implementation hoặc consumer thì đánh dấu đúng phần phải kiểm lại.",
+        "Một quan sát mới được thêm cùng căn cứ; kết quả thất bại cũ vẫn giữ để so và tìm hồi quy.",
+        "Mỗi mốc có bản nguồn, dữ liệu chạy và báo cáo đọc lại được. Người tiếp tục phải tìm được bước đang dở mà không cần nhớ lịch sử chat.",
+        "Khi một phụ thuộc chưa sẵn sàng, ghi thiếu đúng thứ đó và tiếp tục nhánh độc lập đủ điều kiện. Nghĩa vụ bắt buộc vẫn tồn tại trong graph."
+      ]
+    },
+    "phase_requirement": {
+      "pointer": "/requirements/9",
+      "value": {
+        "id": "P2-EXIT",
+        "phase": "P2",
+        "source": {
+          "contract": "master",
+          "pointer": "/phases/2/exit"
+        },
+        "status": "open",
+        "required_checks": [
+          "asset_source_consumer_agreement",
+          "multiview_surface_review"
+        ],
+        "evidence": []
+      }
+    }
+  },
+  "admission": {
+    "pointer": "/tasks/12",
+    "formal_admission_pointer": "/admitted_task",
+    "original_task": {
+      "id": "P2-ACTOR-REGION-MUTATION-01",
+      "phase": "P2",
+      "requirement_ids": [
+        "P2-EXIT"
+      ],
+      "depends_on": [
+        "P2-PORTRAIT-SURFACE-01"
+      ],
+      "status": "pending",
+      "reason": "Integrate the isolated correction for a reproduced post-extension actor mutation that commits a source rejected by its own consumer. Enforce atomic source admission, preserve supported edits and revalidate the six retained scopes on the changed application before publication.",
+      "exit_checks": [
+        "unsupported_actor_mutations_reject_before_source_commit",
+        "asset_producing_region_changes_reject_before_file_write",
+        "unchanged_operations_and_normal_rebakes_remain_valid",
+        "rejected_operations_preserve_project_revision_timeline_and_assets",
+        "original_extension_still_prepares_and_exports_after_rejections"
+      ],
+      "allowed_paths": [
+        "app/imaginery/actor_region_admission.py",
+        "app/imaginery/actors.py",
+        "app/imaginery/face_performance.py",
+        "app/imaginery/service.py",
+        "app/imaginery/store.py",
+        "tests/test_actor_region_admission_v051.py",
+        "docs/development/portrait_region_api_v051.md",
+        "README.md",
+        "REPOSITORY_VERSION.json",
+        "docs/development/MASTER_GOAL.md",
+        "docs/development/development_control.json",
+        "docs/development/execution_index.json",
+        "docs/development/actor_region_mutation_work_index.json",
+        "evidence/actor-region-mutation-v051/"
+      ],
+      "evidence": [],
+      "selection_evidence": "evidence/actor-region-mutation-v051/selection.json",
+      "work_index": "docs/development/actor_region_mutation_work_index.json",
+      "finite_scope": "Atomic rejection of unsupported extended-actor mutations and retention of existing consumers. No new motion/facial rebind or character appearance work.",
+      "admission_timing": "Admission is for integration of an isolated review proposal, after the baseline progress20 publication. The earlier isolated implementation/tests remain accurately recorded as preparation, not a published or admitted source update."
+    },
+    "requirements_waived_or_changed": false
+  },
+  "requirement_fit": {
+    "conclusion": "The admitted five-exit task is a foundation mechanism correction. Its finite scope requires real source admission and continued preparation/export on the original extension, not a new full retained portrait delivery or image review. Bounded qualification is permitted only with its actual declared consumer checks and explicit retained-scope preservation.",
+    "reasoning": [
+      "The current policy expressly allows foundation milestones with actual mechanism operations/outputs and separates progress publication from final product acceptance.",
+      "The admitted finite_scope and five original exit names do not require six-clock export of the retained large portrait, portable reopen, a new PNG/EXR pair or a fresh visual review.",
+      "The task reason still requires revalidation of six retained scopes. The finite five-source/ten-state measurements plus relevant consumer-code closure provide an explicit limited preservation inference; they do not turn historical output or reviews into newly executed results.",
+      "The separate expanded full-delivery contract remains unchanged and unmet. It is not used as a successful qualification record for this bounded milestone."
+    ],
+    "five_exit_assessment": [
+      {
+        "name": "unsupported_actor_mutations_reject_before_source_commit",
+        "admission_pointer": "/tasks/12/exit_checks/0",
+        "finding": "Current actual actor mutations and source.replace bypass cases in the 35-case admission subset reject without source commit; the retained large-source pose rejection also passes.",
+        "status": "current_evidence_available"
+      },
+      {
+        "name": "asset_producing_region_changes_reject_before_file_write",
+        "admission_pointer": "/tasks/12/exit_checks/1",
+        "finding": "Current public producer rejection cases check all project files unchanged and reject at region admission before deliberately absent media is processed.",
+        "status": "current_evidence_available"
+      },
+      {
+        "name": "unchanged_operations_and_normal_rebakes_remain_valid",
+        "admission_pointer": "/tasks/12/exit_checks/2",
+        "finding": "Current unchanged-pose/default-deformation, normal-rebake, scene edits and undo/redo cases pass their actual preparation/export consumers.",
+        "status": "current_evidence_available"
+      },
+      {
+        "name": "rejected_operations_preserve_project_revision_timeline_and_assets",
+        "admission_pointer": "/tasks/12/exit_checks/3",
+        "finding": "Current cases and the actual retained-source rejection verify source/revision/timeline/history/assets. The initial transaction-lock bootstrap observation is retained separately.",
+        "status": "current_evidence_available"
+      },
+      {
+        "name": "original_extension_still_prepares_and_exports_after_rejections",
+        "admission_pointer": "/tasks/12/exit_checks/4",
+        "finding": "Existing rejection cases prepare afterward, but animated export was exercised in a separate positive case. The actual sequential fixture proof below is mandatory before closing this exit.",
+        "status": "conditional_pending_sequential_fixture_proof"
+      }
+    ]
+  },
+  "sequencing_gap": {
+    "test_file_input": "admission_test_source",
+    "rejection_helper": {
+      "function": "check_rejection",
+      "lines": [
+        56,
+        68
+      ],
+      "actual_prepare_after_rejection": true,
+      "actual_export_after_rejection": false
+    },
+    "separate_positive_export": {
+      "function": "test_normal_rebake_and_scene_edits_keep_original_extension_consumable",
+      "lines": [
+        191,
+        210
+      ],
+      "actual_export": true,
+      "rejection_in_same_case": false
+    },
+    "same_seed_different_fixture_instances": true,
+    "required_actual_proof": [
+      "Create the actual original extended_seed production fixture, with its authored controls and declared dependencies, on the frozen candidate implementation.",
+      "Use the real StudioService animated export before rejected mutations and retain its actual GLB and response.",
+      "Execute actual unsupported public mutations and verify rejection at the expected extension invariant; verify unchanged source, persisted source, revision, timeline, history, redo and all project files for each rejection.",
+      "Prepare the same original extension after rejection and use the real StudioService animated export again.",
+      "Independently decode both actual GLBs and check source/native/export geometry, skin, normals, morphs, motion and material/texture identities at declared endpoints and off-key times.",
+      "Compare decoded before/after outputs. Any representation-only differences require an explicit narrow field-by-field content and ownership proof, with exact remaining semantic fields and all original failed comparisons retained. Do not claim byte equality if bytes differ.",
+      "Verify source and declared dependencies remain unchanged, retain actual drivers and receipts, and bind all results to the candidate implementation."
+    ],
+    "expected_separate_proof_root": "/home/agent/imaginery-0aea-atomic",
+    "actual_fixture_result_admitted_by_this_review": false
+  },
+  "current_available_evidence": {
+    "actor_and_regression_cases": {
+      "tests": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "admission_subset_count": 35,
+    "renderer_cases": {
+      "tests": 46,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "retained_source_rejection_checks": {
+      "rejected_existing_invariant": true,
+      "source_exact": true,
+      "revision_exact": true,
+      "timeline_exact": true,
+      "history_and_redo_exact": true,
+      "normal_binding_exact": true,
+      "asset_files_exact": true,
+      "source_file_exact": true,
+      "all_project_files_exact": true
+    },
+    "retained_source_rejection_is_not_export_proof": true
+  },
+  "six_scope_preservation": {
+    "scope_to_measured_source": {
+      "P1-ORDINARY-CURRENT": "p1",
+      "INK-SHARED-CURRENT": "ink",
+      "CLOTH-SURFACE-CURRENT": "cloth_surface",
+      "CLOTH-NORMAL-CURRENT": "cloth_normal",
+      "CPU-REPLAY-CURRENT": "portrait",
+      "PORTRAIT-SURFACE-CURRENT": "portrait"
+    },
+    "source_count": 5,
+    "sample_count": 10,
+    "measured_sources": [
+      {
+        "source_id": "p1",
+        "retained_project_entry": {
+          "path": "evidence/cloth-normal-v051/final-continuation/prerequisites/p1-fresh/portable-reopened/project.json",
+          "source_path": "/workspace/library-files/imaginery-task-5e2d/ram-evidence-offload/completed-prerequisites/p1-fresh/portable-reopened/project.json",
+          "sha256": "d96468a4fa9ee511f39c1c1a2e7fdbbd990a46b0583e24de3867a9ab1338aa83",
+          "size": 158361
+        },
+        "times_seconds": [
+          0.0
+        ],
+        "part_counts": [
+          37
+        ],
+        "native_scene_constructed": [
+          true
+        ]
+      },
+      {
+        "source_id": "ink",
+        "retained_project_entry": {
+          "path": "evidence/cloth-normal-v051/final-continuation/prerequisites/ink-fresh/portable-project/project.json",
+          "source_path": "/workspace/library-files/imaginery-task-5e2d/ram-evidence-offload/completed-prerequisites/ink-fresh/portable-project/project.json",
+          "sha256": "ebc300be91808c9584639bb51a167a4a8bb991a2138833b3d0ebed87b3fe9465",
+          "size": 27238
+        },
+        "times_seconds": [
+          0.0
+        ],
+        "part_counts": [
+          15
+        ],
+        "native_scene_constructed": [
+          true
+        ]
+      },
+      {
+        "source_id": "cloth_surface",
+        "retained_project_entry": {
+          "path": "evidence/cloth-normal-v051/final-continuation/prerequisites/cloth-fresh/project/project.json",
+          "source_path": "/workspace/library-files/imaginery-task-5e2d/ram-evidence-offload/completed-prerequisites/cloth-fresh/project/project.json",
+          "sha256": "39a506d8cf423b9d7031f64c075d0e54bac71f8a0d9da52936623f1b7171f94a",
+          "size": 154179
+        },
+        "times_seconds": [
+          0.0
+        ],
+        "part_counts": [
+          37
+        ],
+        "native_scene_constructed": [
+          true
+        ]
+      },
+      {
+        "source_id": "cloth_normal",
+        "retained_project_entry": {
+          "path": "evidence/cloth-normal-v051/current/normal-final/project/project.json",
+          "source_path": "/workspace/library-files/imaginery-task-565b/repo/evidence/cloth-normal-v051/current/normal-final/project/project.json",
+          "sha256": "926d0dd67949516da7a48ba0043f06c09e36bdc9e8bd2241f2ce90e59019bdc9",
+          "size": 312209
+        },
+        "times_seconds": [
+          0.0
+        ],
+        "part_counts": [
+          37
+        ],
+        "native_scene_constructed": [
+          true
+        ]
+      },
+      {
+        "source_id": "portrait",
+        "retained_project_entry": {
+          "path": "evidence/cloth-normal-v051/final-continuation/portrait/source/project.json",
+          "source_path": "/home/agent/imaginery-5e2d/portrait/source/project.json",
+          "sha256": "1fc23cf51c53a57c89a063052cb2cd832fd3fedff388113907b27fa374207d0d",
+          "size": 12477727
+        },
+        "times_seconds": [
+          0,
+          0.317,
+          0.5208333333333334,
+          0.913,
+          1.3583673469387756,
+          1.8
+        ],
+        "part_counts": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "native_scene_constructed": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "complete_compared_inputs": [
+      "Original authored project JSON bytes and every declared dependency",
+      "Fresh frozen source JSON and declared captured dependency bytes",
+      "Complete camera, lights, environment, units, up axis, seed, timeline and render controls",
+      "Entity hierarchy, local and effective visibility, transforms, complete shape parameters, normal policy and geometry payloads",
+      "All materials and content-bound textures, including their sampling metadata",
+      "Prepared triangle-corner positions, normals, UVs and complete world transforms from the retained independent fingerprint helper",
+      "Every declared compiled snapshot dependency payload, including unused or hidden declared data",
+      "Effective render settings and requested two-thread configuration"
+    ],
+    "additional_actual_native_scene_scope": [
+      "p1",
+      "ink",
+      "cloth_surface",
+      "cloth_normal"
+    ],
+    "consumer_closure_existing_files_identical": 165,
+    "consumer_closure_declared_change_meaning": {
+      "actors.dispatch_actor": "Keeps an unchanged extension deformation default represented exactly as retained when reasserted.",
+      "face_performance._target": "Extracts the exact existing target resolution statements to a read-only helper; all subsequent mesh processing AST is identical.",
+      "service.StudioService.call_and__call": "Performs revision and admission checks before operation recording and mutation dispatch.",
+      "store.ProjectStore._commit": "Validates the proposed extension transition before revision/history commit.",
+      "actor_region_admission": "New admission and transition validation module."
+    },
+    "interpretation": "The retained results remain evidence for these finite measured states through explicit preservation of complete consumer inputs and unchanged relevant consumer code, supported by current affected regressions. This is an inference about retained evidence validity, not a new execution of every original named check or an arbitrary-source equivalence claim.",
+    "historical_review_implementation_remains": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+    "new_image_review_performed": false,
+    "new_render_performed_by_preservation": false,
+    "new_full_portrait_native_scene_constructed_by_preservation": false,
+    "original_checks_rerun_claimed": false,
+    "full_portrait_export_inferred_successful": false
+  },
+  "retained_large_portrait_delivery": {
+    "status": "unqualified",
+    "actual_export_attempt_count": 4,
+    "actual_export_attempts": [
+      {
+        "route": "StudioService.call(export.glb)",
+        "receipt": {
+          "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/glb-099fe688d6e94f66abba814b13d251bc.json",
+          "sha256": "905cde6e9e7c8b4619892363c09e43c56b88365eb98cdd009168f3ac36b93099",
+          "bytes": 973
+        },
+        "returncode": -9,
+        "elapsed_seconds": 85.34624116399937,
+        "peak_rss_bytes": 1038700544
+      },
+      {
+        "route": "Direct unchanged assets.export_glb with ordinary JSON inputs",
+        "receipt": {
+          "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded-export-failure.json",
+          "sha256": "c2e59978259bb74f346417896e552378435163c557c245c7030bd615c8e0f5bd",
+          "bytes": 1494
+        },
+        "shell_exit_code": 137,
+        "final_rss_available": false,
+        "artifact_created": false
+      },
+      {
+        "route": "Direct unchanged exporter with equivalent immutable numeric scalar sharing and matched current source clock",
+        "receipt": {
+          "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded-scalar-export-process.json",
+          "sha256": "fdf75882db1730b0868bea2d7c4d51db66a7c3d280d63ff8baa5dbaf9e932d55",
+          "bytes": 1394
+        },
+        "returncode": -9,
+        "elapsed_seconds": 40.963882843992906,
+        "peak_rss_bytes": 1003405312
+      },
+      {
+        "route": "Same equivalent source values plus prewarmed existing current-byte-checked validation_read_scope",
+        "receipt": {
+          "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded-scoped-export-process.json",
+          "sha256": "65ec168a2f952761bb710b85073e7cee7dac177d76039b44908d06863bf860c1",
+          "bytes": 1393
+        },
+        "returncode": -9,
+        "elapsed_seconds": 26.777697114004695,
+        "peak_rss_bytes": 1009225728
+      }
+    ],
+    "actual_successful_partial_checks": {
+      "renderer_46_tests_passed": true,
+      "retained_pose_rejected_with_source_revision_timeline_history_and_normal_binding_exact": true,
+      "retained_pose_repeat_preserved_every_project_file": true,
+      "first_capture_transaction_lock_bootstrap_retained_and_no_asset_mutation": true,
+      "all_six_original_clocks_prepared": true,
+      "all_six_prepared_snapshot_and_dependency_bytes_reverified": true,
+      "ordinary_and_shared_typed_values_containers_and_signed_zeros_exact": true,
+      "existing_scope_prewarmed_only_exact_typed_source_references": true,
+      "original_and_captured_sources_unchanged": true,
+      "original_and_captured_declared_assets_unchanged": true,
+      "application_hash_unchanged": true
+    },
+    "animated_glb": "failed: four attempts host-killed before a successful artifact",
+    "six_clock_glb_consumption": "not performed on a current successful artifact",
+    "fresh_portable_reopen": "not qualified; dependent full-delivery stages did not run",
+    "fresh_original_portable_native_png_exr_pair": "not qualified; dependent full-delivery stages did not run",
+    "exact_os_kill_reason_or_instruction_established": false,
+    "equivalent_scalar_decoder_and_existing_scope_prewarm_do_not_qualify_export": true,
+    "full_delivery_contract_and_strict_builder_unchanged": true,
+    "strict_full_delivery_builder_used_for_this_mechanism_candidate": false
+  },
+  "prohibited_overclaims": [
+    "New full retained portrait GLB or portable delivery success",
+    "New large-source native PNG/EXR pair or image review",
+    "Reassignment of historical reviews to the candidate implementation",
+    "Full P2 exit, completed character, product acceptance or platform/performance qualification",
+    "A changed requirement, admission gate, consumer helper or strict full-delivery contract"
+  ],
+  "full_P2_complete": false,
+  "product_accepted": false,
+  "publication_inputs_excludes_self": true,
+  "publication_inputs": [
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/derive_policy_scope_review.py",
+      "sha256": "fb44bb57842ef2cb3debefb1c1dfebeda4f975dbef4a3893f854b6b91ca58acf",
+      "bytes": 20921
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/policy-derivation-receipt.json",
+      "sha256": "599553eb9992a8f93e2941f9e1fdd2930eab563eb00accd87cd8f43b9e37eee1",
+      "bytes": 6145
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/repository_agent_instructions.md",
+      "sha256": "33cc2a4e8ff8f39a62edfed109b98551b9c89e177b42342c64ba7d744c240fc4",
+      "bytes": 5427
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/qualification_policy.md",
+      "sha256": "6e30e7b785b8317048ec5ff2f273e6eb300ebf44dc53c8d1aae92b6633657557",
+      "bytes": 12534
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/development_control_policy.md",
+      "sha256": "3fc94e81a8a67196b82f911885cb7f39fb0827e183541cdf0927b1a654dba762",
+      "bytes": 5830
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/master_contract.json",
+      "sha256": "5207026b558baa7e3200fd0c067376f9af042bb531e8c966a8dcdfa39a7cd61a",
+      "bytes": 24818
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/admitted_control.json",
+      "sha256": "f88e8367cf5f53d9671691d3bb2f6a0516b2b838cab9c764edac568c879288ca",
+      "bytes": 1413488
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/admitted_work_index.json",
+      "sha256": "404decc950deb034a93fa9aea80b82d88448fe1d78044b3eb2dc97f775305ed7",
+      "bytes": 6802
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/selection_observation.json",
+      "sha256": "9d49f4008ec23a1e388a98315e8cab655c1e8b6ee1cb89f3b97d29b17e11e030",
+      "bytes": 957
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/formal_admission.json",
+      "sha256": "b98cd892e2e247b038e52ba84d66197bf8bb3531aebad7f0885e5408ed8bb369",
+      "bytes": 5823
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/admission_test_source.py",
+      "sha256": "b5c99a021387bad13366f43acc949cd0b394fac3ae67c868d5f143c718014481",
+      "bytes": 10978
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/actor_tests.xml",
+      "sha256": "f9c65ef2e6f22b83fccb802af161636079d38b23f0b2207806a735205962f301",
+      "bytes": 17659
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/renderer_tests.xml",
+      "sha256": "1e7fb1c06969b64bda4e95d66df9a773a65550b2fc59dbd2524b5ed2099b67f2",
+      "bytes": 6960
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/renderer_result.json",
+      "sha256": "cb171485dcd2778f066a216cea6fc49d2228bc5f141109ab8409b59d2e8c212f",
+      "bytes": 1496
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/finite_preservation.json",
+      "sha256": "3ee2af6e2c89c7dc9e744f82aec5961737860d45cd6af663c428bf422413f985",
+      "bytes": 57222
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/consumer_code_closure.json",
+      "sha256": "32f2a2350020b1fe844d81ad610cdaee76d4e96f55b13d220479cbcb62872e6d",
+      "bytes": 89822
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/retained_source_rejection.json",
+      "sha256": "963add0d11cc108f7f9ff0cc76e9646c74ce67f8c4caf59f5582876f4697663e",
+      "bytes": 62477
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/blocked_full_delivery.json",
+      "sha256": "cae53703af5523ed5fe8a6fd2b0c1ad8f5145036ce0bff012798e83b1fdcb844",
+      "bytes": 32708
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/strict_full_delivery_contract.json",
+      "sha256": "afd583a8c282b2942ee636bc44c01b15683d7b447cca79a537418694cd3f8d4e",
+      "bytes": 2763
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-policy-review/inputs/strict_full_delivery_builder.py",
+      "sha256": "c8c7293d1325d923efc07c265e551febb59fc71eff2b3f301b77a2836a0498d9",
+      "bytes": 61259
+    }
+  ],
+  "publication_input_count": 20,
+  "publication_input_bytes": 1846089
+}

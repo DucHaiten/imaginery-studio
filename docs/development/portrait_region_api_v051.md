@@ -31,6 +31,14 @@ The operation requires a zero-start, nonlooping `target_linear` facial compositi
 
 `face_body_composition._read` validates any present extension using its already-read facial arrays. This applies even when the optional normal-correction track is absent and covers native composition plus static and animated GLB consumption. A valid extension without that track remains supported; changed dependencies or ownership are rejected. Ordinary actors without extensions retain their previous path.
 
+### Edits after extension
+
+The source commit path validates retained region owners before advancing the revision or writing journal and undo data. A pose, IK result, deformation configuration, motion replacement, or facial binding that violates the retained extension is rejected with the source unchanged. Direct source replacement cannot remove or replace the binding while retaining its actor entity. Undo and redo preserve the extension's original reversible path.
+
+Rig, skin, gait, observed-motion and facial-control producers do not yet implement an extension rebind. Calls targeting an extended actor are rejected before generating assets, including the nested `media.speech_to_face` producer. The same target resolver is used by facial admission and ordinary facial production. This is a bounded refusal of unsupported source changes; it does not supply a new motion or facial rebind.
+
+Reasserting an unchanged pose or the same default deformation configuration remains supported. Timeline playback and seeking, entity transforms, material edits, attachments, read-only inspection and normal rebaking retain their ordinary paths. These operations still satisfy their own existing ownership checks. A successful normal rebake does not change the extension's preserved rig, skin, source arrays or control clock.
+
 ## Retained portrait case and evidence boundary
 
 The retained case used actor `face-actor`, source part `anatomy`, appended part `upper-torso`, profile `makehuman_hm08`, rest-frame `bottom_z_m` of -0.42, and base joint `joint_0`. Revision 65 became 66 through the extension API. It preserved 16,568 existing vertices and added 1,633 vertices and 3,000 triangles across 50 source boundary edges. The normal track retained 181 samples with a 0.5-degree requested bound.

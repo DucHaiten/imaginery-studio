@@ -1,0 +1,144 @@
+{
+  "id": "c5dfba6b430e037ad1db592c",
+  "entity_id": "ribbon",
+  "entity_ids": [
+    "ribbon"
+  ],
+  "deformation": {
+    "path": "geometry/face_body_composition/c5dfba6b430e037ad1db592c/deformation.npz",
+    "sha256": "290042c1754111234a7a6294525024b45fc8738e0a489e1add25209a316360a0"
+  },
+  "parts": [
+    {
+      "id": "fabric",
+      "material": "cloth",
+      "vertex_start": 0,
+      "vertex_count": 27,
+      "face_start": 0,
+      "face_count": 32
+    },
+    {
+      "id": "unpainted-trim",
+      "material": "cloth",
+      "vertex_start": 27,
+      "vertex_count": 27,
+      "face_start": 32,
+      "face_count": 32
+    }
+  ],
+  "world_transform": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "names": [
+    "local-flex",
+    "zero-morph"
+  ],
+  "duration_seconds": 2.0,
+  "morph_targets": 2,
+  "keyframes": 3,
+  "producer": {
+    "kind": "authored-local-normal-mechanism"
+  },
+  "rest_identity_preserved": true,
+  "protected_vertices": 36,
+  "inferred_anchors": [],
+  "performance_id": "c5dfba6b430e037ad1db592c",
+  "actor_id": "ribbon-actor",
+  "rest_mesh_identity": "0fd4711275671f90c9ba6ff7806d72be143678b9e991369a38d27014e32e0575",
+  "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+  "start_seconds": 0.0,
+  "loop": false,
+  "body_motion_id": "bend",
+  "normal_policy": "target_linear",
+  "normal_basis": {
+    "schema": "imaginery.face-target-normals.v1",
+    "policy": "target_linear",
+    "base_sha256": "0010a0be1654c4cf2256dc8b107779ecd92753c9ab64887a2ba9b798193f1d24",
+    "target_deltas_sha256": "5f6b1ee7fad47bf82d2be6564e390fa5490aa8ae664a2cda753256545fcd32ac",
+    "active_sha256": "24a972166b39d8ba32def71a24b95a076dad78f7d16822ab5ae4c7996ad663a8",
+    "support_sha256": "1333b16ec4f4d405ae1ff9996c72cdf78a81acb7464ba4ec85303c3035f03fd2",
+    "vertices": 54,
+    "targets": 2,
+    "component_type": "Float32",
+    "support": "active vertices incident to faces containing a displaced vertex of that target",
+    "minimum_direction_length": 1e-06
+  },
+  "owner": "native_actor",
+  "composition_order": "target-local facial morph then native actor skin",
+  "evaluation": {
+    "status": "PASS",
+    "sampled_times": [
+      {
+        "time_seconds": 0.34,
+        "roundtrip_max_error_m": 0.0,
+        "protected_facial_displacement_m": 0.0,
+        "native_surface_vertices": 192,
+        "native_source_only_vertices": 0,
+        "source_only_facial_displacement_m": 0.0,
+        "source_only_protected_facial_displacement_m": 0.0
+      },
+      {
+        "time_seconds": 0.86,
+        "roundtrip_max_error_m": 0.0,
+        "protected_facial_displacement_m": 0.0,
+        "native_surface_vertices": 192,
+        "native_source_only_vertices": 0,
+        "source_only_facial_displacement_m": 0.0,
+        "source_only_protected_facial_displacement_m": 0.0
+      },
+      {
+        "time_seconds": 1.37,
+        "roundtrip_max_error_m": 0.0,
+        "protected_facial_displacement_m": 0.0,
+        "native_surface_vertices": 192,
+        "native_source_only_vertices": 0,
+        "source_only_facial_displacement_m": 0.0,
+        "source_only_protected_facial_displacement_m": 0.0
+      },
+      {
+        "time_seconds": 1.58,
+        "roundtrip_max_error_m": 0.0,
+        "protected_facial_displacement_m": 0.0,
+        "native_surface_vertices": 192,
+        "native_source_only_vertices": 0,
+        "source_only_facial_displacement_m": 0.0,
+        "source_only_protected_facial_displacement_m": 0.0
+      }
+    ],
+    "max_roundtrip_error_m": 0.0,
+    "max_protected_displacement_m": 0.0,
+    "max_expression_displacement_m": 0.0515999999999996,
+    "owner": "native_actor",
+    "source_coverage": {
+      "source_vertices": 54,
+      "source_surface_vertices": 54,
+      "source_only_vertices": 0,
+      "source_only_protected_vertices": 0,
+      "source_only_scope": "retained source identity and complete protected facial displacement; absent from rendered triangle comparison"
+    },
+    "scope": "Native rendered-triangle morph-before-skin replay and all protected source facial deltas; body motion may move protected vertices"
+  }
+}

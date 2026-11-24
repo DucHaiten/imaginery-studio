@@ -1,0 +1,129 @@
+{
+  "schema": "imaginery.atomic-glb-metadata-alias-equivalence.v1",
+  "passed": true,
+  "checks": {
+    "exactly_six_original_document_differences_disclosed": true,
+    "two_changed_paths_resolve_to_declared_byte_identical_dependencies": true,
+    "renamed_material_and_two_image_labels_bind_same_source_part_and_texture_indices": true,
+    "every_remaining_gltf_field_including_extras_exact_after_only_six_verified_substitutions": true,
+    "all_decoded_accessor_arrays_exact": true,
+    "all_embedded_images_exact": true,
+    "entire_binary_chunks_exact": true,
+    "original_raw_glbs_and_prior_comparison_unchanged": true
+  },
+  "byte_equal": false,
+  "full_raw_json_equal": false,
+  "normalized_full_document_sha256": "2120de6aaa2ffde0bafc4bf48f8f700f6f4332d6235cfc8a199896b082e3ed9d",
+  "original_differences": [
+    {
+      "path": "$.animations[0].extras.imaginery_facial_composition.deformation.path",
+      "before": "/home/agent/imaginery-0aea-atomic/project/history/workflow/exports/70e5def802c0/consumer/files/ac4a280467d952e08fcb/deformation.npz",
+      "after": "/home/agent/imaginery-0aea-atomic/project/history/workflow/exports/d0d8a98e90bd/consumer/files/462f383d8b2b1d655cb8/deformation.npz"
+    },
+    {
+      "path": "$.images[3].name",
+      "before": "cloth-paint-63b7526749361ccad93b base",
+      "after": "cloth-paint-948e352740cd22c4c993 base"
+    },
+    {
+      "path": "$.images[4].name",
+      "before": "cloth-paint-63b7526749361ccad93b ORM",
+      "after": "cloth-paint-948e352740cd22c4c993 ORM"
+    },
+    {
+      "path": "$.materials[2].extras.imaginery_material_id",
+      "before": "cloth-paint-63b7526749361ccad93b",
+      "after": "cloth-paint-948e352740cd22c4c993"
+    },
+    {
+      "path": "$.materials[2].name",
+      "before": "cloth-paint-63b7526749361ccad93b",
+      "after": "cloth-paint-948e352740cd22c4c993"
+    },
+    {
+      "path": "$.meshes[0].extras.imaginery_normal_correction.deformation.path",
+      "before": "/home/agent/imaginery-0aea-atomic/project/history/workflow/exports/70e5def802c0/consumer/files/3b8f172d240ade481848/correction.npz",
+      "after": "/home/agent/imaginery-0aea-atomic/project/history/workflow/exports/d0d8a98e90bd/consumer/files/58a7173b46670354b058/correction.npz"
+    }
+  ],
+  "verified_dependency_references": [
+    {
+      "json_field": "$.animations[0].extras.imaginery_facial_composition.deformation.path",
+      "before": {
+        "path": "/home/agent/imaginery-0aea-atomic/project/history/workflow/exports/70e5def802c0/consumer/files/ac4a280467d952e08fcb/deformation.npz",
+        "sha256": "8a4d2eb022a3fe31f6cef7af1eeaf7f3eefb619ff9cd46420b2627a0ce428012",
+        "bytes": 1765
+      },
+      "after": {
+        "path": "/home/agent/imaginery-0aea-atomic/project/history/workflow/exports/d0d8a98e90bd/consumer/files/462f383d8b2b1d655cb8/deformation.npz",
+        "sha256": "8a4d2eb022a3fe31f6cef7af1eeaf7f3eefb619ff9cd46420b2627a0ce428012",
+        "bytes": 1765
+      },
+      "all_other_reference_fields_exact": true
+    },
+    {
+      "json_field": "$.meshes[0].extras.imaginery_normal_correction.deformation.path",
+      "before": {
+        "path": "/home/agent/imaginery-0aea-atomic/project/history/workflow/exports/70e5def802c0/consumer/files/3b8f172d240ade481848/correction.npz",
+        "sha256": "1f153dec32aaf7f83656095775de34c963a7d5557f46928255ca90085d56d102",
+        "bytes": 1418
+      },
+      "after": {
+        "path": "/home/agent/imaginery-0aea-atomic/project/history/workflow/exports/d0d8a98e90bd/consumer/files/58a7173b46670354b058/correction.npz",
+        "sha256": "1f153dec32aaf7f83656095775de34c963a7d5557f46928255ca90085d56d102",
+        "bytes": 1418
+      },
+      "all_other_reference_fields_exact": true
+    }
+  ],
+  "verified_material_links": [
+    {
+      "assignment": {
+        "entity_id": "ribbon",
+        "part_id": "fabric",
+        "painted": true,
+        "source_material_id": "cloth",
+        "compiled_material_id": "cloth-paint-82e7e8b17490dfd60ad4",
+        "glb_material_id": "cloth-paint-63b7526749361ccad93b",
+        "passed": true
+      },
+      "mesh_index": 0,
+      "primitive_index": 0,
+      "material_index": 2,
+      "base_color_texture_index": 3,
+      "base_color_image_index": 3,
+      "orm_texture_index": 4,
+      "orm_image_index": 4
+    },
+    {
+      "assignment": {
+        "entity_id": "ribbon",
+        "part_id": "fabric",
+        "painted": true,
+        "source_material_id": "cloth",
+        "compiled_material_id": "cloth-paint-82e7e8b17490dfd60ad4",
+        "glb_material_id": "cloth-paint-948e352740cd22c4c993",
+        "passed": true
+      },
+      "mesh_index": 0,
+      "primitive_index": 0,
+      "material_index": 2,
+      "base_color_texture_index": 3,
+      "base_color_image_index": 3,
+      "orm_texture_index": 4,
+      "orm_image_index": 4
+    }
+  ],
+  "original_failed_exact_comparison": {
+    "path": "/home/agent/imaginery-0aea-atomic/receipts/independent-comparison.json",
+    "sha256": "1333e281d3a6ede1b97d6352210a9c8c4f3a7d63803b2fbb7d5df2b563a2c028",
+    "bytes": 2266
+  },
+  "original_failed_harness_receipt": {
+    "path": "/home/agent/imaginery-0aea-atomic/scenario-failure.json",
+    "sha256": "c9fc7783679f290107c17444996fa61ee91c3ad32fdb59574153ad478812ea7c",
+    "bytes": 4445
+  },
+  "execution": "Read existing completed before/after outputs; no second export, no source change, no acceptance-helper change; only the six individually verified metadata fields are substituted for this separate full-document comparison.",
+  "visual_acceptance_claimed": false
+}

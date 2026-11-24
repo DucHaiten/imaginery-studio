@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "source_entity_id": "ribbon",
+  "source_kind": "mesh",
+  "source": {
+    "material": "cloth"
+  },
+  "features": {
+    "geometry_operations": [
+      {
+        "operation": "actor_pose",
+        "actor_id": "ribbon-actor",
+        "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+        "method": "linear blend skinning with explicit inverse-bind and proper rest transforms"
+      }
+    ]
+  },
+  "path": "mesh.ply",
+  "binary_path": "mesh.bin",
+  "glb_path": "mesh.glb",
+  "manifest_path": "manifest.json",
+  "render_parts": true,
+  "parts": [
+    {
+      "id": "ribbon/fabric",
+      "source_entity_id": "ribbon",
+      "name": "fabric",
+      "material": "cloth",
+      "path": "part-253fed68859454dee682.ply",
+      "vertex_count": 96,
+      "triangle_count": 32,
+      "surfaces": [
+        "body"
+      ]
+    },
+    {
+      "id": "ribbon/unpainted-trim",
+      "source_entity_id": "ribbon",
+      "name": "unpainted-trim",
+      "material": "cloth",
+      "path": "part-d2729095cbde8d9fba0f.ply",
+      "vertex_count": 96,
+      "triangle_count": 32,
+      "surfaces": [
+        "body"
+      ]
+    },
+    {
+      "id": "ribbon/continuation",
+      "source_entity_id": "ribbon",
+      "name": "continuation",
+      "material": "cloth",
+      "path": "part-76aa2d74995ed519171e.ply",
+      "vertex_count": 36,
+      "triangle_count": 12,
+      "surfaces": [
+        "body"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "part": "fabric",
+      "material": "cloth",
+      "start": 0,
+      "count": 96
+    },
+    {
+      "part": "unpainted-trim",
+      "material": "cloth",
+      "start": 96,
+      "count": 96
+    },
+    {
+      "part": "continuation",
+      "material": "cloth",
+      "start": 192,
+      "count": 36
+    }
+  ],
+  "vertex_count": 228,
+  "triangle_count": 76,
+  "bounds": [
+    [
+      -0.15507400035858154,
+      -0.0969560444355011,
+      -0.5989084839820862
+    ],
+    [
+      0.23040616512298584,
+      0.10854017734527588,
+      1.1931198835372925
+    ]
+  ],
+  "layout": {
+    "positions": {
+      "offset": 0,
+      "byte_length": 2736,
+      "dtype": "<f4",
+      "components": 3
+    },
+    "normals": {
+      "offset": 2736,
+      "byte_length": 2736,
+      "dtype": "<f4",
+      "components": 3
+    },
+    "uv": {
+      "offset": 5472,
+      "byte_length": 1824,
+      "dtype": "<f4",
+      "components": 2
+    },
+    "indices": {
+      "offset": 7296,
+      "byte_length": 912,
+      "dtype": "<u4",
+      "components": 3
+    }
+  },
+  "byte_length": 8208,
+  "sha256": "77645e75fe38fba7d73ba1cff8ca678efd3ed38a11a12c5ac697ac5f437408f9",
+  "format": "ply",
+  "pixel_bake": false,
+  "artifact_hashes": {
+    "mesh.bin": "77645e75fe38fba7d73ba1cff8ca678efd3ed38a11a12c5ac697ac5f437408f9",
+    "mesh.glb": "efa36dd831893b745b7e287b1c65b1692ffc24b9ca21a6d312651acf0dbb65d0",
+    "mesh.ply": "ecc115280ae6002409e234d501e5e5e03b91f2b5ffdbaee784e8db6dd19b7de8",
+    "part-253fed68859454dee682.ply": "0d6dd926d88b1d0b58aa4cafe782b385ef404bb4de4c8c6e4963faad2cd61600",
+    "part-76aa2d74995ed519171e.ply": "1afce332e07203c1642fa1c24ab1956566b9ef699563ea4c7ae03f86253e23a9",
+    "part-d2729095cbde8d9fba0f.ply": "58bce5aca10da9e20d2bdc6cc7e4a9960c49c9fb27c6c6fb9210b80c97516260"
+  },
+  "artifact_sha256": "ecc115280ae6002409e234d501e5e5e03b91f2b5ffdbaee784e8db6dd19b7de8",
+  "actor_identity": "67b89ae024d1a11be9f64e96366c50bbaba6ab4fa637bb4f425b5a8a9168632a",
+  "deformation": {
+    "backend": "cpu",
+    "normal_policy": "skin",
+    "morph_before_skin": true
+  },
+  "facial_composition": {
+    "performance_id": "1e279372148df5ec5013cfaa",
+    "owner": "native_actor",
+    "deformation_sha256": "8a4d2eb022a3fe31f6cef7af1eeaf7f3eefb619ff9cd46420b2627a0ce428012",
+    "implementation_sha256": "8b61f3636604bc7f9693ad61935ac8397eacd266871d9d1328e4228defa3d8bd",
+    "rest_mesh_identity": "baa218f0328e95716a03a4757e9a5ee0e12709bd7ae2468a229a8315f321b4fd",
+    "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+    "time_seconds": 0.86,
+    "local_time_seconds": 0.86,
+    "weights": [
+      0.86,
+      0.43
+    ],
+    "max_facial_displacement_m": 0.0515999999999996,
+    "protected_facial_displacement_m": 0.0,
+    "order": "target-local facial morph then native actor skin",
+    "normal_policy": "target_linear",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "48671ffe0f95cbb8a7aed3d8b0f78c2ecd5829efbf4fa163d9e5a8edf7d4ce60",
+      "target_deltas_sha256": "ae13d095d9485206037b19166ff39be692c63a52c0488487df2064d5d980eae7",
+      "active_sha256": "2524f6c90bbb29507842e740b7dc0c86c25ad0de6c1894177d1e09053a6ede83",
+      "support_sha256": "396979fe7abc89f8b83942affa9e903fe3cbbfb742ee5e7c54b8a65cf1cacbcb",
+      "vertices": 66,
+      "targets": 2,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "minimum_normal_blend_length": 0.9937456416745958,
+    "protected_facial_normal_delta_max": 0.0,
+    "normal_semantics": "interpolated endpoint shading directions, then skin and normalization",
+    "body_motion_id": "bend",
+    "body_sample": {
+      "time": 0.86,
+      "pose": {
+        "joint_0": {
+          "rotation": [
+            0.038990240680041414,
+            0.019826664418936168,
+            -0.06091265181148334,
+            0.9971841922929907
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint_1": {
+          "rotation": [
+            0.0764958672418718,
+            0.07057878679265495,
+            0.17987885717808927,
+            0.9781669662639889
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "root_translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

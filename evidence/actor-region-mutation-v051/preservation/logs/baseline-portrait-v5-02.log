@@ -1,0 +1,64 @@
+{"runtime_limits": {"/sys/fs/cgroup/memory.max": "unavailable", "/sys/fs/cgroup/memory.events": "unavailable"}, "environment": {"IMAGINERY_ROOT": "/home/agent/imaginery-5e2d/repo", "PYTHONPATH": "/home/agent/imaginery-5e2d/repo/app:/home/agent/imaginery-5e2d/repo/tools", "IMAGINERY_RENDER_THREADS": "2", "IMAGINERY_PRESERVATION_NATIVE_SCENE": "0", "IMAGINERY_PRESERVATION_WORK_ROOT": "/workspace/library-files/imaginery-0aea-preservation-temporary", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "2", "MALLOC_ARENA_MAX": "2"}}
+{"stage": "worker_start", "rss_peak_kib": 25460}
+{"stage": "source_loaded", "rss_peak_kib": 75740}
+{"stage": "original_dependency_closure", "rss_peak_kib": 132576}
+{"stage": "source_frozen", "rss_peak_kib": 326776}
+{"stage": "frozen_closure_bound", "rss_peak_kib": 326776}
+Timeout (0:00:12)!
+Thread 0x00007f9e61771740 (most recent call first):
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/oral_region.py", line 146 in normalize
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/oral_region.py", line 144 in normalize
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/oral_region.py", line 152 in _json_content_identity
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/oral_region.py", line 134 in normalize
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/oral_region.py", line 144 in normalize
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/oral_region.py", line 146 in normalize
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/oral_region.py", line 144 in normalize
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/oral_region.py", line 144 in normalize
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/oral_region.py", line 152 in _json_content_identity
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/oral_region.py", line 97 in _scoped_json_content_identity
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/oral_region.py", line 115 in _json_content_identity
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/oral_region.py", line 173 in _checked_reference
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/ocular_region.py", line 374 in check
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/ocular_region.py", line 375 in check
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/ocular_region.py", line 375 in check
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/ocular_region.py", line 378 in validate_ocular_binding
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/face_body_composition.py", line 178 in _read
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/appearance_hair.py", line 464 in _parent_clock
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/appearance_hair.py", line 505 in resolve_attachments
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 92 in _prepare_snapshot
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+Timeout (0:00:12)!
+Thread 0x00007f9e61771740 (most recent call first):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 258 in iterencode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 200 in encode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 238 in dumps
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/store.py", line 15 in digest
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/face_body_composition.py", line 57 in _consume_face_admission
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/actor_normal_correction.py", line 365 in _read_checked
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/actor_normal_correction.py", line 413 in _apply_admitted
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/face_body_composition.py", line 297 in compose_actor_rest
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/actors.py", line 797 in prepare_actor_geometry
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 94 in _prepare_snapshot
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+Timeout (0:00:12)!
+Thread 0x00007f9e61771740 (most recent call first):
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/actor_surface.py", line 110 in _capture
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/actor_surface.py", line 202 in validate_binding
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/actor_surface.py", line 224 in retained_surface
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/material_coordinates.py", line 115 in _retained_owner
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/material_coordinates.py", line 168 in part_coordinates
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/material_coordinates.py", line 221 in compile_material_coordinates
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 98 in _prepare_snapshot
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+{"stage": "snapshot_prepared", "rss_peak_kib": 493568}
+{"stage": "consumer_fingerprints_complete", "rss_peak_kib": 493568}
+{"source": "portrait", "application": "baseline", "time_seconds": 0.5208333333333334, "parts": 20}

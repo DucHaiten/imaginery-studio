@@ -1,0 +1,34 @@
+{"runtime_limits": {"/sys/fs/cgroup/memory.max": "unavailable", "/sys/fs/cgroup/memory.events": "unavailable"}, "environment": {"IMAGINERY_ROOT": "/home/agent/imaginery-5e2d/repo", "PYTHONPATH": "/home/agent/imaginery-5e2d/repo/app:/home/agent/imaginery-5e2d/repo/tools", "IMAGINERY_RENDER_THREADS": "2", "IMAGINERY_PRESERVATION_NATIVE_SCENE": "0", "IMAGINERY_PRESERVATION_WORK_ROOT": "/workspace/library-files/imaginery-0aea-preservation-temporary", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "2", "MALLOC_ARENA_MAX": "2"}}
+{"stage": "worker_start", "rss_peak_kib": 25408}
+{"stage": "source_loaded", "rss_peak_kib": 75816}
+{"stage": "original_dependency_closure", "rss_peak_kib": 132468}
+{"stage": "source_frozen", "rss_peak_kib": 326856}
+{"stage": "frozen_closure_bound", "rss_peak_kib": 326856}
+Timeout (0:00:12)!
+Thread 0x00007f99c8b82740 (most recent call first):
+  File "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/numpy/_core/numeric.py", line 2531 in array_equal
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/actor_region_extension.py", line 443 in validate_extension
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/face_body_composition.py", line 222 in _read
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/appearance_hair.py", line 464 in _parent_clock
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/appearance_hair.py", line 505 in resolve_attachments
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 92 in _prepare_snapshot
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+Timeout (0:00:12)!
+Thread 0x00007f99c8b82740 (most recent call first):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 224 in iterencode
+{"stage": "snapshot_prepared", "rss_peak_kib": 507160}
+Timeout (0:00:12)!
+Thread 0x00007f99c8b82740 (most recent call first):
+  File "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/trimesh/exchange/ply.py", line 644 in _elements_to_kwargs
+  File "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/trimesh/exchange/ply.py", line 130 in load_ply
+  File "/home/agent/imaginery-5e2d/repo/tools/consume_face_normal_v051.py", line 242 in _native_arrays
+  File "/home/agent/imaginery-5e2d/repo/tools/qualify_character_refinement_v051.py", line 89 in native_fingerprints
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 140 in consumer_inputs
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 253 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+{"stage": "consumer_fingerprints_complete", "rss_peak_kib": 507160}
+{"source": "portrait", "application": "baseline", "time_seconds": 1.3583673469387756, "parts": 20}

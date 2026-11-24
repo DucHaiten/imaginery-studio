@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "source_entity_id": "ribbon",
+  "source_kind": "mesh",
+  "source": {
+    "material": "cloth"
+  },
+  "features": {
+    "geometry_operations": [
+      {
+        "operation": "actor_pose",
+        "actor_id": "ribbon-actor",
+        "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+        "method": "linear blend skinning with explicit inverse-bind and proper rest transforms"
+      }
+    ]
+  },
+  "path": "mesh.ply",
+  "binary_path": "mesh.bin",
+  "glb_path": "mesh.glb",
+  "manifest_path": "manifest.json",
+  "render_parts": true,
+  "parts": [
+    {
+      "id": "ribbon/fabric",
+      "source_entity_id": "ribbon",
+      "name": "fabric",
+      "material": "cloth",
+      "path": "part-253fed68859454dee682.ply",
+      "vertex_count": 96,
+      "triangle_count": 32,
+      "surfaces": [
+        "body"
+      ]
+    },
+    {
+      "id": "ribbon/unpainted-trim",
+      "source_entity_id": "ribbon",
+      "name": "unpainted-trim",
+      "material": "cloth",
+      "path": "part-d2729095cbde8d9fba0f.ply",
+      "vertex_count": 96,
+      "triangle_count": 32,
+      "surfaces": [
+        "body"
+      ]
+    },
+    {
+      "id": "ribbon/continuation",
+      "source_entity_id": "ribbon",
+      "name": "continuation",
+      "material": "cloth",
+      "path": "part-76aa2d74995ed519171e.ply",
+      "vertex_count": 36,
+      "triangle_count": 12,
+      "surfaces": [
+        "body"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "part": "fabric",
+      "material": "cloth",
+      "start": 0,
+      "count": 96
+    },
+    {
+      "part": "unpainted-trim",
+      "material": "cloth",
+      "start": 96,
+      "count": 96
+    },
+    {
+      "part": "continuation",
+      "material": "cloth",
+      "start": 192,
+      "count": 36
+    }
+  ],
+  "vertex_count": 228,
+  "triangle_count": 76,
+  "bounds": [
+    [
+      -0.11676669120788574,
+      -0.04878286272287369,
+      -0.6011047959327698
+    ],
+    [
+      0.15404070913791656,
+      0.08409474045038223,
+      1.1996345520019531
+    ]
+  ],
+  "layout": {
+    "positions": {
+      "offset": 0,
+      "byte_length": 2736,
+      "dtype": "<f4",
+      "components": 3
+    },
+    "normals": {
+      "offset": 2736,
+      "byte_length": 2736,
+      "dtype": "<f4",
+      "components": 3
+    },
+    "uv": {
+      "offset": 5472,
+      "byte_length": 1824,
+      "dtype": "<f4",
+      "components": 2
+    },
+    "indices": {
+      "offset": 7296,
+      "byte_length": 912,
+      "dtype": "<u4",
+      "components": 3
+    }
+  },
+  "byte_length": 8208,
+  "sha256": "0f3ee8c6d55f851cbfeaeff169161118163706e8cd69b569d3d15b5899906753",
+  "format": "ply",
+  "pixel_bake": false,
+  "artifact_hashes": {
+    "mesh.bin": "0f3ee8c6d55f851cbfeaeff169161118163706e8cd69b569d3d15b5899906753",
+    "mesh.glb": "327b3a8b483b7aa9dacaa13dddd4e6165a00928b2391b84bf34762310d7b152d",
+    "mesh.ply": "806ad27dfb2d10762cf3ab233d96bb6676cad73cf88cf26e98d6dca63d63961b",
+    "part-253fed68859454dee682.ply": "a9ded9ecb7a291da6972483387b4fdf478894453a1e961b1d0a3959016df46fb",
+    "part-76aa2d74995ed519171e.ply": "72bffd60b8d09bad79f23a745f7f6ae9064ff06f456f824ada809bae4f7903fa",
+    "part-d2729095cbde8d9fba0f.ply": "f52516b6e2beb82ad0928385c77c6b715f842d565fd4000e51709430809ade85"
+  },
+  "artifact_sha256": "806ad27dfb2d10762cf3ab233d96bb6676cad73cf88cf26e98d6dca63d63961b",
+  "actor_identity": "bf1d2d75594e9033edace27409b4e450ae972a212e9a3c9f33efc566958470db",
+  "deformation": {
+    "backend": "cpu",
+    "normal_policy": "skin",
+    "morph_before_skin": true
+  },
+  "facial_composition": {
+    "performance_id": "1e279372148df5ec5013cfaa",
+    "owner": "native_actor",
+    "deformation_sha256": "8a4d2eb022a3fe31f6cef7af1eeaf7f3eefb619ff9cd46420b2627a0ce428012",
+    "implementation_sha256": "8b61f3636604bc7f9693ad61935ac8397eacd266871d9d1328e4228defa3d8bd",
+    "rest_mesh_identity": "baa218f0328e95716a03a4757e9a5ee0e12709bd7ae2468a229a8315f321b4fd",
+    "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+    "time_seconds": 1.58,
+    "local_time_seconds": 1.58,
+    "weights": [
+      0.41999999999999993,
+      0.32599999999999996
+    ],
+    "max_facial_displacement_m": 0.0251999999999998,
+    "protected_facial_displacement_m": 0.0,
+    "order": "target-local facial morph then native actor skin",
+    "normal_policy": "target_linear",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "48671ffe0f95cbb8a7aed3d8b0f78c2ecd5829efbf4fa163d9e5a8edf7d4ce60",
+      "target_deltas_sha256": "ae13d095d9485206037b19166ff39be692c63a52c0488487df2064d5d980eae7",
+      "active_sha256": "2524f6c90bbb29507842e740b7dc0c86c25ad0de6c1894177d1e09053a6ede83",
+      "support_sha256": "396979fe7abc89f8b83942affa9e903fe3cbbfb742ee5e7c54b8a65cf1cacbcb",
+      "vertices": 66,
+      "targets": 2,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "minimum_normal_blend_length": 0.9937456416745958,
+    "protected_facial_normal_delta_max": 0.0,
+    "normal_semantics": "interpolated endpoint shading directions, then skin and normalization",
+    "body_motion_id": "bend",
+    "body_sample": {
+      "time": 1.58,
+      "pose": {
+        "joint_0": {
+          "rotation": [
+            0.0190553697586046,
+            0.00968971760607754,
+            -0.02976932388722352,
+            0.9993281691273268
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint_1": {
+          "rotation": [
+            0.03756719943867378,
+            0.03466131511648478,
+            0.08833869261254805,
+            0.9947781532322856
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "root_translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

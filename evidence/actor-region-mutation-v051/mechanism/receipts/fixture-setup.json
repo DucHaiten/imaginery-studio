@@ -1,0 +1,178 @@
+{
+  "schema": "imaginery.atomic-extended-fixture.v1",
+  "passed": true,
+  "fixture": "tests/test_actor_region_admission_v051.py::extended_seed exact production setup",
+  "project_id": "project_7df1380c7536",
+  "revision": 5,
+  "extension_response": {
+    "actor_id": "ribbon-actor",
+    "part_id": "continuation",
+    "region_extension_id": "7df515488f3059b5dc05511eaab268ea00259054848cce7e83b1135a58556fec",
+    "added_vertices": 12,
+    "added_triangles": 12,
+    "joined_source_edges": 2,
+    "source_boundary_vertices": 3,
+    "old_vertices_preserved": 54,
+    "rebound_performance_id": "1e279372148df5ec5013cfaa",
+    "normal_correction": {
+      "schema": "imaginery.actor-normal-correction-bake.v1",
+      "binding_identity": "286e0d56aa74a72286e2e38f1e0b5ce0e413206dc348e40071aa730d6f05e8e2",
+      "source_input_identity": "2af46b6f0bad12da45feca1e6aac69b2f8500e024fbb5b9cbdd6752e6cc40980",
+      "part_ids": [
+        "continuation",
+        "fabric"
+      ],
+      "owned_vertices": 39,
+      "source_clock_seconds": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "stored_clock_seconds": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "sample_count": 3,
+      "max_samples": 512,
+      "evaluated_states": 9,
+      "max_angle_error_degrees": 0.5,
+      "max_observed_angle_degrees": 0.382302709775047,
+      "key_angle_errors_degrees": [
+        4.4818752997411325e-08,
+        3.21694442691032e-07,
+        4.4818752997411325e-08
+      ],
+      "validated_intervals": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 1.0,
+          "probes": [
+            {
+              "time_seconds": 0.25,
+              "angle_error_degrees": 0.2847800575038347
+            },
+            {
+              "time_seconds": 0.5,
+              "angle_error_degrees": 0.382302709775047
+            },
+            {
+              "time_seconds": 0.75,
+              "angle_error_degrees": 0.289024740450095
+            }
+          ]
+        },
+        {
+          "start_seconds": 1.0,
+          "end_seconds": 2.0,
+          "probes": [
+            {
+              "time_seconds": 1.25,
+              "angle_error_degrees": 0.2890247404500949
+            },
+            {
+              "time_seconds": 1.5,
+              "angle_error_degrees": 0.38230270977504005
+            },
+            {
+              "time_seconds": 1.75,
+              "angle_error_degrees": 0.2847800575038275
+            }
+          ]
+        }
+      ],
+      "minimum_skin_singular_value": 0.9705320212516202,
+      "maximum_skin_condition": 1.0303627063333543,
+      "source_mutated": false,
+      "continuous_time_proven": false,
+      "source_rest_vertices_faces_normals_uv_rig_skin_morph_controls_preserved": true,
+      "scope": "sampled direction approximation, not continuous-time or image-quality acceptance"
+    },
+    "appearance": {
+      "method": "explicit source-coordinate material",
+      "material_id": "cloth"
+    },
+    "scope": "source upper region continuation on existing joints; no complete body rig",
+    "revision": 5,
+    "effects": {
+      "changed_domains": [
+        "geometry",
+        "motion"
+      ],
+      "invalidated_domains": [
+        "collider",
+        "export",
+        "geometry",
+        "lod",
+        "motion",
+        "observation",
+        "pose",
+        "render",
+        "skin_binding",
+        "uv"
+      ],
+      "basis": "actual source-field comparison; disk dependency bytes are checked at compute/publication"
+    }
+  },
+  "region_extension": {
+    "schema": "imaginery.actor-region-extension.v1",
+    "actor_id": "ribbon-actor",
+    "entity_id": "ribbon",
+    "profile": "explicit",
+    "source_part_id": "fabric",
+    "part_id": "continuation",
+    "definition": {
+      "source": {
+        "path": "geometry/oral_region/98e7e2e847d6fdf50d3b7ef9/full-ribbon-source.npz",
+        "sha256": "4cdcc01f5ce66c30f60175ffc86864713c173b8f52361721bf2a99f0e12d7033"
+      },
+      "source_part_id": "fabric"
+    },
+    "correspondence": {
+      "path": "geometry/oral_region/58c507af9c71a74ebc8182e5/region-correspondence.npz",
+      "sha256": "e64e665f32e731bbe41e49819cac89c933c46827f61ae15841230fc57fba5d21"
+    },
+    "previous_actor": {
+      "path": "geometry/ocular_region/ba526e9cd249be47f434aa8d48e9916f6c586bd2252e085d90ee21f4d88fe357/region-extension-previous-actor.json",
+      "sha256": "ba526e9cd249be47f434aa8d48e9916f6c586bd2252e085d90ee21f4d88fe357",
+      "content_identity": {
+        "schema": "imaginery.portable-json-reference.v1",
+        "sha256": "d3dcc088b2fbf31d2e2ed71d0f60892fbba0606c5a178204a0f02174a430c49f"
+      }
+    },
+    "old_vertex_count": 54,
+    "old_face_count": 64,
+    "bottom_z_m": -0.61,
+    "base_joint_id": "joint_0",
+    "seam_groups": [
+      [
+        0,
+        57
+      ],
+      [
+        1,
+        56
+      ],
+      [
+        2,
+        59
+      ]
+    ],
+    "appearance": {
+      "method": "explicit source-coordinate material",
+      "material_id": "cloth"
+    },
+    "skin_rule": "uniform graph harmonic extension; retained seam rows and lower base joint pinned; no influence reduction",
+    "scope": "source upper region continuation on existing joints; no complete body rig",
+    "prior_rest_skin_controls_and_surface_paint_preserved": true,
+    "id": "7df515488f3059b5dc05511eaab268ea00259054848cce7e83b1135a58556fec"
+  },
+  "timeline": {
+    "duration": 15.0,
+    "fps": 30,
+    "time": 0,
+    "tracks": [],
+    "evaluate": false
+  },
+  "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
+}

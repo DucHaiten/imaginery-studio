@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="46" time="6.321" timestamp="2026-11-24T20:44:47.865053+07:00" hostname="c00591facd44"><testcase classname="tests.test_cpu_render_replay_v051" name="test_sample_conservation_and_declared_cpu_or_other_backend_partitions[8-7-16-expected0]" time="0.001" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_sample_conservation_and_declared_cpu_or_other_backend_partitions[13-7-16-expected1]" time="0.000" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_sample_conservation_and_declared_cpu_or_other_backend_partitions[13-16-16-expected2]" time="0.000" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_sample_conservation_and_declared_cpu_or_other_backend_partitions[48-7-16-expected3]" time="0.001" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_sample_conservation_and_declared_cpu_or_other_backend_partitions[70-1000000-16-expected4]" time="0.000" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_sample_conservation_and_declared_cpu_or_other_backend_partitions[7-16-1-expected5]" time="0.000" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_sample_conservation_and_declared_cpu_or_other_backend_partitions[48-16-16-expected6]" time="0.000" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_sample_conservation_and_declared_cpu_or_other_backend_partitions[13-7-None-expected7]" time="0.000" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_each_cpu_pixel_stays_within_any_packet_aligned_native_task[1]" time="0.001" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_each_cpu_pixel_stays_within_any_packet_aligned_native_task[2]" time="0.000" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_each_cpu_pixel_stays_within_any_packet_aligned_native_task[4]" time="0.010" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_each_cpu_pixel_stays_within_any_packet_aligned_native_task[8]" time="0.000" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_each_cpu_pixel_stays_within_any_packet_aligned_native_task[16]" time="0.000" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_each_cpu_pixel_stays_within_any_packet_aligned_native_task[32]" time="0.000" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_retained_640_by_800_schedule_accounts_for_all_native_samples" time="0.000" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_native_packet_query_keeps_two_threads_and_does_not_install_exr_provider" time="0.328" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_missing_query_uses_explicit_one_sample_fallback" time="0.108" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_unknown_runtime_uses_explicit_one_sample_fallback" time="0.001" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_matching_query_rejects_changed_core_dependency" time="0.013" /><testcase classname="tests.test_cpu_render_replay_v051" name="test_matching_query_rejects_changed_native_binary" time="0.008" /><testcase classname="tests.test_native_exr_single_thread_v051" name="test_one_thread_native_piz_roundtrip_matches_two_thread_bytes[3]" time="0.833" /><testcase classname="tests.test_native_exr_single_thread_v051" name="test_one_thread_native_piz_roundtrip_matches_two_thread_bytes[4]" time="0.692" /><testcase classname="tests.test_native_exr_single_thread_v051" name="test_one_thread_native_piz_roundtrip_matches_two_thread_bytes[17]" time="0.886" /><testcase classname="tests.test_native_exr_provenance_v051" name="test_native_exr_payload_participates_in_implementation_identity[BUILD.json]" time="0.004" /><testcase classname="tests.test_native_exr_provenance_v051" name="test_native_exr_payload_participates_in_implementation_identity[imaginery_exr_threadpool.cpp]" time="0.002" /><testcase classname="tests.test_native_exr_provenance_v051" name="test_native_exr_payload_participates_in_implementation_identity[imaginery_exr_threadpool.so]" time="0.002" /><testcase classname="tests.test_native_exr_provenance_v051" name="test_installed_provider_rejects_changed_retained_build[BUILD.json]" time="0.008" /><testcase classname="tests.test_native_exr_provenance_v051" name="test_installed_provider_rejects_changed_retained_build[imaginery_exr_threadpool.cpp]" time="0.006" /><testcase classname="tests.test_native_exr_provenance_v051" name="test_installed_provider_rejects_changed_retained_build[imaginery_exr_threadpool.so]" time="0.007" /><testcase classname="tests.test_renderer.RendererTests" name="test_affine_sphere_and_closed_cylinder_preserve_source_dimensions" time="0.479" /><testcase classname="tests.test_renderer.RendererTests" name="test_cpu_denoise_keeps_raw_radiance_separate" time="0.592" /><testcase classname="tests.test_renderer.RendererTests" name="test_curve_endpoint_preserves_geometry_and_finite_derivatives" time="0.001"><failure message="imaginery.renderer.RendererError: The bundled native B-spline endpoint fix is missing">self = &lt;test_renderer.RendererTests testMethod=test_curve_endpoint_preserves_geometry_and_finite_derivatives&gt;
+
+    def test_curve_endpoint_preserves_geometry_and_finite_derivatives(self):
+        """Global v=1 must use the last segment and its endpoint, not index N."""
+        mi, dr = self.mi, self.dr
+        points = np.array([
+            [-.3, 0, 0, .01], [-.2, .03, .1, .01], [-.1, .06, .2, .01], [0, .12, .3, .01],
+            [.1, 0, 0, .01], [.2, .02, .1, .01], [.3, .08, .2, .01], [.4, .18, .3, .01],
+        ], dtype=np.float32)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "endpoint.curves"
+            lines = [" ".join(str(float(v)) for v in row) for row in points]
+            path.write_text("\n".join(lines[:4]) + "\n\n" + "\n".join(lines[4:]) + "\n")
+&gt;           backend = _native_curve_backend()
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_renderer.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_curve_backend():
+        """Load the verified endpoint fix without replacing upstream Mitsuba files.
+    
+        Mitsuba 3.9.1's curve partials can turn global v==1 into segment N and
+        gather past the N-element index buffer. The included plugin clamps that
+        segment to N-1 while preserving local v==1, geometry and native transport.
+        """
+        global _CURVE_BACKEND
+        if _CURVE_BACKEND is None:
+            root = Path(os.environ.get("IMAGINERY_ROOT", Path(__file__).resolve().parents[2]))
+            folder = root / "runtime" / "native"
+            manifest_path = folder / "CURVE_PLUGIN.json"
+            binary = folder / "plugins" / (_CURVE_PLUGIN_TYPE + (".dll" if os.name == "nt" else ".so"))
+            if not manifest_path.is_file() or not binary.is_file():
+&gt;               raise RendererError("The bundled native B-spline endpoint fix is missing")
+E               imaginery.renderer.RendererError: The bundled native B-spline endpoint fix is missing
+
+app/imaginery/renderer.py:211: RendererError</failure></testcase><testcase classname="tests.test_renderer.RendererTests" name="test_explicit_texture_factors_change_native_eval_and_render" time="0.539" /><testcase classname="tests.test_renderer.RendererTests" name="test_geometric_pick_keeps_alpha_surface_without_loading_maps" time="0.016" /><testcase classname="tests.test_renderer.RendererTests" name="test_hdr_emission_texture_is_actual_radiance" time="0.402" /><testcase classname="tests.test_renderer.RendererTests" name="test_imported_transmission_and_double_sided_materials_construct" time="0.046" /><testcase classname="tests.test_renderer.RendererTests" name="test_mesh_parts_texture_uv_and_stable_part" time="0.175" /><testcase classname="tests.test_renderer.RendererTests" name="test_metric_normal_matches_native_bump_for_both_uv_handednesses" time="0.044" /><testcase classname="tests.test_renderer.RendererTests" name="test_native_diffuse_eval_pdf_and_furnace" time="0.003" /><testcase classname="tests.test_renderer.RendererTests" name="test_native_frame_tiling_exr_and_revision" time="0.145" /><testcase classname="tests.test_renderer.RendererTests" name="test_opaque_tile_camera_matches_full_frame_rays_and_differentials" time="0.048" /><testcase classname="tests.test_renderer.RendererTests" name="test_picking_source_identity_and_profile" time="0.009" /><testcase classname="tests.test_renderer.RendererTests" name="test_release_native_before_postprocess_preserves_pixels_and_aovs" time="0.390" /><testcase classname="tests.test_renderer.RendererTests" name="test_unsupported_layers_cancel_and_neutral_mapping" time="0.002" /><testcase classname="tests.test_renderer.RendererTests" name="test_volume_and_hair_are_native_transport" time="0.055"><failure message="imaginery.renderer.RendererError: The bundled native B-spline endpoint fix is missing">self = &lt;test_renderer.RendererTests testMethod=test_volume_and_hair_are_native_transport&gt;
+
+    def test_volume_and_hair_are_native_transport(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            (p / "hair.curves").write_text("-.1 0 1 .008\n0 0 1.2 .008\n.1 0 1.4 .008\n.2 0 1.45 .006\n")
+            source = fixture()
+            source["materials"]["subject"] = {"type": "skin", "roughness": .12, "ior": 1.4,
+                "medium": {"sigma_a": [.4, 1.2, 3], "sigma_s": [5, 9, 12], "g": .2}}
+            source["materials"]["fiber"] = {"type": "hair", "roughness": .3}
+            source["entities"].append({"id": "fiber", "kind": "curves", "geometry": {"path": "hair.curves"}, "material": "fiber"})
+&gt;           result = render_snapshot(source, p, p / "volume", {"spp": 8})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_renderer.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/imaginery/renderer.py:1386: in call
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+app/imaginery/renderer.py:1438: in render_snapshot
+    scene, audit, s = _render_scene(source, project_dir, s)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/imaginery/renderer.py:1364: in _render_scene
+    scene, audit, actual_settings = _build(snapshot, project_dir, settings)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/imaginery/renderer.py:988: in _build
+    audit["native_curve_backend"] = _native_curve_backend()
+                                    ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_curve_backend():
+        """Load the verified endpoint fix without replacing upstream Mitsuba files.
+    
+        Mitsuba 3.9.1's curve partials can turn global v==1 into segment N and
+        gather past the N-element index buffer. The included plugin clamps that
+        segment to N-1 while preserving local v==1, geometry and native transport.
+        """
+        global _CURVE_BACKEND
+        if _CURVE_BACKEND is None:
+            root = Path(os.environ.get("IMAGINERY_ROOT", Path(__file__).resolve().parents[2]))
+            folder = root / "runtime" / "native"
+            manifest_path = folder / "CURVE_PLUGIN.json"
+            binary = folder / "plugins" / (_CURVE_PLUGIN_TYPE + (".dll" if os.name == "nt" else ".so"))
+            if not manifest_path.is_file() or not binary.is_file():
+&gt;               raise RendererError("The bundled native B-spline endpoint fix is missing")
+E               imaginery.renderer.RendererError: The bundled native B-spline endpoint fix is missing
+
+app/imaginery/renderer.py:211: RendererError</failure></testcase><testcase classname="tests.test_renderer.RendererTests" name="test_zero_emission_does_not_create_native_light" time="0.006" /></testsuite></testsuites>

@@ -1,0 +1,44 @@
+{"runtime_limits": {"/sys/fs/cgroup/memory.max": "unavailable", "/sys/fs/cgroup/memory.events": "unavailable"}, "environment": {"IMAGINERY_ROOT": "/home/agent/imaginery-0aea-fix", "PYTHONPATH": "/home/agent/imaginery-0aea-fix/app:/home/agent/imaginery-0aea-fix/tools", "IMAGINERY_RENDER_THREADS": "2", "IMAGINERY_PRESERVATION_NATIVE_SCENE": "0", "IMAGINERY_PRESERVATION_WORK_ROOT": "/workspace/library-files/imaginery-0aea-preservation-temporary", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "2", "MALLOC_ARENA_MAX": "2"}}
+{"stage": "worker_start", "rss_peak_kib": 25460}
+{"stage": "source_loaded", "rss_peak_kib": 79584}
+{"stage": "original_dependency_closure", "rss_peak_kib": 134252}
+{"stage": "source_frozen", "rss_peak_kib": 327052}
+{"stage": "frozen_closure_bound", "rss_peak_kib": 327052}
+Timeout (0:00:12)!
+Thread 0x00007f1970114740 (most recent call first):
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 555 in validate_oral_binding
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 598 in control_binding
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 653 in validate_control
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/face_body_composition.py", line 187 in _read
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/appearance_hair.py", line 464 in _parent_clock
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/appearance_hair.py", line 505 in resolve_attachments
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 92 in _prepare_snapshot
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+Timeout (0:00:12)!
+Thread 0x00007f1970114740 (most recent call first):
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/geometry_v050.py", line 33 in _normals
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/face_body_composition.py", line 128 in target_normal_basis
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/face_body_composition.py", line 212 in _read
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/face_body_composition.py", line 247 in compose_actor_rest
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/actors.py", line 797 in prepare_actor_geometry
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 94 in _prepare_snapshot
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+Timeout (0:00:12)!
+Thread 0x00007f1970114740 (most recent call first):
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/surface_paint.py", line 531 in _write_channel
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/surface_paint.py", line 669 in bake_surface_paint_material
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/authoring_surface_paint.py", line 217 in compile_surface_paint
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 120 in _prepare_snapshot
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+{"stage": "snapshot_prepared", "rss_peak_kib": 500616}
+{"stage": "consumer_fingerprints_complete", "rss_peak_kib": 500616}
+{"source": "portrait", "application": "candidate", "time_seconds": 1.8, "parts": 20}

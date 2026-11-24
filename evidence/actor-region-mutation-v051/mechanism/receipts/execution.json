@@ -1,0 +1,19 @@
+{
+  "main_harness": "run_atomic_source_export.py",
+  "main_harness_exit_code": 1,
+  "main_harness_stopping_point": "After both actual successful exports, ten rejection checks, both independent consumers and complete binary/accessor/image comparison; strict raw standard-document equality found generated naming differences.",
+  "finalizer": "finalize_atomic_source_export_v2.py",
+  "finalizer_route": "Read-only verification of six exact GLB metadata differences and five exact cache_hit observations on the retained actual outputs.",
+  "runtime": "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "IMAGINERY_ROOT": "/home/agent/imaginery-0aea-fix",
+    "IMAGINERY_RENDER_THREADS": "2",
+    "PYTHONPATH": "/home/agent/imaginery-0aea-fix/app:/home/agent/imaginery-0aea-fix/tools:/home/agent/imaginery-0aea-fix/tests",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "2",
+    "MALLOC_ARENA_MAX": "2"
+  },
+  "application_edited": false,
+  "original_113_suite_count_changed": false
+}

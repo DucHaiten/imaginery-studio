@@ -1,0 +1,118 @@
+{
+  "schema": "imaginery.actor-region-mutation-fix-result.v1",
+  "task_id": "P2-ACTOR-REGION-MUTATION-01",
+  "basis_implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "isolated_source": "/home/agent/imaginery-0aea-fix",
+  "frozen_source_modified": false,
+  "publication_performed": false,
+  "files": [
+    {
+      "path": "app/imaginery/actor_region_admission.py",
+      "sha256": "12834134cc70407d17edfd99bc75a0986fc43e464aae033dac4910cd43535888",
+      "bytes": 3663,
+      "base_sha256": null
+    },
+    {
+      "path": "app/imaginery/actors.py",
+      "sha256": "60f74aeb8672f41bbadce9de488d3d0580f11b32d8e070f5452f7a8d20cab43f",
+      "bytes": 72504,
+      "base_sha256": "fe1cc7e3736df27bfccde33d6ada52f69aae7e2cd574e03ca0e2e87d7921932c"
+    },
+    {
+      "path": "app/imaginery/face_performance.py",
+      "sha256": "5ede5ecb485e984546d921cb87ae45d703bd5f3febf0c93fea9559680688d72a",
+      "bytes": 35486,
+      "base_sha256": "1f616b59947b267a8ebc336265ed8a8c47bcbe5902f442a944e210d4111a5d35"
+    },
+    {
+      "path": "app/imaginery/service.py",
+      "sha256": "59785e05b6bfe549eea0835fe8b50df39122fc4508f721f403e5a6fb0045a14a",
+      "bytes": 39966,
+      "base_sha256": "8e880cf77d0cc946199fff78f841dd11ec763d2695dfa55f62a2ac86a1440dd7"
+    },
+    {
+      "path": "app/imaginery/store.py",
+      "sha256": "d32bd5bfd7fcb47a058520c03d592b5e61eb5c53dd0a6b09f85333ec547ccbd9",
+      "bytes": 33495,
+      "base_sha256": "cc6b40d6b6554b93503c78c0e1a4e801270c9a9530a24d456840b38449434851"
+    },
+    {
+      "path": "tests/test_actor_region_admission_v051.py",
+      "sha256": "b5c99a021387bad13366f43acc949cd0b394fac3ae67c868d5f143c718014481",
+      "bytes": 10978,
+      "base_sha256": null
+    },
+    {
+      "path": "docs/development/portrait_region_api_v051.md",
+      "sha256": "bf96d0d0b2430d76b4a9f471adcbeb7596095cb1fea3d23dc89383d058baad25",
+      "bytes": 7451,
+      "base_sha256": "9bca74e49660fd4f1699ec9aad5e01674f96a3528e5d5dd3e09367a7bf85571d"
+    }
+  ],
+  "patch": {
+    "path": "/home/agent/imaginery-0aea-fix/actor-region-mutation-fix.patch",
+    "sha256": "61960429e655444a10530fa0b7f0f6124725f87b4ba89e178371517d4864e128"
+  },
+  "tests": [
+    {
+      "path": "actor-control-final-tests.xml",
+      "sha256": "f9c65ef2e6f22b83fccb802af161636079d38b23f0b2207806a735205962f301",
+      "tests": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 42.287,
+      "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
+    }
+  ],
+  "total_passed": 113,
+  "scope": [
+    "actual source commit admission using unchanged region validator",
+    "early admission of unsupported asset-producing actor and facial operations",
+    "same resolver for facial target selection",
+    "preserve semantically unchanged default deformation representation",
+    "source/revision/history/timeline/file retention and actual native preparation/animated export",
+    "normal rebake and extension undo/redo remain supported"
+  ],
+  "consumer_changes": false,
+  "residual_limits": [
+    "No new motion, rig, skin or facial-control rebind is implemented. Unsupported generated control producers reject before assets are created.",
+    "Active recording may retain a failed-operation event for a pure mutation rejected at the shared commit boundary; source assets and source transaction remain unchanged.",
+    "The existing application-wide qualification evidence is not relabelled to this implementation. Parent will perform required bounded revalidation and publication separately."
+  ],
+  "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+  "basis": "frozen-fix-basis.json",
+  "preparation_tests": [
+    {
+      "path": "actor-control-tests.xml",
+      "sha256": "feeff34ebeefe6c4270e5a1cee6246584ad29535bd2cdfea411a84e93b2a6844",
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 9.8
+    },
+    {
+      "path": "actor-control-regression.xml",
+      "sha256": "4abef9494fb2e3c35ad39fabecbc75753018bf458041aecbf5f3f7468416d804",
+      "tests": 78,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 38.015
+    }
+  ],
+  "preparation_test_scope": "Retained earlier35 and78 passing receipts from isolated slim copy before unchanged vendor worker restoration; final identical113-case run below uses complete frozen application basis.",
+  "basis_sha256": "fbeeaec207db9c54543d42a634e8d22ac5b0d8390ee4f6c913d45f0f87a75a01",
+  "basis_file_count": 170,
+  "verification_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=app:tests /workspace/scratch/5eb037af064d/p1-runtime/bin/python -m pytest tests/test_actor_region_admission_v051.py tests/test_actor_region_extension_v051.py tests/test_actor_normal_correction_v051.py tests/test_store.py tests/test_service.py tests/test_actor_v050.py tests/test_face_normal_v051.py -q -p no:cacheprovider --basetemp=/home/agent/imaginery-0aea-fix/final-test-tmp --junitxml=/home/agent/imaginery-0aea-fix/actor-control-final-tests.xml",
+  "frozen_original_verified_file_count": 169,
+  "runtime_restoration": {
+    "path": "ink-runtime-restoration.json",
+    "sha256": "6bcf62a518595bc2f84e887c7bdfad8584db98520161dd28f2dc397b93f6596a",
+    "file_count": 491,
+    "bytes": 6823824,
+    "normalized_compiler_identity_sha256": "12210d386c725e57ae0cc80e03417b0e39b301c1261d8952b303d412f2291249",
+    "application_implementation_hash_unchanged": true
+  }
+}

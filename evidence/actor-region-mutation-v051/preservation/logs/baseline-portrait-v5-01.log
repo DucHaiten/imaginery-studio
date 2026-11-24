@@ -1,0 +1,59 @@
+{"runtime_limits": {"/sys/fs/cgroup/memory.max": "unavailable", "/sys/fs/cgroup/memory.events": "unavailable"}, "environment": {"IMAGINERY_ROOT": "/home/agent/imaginery-5e2d/repo", "PYTHONPATH": "/home/agent/imaginery-5e2d/repo/app:/home/agent/imaginery-5e2d/repo/tools", "IMAGINERY_RENDER_THREADS": "2", "IMAGINERY_PRESERVATION_NATIVE_SCENE": "0", "IMAGINERY_PRESERVATION_WORK_ROOT": "/workspace/library-files/imaginery-0aea-preservation-temporary", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "2", "MALLOC_ARENA_MAX": "2"}}
+{"stage": "worker_start", "rss_peak_kib": 25460}
+{"stage": "source_loaded", "rss_peak_kib": 75728}
+{"stage": "original_dependency_closure", "rss_peak_kib": 134768}
+{"stage": "source_frozen", "rss_peak_kib": 325568}
+{"stage": "frozen_closure_bound", "rss_peak_kib": 325568}
+Timeout (0:00:12)!
+Thread 0x00007f5d16a0c740 (most recent call first):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 168 in deepcopy
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 196 in _keep_alive
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 167 in deepcopy
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 196 in _deepcopy_list
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 136 in deepcopy
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 221 in _deepcopy_dict
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 136 in deepcopy
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 221 in _deepcopy_dict
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 136 in deepcopy
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 221 in _deepcopy_dict
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 136 in deepcopy
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 221 in _deepcopy_dict
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 136 in deepcopy
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/appearance_hair.py", line 492 in resolve_attachments
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 92 in _prepare_snapshot
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+Timeout (0:00:12)!
+Thread 0x00007f5d16a0c740 (most recent call first):
+  File "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/numpy/_core/einsumfunc.py", line 1608 in einsum
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/face_body_composition.py", line 85 in _normal_blend_minimum
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/face_body_composition.py", line 131 in target_normal_basis
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/face_body_composition.py", line 212 in _read
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/face_body_composition.py", line 245 in compose_actor_rest
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/actors.py", line 797 in prepare_actor_geometry
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 94 in _prepare_snapshot
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+Timeout (0:00:12)!
+Thread 0x00007f5d16a0c740 (most recent call first):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 258 in iterencode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 200 in encode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 238 in dumps
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/surface_domain.py", line 42 in _json_bytes
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/surface_domain.py", line 49 in _same_witness_value
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/surface_domain.py", line 566 in _validate
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/surface_domain.py", line 621 in read_surface_domain
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/material_coordinates.py", line 196 in paint_coordinate_map
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/authoring_surface_paint.py", line 210 in compile_surface_paint
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 120 in _prepare_snapshot
+  File "/home/agent/imaginery-5e2d/repo/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+{"stage": "snapshot_prepared", "rss_peak_kib": 483816}
+{"stage": "consumer_fingerprints_complete", "rss_peak_kib": 483816}
+{"source": "portrait", "application": "baseline", "time_seconds": 0.317, "parts": 20}

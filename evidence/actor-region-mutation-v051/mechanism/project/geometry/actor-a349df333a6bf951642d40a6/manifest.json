@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "source_entity_id": "ribbon",
+  "source_kind": "mesh",
+  "source": {
+    "material": "cloth"
+  },
+  "features": {
+    "geometry_operations": [
+      {
+        "operation": "actor_pose",
+        "actor_id": "ribbon-actor",
+        "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+        "method": "linear blend skinning with explicit inverse-bind and proper rest transforms"
+      }
+    ]
+  },
+  "path": "mesh.ply",
+  "binary_path": "mesh.bin",
+  "glb_path": "mesh.glb",
+  "manifest_path": "manifest.json",
+  "render_parts": true,
+  "parts": [
+    {
+      "id": "ribbon/fabric",
+      "source_entity_id": "ribbon",
+      "name": "fabric",
+      "material": "cloth",
+      "path": "part-253fed68859454dee682.ply",
+      "vertex_count": 96,
+      "triangle_count": 32,
+      "surfaces": [
+        "body"
+      ]
+    },
+    {
+      "id": "ribbon/unpainted-trim",
+      "source_entity_id": "ribbon",
+      "name": "unpainted-trim",
+      "material": "cloth",
+      "path": "part-d2729095cbde8d9fba0f.ply",
+      "vertex_count": 96,
+      "triangle_count": 32,
+      "surfaces": [
+        "body"
+      ]
+    },
+    {
+      "id": "ribbon/continuation",
+      "source_entity_id": "ribbon",
+      "name": "continuation",
+      "material": "cloth",
+      "path": "part-76aa2d74995ed519171e.ply",
+      "vertex_count": 36,
+      "triangle_count": 12,
+      "surfaces": [
+        "body"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "part": "fabric",
+      "material": "cloth",
+      "start": 0,
+      "count": 96
+    },
+    {
+      "part": "unpainted-trim",
+      "material": "cloth",
+      "start": 96,
+      "count": 96
+    },
+    {
+      "part": "continuation",
+      "material": "cloth",
+      "start": 192,
+      "count": 36
+    }
+  ],
+  "vertex_count": 228,
+  "triangle_count": 76,
+  "bounds": [
+    [
+      -0.07999999821186066,
+      -8.673617379884035e-19,
+      -0.6000000238418579
+    ],
+    [
+      0.07999999821186066,
+      0.05999999865889549,
+      1.2000000476837158
+    ]
+  ],
+  "layout": {
+    "positions": {
+      "offset": 0,
+      "byte_length": 2736,
+      "dtype": "<f4",
+      "components": 3
+    },
+    "normals": {
+      "offset": 2736,
+      "byte_length": 2736,
+      "dtype": "<f4",
+      "components": 3
+    },
+    "uv": {
+      "offset": 5472,
+      "byte_length": 1824,
+      "dtype": "<f4",
+      "components": 2
+    },
+    "indices": {
+      "offset": 7296,
+      "byte_length": 912,
+      "dtype": "<u4",
+      "components": 3
+    }
+  },
+  "byte_length": 8208,
+  "sha256": "2d3511634aa28cbfcf55963806dae4c4a01afb189d5e7d597378718105b04152",
+  "format": "ply",
+  "pixel_bake": false,
+  "artifact_hashes": {
+    "mesh.bin": "2d3511634aa28cbfcf55963806dae4c4a01afb189d5e7d597378718105b04152",
+    "mesh.glb": "9550972ad740190a34b6bb37f5f032621d7a2684fe98ff73dc407d76560a727c",
+    "mesh.ply": "e07395287d7f4deb64a14fd4848c51d514dbc63aba7935a500ea070f96f9288e",
+    "part-253fed68859454dee682.ply": "61ac835cc7ff5e5962b6897ab7ba79d7c72949d8e7b6e6103f683e5a80f4cffb",
+    "part-76aa2d74995ed519171e.ply": "e47f15a1d65a286171777aa5faeb27fac3f42173ab2e2536d68b9210b0cf8ea3",
+    "part-d2729095cbde8d9fba0f.ply": "ce190d46c39bb1b8a372aac9e26505c027c012e995a0bdc24ee08dad8841d716"
+  },
+  "artifact_sha256": "e07395287d7f4deb64a14fd4848c51d514dbc63aba7935a500ea070f96f9288e",
+  "actor_identity": "a349df333a6bf951642d40a633aaccd5f92602ce3b87f69feb05fb3883e09287",
+  "deformation": {
+    "backend": "cpu",
+    "normal_policy": "skin",
+    "morph_before_skin": true
+  },
+  "facial_composition": {
+    "performance_id": "1e279372148df5ec5013cfaa",
+    "owner": "native_actor",
+    "deformation_sha256": "8a4d2eb022a3fe31f6cef7af1eeaf7f3eefb619ff9cd46420b2627a0ce428012",
+    "implementation_sha256": "8b61f3636604bc7f9693ad61935ac8397eacd266871d9d1328e4228defa3d8bd",
+    "rest_mesh_identity": "baa218f0328e95716a03a4757e9a5ee0e12709bd7ae2468a229a8315f321b4fd",
+    "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+    "time_seconds": 2.0,
+    "local_time_seconds": 2.0,
+    "weights": [
+      0.0,
+      0.2
+    ],
+    "max_facial_displacement_m": 0.0,
+    "protected_facial_displacement_m": 0.0,
+    "order": "target-local facial morph then native actor skin",
+    "normal_policy": "target_linear",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "48671ffe0f95cbb8a7aed3d8b0f78c2ecd5829efbf4fa163d9e5a8edf7d4ce60",
+      "target_deltas_sha256": "ae13d095d9485206037b19166ff39be692c63a52c0488487df2064d5d980eae7",
+      "active_sha256": "2524f6c90bbb29507842e740b7dc0c86c25ad0de6c1894177d1e09053a6ede83",
+      "support_sha256": "396979fe7abc89f8b83942affa9e903fe3cbbfb742ee5e7c54b8a65cf1cacbcb",
+      "vertices": 66,
+      "targets": 2,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "minimum_normal_blend_length": 0.9937456416745958,
+    "protected_facial_normal_delta_max": 0.0,
+    "normal_semantics": "retained facial normal targets plus owned correction, then skin and normalization",
+    "body_motion_id": "bend",
+    "body_sample": {
+      "time": 2.0,
+      "pose": {
+        "joint_0": {
+          "euler_deg": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint_1": {
+          "euler_deg": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "root_translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "normal_correction": {
+      "schema": "imaginery.actor-normal-correction.v1",
+      "identity": "286e0d56aa74a72286e2e38f1e0b5ce0e413206dc348e40071aa730d6f05e8e2",
+      "method": "posed_area_pre_skin",
+      "implementation_sha256": "b5ae5d6ba3f5050b815f5867ca699b545f209501121512f1b4b8a405dd7f857f",
+      "part_ids": [
+        "continuation",
+        "fabric"
+      ],
+      "owned_vertices": 39,
+      "time_seconds": 2.0,
+      "sampled_time_seconds": 2.0,
+      "left_sample": 2,
+      "right_sample": 2,
+      "interpolation_fraction": 0.0,
+      "deformation_sha256": "1f153dec32aaf7f83656095775de34c963a7d5557f46928255ca90085d56d102",
+      "protected_normal_delta_max": 0.0,
+      "continuous_time_proven": false,
+      "max_sampled_angle_error_degrees": 0.382302709775047
+    }
+  }
+}

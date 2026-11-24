@@ -919,10 +919,14 @@ def dispatch_actor(service, name, args):
                       'normal_correction': copy.deepcopy(binding), 'measurement': report}
         elif name == 'actor.deformation':
             from .gpu_actor_adapter import deformation_options
-            actor['deformation'] = deformation_options({key: args[key] for key in ('backend', 'normal_policy') if key in args})
+            options = deformation_options({key: args[key] for key in ('backend', 'normal_policy') if key in args})
+            # Reasserting the active default must not replace an extension's
+            # retained absent/default representation with a different record.
+            if not actor.get('region_extension') or options != deformation_options(actor.get('deformation')):
+                actor['deformation'] = options
             # This transaction configures subsequent snapshot compilation; it
             # does not claim that a device has executed a native kernel.
-            result = {'actor_id': actor_id, 'status': 'configured', 'deformation': actor['deformation'],
+            result = {'actor_id': actor_id, 'status': 'configured', 'deformation': options,
                       'execution': 'deferred_until_snapshot_compilation'}
         elif name == 'actor.skin':
             if args.get('rebind_current', True):

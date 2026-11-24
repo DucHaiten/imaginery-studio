@@ -1,0 +1,353 @@
+{
+  "schema": "imaginery.atomic-region-rejections.v1",
+  "passed": true,
+  "operations": [
+    {
+      "case": "root_translation",
+      "operation": "actor.pose",
+      "arguments": {
+        "actor_id": "ribbon-actor",
+        "root_translation": [
+          0.1,
+          0,
+          0
+        ],
+        "expected_revision": 5
+      },
+      "error": {
+        "type": "ValueError",
+        "message": "Region extension changed retained motion or deformation controls"
+      },
+      "checks": {
+        "source_exact": true,
+        "persisted_source_exact": true,
+        "revision_exact": true,
+        "timeline_exact": true,
+        "history_exact": true,
+        "redo_exact": true,
+        "all_project_files_exact": true,
+        "expected_extension_invariant_rejection": true
+      },
+      "passed": true
+    },
+    {
+      "case": "joint_pose",
+      "operation": "actor.pose",
+      "arguments": {
+        "actor_id": "ribbon-actor",
+        "pose": {
+          "joint_0": {
+            "euler_deg": [
+              4,
+              0,
+              0
+            ]
+          }
+        },
+        "expected_revision": 5
+      },
+      "error": {
+        "type": "ValueError",
+        "message": "Region extension changed retained motion or deformation controls"
+      },
+      "checks": {
+        "source_exact": true,
+        "persisted_source_exact": true,
+        "revision_exact": true,
+        "timeline_exact": true,
+        "history_exact": true,
+        "redo_exact": true,
+        "all_project_files_exact": true,
+        "expected_extension_invariant_rejection": true
+      },
+      "passed": true
+    },
+    {
+      "case": "sampled_motion_pose",
+      "operation": "actor.pose",
+      "arguments": {
+        "actor_id": "ribbon-actor",
+        "motion_id": "bend",
+        "time": 1.0,
+        "expected_revision": 5
+      },
+      "error": {
+        "type": "ValueError",
+        "message": "Region extension changed retained motion or deformation controls"
+      },
+      "checks": {
+        "source_exact": true,
+        "persisted_source_exact": true,
+        "revision_exact": true,
+        "timeline_exact": true,
+        "history_exact": true,
+        "redo_exact": true,
+        "all_project_files_exact": true,
+        "expected_extension_invariant_rejection": true
+      },
+      "passed": true
+    },
+    {
+      "case": "ik",
+      "operation": "actor.ik",
+      "arguments": {
+        "actor_id": "ribbon-actor",
+        "targets": [
+          {
+            "joint_id": "joint_1",
+            "position": [
+              0.1,
+              0.004999999888241296,
+              1.200000047683716
+            ]
+          }
+        ],
+        "root_translation": [
+          0.1,
+          0,
+          0
+        ],
+        "accept_best": true,
+        "expected_revision": 5
+      },
+      "error": {
+        "type": "ValueError",
+        "message": "Region extension changed retained motion or deformation controls"
+      },
+      "checks": {
+        "source_exact": true,
+        "persisted_source_exact": true,
+        "revision_exact": true,
+        "timeline_exact": true,
+        "history_exact": true,
+        "redo_exact": true,
+        "all_project_files_exact": true,
+        "expected_extension_invariant_rejection": true
+      },
+      "passed": true
+    },
+    {
+      "case": "deformation_backend",
+      "operation": "actor.deformation",
+      "arguments": {
+        "actor_id": "ribbon-actor",
+        "backend": "d3d12",
+        "normal_policy": "skin",
+        "expected_revision": 5
+      },
+      "error": {
+        "type": "ValueError",
+        "message": "Region extension changed retained motion or deformation controls"
+      },
+      "checks": {
+        "source_exact": true,
+        "persisted_source_exact": true,
+        "revision_exact": true,
+        "timeline_exact": true,
+        "history_exact": true,
+        "redo_exact": true,
+        "all_project_files_exact": true,
+        "expected_extension_invariant_rejection": true
+      },
+      "passed": true
+    },
+    {
+      "case": "deformation_normals",
+      "operation": "actor.deformation",
+      "arguments": {
+        "actor_id": "ribbon-actor",
+        "backend": "cpu",
+        "normal_policy": "geometry",
+        "expected_revision": 5
+      },
+      "error": {
+        "type": "ValueError",
+        "message": "Region extension changed retained motion or deformation controls"
+      },
+      "checks": {
+        "source_exact": true,
+        "persisted_source_exact": true,
+        "revision_exact": true,
+        "timeline_exact": true,
+        "history_exact": true,
+        "redo_exact": true,
+        "all_project_files_exact": true,
+        "expected_extension_invariant_rejection": true
+      },
+      "passed": true
+    },
+    {
+      "case": "retarget",
+      "operation": "actor.retarget",
+      "arguments": {
+        "actor_id": "ribbon-actor",
+        "source_actor_id": "ribbon-actor",
+        "motion_id": "new-motion",
+        "frames": [
+          {
+            "time": 0.0,
+            "pose": {
+              "joint_0": {
+                "euler_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "joint_1": {
+                "euler_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "root_translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "time": 1.0,
+            "pose": {
+              "joint_0": {
+                "euler_deg": [
+                  4.999999999999998,
+                  3.0000000000000044,
+                  -8.000000000000002
+                ]
+              },
+              "joint_1": {
+                "euler_deg": [
+                  11.999999999999998,
+                  6.999999999999997,
+                  25.000000000000004
+                ]
+              }
+            },
+            "root_translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "time": 2.0,
+            "pose": {
+              "joint_0": {
+                "euler_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "joint_1": {
+                "euler_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "root_translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "expected_revision": 5
+      },
+      "error": {
+        "type": "ValueError",
+        "message": "Region extension changed retained motion or deformation controls"
+      },
+      "checks": {
+        "source_exact": true,
+        "persisted_source_exact": true,
+        "revision_exact": true,
+        "timeline_exact": true,
+        "history_exact": true,
+        "redo_exact": true,
+        "all_project_files_exact": true,
+        "expected_extension_invariant_rejection": true
+      },
+      "passed": true
+    },
+    {
+      "case": "facial_clock",
+      "operation": "face.compose_body",
+      "arguments": {
+        "actor_id": "ribbon-actor",
+        "performance_id": "1e279372148df5ec5013cfaa",
+        "normal_policy": "target_linear",
+        "body_motion_id": "bend",
+        "start_seconds": 0.25,
+        "expected_revision": 5
+      },
+      "error": {
+        "type": "ValueError",
+        "message": "Region extension changed the retained facial clock or body composition"
+      },
+      "checks": {
+        "source_exact": true,
+        "persisted_source_exact": true,
+        "revision_exact": true,
+        "timeline_exact": true,
+        "history_exact": true,
+        "redo_exact": true,
+        "all_project_files_exact": true,
+        "expected_extension_invariant_rejection": true
+      },
+      "passed": true
+    },
+    {
+      "case": "skin_producer",
+      "operation": "actor.skin",
+      "arguments": {
+        "actor_id": "ribbon-actor",
+        "expected_revision": 5
+      },
+      "error": {
+        "type": "ValueError",
+        "message": "actor.skin requires a region-extension rebind that is not supported; the retained rig, skin and facial/motion controls are unchanged"
+      },
+      "checks": {
+        "source_exact": true,
+        "persisted_source_exact": true,
+        "revision_exact": true,
+        "timeline_exact": true,
+        "history_exact": true,
+        "redo_exact": true,
+        "all_project_files_exact": true,
+        "expected_extension_invariant_rejection": true
+      },
+      "passed": true
+    },
+    {
+      "case": "facial_audio_producer",
+      "operation": "face.from_audio",
+      "arguments": {
+        "entity_id": "ribbon",
+        "audio": "absent.wav",
+        "expected_revision": 5
+      },
+      "error": {
+        "type": "ValueError",
+        "message": "face.from_audio requires a region-extension rebind that is not supported; the retained rig, skin and facial/motion controls are unchanged"
+      },
+      "checks": {
+        "source_exact": true,
+        "persisted_source_exact": true,
+        "revision_exact": true,
+        "timeline_exact": true,
+        "history_exact": true,
+        "redo_exact": true,
+        "all_project_files_exact": true,
+        "expected_extension_invariant_rejection": true
+      },
+      "passed": true
+    }
+  ]
+}

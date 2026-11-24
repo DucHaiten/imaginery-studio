@@ -1,0 +1,30 @@
+{
+  "schema": "imaginery.failed-direct-export-attempt.v1",
+  "execution": "Unchanged production assets.export_glb, one saved compiled snapshot plus authoritative source_snapshot",
+  "app_code_changed": false,
+  "shell_exit_code": 137,
+  "observed_shell_message": "Killed",
+  "completed": false,
+  "stage_last_observed": "production_exporter_started",
+  "output_glb_exists": false,
+  "final_rss_available": false,
+  "reason_final_rss_unavailable": "The direct process was killed before its final receipt; this attempt had no surviving supervisor.",
+  "log": {
+    "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded-export.log",
+    "sha256": "994378f43c210dbc2fab45c5084e7d307d830a42c14c6b14722663c70754c7d9",
+    "bytes": 119
+  },
+  "driver": {
+    "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded_export.py",
+    "sha256": "42a1755b6a27622e0a494e2902e1c72b44ab37dec2b80eff420a63cab65691e1",
+    "bytes": 3169
+  },
+  "input_source": {
+    "path": "/workspace/library-files/imaginery-task-0aea-delivery/source/project.json",
+    "sha256": "e1f8be8db01827d974829cf24540570e2e1aab02727ee0bd35e4c46271387512",
+    "bytes": 12471655
+  },
+  "failed_attempt_compiled_time_seconds": 0.0,
+  "authoritative_source_time_seconds": 1.8,
+  "compiled_clock_scope": "The first direct attempt used sample0 and produced no artifact. The next bounded attempt selects the existing sample matching the authored current clock, preserving the ordinary animated-export preparation contract."
+}

@@ -1,0 +1,34 @@
+{"runtime_limits": {"/sys/fs/cgroup/memory.max": "unavailable", "/sys/fs/cgroup/memory.events": "unavailable"}, "environment": {"IMAGINERY_ROOT": "/home/agent/imaginery-0aea-fix", "PYTHONPATH": "/home/agent/imaginery-0aea-fix/app:/home/agent/imaginery-0aea-fix/tools", "IMAGINERY_RENDER_THREADS": "2", "IMAGINERY_PRESERVATION_NATIVE_SCENE": "0", "IMAGINERY_PRESERVATION_WORK_ROOT": "/workspace/library-files/imaginery-0aea-preservation-temporary", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "2", "MALLOC_ARENA_MAX": "2"}}
+{"stage": "worker_start", "rss_peak_kib": 25440}
+{"stage": "source_loaded", "rss_peak_kib": 79572}
+{"stage": "original_dependency_closure", "rss_peak_kib": 134208}
+{"stage": "source_frozen", "rss_peak_kib": 326900}
+{"stage": "frozen_closure_bound", "rss_peak_kib": 326900}
+Timeout (0:00:12)!
+Thread 0x00007f0f26f4e740 (most recent call first):
+  File "/workspace/scratch/5eb037af064d/p1-runtime/lib/python3.12/site-packages/numpy/_core/einsumfunc.py", line 1608 in einsum
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/face_body_composition.py", line 85 in _normal_blend_minimum
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/face_body_composition.py", line 131 in target_normal_basis
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/face_body_composition.py", line 212 in _read
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/appearance_hair.py", line 464 in _parent_clock
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/appearance_hair.py", line 505 in resolve_attachments
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 92 in _prepare_snapshot
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+Timeout (0:00:12)!
+Thread 0x00007f0f26f4e740 (most recent call first):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 197 in _deepcopy_list
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 136 in deepcopy
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 196 in _deepcopy_list
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 136 in deepcopy
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 221 in _deepcopy_dict
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py", line 136 in deepcopy
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/face_body_composition.py", line 254 in compose_actor_rest
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/actors.py", line 797 in prepare_actor_geometry
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 94 in _prepare_snapshot
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>

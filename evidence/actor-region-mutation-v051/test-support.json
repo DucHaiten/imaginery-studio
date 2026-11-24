@@ -1,0 +1,613 @@
+{
+  "schema": "imaginery.actor-region-admission-test-support.v1",
+  "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+  "passed": true,
+  "tests": 113,
+  "admission_tests": 35,
+  "renderer_tests": 46,
+  "actor_xml": {
+    "path": "evidence/actor-region-mutation-v051/fix/actor-control-final-tests.xml",
+    "sha256": "f9c65ef2e6f22b83fccb802af161636079d38b23f0b2207806a735205962f301",
+    "bytes": 17659
+  },
+  "renderer_xml": {
+    "path": "evidence/actor-region-mutation-v051/delivery/renderer-final-tests.xml",
+    "sha256": "1e7fb1c06969b64bda4e95d66df9a773a65550b2fc59dbd2524b5ed2099b67f2",
+    "bytes": 6960
+  },
+  "executed_test_sources": [
+    {
+      "path": "tests/test_actor_normal_correction_v051.py",
+      "sha256": "b8b7faa109ad237dca212b531d90553be03a0d58030fb543bb4582e5ab96e45c",
+      "bytes": 9353
+    },
+    {
+      "path": "tests/test_actor_region_admission_v051.py",
+      "sha256": "b5c99a021387bad13366f43acc949cd0b394fac3ae67c868d5f143c718014481",
+      "bytes": 10978
+    },
+    {
+      "path": "tests/test_actor_region_extension_v051.py",
+      "sha256": "4d846dfcdf9c2655381bca2196ba36bafe532ba6a1089e026e639285a219d7a8",
+      "bytes": 22039
+    },
+    {
+      "path": "tests/test_actor_v050.py",
+      "sha256": "8ae69c58da5c909725d32d1647b052471b86848e2e05df08d193f092d85e1cff",
+      "bytes": 11815
+    },
+    {
+      "path": "tests/test_cpu_render_replay_v051.py",
+      "sha256": "72940ac516c2a379564b626c4b1889e1c48d2dfc1a696c5ed7793808569a0cdb",
+      "bytes": 5328
+    },
+    {
+      "path": "tests/test_face_normal_v051.py",
+      "sha256": "4993903bc923d603f153885fcf6d1404e841e242ed9a5de91e1f7be1df089c7d",
+      "bytes": 10358
+    },
+    {
+      "path": "tests/test_native_exr_provenance_v051.py",
+      "sha256": "750716125237263714456955580c069e3bcf53d3bc0cd29ec435c5e789510e98",
+      "bytes": 2217
+    },
+    {
+      "path": "tests/test_native_exr_single_thread_v051.py",
+      "sha256": "836621ff0a1b404621656b538c35c23afcd53959428a54a677e1f140edf83749",
+      "bytes": 2148
+    },
+    {
+      "path": "tests/test_renderer.py",
+      "sha256": "0108caa8a36a4fcd96e0a6d4214af966505fb7b942e43dcf378001dd70f4f44d",
+      "bytes": 22006
+    },
+    {
+      "path": "tests/test_service.py",
+      "sha256": "694e4680083089abc5d54b948c1ba2a037b6ce5cd08506ca660b1935d3887d00",
+      "bytes": 6104
+    },
+    {
+      "path": "tests/test_store.py",
+      "sha256": "c078ba64ee9851cc0f1a5d6428fb64897d829ed7265cbc598202f76460e67090",
+      "bytes": 2189
+    }
+  ],
+  "named_exit_support": {
+    "unsupported_actor_mutations_reject_before_source_commit": [
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[root_translation]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[joint_pose]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[motion_pose]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[ik]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[deformation_backend]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[deformation_normals]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[retarget]",
+      "test_source_replace_cannot_bypass_region_control_ownership[pose]",
+      "test_source_replace_cannot_bypass_region_control_ownership[root_translation]",
+      "test_source_replace_cannot_bypass_region_control_ownership[motion]",
+      "test_source_replace_cannot_bypass_region_control_ownership[deformation]",
+      "test_source_replace_cannot_bypass_region_control_ownership[facial_clock]",
+      "test_source_replace_cannot_bypass_region_control_ownership[facial_body_motion]",
+      "test_source_replace_cannot_bypass_region_control_ownership[extension_removed]",
+      "test_source_replace_cannot_bypass_region_control_ownership[extension_replaced]",
+      "test_source_replace_cannot_bypass_region_control_ownership[owner_removed]",
+      "test_source_replace_cannot_bypass_region_control_ownership[entity_removed]"
+    ],
+    "asset_producing_region_changes_reject_before_file_write": [
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.rig-args0]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.rig-args1]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.skin-args2]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.gait-args3]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.gait_from_world-args4]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.motion_from_video-args5]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.bind_oral_region-args6]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.bind_ocular_region-args7]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.animate_ocular-args8]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.from_audio-args9]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.from_video-args10]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[media.speech_to_face-args11]",
+      "test_inferred_face_target_and_nested_speech_use_the_existing_target_resolver"
+    ],
+    "unchanged_operations_and_normal_rebakes_remain_valid": [
+      "test_unchanged_pose_and_default_deformation_keep_exact_actor_and_normals",
+      "test_normal_rebake_and_scene_edits_keep_original_extension_consumable",
+      "test_extension_undo_redo_retains_the_declared_reversible_path"
+    ],
+    "rejected_operations_preserve_project_revision_timeline_and_assets": [
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[root_translation]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[joint_pose]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[motion_pose]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[ik]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[deformation_backend]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[deformation_normals]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[retarget]",
+      "test_source_replace_cannot_bypass_region_control_ownership[pose]",
+      "test_source_replace_cannot_bypass_region_control_ownership[root_translation]",
+      "test_source_replace_cannot_bypass_region_control_ownership[motion]",
+      "test_source_replace_cannot_bypass_region_control_ownership[deformation]",
+      "test_source_replace_cannot_bypass_region_control_ownership[facial_clock]",
+      "test_source_replace_cannot_bypass_region_control_ownership[facial_body_motion]",
+      "test_source_replace_cannot_bypass_region_control_ownership[extension_removed]",
+      "test_source_replace_cannot_bypass_region_control_ownership[extension_replaced]",
+      "test_source_replace_cannot_bypass_region_control_ownership[owner_removed]",
+      "test_source_replace_cannot_bypass_region_control_ownership[entity_removed]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.rig-args0]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.rig-args1]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.skin-args2]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.gait-args3]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.gait_from_world-args4]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.motion_from_video-args5]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.bind_oral_region-args6]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.bind_ocular_region-args7]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.animate_ocular-args8]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.from_audio-args9]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.from_video-args10]",
+      "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[media.speech_to_face-args11]",
+      "test_existing_facial_performance_cannot_change_the_extended_clock",
+      "test_stale_revision_still_rejects_before_region_producer_admission"
+    ],
+    "original_extension_still_prepares_and_exports_after_rejections": [
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[root_translation]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[joint_pose]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[motion_pose]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[ik]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[deformation_backend]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[deformation_normals]",
+      "test_actual_public_actor_mutations_reject_without_source_or_asset_change[retarget]",
+      "test_normal_rebake_and_scene_edits_keep_original_extension_consumable"
+    ]
+  },
+  "actual_testcases": [
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_actual_public_actor_mutations_reject_without_source_or_asset_change[root_translation]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_actual_public_actor_mutations_reject_without_source_or_asset_change[joint_pose]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_actual_public_actor_mutations_reject_without_source_or_asset_change[motion_pose]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_actual_public_actor_mutations_reject_without_source_or_asset_change[ik]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_actual_public_actor_mutations_reject_without_source_or_asset_change[deformation_backend]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_actual_public_actor_mutations_reject_without_source_or_asset_change[deformation_normals]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_actual_public_actor_mutations_reject_without_source_or_asset_change[retarget]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_source_replace_cannot_bypass_region_control_ownership[pose]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_source_replace_cannot_bypass_region_control_ownership[root_translation]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_source_replace_cannot_bypass_region_control_ownership[motion]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_source_replace_cannot_bypass_region_control_ownership[deformation]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_source_replace_cannot_bypass_region_control_ownership[facial_clock]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_source_replace_cannot_bypass_region_control_ownership[facial_body_motion]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_source_replace_cannot_bypass_region_control_ownership[extension_removed]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_source_replace_cannot_bypass_region_control_ownership[extension_replaced]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_source_replace_cannot_bypass_region_control_ownership[owner_removed]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_source_replace_cannot_bypass_region_control_ownership[entity_removed]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.rig-args0]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.rig-args1]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.skin-args2]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.gait-args3]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.gait_from_world-args4]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[actor.motion_from_video-args5]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.bind_oral_region-args6]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.bind_ocular_region-args7]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.animate_ocular-args8]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.from_audio-args9]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[face.from_video-args10]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_unsupported_asset_producers_stop_before_input_processing_or_file_writes[media.speech_to_face-args11]"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_inferred_face_target_and_nested_speech_use_the_existing_target_resolver"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_existing_facial_performance_cannot_change_the_extended_clock"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_stale_revision_still_rejects_before_region_producer_admission"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_unchanged_pose_and_default_deformation_keep_exact_actor_and_normals"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_normal_rebake_and_scene_edits_keep_original_extension_consumable"
+    },
+    {
+      "class": "tests.test_actor_region_admission_v051",
+      "name": "test_extension_undo_redo_retains_the_declared_reversible_path"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_public_extension_preserves_source_and_paint_in_one_undo_revision"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_native_seam_positions_and_normals_match_at_independent_times"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_relocated_source_and_animated_glb_consume_the_owned_seam"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_stale_source_and_nonboundary_source_fail_without_committing"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_relabelled_seam_and_partial_normal_ownership_are_rejected"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_discoverable_mcp_route_runs_the_same_public_transaction"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_changed_full_source_bytes_reject_before_commit"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_pinned_source_references_survive_capture_and_portable_reopen"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_legacy_region_dependency_records_still_authenticate_bytes"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_malformed_full_source_rejects_without_source_commit[nonfinite_position]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_malformed_full_source_rejects_without_source_commit[complex_position]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_malformed_full_source_rejects_without_source_commit[floating_faces]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_malformed_full_source_rejects_without_source_commit[reversed_retained_face]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_malformed_full_source_rejects_without_source_commit[duplicate_triangle]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_malformed_full_source_rejects_without_source_commit[mapping_outside]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_malformed_full_source_rejects_without_source_commit[nonfinite_uv]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_malformed_full_source_rejects_without_source_commit[complex_uv]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_malformed_full_source_rejects_without_source_commit[collapsed_triangle]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_invalid_boundary_topology_rejects_before_source_commit[missing_reservation-reserve the complete original crop]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_invalid_boundary_topology_rejects_before_source_commit[adjacent_winding-inconsistent adjacent triangle winding]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_invalid_boundary_topology_rejects_before_source_commit[nonmanifold_edge-nonmanifold edge]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_invalid_boundary_topology_rejects_before_source_commit[point_only_contact-unowned point-only seam]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_unsigned_source_coordinates_keep_oriented_surface_directions"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_makehuman_appearance_refuses_unmapped_atlas_channels[roughness]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_makehuman_appearance_refuses_unmapped_atlas_channels[normal]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_makehuman_appearance_refuses_unmapped_atlas_channels[opacity]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_makehuman_appearance_refuses_unmapped_atlas_channels[emission]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_makehuman_appearance_refuses_unmapped_atlas_channels[fields]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_makehuman_appearance_refuses_unmapped_atlas_channels[uv_scale]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_makehuman_appearance_refuses_unmapped_atlas_channels[uv_offset]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_makehuman_appearance_retains_scalar_channels_and_original_material"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_valid_region_consumers_do_not_require_a_normal_correction_track"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_region_ownership_is_checked_without_optional_normal_correction[binding_identity]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_region_ownership_is_checked_without_optional_normal_correction[dependency_hash]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_region_ownership_is_checked_without_optional_normal_correction[dependency_bytes]"
+    },
+    {
+      "class": "tests.test_actor_region_extension_v051",
+      "name": "test_region_ownership_is_checked_without_optional_normal_correction[seam]"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_adaptive_track_corrects_variable_skin_surface_and_preserves_other_parts"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_body_clock_can_continue_after_facial_end"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_failed_sample_cap_keeps_source_and_creates_no_track"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_source_changes_require_an_explicit_rebake[skin]"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_source_changes_require_an_explicit_rebake[static_pose]"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_source_changes_require_an_explicit_rebake[root_translation]"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_source_changes_require_an_explicit_rebake[motion]"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_source_changes_require_an_explicit_rebake[source_normal]"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_payload_corruption_and_rehashed_outside_ownership_are_rejected"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_ownership_cannot_be_relabelled_without_matching_support"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_portable_relocation_keeps_semantic_binding_and_actual_normal_replay"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_unsupported_clock_and_normal_representation_are_explicit[loop-True-looping]"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_unsupported_clock_and_normal_representation_are_explicit[start_seconds-0.1-start_seconds]"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_unsupported_clock_and_normal_representation_are_explicit[normal_policy-geometry-target_linear]"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_nonfinite_and_singular_skin_direction_solves_are_rejected"
+    },
+    {
+      "class": "tests.test_actor_normal_correction_v051",
+      "name": "test_apply_rejects_negative_or_nonfinite_time"
+    },
+    {
+      "class": "tests.test_store",
+      "name": "test_persistent_transactions_and_revision_conflict"
+    },
+    {
+      "class": "tests.test_store",
+      "name": "test_partial_journal_is_not_a_commit"
+    },
+    {
+      "class": "tests.test_store",
+      "name": "test_selection_preserves_scene_revision_and_undo"
+    },
+    {
+      "class": "tests.test_store",
+      "name": "test_timeline_roundtrip_and_evaluation"
+    },
+    {
+      "class": "tests.test_service",
+      "name": "test_mcp_lifecycle_edit_and_conflict"
+    },
+    {
+      "class": "tests.test_service",
+      "name": "test_two_process_views_refresh_before_edit"
+    },
+    {
+      "class": "tests.test_service",
+      "name": "test_mesh_source_and_bundle_roundtrip"
+    },
+    {
+      "class": "tests.test_service",
+      "name": "test_import_record_bundle_keeps_canonical_source_and_reopens_independently"
+    },
+    {
+      "class": "tests.test_service",
+      "name": "test_mesh_vertex_edits_recompile_and_import_metadata_does_not_delete_geometry"
+    },
+    {
+      "class": "tests.test_actor_v050",
+      "name": "test_raw_axis_rig_uses_heldout_geometry_and_rejects_ambiguous_axis"
+    },
+    {
+      "class": "tests.test_actor_v050",
+      "name": "test_skin_is_normalized_continuous_at_seams_and_rest_is_identity"
+    },
+    {
+      "class": "tests.test_actor_v050",
+      "name": "test_ik_measures_solution_and_unreachable_target_without_claiming_success"
+    },
+    {
+      "class": "tests.test_actor_v050",
+      "name": "test_retarget_different_rest_frame_proportions_and_seek_are_pure"
+    },
+    {
+      "class": "tests.test_actor_v050",
+      "name": "test_gait_uses_measured_support_and_preserves_stance_when_stopped"
+    },
+    {
+      "class": "tests.test_actor_v050",
+      "name": "test_actor_source_transaction_and_normal_route_retain_rest_mesh"
+    },
+    {
+      "class": "tests.test_actor_v050",
+      "name": "test_exported_skin_binds_rest_and_reproduces_independent_pose"
+    },
+    {
+      "class": "tests.test_face_normal_v051",
+      "name": "test_existing_geometry_normal_behavior_is_unchanged[None]"
+    },
+    {
+      "class": "tests.test_face_normal_v051",
+      "name": "test_existing_geometry_normal_behavior_is_unchanged[geometry]"
+    },
+    {
+      "class": "tests.test_face_normal_v051",
+      "name": "test_target_basis_canonicalizes_authored_normals_and_preserves_owned_support"
+    },
+    {
+      "class": "tests.test_face_normal_v051",
+      "name": "test_singular_linear_interval_rejects_valid_endpoints_and_signed_valid_weights_remain_supported"
+    },
+    {
+      "class": "tests.test_face_normal_v051",
+      "name": "test_normal_representation_requires_exact_policy_basis_and_native_owner[basis_hash]"
+    },
+    {
+      "class": "tests.test_face_normal_v051",
+      "name": "test_normal_representation_requires_exact_policy_basis_and_native_owner[missing_basis]"
+    },
+    {
+      "class": "tests.test_face_normal_v051",
+      "name": "test_normal_representation_requires_exact_policy_basis_and_native_owner[policy]"
+    },
+    {
+      "class": "tests.test_face_normal_v051",
+      "name": "test_normal_representation_requires_exact_policy_basis_and_native_owner[geometry_override]"
+    },
+    {
+      "class": "tests.test_face_normal_v051",
+      "name": "test_normal_representation_requires_exact_policy_basis_and_native_owner[gpu_override]"
+    },
+    {
+      "class": "tests.test_face_normal_v051",
+      "name": "test_ordinary_compose_route_admits_and_persists_explicit_normal_policy"
+    }
+  ]
+}

@@ -1,0 +1,2069 @@
+{
+  "schema": "imaginery.admission-only-consumer-code-closure.v1",
+  "passed": true,
+  "checks": {
+    "candidate_identity_exact": true,
+    "baseline_identity_exact": true,
+    "only_declared_modules_changed": true,
+    "only_declared_module_added": true,
+    "baseline_python_modules_not_removed": true,
+    "all_changed_module_ast_checks": true
+  },
+  "baseline_implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
+  "candidate_implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+  "baseline_implementation_file_count": 169,
+  "candidate_implementation_file_count": 170,
+  "byte_identical_existing_implementation_files": 165,
+  "implementation_files": [
+    {
+      "path": "app/imaginery/__init__.py",
+      "label": "__init__.py",
+      "candidate_sha256": "ec53574ad4d4e318d109e7e4c0f9d5ad8304d7a71b310063251db2dd2658e572",
+      "baseline_sha256": "ec53574ad4d4e318d109e7e4c0f9d5ad8304d7a71b310063251db2dd2658e572",
+      "candidate_bytes": 164,
+      "baseline_bytes": 164,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/actor_normal_correction.py",
+      "label": "actor_normal_correction.py",
+      "candidate_sha256": "b5ae5d6ba3f5050b815f5867ca699b545f209501121512f1b4b8a405dd7f857f",
+      "baseline_sha256": "b5ae5d6ba3f5050b815f5867ca699b545f209501121512f1b4b8a405dd7f857f",
+      "candidate_bytes": 25472,
+      "baseline_bytes": 25472,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/actor_observations.py",
+      "label": "actor_observations.py",
+      "candidate_sha256": "57f0b411b590a5d1d638ce5364192fb52abbf563a899c3d930437b00e1f91952",
+      "baseline_sha256": "57f0b411b590a5d1d638ce5364192fb52abbf563a899c3d930437b00e1f91952",
+      "candidate_bytes": 21626,
+      "baseline_bytes": 21626,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/actor_region_admission.py",
+      "label": "actor_region_admission.py",
+      "candidate_sha256": "12834134cc70407d17edfd99bc75a0986fc43e464aae033dac4910cd43535888",
+      "baseline_sha256": null,
+      "candidate_bytes": 3663,
+      "baseline_bytes": null,
+      "byte_identical": false
+    },
+    {
+      "path": "app/imaginery/actor_region_extension.py",
+      "label": "actor_region_extension.py",
+      "candidate_sha256": "0e1c6faf1f1e3744fbc2c824349c352c8250afff62c657aa3ff2286c6ae30fad",
+      "baseline_sha256": "0e1c6faf1f1e3744fbc2c824349c352c8250afff62c657aa3ff2286c6ae30fad",
+      "candidate_bytes": 33382,
+      "baseline_bytes": 33382,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/actor_surface.py",
+      "label": "actor_surface.py",
+      "candidate_sha256": "e91ff76d826d31d1ee31e3e01397f26051284636332ef7a7818745eb5bd12888",
+      "baseline_sha256": "e91ff76d826d31d1ee31e3e01397f26051284636332ef7a7818745eb5bd12888",
+      "candidate_bytes": 25757,
+      "baseline_bytes": 25757,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/actors.py",
+      "label": "actors.py",
+      "candidate_sha256": "60f74aeb8672f41bbadce9de488d3d0580f11b32d8e070f5452f7a8d20cab43f",
+      "baseline_sha256": "fe1cc7e3736df27bfccde33d6ada52f69aae7e2cd574e03ca0e2e87d7921932c",
+      "candidate_bytes": 72504,
+      "baseline_bytes": 72218,
+      "byte_identical": false
+    },
+    {
+      "path": "app/imaginery/appearance_eye.py",
+      "label": "appearance_eye.py",
+      "candidate_sha256": "020be118feede0806a495e1684c4585da124d574be67aa1198993fe0276c03fa",
+      "baseline_sha256": "020be118feede0806a495e1684c4585da124d574be67aa1198993fe0276c03fa",
+      "candidate_bytes": 16757,
+      "baseline_bytes": 16757,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/appearance_hair.py",
+      "label": "appearance_hair.py",
+      "candidate_sha256": "f9c0e917d45b606fa8421e28655cf4a4cdeb805df147ad30785a4e5603a196a6",
+      "baseline_sha256": "f9c0e917d45b606fa8421e28655cf4a4cdeb805df147ad30785a4e5603a196a6",
+      "candidate_bytes": 39455,
+      "baseline_bytes": 39455,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/appearance_makehuman.py",
+      "label": "appearance_makehuman.py",
+      "candidate_sha256": "2fa23ab60669cd22ed04a2292469c47367fefcc6bbe53c6bb85d5e0ca2fca04e",
+      "baseline_sha256": "2fa23ab60669cd22ed04a2292469c47367fefcc6bbe53c6bb85d5e0ca2fca04e",
+      "candidate_bytes": 34429,
+      "baseline_bytes": 34429,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/appearance_smoothing.py",
+      "label": "appearance_smoothing.py",
+      "candidate_sha256": "0293bff2c32b2e0dbf0b0f725ad57348872a589bd8cc234aa716ef70d4fcbc27",
+      "baseline_sha256": "0293bff2c32b2e0dbf0b0f725ad57348872a589bd8cc234aa716ef70d4fcbc27",
+      "candidate_bytes": 24900,
+      "baseline_bytes": 24900,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/appearance_surface_attachment.py",
+      "label": "appearance_surface_attachment.py",
+      "candidate_sha256": "d584f3b80c846154cc5a54ccd4425e1ea6f311189c326c17f94bfc2439143acb",
+      "baseline_sha256": "d584f3b80c846154cc5a54ccd4425e1ea6f311189c326c17f94bfc2439143acb",
+      "candidate_bytes": 6633,
+      "baseline_bytes": 6633,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/appearance_texture.py",
+      "label": "appearance_texture.py",
+      "candidate_sha256": "e30edb5c7b3f261289cf3d2fa08cc8f5de0a2759c72be0335490b802a67bd064",
+      "baseline_sha256": "e30edb5c7b3f261289cf3d2fa08cc8f5de0a2759c72be0335490b802a67bd064",
+      "candidate_bytes": 26245,
+      "baseline_bytes": 26245,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/asset_authoring.py",
+      "label": "asset_authoring.py",
+      "candidate_sha256": "19580ef20b9a85fa750a75c45a57c360c72ebd2112283cd9451d91ed2d9dc9ca",
+      "baseline_sha256": "19580ef20b9a85fa750a75c45a57c360c72ebd2112283cd9451d91ed2d9dc9ca",
+      "candidate_bytes": 32388,
+      "baseline_bytes": 32388,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/assets.py",
+      "label": "assets.py",
+      "candidate_sha256": "9e9c7e7659f846c27a5e36023ae5267f1455c35d2cd4262fba30bcb0fb857dbe",
+      "baseline_sha256": "9e9c7e7659f846c27a5e36023ae5267f1455c35d2cd4262fba30bcb0fb857dbe",
+      "candidate_bytes": 128559,
+      "baseline_bytes": 128559,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/audio_analysis.py",
+      "label": "audio_analysis.py",
+      "candidate_sha256": "f6cd4b6a146ecfc12aad7c66343ff8d7953e88f996fa32a0b58d7706cb857ec4",
+      "baseline_sha256": "f6cd4b6a146ecfc12aad7c66343ff8d7953e88f996fa32a0b58d7706cb857ec4",
+      "candidate_bytes": 9182,
+      "baseline_bytes": 9182,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/authoring_geometry.py",
+      "label": "authoring_geometry.py",
+      "candidate_sha256": "fb0d68493c26f354f2fa460c116b72809a4831c932d6bf66e8ffb0306bf299a8",
+      "baseline_sha256": "fb0d68493c26f354f2fa460c116b72809a4831c932d6bf66e8ffb0306bf299a8",
+      "candidate_bytes": 30187,
+      "baseline_bytes": 30187,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/authoring_production.py",
+      "label": "authoring_production.py",
+      "candidate_sha256": "7e961f9f5903aa6c6d0b72c979679c01f1328bd22beb8c6525b9c0758dd06443",
+      "baseline_sha256": "7e961f9f5903aa6c6d0b72c979679c01f1328bd22beb8c6525b9c0758dd06443",
+      "candidate_bytes": 6699,
+      "baseline_bytes": 6699,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/authoring_relations.py",
+      "label": "authoring_relations.py",
+      "candidate_sha256": "c30276f2a1813979d3e8242789326de7fb690e57edc52cf0bff2fa75ff6822dd",
+      "baseline_sha256": "c30276f2a1813979d3e8242789326de7fb690e57edc52cf0bff2fa75ff6822dd",
+      "candidate_bytes": 22537,
+      "baseline_bytes": 22537,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/authoring_requests.py",
+      "label": "authoring_requests.py",
+      "candidate_sha256": "c0ef480d94362fe624b5677e89feec9480e7f157e6155e72efa3a412e7e718eb",
+      "baseline_sha256": "c0ef480d94362fe624b5677e89feec9480e7f157e6155e72efa3a412e7e718eb",
+      "candidate_bytes": 6718,
+      "baseline_bytes": 6718,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/authoring_session.py",
+      "label": "authoring_session.py",
+      "candidate_sha256": "7e797308f6a8cabf42349e9b5d3674ea4891c865c4ae6519963a7f79f4ee7bba",
+      "baseline_sha256": "7e797308f6a8cabf42349e9b5d3674ea4891c865c4ae6519963a7f79f4ee7bba",
+      "candidate_bytes": 57948,
+      "baseline_bytes": 57948,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/authoring_step.py",
+      "label": "authoring_step.py",
+      "candidate_sha256": "b5658719cff59dce3a25af683531c5b8836a165e4bccd99618b29e24d59caa20",
+      "baseline_sha256": "b5658719cff59dce3a25af683531c5b8836a165e4bccd99618b29e24d59caa20",
+      "candidate_bytes": 14069,
+      "baseline_bytes": 14069,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/authoring_surface_domain.py",
+      "label": "authoring_surface_domain.py",
+      "candidate_sha256": "694901d8ad69463aee6c1c11497c09b4eec9d0354dcd32c298e768e16a95e140",
+      "baseline_sha256": "694901d8ad69463aee6c1c11497c09b4eec9d0354dcd32c298e768e16a95e140",
+      "candidate_bytes": 8962,
+      "baseline_bytes": 8962,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/authoring_surface_paint.py",
+      "label": "authoring_surface_paint.py",
+      "candidate_sha256": "0f632d589101cd3c8421f4608ecedfb6abcc3f16c6a79f4034a8240113c2ce2b",
+      "baseline_sha256": "0f632d589101cd3c8421f4608ecedfb6abcc3f16c6a79f4034a8240113c2ce2b",
+      "candidate_bytes": 14134,
+      "baseline_bytes": 14134,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/authoring_sweep.py",
+      "label": "authoring_sweep.py",
+      "candidate_sha256": "af3c10cd94e7d18700f9897c9fd558ba642d8f3d0ef4d31ff81e2a18b08a50eb",
+      "baseline_sha256": "af3c10cd94e7d18700f9897c9fd558ba642d8f3d0ef4d31ff81e2a18b08a50eb",
+      "candidate_bytes": 7843,
+      "baseline_bytes": 7843,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/authoring_topology.py",
+      "label": "authoring_topology.py",
+      "candidate_sha256": "9f44ab9db9020d58761e3ae7ee83f21f0bc267d3ba8cc65d3c09127d81028878",
+      "baseline_sha256": "9f44ab9db9020d58761e3ae7ee83f21f0bc267d3ba8cc65d3c09127d81028878",
+      "candidate_bytes": 31276,
+      "baseline_bytes": 31276,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/authoring_uv.py",
+      "label": "authoring_uv.py",
+      "candidate_sha256": "126e3107623889100597cc129411a9b77df70a5654bbc1affa305b66bdeb716a",
+      "baseline_sha256": "126e3107623889100597cc129411a9b77df70a5654bbc1affa305b66bdeb716a",
+      "candidate_bytes": 16107,
+      "baseline_bytes": 16107,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/bindings.py",
+      "label": "bindings.py",
+      "candidate_sha256": "a844880a413c3a2b25f3601caa0485da5058df40a61223540f6f7b6b5e4a6638",
+      "baseline_sha256": "a844880a413c3a2b25f3601caa0485da5058df40a61223540f6f7b6b5e4a6638",
+      "candidate_bytes": 7687,
+      "baseline_bytes": 7687,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/builtin_semantics.py",
+      "label": "builtin_semantics.py",
+      "candidate_sha256": "13db2e3edb08803c537022cbb0c2193f3caf72045f5576fd749852dd5add66cd",
+      "baseline_sha256": "13db2e3edb08803c537022cbb0c2193f3caf72045f5576fd749852dd5add66cd",
+      "candidate_bytes": 3662,
+      "baseline_bytes": 3662,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/calibrated_camera.py",
+      "label": "calibrated_camera.py",
+      "candidate_sha256": "0e078863ba5b2d96dc230e3342d3b8acfb2420b1848e3c1fa35ec66ce0d03e84",
+      "baseline_sha256": "0e078863ba5b2d96dc230e3342d3b8acfb2420b1848e3c1fa35ec66ce0d03e84",
+      "candidate_bytes": 4573,
+      "baseline_bytes": 4573,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/capabilities.py",
+      "label": "capabilities.py",
+      "candidate_sha256": "bfba5657f698ce1864362d0c2cbdacc0ce59cffdde61ceb62891043ec57cae09",
+      "baseline_sha256": "bfba5657f698ce1864362d0c2cbdacc0ce59cffdde61ceb62891043ec57cae09",
+      "candidate_bytes": 62303,
+      "baseline_bytes": 62303,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/capability_planner.py",
+      "label": "capability_planner.py",
+      "candidate_sha256": "bf24387ecc2ce242686558d5e038684f3b8ffb35e011957e664a0868015932e0",
+      "baseline_sha256": "bf24387ecc2ce242686558d5e038684f3b8ffb35e011957e664a0868015932e0",
+      "candidate_bytes": 44589,
+      "baseline_bytes": 44589,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/capability_transactions.py",
+      "label": "capability_transactions.py",
+      "candidate_sha256": "371b326ddf872887fe0ae29f0f05eeec0e865a61c90893cc3cad97b5e74afa0a",
+      "baseline_sha256": "371b326ddf872887fe0ae29f0f05eeec0e865a61c90893cc3cad97b5e74afa0a",
+      "candidate_bytes": 24454,
+      "baseline_bytes": 24454,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/cli.py",
+      "label": "cli.py",
+      "candidate_sha256": "739c3699b4593b36f4e2a453b3691998c92c4b36c504756d3c56e83ccf6f2ec4",
+      "baseline_sha256": "739c3699b4593b36f4e2a453b3691998c92c4b36c504756d3c56e83ccf6f2ec4",
+      "candidate_bytes": 4208,
+      "baseline_bytes": 4208,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/cloth_normals.py",
+      "label": "cloth_normals.py",
+      "candidate_sha256": "3f3037e0e800142e35dfaf1cff9a8272d0ffac94716b6c66496966c7b54ed41d",
+      "baseline_sha256": "3f3037e0e800142e35dfaf1cff9a8272d0ffac94716b6c66496966c7b54ed41d",
+      "candidate_bytes": 15427,
+      "baseline_bytes": 15427,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/continuation_reconcile.py",
+      "label": "continuation_reconcile.py",
+      "candidate_sha256": "a9157f040dddc53dc47c4e364aba990b70def9e7b3eb57f56645066a71fb9fa1",
+      "baseline_sha256": "a9157f040dddc53dc47c4e364aba990b70def9e7b3eb57f56645066a71fb9fa1",
+      "candidate_bytes": 17482,
+      "baseline_bytes": 17482,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/control_wiring.py",
+      "label": "control_wiring.py",
+      "candidate_sha256": "934283f4da7770bd660f2a2dbe2d9fed2e24a93c3f7a9aedbe89705ab35141d9",
+      "baseline_sha256": "934283f4da7770bd660f2a2dbe2d9fed2e24a93c3f7a9aedbe89705ab35141d9",
+      "candidate_bytes": 18244,
+      "baseline_bytes": 18244,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/convergence.py",
+      "label": "convergence.py",
+      "candidate_sha256": "5932beb3b8baacfeddcbeebcd9366f5ed901acdca5872de80669861a02a905b3",
+      "baseline_sha256": "5932beb3b8baacfeddcbeebcd9366f5ed901acdca5872de80669861a02a905b3",
+      "candidate_bytes": 29901,
+      "baseline_bytes": 29901,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/cps.py",
+      "label": "cps.py",
+      "candidate_sha256": "83e6305e44c6e021ff8b179c54cd951ae83683c61f5a91347dc033a9007f9ebb",
+      "baseline_sha256": "83e6305e44c6e021ff8b179c54cd951ae83683c61f5a91347dc033a9007f9ebb",
+      "candidate_bytes": 29219,
+      "baseline_bytes": 29219,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/deformed_motion.py",
+      "label": "deformed_motion.py",
+      "candidate_sha256": "849e7292bfb4404728944112f10f88cb38af4e31e7405a00ab5df85843b57483",
+      "baseline_sha256": "849e7292bfb4404728944112f10f88cb38af4e31e7405a00ab5df85843b57483",
+      "candidate_bytes": 7688,
+      "baseline_bytes": 7688,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/devices.py",
+      "label": "devices.py",
+      "candidate_sha256": "25ab3a0159b1798d62e52b5a20d12e01edc432d3dfc718388815f1f9fdbf4f96",
+      "baseline_sha256": "25ab3a0159b1798d62e52b5a20d12e01edc432d3dfc718388815f1f9fdbf4f96",
+      "candidate_bytes": 16459,
+      "baseline_bytes": 16459,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/diagnosis.py",
+      "label": "diagnosis.py",
+      "candidate_sha256": "3f8de25c755459dee458c4ee574a3079a70c60178a8d47f5fc22ef5faabda03b",
+      "baseline_sha256": "3f8de25c755459dee458c4ee574a3079a70c60178a8d47f5fc22ef5faabda03b",
+      "candidate_bytes": 46323,
+      "baseline_bytes": 46323,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/diagnosis_interventions.py",
+      "label": "diagnosis_interventions.py",
+      "candidate_sha256": "8bafea4be3add59347a1f482b3542142f0e38d22078861e1a8ccd148ba111437",
+      "baseline_sha256": "8bafea4be3add59347a1f482b3542142f0e38d22078861e1a8ccd148ba111437",
+      "candidate_bytes": 13598,
+      "baseline_bytes": 13598,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/diagnosis_render_worker.py",
+      "label": "diagnosis_render_worker.py",
+      "candidate_sha256": "2a10d84367a2a310cb5aff1ab57aef4f4fef20748204c7128786ac7107cae759",
+      "baseline_sha256": "2a10d84367a2a310cb5aff1ab57aef4f4fef20748204c7128786ac7107cae759",
+      "candidate_bytes": 18422,
+      "baseline_bytes": 18422,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/diagnosis_requests.py",
+      "label": "diagnosis_requests.py",
+      "candidate_sha256": "a99e55db43c29cd54ac75c6221ba6a226efbae1e8dac4e4a322ca73a448f1830",
+      "baseline_sha256": "a99e55db43c29cd54ac75c6221ba6a226efbae1e8dac4e4a322ca73a448f1830",
+      "candidate_bytes": 1292,
+      "baseline_bytes": 1292,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/diagnosis_worker.py",
+      "label": "diagnosis_worker.py",
+      "candidate_sha256": "211747cba2b9c998363b853399625690712d70aa7fd10c3c2235595855f8a5d8",
+      "baseline_sha256": "211747cba2b9c998363b853399625690712d70aa7fd10c3c2235595855f8a5d8",
+      "candidate_bytes": 1632,
+      "baseline_bytes": 1632,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/engine_worker.py",
+      "label": "engine_worker.py",
+      "candidate_sha256": "8799b9f6eb385213dffdb47daada0515e2e4e1b55ac20e76b851eecae7f92010",
+      "baseline_sha256": "8799b9f6eb385213dffdb47daada0515e2e4e1b55ac20e76b851eecae7f92010",
+      "candidate_bytes": 23266,
+      "baseline_bytes": 23266,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/enginehost.py",
+      "label": "enginehost.py",
+      "candidate_sha256": "97eb26a3fcba18173cf13a4037fc2916adc2195b682bda031bd76e40f112b7f7",
+      "baseline_sha256": "97eb26a3fcba18173cf13a4037fc2916adc2195b682bda031bd76e40f112b7f7",
+      "candidate_bytes": 7814,
+      "baseline_bytes": 7814,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/extension_routes.py",
+      "label": "extension_routes.py",
+      "candidate_sha256": "786a304b52ae0d363794e5e05e1d29ded6040567dd776862eab6d931a1fca650",
+      "baseline_sha256": "786a304b52ae0d363794e5e05e1d29ded6040567dd776862eab6d931a1fca650",
+      "candidate_bytes": 35455,
+      "baseline_bytes": 35455,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/face_body_composition.py",
+      "label": "face_body_composition.py",
+      "candidate_sha256": "8b61f3636604bc7f9693ad61935ac8397eacd266871d9d1328e4228defa3d8bd",
+      "baseline_sha256": "8b61f3636604bc7f9693ad61935ac8397eacd266871d9d1328e4228defa3d8bd",
+      "candidate_bytes": 41842,
+      "baseline_bytes": 41842,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/face_performance.py",
+      "label": "face_performance.py",
+      "candidate_sha256": "5ede5ecb485e984546d921cb87ae45d703bd5f3febf0c93fea9559680688d72a",
+      "baseline_sha256": "1f616b59947b267a8ebc336265ed8a8c47bcbe5902f442a944e210d4111a5d35",
+      "candidate_bytes": 35486,
+      "baseline_bytes": 35267,
+      "byte_identical": false
+    },
+    {
+      "path": "app/imaginery/factory_worker.py",
+      "label": "factory_worker.py",
+      "candidate_sha256": "fd2fb78aecf7106470940164447f6016da6a82327ab99ebc1e6b6be571a66ffb",
+      "baseline_sha256": "fd2fb78aecf7106470940164447f6016da6a82327ab99ebc1e6b6be571a66ffb",
+      "candidate_bytes": 2108,
+      "baseline_bytes": 2108,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/fields.py",
+      "label": "fields.py",
+      "candidate_sha256": "f1834aa2af9a99c1a72098b77026193f56f4593763f5f26090e8c3146299bbe2",
+      "baseline_sha256": "f1834aa2af9a99c1a72098b77026193f56f4593763f5f26090e8c3146299bbe2",
+      "candidate_bytes": 31273,
+      "baseline_bytes": 31273,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/file_io.py",
+      "label": "file_io.py",
+      "candidate_sha256": "8b0b823b5e253fe6d8a7e6fee1a7221d5c576bdde5874e252794135686a8f01c",
+      "baseline_sha256": "8b0b823b5e253fe6d8a7e6fee1a7221d5c576bdde5874e252794135686a8f01c",
+      "candidate_bytes": 8516,
+      "baseline_bytes": 8516,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/file_lock.py",
+      "label": "file_lock.py",
+      "candidate_sha256": "7ebbae845674998f1dea14f86927232abfe98280593b7e79e2b0891ba3c140f4",
+      "baseline_sha256": "7ebbae845674998f1dea14f86927232abfe98280593b7e79e2b0891ba3c140f4",
+      "candidate_bytes": 1164,
+      "baseline_bytes": 1164,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/geometry.py",
+      "label": "geometry.py",
+      "candidate_sha256": "57a69e918e4638e66c6e36092040e435ae9f6079ab74bbd85edb07932bb396e4",
+      "baseline_sha256": "57a69e918e4638e66c6e36092040e435ae9f6079ab74bbd85edb07932bb396e4",
+      "candidate_bytes": 15513,
+      "baseline_bytes": 15513,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/geometry_v050.py",
+      "label": "geometry_v050.py",
+      "candidate_sha256": "8d4059a249b2661643dd4f82770698a19fdd3ae238d566c515bebd05da9c6a3e",
+      "baseline_sha256": "8d4059a249b2661643dd4f82770698a19fdd3ae238d566c515bebd05da9c6a3e",
+      "candidate_bytes": 52114,
+      "baseline_bytes": 52114,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/gpu_actor_adapter.py",
+      "label": "gpu_actor_adapter.py",
+      "candidate_sha256": "86f63ecf9cba17ddeb0495ebe60dc48dc69e2b359ff10e4a53da5b23dfa115c9",
+      "baseline_sha256": "86f63ecf9cba17ddeb0495ebe60dc48dc69e2b359ff10e4a53da5b23dfa115c9",
+      "candidate_bytes": 8121,
+      "baseline_bytes": 8121,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/gpu_deform.py",
+      "label": "gpu_deform.py",
+      "candidate_sha256": "f96bd753e9b516728ab3d9120e12c18e3c5ec5159bc6aa94bbc40869240a7d9c",
+      "baseline_sha256": "f96bd753e9b516728ab3d9120e12c18e3c5ec5159bc6aa94bbc40869240a7d9c",
+      "candidate_bytes": 18350,
+      "baseline_bytes": 18350,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/gpu_preview.py",
+      "label": "gpu_preview.py",
+      "candidate_sha256": "752558fecd72513accaf144f4ccbf4f1d888a570459fc03a40b3f5bca6492656",
+      "baseline_sha256": "752558fecd72513accaf144f4ccbf4f1d888a570459fc03a40b3f5bca6492656",
+      "candidate_bytes": 18293,
+      "baseline_bytes": 18293,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/gpu_queue.py",
+      "label": "gpu_queue.py",
+      "candidate_sha256": "ecdca948d485030f6c5368e066f5dc6837e99db3cad39e5df8a1f383e4ae2b11",
+      "baseline_sha256": "ecdca948d485030f6c5368e066f5dc6837e99db3cad39e5df8a1f383e4ae2b11",
+      "candidate_bytes": 6877,
+      "baseline_bytes": 6877,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/gpu_raster.py",
+      "label": "gpu_raster.py",
+      "candidate_sha256": "76c1b952630d9d5d92924448327bd7f2fc4f2b0ab1fca9abd69f9a6aa734b746",
+      "baseline_sha256": "76c1b952630d9d5d92924448327bd7f2fc4f2b0ab1fca9abd69f9a6aa734b746",
+      "candidate_bytes": 37859,
+      "baseline_bytes": 37859,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/gpu_transport.py",
+      "label": "gpu_transport.py",
+      "candidate_sha256": "a0c409c61834112ee3b02dcfa53bd183cf1644e8a8c6b9f9b1f1f122a6a1b756",
+      "baseline_sha256": "a0c409c61834112ee3b02dcfa53bd183cf1644e8a8c6b9f9b1f1f122a6a1b756",
+      "candidate_bytes": 18863,
+      "baseline_bytes": 18863,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/ink_observation.py",
+      "label": "ink_observation.py",
+      "candidate_sha256": "b0a7a10ccb7c40d01c8537bbaf1cbf2809bf733cbc32430898a009168f4196b4",
+      "baseline_sha256": "b0a7a10ccb7c40d01c8537bbaf1cbf2809bf733cbc32430898a009168f4196b4",
+      "candidate_bytes": 12321,
+      "baseline_bytes": 12321,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/inverse_material.py",
+      "label": "inverse_material.py",
+      "candidate_sha256": "f84a9c4b65f79e7187a3e755e634e7322c6b66651815cc5e4c0e1e3030e83080",
+      "baseline_sha256": "f84a9c4b65f79e7187a3e755e634e7322c6b66651815cc5e4c0e1e3030e83080",
+      "candidate_bytes": 36304,
+      "baseline_bytes": 36304,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/jobs.py",
+      "label": "jobs.py",
+      "candidate_sha256": "c5d1d2643b859b0e31480d29daf7ac4fc247fa5f6e35d0b43dd997fc9b9e7239",
+      "baseline_sha256": "c5d1d2643b859b0e31480d29daf7ac4fc247fa5f6e35d0b43dd997fc9b9e7239",
+      "candidate_bytes": 39260,
+      "baseline_bytes": 39260,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/luxcore_backend.py",
+      "label": "luxcore_backend.py",
+      "candidate_sha256": "0c4086819fd2819e57f7e6f5976824409fa5bb8c7b68eef0f7dc621fdf5ff080",
+      "baseline_sha256": "0c4086819fd2819e57f7e6f5976824409fa5bb8c7b68eef0f7dc621fdf5ff080",
+      "candidate_bytes": 51144,
+      "baseline_bytes": 51144,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/material_atlas.py",
+      "label": "material_atlas.py",
+      "candidate_sha256": "cabecc31a1cdcdbed20dbcd29fb6640aa32fa857ba56696cdfd4c2061babd35d",
+      "baseline_sha256": "cabecc31a1cdcdbed20dbcd29fb6640aa32fa857ba56696cdfd4c2061babd35d",
+      "candidate_bytes": 8904,
+      "baseline_bytes": 8904,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/material_coordinates.py",
+      "label": "material_coordinates.py",
+      "candidate_sha256": "f7881ca1431b961cc8d04301ea969193ea8b58897de9a63a085ea2864383213d",
+      "baseline_sha256": "f7881ca1431b961cc8d04301ea969193ea8b58897de9a63a085ea2864383213d",
+      "candidate_bytes": 25332,
+      "baseline_bytes": 25332,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/media_projection.py",
+      "label": "media_projection.py",
+      "candidate_sha256": "755db63098e29389f49710d6f95016838549fb662a2f22a39d2586bc4ca329fd",
+      "baseline_sha256": "755db63098e29389f49710d6f95016838549fb662a2f22a39d2586bc4ca329fd",
+      "candidate_bytes": 47398,
+      "baseline_bytes": 47398,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/media_tools.py",
+      "label": "media_tools.py",
+      "candidate_sha256": "78d05d026e6be380e4b799ed481e483046bbf1c04b6d0416684736fc7f44d533",
+      "baseline_sha256": "78d05d026e6be380e4b799ed481e483046bbf1c04b6d0416684736fc7f44d533",
+      "candidate_bytes": 22991,
+      "baseline_bytes": 22991,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/meshes.py",
+      "label": "meshes.py",
+      "candidate_sha256": "b859e4c2e1c4e889c1a27732482d2870066669574403312471cbe377febca06b",
+      "baseline_sha256": "b859e4c2e1c4e889c1a27732482d2870066669574403312471cbe377febca06b",
+      "candidate_bytes": 19142,
+      "baseline_bytes": 19142,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/motion_guides.py",
+      "label": "motion_guides.py",
+      "candidate_sha256": "a4556d44c7b28a7ed96f2853d537b6331f82e685b7d8990689d3400d4e8fca3c",
+      "baseline_sha256": "a4556d44c7b28a7ed96f2853d537b6331f82e685b7d8990689d3400d4e8fca3c",
+      "candidate_bytes": 26073,
+      "baseline_bytes": 26073,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/narrative.py",
+      "label": "narrative.py",
+      "candidate_sha256": "5bcff783e06d00a6fe38963b77643862623bbfefe09cbe3a93a623b4c3a8d840",
+      "baseline_sha256": "5bcff783e06d00a6fe38963b77643862623bbfefe09cbe3a93a623b4c3a8d840",
+      "candidate_bytes": 9082,
+      "baseline_bytes": 9082,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/native_exr.py",
+      "label": "native_exr.py",
+      "candidate_sha256": "bc3533af51ae3e1254781ca02ef8a29a5fdcc2bf78cb24b8884636bb3adb51b4",
+      "baseline_sha256": "bc3533af51ae3e1254781ca02ef8a29a5fdcc2bf78cb24b8884636bb3adb51b4",
+      "candidate_bytes": 6841,
+      "baseline_bytes": 6841,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/network_game.py",
+      "label": "network_game.py",
+      "candidate_sha256": "507da9587173c2bdf16bececaa554d9a9f888087fdb6f1442fdc28a70fa89b15",
+      "baseline_sha256": "507da9587173c2bdf16bececaa554d9a9f888087fdb6f1442fdc28a70fa89b15",
+      "candidate_bytes": 5808,
+      "baseline_bytes": 5808,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/nonrigid.py",
+      "label": "nonrigid.py",
+      "candidate_sha256": "c05f68c463da1a4ba39616a6f03a942720a126ffd17848580c75b1883108cb25",
+      "baseline_sha256": "c05f68c463da1a4ba39616a6f03a942720a126ffd17848580c75b1883108cb25",
+      "candidate_bytes": 9839,
+      "baseline_bytes": 9839,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/ocular_carrier.py",
+      "label": "ocular_carrier.py",
+      "candidate_sha256": "22ffe6e32ff758957449286a2b86e67046acc73d1aebbcf42f884558c7a33700",
+      "baseline_sha256": "22ffe6e32ff758957449286a2b86e67046acc73d1aebbcf42f884558c7a33700",
+      "candidate_bytes": 16028,
+      "baseline_bytes": 16028,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/ocular_geometry.py",
+      "label": "ocular_geometry.py",
+      "candidate_sha256": "f8bdacd9fee581562ad692e7e5b25fc59fe6ce0e3a40c816bd11467f0c88eaf5",
+      "baseline_sha256": "f8bdacd9fee581562ad692e7e5b25fc59fe6ce0e3a40c816bd11467f0c88eaf5",
+      "candidate_bytes": 41101,
+      "baseline_bytes": 41101,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/ocular_makehuman.py",
+      "label": "ocular_makehuman.py",
+      "candidate_sha256": "973116b8c9a4f1f78443cf46ee34ff832740e3429650a6a2185cb9681af153d9",
+      "baseline_sha256": "973116b8c9a4f1f78443cf46ee34ff832740e3429650a6a2185cb9681af153d9",
+      "candidate_bytes": 16237,
+      "baseline_bytes": 16237,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/ocular_region.py",
+      "label": "ocular_region.py",
+      "candidate_sha256": "7132ee617c58bbbf08d852360937e72d9b7ed835433d1a7d658c46bb434156d5",
+      "baseline_sha256": "7132ee617c58bbbf08d852360937e72d9b7ed835433d1a7d658c46bb434156d5",
+      "candidate_bytes": 46969,
+      "baseline_bytes": 46969,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/opaque_directional.py",
+      "label": "opaque_directional.py",
+      "candidate_sha256": "a92e231620dbe6b9459f4cfa3fda7cef6b295a2244e5b2d0276d10097db0476c",
+      "baseline_sha256": "a92e231620dbe6b9459f4cfa3fda7cef6b295a2244e5b2d0276d10097db0476c",
+      "candidate_bytes": 8392,
+      "baseline_bytes": 8392,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/operation_proofs.py",
+      "label": "operation_proofs.py",
+      "candidate_sha256": "ae27dd47a1cc8b281e6825f3dc638ea070db01c69835e576778994216d93d31b",
+      "baseline_sha256": "ae27dd47a1cc8b281e6825f3dc638ea070db01c69835e576778994216d93d31b",
+      "candidate_bytes": 13792,
+      "baseline_bytes": 13792,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/operation_reads.py",
+      "label": "operation_reads.py",
+      "candidate_sha256": "d1ebde4c2ef9db6897461eb285c12c1e636e2d4152e6c3a3f44cd3d6a9b7bf74",
+      "baseline_sha256": "d1ebde4c2ef9db6897461eb285c12c1e636e2d4152e6c3a3f44cd3d6a9b7bf74",
+      "candidate_bytes": 2206,
+      "baseline_bytes": 2206,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/operation_status.py",
+      "label": "operation_status.py",
+      "candidate_sha256": "2e860ce1a7a63c0dbd197b91730986e695977aa53d3d4231089351a51258828c",
+      "baseline_sha256": "2e860ce1a7a63c0dbd197b91730986e695977aa53d3d4231089351a51258828c",
+      "candidate_bytes": 3401,
+      "baseline_bytes": 3401,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/oral_makehuman.py",
+      "label": "oral_makehuman.py",
+      "candidate_sha256": "c4dd1bcfdce790f67f6ecbb4c2e886324bcf6f271d0dd5187f185702530a07e2",
+      "baseline_sha256": "c4dd1bcfdce790f67f6ecbb4c2e886324bcf6f271d0dd5187f185702530a07e2",
+      "candidate_bytes": 19884,
+      "baseline_bytes": 19884,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/oral_region.py",
+      "label": "oral_region.py",
+      "candidate_sha256": "09666c4a2b137cc76ec64cc7329a1c465f0f63851ff5ca4431981cec876373a4",
+      "baseline_sha256": "09666c4a2b137cc76ec64cc7329a1c465f0f63851ff5ca4431981cec876373a4",
+      "candidate_bytes": 43097,
+      "baseline_bytes": 43097,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/parallel_video.py",
+      "label": "parallel_video.py",
+      "candidate_sha256": "dd0b06d52a9b2cafb7188bca65000c18a805e56e04b9ed8fd4ad4678755aa11b",
+      "baseline_sha256": "dd0b06d52a9b2cafb7188bca65000c18a805e56e04b9ed8fd4ad4678755aa11b",
+      "candidate_bytes": 14927,
+      "baseline_bytes": 14927,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/physics.py",
+      "label": "physics.py",
+      "candidate_sha256": "f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626",
+      "baseline_sha256": "f5e7f9b00379bf9d3c5e0ba7c6420609992676f3d66a069f22ce65611b880626",
+      "candidate_bytes": 16800,
+      "baseline_bytes": 16800,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/portability.py",
+      "label": "portability.py",
+      "candidate_sha256": "3f9222a7eac8f1195385589dc7032a46aacab4a91eb45930680f0cc2f19836c5",
+      "baseline_sha256": "3f9222a7eac8f1195385589dc7032a46aacab4a91eb45930680f0cc2f19836c5",
+      "candidate_bytes": 9391,
+      "baseline_bytes": 9391,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/portable_import.py",
+      "label": "portable_import.py",
+      "candidate_sha256": "cff36eec079dcdd380960f7f4257de82776efedf0f325bd31ed79c0bac035f8e",
+      "baseline_sha256": "cff36eec079dcdd380960f7f4257de82776efedf0f325bd31ed79c0bac035f8e",
+      "candidate_bytes": 14169,
+      "baseline_bytes": 14169,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/portrait_body_contact.py",
+      "label": "portrait_body_contact.py",
+      "candidate_sha256": "8ad459a3fd4b2b955557d98283412cc91fc79db1f2b90c6794ba27cf525ce0c8",
+      "baseline_sha256": "8ad459a3fd4b2b955557d98283412cc91fc79db1f2b90c6794ba27cf525ce0c8",
+      "candidate_bytes": 20386,
+      "baseline_bytes": 20386,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/portrait_detail.py",
+      "label": "portrait_detail.py",
+      "candidate_sha256": "9dfdd51d6547822a98372c519f0df92b4ec891fcd536b54a07fb0b21e6aeaf32",
+      "baseline_sha256": "9dfdd51d6547822a98372c519f0df92b4ec891fcd536b54a07fb0b21e6aeaf32",
+      "candidate_bytes": 106928,
+      "baseline_bytes": 106928,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/portrait_observations.py",
+      "label": "portrait_observations.py",
+      "candidate_sha256": "150f62474bfdbf5101aa1fb533022cc0ea8a1bb73413d78fae8fd5900b8bf072",
+      "baseline_sha256": "150f62474bfdbf5101aa1fb533022cc0ea8a1bb73413d78fae8fd5900b8bf072",
+      "candidate_bytes": 12198,
+      "baseline_bytes": 12198,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/portrait_progress.py",
+      "label": "portrait_progress.py",
+      "candidate_sha256": "71399d5202d1b0a0a65adb987cfffe8d9b65a41702e3463aff82c0088ec645b5",
+      "baseline_sha256": "71399d5202d1b0a0a65adb987cfffe8d9b65a41702e3463aff82c0088ec645b5",
+      "candidate_bytes": 29730,
+      "baseline_bytes": 29730,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/procedural_progress.py",
+      "label": "procedural_progress.py",
+      "candidate_sha256": "929d3a93e09aae2fe4e67dd4c1e9afe66cdf87ace295b6dabb84bd1e9611b578",
+      "baseline_sha256": "929d3a93e09aae2fe4e67dd4c1e9afe66cdf87ace295b6dabb84bd1e9611b578",
+      "candidate_bytes": 18763,
+      "baseline_bytes": 18763,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/process_utils.py",
+      "label": "process_utils.py",
+      "candidate_sha256": "8fd9dfcf5f77625e742a8fc114d771a3db3be15d1e8072e7e5f773e5014129bf",
+      "baseline_sha256": "8fd9dfcf5f77625e742a8fc114d771a3db3be15d1e8072e7e5f773e5014129bf",
+      "candidate_bytes": 1179,
+      "baseline_bytes": 1179,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/producer_wiring.py",
+      "label": "producer_wiring.py",
+      "candidate_sha256": "a83b31465ec3fab6352028077d153e33b1fad2e23c967b853fab9dcdc88b1788",
+      "baseline_sha256": "a83b31465ec3fab6352028077d153e33b1fad2e23c967b853fab9dcdc88b1788",
+      "candidate_bytes": 9195,
+      "baseline_bytes": 9195,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/production_check.py",
+      "label": "production_check.py",
+      "candidate_sha256": "6e4c793348286c669e936ee0c6344a8b57f77bf6f6a53a24cc5fba1dcf58a753",
+      "baseline_sha256": "6e4c793348286c669e936ee0c6344a8b57f77bf6f6a53a24cc5fba1dcf58a753",
+      "candidate_bytes": 65380,
+      "baseline_bytes": 65380,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/production_ownership.py",
+      "label": "production_ownership.py",
+      "candidate_sha256": "9812ed72a9503ab39b0a4c7d194d23b98db49a230ce087f4dd4af670606bd720",
+      "baseline_sha256": "9812ed72a9503ab39b0a4c7d194d23b98db49a230ce087f4dd4af670606bd720",
+      "candidate_bytes": 7467,
+      "baseline_bytes": 7467,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/production_plan.py",
+      "label": "production_plan.py",
+      "candidate_sha256": "1ea522ece111c0b3cb400d6fdcaa63b9021e1e7ca7746227f3072e5edeb3ddd4",
+      "baseline_sha256": "1ea522ece111c0b3cb400d6fdcaa63b9021e1e7ca7746227f3072e5edeb3ddd4",
+      "candidate_bytes": 14836,
+      "baseline_bytes": 14836,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/production_review.py",
+      "label": "production_review.py",
+      "candidate_sha256": "8745f585ae4605e2da18542ca845d91d18270639511f103d5b60f5848a7cc8d9",
+      "baseline_sha256": "8745f585ae4605e2da18542ca845d91d18270639511f103d5b60f5848a7cc8d9",
+      "candidate_bytes": 10692,
+      "baseline_bytes": 10692,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/proof_closure.py",
+      "label": "proof_closure.py",
+      "candidate_sha256": "57bde5757da45e13ed6536e00cd60d33e7b0c2dc1419dd9ece1cea7f8c6ac361",
+      "baseline_sha256": "57bde5757da45e13ed6536e00cd60d33e7b0c2dc1419dd9ece1cea7f8c6ac361",
+      "candidate_bytes": 25848,
+      "baseline_bytes": 25848,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/provenance.py",
+      "label": "provenance.py",
+      "candidate_sha256": "776e4baf860fe6b29a8083c55ecf9c62a19ef2511684a8cf3be96593a20d4b70",
+      "baseline_sha256": "776e4baf860fe6b29a8083c55ecf9c62a19ef2511684a8cf3be96593a20d4b70",
+      "candidate_bytes": 25938,
+      "baseline_bytes": 25938,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/query_worker.py",
+      "label": "query_worker.py",
+      "candidate_sha256": "0f7effd7409ca61d13c500946d89cb86969f4e14035fe5422ff107329a5351a2",
+      "baseline_sha256": "0f7effd7409ca61d13c500946d89cb86969f4e14035fe5422ff107329a5351a2",
+      "candidate_bytes": 3305,
+      "baseline_bytes": 3305,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/r2_filter.py",
+      "label": "r2_filter.py",
+      "candidate_sha256": "81ac5a07b31a6c986209bd75b39dbc548e26c379e34796a9e04708c475640408",
+      "baseline_sha256": "81ac5a07b31a6c986209bd75b39dbc548e26c379e34796a9e04708c475640408",
+      "candidate_bytes": 5359,
+      "baseline_bytes": 5359,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/recipe_worker.py",
+      "label": "recipe_worker.py",
+      "candidate_sha256": "f33cd7635fcf0bafa2dc1428eb1e455ab25edc7b838d90f9b9ec26ab8ec04bb6",
+      "baseline_sha256": "f33cd7635fcf0bafa2dc1428eb1e455ab25edc7b838d90f9b9ec26ab8ec04bb6",
+      "candidate_bytes": 15929,
+      "baseline_bytes": 15929,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/recipes.py",
+      "label": "recipes.py",
+      "candidate_sha256": "e4f0158173f7cdc252ab08aaffda94ae8000f75d2033456f822c7e8f5142d10b",
+      "baseline_sha256": "e4f0158173f7cdc252ab08aaffda94ae8000f75d2033456f822c7e8f5142d10b",
+      "candidate_bytes": 1573,
+      "baseline_bytes": 1573,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/reconstruction.py",
+      "label": "reconstruction.py",
+      "candidate_sha256": "21d3ddb3179665c115c4fe30c516a14b40fd748150bd70bd5284016b6920744b",
+      "baseline_sha256": "21d3ddb3179665c115c4fe30c516a14b40fd748150bd70bd5284016b6920744b",
+      "candidate_bytes": 38964,
+      "baseline_bytes": 38964,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/reconstruction_appearance.py",
+      "label": "reconstruction_appearance.py",
+      "candidate_sha256": "eeb597a63184f8de1f003f037e64569a5c2871911388d9479ad96d8d71aa4bb7",
+      "baseline_sha256": "eeb597a63184f8de1f003f037e64569a5c2871911388d9479ad96d8d71aa4bb7",
+      "candidate_bytes": 21183,
+      "baseline_bytes": 21183,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/reconstruction_depth.py",
+      "label": "reconstruction_depth.py",
+      "candidate_sha256": "2bf7056f2e4a5c8218e8314c8a0dc7e7980397898a07eeb8fdb09e0205044370",
+      "baseline_sha256": "2bf7056f2e4a5c8218e8314c8a0dc7e7980397898a07eeb8fdb09e0205044370",
+      "candidate_bytes": 12301,
+      "baseline_bytes": 12301,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/reconstruction_images.py",
+      "label": "reconstruction_images.py",
+      "candidate_sha256": "4d3d9cd8daeee802bace685e40cc40df3a0a0a57cb1a5285c49cc60891eae70c",
+      "baseline_sha256": "4d3d9cd8daeee802bace685e40cc40df3a0a0a57cb1a5285c49cc60891eae70c",
+      "candidate_bytes": 33233,
+      "baseline_bytes": 33233,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/reconstruction_portrait.py",
+      "label": "reconstruction_portrait.py",
+      "candidate_sha256": "33a2bc4e188ebb69aeab723e6525e75e87279a3c54c798ca7802119c14fff9e8",
+      "baseline_sha256": "33a2bc4e188ebb69aeab723e6525e75e87279a3c54c798ca7802119c14fff9e8",
+      "candidate_bytes": 101954,
+      "baseline_bytes": 101954,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/reconstruction_surface.py",
+      "label": "reconstruction_surface.py",
+      "candidate_sha256": "388ffd3dc05bb1436d8a84abc2fca8c5705b4859066ee17d52cdffba379f6b57",
+      "baseline_sha256": "388ffd3dc05bb1436d8a84abc2fca8c5705b4859066ee17d52cdffba379f6b57",
+      "candidate_bytes": 63018,
+      "baseline_bytes": 63018,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/recording.py",
+      "label": "recording.py",
+      "candidate_sha256": "f4e7f1470bf4bec9c3c339a2ff0c35ec5bf027b284418c1fff300e2c2e25f062",
+      "baseline_sha256": "f4e7f1470bf4bec9c3c339a2ff0c35ec5bf027b284418c1fff300e2c2e25f062",
+      "candidate_bytes": 32191,
+      "baseline_bytes": 32191,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/reference.py",
+      "label": "reference.py",
+      "candidate_sha256": "b7d4cbca5f3c794ee5279ff472519b406f4e3014c6f9e1362d047bb461a23b37",
+      "baseline_sha256": "b7d4cbca5f3c794ee5279ff472519b406f4e3014c6f9e1362d047bb461a23b37",
+      "candidate_bytes": 27986,
+      "baseline_bytes": 27986,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/render_worker.py",
+      "label": "render_worker.py",
+      "candidate_sha256": "64835c5ad3a2ed2df22fac8bc90368d2643ae835634eeb9fef16ad1cb9e338d6",
+      "baseline_sha256": "64835c5ad3a2ed2df22fac8bc90368d2643ae835634eeb9fef16ad1cb9e338d6",
+      "candidate_bytes": 2417,
+      "baseline_bytes": 2417,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/renderer.py",
+      "label": "renderer.py",
+      "candidate_sha256": "7bc1053ca2d27de978eaa6cabb32e066665acd001304bd8f52fa738a603d5480",
+      "baseline_sha256": "7bc1053ca2d27de978eaa6cabb32e066665acd001304bd8f52fa738a603d5480",
+      "candidate_bytes": 92491,
+      "baseline_bytes": 92491,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/request_errors.py",
+      "label": "request_errors.py",
+      "candidate_sha256": "92fb6937b225c858e7dc22b5558a572b66d83d9676699895a56dc99d9af61d7c",
+      "baseline_sha256": "92fb6937b225c858e7dc22b5558a572b66d83d9676699895a56dc99d9af61d7c",
+      "candidate_bytes": 1089,
+      "baseline_bytes": 1089,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/resource_pool.py",
+      "label": "resource_pool.py",
+      "candidate_sha256": "0d66ee6c4ab377091fb5dd5efb84cf35524012ffa20b76b7d44f0465343dfad0",
+      "baseline_sha256": "0d66ee6c4ab377091fb5dd5efb84cf35524012ffa20b76b7d44f0465343dfad0",
+      "candidate_bytes": 25105,
+      "baseline_bytes": 25105,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/room_authoring.py",
+      "label": "room_authoring.py",
+      "candidate_sha256": "1804db1f1867589555300d58525a65d99cb49eb40bf08c235d861be4d58a52cf",
+      "baseline_sha256": "1804db1f1867589555300d58525a65d99cb49eb40bf08c235d861be4d58a52cf",
+      "candidate_bytes": 57045,
+      "baseline_bytes": 57045,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/runtime_paths.py",
+      "label": "runtime_paths.py",
+      "candidate_sha256": "7729277e9c82c26bb30ccd70a9140a51599bab57c26d8cfa0efdfd74af9c459b",
+      "baseline_sha256": "7729277e9c82c26bb30ccd70a9140a51599bab57c26d8cfa0efdfd74af9c459b",
+      "candidate_bytes": 14950,
+      "baseline_bytes": 14950,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/scene_builder.py",
+      "label": "scene_builder.py",
+      "candidate_sha256": "2a4f28b089d84b7306c2074788c8309433468f69082081844be437d713abfc81",
+      "baseline_sha256": "2a4f28b089d84b7306c2074788c8309433468f69082081844be437d713abfc81",
+      "candidate_bytes": 10180,
+      "baseline_bytes": 10180,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/scope_wiring.py",
+      "label": "scope_wiring.py",
+      "candidate_sha256": "192e3f7515cce2368391d5fbe76b4ebc4c7fc9195c4b4d8940130498629299f6",
+      "baseline_sha256": "192e3f7515cce2368391d5fbe76b4ebc4c7fc9195c4b4d8940130498629299f6",
+      "candidate_bytes": 9575,
+      "baseline_bytes": 9575,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/semantic_assets.py",
+      "label": "semantic_assets.py",
+      "candidate_sha256": "9eabfee0175ab9486b8096fb90dae8ff371bc8d3221d59bbc87338780a1ed2e7",
+      "baseline_sha256": "9eabfee0175ab9486b8096fb90dae8ff371bc8d3221d59bbc87338780a1ed2e7",
+      "candidate_bytes": 51245,
+      "baseline_bytes": 51245,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/service.py",
+      "label": "service.py",
+      "candidate_sha256": "59785e05b6bfe549eea0835fe8b50df39122fc4508f721f403e5a6fb0045a14a",
+      "baseline_sha256": "8e880cf77d0cc946199fff78f841dd11ec763d2695dfa55f62a2ac86a1440dd7",
+      "candidate_bytes": 39966,
+      "baseline_bytes": 39389,
+      "byte_identical": false
+    },
+    {
+      "path": "app/imaginery/session_modes.py",
+      "label": "session_modes.py",
+      "candidate_sha256": "77a92131d0963e0549c7dc98787634fc7441093b769b1cd731ea2863e73b0492",
+      "baseline_sha256": "77a92131d0963e0549c7dc98787634fc7441093b769b1cd731ea2863e73b0492",
+      "candidate_bytes": 6295,
+      "baseline_bytes": 6295,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/snapshot.py",
+      "label": "snapshot.py",
+      "candidate_sha256": "42e937d4316fb32808dab43a6622ea886c03a085c003f9706722f42dd717f509",
+      "baseline_sha256": "42e937d4316fb32808dab43a6622ea886c03a085c003f9706722f42dd717f509",
+      "candidate_bytes": 10220,
+      "baseline_bytes": 10220,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/space_tools.py",
+      "label": "space_tools.py",
+      "candidate_sha256": "413f509763ce750efbd81546867b534e765e7e5b950f88e7ee06082946198f43",
+      "baseline_sha256": "413f509763ce750efbd81546867b534e765e7e5b950f88e7ee06082946198f43",
+      "candidate_bytes": 48844,
+      "baseline_bytes": 48844,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/speech_articulation.py",
+      "label": "speech_articulation.py",
+      "candidate_sha256": "7c8ac6fe380e0f5790ec714140ad3e36d83be7772fa5f38c97c28d442ce0dfe4",
+      "baseline_sha256": "7c8ac6fe380e0f5790ec714140ad3e36d83be7772fa5f38c97c28d442ce0dfe4",
+      "candidate_bytes": 12140,
+      "baseline_bytes": 12140,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/store.py",
+      "label": "store.py",
+      "candidate_sha256": "d32bd5bfd7fcb47a058520c03d592b5e61eb5c53dd0a6b09f85333ec547ccbd9",
+      "baseline_sha256": "cc6b40d6b6554b93503c78c0e1a4e801270c9a9530a24d456840b38449434851",
+      "candidate_bytes": 33495,
+      "baseline_bytes": 33332,
+      "byte_identical": false
+    },
+    {
+      "path": "app/imaginery/surface_domain.py",
+      "label": "surface_domain.py",
+      "candidate_sha256": "0ff0b68050fb80ea17ce1f93070fd7e9a32d95b1dbc079042189ca65a53f7b8d",
+      "baseline_sha256": "0ff0b68050fb80ea17ce1f93070fd7e9a32d95b1dbc079042189ca65a53f7b8d",
+      "candidate_bytes": 45371,
+      "baseline_bytes": 45371,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/surface_paint.py",
+      "label": "surface_paint.py",
+      "candidate_sha256": "a08b56fb21ad7448ebf3b641f8ab420d725b5d480535d7d833df4757d7109ba0",
+      "baseline_sha256": "a08b56fb21ad7448ebf3b641f8ab420d725b5d480535d7d833df4757d7109ba0",
+      "candidate_bytes": 39739,
+      "baseline_bytes": 39739,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/synthesis.py",
+      "label": "synthesis.py",
+      "candidate_sha256": "f4c1c076ecbd9971ec8608d800e5ca6ca3d7d35a9d365d0cef1c793de856d905",
+      "baseline_sha256": "f4c1c076ecbd9971ec8608d800e5ca6ca3d7d35a9d365d0cef1c793de856d905",
+      "candidate_bytes": 51386,
+      "baseline_bytes": 51386,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/task_continuation.py",
+      "label": "task_continuation.py",
+      "candidate_sha256": "1afa542d912c688409302979e59446234ed8bd6131ec0435a37a3660cf5e1089",
+      "baseline_sha256": "1afa542d912c688409302979e59446234ed8bd6131ec0435a37a3660cf5e1089",
+      "candidate_bytes": 51069,
+      "baseline_bytes": 51069,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/temporal.py",
+      "label": "temporal.py",
+      "candidate_sha256": "0419e30ec5d0537ea2e9e0239352882a46ed45d4febf7579c54cb98eee1547ea",
+      "baseline_sha256": "0419e30ec5d0537ea2e9e0239352882a46ed45d4febf7579c54cb98eee1547ea",
+      "candidate_bytes": 32421,
+      "baseline_bytes": 32421,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/tool_proposal.py",
+      "label": "tool_proposal.py",
+      "candidate_sha256": "4e0b2a2f9c3a3bed8e4f7c8092b45aecc7bde4fa92d1f6c4f12e8df4ecf025c6",
+      "baseline_sha256": "4e0b2a2f9c3a3bed8e4f7c8092b45aecc7bde4fa92d1f6c4f12e8df4ecf025c6",
+      "candidate_bytes": 24414,
+      "baseline_bytes": 24414,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/tool_proposal_worker.py",
+      "label": "tool_proposal_worker.py",
+      "candidate_sha256": "3fd7769f4f3f2af6c639156476502dde84c0eb3fd268aa554d7f5e03e99fc2e7",
+      "baseline_sha256": "3fd7769f4f3f2af6c639156476502dde84c0eb3fd268aa554d7f5e03e99fc2e7",
+      "candidate_bytes": 6002,
+      "baseline_bytes": 6002,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/tool_schemas_v050.py",
+      "label": "tool_schemas_v050.py",
+      "candidate_sha256": "a5020e3afe83d12f2970eaf81cd078b5aa2fbcf4c32bb3b3586fd3d3eaba4707",
+      "baseline_sha256": "a5020e3afe83d12f2970eaf81cd078b5aa2fbcf4c32bb3b3586fd3d3eaba4707",
+      "candidate_bytes": 40149,
+      "baseline_bytes": 40149,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/ui.py",
+      "label": "ui.py",
+      "candidate_sha256": "6cee45e80255ca3445418511644d1079aa38215b64221c3b474d812d5f8e9c37",
+      "baseline_sha256": "6cee45e80255ca3445418511644d1079aa38215b64221c3b474d812d5f8e9c37",
+      "candidate_bytes": 126126,
+      "baseline_bytes": 126126,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/upgrade_contract.py",
+      "label": "upgrade_contract.py",
+      "candidate_sha256": "d13967090a4f238d9f58ab16b8da38ee46a2ce2fc2bc21ca1141e2d2a3959bc5",
+      "baseline_sha256": "d13967090a4f238d9f58ab16b8da38ee46a2ce2fc2bc21ca1141e2d2a3959bc5",
+      "candidate_bytes": 43267,
+      "baseline_bytes": 43267,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/verification_context.py",
+      "label": "verification_context.py",
+      "candidate_sha256": "7f57dee13f055c8357031cd7a0d3901ae9e69aeeb2bea1912ffc3aa3fed9e616",
+      "baseline_sha256": "7f57dee13f055c8357031cd7a0d3901ae9e69aeeb2bea1912ffc3aa3fed9e616",
+      "candidate_bytes": 8764,
+      "baseline_bytes": 8764,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/verification_loop.py",
+      "label": "verification_loop.py",
+      "candidate_sha256": "00e9ddc9e2441979c77e354c902b6578986adf1f6b47ab0f8ebdeba79b20ed46",
+      "baseline_sha256": "00e9ddc9e2441979c77e354c902b6578986adf1f6b47ab0f8ebdeba79b20ed46",
+      "candidate_bytes": 107831,
+      "baseline_bytes": 107831,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/video.py",
+      "label": "video.py",
+      "candidate_sha256": "929953653d1f9831452344129641d6abb971919c62f446f643f60229450c551f",
+      "baseline_sha256": "929953653d1f9831452344129641d6abb971919c62f446f643f60229450c551f",
+      "candidate_bytes": 38918,
+      "baseline_bytes": 38918,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/video_observations.py",
+      "label": "video_observations.py",
+      "candidate_sha256": "01a2bdb53c897c4b71ff0559290ba7318410be92bc8d5b3ac3f8f6083328ee9e",
+      "baseline_sha256": "01a2bdb53c897c4b71ff0559290ba7318410be92bc8d5b3ac3f8f6083328ee9e",
+      "candidate_bytes": 4410,
+      "baseline_bytes": 4410,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/workflow.py",
+      "label": "workflow.py",
+      "candidate_sha256": "ebd2f5c812cd38472f7ff3728bb1ab4d623a79ded202d297b7d0d0736d0bc03b",
+      "baseline_sha256": "ebd2f5c812cd38472f7ff3728bb1ab4d623a79ded202d297b7d0d0736d0bc03b",
+      "candidate_bytes": 62798,
+      "baseline_bytes": 62798,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/world_motion.py",
+      "label": "world_motion.py",
+      "candidate_sha256": "6b9eb2977342ecf928a589db109dfb8bf069fb90fcbfc3f94185723e645b72c3",
+      "baseline_sha256": "6b9eb2977342ecf928a589db109dfb8bf069fb90fcbfc3f94185723e645b72c3",
+      "candidate_bytes": 13303,
+      "baseline_bytes": 13303,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/ink_observation_worker.cjs",
+      "label": "ink_observation_worker.cjs",
+      "candidate_sha256": "5056a7cd9ea7ab0d91fdacf7504a0d94e9919722b414c64c14137916e70c1074",
+      "baseline_sha256": "5056a7cd9ea7ab0d91fdacf7504a0d94e9919722b414c64c14137916e70c1074",
+      "candidate_bytes": 17967,
+      "baseline_bytes": 17967,
+      "byte_identical": true
+    },
+    {
+      "path": "vendor/ink/worker.cjs",
+      "label": "worker.cjs",
+      "candidate_sha256": "c0fc30903c61fb0e11987245baf687850213987e15bbb1f8cfa659f54bf8b32f",
+      "baseline_sha256": "c0fc30903c61fb0e11987245baf687850213987e15bbb1f8cfa659f54bf8b32f",
+      "candidate_bytes": 22541,
+      "baseline_bytes": 22541,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/gpu_deform_native.cpp",
+      "label": "native/deformation/worker.cpp",
+      "candidate_sha256": "169e36ec12d046dac2d1ac25ca25b0ff5406362c43e6e605fb4941d3949b3ba0",
+      "baseline_sha256": "169e36ec12d046dac2d1ac25ca25b0ff5406362c43e6e605fb4941d3949b3ba0",
+      "candidate_bytes": 19838,
+      "baseline_bytes": 19838,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/shaders/deform.hlsl",
+      "label": "native/deformation/deform.hlsl",
+      "candidate_sha256": "b15948c5695ef0966934bae388c3576c9916a4c9580520bddd51a893d0ac9748",
+      "baseline_sha256": "b15948c5695ef0966934bae388c3576c9916a4c9580520bddd51a893d0ac9748",
+      "candidate_bytes": 4223,
+      "baseline_bytes": 4223,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/gpu_raster_native.cpp",
+      "label": "native/raster/worker.cpp",
+      "candidate_sha256": "be47d0bf613a975689c5dae56a16f2f04729682b35c2259806cec3b25d5f3c10",
+      "baseline_sha256": "be47d0bf613a975689c5dae56a16f2f04729682b35c2259806cec3b25d5f3c10",
+      "candidate_bytes": 42634,
+      "baseline_bytes": 42634,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/shaders/raster.hlsl",
+      "label": "native/raster/raster.hlsl",
+      "candidate_sha256": "12ca14f7ba4f04fdde058e4053b60100292813cad288ebb6fd3b0e18380cf42a",
+      "baseline_sha256": "12ca14f7ba4f04fdde058e4053b60100292813cad288ebb6fd3b0e18380cf42a",
+      "candidate_bytes": 6751,
+      "baseline_bytes": 6751,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/gpu_transport_native.cpp",
+      "label": "native/queue/worker.cpp",
+      "candidate_sha256": "74eeb9fc54b1ec937b83efc310f4bfa5b6338fc17637e5b4f0f4602528413d19",
+      "baseline_sha256": "74eeb9fc54b1ec937b83efc310f4bfa5b6338fc17637e5b4f0f4602528413d19",
+      "candidate_bytes": 25986,
+      "baseline_bytes": 25986,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/shaders/transport_queue.hlsl",
+      "label": "native/queue/transport_queue.hlsl",
+      "candidate_sha256": "31ddb18e5d9b6e9c5ef3fde5df08fa8e3722035181c8d0276d6982c79f49cdd5",
+      "baseline_sha256": "31ddb18e5d9b6e9c5ef3fde5df08fa8e3722035181c8d0276d6982c79f49cdd5",
+      "candidate_bytes": 4817,
+      "baseline_bytes": 4817,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/_r2_filter_linux.so",
+      "label": "native/r2/_r2_filter_linux.so",
+      "candidate_sha256": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba",
+      "baseline_sha256": "451e1e735c11e63d9bc053028274907ef20ad2dcf4c2c574a962195a22d863ba",
+      "candidate_bytes": 286864,
+      "baseline_bytes": 286864,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/_r2_filter_linux.json",
+      "label": "native/r2/_r2_filter_linux.json",
+      "candidate_sha256": "6146a94ede49cecd72bb4df61f86e33bdac1e8c20758a55f335edefd59a28af6",
+      "baseline_sha256": "6146a94ede49cecd72bb4df61f86e33bdac1e8c20758a55f335edefd59a28af6",
+      "candidate_bytes": 1210,
+      "baseline_bytes": 1210,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/r2_filter_native.cpp",
+      "label": "native/r2/r2_filter_native.cpp",
+      "candidate_sha256": "76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2",
+      "baseline_sha256": "76b2ed4650cb24552c0609518454ecb7efbc951f37d7e0807a7be2e93482f6a2",
+      "candidate_bytes": 8339,
+      "baseline_bytes": 8339,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/MITSUBA-LICENSE.txt",
+      "label": "native/null_surface_transport/MITSUBA-LICENSE.txt",
+      "candidate_sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c",
+      "baseline_sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c",
+      "candidate_bytes": 2190,
+      "baseline_bytes": 2190,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/PLUGIN.json",
+      "label": "native/null_surface_transport/PLUGIN.json",
+      "candidate_sha256": "474e2ea4e72071739ca237bb52c219c2668e54330e55449a99abd3bf1bffb86b",
+      "baseline_sha256": "474e2ea4e72071739ca237bb52c219c2668e54330e55449a99abd3bf1bffb86b",
+      "candidate_bytes": 2660,
+      "baseline_bytes": 2660,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/SOURCES.json",
+      "label": "native/null_surface_transport/SOURCES.json",
+      "candidate_sha256": "317f802d6b1587208dcddcc11be8e8e3c1c04488d6db2c6b41aeb1f6d9975a0c",
+      "baseline_sha256": "317f802d6b1587208dcddcc11be8e8e3c1c04488d6db2c6b41aeb1f6d9975a0c",
+      "candidate_bytes": 1061,
+      "baseline_bytes": 1061,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/imaginery_null_volpath.cpp",
+      "label": "native/null_surface_transport/imaginery_null_volpath.cpp",
+      "candidate_sha256": "5c92580cf66f7f88efd90104ffcf3a0d67f5c8c2de5ec93829e3c4b0a69a49cb",
+      "baseline_sha256": "5c92580cf66f7f88efd90104ffcf3a0d67f5c8c2de5ec93829e3c4b0a69a49cb",
+      "candidate_bytes": 28396,
+      "baseline_bytes": 28396,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/null-surface-offset.patch",
+      "label": "native/null_surface_transport/null-surface-offset.patch",
+      "candidate_sha256": "5cf7896754e7253951bb6187a5d86ed987636ef059d453657b256deca5c2b9d0",
+      "baseline_sha256": "5cf7896754e7253951bb6187a5d86ed987636ef059d453657b256deca5c2b9d0",
+      "candidate_bytes": 4658,
+      "baseline_bytes": 4658,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/plugins/imaginery_null_volpath.so",
+      "label": "native/null_surface_transport/plugins/imaginery_null_volpath.so",
+      "candidate_sha256": "bf064cffceaa6d33ad72eafabaf5aa3efd8c3d14ab81963aeaa35cef87f460f8",
+      "baseline_sha256": "bf064cffceaa6d33ad72eafabaf5aa3efd8c3d14ab81963aeaa35cef87f460f8",
+      "candidate_bytes": 662056,
+      "baseline_bytes": 662056,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/native/null_surface_transport/upstream_volpath.cpp",
+      "label": "native/null_surface_transport/upstream_volpath.cpp",
+      "candidate_sha256": "658588c6f8691a06edb2b7e06dc140a5598c9492735279080b6ed9238b9f7aff",
+      "baseline_sha256": "658588c6f8691a06edb2b7e06dc140a5598c9492735279080b6ed9238b9f7aff",
+      "candidate_bytes": 26696,
+      "baseline_bytes": 26696,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/native/exr_threadpool/BUILD.json",
+      "label": "native/exr_threadpool/BUILD.json",
+      "candidate_sha256": "decc0691561d84fb888df5a6e42414d8760995215fb192adfe0306387922d7c4",
+      "baseline_sha256": "decc0691561d84fb888df5a6e42414d8760995215fb192adfe0306387922d7c4",
+      "candidate_bytes": 2282,
+      "baseline_bytes": 2282,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/native/exr_threadpool/MITSUBA-LICENSE.txt",
+      "label": "native/exr_threadpool/MITSUBA-LICENSE.txt",
+      "candidate_sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c",
+      "baseline_sha256": "8f9d91002eabbe1667a2394b51e28b38162ff5889aca3245179d0e8aa153fa2c",
+      "candidate_bytes": 2190,
+      "baseline_bytes": 2190,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/native/exr_threadpool/UPSTREAM.json",
+      "label": "native/exr_threadpool/UPSTREAM.json",
+      "candidate_sha256": "369c8421eac65eac1e7e5b510a570bc75df5aea957b4237e346ea608803f3ef1",
+      "baseline_sha256": "369c8421eac65eac1e7e5b510a570bc75df5aea957b4237e346ea608803f3ef1",
+      "candidate_bytes": 667,
+      "baseline_bytes": 667,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/native/exr_threadpool/imaginery_exr_threadpool.cpp",
+      "label": "native/exr_threadpool/imaginery_exr_threadpool.cpp",
+      "candidate_sha256": "c2cae2135c6bed245d201ba7a871e239fa7bab2135620ebbb86f447ba2af41a4",
+      "baseline_sha256": "c2cae2135c6bed245d201ba7a871e239fa7bab2135620ebbb86f447ba2af41a4",
+      "candidate_bytes": 1943,
+      "baseline_bytes": 1943,
+      "byte_identical": true
+    },
+    {
+      "path": "app/imaginery/native/exr_threadpool/imaginery_exr_threadpool.so",
+      "label": "native/exr_threadpool/imaginery_exr_threadpool.so",
+      "candidate_sha256": "80d691388d0c93457e06e3b734845a4cf363d62b178261dfd065d17d6e09b4a1",
+      "baseline_sha256": "80d691388d0c93457e06e3b734845a4cf363d62b178261dfd065d17d6e09b4a1",
+      "candidate_bytes": 23008,
+      "baseline_bytes": 23008,
+      "byte_identical": true
+    }
+  ],
+  "changed_module_asts": [
+    {
+      "path": "app/imaginery/actors.py",
+      "existing_function_count": 24,
+      "unchanged_function_count": 23,
+      "changed_functions": [
+        "dispatch_actor"
+      ],
+      "added_functions": [],
+      "checks": {
+        "only_declared_existing_functions_changed": true,
+        "only_declared_functions_added": true,
+        "module_imports_constants_and_class_shells_identical": true
+      },
+      "functions": [
+        {
+          "function": "_hash",
+          "baseline_ast_sha256": "3d92217d5952a48773ace43be90b25927d72dc331bd46d9c8849b1e01713526d",
+          "candidate_ast_sha256": "3d92217d5952a48773ace43be90b25927d72dc331bd46d9c8849b1e01713526d",
+          "ast_identical": true
+        },
+        {
+          "function": "mesh_identity",
+          "baseline_ast_sha256": "3fc070fb43f3654de42940dc8ecf42cf032b33b2788d6277fcbcb95dbed32cb4",
+          "candidate_ast_sha256": "3fc070fb43f3654de42940dc8ecf42cf032b33b2788d6277fcbcb95dbed32cb4",
+          "ast_identical": true
+        },
+        {
+          "function": "_vector",
+          "baseline_ast_sha256": "8808b27d8bd62b268b82d52b9f26157b7dd7316a57ce0beb3d2a95e9ce3ea31a",
+          "candidate_ast_sha256": "8808b27d8bd62b268b82d52b9f26157b7dd7316a57ce0beb3d2a95e9ce3ea31a",
+          "ast_identical": true
+        },
+        {
+          "function": "_frame",
+          "baseline_ast_sha256": "b4a7c2875e8b4a44bc780c89fda61c4acf3840cdac50580c9102015468d6d166",
+          "candidate_ast_sha256": "b4a7c2875e8b4a44bc780c89fda61c4acf3840cdac50580c9102015468d6d166",
+          "ast_identical": true
+        },
+        {
+          "function": "_euler",
+          "baseline_ast_sha256": "9fcc871565ed9960fa340e7c415500753ad0bfc0939e44b13e5ed036e969f3f5",
+          "candidate_ast_sha256": "9fcc871565ed9960fa340e7c415500753ad0bfc0939e44b13e5ed036e969f3f5",
+          "ast_identical": true
+        },
+        {
+          "function": "make_rig",
+          "baseline_ast_sha256": "76c7aa4cc7d6b2b74f308ae996e1c13a84460d14eeac14704ebc32bca2a10d3a",
+          "candidate_ast_sha256": "76c7aa4cc7d6b2b74f308ae996e1c13a84460d14eeac14704ebc32bca2a10d3a",
+          "ast_identical": true
+        },
+        {
+          "function": "validate_rig",
+          "baseline_ast_sha256": "4036b5a71cfcdc36ec5b4586232278fb0690c4dcd14b9027333d9deece99b1ef",
+          "candidate_ast_sha256": "4036b5a71cfcdc36ec5b4586232278fb0690c4dcd14b9027333d9deece99b1ef",
+          "ast_identical": true
+        },
+        {
+          "function": "_slice_center",
+          "baseline_ast_sha256": "c442fd9a7d997eb460be4588b86b74c77b7b728241cb73a96d6fcd0bdf9fad21",
+          "candidate_ast_sha256": "c442fd9a7d997eb460be4588b86b74c77b7b728241cb73a96d6fcd0bdf9fad21",
+          "ast_identical": true
+        },
+        {
+          "function": "autorig",
+          "baseline_ast_sha256": "4c32057bb13fe1823468d17cbd0a124e929d7e924fa88e5e3172e42a7d6e2a96",
+          "candidate_ast_sha256": "4c32057bb13fe1823468d17cbd0a124e929d7e924fa88e5e3172e42a7d6e2a96",
+          "ast_identical": true
+        },
+        {
+          "function": "skin_weights",
+          "baseline_ast_sha256": "34662d675b8557bbd59a25a63cf23abf5744811550c9df838fd6e1a18472f45a",
+          "candidate_ast_sha256": "34662d675b8557bbd59a25a63cf23abf5744811550c9df838fd6e1a18472f45a",
+          "ast_identical": true
+        },
+        {
+          "function": "_delta_pose",
+          "baseline_ast_sha256": "c22b7d338699f056fcb1ab97cfb319f1bf6361a74bbbd581607c4fbed95cfdca",
+          "candidate_ast_sha256": "c22b7d338699f056fcb1ab97cfb319f1bf6361a74bbbd581607c4fbed95cfdca",
+          "ast_identical": true
+        },
+        {
+          "function": "forward_kinematics",
+          "baseline_ast_sha256": "ea7a748eb59879323a23eeeee5201fef0c03d805c4ec70b0ae2ee1d7996407a2",
+          "candidate_ast_sha256": "ea7a748eb59879323a23eeeee5201fef0c03d805c4ec70b0ae2ee1d7996407a2",
+          "ast_identical": true
+        },
+        {
+          "function": "deform_mesh",
+          "baseline_ast_sha256": "ccf09823c00da1bbafb5a97ea18d2f9dfd8883f2d1978d95f1139f9638b184c1",
+          "candidate_ast_sha256": "ccf09823c00da1bbafb5a97ea18d2f9dfd8883f2d1978d95f1139f9638b184c1",
+          "ast_identical": true
+        },
+        {
+          "function": "inverse_kinematics",
+          "baseline_ast_sha256": "7d3f1d0bac0e01419335ede1424735125265fa133088b6c5a0e2fe8fb3edbc15",
+          "candidate_ast_sha256": "7d3f1d0bac0e01419335ede1424735125265fa133088b6c5a0e2fe8fb3edbc15",
+          "ast_identical": true
+        },
+        {
+          "function": "retarget_motion",
+          "baseline_ast_sha256": "a302106138b3584a296e24ca916426505c4f48be38b9a69cf5017e0970028cbf",
+          "candidate_ast_sha256": "a302106138b3584a296e24ca916426505c4f48be38b9a69cf5017e0970028cbf",
+          "ast_identical": true
+        },
+        {
+          "function": "sample_motion",
+          "baseline_ast_sha256": "1543586f3c220469dac862d2f1323cdf23e835fea57d435175b9d49e38e2e7b8",
+          "candidate_ast_sha256": "1543586f3c220469dac862d2f1323cdf23e835fea57d435175b9d49e38e2e7b8",
+          "ast_identical": true
+        },
+        {
+          "function": "_ground_height",
+          "baseline_ast_sha256": "54d2ece14bd0fff42eba9e81c47aed2d879ee9a8e15f7ccd9d39f1383ef3e2f9",
+          "candidate_ast_sha256": "54d2ece14bd0fff42eba9e81c47aed2d879ee9a8e15f7ccd9d39f1383ef3e2f9",
+          "ast_identical": true
+        },
+        {
+          "function": "generate_gait",
+          "baseline_ast_sha256": "9e25d3aa5500f582df3992c0514c90dc4fbfcf967fc1af06a6b60520b1ddfd68",
+          "candidate_ast_sha256": "9e25d3aa5500f582df3992c0514c90dc4fbfcf967fc1af06a6b60520b1ddfd68",
+          "ast_identical": true
+        },
+        {
+          "function": "generate_actor",
+          "baseline_ast_sha256": "f6da0404e69117abc1debe21d22d0fad3e0735258aff47b84366ee3292b38b40",
+          "candidate_ast_sha256": "f6da0404e69117abc1debe21d22d0fad3e0735258aff47b84366ee3292b38b40",
+          "ast_identical": true
+        },
+        {
+          "function": "_export_vertex_indices",
+          "baseline_ast_sha256": "8cbfb383f194e674ef30b5869648262624c956e6845afaecf92ad44f8217a283",
+          "candidate_ast_sha256": "8cbfb383f194e674ef30b5869648262624c956e6845afaecf92ad44f8217a283",
+          "ast_identical": true
+        },
+        {
+          "function": "export_binding",
+          "baseline_ast_sha256": "95647dc6ef087dc9f3d96ca829ba4c2cc314a1b371470c9a2a2215887c33eec5",
+          "candidate_ast_sha256": "95647dc6ef087dc9f3d96ca829ba4c2cc314a1b371470c9a2a2215887c33eec5",
+          "ast_identical": true
+        },
+        {
+          "function": "_rest_from_entity",
+          "baseline_ast_sha256": "c4381f50213ef1fed534b331dd1013d4c2390a4992f85e4ff366bf8b2ab6241e",
+          "candidate_ast_sha256": "c4381f50213ef1fed534b331dd1013d4c2390a4992f85e4ff366bf8b2ab6241e",
+          "ast_identical": true
+        },
+        {
+          "function": "prepare_actor_geometry",
+          "baseline_ast_sha256": "ac453ad27c8b455f665bf39a1f23b3825dee2ad30ee7fae8136754550eae8dfa",
+          "candidate_ast_sha256": "ac453ad27c8b455f665bf39a1f23b3825dee2ad30ee7fae8136754550eae8dfa",
+          "ast_identical": true
+        },
+        {
+          "function": "dispatch_actor",
+          "baseline_ast_sha256": "d0f157e57e2f0af1e1f21d26e93b9d4faf567d1de16ae667cbf73a9440920ed8",
+          "candidate_ast_sha256": "9e710ebf604bd0a86f816655f0fee76bc00309ce6e80e5a80a5c2fefc72b5e8a",
+          "ast_identical": false
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "app/imaginery/face_performance.py",
+      "existing_function_count": 9,
+      "unchanged_function_count": 8,
+      "changed_functions": [
+        "_target"
+      ],
+      "added_functions": [
+        "target_entity_id"
+      ],
+      "checks": {
+        "only_declared_existing_functions_changed": true,
+        "only_declared_functions_added": true,
+        "module_imports_constants_and_class_shells_identical": true,
+        "target_resolution_extraction_ast_identical": true,
+        "target_mesh_processing_ast_identical": true,
+        "target_import_ast_identical": true,
+        "target_resolution_helper_has_no_file_write_calls": true
+      },
+      "functions": [
+        {
+          "function": "_target",
+          "baseline_ast_sha256": "93e5acc99d04ea73b95f97f8acc432b9f35253540a54394d39b55041d1482ebb",
+          "candidate_ast_sha256": "a050544fc7d926010154684d2d3f092f33eee736e2645ce9a005c9e26baf871e",
+          "ast_identical": false
+        },
+        {
+          "function": "_field",
+          "baseline_ast_sha256": "c7936396669c0b5e5b899965245a5787666ba978d94ff0a87609cc02720c1909",
+          "candidate_ast_sha256": "c7936396669c0b5e5b899965245a5787666ba978d94ff0a87609cc02720c1909",
+          "ast_identical": true
+        },
+        {
+          "function": "viseme_basis",
+          "baseline_ast_sha256": "284f63afa07aada78c5e85198c88d324a8543445f29917811bb753b3d03c58b7",
+          "candidate_ast_sha256": "284f63afa07aada78c5e85198c88d324a8543445f29917811bb753b3d03c58b7",
+          "ast_identical": true
+        },
+        {
+          "function": "_similarity_align",
+          "baseline_ast_sha256": "370c93dd56c2899f06aec489834b81b804b7a869d5618c184de779921c852054",
+          "candidate_ast_sha256": "370c93dd56c2899f06aec489834b81b804b7a869d5618c184de779921c852054",
+          "ast_identical": true
+        },
+        {
+          "function": "_compress",
+          "baseline_ast_sha256": "a7915e126eede9f35c38a2109e8892f05e7c5c37b1bfceaeacadabb0d4a5b60f",
+          "candidate_ast_sha256": "a7915e126eede9f35c38a2109e8892f05e7c5c37b1bfceaeacadabb0d4a5b60f",
+          "ast_identical": true
+        },
+        {
+          "function": "_retain_other_face_channels",
+          "baseline_ast_sha256": "73d4ad51a88907da6b2c17d23a93edb054d621feec36d8238a0b9cdfbd86b167",
+          "candidate_ast_sha256": "73d4ad51a88907da6b2c17d23a93edb054d621feec36d8238a0b9cdfbd86b167",
+          "ast_identical": true
+        },
+        {
+          "function": "_author_clip",
+          "baseline_ast_sha256": "c677d5736833cdbae782afeaf686fb529873a3343ee711edd900c4d33463e6e3",
+          "candidate_ast_sha256": "c677d5736833cdbae782afeaf686fb529873a3343ee711edd900c4d33463e6e3",
+          "ast_identical": true
+        },
+        {
+          "function": "evaluate_face_performance",
+          "baseline_ast_sha256": "6630e9ffdce20f9240ae435ba3100e777b4efb94964e256870cc179630b834c2",
+          "candidate_ast_sha256": "6630e9ffdce20f9240ae435ba3100e777b4efb94964e256870cc179630b834c2",
+          "ast_identical": true
+        },
+        {
+          "function": "dispatch_face_performance",
+          "baseline_ast_sha256": "2446d396938f5dc3fa0da78174a85c211740c18e15f07ac6fa11d085593dada7",
+          "candidate_ast_sha256": "2446d396938f5dc3fa0da78174a85c211740c18e15f07ac6fa11d085593dada7",
+          "ast_identical": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "app/imaginery/service.py",
+      "existing_function_count": 8,
+      "unchanged_function_count": 6,
+      "changed_functions": [
+        "StudioService._call",
+        "StudioService.call"
+      ],
+      "added_functions": [],
+      "checks": {
+        "only_declared_existing_functions_changed": true,
+        "only_declared_functions_added": true,
+        "module_imports_constants_and_class_shells_identical": true
+      },
+      "functions": [
+        {
+          "function": "StudioService.__init__",
+          "baseline_ast_sha256": "1e41a4c2ae61ef33eb9ca126ad5b6169e9affdbf52abb4d87674375015f7e057",
+          "candidate_ast_sha256": "1e41a4c2ae61ef33eb9ca126ad5b6169e9affdbf52abb4d87674375015f7e057",
+          "ast_identical": true
+        },
+        {
+          "function": "StudioService.call",
+          "baseline_ast_sha256": "92a9a4321f97d36d9b64eca1534abdfce0cf1898a65a8c58a5f51075f0c02170",
+          "candidate_ast_sha256": "f800318c78c5e246caf0eb6f78b50e3308a95251eb99aa3d2e4c6ea753b7a0e6",
+          "ast_identical": false
+        },
+        {
+          "function": "StudioService._call",
+          "baseline_ast_sha256": "3c9a169edf6cce6187d4e6150354db06ed89d62d83188fb9c29c59648cafa9ce",
+          "candidate_ast_sha256": "092f8c896c1af3b7b9162a034541e214e5e8dd3457940e3758be37c0dec9fd6b",
+          "ast_identical": false
+        },
+        {
+          "function": "StudioService.job",
+          "baseline_ast_sha256": "105eb412e2738958d014caff4e94c5b30e9b18d5516e2c6ccc51b7271420565c",
+          "candidate_ast_sha256": "105eb412e2738958d014caff4e94c5b30e9b18d5516e2c6ccc51b7271420565c",
+          "ast_identical": true
+        },
+        {
+          "function": "StudioService.list_jobs",
+          "baseline_ast_sha256": "c229964194363b32faf833f57c48955871d29c6e2230120a238de6302cc533fe",
+          "candidate_ast_sha256": "c229964194363b32faf833f57c48955871d29c6e2230120a238de6302cc533fe",
+          "ast_identical": true
+        },
+        {
+          "function": "bundle_project",
+          "baseline_ast_sha256": "9bd69c6ff467d6b25fe81be014b6d7199cce4a90e1b7b1482618e5562826e46f",
+          "candidate_ast_sha256": "9bd69c6ff467d6b25fe81be014b6d7199cce4a90e1b7b1482618e5562826e46f",
+          "ast_identical": true
+        },
+        {
+          "function": "tool_definitions",
+          "baseline_ast_sha256": "d55e247eeb5940397995bf0ebc0d9dd1fc29145bc60ae9e29dddcd3c72cc6a18",
+          "candidate_ast_sha256": "d55e247eeb5940397995bf0ebc0d9dd1fc29145bc60ae9e29dddcd3c72cc6a18",
+          "ast_identical": true
+        },
+        {
+          "function": "serve_mcp",
+          "baseline_ast_sha256": "64ade24461900eaf1d46c4a2c369532e6f9dcaae62837d8674cc21f465d37c6f",
+          "candidate_ast_sha256": "64ade24461900eaf1d46c4a2c369532e6f9dcaae62837d8674cc21f465d37c6f",
+          "ast_identical": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "app/imaginery/store.py",
+      "existing_function_count": 26,
+      "unchanged_function_count": 25,
+      "changed_functions": [
+        "ProjectStore._commit"
+      ],
+      "added_functions": [],
+      "checks": {
+        "only_declared_existing_functions_changed": true,
+        "only_declared_functions_added": true,
+        "module_imports_constants_and_class_shells_identical": true
+      },
+      "functions": [
+        {
+          "function": "new_id",
+          "baseline_ast_sha256": "5b9341e59d512ba8d3e7878edb271dfd106fdca370671f99d18a13a99241db07",
+          "candidate_ast_sha256": "5b9341e59d512ba8d3e7878edb271dfd106fdca370671f99d18a13a99241db07",
+          "ast_identical": true
+        },
+        {
+          "function": "clone",
+          "baseline_ast_sha256": "e7404003c04bc6ba920e63ae9036ff3b01ecd09cd7d6c3ee7a45a7946f1c0dbc",
+          "candidate_ast_sha256": "e7404003c04bc6ba920e63ae9036ff3b01ecd09cd7d6c3ee7a45a7946f1c0dbc",
+          "ast_identical": true
+        },
+        {
+          "function": "digest",
+          "baseline_ast_sha256": "3c5ef35e696a16e0ff4ff4e51dc4f0216b79d2b7d3312ad40eb5230bfb510bf4",
+          "candidate_ast_sha256": "3c5ef35e696a16e0ff4ff4e51dc4f0216b79d2b7d3312ad40eb5230bfb510bf4",
+          "ast_identical": true
+        },
+        {
+          "function": "atomic_json",
+          "baseline_ast_sha256": "a13825ed3ed77fefec0ccff7eebed7192c98e1187a9eca01bc1bacb80a4a7208",
+          "candidate_ast_sha256": "a13825ed3ed77fefec0ccff7eebed7192c98e1187a9eca01bc1bacb80a4a7208",
+          "ast_identical": true
+        },
+        {
+          "function": "empty_project",
+          "baseline_ast_sha256": "828871936f7047b8b1ef3981ede8c1de423bd0a37cf72f37a7dde774151d02dd",
+          "candidate_ast_sha256": "828871936f7047b8b1ef3981ede8c1de423bd0a37cf72f37a7dde774151d02dd",
+          "ast_identical": true
+        },
+        {
+          "function": "validate_source",
+          "baseline_ast_sha256": "6a2c8445ce77905e15c4ce1ed31cc524261e780c651ea808c0f50d657ac54dda",
+          "candidate_ast_sha256": "6a2c8445ce77905e15c4ce1ed31cc524261e780c651ea808c0f50d657ac54dda",
+          "ast_identical": true
+        },
+        {
+          "function": "merge_dict",
+          "baseline_ast_sha256": "d3389cb107e8b513b2715f042b03c91be4cef615fbae6fd87aa2580cfb9b16ea",
+          "candidate_ast_sha256": "d3389cb107e8b513b2715f042b03c91be4cef615fbae6fd87aa2580cfb9b16ea",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore.__init__",
+          "baseline_ast_sha256": "fc1ffbca19c10b182130ca21c9a2bbea7f681d19023bd67094182fe1994ec3b5",
+          "candidate_ast_sha256": "fc1ffbca19c10b182130ca21c9a2bbea7f681d19023bd67094182fe1994ec3b5",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore.create",
+          "baseline_ast_sha256": "322299e0251d012d07650150084165e240c43d4468319bcaf84ef1703c28ac7a",
+          "candidate_ast_sha256": "322299e0251d012d07650150084165e240c43d4468319bcaf84ef1703c28ac7a",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore.open",
+          "baseline_ast_sha256": "2cd3063c833e2159b78b564a3b0d80eaaed4614a04b5d0655e80462c2ebab250",
+          "candidate_ast_sha256": "2cd3063c833e2159b78b564a3b0d80eaaed4614a04b5d0655e80462c2ebab250",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore.snapshot",
+          "baseline_ast_sha256": "99d69c6c49a8625f1b6f1552d7cb4de2cad95c1573e47a9a59d031dcae7f322d",
+          "candidate_ast_sha256": "99d69c6c49a8625f1b6f1552d7cb4de2cad95c1573e47a9a59d031dcae7f322d",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore._persist_history",
+          "baseline_ast_sha256": "67f682a1eaad585bfa0f7c6281cd8629dca082b9388314c2b07b7facab8410a3",
+          "candidate_ast_sha256": "67f682a1eaad585bfa0f7c6281cd8629dca082b9388314c2b07b7facab8410a3",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore.save",
+          "baseline_ast_sha256": "fd81991657d472bf814c90538cad77353112418c1c681d1e8a2f775390ca96f7",
+          "candidate_ast_sha256": "fd81991657d472bf814c90538cad77353112418c1c681d1e8a2f775390ca96f7",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore.subscribe",
+          "baseline_ast_sha256": "d6cdbffd56c10ff66f94dfd67f3e3e8e803c1a851bce6e77344e512a01960b07",
+          "candidate_ast_sha256": "d6cdbffd56c10ff66f94dfd67f3e3e8e803c1a851bce6e77344e512a01960b07",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore._publish",
+          "baseline_ast_sha256": "1f521a46807859cc846fd0ff0f57f62c85d867670d350f358c860ac535a5bff1",
+          "candidate_ast_sha256": "1f521a46807859cc846fd0ff0f57f62c85d867670d350f358c860ac535a5bff1",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore._commit",
+          "baseline_ast_sha256": "9e58e2dc1331c0c247817744a2f7ab0c6cbf43467e71c6d76341d9f91d3c6dfe",
+          "candidate_ast_sha256": "0aacf251b2b3b12aeb0047e50ca91c15d28d062057dd1fca94b5967ed2ad6532",
+          "ast_identical": false
+        },
+        {
+          "function": "ProjectStore.undo",
+          "baseline_ast_sha256": "e7dd2eff7ca11b9cbb4ab687c53f94d68ef45df9be98267db04715e21612b07d",
+          "candidate_ast_sha256": "e7dd2eff7ca11b9cbb4ab687c53f94d68ef45df9be98267db04715e21612b07d",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore.redo",
+          "baseline_ast_sha256": "6121d8b9bc20f1c79bc294ec0587f8453459fc6e38d7c379e7ed068a8f4752f2",
+          "candidate_ast_sha256": "6121d8b9bc20f1c79bc294ec0587f8453459fc6e38d7c379e7ed068a8f4752f2",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore._history_step",
+          "baseline_ast_sha256": "b16dca296823291cae3cd6fbd3db750d43b7991a46f5f35f4e25f1b65cd77c01",
+          "candidate_ast_sha256": "b16dca296823291cae3cd6fbd3db750d43b7991a46f5f35f4e25f1b65cd77c01",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore.refresh",
+          "baseline_ast_sha256": "5d20cccae87d3ed039989e14278d7fe418ddbafb13bb0e2b3652ffd92147a6fb",
+          "candidate_ast_sha256": "5d20cccae87d3ed039989e14278d7fe418ddbafb13bb0e2b3652ffd92147a6fb",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore.execute",
+          "baseline_ast_sha256": "f9d8770bc8ae5c96d7dc78977ca7651c30022e5badbaff122b7d76d8b65d1a1e",
+          "candidate_ast_sha256": "f9d8770bc8ae5c96d7dc78977ca7651c30022e5badbaff122b7d76d8b65d1a1e",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore._execute",
+          "baseline_ast_sha256": "16eab6eae09c17a735de5c371a0fcbf415890fd0a584b691690dd7a97580a8eb",
+          "candidate_ast_sha256": "16eab6eae09c17a735de5c371a0fcbf415890fd0a584b691690dd7a97580a8eb",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore.entity",
+          "baseline_ast_sha256": "4bfe3492c91211998a74273b647c1087f4f4a7ee30c2911b3e3b5a90dfe850bd",
+          "candidate_ast_sha256": "4bfe3492c91211998a74273b647c1087f4f4a7ee30c2911b3e3b5a90dfe850bd",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore.resolve",
+          "baseline_ast_sha256": "3336b240e80ab9d0adf5e48354581ebf114707632f7e4dc00e2e3f8ea7c559d7",
+          "candidate_ast_sha256": "3336b240e80ab9d0adf5e48354581ebf114707632f7e4dc00e2e3f8ea7c559d7",
+          "ast_identical": true
+        },
+        {
+          "function": "ProjectStore.import_file",
+          "baseline_ast_sha256": "36110cf2cbfec90f883734a84ee071a966984d482c7351692b2e6adec3cf2e25",
+          "candidate_ast_sha256": "36110cf2cbfec90f883734a84ee071a966984d482c7351692b2e6adec3cf2e25",
+          "ast_identical": true
+        },
+        {
+          "function": "evaluate_timeline",
+          "baseline_ast_sha256": "8f6c56497a7008e8e6a4e0407e4b8f140853660bf4840ee21270dc60a0a77b84",
+          "candidate_ast_sha256": "8f6c56497a7008e8e6a4e0407e4b8f140853660bf4840ee21270dc60a0a77b84",
+          "ast_identical": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "unchanged_consumer_functions_in_changed_modules": {
+    "app/imaginery/actors.py": [
+      "prepare_actor_geometry",
+      "deform_mesh",
+      "forward_kinematics",
+      "sample_motion",
+      "export_binding",
+      "_rest_from_entity"
+    ],
+    "app/imaginery/store.py": [
+      "evaluate_timeline",
+      "digest",
+      "validate_source"
+    ],
+    "app/imaginery/face_performance.py": [
+      "evaluate_face_performance",
+      "_field",
+      "viseme_basis",
+      "_author_clip"
+    ]
+  },
+  "declared_change_meaning": {
+    "actors.dispatch_actor": "Keeps an unchanged extension deformation default represented exactly as retained when reasserted.",
+    "face_performance._target": "Extracts the exact existing target resolution statements to a read-only helper; all subsequent mesh processing AST is identical.",
+    "service.StudioService.call_and__call": "Performs revision and admission checks before operation recording and mutation dispatch.",
+    "store.ProjectStore._commit": "Validates the proposed extension transition before revision/history commit.",
+    "actor_region_admission": "New admission and transition validation module."
+  },
+  "compiler_identity_note": "The snapshot compiler key includes the whole actors.py byte hash, so generated cache locators may change. This AST proof does not substitute for the independent finite prepared-consumer comparisons.",
+  "numeric_proof": "/home/agent/imaginery-0aea-preservation/comparison.json",
+  "scope": "Complete selected implementation byte inventory plus function-level AST comparison for every changed existing module. Equality of arbitrary runtime behavior is not inferred solely from AST review.",
+  "frozen_candidate_basis": {
+    "path": "/home/agent/imaginery-0aea-fix/frozen-fix-basis.json",
+    "sha256": "fbeeaec207db9c54543d42a634e8d22ac5b0d8390ee4f6c913d45f0f87a75a01",
+    "bytes": 36391
+  },
+  "executed_harness": {
+    "path": "/home/agent/imaginery-0aea-preservation/audit_consumer_closure.py",
+    "sha256": "daaeb65eaf0048b1f40e0034d035155d047f16a8d5c900613ce4dd41c1403242",
+    "bytes": 8472
+  }
+}

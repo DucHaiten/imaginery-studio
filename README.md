@@ -1,6 +1,22 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.20](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.21](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Giữ nguồn actor hợp lệ sau khi nối vùng
+
+Đã sửa lỗi thao tác đổi điều khiển actor được ghi vào dự án sau khi nối vùng, rồi chính bộ đọc từ chối nguồn vừa ghi. Thao tác thay đổi chưa được hỗ trợ giờ bị từ chối trước khi tăng revision hoặc ghi tệp từ producer. Các thao tác giữ nguyên điều khiển, chỉnh cảnh, bake lại normal và undo/redo của phép nối vùng tiếp tục hoạt động.
+
+113 ca kiểm nguồn và điều phối cùng 46 ca renderer đã đạt trên bản mã này. Một dự án nhỏ có vùng actor được nối đã xuất GLB có hoạt ảnh qua StudioService trước và sau các thao tác bị từ chối. Bộ đọc độc lập đối chiếu hình học, vật liệu và hoạt ảnh của hai bản xuất; nguồn, revision, timeline và tệp thuộc dự án giữ nguyên qua các lần từ chối.
+
+Năm dự án đã lưu, gồm phòng P1, đồ vật Ink, hai trạng thái rèm và chân dung, được đối chiếu tại mười mẫu thời gian. Dữ liệu đầu vào của bộ dựng cảnh và bộ xuất trùng khớp; mã các bộ đọc liên quan giữ nguyên. Trên chân dung đã lưu, thao tác đổi pose bị từ chối mà giữ nguyên nguồn, rồi đủ sáu trạng thái thời gian được chuẩn bị lại.
+
+Bốn lượt xuất GLB của toàn bộ chân dung đã lưu, gồm một lượt qua StudioService và ba lượt gọi trực tiếp bộ xuất hiện có, đều bị hệ thống dừng trong môi trường kiểm này. Chưa có GLB chân dung đầy đủ, lượt mở portable hay cặp PNG/EXR native mới được xác nhận trên bản mã hiện hành. Các lượt lỗi được giữ riêng; kết quả xuất của dự án kiểm cơ chế không thay cho các bước này.
+
+Sáu phạm vi của progress.20 giữ các phép đo và nhận xét ảnh đúng bản mã gốc. Hồ sơ mới suy luận việc bảo toàn trong phạm vi đã đo từ dữ liệu đầu vào trùng khớp và mã bộ đọc không đổi; đây không phải kết quả chạy lại toàn bộ sáu bài. Mốc này hoàn thành năm điều kiện gốc của việc sửa nhận nguồn, không ghi nhận cải thiện diện mạo mới. P1 đã hoàn thành, P2 tổng thể và nghiệm thu sản phẩm còn mở. Công việc được chọn vẫn là khe tóc mái giữa trán trong nhận xét chân dung đã giữ.
+
+[Bằng chứng progress.21](evidence/actor-region-mutation-v051/qualification-decision.json) · [Kiểm nguồn actor](evidence/actor-region-mutation-v051/proofs/actor-region-mutation-qualification.json) · [Đối chiếu nguồn đã giữ](evidence/actor-region-mutation-v051/preservation/comparison.json) · [Công việc hiện hành](docs/development/development_control.json)
+
+Phiên bản repo: [v0.5.1-progress.20](https://github.com/DucHaiten/imaginery-studio/blob/7cdbd7bff1fe488fa5dc2a4eadc608b6ea11c573/REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Rèm, nguồn chân dung và mở lại trên cùng bản mã
 

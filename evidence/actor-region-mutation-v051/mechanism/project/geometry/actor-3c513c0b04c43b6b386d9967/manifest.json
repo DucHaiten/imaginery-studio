@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "source_entity_id": "ribbon",
+  "source_kind": "mesh",
+  "source": {
+    "material": "cloth"
+  },
+  "features": {
+    "geometry_operations": [
+      {
+        "operation": "actor_pose",
+        "actor_id": "ribbon-actor",
+        "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+        "method": "linear blend skinning with explicit inverse-bind and proper rest transforms"
+      }
+    ]
+  },
+  "path": "mesh.ply",
+  "binary_path": "mesh.bin",
+  "glb_path": "mesh.glb",
+  "manifest_path": "manifest.json",
+  "render_parts": true,
+  "parts": [
+    {
+      "id": "ribbon/fabric",
+      "source_entity_id": "ribbon",
+      "name": "fabric",
+      "material": "cloth",
+      "path": "part-253fed68859454dee682.ply",
+      "vertex_count": 96,
+      "triangle_count": 32,
+      "surfaces": [
+        "body"
+      ]
+    },
+    {
+      "id": "ribbon/unpainted-trim",
+      "source_entity_id": "ribbon",
+      "name": "unpainted-trim",
+      "material": "cloth",
+      "path": "part-d2729095cbde8d9fba0f.ply",
+      "vertex_count": 96,
+      "triangle_count": 32,
+      "surfaces": [
+        "body"
+      ]
+    },
+    {
+      "id": "ribbon/continuation",
+      "source_entity_id": "ribbon",
+      "name": "continuation",
+      "material": "cloth",
+      "path": "part-76aa2d74995ed519171e.ply",
+      "vertex_count": 36,
+      "triangle_count": 12,
+      "surfaces": [
+        "body"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "part": "fabric",
+      "material": "cloth",
+      "start": 0,
+      "count": 96
+    },
+    {
+      "part": "unpainted-trim",
+      "material": "cloth",
+      "start": 96,
+      "count": 96
+    },
+    {
+      "part": "continuation",
+      "material": "cloth",
+      "start": 192,
+      "count": 36
+    }
+  ],
+  "vertex_count": 228,
+  "triangle_count": 76,
+  "bounds": [
+    [
+      -0.14318285882472992,
+      -0.08230350911617279,
+      -0.5999598503112793
+    ],
+    [
+      0.2067853957414627,
+      0.10102471709251404,
+      1.1958329677581787
+    ]
+  ],
+  "layout": {
+    "positions": {
+      "offset": 0,
+      "byte_length": 2736,
+      "dtype": "<f4",
+      "components": 3
+    },
+    "normals": {
+      "offset": 2736,
+      "byte_length": 2736,
+      "dtype": "<f4",
+      "components": 3
+    },
+    "uv": {
+      "offset": 5472,
+      "byte_length": 1824,
+      "dtype": "<f4",
+      "components": 2
+    },
+    "indices": {
+      "offset": 7296,
+      "byte_length": 912,
+      "dtype": "<u4",
+      "components": 3
+    }
+  },
+  "byte_length": 8208,
+  "sha256": "a831dde2e6d3221fb58953dd18040f01f7f770f92eaf7577ff1570109c0c1947",
+  "format": "ply",
+  "pixel_bake": false,
+  "artifact_hashes": {
+    "mesh.bin": "a831dde2e6d3221fb58953dd18040f01f7f770f92eaf7577ff1570109c0c1947",
+    "mesh.glb": "2e6b8b8e1141cd4c8d22c549bb3d6ff832480bed524b284e137d79281ae222cd",
+    "mesh.ply": "b47bc50a30cb7c6c3f548e2a4d07b1a04a09ca5f4a01d92ffb2c76469f70cb8f",
+    "part-253fed68859454dee682.ply": "b86a54e0337cdf09c4925197ffeb0b8db831d75f99e85ce847dfb56d56ec3cf8",
+    "part-76aa2d74995ed519171e.ply": "f5f9d5a3201a61312c25fbb772a77980121ea8eb6de2ec56476313e2946d608d",
+    "part-d2729095cbde8d9fba0f.ply": "48b407d6fd33211299f3c37925073f27363bb9a0c36feafdf4ef8d5d5991ff7c"
+  },
+  "artifact_sha256": "b47bc50a30cb7c6c3f548e2a4d07b1a04a09ca5f4a01d92ffb2c76469f70cb8f",
+  "actor_identity": "3c513c0b04c43b6b386d9967dd0c91c49b356120c4cda6e70a8e2fd73174b368",
+  "deformation": {
+    "backend": "cpu",
+    "normal_policy": "skin",
+    "morph_before_skin": true
+  },
+  "facial_composition": {
+    "performance_id": "1e279372148df5ec5013cfaa",
+    "owner": "native_actor",
+    "deformation_sha256": "8a4d2eb022a3fe31f6cef7af1eeaf7f3eefb619ff9cd46420b2627a0ce428012",
+    "implementation_sha256": "8b61f3636604bc7f9693ad61935ac8397eacd266871d9d1328e4228defa3d8bd",
+    "rest_mesh_identity": "baa218f0328e95716a03a4757e9a5ee0e12709bd7ae2468a229a8315f321b4fd",
+    "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+    "time_seconds": 1.277,
+    "local_time_seconds": 1.277,
+    "weights": [
+      0.7230000000000001,
+      0.41690000000000005
+    ],
+    "max_facial_displacement_m": 0.04337999999999967,
+    "protected_facial_displacement_m": 0.0,
+    "order": "target-local facial morph then native actor skin",
+    "normal_policy": "target_linear",
+    "normal_basis": {
+      "schema": "imaginery.face-target-normals.v1",
+      "policy": "target_linear",
+      "base_sha256": "48671ffe0f95cbb8a7aed3d8b0f78c2ecd5829efbf4fa163d9e5a8edf7d4ce60",
+      "target_deltas_sha256": "ae13d095d9485206037b19166ff39be692c63a52c0488487df2064d5d980eae7",
+      "active_sha256": "2524f6c90bbb29507842e740b7dc0c86c25ad0de6c1894177d1e09053a6ede83",
+      "support_sha256": "396979fe7abc89f8b83942affa9e903fe3cbbfb742ee5e7c54b8a65cf1cacbcb",
+      "vertices": 66,
+      "targets": 2,
+      "component_type": "Float32",
+      "support": "active vertices incident to faces containing a displaced vertex of that target",
+      "minimum_direction_length": 1e-06
+    },
+    "minimum_normal_blend_length": 0.9937456416745958,
+    "protected_facial_normal_delta_max": 0.0,
+    "normal_semantics": "retained facial normal targets plus owned correction, then skin and normalization",
+    "body_motion_id": "bend",
+    "body_sample": {
+      "time": 1.277,
+      "pose": {
+        "joint_0": {
+          "rotation": [
+            0.03278803460893856,
+            0.016672822424526758,
+            -0.05122323178526782,
+            0.9980095902867647
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint_1": {
+          "rotation": [
+            0.06444813130773988,
+            0.05946296293852829,
+            0.15154879112938618,
+            0.9845524660051049
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "root_translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "normal_correction": {
+      "schema": "imaginery.actor-normal-correction.v1",
+      "identity": "286e0d56aa74a72286e2e38f1e0b5ce0e413206dc348e40071aa730d6f05e8e2",
+      "method": "posed_area_pre_skin",
+      "implementation_sha256": "b5ae5d6ba3f5050b815f5867ca699b545f209501121512f1b4b8a405dd7f857f",
+      "part_ids": [
+        "continuation",
+        "fabric"
+      ],
+      "owned_vertices": 39,
+      "time_seconds": 1.277,
+      "sampled_time_seconds": 1.277,
+      "left_sample": 1,
+      "right_sample": 2,
+      "interpolation_fraction": 0.2769999999999999,
+      "deformation_sha256": "1f153dec32aaf7f83656095775de34c963a7d5557f46928255ca90085d56d102",
+      "protected_normal_delta_max": 0.0,
+      "continuous_time_proven": false,
+      "max_sampled_angle_error_degrees": 0.382302709775047
+    }
+  }
+}

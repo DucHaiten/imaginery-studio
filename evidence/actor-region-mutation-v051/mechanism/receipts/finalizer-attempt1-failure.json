@@ -1,0 +1,11 @@
+{
+  "schema": "imaginery.atomic-finalizer-attempt.v1",
+  "passed": false,
+  "driver": "finalize_atomic_source_export.py",
+  "exit_code": 1,
+  "failed_check": "native_preparation_after_rejections_succeeded_at_all_declared_times",
+  "failed_internal_predicate": "Strict equality of entire prepared snapshots before and after the operations",
+  "observed_difference": "Exactly actor_geometry_results[0].cache_hit changes from false to true in each of the five prepared snapshots. Every other prepared snapshot field is equal.",
+  "scope": "Final report aggregation only. No application operation or export was rerun; both actual public exports and independent consumers had already completed successfully.",
+  "prior_receipts_preserved": true
+}

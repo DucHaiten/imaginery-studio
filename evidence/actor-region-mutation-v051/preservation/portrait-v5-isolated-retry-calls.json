@@ -1,0 +1,36 @@
+[
+  {
+    "application": "candidate",
+    "source": "portrait",
+    "clock_index": 5,
+    "argv": [
+      "/workspace/scratch/5eb037af064d/p1-runtime/bin/python",
+      "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py",
+      "worker",
+      "--application",
+      "candidate",
+      "--source",
+      "portrait",
+      "--clock-index",
+      "5",
+      "--expected-implementation",
+      "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
+    ],
+    "cwd": "/home/agent/imaginery-0aea-fix",
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/agent/imaginery-0aea-fix/app:/home/agent/imaginery-0aea-fix/tools",
+      "IMAGINERY_ROOT": "/home/agent/imaginery-0aea-fix",
+      "IMAGINERY_RENDER_THREADS": "2",
+      "IMAGINERY_PRESERVATION_NATIVE_SCENE": "0",
+      "IMAGINERY_PRESERVATION_WORK_ROOT": "/workspace/library-files/imaginery-0aea-preservation-temporary",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "2",
+      "MALLOC_ARENA_MAX": "2"
+    },
+    "exit_code": 0,
+    "log": "/home/agent/imaginery-0aea-preservation/logs/candidate-portrait-v5-05-isolated-retry.log",
+    "elapsed_seconds": 39.53896410399466,
+    "reason": "Prior v5 candidate 1.8 s process was killed while bounded delivery capture/pose work overlapped. All delivery work was paused before this isolated rerun."
+  }
+]

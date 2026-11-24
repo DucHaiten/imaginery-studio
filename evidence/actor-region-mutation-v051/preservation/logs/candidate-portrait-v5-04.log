@@ -1,0 +1,57 @@
+{"runtime_limits": {"/sys/fs/cgroup/memory.max": "unavailable", "/sys/fs/cgroup/memory.events": "unavailable"}, "environment": {"IMAGINERY_ROOT": "/home/agent/imaginery-0aea-fix", "PYTHONPATH": "/home/agent/imaginery-0aea-fix/app:/home/agent/imaginery-0aea-fix/tools", "IMAGINERY_RENDER_THREADS": "2", "IMAGINERY_PRESERVATION_NATIVE_SCENE": "0", "IMAGINERY_PRESERVATION_WORK_ROOT": "/workspace/library-files/imaginery-0aea-preservation-temporary", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "2", "MALLOC_ARENA_MAX": "2"}}
+{"stage": "worker_start", "rss_peak_kib": 25436}
+{"stage": "source_loaded", "rss_peak_kib": 79560}
+{"stage": "original_dependency_closure", "rss_peak_kib": 134228}
+{"stage": "source_frozen", "rss_peak_kib": 327160}
+{"stage": "frozen_closure_bound", "rss_peak_kib": 327160}
+Timeout (0:00:12)!
+Thread 0x00007fdecf300740 (most recent call first):
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 146 in normalize
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 144 in normalize
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 144 in normalize
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 152 in _json_content_identity
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 134 in normalize
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 144 in normalize
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 144 in normalize
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 144 in normalize
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 152 in _json_content_identity
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 97 in _scoped_json_content_identity
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 115 in _json_content_identity
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/oral_region.py", line 173 in _checked_reference
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/actor_region_extension.py", line 438 in validate_extension
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/face_body_composition.py", line 222 in _read
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/appearance_hair.py", line 464 in _parent_clock
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/appearance_hair.py", line 505 in resolve_attachments
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 92 in _prepare_snapshot
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+Timeout (0:00:12)!
+Thread 0x00007fdecf300740 (most recent call first):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 258 in iterencode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 200 in encode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 238 in dumps
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/actors.py", line 821 in prepare_actor_geometry
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 94 in _prepare_snapshot
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+Timeout (0:00:12)!
+Thread 0x00007fdecf300740 (most recent call first):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/PIL/ImageFile.py", line 699 in _encode_tile
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/PIL/ImageFile.py", line 673 in _save
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/PIL/PngImagePlugin.py", line 1560 in _save
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/PIL/Image.py", line 2712 in save
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/surface_paint.py", line 547 in _write_channel
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/surface_paint.py", line 669 in bake_surface_paint_material
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/authoring_surface_paint.py", line 217 in compile_surface_paint
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 120 in _prepare_snapshot
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/snapshot.py", line 14 in prepare_snapshot
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 246 in worker
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 331 in main
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation_v5.py", line 341 in <module>
+{"stage": "snapshot_prepared", "rss_peak_kib": 500764}
+{"stage": "consumer_fingerprints_complete", "rss_peak_kib": 500764}
+{"source": "portrait", "application": "candidate", "time_seconds": 1.3583673469387756, "parts": 20}

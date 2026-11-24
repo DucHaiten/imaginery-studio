@@ -1,0 +1,25 @@
+{
+  "schema": "imaginery.exact-runtime-restoration.v1",
+  "reason": "Initial scoped renderer run failed only because isolated candidate omitted existing native curve runtime. Existing verified binary and runtime manifest restored unchanged.",
+  "initial_result": {
+    "tests": 46,
+    "passed": 44,
+    "failed": 2
+  },
+  "baseline": "/home/agent/imaginery-5e2d/repo",
+  "candidate": "/home/agent/imaginery-0aea-fix",
+  "files": [
+    {
+      "path": "runtime/native/CURVE_PLUGIN.json",
+      "bytes": 3979,
+      "sha256": "426097d6c229bd07f518dbefa2e02c7653535190afa77f8c781dc2c59b44aae6"
+    },
+    {
+      "path": "runtime/native/plugins/imaginery_bsplinecurve.so",
+      "bytes": 657160,
+      "sha256": "0548a512e6dfbdfa6469b7e1258800ffd64245a1e7f9c12bc2eaf7e8e56b5f2d"
+    }
+  ],
+  "app_code_changed": false,
+  "historical_source_manifest": "runtime/sources/imaginery-bsplinecurve/SOURCES.json is named by the baseline binary manifest but absent from the baseline checkout; no substitute source was created."
+}

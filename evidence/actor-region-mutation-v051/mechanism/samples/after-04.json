@@ -1,0 +1,3947 @@
+{
+  "schema_version": 1,
+  "id": "project_7df1380c7536",
+  "name": "Articulated painted ribbon",
+  "revision": 5,
+  "seed": 27183,
+  "units": "m",
+  "up_axis": "Z",
+  "entities": [
+    {
+      "id": "ribbon",
+      "kind": "mesh",
+      "name": "Ribbon",
+      "material": "cloth",
+      "params": {
+        "surface_paint": {
+          "schema": "imaginery.surface-paint.v051",
+          "parts": [
+            {
+              "part_id": "fabric",
+              "domain_id": "surface-c5e89f74813e291d61b6a3218108952cf8421357a141c44daff42a18dc031f55",
+              "strokes": [
+                {
+                  "stroke_id": "red-stripe",
+                  "uv_path_m": [
+                    [
+                      0.03,
+                      0.42
+                    ],
+                    [
+                      0.12,
+                      0.72
+                    ]
+                  ],
+                  "radius_m": 0.025,
+                  "opacity": 1.0,
+                  "falloff": "smoothstep",
+                  "base_color": [
+                    0.75,
+                    0.02,
+                    0.01
+                  ],
+                  "roughness": 0.85
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "geometry": {
+        "schema_version": 1,
+        "source_entity_id": "ribbon",
+        "source_kind": "mesh",
+        "source": {
+          "material": "cloth"
+        },
+        "features": {
+          "geometry_operations": [
+            {
+              "operation": "actor_pose",
+              "actor_id": "ribbon-actor",
+              "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+              "method": "linear blend skinning with explicit inverse-bind and proper rest transforms"
+            }
+          ]
+        },
+        "path": "geometry/actor-a349df333a6bf951642d40a6/mesh.ply",
+        "binary_path": "geometry/actor-a349df333a6bf951642d40a6/mesh.bin",
+        "glb_path": "geometry/actor-a349df333a6bf951642d40a6/mesh.glb",
+        "manifest_path": "geometry/actor-a349df333a6bf951642d40a6/manifest.json",
+        "render_parts": true,
+        "parts": [
+          {
+            "id": "fabric",
+            "source_entity_id": "ribbon",
+            "name": "fabric",
+            "material": "cloth-paint-82e7e8b17490dfd60ad4",
+            "path": "geometry/actor-a349df333a6bf951642d40a6/part-253fed68859454dee682.ply",
+            "vertex_count": 96,
+            "triangle_count": 32,
+            "surfaces": [
+              "body"
+            ],
+            "actor_surface": {
+              "schema": "imaginery.native-actor-surface.v051",
+              "actor_id": "ribbon-actor",
+              "binding_identity": "899536b202e6362ec669beb235608de54793f59b831741f5ede44fb945313570",
+              "rest_part_id": "fabric",
+              "rest_vertex_indices": [
+                0,
+                1,
+                4,
+                0,
+                4,
+                3,
+                1,
+                2,
+                5,
+                1,
+                5,
+                4,
+                3,
+                4,
+                7,
+                3,
+                7,
+                6,
+                4,
+                5,
+                8,
+                4,
+                8,
+                7,
+                6,
+                7,
+                10,
+                6,
+                10,
+                9,
+                7,
+                8,
+                11,
+                7,
+                11,
+                10,
+                9,
+                10,
+                13,
+                9,
+                13,
+                12,
+                10,
+                11,
+                14,
+                10,
+                14,
+                13,
+                12,
+                13,
+                16,
+                12,
+                16,
+                15,
+                13,
+                14,
+                17,
+                13,
+                17,
+                16,
+                15,
+                16,
+                19,
+                15,
+                19,
+                18,
+                16,
+                17,
+                20,
+                16,
+                20,
+                19,
+                18,
+                19,
+                22,
+                18,
+                22,
+                21,
+                19,
+                20,
+                23,
+                19,
+                23,
+                22,
+                21,
+                22,
+                25,
+                21,
+                25,
+                24,
+                22,
+                23,
+                26,
+                22,
+                26,
+                25
+              ],
+              "rest_face_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31
+              ],
+              "posed_mesh_sha256": "61ac835cc7ff5e5962b6897ab7ba79d7c72949d8e7b6e6103f683e5a80f4cffb",
+              "domain_id": "surface-c5e89f74813e291d61b6a3218108952cf8421357a141c44daff42a18dc031f55",
+              "source_material_id": "cloth"
+            }
+          },
+          {
+            "id": "unpainted-trim",
+            "source_entity_id": "ribbon",
+            "name": "unpainted-trim",
+            "material": "cloth",
+            "path": "geometry/actor-a349df333a6bf951642d40a6/part-d2729095cbde8d9fba0f.ply",
+            "vertex_count": 96,
+            "triangle_count": 32,
+            "surfaces": [
+              "body"
+            ],
+            "actor_surface": {
+              "schema": "imaginery.native-actor-surface.v051",
+              "actor_id": "ribbon-actor",
+              "binding_identity": "899536b202e6362ec669beb235608de54793f59b831741f5ede44fb945313570",
+              "rest_part_id": "unpainted-trim",
+              "rest_vertex_indices": [
+                27,
+                28,
+                31,
+                27,
+                31,
+                30,
+                28,
+                29,
+                32,
+                28,
+                32,
+                31,
+                30,
+                31,
+                34,
+                30,
+                34,
+                33,
+                31,
+                32,
+                35,
+                31,
+                35,
+                34,
+                33,
+                34,
+                37,
+                33,
+                37,
+                36,
+                34,
+                35,
+                38,
+                34,
+                38,
+                37,
+                36,
+                37,
+                40,
+                36,
+                40,
+                39,
+                37,
+                38,
+                41,
+                37,
+                41,
+                40,
+                39,
+                40,
+                43,
+                39,
+                43,
+                42,
+                40,
+                41,
+                44,
+                40,
+                44,
+                43,
+                42,
+                43,
+                46,
+                42,
+                46,
+                45,
+                43,
+                44,
+                47,
+                43,
+                47,
+                46,
+                45,
+                46,
+                49,
+                45,
+                49,
+                48,
+                46,
+                47,
+                50,
+                46,
+                50,
+                49,
+                48,
+                49,
+                52,
+                48,
+                52,
+                51,
+                49,
+                50,
+                53,
+                49,
+                53,
+                52
+              ],
+              "rest_face_indices": [
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63
+              ],
+              "posed_mesh_sha256": "ce190d46c39bb1b8a372aac9e26505c027c012e995a0bdc24ee08dad8841d716",
+              "domain_id": null,
+              "source_material_id": "cloth"
+            }
+          },
+          {
+            "id": "continuation",
+            "source_entity_id": "ribbon",
+            "name": "continuation",
+            "material": "cloth",
+            "path": "geometry/actor-a349df333a6bf951642d40a6/part-76aa2d74995ed519171e.ply",
+            "vertex_count": 36,
+            "triangle_count": 12,
+            "surfaces": [
+              "body"
+            ],
+            "actor_surface": {
+              "schema": "imaginery.native-actor-surface.v051",
+              "actor_id": "ribbon-actor",
+              "binding_identity": "899536b202e6362ec669beb235608de54793f59b831741f5ede44fb945313570",
+              "rest_part_id": "continuation",
+              "rest_vertex_indices": [
+                54,
+                55,
+                56,
+                54,
+                56,
+                57,
+                55,
+                58,
+                59,
+                55,
+                59,
+                56,
+                60,
+                61,
+                55,
+                60,
+                55,
+                54,
+                61,
+                62,
+                58,
+                61,
+                58,
+                55,
+                63,
+                64,
+                61,
+                63,
+                61,
+                60,
+                64,
+                65,
+                62,
+                64,
+                62,
+                61
+              ],
+              "rest_face_indices": [
+                64,
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                72,
+                73,
+                74,
+                75
+              ],
+              "posed_mesh_sha256": "e47f15a1d65a286171777aa5faeb27fac3f42173ab2e2536d68b9210b0cf8ea3",
+              "domain_id": null,
+              "source_material_id": "cloth"
+            }
+          }
+        ],
+        "groups": [
+          {
+            "part": "fabric",
+            "material": "cloth",
+            "start": 0,
+            "count": 96
+          },
+          {
+            "part": "unpainted-trim",
+            "material": "cloth",
+            "start": 96,
+            "count": 96
+          },
+          {
+            "part": "continuation",
+            "material": "cloth",
+            "start": 192,
+            "count": 36
+          }
+        ],
+        "vertex_count": 228,
+        "triangle_count": 76,
+        "bounds": [
+          [
+            -0.07999999821186066,
+            -8.673617379884035e-19,
+            -0.6000000238418579
+          ],
+          [
+            0.07999999821186066,
+            0.05999999865889549,
+            1.2000000476837158
+          ]
+        ],
+        "layout": {
+          "positions": {
+            "offset": 0,
+            "byte_length": 2736,
+            "dtype": "<f4",
+            "components": 3
+          },
+          "normals": {
+            "offset": 2736,
+            "byte_length": 2736,
+            "dtype": "<f4",
+            "components": 3
+          },
+          "uv": {
+            "offset": 5472,
+            "byte_length": 1824,
+            "dtype": "<f4",
+            "components": 2
+          },
+          "indices": {
+            "offset": 7296,
+            "byte_length": 912,
+            "dtype": "<u4",
+            "components": 3
+          }
+        },
+        "byte_length": 8208,
+        "sha256": "2d3511634aa28cbfcf55963806dae4c4a01afb189d5e7d597378718105b04152",
+        "format": "ply",
+        "pixel_bake": false,
+        "artifact_hashes": {
+          "mesh.bin": "2d3511634aa28cbfcf55963806dae4c4a01afb189d5e7d597378718105b04152",
+          "mesh.glb": "9550972ad740190a34b6bb37f5f032621d7a2684fe98ff73dc407d76560a727c",
+          "mesh.ply": "e07395287d7f4deb64a14fd4848c51d514dbc63aba7935a500ea070f96f9288e",
+          "part-253fed68859454dee682.ply": "61ac835cc7ff5e5962b6897ab7ba79d7c72949d8e7b6e6103f683e5a80f4cffb",
+          "part-76aa2d74995ed519171e.ply": "e47f15a1d65a286171777aa5faeb27fac3f42173ab2e2536d68b9210b0cf8ea3",
+          "part-d2729095cbde8d9fba0f.ply": "ce190d46c39bb1b8a372aac9e26505c027c012e995a0bdc24ee08dad8841d716"
+        },
+        "artifact_sha256": "e07395287d7f4deb64a14fd4848c51d514dbc63aba7935a500ea070f96f9288e",
+        "actor_identity": "a349df333a6bf951642d40a633aaccd5f92602ce3b87f69feb05fb3883e09287",
+        "deformation": {
+          "backend": "cpu",
+          "normal_policy": "skin",
+          "morph_before_skin": true
+        },
+        "facial_composition": {
+          "performance_id": "1e279372148df5ec5013cfaa",
+          "owner": "native_actor",
+          "deformation_sha256": "8a4d2eb022a3fe31f6cef7af1eeaf7f3eefb619ff9cd46420b2627a0ce428012",
+          "implementation_sha256": "8b61f3636604bc7f9693ad61935ac8397eacd266871d9d1328e4228defa3d8bd",
+          "rest_mesh_identity": "baa218f0328e95716a03a4757e9a5ee0e12709bd7ae2468a229a8315f321b4fd",
+          "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+          "time_seconds": 2.0,
+          "local_time_seconds": 2.0,
+          "weights": [
+            0.0,
+            0.2
+          ],
+          "max_facial_displacement_m": 0.0,
+          "protected_facial_displacement_m": 0.0,
+          "order": "target-local facial morph then native actor skin",
+          "normal_policy": "target_linear",
+          "normal_basis": {
+            "schema": "imaginery.face-target-normals.v1",
+            "policy": "target_linear",
+            "base_sha256": "48671ffe0f95cbb8a7aed3d8b0f78c2ecd5829efbf4fa163d9e5a8edf7d4ce60",
+            "target_deltas_sha256": "ae13d095d9485206037b19166ff39be692c63a52c0488487df2064d5d980eae7",
+            "active_sha256": "2524f6c90bbb29507842e740b7dc0c86c25ad0de6c1894177d1e09053a6ede83",
+            "support_sha256": "396979fe7abc89f8b83942affa9e903fe3cbbfb742ee5e7c54b8a65cf1cacbcb",
+            "vertices": 66,
+            "targets": 2,
+            "component_type": "Float32",
+            "support": "active vertices incident to faces containing a displaced vertex of that target",
+            "minimum_direction_length": 1e-06
+          },
+          "minimum_normal_blend_length": 0.9937456416745958,
+          "protected_facial_normal_delta_max": 0.0,
+          "normal_semantics": "retained facial normal targets plus owned correction, then skin and normalization",
+          "body_motion_id": "bend",
+          "body_sample": {
+            "time": 2.0,
+            "pose": {
+              "joint_0": {
+                "euler_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "joint_1": {
+                "euler_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "root_translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "normal_correction": {
+            "schema": "imaginery.actor-normal-correction.v1",
+            "identity": "286e0d56aa74a72286e2e38f1e0b5ce0e413206dc348e40071aa730d6f05e8e2",
+            "method": "posed_area_pre_skin",
+            "implementation_sha256": "b5ae5d6ba3f5050b815f5867ca699b545f209501121512f1b4b8a405dd7f857f",
+            "part_ids": [
+              "continuation",
+              "fabric"
+            ],
+            "owned_vertices": 39,
+            "time_seconds": 2.0,
+            "sampled_time_seconds": 2.0,
+            "left_sample": 2,
+            "right_sample": 2,
+            "interpolation_fraction": 0.0,
+            "deformation_sha256": "1f153dec32aaf7f83656095775de34c963a7d5557f46928255ca90085d56d102",
+            "protected_normal_delta_max": 0.0,
+            "continuous_time_proven": false,
+            "max_sampled_angle_error_degrees": 0.382302709775047
+          }
+        }
+      }
+    },
+    {
+      "id": "unrelated",
+      "kind": "mesh",
+      "name": "Ribbon",
+      "material": "cloth",
+      "params": {},
+      "position": [
+        0.4,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "geometry": {
+        "parts": [
+          {
+            "id": "fabric",
+            "material": "cloth",
+            "path": "fabric.ply",
+            "artifact_sha256": "7647872a3ed8b70c6b23f63a2b4a98e7de9ce010c7e2f410969b570a7bcf80b9",
+            "format": "ply"
+          },
+          {
+            "id": "unpainted-trim",
+            "material": "cloth",
+            "path": "unpainted-trim.ply",
+            "artifact_sha256": "9bf7861b210ef8b824aec0e6d0bdea84e5534cb7f20521bf48272438c8514667",
+            "format": "ply"
+          }
+        ],
+        "render_parts": true
+      }
+    }
+  ],
+  "materials": {
+    "default": {
+      "id": "default",
+      "name": "Neutral plaster",
+      "type": "principled",
+      "base_color": [
+        0.65,
+        0.64,
+        0.59
+      ],
+      "roughness": 0.65,
+      "metallic": 0,
+      "ior": 1.5,
+      "clearcoat": 0,
+      "anisotropic": 0,
+      "sheen": 0,
+      "opacity": 1,
+      "transmission": 0,
+      "textures": {},
+      "fields": {}
+    },
+    "cloth": {
+      "id": "cloth",
+      "type": "principled",
+      "base_color": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "roughness": 0.5,
+      "metallic": 0,
+      "textures": {
+        "base_color": {
+          "path": "base_color.png",
+          "sha256": "b66dd9480ea382f0804631cf51ee46614c929c5e8292f62b3aedf9a1d35d5399",
+          "uv_scale": [
+            6.25,
+            0.8333333333333334
+          ],
+          "wrap": "clamp",
+          "filter": "bilinear",
+          "color_space": "sRGB"
+        },
+        "roughness": {
+          "path": "roughness.png",
+          "sha256": "42feeff73054a8ebcabe6d0c8582599065e3f63fae3288af2a50dfd5cbad9671",
+          "uv_scale": [
+            6.25,
+            0.8333333333333334
+          ],
+          "wrap": "clamp",
+          "filter": "bilinear",
+          "color_space": "linear"
+        },
+        "normal": {
+          "path": "normal.png",
+          "sha256": "371461b1ac82c331137c7c452377e903d99a45f10cd28e3a088d19ef481da32e",
+          "uv_scale": [
+            6.25,
+            0.8333333333333334
+          ],
+          "wrap": "clamp",
+          "filter": "bilinear",
+          "color_space": "linear"
+        }
+      },
+      "fields": {},
+      "native": {
+        "two_sided": true
+      }
+    },
+    "cloth-paint-82e7e8b17490dfd60ad4": {
+      "base_color": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "fields": {},
+      "id": "cloth-paint-82e7e8b17490dfd60ad4",
+      "metallic": 0,
+      "native": {
+        "two_sided": true
+      },
+      "roughness": 0.5,
+      "surface_paint": {
+        "domain_id": "surface-c5e89f74813e291d61b6a3218108952cf8421357a141c44daff42a18dc031f55",
+        "manifest": "textures/surface_paint/82e7e8b17490dfd60ad4205b8d28e9e7a4fd0e23acbcbb58645b5c7241d11580/manifest.json",
+        "stroke_count": 1
+      },
+      "textures": {
+        "base_color": {
+          "color_space": "sRGB",
+          "filter": "bilinear",
+          "path": "textures/surface_paint/82e7e8b17490dfd60ad4205b8d28e9e7a4fd0e23acbcbb58645b5c7241d11580/base_color.png",
+          "sha256": "855d86a8bd634af5f6d410adb9c16250e403adf736cd2ba2960961fd02d4e13c",
+          "uv_scale": [
+            6.25,
+            0.8333333333333334
+          ],
+          "wrap": "clamp"
+        },
+        "normal": {
+          "color_space": "linear",
+          "filter": "bilinear",
+          "path": "normal.png",
+          "sha256": "371461b1ac82c331137c7c452377e903d99a45f10cd28e3a088d19ef481da32e",
+          "uv_scale": [
+            6.25,
+            0.8333333333333334
+          ],
+          "wrap": "clamp"
+        },
+        "roughness": {
+          "color_space": "linear",
+          "filter": "bilinear",
+          "path": "textures/surface_paint/82e7e8b17490dfd60ad4205b8d28e9e7a4fd0e23acbcbb58645b5c7241d11580/roughness.png",
+          "sha256": "cf53dae87022e08f9ab401362d706d0bc23778f2178a14ca38f5705cef8520fa",
+          "uv_scale": [
+            6.25,
+            0.8333333333333334
+          ],
+          "wrap": "clamp"
+        }
+      },
+      "type": "principled"
+    }
+  },
+  "lights": [],
+  "environment": {
+    "type": "constant",
+    "color": [
+      0.5,
+      0.62,
+      0.8
+    ],
+    "strength": 0.5
+  },
+  "camera": {
+    "position": [
+      7,
+      -10,
+      5
+    ],
+    "target": [
+      0,
+      0,
+      1.5
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "fov": 52,
+    "near_clip": 0.02,
+    "far_clip": 1000,
+    "aperture_radius": 0,
+    "focus_distance": 10,
+    "exposure": 0,
+    "profile": "neutral",
+    "distortion": 0,
+    "chromatic_aberration": 0,
+    "grain": 0,
+    "shutter": 0
+  },
+  "render": {
+    "width": 960,
+    "height": 540,
+    "spp": 32,
+    "seed": 1,
+    "max_depth": 12,
+    "integrator": "path",
+    "denoise": false,
+    "batch_spp": 8,
+    "tile_size": 512
+  },
+  "timeline": {
+    "duration": 15.0,
+    "fps": 30,
+    "time": 2.0,
+    "tracks": [],
+    "evaluate": false
+  },
+  "assets": [],
+  "references": [],
+  "selection": [],
+  "exports": {
+    "image_width": 3840,
+    "image_height": 2160,
+    "image_spp": 256,
+    "video_width": 3840,
+    "video_height": 2160,
+    "video_spp": 256,
+    "fps": 30,
+    "duration": 15,
+    "video_reconstruction": "r2",
+    "video_temporal_samples": 4,
+    "video_warmup_frames": 4
+  },
+  "annotations": [],
+  "actors": {
+    "ribbon-actor": {
+      "schema": "imaginery.actor.v1",
+      "entity_id": "ribbon",
+      "rig": {
+        "schema": "imaginery.rig.v1",
+        "units": "m",
+        "up_axis": "Z",
+        "quaternion_order": "xyzw",
+        "root_id": "joint_0",
+        "joints": [
+          {
+            "id": "joint_0",
+            "parent": null,
+            "role": "chain_0",
+            "rest_position": [
+              0.0,
+              0.004999999888241296,
+              -2.7755575615628914e-17
+            ],
+            "rest_local_translation": [
+              0.0,
+              0.004999999888241296,
+              -2.7755575615628914e-17
+            ],
+            "rest_local_rotation": [
+              0.7071067811865475,
+              0.0,
+              0.0,
+              0.7071067811865475
+            ],
+            "rest_world_matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -8.673617035225461e-18,
+                -1.0,
+                0.004999999888241296
+              ],
+              [
+                0.0,
+                1.0,
+                -8.673617035225461e-18,
+                -2.7755575615628914e-17
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "inverse_bind_matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -8.673617035225461e-18,
+                1.0,
+                2.779894369983569e-17
+              ],
+              [
+                -0.0,
+                -1.0,
+                -8.673617035225461e-18,
+                0.004999999888241296
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "limits_deg": {
+              "min": [
+                -180,
+                -180,
+                -180
+              ],
+              "max": [
+                180,
+                180,
+                180
+              ]
+            }
+          },
+          {
+            "id": "joint_1",
+            "parent": "joint_0",
+            "role": "chain_1",
+            "rest_position": [
+              0.0,
+              0.004999999888241286,
+              1.2000000476837158
+            ],
+            "rest_local_translation": [
+              0.0,
+              1.2000000476837158,
+              0.0
+            ],
+            "rest_local_rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rest_world_matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -8.673617035225461e-18,
+                -1.0,
+                0.004999999888241286
+              ],
+              [
+                0.0,
+                1.0,
+                -8.673617035225461e-18,
+                1.2000000476837158
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "inverse_bind_matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -8.673617035225461e-18,
+                1.0,
+                -1.2000000476837158
+              ],
+              [
+                -0.0,
+                -1.0,
+                -8.673617035225461e-18,
+                0.004999999888241296
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "limits_deg": {
+              "min": [
+                -180,
+                -180,
+                -180
+              ],
+              "max": [
+                180,
+                180,
+                180
+              ]
+            }
+          }
+        ],
+        "domain": "chain",
+        "provenance": {
+          "mesh_identity": "0fd4711275671f90c9ba6ff7806d72be143678b9e991369a38d27014e32e0575",
+          "input": "raw_unrigged_mesh",
+          "inferred": [
+            "principal axis",
+            "cross-section centers",
+            "metric length"
+          ],
+          "priors": [
+            "serial articulation",
+            "2 joints"
+          ]
+        },
+        "identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f"
+      },
+      "skin": {
+        "schema": "imaginery.skin.v1",
+        "joint_indices": [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "weights": [
+          [
+            0.9977786241548804,
+            0.0022213758451195766,
+            0.0,
+            0.0
+          ],
+          [
+            0.9981588961308261,
+            0.0018411038691738574,
+            0.0,
+            0.0
+          ],
+          [
+            0.998673242389544,
+            0.0013267576104560015,
+            0.0,
+            0.0
+          ],
+          [
+            0.992938552831886,
+            0.007061447168113946,
+            0.0,
+            0.0
+          ],
+          [
+            0.9942095839286117,
+            0.005790416071388278,
+            0.0,
+            0.0
+          ],
+          [
+            0.9957228240466572,
+            0.0042771759533428684,
+            0.0,
+            0.0
+          ],
+          [
+            0.9773151700186468,
+            0.022684829981353266,
+            0.0,
+            0.0
+          ],
+          [
+            0.9805933779942696,
+            0.019406622005730415,
+            0.0,
+            0.0
+          ],
+          [
+            0.9846288171192944,
+            0.015371182880705644,
+            0.0,
+            0.0
+          ],
+          [
+            0.9372667897927388,
+            0.06273321020726118,
+            0.0,
+            0.0
+          ],
+          [
+            0.9441530458228931,
+            0.05584695417710696,
+            0.0,
+            0.0
+          ],
+          [
+            0.9525885365517125,
+            0.04741146344828749,
+            0.0,
+            0.0
+          ],
+          [
+            0.8575243365163122,
+            0.14247566348368784,
+            0.0,
+            0.0
+          ],
+          [
+            0.8690698462480242,
+            0.1309301537519758,
+            0.0,
+            0.0
+          ],
+          [
+            0.8822677570956319,
+            0.11773224290436822,
+            0.0,
+            0.0
+          ],
+          [
+            0.7418358686329575,
+            0.2581641313670426,
+            0.0,
+            0.0
+          ],
+          [
+            0.7566587668630033,
+            0.2433412331369968,
+            0.0,
+            0.0
+          ],
+          [
+            0.7717609462944769,
+            0.22823905370552322,
+            0.0,
+            0.0
+          ],
+          [
+            0.6245093311368772,
+            0.3754906688631227,
+            0.0,
+            0.0
+          ],
+          [
+            0.6385155212515622,
+            0.3614844787484378,
+            0.0,
+            0.0
+          ],
+          [
+            0.6511388478181083,
+            0.3488611521818918,
+            0.0,
+            0.0
+          ],
+          [
+            0.5431185626018954,
+            0.45688143739810455,
+            0.0,
+            0.0
+          ],
+          [
+            0.5525497167347578,
+            0.44745028326524217,
+            0.0,
+            0.0
+          ],
+          [
+            0.5598397569547643,
+            0.4401602430452357,
+            0.0,
+            0.0
+          ],
+          [
+            0.5108566324248721,
+            0.48914336757512783,
+            0.0,
+            0.0
+          ],
+          [
+            0.5154061222009735,
+            0.48459387779902646,
+            0.0,
+            0.0
+          ],
+          [
+            0.517977228648915,
+            0.482022771351085,
+            0.0,
+            0.0
+          ],
+          [
+            0.9977786241548804,
+            0.0022213758451195766,
+            0.0,
+            0.0
+          ],
+          [
+            0.9981588961308262,
+            0.0018411038691738579,
+            0.0,
+            0.0
+          ],
+          [
+            0.998673242389544,
+            0.0013267576104560017,
+            0.0,
+            0.0
+          ],
+          [
+            0.992938552831886,
+            0.007061447168113946,
+            0.0,
+            0.0
+          ],
+          [
+            0.9942095839286117,
+            0.005790416071388281,
+            0.0,
+            0.0
+          ],
+          [
+            0.9957228240466571,
+            0.00427717595334287,
+            0.0,
+            0.0
+          ],
+          [
+            0.9773151700186468,
+            0.022684829981353266,
+            0.0,
+            0.0
+          ],
+          [
+            0.9805933779942696,
+            0.019406622005730418,
+            0.0,
+            0.0
+          ],
+          [
+            0.9846288171192944,
+            0.015371182880705644,
+            0.0,
+            0.0
+          ],
+          [
+            0.9372667897927388,
+            0.06273321020726118,
+            0.0,
+            0.0
+          ],
+          [
+            0.9441530458228931,
+            0.05584695417710696,
+            0.0,
+            0.0
+          ],
+          [
+            0.9525885365517125,
+            0.04741146344828749,
+            0.0,
+            0.0
+          ],
+          [
+            0.8575243365163122,
+            0.14247566348368784,
+            0.0,
+            0.0
+          ],
+          [
+            0.8690698462480242,
+            0.1309301537519758,
+            0.0,
+            0.0
+          ],
+          [
+            0.8822677570956319,
+            0.11773224290436822,
+            0.0,
+            0.0
+          ],
+          [
+            0.7418358686329575,
+            0.2581641313670426,
+            0.0,
+            0.0
+          ],
+          [
+            0.7566587668630033,
+            0.2433412331369968,
+            0.0,
+            0.0
+          ],
+          [
+            0.7717609462944769,
+            0.22823905370552322,
+            0.0,
+            0.0
+          ],
+          [
+            0.6245093311368772,
+            0.3754906688631227,
+            0.0,
+            0.0
+          ],
+          [
+            0.6385155212515622,
+            0.3614844787484378,
+            0.0,
+            0.0
+          ],
+          [
+            0.6511388478181083,
+            0.3488611521818918,
+            0.0,
+            0.0
+          ],
+          [
+            0.5431185626018954,
+            0.45688143739810455,
+            0.0,
+            0.0
+          ],
+          [
+            0.5525497167347578,
+            0.44745028326524217,
+            0.0,
+            0.0
+          ],
+          [
+            0.5598397569547643,
+            0.4401602430452357,
+            0.0,
+            0.0
+          ],
+          [
+            0.5108566324248721,
+            0.48914336757512783,
+            0.0,
+            0.0
+          ],
+          [
+            0.5154061222009735,
+            0.48459387779902646,
+            0.0,
+            0.0
+          ],
+          [
+            0.517977228648915,
+            0.482022771351085,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.9994569380320635,
+            0.0005430619679365473,
+            0.0,
+            0.0
+          ],
+          [
+            0.9981588961308261,
+            0.0018411038691738574,
+            0.0,
+            0.0
+          ],
+          [
+            0.9977786241548804,
+            0.0022213758451195766,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.998673242389544,
+            0.0013267576104560015,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.9999094896720107,
+            9.051032798942453e-05,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "joint_order": [
+          "joint_0",
+          "joint_1"
+        ],
+        "mesh_identity": "baa218f0328e95716a03a4757e9a5ee0e12709bd7ae2468a229a8315f321b4fd",
+        "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+        "method": "diffusion",
+        "influences": 2,
+        "smoothing": 2.0,
+        "normalization_max_error": 0.0
+      },
+      "rest_mesh": {
+        "vertices": [
+          [
+            -0.07999999821186066,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.07999999821186066,
+            0.0,
+            0.0
+          ],
+          [
+            -0.07999999821186066,
+            0.0,
+            0.15000000596046448
+          ],
+          [
+            0.0,
+            0.0,
+            0.15000000596046448
+          ],
+          [
+            0.07999999821186066,
+            0.0,
+            0.15000000596046448
+          ],
+          [
+            -0.07999999821186066,
+            0.0,
+            0.30000001192092896
+          ],
+          [
+            0.0,
+            0.0,
+            0.30000001192092896
+          ],
+          [
+            0.07999999821186066,
+            0.0,
+            0.30000001192092896
+          ],
+          [
+            -0.07999999821186066,
+            0.0,
+            0.44999998807907104
+          ],
+          [
+            0.0,
+            0.0,
+            0.44999998807907104
+          ],
+          [
+            0.07999999821186066,
+            0.0,
+            0.44999998807907104
+          ],
+          [
+            -0.07999999821186066,
+            0.0,
+            0.6000000238418579
+          ],
+          [
+            0.0,
+            0.0,
+            0.6000000238418579
+          ],
+          [
+            0.07999999821186066,
+            0.0,
+            0.6000000238418579
+          ],
+          [
+            -0.07999999821186066,
+            0.0,
+            0.75
+          ],
+          [
+            0.0,
+            0.0,
+            0.75
+          ],
+          [
+            0.07999999821186066,
+            0.0,
+            0.75
+          ],
+          [
+            -0.07999999821186066,
+            0.0,
+            0.8999999761581421
+          ],
+          [
+            0.0,
+            0.0,
+            0.8999999761581421
+          ],
+          [
+            0.07999999821186066,
+            0.0,
+            0.8999999761581421
+          ],
+          [
+            -0.07999999821186066,
+            0.0,
+            1.0499999523162842
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842
+          ],
+          [
+            0.07999999821186066,
+            0.0,
+            1.0499999523162842
+          ],
+          [
+            -0.07999999821186066,
+            0.0,
+            1.2000000476837158
+          ],
+          [
+            0.0,
+            0.0,
+            1.2000000476837158
+          ],
+          [
+            0.07999999821186066,
+            0.0,
+            1.2000000476837158
+          ],
+          [
+            -0.07999999821186066,
+            0.009999999776482582,
+            0.0
+          ],
+          [
+            0.0,
+            0.009999999776482582,
+            0.0
+          ],
+          [
+            0.07999999821186066,
+            0.009999999776482582,
+            0.0
+          ],
+          [
+            -0.07999999821186066,
+            0.009999999776482582,
+            0.15000000596046448
+          ],
+          [
+            0.0,
+            0.009999999776482582,
+            0.15000000596046448
+          ],
+          [
+            0.07999999821186066,
+            0.009999999776482582,
+            0.15000000596046448
+          ],
+          [
+            -0.07999999821186066,
+            0.009999999776482582,
+            0.30000001192092896
+          ],
+          [
+            0.0,
+            0.009999999776482582,
+            0.30000001192092896
+          ],
+          [
+            0.07999999821186066,
+            0.009999999776482582,
+            0.30000001192092896
+          ],
+          [
+            -0.07999999821186066,
+            0.009999999776482582,
+            0.44999998807907104
+          ],
+          [
+            0.0,
+            0.009999999776482582,
+            0.44999998807907104
+          ],
+          [
+            0.07999999821186066,
+            0.009999999776482582,
+            0.44999998807907104
+          ],
+          [
+            -0.07999999821186066,
+            0.009999999776482582,
+            0.6000000238418579
+          ],
+          [
+            0.0,
+            0.009999999776482582,
+            0.6000000238418579
+          ],
+          [
+            0.07999999821186066,
+            0.009999999776482582,
+            0.6000000238418579
+          ],
+          [
+            -0.07999999821186066,
+            0.009999999776482582,
+            0.75
+          ],
+          [
+            0.0,
+            0.009999999776482582,
+            0.75
+          ],
+          [
+            0.07999999821186066,
+            0.009999999776482582,
+            0.75
+          ],
+          [
+            -0.07999999821186066,
+            0.009999999776482582,
+            0.8999999761581421
+          ],
+          [
+            0.0,
+            0.009999999776482582,
+            0.8999999761581421
+          ],
+          [
+            0.07999999821186066,
+            0.009999999776482582,
+            0.8999999761581421
+          ],
+          [
+            -0.07999999821186066,
+            0.009999999776482582,
+            1.0499999523162842
+          ],
+          [
+            0.0,
+            0.009999999776482582,
+            1.0499999523162842
+          ],
+          [
+            0.07999999821186066,
+            0.009999999776482582,
+            1.0499999523162842
+          ],
+          [
+            -0.07999999821186066,
+            0.009999999776482582,
+            1.2000000476837158
+          ],
+          [
+            0.0,
+            0.009999999776482582,
+            1.2000000476837158
+          ],
+          [
+            0.07999999821186066,
+            0.009999999776482582,
+            1.2000000476837158
+          ],
+          [
+            -0.07999999821186066,
+            0.006666666828095913,
+            -0.20000000298023224
+          ],
+          [
+            0.0,
+            0.006666666828095913,
+            -0.20000000298023224
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.07999999821186066,
+            0.0,
+            0.0
+          ],
+          [
+            0.07999999821186066,
+            0.006666666828095913,
+            -0.20000000298023224
+          ],
+          [
+            0.07999999821186066,
+            0.0,
+            0.0
+          ],
+          [
+            -0.07999999821186066,
+            0.02666666731238365,
+            -0.4000000059604645
+          ],
+          [
+            0.0,
+            0.02666666731238365,
+            -0.4000000059604645
+          ],
+          [
+            0.07999999821186066,
+            0.02666666731238365,
+            -0.4000000059604645
+          ],
+          [
+            -0.07999999821186066,
+            0.05999999865889549,
+            -0.6000000238418579
+          ],
+          [
+            0.0,
+            0.05999999865889549,
+            -0.6000000238418579
+          ],
+          [
+            0.07999999821186066,
+            0.05999999865889549,
+            -0.6000000238418579
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            4,
+            3
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            5,
+            4
+          ],
+          [
+            3,
+            4,
+            7
+          ],
+          [
+            3,
+            7,
+            6
+          ],
+          [
+            4,
+            5,
+            8
+          ],
+          [
+            4,
+            8,
+            7
+          ],
+          [
+            6,
+            7,
+            10
+          ],
+          [
+            6,
+            10,
+            9
+          ],
+          [
+            7,
+            8,
+            11
+          ],
+          [
+            7,
+            11,
+            10
+          ],
+          [
+            9,
+            10,
+            13
+          ],
+          [
+            9,
+            13,
+            12
+          ],
+          [
+            10,
+            11,
+            14
+          ],
+          [
+            10,
+            14,
+            13
+          ],
+          [
+            12,
+            13,
+            16
+          ],
+          [
+            12,
+            16,
+            15
+          ],
+          [
+            13,
+            14,
+            17
+          ],
+          [
+            13,
+            17,
+            16
+          ],
+          [
+            15,
+            16,
+            19
+          ],
+          [
+            15,
+            19,
+            18
+          ],
+          [
+            16,
+            17,
+            20
+          ],
+          [
+            16,
+            20,
+            19
+          ],
+          [
+            18,
+            19,
+            22
+          ],
+          [
+            18,
+            22,
+            21
+          ],
+          [
+            19,
+            20,
+            23
+          ],
+          [
+            19,
+            23,
+            22
+          ],
+          [
+            21,
+            22,
+            25
+          ],
+          [
+            21,
+            25,
+            24
+          ],
+          [
+            22,
+            23,
+            26
+          ],
+          [
+            22,
+            26,
+            25
+          ],
+          [
+            27,
+            28,
+            31
+          ],
+          [
+            27,
+            31,
+            30
+          ],
+          [
+            28,
+            29,
+            32
+          ],
+          [
+            28,
+            32,
+            31
+          ],
+          [
+            30,
+            31,
+            34
+          ],
+          [
+            30,
+            34,
+            33
+          ],
+          [
+            31,
+            32,
+            35
+          ],
+          [
+            31,
+            35,
+            34
+          ],
+          [
+            33,
+            34,
+            37
+          ],
+          [
+            33,
+            37,
+            36
+          ],
+          [
+            34,
+            35,
+            38
+          ],
+          [
+            34,
+            38,
+            37
+          ],
+          [
+            36,
+            37,
+            40
+          ],
+          [
+            36,
+            40,
+            39
+          ],
+          [
+            37,
+            38,
+            41
+          ],
+          [
+            37,
+            41,
+            40
+          ],
+          [
+            39,
+            40,
+            43
+          ],
+          [
+            39,
+            43,
+            42
+          ],
+          [
+            40,
+            41,
+            44
+          ],
+          [
+            40,
+            44,
+            43
+          ],
+          [
+            42,
+            43,
+            46
+          ],
+          [
+            42,
+            46,
+            45
+          ],
+          [
+            43,
+            44,
+            47
+          ],
+          [
+            43,
+            47,
+            46
+          ],
+          [
+            45,
+            46,
+            49
+          ],
+          [
+            45,
+            49,
+            48
+          ],
+          [
+            46,
+            47,
+            50
+          ],
+          [
+            46,
+            50,
+            49
+          ],
+          [
+            48,
+            49,
+            52
+          ],
+          [
+            48,
+            52,
+            51
+          ],
+          [
+            49,
+            50,
+            53
+          ],
+          [
+            49,
+            53,
+            52
+          ],
+          [
+            54,
+            55,
+            56
+          ],
+          [
+            54,
+            56,
+            57
+          ],
+          [
+            55,
+            58,
+            59
+          ],
+          [
+            55,
+            59,
+            56
+          ],
+          [
+            60,
+            61,
+            55
+          ],
+          [
+            60,
+            55,
+            54
+          ],
+          [
+            61,
+            62,
+            58
+          ],
+          [
+            61,
+            58,
+            55
+          ],
+          [
+            63,
+            64,
+            61
+          ],
+          [
+            63,
+            61,
+            60
+          ],
+          [
+            64,
+            65,
+            62
+          ],
+          [
+            64,
+            62,
+            61
+          ]
+        ],
+        "normals": [
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.9984603524208069,
+            -0.055470019578933716
+          ],
+          [
+            0.0,
+            -0.9977851510047913,
+            -0.06651901453733444
+          ],
+          [
+            0.0,
+            -0.9994449019432068,
+            -0.03331483155488968
+          ],
+          [
+            0.0,
+            -0.9994449019432068,
+            -0.03331483155488968
+          ],
+          [
+            0.0,
+            -0.9969889521598816,
+            -0.07754358649253845
+          ],
+          [
+            0.0,
+            -0.9994449019432068,
+            -0.03331483155488968
+          ],
+          [
+            0.0,
+            -0.9926134943962097,
+            -0.12131942063570023
+          ],
+          [
+            0.0,
+            -0.991227924823761,
+            -0.13216370344161987
+          ],
+          [
+            0.0,
+            -0.9897283315658569,
+            -0.14296074211597443
+          ],
+          [
+            0.0,
+            -0.986393928527832,
+            -0.16439896821975708
+          ],
+          [
+            0.0,
+            -0.986393928527832,
+            -0.16439896821975708
+          ],
+          [
+            0.0,
+            -0.986393928527832,
+            -0.16439896821975708
+          ]
+        ],
+        "uv": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.125
+          ],
+          [
+            0.5,
+            0.125
+          ],
+          [
+            1.0,
+            0.125
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            1.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.375
+          ],
+          [
+            0.5,
+            0.375
+          ],
+          [
+            1.0,
+            0.375
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.625
+          ],
+          [
+            0.5,
+            0.625
+          ],
+          [
+            1.0,
+            0.625
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.5,
+            0.75
+          ],
+          [
+            1.0,
+            0.75
+          ],
+          [
+            0.0,
+            0.875
+          ],
+          [
+            0.5,
+            0.875
+          ],
+          [
+            1.0,
+            0.875
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.125
+          ],
+          [
+            0.5,
+            0.125
+          ],
+          [
+            1.0,
+            0.125
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            1.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.375
+          ],
+          [
+            0.5,
+            0.375
+          ],
+          [
+            1.0,
+            0.375
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.625
+          ],
+          [
+            0.5,
+            0.625
+          ],
+          [
+            1.0,
+            0.625
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.5,
+            0.75
+          ],
+          [
+            1.0,
+            0.75
+          ],
+          [
+            0.0,
+            0.875
+          ],
+          [
+            0.5,
+            0.875
+          ],
+          [
+            1.0,
+            0.875
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            -0.1666666567325592
+          ],
+          [
+            0.5,
+            -0.1666666567325592
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            -0.1666666567325592
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.3333333134651184
+          ],
+          [
+            0.5,
+            -0.3333333134651184
+          ],
+          [
+            1.0,
+            -0.3333333134651184
+          ],
+          [
+            0.0,
+            -0.5
+          ],
+          [
+            0.5,
+            -0.5
+          ],
+          [
+            1.0,
+            -0.5
+          ]
+        ],
+        "parts": [
+          {
+            "id": "fabric",
+            "material": "cloth",
+            "vertex_start": 0,
+            "vertex_count": 27,
+            "face_start": 0,
+            "face_count": 32
+          },
+          {
+            "id": "unpainted-trim",
+            "material": "cloth",
+            "vertex_start": 27,
+            "vertex_count": 27,
+            "face_start": 32,
+            "face_count": 32
+          },
+          {
+            "id": "continuation",
+            "material": "cloth",
+            "vertex_start": 54,
+            "vertex_count": 12,
+            "face_start": 64,
+            "face_count": 12
+          }
+        ]
+      },
+      "pose": {},
+      "root_translation": [
+        0,
+        0,
+        0
+      ],
+      "motions": {
+        "bend": {
+          "schema": "imaginery.motion.v1",
+          "frames": [
+            {
+              "time": 0.0,
+              "pose": {
+                "joint_0": {
+                  "euler_deg": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "joint_1": {
+                  "euler_deg": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "root_translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "time": 1.0,
+              "pose": {
+                "joint_0": {
+                  "euler_deg": [
+                    4.999999999999998,
+                    3.0000000000000044,
+                    -8.000000000000002
+                  ]
+                },
+                "joint_1": {
+                  "euler_deg": [
+                    11.999999999999998,
+                    6.999999999999997,
+                    25.000000000000004
+                  ]
+                }
+              },
+              "root_translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "time": 2.0,
+              "pose": {
+                "joint_0": {
+                  "euler_deg": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "joint_1": {
+                  "euler_deg": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "root_translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "mapping": {
+            "joint_0": "joint_0",
+            "joint_1": "joint_1"
+          },
+          "root_scale": 1.0,
+          "clamped_joint_samples": [],
+          "status": "retargeted",
+          "source_rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+          "target_rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+          "clock": "seconds"
+        }
+      },
+      "surface_binding": {
+        "schema": "imaginery.native-actor-surface.v051",
+        "actor_id": "ribbon-actor",
+        "entity_id": "ribbon",
+        "rest_mesh_identity": "baa218f0328e95716a03a4757e9a5ee0e12709bd7ae2468a229a8315f321b4fd",
+        "rest_mesh_sha256": "f9a6e1a1caffed2358a738620fdf7aeccd17e3a4ad4c8c8e6c059bb64dca5af7",
+        "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+        "skin_sha256": "71aef5d98cfada0a1d73dc5f1ea03a43eb1baafa8b8fd474297dec8385300fa5",
+        "parts": [
+          {
+            "id": "fabric",
+            "vertex_start": 0,
+            "vertex_count": 27,
+            "face_start": 0,
+            "face_count": 32,
+            "part_id": "fabric",
+            "material_id": "cloth",
+            "source_mesh": {
+              "path": "fabric.ply",
+              "sha256": "7647872a3ed8b70c6b23f63a2b4a98e7de9ce010c7e2f410969b570a7bcf80b9",
+              "immutable": true
+            },
+            "surface_domain": {
+              "path": "geometry/surface_domains/domain-d654774433e80ea97ed9556f0082195eaa4997f28cf22493d899fdb84a0e7595.json",
+              "sha256": "d654774433e80ea97ed9556f0082195eaa4997f28cf22493d899fdb84a0e7595",
+              "immutable": true
+            },
+            "domain_id": "surface-c5e89f74813e291d61b6a3218108952cf8421357a141c44daff42a18dc031f55",
+            "domain_coordinates_sha256": "8ec107dd11fed5a9ac8d9da88bd5a9c91ca136a693d080b97730121cdf29c323"
+          },
+          {
+            "id": "unpainted-trim",
+            "vertex_start": 27,
+            "vertex_count": 27,
+            "face_start": 32,
+            "face_count": 32,
+            "part_id": "unpainted-trim",
+            "material_id": "cloth",
+            "source_mesh": {
+              "path": "unpainted-trim.ply",
+              "sha256": "9bf7861b210ef8b824aec0e6d0bdea84e5534cb7f20521bf48272438c8514667",
+              "immutable": true
+            }
+          },
+          {
+            "id": "continuation",
+            "vertex_start": 54,
+            "vertex_count": 12,
+            "face_start": 64,
+            "face_count": 12,
+            "part_id": "continuation",
+            "material_id": "cloth",
+            "source_mesh": {
+              "path": "geometry/oral_region/bc611232c1c995b7ea5bd3e1/mesh.ply",
+              "sha256": "aaad28a3a0bf6b958f19d6e2494cd6860c0b280b72d91a883128193a04702e67",
+              "immutable": true
+            }
+          }
+        ],
+        "identity": "899536b202e6362ec669beb235608de54793f59b831741f5ede44fb945313570"
+      },
+      "facial_composition": {
+        "performance_id": "1e279372148df5ec5013cfaa",
+        "entity_id": "ribbon",
+        "actor_id": "ribbon-actor",
+        "deformation": {
+          "path": "geometry/face_body_composition/1e279372148df5ec5013cfaa/deformation.npz",
+          "sha256": "8a4d2eb022a3fe31f6cef7af1eeaf7f3eefb619ff9cd46420b2627a0ce428012"
+        },
+        "rest_mesh_identity": "baa218f0328e95716a03a4757e9a5ee0e12709bd7ae2468a229a8315f321b4fd",
+        "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+        "start_seconds": 0.0,
+        "loop": false,
+        "body_motion_id": "bend",
+        "normal_policy": "target_linear",
+        "normal_basis": {
+          "schema": "imaginery.face-target-normals.v1",
+          "policy": "target_linear",
+          "base_sha256": "48671ffe0f95cbb8a7aed3d8b0f78c2ecd5829efbf4fa163d9e5a8edf7d4ce60",
+          "target_deltas_sha256": "ae13d095d9485206037b19166ff39be692c63a52c0488487df2064d5d980eae7",
+          "active_sha256": "2524f6c90bbb29507842e740b7dc0c86c25ad0de6c1894177d1e09053a6ede83",
+          "support_sha256": "396979fe7abc89f8b83942affa9e903fe3cbbfb742ee5e7c54b8a65cf1cacbcb",
+          "vertices": 66,
+          "targets": 2,
+          "component_type": "Float32",
+          "support": "active vertices incident to faces containing a displaced vertex of that target",
+          "minimum_direction_length": 1e-06
+        }
+      },
+      "region_extension": {
+        "schema": "imaginery.actor-region-extension.v1",
+        "actor_id": "ribbon-actor",
+        "entity_id": "ribbon",
+        "profile": "explicit",
+        "source_part_id": "fabric",
+        "part_id": "continuation",
+        "definition": {
+          "source": {
+            "path": "geometry/oral_region/98e7e2e847d6fdf50d3b7ef9/full-ribbon-source.npz",
+            "sha256": "4cdcc01f5ce66c30f60175ffc86864713c173b8f52361721bf2a99f0e12d7033"
+          },
+          "source_part_id": "fabric"
+        },
+        "correspondence": {
+          "path": "geometry/oral_region/58c507af9c71a74ebc8182e5/region-correspondence.npz",
+          "sha256": "e64e665f32e731bbe41e49819cac89c933c46827f61ae15841230fc57fba5d21"
+        },
+        "previous_actor": {
+          "path": "geometry/ocular_region/ba526e9cd249be47f434aa8d48e9916f6c586bd2252e085d90ee21f4d88fe357/region-extension-previous-actor.json",
+          "sha256": "ba526e9cd249be47f434aa8d48e9916f6c586bd2252e085d90ee21f4d88fe357",
+          "content_identity": {
+            "schema": "imaginery.portable-json-reference.v1",
+            "sha256": "d3dcc088b2fbf31d2e2ed71d0f60892fbba0606c5a178204a0f02174a430c49f"
+          }
+        },
+        "old_vertex_count": 54,
+        "old_face_count": 64,
+        "bottom_z_m": -0.61,
+        "base_joint_id": "joint_0",
+        "seam_groups": [
+          [
+            0,
+            57
+          ],
+          [
+            1,
+            56
+          ],
+          [
+            2,
+            59
+          ]
+        ],
+        "appearance": {
+          "method": "explicit source-coordinate material",
+          "material_id": "cloth"
+        },
+        "skin_rule": "uniform graph harmonic extension; retained seam rows and lower base joint pinned; no influence reduction",
+        "scope": "source upper region continuation on existing joints; no complete body rig",
+        "prior_rest_skin_controls_and_surface_paint_preserved": true,
+        "id": "7df515488f3059b5dc05511eaab268ea00259054848cce7e83b1135a58556fec"
+      },
+      "normal_correction": {
+        "schema": "imaginery.actor-normal-correction.v1",
+        "method": "posed_area_pre_skin",
+        "part_ids": [
+          "continuation",
+          "fabric"
+        ],
+        "source_input_identity": "2af46b6f0bad12da45feca1e6aac69b2f8500e024fbb5b9cbdd6752e6cc40980",
+        "deformation": {
+          "path": "geometry/actor_normal_correction/ab0f1867a5277a8a987a3dc2acc537179a9399edd4e55e591c266ac67f9b523a/correction.npz",
+          "sha256": "1f153dec32aaf7f83656095775de34c963a7d5557f46928255ca90085d56d102"
+        },
+        "vertex_count": 66,
+        "owned_vertex_count": 39,
+        "sample_count": 3,
+        "start_seconds": 0.0,
+        "end_seconds": 2.0,
+        "loop": false,
+        "max_angle_error_degrees": 0.5,
+        "sampled_validation": {
+          "quarter_mid_threequarter": true,
+          "max_observed_angle_degrees": 0.382302709775047,
+          "intervals": 2,
+          "continuous_time_proven": false
+        },
+        "semantics": "interpolated Float32 pre-skin direction correction; posed area normals on owned referenced rows",
+        "outside_range": "nonnegative time clamps to endpoint; negative time unsupported",
+        "identity": "286e0d56aa74a72286e2e38f1e0b5ce0e413206dc348e40071aa730d6f05e8e2"
+      }
+    }
+  },
+  "face_performances": {
+    "c5dfba6b430e037ad1db592c": {
+      "id": "c5dfba6b430e037ad1db592c",
+      "entity_id": "ribbon",
+      "entity_ids": [
+        "ribbon"
+      ],
+      "deformation": {
+        "path": "geometry/face_body_composition/c5dfba6b430e037ad1db592c/deformation.npz",
+        "sha256": "290042c1754111234a7a6294525024b45fc8738e0a489e1add25209a316360a0"
+      },
+      "parts": [
+        {
+          "id": "fabric",
+          "material": "cloth",
+          "vertex_start": 0,
+          "vertex_count": 27,
+          "face_start": 0,
+          "face_count": 32
+        },
+        {
+          "id": "unpainted-trim",
+          "material": "cloth",
+          "vertex_start": 27,
+          "vertex_count": 27,
+          "face_start": 32,
+          "face_count": 32
+        }
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "names": [
+        "local-flex",
+        "zero-morph"
+      ],
+      "duration_seconds": 2.0,
+      "morph_targets": 2,
+      "keyframes": 3,
+      "producer": {
+        "kind": "authored-local-normal-mechanism"
+      },
+      "rest_identity_preserved": true,
+      "protected_vertices": 36,
+      "inferred_anchors": [],
+      "performance_id": "c5dfba6b430e037ad1db592c",
+      "actor_id": "ribbon-actor",
+      "rest_mesh_identity": "0fd4711275671f90c9ba6ff7806d72be143678b9e991369a38d27014e32e0575",
+      "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+      "start_seconds": 0.0,
+      "loop": false,
+      "body_motion_id": "bend",
+      "normal_policy": "target_linear",
+      "normal_basis": {
+        "schema": "imaginery.face-target-normals.v1",
+        "policy": "target_linear",
+        "base_sha256": "0010a0be1654c4cf2256dc8b107779ecd92753c9ab64887a2ba9b798193f1d24",
+        "target_deltas_sha256": "5f6b1ee7fad47bf82d2be6564e390fa5490aa8ae664a2cda753256545fcd32ac",
+        "active_sha256": "24a972166b39d8ba32def71a24b95a076dad78f7d16822ab5ae4c7996ad663a8",
+        "support_sha256": "1333b16ec4f4d405ae1ff9996c72cdf78a81acb7464ba4ec85303c3035f03fd2",
+        "vertices": 54,
+        "targets": 2,
+        "component_type": "Float32",
+        "support": "active vertices incident to faces containing a displaced vertex of that target",
+        "minimum_direction_length": 1e-06
+      },
+      "owner": "native_actor",
+      "composition_order": "target-local facial morph then native actor skin",
+      "evaluation": {
+        "status": "PASS",
+        "sampled_times": [
+          {
+            "time_seconds": 0.34,
+            "roundtrip_max_error_m": 0.0,
+            "protected_facial_displacement_m": 0.0,
+            "native_surface_vertices": 192,
+            "native_source_only_vertices": 0,
+            "source_only_facial_displacement_m": 0.0,
+            "source_only_protected_facial_displacement_m": 0.0
+          },
+          {
+            "time_seconds": 0.86,
+            "roundtrip_max_error_m": 0.0,
+            "protected_facial_displacement_m": 0.0,
+            "native_surface_vertices": 192,
+            "native_source_only_vertices": 0,
+            "source_only_facial_displacement_m": 0.0,
+            "source_only_protected_facial_displacement_m": 0.0
+          },
+          {
+            "time_seconds": 1.37,
+            "roundtrip_max_error_m": 0.0,
+            "protected_facial_displacement_m": 0.0,
+            "native_surface_vertices": 192,
+            "native_source_only_vertices": 0,
+            "source_only_facial_displacement_m": 0.0,
+            "source_only_protected_facial_displacement_m": 0.0
+          },
+          {
+            "time_seconds": 1.58,
+            "roundtrip_max_error_m": 0.0,
+            "protected_facial_displacement_m": 0.0,
+            "native_surface_vertices": 192,
+            "native_source_only_vertices": 0,
+            "source_only_facial_displacement_m": 0.0,
+            "source_only_protected_facial_displacement_m": 0.0
+          }
+        ],
+        "max_roundtrip_error_m": 0.0,
+        "max_protected_displacement_m": 0.0,
+        "max_expression_displacement_m": 0.0515999999999996,
+        "owner": "native_actor",
+        "source_coverage": {
+          "source_vertices": 54,
+          "source_surface_vertices": 54,
+          "source_only_vertices": 0,
+          "source_only_protected_vertices": 0,
+          "source_only_scope": "retained source identity and complete protected facial displacement; absent from rendered triangle comparison"
+        },
+        "scope": "Native rendered-triangle morph-before-skin replay and all protected source facial deltas; body motion may move protected vertices"
+      }
+    },
+    "1e279372148df5ec5013cfaa": {
+      "id": "1e279372148df5ec5013cfaa",
+      "entity_id": "ribbon",
+      "entity_ids": [
+        "ribbon"
+      ],
+      "deformation": {
+        "path": "geometry/face_body_composition/1e279372148df5ec5013cfaa/deformation.npz",
+        "sha256": "8a4d2eb022a3fe31f6cef7af1eeaf7f3eefb619ff9cd46420b2627a0ce428012"
+      },
+      "parts": [
+        {
+          "id": "fabric",
+          "material": "cloth",
+          "vertex_start": 0,
+          "vertex_count": 27,
+          "face_start": 0,
+          "face_count": 32
+        },
+        {
+          "id": "unpainted-trim",
+          "material": "cloth",
+          "vertex_start": 27,
+          "vertex_count": 27,
+          "face_start": 32,
+          "face_count": 32
+        },
+        {
+          "id": "continuation",
+          "material": "cloth",
+          "vertex_start": 54,
+          "vertex_count": 12,
+          "face_start": 64,
+          "face_count": 12
+        }
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "names": [
+        "local-flex",
+        "zero-morph"
+      ],
+      "duration_seconds": 2.0,
+      "morph_targets": 2,
+      "keyframes": 3,
+      "producer": {
+        "method": "retained source region extension with exact prior controls and a pinned harmonic seam",
+        "origin_performance_id": "c5dfba6b430e037ad1db592c",
+        "prior_producer": {
+          "kind": "authored-local-normal-mechanism"
+        }
+      },
+      "rest_identity_preserved": true,
+      "protected_vertices": 48,
+      "inferred_anchors": [],
+      "performance_id": "1e279372148df5ec5013cfaa",
+      "actor_id": "ribbon-actor",
+      "rest_mesh_identity": "baa218f0328e95716a03a4757e9a5ee0e12709bd7ae2468a229a8315f321b4fd",
+      "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+      "start_seconds": 0.0,
+      "loop": false,
+      "body_motion_id": "bend",
+      "normal_policy": "target_linear",
+      "normal_basis": {
+        "schema": "imaginery.face-target-normals.v1",
+        "policy": "target_linear",
+        "base_sha256": "48671ffe0f95cbb8a7aed3d8b0f78c2ecd5829efbf4fa163d9e5a8edf7d4ce60",
+        "target_deltas_sha256": "ae13d095d9485206037b19166ff39be692c63a52c0488487df2064d5d980eae7",
+        "active_sha256": "2524f6c90bbb29507842e740b7dc0c86c25ad0de6c1894177d1e09053a6ede83",
+        "support_sha256": "396979fe7abc89f8b83942affa9e903fe3cbbfb742ee5e7c54b8a65cf1cacbcb",
+        "vertices": 66,
+        "targets": 2,
+        "component_type": "Float32",
+        "support": "active vertices incident to faces containing a displaced vertex of that target",
+        "minimum_direction_length": 1e-06
+      },
+      "owner": "native_actor",
+      "composition_order": "target-local facial morph then native actor skin",
+      "evaluation": {
+        "status": "PASS",
+        "sampled_times": [
+          {
+            "time_seconds": 0.34,
+            "roundtrip_max_error_m": 0.0,
+            "protected_facial_displacement_m": 0.0,
+            "native_surface_vertices": 228,
+            "native_source_only_vertices": 0,
+            "source_only_facial_displacement_m": 0.0,
+            "source_only_protected_facial_displacement_m": 0.0
+          },
+          {
+            "time_seconds": 0.86,
+            "roundtrip_max_error_m": 0.0,
+            "protected_facial_displacement_m": 0.0,
+            "native_surface_vertices": 228,
+            "native_source_only_vertices": 0,
+            "source_only_facial_displacement_m": 0.0,
+            "source_only_protected_facial_displacement_m": 0.0
+          },
+          {
+            "time_seconds": 1.37,
+            "roundtrip_max_error_m": 0.0,
+            "protected_facial_displacement_m": 0.0,
+            "native_surface_vertices": 228,
+            "native_source_only_vertices": 0,
+            "source_only_facial_displacement_m": 0.0,
+            "source_only_protected_facial_displacement_m": 0.0
+          },
+          {
+            "time_seconds": 1.58,
+            "roundtrip_max_error_m": 0.0,
+            "protected_facial_displacement_m": 0.0,
+            "native_surface_vertices": 228,
+            "native_source_only_vertices": 0,
+            "source_only_facial_displacement_m": 0.0,
+            "source_only_protected_facial_displacement_m": 0.0
+          }
+        ],
+        "max_roundtrip_error_m": 0.0,
+        "max_protected_displacement_m": 0.0,
+        "max_expression_displacement_m": 0.0515999999999996,
+        "owner": "native_actor",
+        "source_coverage": {
+          "source_vertices": 66,
+          "source_surface_vertices": 66,
+          "source_only_vertices": 0,
+          "source_only_protected_vertices": 0,
+          "source_only_scope": "retained source identity and complete protected facial displacement; absent from rendered triangle comparison"
+        },
+        "scope": "Native rendered-triangle morph-before-skin replay and all protected source facial deltas; body motion may move protected vertices"
+      }
+    }
+  },
+  "geometry_sampling_resolutions": [],
+  "geometry_operation_results": [],
+  "actor_geometry_results": [
+    {
+      "actor_id": "ribbon-actor",
+      "entity_id": "ribbon",
+      "identity": "a349df333a6bf951642d40a633aaccd5f92602ce3b87f69feb05fb3883e09287",
+      "cache_hit": true,
+      "deformed_vertices": 66,
+      "deformation": {
+        "backend": "cpu",
+        "normal_policy": "skin",
+        "morph_before_skin": true
+      },
+      "facial_composition": {
+        "performance_id": "1e279372148df5ec5013cfaa",
+        "owner": "native_actor",
+        "deformation_sha256": "8a4d2eb022a3fe31f6cef7af1eeaf7f3eefb619ff9cd46420b2627a0ce428012",
+        "implementation_sha256": "8b61f3636604bc7f9693ad61935ac8397eacd266871d9d1328e4228defa3d8bd",
+        "rest_mesh_identity": "baa218f0328e95716a03a4757e9a5ee0e12709bd7ae2468a229a8315f321b4fd",
+        "rig_identity": "78b7b34fef8380758eb62805236076570c5622571b83673efec95ef9a06b7f3f",
+        "time_seconds": 2.0,
+        "local_time_seconds": 2.0,
+        "weights": [
+          0.0,
+          0.2
+        ],
+        "max_facial_displacement_m": 0.0,
+        "protected_facial_displacement_m": 0.0,
+        "order": "target-local facial morph then native actor skin",
+        "normal_policy": "target_linear",
+        "normal_basis": {
+          "schema": "imaginery.face-target-normals.v1",
+          "policy": "target_linear",
+          "base_sha256": "48671ffe0f95cbb8a7aed3d8b0f78c2ecd5829efbf4fa163d9e5a8edf7d4ce60",
+          "target_deltas_sha256": "ae13d095d9485206037b19166ff39be692c63a52c0488487df2064d5d980eae7",
+          "active_sha256": "2524f6c90bbb29507842e740b7dc0c86c25ad0de6c1894177d1e09053a6ede83",
+          "support_sha256": "396979fe7abc89f8b83942affa9e903fe3cbbfb742ee5e7c54b8a65cf1cacbcb",
+          "vertices": 66,
+          "targets": 2,
+          "component_type": "Float32",
+          "support": "active vertices incident to faces containing a displaced vertex of that target",
+          "minimum_direction_length": 1e-06
+        },
+        "minimum_normal_blend_length": 0.9937456416745958,
+        "protected_facial_normal_delta_max": 0.0,
+        "normal_semantics": "retained facial normal targets plus owned correction, then skin and normalization",
+        "body_motion_id": "bend",
+        "body_sample": {
+          "time": 2.0,
+          "pose": {
+            "joint_0": {
+              "euler_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint_1": {
+              "euler_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "root_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "normal_correction": {
+          "schema": "imaginery.actor-normal-correction.v1",
+          "identity": "286e0d56aa74a72286e2e38f1e0b5ce0e413206dc348e40071aa730d6f05e8e2",
+          "method": "posed_area_pre_skin",
+          "implementation_sha256": "b5ae5d6ba3f5050b815f5867ca699b545f209501121512f1b4b8a405dd7f857f",
+          "part_ids": [
+            "continuation",
+            "fabric"
+          ],
+          "owned_vertices": 39,
+          "time_seconds": 2.0,
+          "sampled_time_seconds": 2.0,
+          "left_sample": 2,
+          "right_sample": 2,
+          "interpolation_fraction": 0.0,
+          "deformation_sha256": "1f153dec32aaf7f83656095775de34c963a7d5557f46928255ca90085d56d102",
+          "protected_normal_delta_max": 0.0,
+          "continuous_time_proven": false,
+          "max_sampled_angle_error_degrees": 0.382302709775047
+        }
+      }
+    }
+  ],
+  "geometry_diagnostics": [
+    {
+      "type": "native_actor_surface",
+      "status": "pass",
+      "entity_id": "ribbon",
+      "part_id": "fabric",
+      "domain_id": "surface-c5e89f74813e291d61b6a3218108952cf8421357a141c44daff42a18dc031f55",
+      "binding_identity": "899536b202e6362ec669beb235608de54793f59b831741f5ede44fb945313570",
+      "posed_mesh_sha256": "61ac835cc7ff5e5962b6897ab7ba79d7c72949d8e7b6e6103f683e5a80f4cffb",
+      "corners": 96,
+      "geometry_and_metric_uv_exact": true
+    },
+    {
+      "type": "native_actor_surface",
+      "status": "pass",
+      "entity_id": "ribbon",
+      "part_id": "unpainted-trim",
+      "domain_id": null,
+      "binding_identity": "899536b202e6362ec669beb235608de54793f59b831741f5ede44fb945313570",
+      "posed_mesh_sha256": "ce190d46c39bb1b8a372aac9e26505c027c012e995a0bdc24ee08dad8841d716",
+      "corners": 96,
+      "geometry_and_metric_uv_exact": true
+    },
+    {
+      "type": "native_actor_surface",
+      "status": "pass",
+      "entity_id": "ribbon",
+      "part_id": "continuation",
+      "domain_id": null,
+      "binding_identity": "899536b202e6362ec669beb235608de54793f59b831741f5ede44fb945313570",
+      "posed_mesh_sha256": "e47f15a1d65a286171777aa5faeb27fac3f42173ab2e2536d68b9210b0cf8ea3",
+      "corners": 36,
+      "geometry_and_metric_uv_exact": true
+    },
+    {
+      "entity_id": "ribbon",
+      "part_id": "fabric",
+      "type": "surface_paint",
+      "status": "pass",
+      "domain_id": "surface-c5e89f74813e291d61b6a3218108952cf8421357a141c44daff42a18dc031f55",
+      "source_material_id": "cloth",
+      "compiled_material_id": "cloth-paint-82e7e8b17490dfd60ad4",
+      "stroke_count": 1,
+      "manifest": {
+        "path": "textures/surface_paint/82e7e8b17490dfd60ad4205b8d28e9e7a4fd0e23acbcbb58645b5c7241d11580/manifest.json",
+        "sha256": "641be234cc29357b8d78b893d80d040a2fb620bea83f8d47f783389b5b899cc5",
+        "immutable": true
+      },
+      "cache_hit": true
+    }
+  ],
+  "geometry_requirements_status": "not_requested",
+  "geometry_requirements_report": {
+    "status": "not_requested",
+    "checks": []
+  },
+  "compiler_identity": {
+    "schema_version": 1,
+    "scope": "python-native-only",
+    "sha256": "8e27b8ef9ac66ddba2c37cab82f7d75855015af7c87e8b1bdba43f26cc18ce86"
+  },
+  "source_hash": "3b49bf43a93efae31a99e60b8902a146430120888570fafe5c29fd83cff2fd35",
+  "compiled_revision": 5,
+  "compiler": "Imaginery source compiler v2",
+  "compiler_hash": "8e27b8ef9ac66ddba2c37cab82f7d75855015af7c87e8b1bdba43f26cc18ce86"
+}

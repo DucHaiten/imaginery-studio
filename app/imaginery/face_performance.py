@@ -30,8 +30,8 @@ FACE_PERFORMANCE_COMMANDS={
 }
 
 
-def _target(source,args,root):
-    from .reference import _target_mesh,_remap_landmarks,load_views
+def target_entity_id(source,args):
+    """Resolve the existing facial target without loading or writing assets."""
     config=source.get('reference_pipeline',{});target=args.get('entity_id')
     if target is None:
         targets=config.get('targets',[])
@@ -40,6 +40,12 @@ def _target(source,args,root):
             matching=[record for record in source.get('face_performances',{}).values() if set(record['entity_ids'])==set(targets)]
             if matching:target=matching[-1]['entity_id']
             else:raise ValueError('Select a facial target entity')
+    return target
+
+
+def _target(source,args,root):
+    from .reference import _target_mesh,_remap_landmarks,load_views
+    config=source.get('reference_pipeline',{});target=target_entity_id(source,args)
     entity=next((e for e in source['entities'] if e['id']==target),None)
     if entity is None:raise ValueError('Facial target entity does not exist')
     previous=[record for record in source.get('face_performances',{}).values() if record['entity_id']==target]

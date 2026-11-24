@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation.py", line 290, in <module>
+    main()
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation.py", line 280, in main
+    worker(args)
+  File "/home/agent/imaginery-0aea-preservation/consume_preservation.py", line 197, in worker
+    capture = freeze_source(source, project, work/'input')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/provenance.py", line 493, in freeze_source
+    basis = _basis(source, closure.manifest())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/provenance.py", line 472, in _basis
+    basis['geometry_compiler_sha256'] = compiler_identity()['sha256']
+                                        ^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/imaginery-0aea-fix/app/imaginery/geometry.py", line 64, in compiler_identity
+    if result.returncode:raise GeometryError('Unable to verify Ink source bundle: '+result.stderr[-2000:])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+imaginery.geometry.GeometryError: Unable to verify Ink source bundle: node:internal/modules/cjs/loader:1568
+  throw err;
+  ^
+
+Error: Cannot find module '/home/agent/imaginery-0aea-fix/vendor/ink/index.js'
+Require stack:
+- /home/agent/imaginery-0aea-fix/[eval]
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1341:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at [eval]:2:30
+    at [eval]:6:4 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/home/agent/imaginery-0aea-fix/[eval]' ]
+}
+
+Node.js v24.22.3
+

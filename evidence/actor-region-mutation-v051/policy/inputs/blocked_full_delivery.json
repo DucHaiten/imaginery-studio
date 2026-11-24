@@ -1,0 +1,670 @@
+{
+  "schema": "imaginery.actor-control-current-delivery-blocked.v2",
+  "passed": false,
+  "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+  "completed_checks": {
+    "renderer_46_tests_passed": true,
+    "retained_pose_rejected_with_source_revision_timeline_history_and_normal_binding_exact": true,
+    "retained_pose_repeat_preserved_every_project_file": true,
+    "first_capture_transaction_lock_bootstrap_retained_and_no_asset_mutation": true,
+    "all_six_original_clocks_prepared": true,
+    "all_six_prepared_snapshot_and_dependency_bytes_reverified": true,
+    "ordinary_and_shared_typed_values_containers_and_signed_zeros_exact": true,
+    "existing_scope_prewarmed_only_exact_typed_source_references": true,
+    "original_and_captured_sources_unchanged": true,
+    "original_and_captured_declared_assets_unchanged": true,
+    "application_hash_unchanged": true
+  },
+  "renderer_test_count": 46,
+  "separate_actor_test_count": 113,
+  "source": {
+    "path": "/home/agent/imaginery-5e2d/portrait/source/project.json",
+    "sha256": "1fc23cf51c53a57c89a063052cb2cd832fd3fedff388113907b27fa374207d0d",
+    "bytes": 12477727
+  },
+  "captured_source": {
+    "path": "/workspace/library-files/imaginery-task-0aea-delivery/source/project.json",
+    "sha256": "e1f8be8db01827d974829cf24540570e2e1aab02727ee0bd35e4c46271387512",
+    "bytes": 12471655
+  },
+  "sample_times": [
+    0.0,
+    0.317,
+    0.5208333333333334,
+    0.913,
+    1.3583673469387756,
+    1.8
+  ],
+  "source_transition": {
+    "path": "/home/agent/imaginery-0aea-delivery/portrait/source-transition-final.json",
+    "sha256": "963add0d11cc108f7f9ff0cc76e9646c74ce67f8c4caf59f5582876f4697663e",
+    "bytes": 62477
+  },
+  "initial_lock_bootstrap": {
+    "path": "/home/agent/imaginery-0aea-delivery/portrait/lock-bootstrap-observation.json",
+    "sha256": "f58d64620cb77a624e7dbb9f3150b76174447df048f71d16f1689496fa183452",
+    "bytes": 961
+  },
+  "decoder_equivalence": {
+    "path": "/home/agent/imaginery-0aea-delivery/portrait/decoder-equivalence.json",
+    "sha256": "da69b0a04db5e68d807ac9ded409d70ed31d406b6e3f7517fe6d7cf9fc5b97b6",
+    "bytes": 2422
+  },
+  "scoped_decoder_equivalence": {
+    "path": "/home/agent/imaginery-0aea-delivery/portrait/decoder-equivalence-scoped.json",
+    "sha256": "874e29ae499c7123815e23789fafa14a74f10d7ac6f15eb2e02fba5ee63b73fb",
+    "bytes": 2422
+  },
+  "existing_scope_prewarm": {
+    "path": "/home/agent/imaginery-0aea-delivery/portrait/existing-scope-prewarm.json",
+    "sha256": "9523625ac900de91669eb5ebecde5aafe40523e9a731040ff2ba7d67e2102e4c",
+    "bytes": 8667
+  },
+  "failure_count": 4,
+  "export_attempts": [
+    {
+      "route": "StudioService.call(export.glb)",
+      "receipt": {
+        "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/glb-099fe688d6e94f66abba814b13d251bc.json",
+        "sha256": "905cde6e9e7c8b4619892363c09e43c56b88365eb98cdd009168f3ac36b93099",
+        "bytes": 973
+      },
+      "returncode": -9,
+      "elapsed_seconds": 85.34624116399937,
+      "peak_rss_bytes": 1038700544
+    },
+    {
+      "route": "Direct unchanged assets.export_glb with ordinary JSON inputs",
+      "receipt": {
+        "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded-export-failure.json",
+        "sha256": "c2e59978259bb74f346417896e552378435163c557c245c7030bd615c8e0f5bd",
+        "bytes": 1494
+      },
+      "shell_exit_code": 137,
+      "final_rss_available": false,
+      "artifact_created": false
+    },
+    {
+      "route": "Direct unchanged exporter with equivalent immutable numeric scalar sharing and matched current source clock",
+      "receipt": {
+        "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded-scalar-export-process.json",
+        "sha256": "fdf75882db1730b0868bea2d7c4d51db66a7c3d280d63ff8baa5dbaf9e932d55",
+        "bytes": 1394
+      },
+      "returncode": -9,
+      "elapsed_seconds": 40.963882843992906,
+      "peak_rss_bytes": 1003405312
+    },
+    {
+      "route": "Same equivalent source values plus prewarmed existing current-byte-checked validation_read_scope",
+      "receipt": {
+        "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded-scoped-export-process.json",
+        "sha256": "65ec168a2f952761bb710b85073e7cee7dac177d76039b44908d06863bf860c1",
+        "bytes": 1393
+      },
+      "returncode": -9,
+      "elapsed_seconds": 26.777697114004695,
+      "peak_rss_bytes": 1009225728
+    }
+  ],
+  "blocker": "Four actual animated GLB export attempts were host-killed before producing an artifact or successful exporter receipt. The supervised scoped-prewarm attempt passed source-value equivalence and existing-validator prewarm, then exited by SIGKILL near1.01 GB peak RSS. Last periodic stack samples were inside facial target normal-basis reconstruction; they do not identify the exact kill instruction or establish the operating-system kill reason.",
+  "absent_output_checks": {
+    "bounded-character.glb": true,
+    "bounded-character-v2.glb": true,
+    "bounded-character-scoped.glb": true
+  },
+  "studio_service_export_succeeded": false,
+  "production_exporter_succeeded": false,
+  "current_glb_qualified": false,
+  "current_six_clock_glb_consumers_qualified": false,
+  "current_portable_reopen_qualified": false,
+  "current_native_png_exr_pair_qualified": false,
+  "missing_qualification": [
+    "Current animated GLB artifact",
+    "Six-clock independent GLB parent/attachment corners, materials and support",
+    "Fresh portable bundle/reopen and six-clock comparison",
+    "Current original/portable native PNG+EXR pair"
+  ],
+  "app_or_consumer_code_changed": false,
+  "visual_acceptance_claimed": false,
+  "historical_reviews_relabelled": false,
+  "successful_final_result_created": false,
+  "publication_inputs": [
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/delivery_driver.py",
+      "sha256": "b781980abc017f653cdb4d12d3adf07a3c89e5078cd851ce1765ad06585ed150",
+      "bytes": 25808,
+      "relative_path": "portrait/delivery_driver.py"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/delivery_driver_v2.py",
+      "sha256": "7da0b11461be77e19fa6be7b18e5553dca2e4398250652c7ddf50e6a38e2d881",
+      "bytes": 26030,
+      "relative_path": "portrait/delivery_driver_v2.py"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/run_phase.py",
+      "sha256": "630fed00202800909b6485e80eb682d4b1e6de10f79897e146c3324d31ae3bc5",
+      "bytes": 3225,
+      "relative_path": "portrait/run_phase.py"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/run_phase_v2.py",
+      "sha256": "df404caf43c08de6b5dbc1e1d54d23c3b9c9670802245ea735668ceb4b7c030e",
+      "bytes": 3228,
+      "relative_path": "portrait/run_phase_v2.py"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/run_delivery_sequence.py",
+      "sha256": "5dc73b2cacd560731624eb013b22c2baf8bb83f6d56b24a0e94e7787804ffdf0",
+      "bytes": 2665,
+      "relative_path": "portrait/run_delivery_sequence.py"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/sequence.json",
+      "sha256": "05db1f08d2fbb9433e7f4d4fa949050905c8fc2255efb264831b00582367dc49",
+      "bytes": 2814,
+      "relative_path": "portrait/sequence.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded_export.py",
+      "sha256": "42a1755b6a27622e0a494e2902e1c72b44ab37dec2b80eff420a63cab65691e1",
+      "bytes": 3169,
+      "relative_path": "portrait/bounded_export.py"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded-export.log",
+      "sha256": "994378f43c210dbc2fab45c5084e7d307d830a42c14c6b14722663c70754c7d9",
+      "bytes": 119,
+      "relative_path": "portrait/bounded-export.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded-export-failure.json",
+      "sha256": "c2e59978259bb74f346417896e552378435163c557c245c7030bd615c8e0f5bd",
+      "bytes": 1494,
+      "relative_path": "portrait/bounded-export-failure.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/scalar_input_identity.py",
+      "sha256": "00664a48f70eee0fd43cfb408d1a31d30124079f8a9c67b0332c41e8f72f0b1a",
+      "bytes": 2805,
+      "relative_path": "portrait/scalar_input_identity.py"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/ordinary-source-identity.json",
+      "sha256": "44dab6841f731bea622a054cea9d39379d80c0dbb7f3dc521bea23cb121c33ef",
+      "bytes": 955,
+      "relative_path": "portrait/ordinary-source-identity.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/ordinary-compiled-identity.json",
+      "sha256": "7864f28af00c5cc7e1b299e6d825693e17385a1de7a8e95061d2d9ee88ff159b",
+      "bytes": 970,
+      "relative_path": "portrait/ordinary-compiled-identity.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded_export_scalars.py",
+      "sha256": "e6ad74b5ad6e65b46f0481fa988d64c7c29170cbd66bf192512f4eed55174f76",
+      "bytes": 8132,
+      "relative_path": "portrait/bounded_export_scalars.py"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/run_scalar_export.py",
+      "sha256": "db08309fc0ad39e8b75bfe1ca45fa96ca51a7c852c717f1bf30e1ba6d3c33c0b",
+      "bytes": 1969,
+      "relative_path": "portrait/run_scalar_export.py"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded-scalar-export.log",
+      "sha256": "ca93ab7b29741f90f2c2180eb93990729b61292f79f9dcc00a0b6efea40b2603",
+      "bytes": 4242,
+      "relative_path": "portrait/bounded-scalar-export.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded-scalar-export-process.json",
+      "sha256": "fdf75882db1730b0868bea2d7c4d51db66a7c3d280d63ff8baa5dbaf9e932d55",
+      "bytes": 1394,
+      "relative_path": "portrait/bounded-scalar-export-process.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/decoder-equivalence.json",
+      "sha256": "da69b0a04db5e68d807ac9ded409d70ed31d406b6e3f7517fe6d7cf9fc5b97b6",
+      "bytes": 2422,
+      "relative_path": "portrait/decoder-equivalence.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded_export_scoped.py",
+      "sha256": "2221d900ac1150fea8343e136bcafbf944d023d897a034438a22891ef0a0de7d",
+      "bytes": 12041,
+      "relative_path": "portrait/bounded_export_scoped.py"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/run_scoped_export.py",
+      "sha256": "4d041de7896a849d2ba8c7342a6fbbc50568bffcc4b2f059895c350257a0c603",
+      "bytes": 1967,
+      "relative_path": "portrait/run_scoped_export.py"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded-scoped-export.log",
+      "sha256": "9ddd1ee2fd2dd849f1456bb5ba602543b3ed19664046f44fbc1d6255540621c8",
+      "bytes": 1696,
+      "relative_path": "portrait/bounded-scoped-export.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/bounded-scoped-export-process.json",
+      "sha256": "65ec168a2f952761bb710b85073e7cee7dac177d76039b44908d06863bf860c1",
+      "bytes": 1393,
+      "relative_path": "portrait/bounded-scoped-export-process.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/decoder-equivalence-scoped.json",
+      "sha256": "874e29ae499c7123815e23789fafa14a74f10d7ac6f15eb2e02fba5ee63b73fb",
+      "bytes": 2422,
+      "relative_path": "portrait/decoder-equivalence-scoped.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/existing-scope-prewarm.json",
+      "sha256": "9523625ac900de91669eb5ebecde5aafe40523e9a731040ff2ba7d67e2102e4c",
+      "bytes": 8667,
+      "relative_path": "portrait/existing-scope-prewarm.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/scoped-identity-prewarm-selection.json",
+      "sha256": "879488ecb67e382ba07058a54eca971c26529db523446e33e38015c1f3ef98b7",
+      "bytes": 3760,
+      "relative_path": "portrait/scoped-identity-prewarm-selection.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/capture.json",
+      "sha256": "b6cb7223e1118dbce2eb42873e5d20ef396545e7e4454fba006a7a0a6efd7663",
+      "bytes": 90048,
+      "relative_path": "portrait/capture.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/source-transition.json",
+      "sha256": "b46104cb3f7cc0ce45e50dc64be1d89dfeffa42d1324cb973e1b9ddcdb26abbd",
+      "bytes": 62282,
+      "relative_path": "portrait/source-transition.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/source-transition-final.json",
+      "sha256": "963add0d11cc108f7f9ff0cc76e9646c74ce67f8c4caf59f5582876f4697663e",
+      "bytes": 62477,
+      "relative_path": "portrait/source-transition-final.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/lock-bootstrap-observation.json",
+      "sha256": "f58d64620cb77a624e7dbb9f3150b76174447df048f71d16f1689496fa183452",
+      "bytes": 961,
+      "relative_path": "portrait/lock-bootstrap-observation.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/capture-9f795520f69d4bffa4137edc172b35c1.json",
+      "sha256": "20a5767feb6d00112ab98db1d01ad0a0dacc68a8613c25627ad349bb3a845788",
+      "bytes": 976,
+      "relative_path": "portrait/processes/capture-9f795520f69d4bffa4137edc172b35c1.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/capture-9f795520f69d4bffa4137edc172b35c1.log",
+      "sha256": "a50661c35e206a97c618e36040a68c6f7592342e04d564ab0d4f7d3be844f8a6",
+      "bytes": 39,
+      "relative_path": "portrait/processes/capture-9f795520f69d4bffa4137edc172b35c1.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/glb-099fe688d6e94f66abba814b13d251bc.json",
+      "sha256": "905cde6e9e7c8b4619892363c09e43c56b88365eb98cdd009168f3ac36b93099",
+      "bytes": 973,
+      "relative_path": "portrait/processes/glb-099fe688d6e94f66abba814b13d251bc.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/glb-099fe688d6e94f66abba814b13d251bc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "relative_path": "portrait/processes/glb-099fe688d6e94f66abba814b13d251bc.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/sample-0-c71fc75cfb504f0ab41fe5be3f4245a2.json",
+      "sha256": "5e6065a19d8b8f9657489e3df885433e698c526bac1d9edaafc850b7d28ddf82",
+      "bytes": 1002,
+      "relative_path": "portrait/processes/sample-0-c71fc75cfb504f0ab41fe5be3f4245a2.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/sample-0-c71fc75cfb504f0ab41fe5be3f4245a2.log",
+      "sha256": "16c1764ddb4f1ef6c55a134a69433794967dcaecdc158be2a30b9cbecd28682f",
+      "bytes": 51,
+      "relative_path": "portrait/processes/sample-0-c71fc75cfb504f0ab41fe5be3f4245a2.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/sample-1-0162f0aa13ae4b4b827544c45d0ee11e.json",
+      "sha256": "bc4994a9efc56da71532e8779e1b1a82040c112a1fbb64b0a2e42bebc849b453",
+      "bytes": 1002,
+      "relative_path": "portrait/processes/sample-1-0162f0aa13ae4b4b827544c45d0ee11e.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/sample-1-0162f0aa13ae4b4b827544c45d0ee11e.log",
+      "sha256": "7dfc4bb329a21c850b481cbea96cf0c1381e74968aeea046ec547b5410501768",
+      "bytes": 51,
+      "relative_path": "portrait/processes/sample-1-0162f0aa13ae4b4b827544c45d0ee11e.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/sample-2-069e3db86b734a4ea582939fae096dc8.json",
+      "sha256": "a3df1a356ae56b8bfaff9d2acfd0985bf7cb9bc565dab849da6cc5cb120101e1",
+      "bytes": 1003,
+      "relative_path": "portrait/processes/sample-2-069e3db86b734a4ea582939fae096dc8.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/sample-2-069e3db86b734a4ea582939fae096dc8.log",
+      "sha256": "e5cd94d4ead88b17221d7f86ec187b97dc1b6176962a21e2f1ff6873a3e1f58b",
+      "bytes": 51,
+      "relative_path": "portrait/processes/sample-2-069e3db86b734a4ea582939fae096dc8.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/sample-3-32a82898fd1c40c58c9229e8cc876ec2.json",
+      "sha256": "e0dca0929a6ff484a0b2e38243b020fb296a4291150e7b821cc5bb2ff2e2e5ae",
+      "bytes": 1004,
+      "relative_path": "portrait/processes/sample-3-32a82898fd1c40c58c9229e8cc876ec2.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/sample-3-32a82898fd1c40c58c9229e8cc876ec2.log",
+      "sha256": "52d2eeb0ce9de738f2a57859646829af4227d5011ffa9ed245ffa010025c62b8",
+      "bytes": 51,
+      "relative_path": "portrait/processes/sample-3-32a82898fd1c40c58c9229e8cc876ec2.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/sample-4-8fa22fc2018a4a70852e8ecfc4bc0827.json",
+      "sha256": "949492373d085543836ca33814c9634887c0d0dd7a8395313276cb3e0f05fc8b",
+      "bytes": 1004,
+      "relative_path": "portrait/processes/sample-4-8fa22fc2018a4a70852e8ecfc4bc0827.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/sample-4-8fa22fc2018a4a70852e8ecfc4bc0827.log",
+      "sha256": "61432e694eec93ba5f9c1d772ea3a2e4cf8ac3a2e324c899325ee0339252ef82",
+      "bytes": 51,
+      "relative_path": "portrait/processes/sample-4-8fa22fc2018a4a70852e8ecfc4bc0827.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/sample-5-754972f0154745e9b8553eef405d79a9.json",
+      "sha256": "eab48e39b147aa8a6f03dcaced7e03d8bc3fbf129c91099babd61824fdcda95b",
+      "bytes": 1004,
+      "relative_path": "portrait/processes/sample-5-754972f0154745e9b8553eef405d79a9.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/sample-5-754972f0154745e9b8553eef405d79a9.log",
+      "sha256": "96ac07b062e33315b3a002e52c2a921567338e1e257964d0adea368f2f1ddc43",
+      "bytes": 51,
+      "relative_path": "portrait/processes/sample-5-754972f0154745e9b8553eef405d79a9.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/transition-1984f817884b490d899d40dea133ef73.json",
+      "sha256": "89e1539139f8a6d4c7c1ae6ebe8440a893ded91e37faf9620fff667b031d7d84",
+      "bytes": 991,
+      "relative_path": "portrait/processes/transition-1984f817884b490d899d40dea133ef73.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/transition-1984f817884b490d899d40dea133ef73.log",
+      "sha256": "b4b1f4af8d5734e87bf56723e560e97a08768870a189f1f975a78a42ac0650c2",
+      "bytes": 60,
+      "relative_path": "portrait/processes/transition-1984f817884b490d899d40dea133ef73.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/transition-9acd8deba8f54180ac8220325d52e5d1.json",
+      "sha256": "fded958b50dd5e8583c7bde3ca734a59338c3f8d039adc74fb807e3728e6a5d4",
+      "bytes": 987,
+      "relative_path": "portrait/processes/transition-9acd8deba8f54180ac8220325d52e5d1.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/processes/transition-9acd8deba8f54180ac8220325d52e5d1.log",
+      "sha256": "a8059a37b80f8897a23ef57139eddff378d711de03a39ccb03feccf988b0916a",
+      "bytes": 666,
+      "relative_path": "portrait/processes/transition-9acd8deba8f54180ac8220325d52e5d1.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/invocations/glb-ba289311dfac4e23a01f1c13f8377fea.json",
+      "sha256": "bde76e75ae338fe99ee46484cac5a7fac7fd0f1b1532ab0cd49d774e0e397296",
+      "bytes": 2505,
+      "relative_path": "portrait/invocations/glb-ba289311dfac4e23a01f1c13f8377fea.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/invocations/sample-2586634035574ec4a83a74d72abeb00f.json",
+      "sha256": "cc324f2c70343eeaf8978e5779a1ec2639fda554be171864ac67c4b53be4a84e",
+      "bytes": 2548,
+      "relative_path": "portrait/invocations/sample-2586634035574ec4a83a74d72abeb00f.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/invocations/sample-2a9c498dc86c40c3bface78bcb3f2c53.json",
+      "sha256": "3d7283a6e7626f613c138560aeb7246432c7ba0b48726366c56802dc81eae926",
+      "bytes": 2549,
+      "relative_path": "portrait/invocations/sample-2a9c498dc86c40c3bface78bcb3f2c53.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/invocations/sample-446ad6218fd94ef0ac60a8097ace218c.json",
+      "sha256": "9e47751053fe865631b4d1a23bd7611c5e8a9d9572e1ec5331ba296fd8429c72",
+      "bytes": 2549,
+      "relative_path": "portrait/invocations/sample-446ad6218fd94ef0ac60a8097ace218c.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/invocations/sample-56a06255ca02408f949f20ec95dca590.json",
+      "sha256": "b3014bbeed4a540f0510453c40a71325e78a62185941bbf428d8af45d9991dd0",
+      "bytes": 2549,
+      "relative_path": "portrait/invocations/sample-56a06255ca02408f949f20ec95dca590.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/invocations/sample-93b27b44c93c4f21ba2a32643616e93b.json",
+      "sha256": "35c328e0be520ccaa2af11b8b2b01dd7a6b6991f48db91fc168623bf31c4b7dc",
+      "bytes": 2549,
+      "relative_path": "portrait/invocations/sample-93b27b44c93c4f21ba2a32643616e93b.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/invocations/sample-d7370082fe6e4356bb39b7561c4eda84.json",
+      "sha256": "4ff2bdd7824c3e40362b79a25ce1b8df6180ec56a980c1ef12d36bea4c6b3a04",
+      "bytes": 2549,
+      "relative_path": "portrait/invocations/sample-d7370082fe6e4356bb39b7561c4eda84.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/invocations/transition-77ccf13eb98540cfb0c23d229462c6ed.json",
+      "sha256": "c3af7964d40a6d03d1d5eeb9f6adb6f34cbbd90d0675e99e0a867eaa91077b46",
+      "bytes": 2664,
+      "relative_path": "portrait/invocations/transition-77ccf13eb98540cfb0c23d229462c6ed.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/invocations/transition-c097e0abd74e47b0be634c11b2907eea.json",
+      "sha256": "a74852ee542413efa3517995084d568596d64a10da3da2efb8102168537f8906",
+      "bytes": 2552,
+      "relative_path": "portrait/invocations/transition-c097e0abd74e47b0be634c11b2907eea.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/asset-sharing/after-failed-public-glb-32750672fb0f452b92b34de0b8276584.json",
+      "sha256": "8d1c79eef956a280325afb87ae5219db5a4a02681c3289ab4568612c59a1be7d",
+      "bytes": 139,
+      "relative_path": "portrait/asset-sharing/after-failed-public-glb-32750672fb0f452b92b34de0b8276584.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/asset-sharing/after-failed-public-glb-3d42e73933104636bf1b60a4277e9fbf.json",
+      "sha256": "8d1c79eef956a280325afb87ae5219db5a4a02681c3289ab4568612c59a1be7d",
+      "bytes": 139,
+      "relative_path": "portrait/asset-sharing/after-failed-public-glb-3d42e73933104636bf1b60a4277e9fbf.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/asset-sharing/after-failed-public-glb-e5040d59f0554ed3be6b2b131f049800.json",
+      "sha256": "9387f042be8eb78b7213180faccc5de69908f1922b7b6b1e5fc7c56586c51102",
+      "bytes": 125021,
+      "relative_path": "portrait/asset-sharing/after-failed-public-glb-e5040d59f0554ed3be6b2b131f049800.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/asset-sharing/capture-2dc48f2d7e984d9692339d5f33b330a2.json",
+      "sha256": "bfdf508eb60e49fcdd4c4334c7dba9ed27d7c8fa9370423372a367ca2a730827",
+      "bytes": 9217,
+      "relative_path": "portrait/asset-sharing/capture-2dc48f2d7e984d9692339d5f33b330a2.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/asset-sharing/sample-2586634035574ec4a83a74d72abeb00f.json",
+      "sha256": "1f70d3882eabb1e2a964973a5040c47c5ca328cfaf566a9541752acb6d30643e",
+      "bytes": 1800,
+      "relative_path": "portrait/asset-sharing/sample-2586634035574ec4a83a74d72abeb00f.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/asset-sharing/sample-2a9c498dc86c40c3bface78bcb3f2c53.json",
+      "sha256": "3cee5be294cebbfbe332890795f0b47057cd1357547e6b93f374af0f0f07d6ac",
+      "bytes": 945,
+      "relative_path": "portrait/asset-sharing/sample-2a9c498dc86c40c3bface78bcb3f2c53.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/asset-sharing/sample-446ad6218fd94ef0ac60a8097ace218c.json",
+      "sha256": "e6e815766d148861579a0a9bea9fa4bca8227c884410b7dfc069d7d5954eb22d",
+      "bytes": 945,
+      "relative_path": "portrait/asset-sharing/sample-446ad6218fd94ef0ac60a8097ace218c.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/asset-sharing/sample-56a06255ca02408f949f20ec95dca590.json",
+      "sha256": "821704a89142f15772615d532064ca3f24dacb6132b77620df5cd379994511ef",
+      "bytes": 945,
+      "relative_path": "portrait/asset-sharing/sample-56a06255ca02408f949f20ec95dca590.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/asset-sharing/sample-93b27b44c93c4f21ba2a32643616e93b.json",
+      "sha256": "c78eac6dd6c816499c3be0070a974445205e219d247c6d8fb16367fe6168fa92",
+      "bytes": 945,
+      "relative_path": "portrait/asset-sharing/sample-93b27b44c93c4f21ba2a32643616e93b.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/asset-sharing/sample-d7370082fe6e4356bb39b7561c4eda84.json",
+      "sha256": "5a2df67f638650ec8f408d608b43efabd6da9de95443b3d3f6954cb490f4da9a",
+      "bytes": 9612,
+      "relative_path": "portrait/asset-sharing/sample-d7370082fe6e4356bb39b7561c4eda84.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/portrait/asset-sharing/transition-c097e0abd74e47b0be634c11b2907eea.json",
+      "sha256": "8d1c79eef956a280325afb87ae5219db5a4a02681c3289ab4568612c59a1be7d",
+      "bytes": 139,
+      "relative_path": "portrait/asset-sharing/transition-c097e0abd74e47b0be634c11b2907eea.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/renderer-test-result.json",
+      "sha256": "cb171485dcd2778f066a216cea6fc49d2228bc5f141109ab8409b59d2e8c212f",
+      "bytes": 1496,
+      "relative_path": "renderer-test-result.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/renderer-final-tests.xml",
+      "sha256": "1e7fb1c06969b64bda4e95d66df9a773a65550b2fc59dbd2524b5ed2099b67f2",
+      "bytes": 6960,
+      "relative_path": "renderer-final-tests.xml"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/renderer-tests.xml",
+      "sha256": "bc9e8c0d6c986f98bda32e0e611cd89f643a8d85e46d6c729572d28f1fc64572",
+      "bytes": 12082,
+      "relative_path": "renderer-tests.xml"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/curve-runtime-restoration.json",
+      "sha256": "5cbfd279483c9e9eb084b5f2023fe8cd8cd70879b162c1fbf07b16fa2ae523f5",
+      "bytes": 1019,
+      "relative_path": "curve-runtime-restoration.json"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/logs/renderer-tests.log",
+      "sha256": "22e52eb52a73fb3489869e60c60af203e17371988b7791fe22877d00d37974ea",
+      "bytes": 6185,
+      "relative_path": "logs/renderer-tests.log"
+    },
+    {
+      "path": "/home/agent/imaginery-0aea-delivery/logs/renderer-final-tests.log",
+      "sha256": "4db5d2ff11360424af9876b2966edfa7e30308204d33bd4db58f9caa95167231",
+      "bytes": 801,
+      "relative_path": "logs/renderer-final-tests.log"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/source/input/closure.json",
+      "sha256": "94af7c8ad78e453c66406dfea1a4b0f0de58ded32f563bd1d465ef9bebf48f8f",
+      "bytes": 121190,
+      "relative_path": "portrait/source-closure.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/samples/sample-00/preparation.json",
+      "sha256": "fac67b00664af9882934685b9573b626aae37ddf6eb1ba6c9b56335e83eed472",
+      "bytes": 49058,
+      "relative_path": "data/samples/sample-00/preparation.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/samples/sample-00/native-fingerprints.json",
+      "sha256": "e204e4b83c8d4102b557285d2df6244a2fe2ef86bf421a8c1b53acd8fb3c331a",
+      "bytes": 31515,
+      "relative_path": "data/samples/sample-00/native-fingerprints.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/samples/sample-01/preparation.json",
+      "sha256": "bdaa614b2ea36dbb4d7497f1043bf7f6d1562403ab9c3f25472aa505b5be7ef5",
+      "bytes": 49061,
+      "relative_path": "data/samples/sample-01/preparation.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/samples/sample-01/native-fingerprints.json",
+      "sha256": "eac94fd28cb4fca1ed899726499a8c9ed22b30a4478498f1e7873d0187c0b440",
+      "bytes": 31515,
+      "relative_path": "data/samples/sample-01/native-fingerprints.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/samples/sample-02/preparation.json",
+      "sha256": "a6f956dddb8466edcb3f0907b87b03f0b3fd6951c83b9c05f15f951c7d5841ff",
+      "bytes": 49074,
+      "relative_path": "data/samples/sample-02/preparation.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/samples/sample-02/native-fingerprints.json",
+      "sha256": "ca003e4d3bdf556811e474c8ace786fcdf42b55f845832df9174c65e68d2e978",
+      "bytes": 31515,
+      "relative_path": "data/samples/sample-02/native-fingerprints.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/samples/sample-03/preparation.json",
+      "sha256": "9ae0430dab79428d5585d43ea08239176326e8d0b5eddea1ecf8eaf4a7eb2400",
+      "bytes": 49061,
+      "relative_path": "data/samples/sample-03/preparation.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/samples/sample-03/native-fingerprints.json",
+      "sha256": "57403e8ae614c45b1f810944666dfd223deaa565c720f171aa1be34d4df245c2",
+      "bytes": 31515,
+      "relative_path": "data/samples/sample-03/native-fingerprints.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/samples/sample-04/preparation.json",
+      "sha256": "dbcad89ecd2e151e79519477049c23e030dde8a680f344957e5158c02a9055f5",
+      "bytes": 49074,
+      "relative_path": "data/samples/sample-04/preparation.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/samples/sample-04/native-fingerprints.json",
+      "sha256": "378cb18838bc3c34a255d8ec8938194f2ac311079f57d5ae0cdcefbee98f2a49",
+      "bytes": 31515,
+      "relative_path": "data/samples/sample-04/native-fingerprints.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/samples/sample-05/preparation.json",
+      "sha256": "cdc76159a481a5bde571f7dbf4f1378513807171becbbe0bfe7de8084d3a6677",
+      "bytes": 49059,
+      "relative_path": "data/samples/sample-05/preparation.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/samples/sample-05/native-fingerprints.json",
+      "sha256": "1257e9a321816e7cf8359dbe1eac496ac3df5b001deaa86bcba61399dace3000",
+      "bytes": 31515,
+      "relative_path": "data/samples/sample-05/native-fingerprints.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/source/history/workflow/exports/928bfd7acc34/authored/closure.json",
+      "sha256": "3fd52326ec5516d56f8ac1972587ef13e14b78b95a9e67b4982c2ac19ce314e4",
+      "bytes": 115446,
+      "relative_path": "data/source/history/workflow/exports/928bfd7acc34/authored/closure.json"
+    },
+    {
+      "path": "/workspace/library-files/imaginery-task-0aea-delivery/source/history/workflow/exports/928bfd7acc34/consumer/closure.json",
+      "sha256": "87d89c34a357812f289cd42c2c3219737c7cd05d5501a94ba10cf673f91f0dc8",
+      "bytes": 149778,
+      "relative_path": "data/source/history/workflow/exports/928bfd7acc34/consumer/closure.json"
+    }
+  ],
+  "publication_input_bytes": 1421467,
+  "scope": "Compact blocked-delivery evidence. Successful source admission, current native preparation, decoder equivalence and46 renderer tests do not replace the absent current export/reopen/image qualification."
+}
