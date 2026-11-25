@@ -1314,7 +1314,10 @@ def _export_material(builder, material, project):
     if transmission:
         extensions["KHR_materials_transmission"] = {"transmissionFactor": transmission}
     emission_spec = _spec(material, "emission")
-    emission = np.asarray(material.get("emission_color", material.get("base_color", [0, 0, 0]) if kind == "emissive" else [0, 0, 0]), dtype=float)
+    emission_color = material.get("emission_color")
+    if emission_color is None:
+        emission_color = material.get("base_color", [1, 1, 1]) if kind == "emissive" else [0, 0, 0]
+    emission = np.asarray(emission_color, dtype=float)
     strength = float(material.get("native", {}).get("emission_strength", material.get("emission_strength", 1)))
     if emission_spec:
         radiance = _linear_color_pixels(project / emission_spec["path"], emission_spec)

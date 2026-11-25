@@ -1,8 +1,8 @@
 {
   "schema": "imaginery.development-control.v2",
   "goal_id": "IS-MASTER-2026-11-22-R1",
-  "basis_commit": "927e28c5f01f7cc5ed9a2baf3b10afeac0be75c0",
-  "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+  "basis_commit": "080a92108bf659e0920e345717ab92a31d1bd36a",
+  "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
   "contracts": [
     {
       "id": "master",
@@ -43,7 +43,7 @@
         "source_recipe_part_camera_identity"
       ],
       "evidence": [
-        "P1-ORDINARY-EXECUTED"
+        "P1-DEBT-CURRENT-ROOM"
       ]
     },
     {
@@ -58,7 +58,7 @@
         "blockout_checkpoint_local_edit"
       ],
       "evidence": [
-        "P1-ORDINARY-EXECUTED"
+        "P1-DEBT-CURRENT-ROOM"
       ]
     },
     {
@@ -73,7 +73,7 @@
         "manual_edit_survives_detail"
       ],
       "evidence": [
-        "P1-ORDINARY-EXECUTED"
+        "P1-DEBT-CURRENT-ROOM"
       ]
     },
     {
@@ -88,7 +88,7 @@
         "door_relation_collider_paths_two_views"
       ],
       "evidence": [
-        "P1-ORDINARY-EXECUTED"
+        "P1-DEBT-CURRENT-ROOM"
       ]
     },
     {
@@ -103,7 +103,7 @@
         "material_light_invalidation_diagnosis"
       ],
       "evidence": [
-        "P1-ORDINARY-EXECUTED"
+        "P1-DEBT-CURRENT-ROOM"
       ]
     },
     {
@@ -118,7 +118,7 @@
         "fresh_process_continue_independent_exports"
       ],
       "evidence": [
-        "P1-ORDINARY-EXECUTED"
+        "P1-DEBT-CURRENT-ROOM"
       ]
     },
     {
@@ -135,7 +135,7 @@
         "two_actual_host_reviews"
       ],
       "evidence": [
-        "P1-ORDINARY-EXECUTED"
+        "P1-DEBT-CURRENT-ROOM"
       ]
     },
     {
@@ -242,14 +242,12 @@
         "contract": "ink",
         "pointer": ""
       },
-      "status": "verified",
+      "status": "open",
       "required_checks": [
         "editable_source_splat_mesh_join",
         "surface_edit_retention"
       ],
-      "evidence": [
-        "INK-SHARED-CURRENT"
-      ]
+      "evidence": []
     },
     {
       "id": "P0-EXIT",
@@ -381,232 +379,45 @@
       }
     },
     {
-      "id": "INK-SHARED-CURRENT",
-      "path": "evidence/actor-region-mutation-v051/proofs/ink-qualification.json",
-      "sha256": "992af3f7c5109cca1a957ae93f924461d1659b3849b3a38488c70f0b22c29b01",
-      "basis_kind": "application",
+      "id": "PHASE-GUARD-QUALIFICATION",
+      "path": "evidence/phase-qualification-v051/guard-qualification.json",
+      "sha256": "c58a78aa106232ce64633f8019e22d4f2bb044baedf8d163d46f58fb183a67ef",
+      "basis_kind": "inputs",
       "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
       "covers": [
-        "INK-SOURCE-01",
-        "INK-SHARED-SOURCE"
+        "DEV-PHASE-QUALIFICATION-01"
       ],
       "checks": [
         {
-          "name": "editable_source_splat_mesh_join",
-          "pointer": "/results/editable_source_splat_mesh_join",
+          "name": "baseline_false_closures_reproduced",
+          "pointer": "/results/baseline_false_closures_reproduced",
           "equals": true
         },
         {
-          "name": "surface_edit_retention",
-          "pointer": "/results/surface_edit_retention",
+          "name": "phase_exit_and_debt_regressions_pass",
+          "pointer": "/results/phase_exit_and_debt_regressions_pass",
+          "equals": true
+        },
+        {
+          "name": "p2_obligations_reconciled",
+          "pointer": "/results/p2_obligations_reconciled",
           "equals": true
         }
       ],
       "archived_inputs": {
-        "tools/development_guard.py": "evidence/phase-qualification-v051/previous-guard/tools/development_guard.py"
+        "tests/test_production_check_v051.py": "evidence/p1-debt-closure-v051/prior-verifiers/tests/test_production_check_v051.py",
+        "tests/test_room_authoring_v051.py": "evidence/p1-debt-closure-v051/prior-verifiers/tests/test_room_authoring_v051.py"
       }
     },
     {
-      "id": "CLOTH-SURFACE-CURRENT",
-      "path": "evidence/actor-region-mutation-v051/proofs/cloth-surface-qualification.json",
-      "sha256": "69e987acbbae724143acea5a1aa30156b2af5ccce6dd1136aded1c34c8cdf133",
+      "id": "P1-DEBT-CURRENT-ROOM",
+      "path": "evidence/p1-debt-closure-v051/P1-DEBT-CURRENT-ROOM.json",
+      "sha256": "a04f78d8c739d1e6e2ead27cd0a13bfa0093a49c635857f1dc9558178f4af0ed",
       "basis_kind": "application",
-      "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+      "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
       "covers": [
-        "P2-CLOTH-SURFACE-01"
-      ],
-      "checks": [
-        {
-          "name": "closed_cloth_metric_charts",
-          "pointer": "/results/closed_cloth_metric_charts",
-          "equals": true
-        },
-        {
-          "name": "cloth_paint_and_geometry_refinement_retention",
-          "pointer": "/results/cloth_paint_and_geometry_refinement_retention",
-          "equals": true
-        },
-        {
-          "name": "cloth_native_glb_portable_agreement",
-          "pointer": "/results/cloth_native_glb_portable_agreement",
-          "equals": true
-        },
-        {
-          "name": "cloth_multiview_causal_repair",
-          "pointer": "/results/cloth_multiview_causal_repair",
-          "equals": true
-        }
-      ],
-      "archived_inputs": {
-        "tools/development_guard.py": "evidence/phase-qualification-v051/previous-guard/tools/development_guard.py"
-      }
-    },
-    {
-      "id": "CLOTH-NORMAL-CURRENT",
-      "path": "evidence/actor-region-mutation-v051/proofs/cloth-normal-qualification.json",
-      "sha256": "4ad9a5a3871d9451ae880dbbcf312bdcab9339e1cd15d4e28f2d21917bfa965d",
-      "basis_kind": "application",
-      "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-      "covers": [
-        "P2-CLOTH-NORMAL-01"
-      ],
-      "checks": [
-        {
-          "name": "cloth_grazing_failure_causally_repaired",
-          "pointer": "/results/cloth_grazing_failure_causally_repaired",
-          "equals": true
-        },
-        {
-          "name": "cloth_smooth_normal_policy_retained",
-          "pointer": "/results/cloth_smooth_normal_policy_retained",
-          "equals": true
-        },
-        {
-          "name": "cloth_native_glb_normal_fidelity",
-          "pointer": "/results/cloth_native_glb_normal_fidelity",
-          "equals": true
-        },
-        {
-          "name": "cloth_domain_paint_geometry_preserved",
-          "pointer": "/results/cloth_domain_paint_geometry_preserved",
-          "equals": true
-        },
-        {
-          "name": "cloth_normal_portable_replay_verified",
-          "pointer": "/results/cloth_normal_portable_replay_verified",
-          "equals": true
-        }
-      ],
-      "archived_inputs": {
-        "tools/development_guard.py": "evidence/phase-qualification-v051/previous-guard/tools/development_guard.py"
-      }
-    },
-    {
-      "id": "CPU-REPLAY-CURRENT",
-      "path": "evidence/actor-region-mutation-v051/proofs/cpu-replay-qualification.json",
-      "sha256": "560445e060d91c13fe8d14e6bd2b08755b4815f99d6a0d03ed7b0a67597323d1",
-      "basis_kind": "application",
-      "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-      "covers": [
-        "RENDER-CPU-REPLAY-01"
-      ],
-      "checks": [
-        {
-          "name": "active_native_packet_width_measured",
-          "pointer": "/results/active_native_packet_width_measured",
-          "equals": true
-        },
-        {
-          "name": "cpu_batches_keep_pixel_samples_within_native_task_spans",
-          "pointer": "/results/cpu_batches_keep_pixel_samples_within_native_task_spans",
-          "equals": true
-        },
-        {
-          "name": "requested_total_samples_and_seed_schedule_reported",
-          "pointer": "/results/requested_total_samples_and_seed_schedule_reported",
-          "equals": true
-        },
-        {
-          "name": "exact_current_original_portable_render_replay",
-          "pointer": "/results/exact_current_original_portable_render_replay",
-          "equals": true
-        },
-        {
-          "name": "existing_native_exr_and_renderer_regressions_pass",
-          "pointer": "/results/existing_native_exr_and_renderer_regressions_pass",
-          "equals": true
-        }
-      ],
-      "archived_inputs": {
-        "tools/development_guard.py": "evidence/phase-qualification-v051/previous-guard/tools/development_guard.py"
-      }
-    },
-    {
-      "id": "PORTRAIT-SURFACE-CURRENT",
-      "path": "evidence/actor-region-mutation-v051/proofs/portrait-surface-qualification.json",
-      "sha256": "f22dce645470610b0e1afc8f160e624ecf22d92b2dab39b0a5c2910d4a433d2b",
-      "basis_kind": "application",
-      "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-      "covers": [
-        "P2-PORTRAIT-SURFACE-01"
-      ],
-      "checks": [
-        {
-          "name": "retained_portrait_source_identity_and_dependencies_verified",
-          "pointer": "/results/retained_portrait_source_identity_and_dependencies_verified",
-          "equals": true
-        },
-        {
-          "name": "current_portrait_front_profile_back_elevated_views_actually_reviewed",
-          "pointer": "/results/current_portrait_front_profile_back_elevated_views_actually_reviewed",
-          "equals": true
-        },
-        {
-          "name": "one_owned_correction_preserves_manual_paint_and_unrelated_source",
-          "pointer": "/results/one_owned_correction_preserves_manual_paint_and_unrelated_source",
-          "equals": true
-        },
-        {
-          "name": "portrait_native_glb_portable_surface_agreement",
-          "pointer": "/results/portrait_native_glb_portable_surface_agreement",
-          "equals": true
-        },
-        {
-          "name": "same_sealed_observations_remeasured_after_causal_repair",
-          "pointer": "/results/same_sealed_observations_remeasured_after_causal_repair",
-          "equals": true
-        }
-      ],
-      "archived_inputs": {
-        "tools/development_guard.py": "evidence/phase-qualification-v051/previous-guard/tools/development_guard.py"
-      }
-    },
-    {
-      "id": "ACTOR-REGION-MUTATION-CURRENT",
-      "path": "evidence/actor-region-mutation-v051/proofs/actor-region-mutation-qualification.json",
-      "sha256": "be5c4e4377af71673005113d32ba2d6c86dca4f516e7a9bf6ed3f147c1d07b4f",
-      "basis_kind": "application",
-      "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-      "covers": [
-        "P2-ACTOR-REGION-MUTATION-01"
-      ],
-      "checks": [
-        {
-          "name": "unsupported_actor_mutations_reject_before_source_commit",
-          "pointer": "/results/unsupported_actor_mutations_reject_before_source_commit",
-          "equals": true
-        },
-        {
-          "name": "asset_producing_region_changes_reject_before_file_write",
-          "pointer": "/results/asset_producing_region_changes_reject_before_file_write",
-          "equals": true
-        },
-        {
-          "name": "unchanged_operations_and_normal_rebakes_remain_valid",
-          "pointer": "/results/unchanged_operations_and_normal_rebakes_remain_valid",
-          "equals": true
-        },
-        {
-          "name": "rejected_operations_preserve_project_revision_timeline_and_assets",
-          "pointer": "/results/rejected_operations_preserve_project_revision_timeline_and_assets",
-          "equals": true
-        },
-        {
-          "name": "original_extension_still_prepares_and_exports_after_rejections",
-          "pointer": "/results/original_extension_still_prepares_and_exports_after_rejections",
-          "equals": true
-        }
-      ]
-    },
-    {
-      "id": "P1-ORDINARY-EXECUTED",
-      "path": "evidence/phase-qualification-v051/p1/qualification.json",
-      "sha256": "f41cb99ea3e236b22ca2f745ed1bb827537a7abf537b7ef2ebc10db2a8733d83",
-      "basis_kind": "application",
-      "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-      "covers": [
-        "P1-CURRENT-REPLAY-01",
         "P1-QUALIFY-01",
+        "P1-CURRENT-REPLAY-01",
         "P1-A01",
         "P1-A02",
         "P1-A03",
@@ -664,7 +475,7 @@
       ],
       "executions": [
         {
-          "path": "evidence/phase-qualification-v051/p1/run/qualification-summary.json",
+          "path": "evidence/p1-debt-closure-v051/ordinary/qualification-summary.json",
           "implementation_pointer": "/implementation_hash",
           "checks": {
             "source_recipe_part_camera_identity": [
@@ -699,29 +510,278 @@
       ]
     },
     {
-      "id": "PHASE-GUARD-QUALIFICATION",
-      "path": "evidence/phase-qualification-v051/guard-qualification.json",
-      "sha256": "c58a78aa106232ce64633f8019e22d4f2bb044baedf8d163d46f58fb183a67ef",
-      "basis_kind": "inputs",
-      "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+      "id": "P1-D01-CURRENT",
+      "path": "evidence/p1-debt-closure-v051/P1-D01-CURRENT.json",
+      "sha256": "c241e71e2dff95c047d7f83918833f8d1e75511c4d5bc1329a44dd4909d6f8d0",
+      "basis_kind": "application",
+      "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
       "covers": [
-        "DEV-PHASE-QUALIFICATION-01"
+        "P1-D01-CLOSE-01"
       ],
       "checks": [
         {
-          "name": "baseline_false_closures_reproduced",
-          "pointer": "/results/baseline_false_closures_reproduced",
+          "name": "both_texture_forms_rerun_only_affected_work_at_all_three_read_scopes",
+          "pointer": "/results/both_texture_forms_rerun_only_affected_work_at_all_three_read_scopes",
           "equals": true
         },
         {
-          "name": "phase_exit_and_debt_regressions_pass",
-          "pointer": "/results/phase_exit_and_debt_regressions_pass",
+          "name": "missing_texture_is_reported_and_restored_texture_can_resume",
+          "pointer": "/results/missing_texture_is_reported_and_restored_texture_can_resume",
+          "equals": true
+        }
+      ],
+      "executions": [
+        {
+          "path": "evidence/p1-debt-closure-v051/targeted-execution.json",
+          "implementation_pointer": "/implementation_hash",
+          "checks": {
+            "both_texture_forms_rerun_only_affected_work_at_all_three_read_scopes": [
+              "/checks/both_texture_forms_rerun_only_affected_work_at_all_three_read_scopes"
+            ],
+            "missing_texture_is_reported_and_restored_texture_can_resume": [
+              "/checks/missing_texture_is_reported_and_restored_texture_can_resume"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1-D02-CURRENT",
+      "path": "evidence/p1-debt-closure-v051/P1-D02-CURRENT.json",
+      "sha256": "ba46300aed2ec7ef6a71789581b2cb6bd034e5cda3dab1ad1ee0f20ea8c25833",
+      "basis_kind": "application",
+      "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+      "covers": [
+        "P1-D02-CLOSE-01"
+      ],
+      "checks": [
+        {
+          "name": "baseline_public_commit_reproduces_override_loss",
+          "pointer": "/results/baseline_public_commit_reproduces_override_loss",
           "equals": true
         },
         {
-          "name": "p2_obligations_reconciled",
-          "pointer": "/results/p2_obligations_reconciled",
+          "name": "public_commit_preserves_part_material",
+          "pointer": "/results/public_commit_preserves_part_material",
           "equals": true
+        },
+        {
+          "name": "public_commit_preserves_face_normal_policy",
+          "pointer": "/results/public_commit_preserves_face_normal_policy",
+          "equals": true
+        },
+        {
+          "name": "dependent_geometry_updated",
+          "pointer": "/results/dependent_geometry_updated",
+          "equals": true
+        },
+        {
+          "name": "independent_glb_preserves_part_material_and_normals",
+          "pointer": "/results/independent_glb_preserves_part_material_and_normals",
+          "equals": true
+        }
+      ],
+      "executions": [
+        {
+          "path": "evidence/p1-debt-closure-v051/room-dependent-part.json",
+          "implementation_pointer": "/implementation_hash",
+          "checks": {
+            "baseline_public_commit_reproduces_override_loss": [
+              "/checks/baseline_public_commit_reproduces_override_loss"
+            ],
+            "public_commit_preserves_part_material": [
+              "/checks/public_commit_preserves_part_material"
+            ],
+            "public_commit_preserves_face_normal_policy": [
+              "/checks/public_commit_preserves_face_normal_policy"
+            ],
+            "dependent_geometry_updated": [
+              "/checks/dependent_geometry_updated"
+            ],
+            "independent_glb_preserves_part_material_and_normals": [
+              "/checks/independent_glb_preserves_part_material_and_normals"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1-T01-CURRENT",
+      "path": "evidence/p1-debt-closure-v051/P1-T01-CURRENT.json",
+      "sha256": "3158a6b8235e4917d33aa5883cedb90d4d049810558659d119840f05c47c2d8e",
+      "basis_kind": "application",
+      "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+      "covers": [
+        "P1-T01-CLOSE-01"
+      ],
+      "checks": [
+        {
+          "name": "finish_repairs_only_active_review_and_rechecks_prior_observation",
+          "pointer": "/results/finish_repairs_only_active_review_and_rechecks_prior_observation",
+          "equals": true
+        }
+      ],
+      "executions": [
+        {
+          "path": "evidence/p1-debt-closure-v051/targeted-execution.json",
+          "implementation_pointer": "/implementation_hash",
+          "checks": {
+            "finish_repairs_only_active_review_and_rechecks_prior_observation": [
+              "/checks/finish_repairs_only_active_review_and_rechecks_prior_observation"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1-V01-CURRENT",
+      "path": "evidence/p1-debt-closure-v051/P1-V01-CURRENT.json",
+      "sha256": "dfe364bbc4e142945854f2876b7ae50f26e663f433bf0700327d8724a695b2df",
+      "basis_kind": "application",
+      "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+      "covers": [
+        "P1-V01-CLOSE-01"
+      ],
+      "checks": [
+        {
+          "name": "same_authored_edit_seed_and_quality",
+          "pointer": "/results/same_authored_edit_seed_and_quality",
+          "equals": true
+        },
+        {
+          "name": "same_recipe",
+          "pointer": "/results/same_recipe",
+          "equals": true
+        },
+        {
+          "name": "resume_with_fresh_process",
+          "pointer": "/results/resume_with_fresh_process",
+          "equals": true
+        },
+        {
+          "name": "continued_executed_only_dirty_chunks",
+          "pointer": "/results/continued_executed_only_dirty_chunks",
+          "equals": true
+        },
+        {
+          "name": "clean_rebuilt_all_chunks",
+          "pointer": "/results/clean_rebuilt_all_chunks",
+          "equals": true
+        },
+        {
+          "name": "blockout_generation_reused",
+          "pointer": "/results/blockout_generation_reused",
+          "equals": true
+        },
+        {
+          "name": "unaffected_mesh_payloads_retained",
+          "pointer": "/results/unaffected_mesh_payloads_retained",
+          "equals": true
+        },
+        {
+          "name": "authored_geometry_and_materials_equivalent",
+          "pointer": "/results/authored_geometry_and_materials_equivalent",
+          "equals": true
+        },
+        {
+          "name": "independent_glb_geometry_and_materials_equivalent",
+          "pointer": "/results/independent_glb_geometry_and_materials_equivalent",
+          "equals": true
+        },
+        {
+          "name": "collider_sweeps_equivalent",
+          "pointer": "/results/collider_sweeps_equivalent",
+          "equals": true
+        },
+        {
+          "name": "native_png_and_linear_exr_exact",
+          "pointer": "/results/native_png_and_linear_exr_exact",
+          "equals": true
+        }
+      ],
+      "executions": [
+        {
+          "path": "evidence/p1-debt-closure-v051/clean-rebuild/qualification.json",
+          "implementation_pointer": "/implementation_hash",
+          "checks": {
+            "same_authored_edit_seed_and_quality": [
+              "/checks/same_authored_edit_seed_and_quality"
+            ],
+            "same_recipe": [
+              "/checks/same_recipe"
+            ],
+            "resume_with_fresh_process": [
+              "/checks/resume_with_fresh_process"
+            ],
+            "continued_executed_only_dirty_chunks": [
+              "/checks/continued_executed_only_dirty_chunks"
+            ],
+            "clean_rebuilt_all_chunks": [
+              "/checks/clean_rebuilt_all_chunks"
+            ],
+            "blockout_generation_reused": [
+              "/checks/blockout_generation_reused"
+            ],
+            "unaffected_mesh_payloads_retained": [
+              "/checks/unaffected_mesh_payloads_retained"
+            ],
+            "authored_geometry_and_materials_equivalent": [
+              "/checks/authored_geometry_and_materials_equivalent"
+            ],
+            "independent_glb_geometry_and_materials_equivalent": [
+              "/checks/independent_glb_geometry_and_materials_equivalent"
+            ],
+            "collider_sweeps_equivalent": [
+              "/checks/collider_sweeps_equivalent"
+            ],
+            "native_png_and_linear_exr_exact": [
+              "/checks/native_png_and_linear_exr_exact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1-V02-CURRENT",
+      "path": "evidence/p1-debt-closure-v051/P1-V02-CURRENT.json",
+      "sha256": "6bb896a566359ba5192142de2608197c30bf77bcc79455819d3e4780606dac77",
+      "basis_kind": "application",
+      "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+      "covers": [
+        "P1-V02-CLOSE-01"
+      ],
+      "checks": [
+        {
+          "name": "consumer_checks_emission_color_and_strength_defaults",
+          "pointer": "/results/consumer_checks_emission_color_and_strength_defaults",
+          "equals": true
+        },
+        {
+          "name": "consumer_rejects_missing_or_changed_emission_independently",
+          "pointer": "/results/consumer_rejects_missing_or_changed_emission_independently",
+          "equals": true
+        },
+        {
+          "name": "consumer_checks_baked_emission_without_repeated_multiplier",
+          "pointer": "/results/consumer_checks_baked_emission_without_repeated_multiplier",
+          "equals": true
+        }
+      ],
+      "executions": [
+        {
+          "path": "evidence/p1-debt-closure-v051/targeted-execution.json",
+          "implementation_pointer": "/implementation_hash",
+          "checks": {
+            "consumer_checks_emission_color_and_strength_defaults": [
+              "/checks/consumer_checks_emission_color_and_strength_defaults"
+            ],
+            "consumer_rejects_missing_or_changed_emission_independently": [
+              "/checks/consumer_rejects_missing_or_changed_emission_independently"
+            ],
+            "consumer_checks_baked_emission_without_repeated_multiplier": [
+              "/checks/consumer_checks_baked_emission_without_repeated_multiplier"
+            ]
+          }
         }
       ]
     }
@@ -829,28 +889,10 @@
         "evidence/progress20/"
       ],
       "evidence": [
-        "P1-ORDINARY-EXECUTED"
+        "P1-DEBT-CURRENT-ROOM"
       ],
       "selection_reason_at_admission": "Historical room probes do not qualify the current ordinary procedural TaskDriver path, its original final checks and actual final reviews. Reuse existing mechanisms; repair only a demonstrated failure.",
       "shared_evidence_scope": "The progress20 namespace preserves common final application inputs, scoped proof wrappers, actual reviews, regression receipts, complete content-addressed raw evidence, archive tools and failure history for the six completed tasks.",
-      "completion": {
-        "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-        "proof": {
-          "path": "evidence/phase-qualification-v051/p1/qualification.json",
-          "sha256": "f41cb99ea3e236b22ca2f745ed1bb827537a7abf537b7ef2ebc10db2a8733d83"
-        },
-        "results": {
-          "source_recipe_part_camera_identity": true,
-          "blockout_checkpoint_local_edit": true,
-          "manual_edit_survives_detail": true,
-          "door_relation_collider_paths_two_views": true,
-          "material_light_invalidation_diagnosis": true,
-          "fresh_process_continue_independent_exports": true,
-          "same_source_continuation": true,
-          "ordinary_task_final_checks": true,
-          "two_actual_host_reviews": true
-        }
-      },
       "completion_history": [
         {
           "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
@@ -870,8 +912,44 @@
             "ordinary_task_final_checks": true,
             "two_actual_host_reviews": true
           }
+        },
+        {
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+          "proof": {
+            "path": "evidence/phase-qualification-v051/p1/qualification.json",
+            "sha256": "f41cb99ea3e236b22ca2f745ed1bb827537a7abf537b7ef2ebc10db2a8733d83"
+          },
+          "results": {
+            "source_recipe_part_camera_identity": true,
+            "blockout_checkpoint_local_edit": true,
+            "manual_edit_survives_detail": true,
+            "door_relation_collider_paths_two_views": true,
+            "material_light_invalidation_diagnosis": true,
+            "fresh_process_continue_independent_exports": true,
+            "same_source_continuation": true,
+            "ordinary_task_final_checks": true,
+            "two_actual_host_reviews": true
+          }
         }
-      ]
+      ],
+      "completion": {
+        "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+        "proof": {
+          "path": "evidence/p1-debt-closure-v051/P1-DEBT-CURRENT-ROOM.json",
+          "sha256": "a04f78d8c739d1e6e2ead27cd0a13bfa0093a49c635857f1dc9558178f4af0ed"
+        },
+        "results": {
+          "source_recipe_part_camera_identity": true,
+          "blockout_checkpoint_local_edit": true,
+          "manual_edit_survives_detail": true,
+          "door_relation_collider_paths_two_views": true,
+          "material_light_invalidation_diagnosis": true,
+          "fresh_process_continue_independent_exports": true,
+          "same_source_continuation": true,
+          "ordinary_task_final_checks": true,
+          "two_actual_host_reviews": true
+        }
+      }
     },
     {
       "id": "INK-SOURCE-01",
@@ -883,8 +961,8 @@
       "depends_on": [
         "P1-QUALIFY-01"
       ],
-      "status": "completed",
-      "reason": "The original two bounded shared rigid-source Ink checks, with a separate actual image review.",
+      "status": "pending",
+      "reason": "Revalidate the retained editable rigid Ink source and published consumer outputs on the repaired P1 build before advancing the dependent retained portrait delivery.",
       "exit_checks": [
         "editable_source_splat_mesh_join",
         "surface_edit_retention"
@@ -909,24 +987,9 @@
         "app/imaginery/operation_proofs.py",
         "evidence/progress20/"
       ],
-      "evidence": [
-        "INK-SHARED-CURRENT"
-      ],
+      "evidence": [],
       "selection_reason_at_admission": "P1 current room qualification is complete. Add the missing ordinary read-only Ink observer for a bounded rigid object, consuming the same compiled mesh/material source as native and GLB. Existing source/domain/paint producers remain authoritative; no vendor upgrade or new writable scene.",
       "shared_evidence_scope": "The progress20 namespace preserves common final application inputs, scoped proof wrappers, actual reviews, regression receipts, complete content-addressed raw evidence, archive tools and failure history for the six completed tasks.",
-      "completion": {
-        "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-        "proof": {
-          "path": "evidence/actor-region-mutation-v051/proofs/ink-qualification.json",
-          "sha256": "992af3f7c5109cca1a957ae93f924461d1659b3849b3a38488c70f0b22c29b01",
-          "bytes": 328728
-        },
-        "results": {
-          "editable_source_splat_mesh_join": true,
-          "surface_edit_retention": true
-        },
-        "qualification_mode": "finite current preservation inference for original qualification"
-      },
       "completion_history": [
         {
           "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
@@ -939,6 +1002,27 @@
             "editable_source_splat_mesh_join": true,
             "surface_edit_retention": true
           }
+        },
+        {
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+          "proof": {
+            "path": "evidence/actor-region-mutation-v051/proofs/ink-qualification.json",
+            "sha256": "992af3f7c5109cca1a957ae93f924461d1659b3849b3a38488c70f0b22c29b01",
+            "bytes": 328728
+          },
+          "results": {
+            "editable_source_splat_mesh_join": true,
+            "surface_edit_retention": true
+          },
+          "qualification_mode": "finite current preservation inference for original qualification"
+        }
+      ],
+      "historical_evidence": [
+        {
+          "id": "INK-SHARED-CURRENT",
+          "path": "evidence/actor-region-mutation-v051/proofs/ink-qualification.json",
+          "sha256": "992af3f7c5109cca1a957ae93f924461d1659b3849b3a38488c70f0b22c29b01",
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
         }
       ]
     },
@@ -1031,7 +1115,7 @@
         "P1-QUALIFY-01",
         "INK-SOURCE-01"
       ],
-      "status": "completed",
+      "status": "pending",
       "reason": "The original four cloth surface exits, including actual coarse, fine, diagnosis and portable image reviews; original resource failures remain retained.",
       "exit_checks": [
         "closed_cloth_metric_charts",
@@ -1059,27 +1143,10 @@
         "evidence/cloth-surface-v051/",
         "evidence/progress20/"
       ],
-      "evidence": [
-        "CLOTH-SURFACE-CURRENT"
-      ],
+      "evidence": [],
       "selection_evidence": "evidence/ink-surface-v051/p2-next-frontier.json",
       "selection_reason_at_admission": "The retained closed room curtain already preserves thickness, support and coarse geometric edits, but actual metric-domain binding fails on degenerate side UV triangles and producer refinement has no domain/paint remap. Join valid closed-cloth charts and retained paint to the existing bounded producer, using native, independent GLB and portable consumers.",
       "shared_evidence_scope": "The progress20 namespace preserves common final application inputs, scoped proof wrappers, actual reviews, regression receipts, complete content-addressed raw evidence, archive tools and failure history for the six completed tasks.",
-      "completion": {
-        "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-        "proof": {
-          "path": "evidence/actor-region-mutation-v051/proofs/cloth-surface-qualification.json",
-          "sha256": "69e987acbbae724143acea5a1aa30156b2af5ccce6dd1136aded1c34c8cdf133",
-          "bytes": 330230
-        },
-        "results": {
-          "closed_cloth_metric_charts": true,
-          "cloth_paint_and_geometry_refinement_retention": true,
-          "cloth_native_glb_portable_agreement": true,
-          "cloth_multiview_causal_repair": true
-        },
-        "qualification_mode": "finite current preservation inference for original qualification"
-      },
       "completion_history": [
         {
           "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
@@ -1094,6 +1161,29 @@
             "cloth_native_glb_portable_agreement": true,
             "cloth_multiview_causal_repair": true
           }
+        },
+        {
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+          "proof": {
+            "path": "evidence/actor-region-mutation-v051/proofs/cloth-surface-qualification.json",
+            "sha256": "69e987acbbae724143acea5a1aa30156b2af5ccce6dd1136aded1c34c8cdf133",
+            "bytes": 330230
+          },
+          "results": {
+            "closed_cloth_metric_charts": true,
+            "cloth_paint_and_geometry_refinement_retention": true,
+            "cloth_native_glb_portable_agreement": true,
+            "cloth_multiview_causal_repair": true
+          },
+          "qualification_mode": "finite current preservation inference for original qualification"
+        }
+      ],
+      "historical_evidence": [
+        {
+          "id": "CLOTH-SURFACE-CURRENT",
+          "path": "evidence/actor-region-mutation-v051/proofs/cloth-surface-qualification.json",
+          "sha256": "69e987acbbae724143acea5a1aa30156b2af5ccce6dd1136aded1c34c8cdf133",
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
         }
       ]
     },
@@ -1108,7 +1198,7 @@
         "INK-SOURCE-01",
         "P2-CLOTH-SURFACE-01"
       ],
-      "status": "completed",
+      "status": "pending",
       "reason": "The original five retained portrait surface exits, with current native, independently read GLB, fresh portable consumers and actual final image review.",
       "exit_checks": [
         "retained_portrait_source_identity_and_dependencies_verified",
@@ -1147,31 +1237,13 @@
         "evidence/progress20/",
         "docs/development/portrait_hair_work_index.json"
       ],
-      "evidence": [
-        "PORTRAIT-SURFACE-CURRENT"
-      ],
+      "evidence": [],
       "selection_evidence": "evidence/portrait-surface-v051/selection.json",
       "work_index": "docs/development/portrait_surface_work_index.json",
       "finite_scope": "Restore the retained portrait and observe its dedicated views. Continue its demonstrated cropped neck/shoulder boundary from the authenticated full source, retaining all old geometry/paint/skin/facial controls; repair the resulting related support placement, verify seam positions/normals through actual native/animated GLB/portable consumers. No full-body rig or finished-character acceptance.",
       "selection_reason_at_admission": "Original P2 also requires a retained portrait on the common observation and repair path. Restore the indexed source and dependencies, inspect current dedicated views, then qualify one owned surface or geometric correction through native, independently decoded GLB and fresh portable reopening.",
       "independent_ready_reason_at_admission": "The original P2 explicitly requires retained portrait observations and repair as well as rigid assets and cloth. All three declared prerequisite tasks validate against the isolated e502311f application. Cloth normal work continues in another checkout; this independent task starts from the authenticated retained portrait and does not write that checkout or its evidence. Reconcile live upstream and rerun affected current observations before publication.",
       "shared_evidence_scope": "The progress20 namespace preserves common final application inputs, scoped proof wrappers, actual reviews, regression receipts, complete content-addressed raw evidence, archive tools and failure history for the six completed tasks.",
-      "completion": {
-        "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-        "proof": {
-          "path": "evidence/actor-region-mutation-v051/proofs/portrait-surface-qualification.json",
-          "sha256": "f22dce645470610b0e1afc8f160e624ecf22d92b2dab39b0a5c2910d4a433d2b",
-          "bytes": 334031
-        },
-        "results": {
-          "retained_portrait_source_identity_and_dependencies_verified": true,
-          "current_portrait_front_profile_back_elevated_views_actually_reviewed": true,
-          "one_owned_correction_preserves_manual_paint_and_unrelated_source": true,
-          "portrait_native_glb_portable_surface_agreement": true,
-          "same_sealed_observations_remeasured_after_causal_repair": true
-        },
-        "qualification_mode": "finite current preservation inference for original qualification"
-      },
       "continuation_metadata_scope": "The hair work index records the next bounded task selected by the actual final portrait review. It adds no hair implementation to this publication.",
       "completion_history": [
         {
@@ -1188,6 +1260,30 @@
             "portrait_native_glb_portable_surface_agreement": true,
             "same_sealed_observations_remeasured_after_causal_repair": true
           }
+        },
+        {
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+          "proof": {
+            "path": "evidence/actor-region-mutation-v051/proofs/portrait-surface-qualification.json",
+            "sha256": "f22dce645470610b0e1afc8f160e624ecf22d92b2dab39b0a5c2910d4a433d2b",
+            "bytes": 334031
+          },
+          "results": {
+            "retained_portrait_source_identity_and_dependencies_verified": true,
+            "current_portrait_front_profile_back_elevated_views_actually_reviewed": true,
+            "one_owned_correction_preserves_manual_paint_and_unrelated_source": true,
+            "portrait_native_glb_portable_surface_agreement": true,
+            "same_sealed_observations_remeasured_after_causal_repair": true
+          },
+          "qualification_mode": "finite current preservation inference for original qualification"
+        }
+      ],
+      "historical_evidence": [
+        {
+          "id": "PORTRAIT-SURFACE-CURRENT",
+          "path": "evidence/actor-region-mutation-v051/proofs/portrait-surface-qualification.json",
+          "sha256": "f22dce645470610b0e1afc8f160e624ecf22d92b2dab39b0a5c2910d4a433d2b",
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
         }
       ]
     },
@@ -1202,7 +1298,7 @@
         "INK-SOURCE-01",
         "P2-CLOTH-SURFACE-01"
       ],
-      "status": "completed",
+      "status": "pending",
       "reason": "The original five retained-cloth normal repair exits, current consumers and actual image review.",
       "exit_checks": [
         "cloth_grazing_failure_causally_repaired",
@@ -1247,30 +1343,12 @@
         "tests/test_authoring_requests_v051.py",
         "evidence/progress20/"
       ],
-      "evidence": [
-        "CLOTH-NORMAL-CURRENT"
-      ],
+      "evidence": [],
       "selection_evidence": "evidence/cloth-normal-v051/selection.json",
       "finite_scope": "Repair the demonstrated grazing shading-normal failure on the same retained, edited and painted six-chart curtain. Keep source geometry and its normal policy explicit, make native and exported effective normals agree, and retain smooth front/back folds. The observed flat-normal counterfactual is diagnostic evidence only.",
       "work_index": "docs/development/cloth_normal_work_index.json",
       "selection_reason_at_admission": "The retained painted six-chart curtain has a directly measured grazing-view mismatch between camera-facing geometric normals and camera-away interpolated smooth normals. Reproduce that frozen failure on the isolated current basis, then repair the same source through an owned cloth refinement/normal operation and verify smooth folds, preserved domain/paint, native/GLB effective-normal agreement and portable replay. The portrait remains pending behind this observed cloth residual.",
       "shared_evidence_scope": "The progress20 namespace preserves common final application inputs, scoped proof wrappers, actual reviews, regression receipts, complete content-addressed raw evidence, archive tools and failure history for the six completed tasks.",
-      "completion": {
-        "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-        "proof": {
-          "path": "evidence/actor-region-mutation-v051/proofs/cloth-normal-qualification.json",
-          "sha256": "4ad9a5a3871d9451ae880dbbcf312bdcab9339e1cd15d4e28f2d21917bfa965d",
-          "bytes": 330862
-        },
-        "results": {
-          "cloth_grazing_failure_causally_repaired": true,
-          "cloth_smooth_normal_policy_retained": true,
-          "cloth_native_glb_normal_fidelity": true,
-          "cloth_domain_paint_geometry_preserved": true,
-          "cloth_normal_portable_replay_verified": true
-        },
-        "qualification_mode": "finite current preservation inference for original qualification"
-      },
       "completion_history": [
         {
           "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
@@ -1286,6 +1364,30 @@
             "cloth_domain_paint_geometry_preserved": true,
             "cloth_normal_portable_replay_verified": true
           }
+        },
+        {
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+          "proof": {
+            "path": "evidence/actor-region-mutation-v051/proofs/cloth-normal-qualification.json",
+            "sha256": "4ad9a5a3871d9451ae880dbbcf312bdcab9339e1cd15d4e28f2d21917bfa965d",
+            "bytes": 330862
+          },
+          "results": {
+            "cloth_grazing_failure_causally_repaired": true,
+            "cloth_smooth_normal_policy_retained": true,
+            "cloth_native_glb_normal_fidelity": true,
+            "cloth_domain_paint_geometry_preserved": true,
+            "cloth_normal_portable_replay_verified": true
+          },
+          "qualification_mode": "finite current preservation inference for original qualification"
+        }
+      ],
+      "historical_evidence": [
+        {
+          "id": "CLOTH-NORMAL-CURRENT",
+          "path": "evidence/actor-region-mutation-v051/proofs/cloth-normal-qualification.json",
+          "sha256": "4ad9a5a3871d9451ae880dbbcf312bdcab9339e1cd15d4e28f2d21917bfa965d",
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
         }
       ]
     },
@@ -1298,7 +1400,7 @@
       "depends_on": [
         "P1-QUALIFY-01"
       ],
-      "status": "completed",
+      "status": "pending",
       "reason": "The original five bounded CPU scheduling and replay checks on the current application. This does not close the original P6 phase exit.",
       "exit_checks": [
         "active_native_packet_width_measured",
@@ -1325,29 +1427,11 @@
         "evidence/cpu-render-replay-v051/",
         "evidence/progress20/"
       ],
-      "evidence": [
-        "CPU-REPLAY-CURRENT"
-      ],
+      "evidence": [],
       "selection_evidence": "evidence/cpu-render-replay-v051/selection.json",
       "selection_reason_at_admission": "The actual dense cloth portable probe has six unequal raw float components and one OIDN display component with identical retained source. Unequal samples straddle native CPU task boundaries when a non-power-of-two seven-sample batch is used. Make the sampled CPU batch schedule align with the measured active LLVM packet width and verify exact original/reopened output, keeping integrator and temporal reconstruction unchanged.",
       "independent_ready_reason_at_admission": "This targeted CPU replay defect directly blocks the already admitted P2 cloth portable consumer. The renderer bytes are unchanged from the validated e502 prerequisite basis; current actor changes are independently qualified. Admit against that exact preserved pre-implementation basis and requalify all affected current consumers on the final merged build. No general renderer, integrator, R2 or history redesign.",
       "shared_evidence_scope": "The progress20 namespace preserves common final application inputs, scoped proof wrappers, actual reviews, regression receipts, complete content-addressed raw evidence, archive tools and failure history for the six completed tasks.",
-      "completion": {
-        "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-        "proof": {
-          "path": "evidence/actor-region-mutation-v051/proofs/cpu-replay-qualification.json",
-          "sha256": "560445e060d91c13fe8d14e6bd2b08755b4815f99d6a0d03ed7b0a67597323d1",
-          "bytes": 333976
-        },
-        "results": {
-          "active_native_packet_width_measured": true,
-          "cpu_batches_keep_pixel_samples_within_native_task_spans": true,
-          "requested_total_samples_and_seed_schedule_reported": true,
-          "exact_current_original_portable_render_replay": true,
-          "existing_native_exr_and_renderer_regressions_pass": true
-        },
-        "qualification_mode": "finite current preservation inference for original qualification"
-      },
       "completion_history": [
         {
           "implementation_hash": "26fd6eba898fe3e3cfae3a16ffba465e9a57e120d50c0d3e77b36bfdce9ca57c",
@@ -1363,6 +1447,30 @@
             "exact_current_original_portable_render_replay": true,
             "existing_native_exr_and_renderer_regressions_pass": true
           }
+        },
+        {
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+          "proof": {
+            "path": "evidence/actor-region-mutation-v051/proofs/cpu-replay-qualification.json",
+            "sha256": "560445e060d91c13fe8d14e6bd2b08755b4815f99d6a0d03ed7b0a67597323d1",
+            "bytes": 333976
+          },
+          "results": {
+            "active_native_packet_width_measured": true,
+            "cpu_batches_keep_pixel_samples_within_native_task_spans": true,
+            "requested_total_samples_and_seed_schedule_reported": true,
+            "exact_current_original_portable_render_replay": true,
+            "existing_native_exr_and_renderer_regressions_pass": true
+          },
+          "qualification_mode": "finite current preservation inference for original qualification"
+        }
+      ],
+      "historical_evidence": [
+        {
+          "id": "CPU-REPLAY-CURRENT",
+          "path": "evidence/actor-region-mutation-v051/proofs/cpu-replay-qualification.json",
+          "sha256": "560445e060d91c13fe8d14e6bd2b08755b4815f99d6a0d03ed7b0a67597323d1",
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
         }
       ]
     },
@@ -1418,7 +1526,7 @@
       "depends_on": [
         "P2-PORTRAIT-SURFACE-01"
       ],
-      "status": "completed",
+      "status": "pending",
       "reason": "Integrate the isolated correction for a reproduced post-extension actor mutation that commits a source rejected by its own consumer. Enforce atomic source admission, preserve supported edits and revalidate the six retained scopes on the changed application before publication.",
       "exit_checks": [
         "unsupported_actor_mutations_reject_before_source_commit",
@@ -1443,29 +1551,37 @@
         "docs/development/actor_region_mutation_work_index.json",
         "evidence/actor-region-mutation-v051/"
       ],
-      "evidence": [
-        "ACTOR-REGION-MUTATION-CURRENT"
-      ],
+      "evidence": [],
       "selection_evidence": "evidence/actor-region-mutation-v051/selection.json",
       "work_index": "docs/development/actor_region_mutation_work_index.json",
       "finite_scope": "Atomic rejection of unsupported extended-actor mutations and retention of existing consumers. No new motion/facial rebind or character appearance work.",
       "admission_timing": "Admission is for integration of an isolated review proposal, after the baseline progress20 publication. The earlier isolated implementation/tests remain accurately recorded as preparation, not a published or admitted source update.",
-      "completion": {
-        "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
-        "proof": {
+      "completion_history": [
+        {
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+          "proof": {
+            "path": "evidence/actor-region-mutation-v051/proofs/actor-region-mutation-qualification.json",
+            "sha256": "be5c4e4377af71673005113d32ba2d6c86dca4f516e7a9bf6ed3f147c1d07b4f",
+            "bytes": 154892
+          },
+          "results": {
+            "unsupported_actor_mutations_reject_before_source_commit": true,
+            "asset_producing_region_changes_reject_before_file_write": true,
+            "unchanged_operations_and_normal_rebakes_remain_valid": true,
+            "rejected_operations_preserve_project_revision_timeline_and_assets": true,
+            "original_extension_still_prepares_and_exports_after_rejections": true
+          },
+          "qualification_mode": "bounded sequential mechanism qualification"
+        }
+      ],
+      "historical_evidence": [
+        {
+          "id": "ACTOR-REGION-MUTATION-CURRENT",
           "path": "evidence/actor-region-mutation-v051/proofs/actor-region-mutation-qualification.json",
           "sha256": "be5c4e4377af71673005113d32ba2d6c86dca4f516e7a9bf6ed3f147c1d07b4f",
-          "bytes": 154892
-        },
-        "results": {
-          "unsupported_actor_mutations_reject_before_source_commit": true,
-          "asset_producing_region_changes_reject_before_file_write": true,
-          "unchanged_operations_and_normal_rebakes_remain_valid": true,
-          "rejected_operations_preserve_project_revision_timeline_and_assets": true,
-          "original_extension_still_prepares_and_exports_after_rejections": true
-        },
-        "qualification_mode": "bounded sequential mechanism qualification"
-      }
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
+        }
+      ]
     },
     {
       "id": "DEV-PHASE-QUALIFICATION-01",
@@ -1525,7 +1641,7 @@
         "P1-AUDIT-01"
       ],
       "status": "completed",
-      "reason": "Execute the original ordinary P1 room contract on the application published in progress.21 and independently verify the actual consumers.",
+      "reason": "Run the original ordinary P1 room again on the repaired current implementation and independently verify the actual consumers.",
       "exit_checks": [
         "source_recipe_part_camera_identity",
         "blockout_checkpoint_local_edit",
@@ -1538,16 +1654,43 @@
         "two_actual_host_reviews"
       ],
       "allowed_paths": [
-        "evidence/phase-qualification-v051/p1/"
+        "evidence/phase-qualification-v051/p1/",
+        "README.md",
+        "REPOSITORY_VERSION.json",
+        "docs/development/MASTER_GOAL.md",
+        "docs/development/development_control.json",
+        "docs/development/execution_index.json",
+        "docs/development/p1_debt_closure_2026_11_25.md",
+        "evidence/p1-debt-closure-v051/"
       ],
       "evidence": [
-        "P1-ORDINARY-EXECUTED"
+        "P1-DEBT-CURRENT-ROOM"
+      ],
+      "completion_history": [
+        {
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+          "proof": {
+            "path": "evidence/phase-qualification-v051/p1/qualification.json",
+            "sha256": "f41cb99ea3e236b22ca2f745ed1bb827537a7abf537b7ef2ebc10db2a8733d83"
+          },
+          "results": {
+            "source_recipe_part_camera_identity": true,
+            "blockout_checkpoint_local_edit": true,
+            "manual_edit_survives_detail": true,
+            "door_relation_collider_paths_two_views": true,
+            "material_light_invalidation_diagnosis": true,
+            "fresh_process_continue_independent_exports": true,
+            "same_source_continuation": true,
+            "ordinary_task_final_checks": true,
+            "two_actual_host_reviews": true
+          }
+        }
       ],
       "completion": {
-        "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+        "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
         "proof": {
-          "path": "evidence/phase-qualification-v051/p1/qualification.json",
-          "sha256": "f41cb99ea3e236b22ca2f745ed1bb827537a7abf537b7ef2ebc10db2a8733d83"
+          "path": "evidence/p1-debt-closure-v051/P1-DEBT-CURRENT-ROOM.json",
+          "sha256": "a04f78d8c739d1e6e2ead27cd0a13bfa0093a49c635857f1dc9558178f4af0ed"
         },
         "results": {
           "source_recipe_part_camera_identity": true,
@@ -1710,16 +1853,206 @@
         "evidence/p2-asset-qualification-v051/"
       ],
       "evidence": []
+    },
+    {
+      "id": "P1-D01-CLOSE-01",
+      "phase": "P1",
+      "requirement_ids": [
+        "P1-A05",
+        "P1-EXIT"
+      ],
+      "depends_on": [],
+      "status": "completed",
+      "reason": "Task resume misses changed string-valued texture dependency",
+      "exit_checks": [
+        "both_texture_forms_rerun_only_affected_work_at_all_three_read_scopes",
+        "missing_texture_is_reported_and_restored_texture_can_resume"
+      ],
+      "allowed_paths": [
+        "app/imaginery/capabilities.py",
+        "tests/test_task_texture_dependency_v051.py"
+      ],
+      "evidence": [
+        "P1-D01-CURRENT"
+      ],
+      "completion": {
+        "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+        "proof": {
+          "path": "evidence/p1-debt-closure-v051/P1-D01-CURRENT.json",
+          "sha256": "c241e71e2dff95c047d7f83918833f8d1e75511c4d5bc1329a44dd4909d6f8d0"
+        },
+        "results": {
+          "both_texture_forms_rerun_only_affected_work_at_all_three_read_scopes": true,
+          "missing_texture_is_reported_and_restored_texture_can_resume": true
+        }
+      }
+    },
+    {
+      "id": "P1-D02-CLOSE-01",
+      "phase": "P1",
+      "requirement_ids": [
+        "P1-A03"
+      ],
+      "depends_on": [],
+      "status": "completed",
+      "reason": "Dependent room regeneration drops accepted active-part material override",
+      "exit_checks": [
+        "baseline_public_commit_reproduces_override_loss",
+        "public_commit_preserves_part_material",
+        "public_commit_preserves_face_normal_policy",
+        "dependent_geometry_updated",
+        "independent_glb_preserves_part_material_and_normals"
+      ],
+      "allowed_paths": [
+        "app/imaginery/room_authoring.py",
+        "tests/test_room_authoring_v051.py"
+      ],
+      "evidence": [
+        "P1-D02-CURRENT"
+      ],
+      "completion": {
+        "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+        "proof": {
+          "path": "evidence/p1-debt-closure-v051/P1-D02-CURRENT.json",
+          "sha256": "ba46300aed2ec7ef6a71789581b2cb6bd034e5cda3dab1ad1ee0f20ea8c25833"
+        },
+        "results": {
+          "baseline_public_commit_reproduces_override_loss": true,
+          "public_commit_preserves_part_material": true,
+          "public_commit_preserves_face_normal_policy": true,
+          "dependent_geometry_updated": true,
+          "independent_glb_preserves_part_material_and_normals": true
+        }
+      }
+    },
+    {
+      "id": "P1-T01-CLOSE-01",
+      "phase": "P1",
+      "requirement_ids": [
+        "P1-EXIT"
+      ],
+      "depends_on": [],
+      "status": "completed",
+      "reason": "P1 finish harness mixes already repaired and still-open failures in visual-only repair request",
+      "exit_checks": [
+        "finish_repairs_only_active_review_and_rechecks_prior_observation"
+      ],
+      "allowed_paths": [
+        "tools/qualify_p1_ordinary_room_v051.py",
+        "tests/test_p1_qualification_finish_v051.py"
+      ],
+      "evidence": [
+        "P1-T01-CURRENT"
+      ],
+      "completion": {
+        "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+        "proof": {
+          "path": "evidence/p1-debt-closure-v051/P1-T01-CURRENT.json",
+          "sha256": "3158a6b8235e4917d33aa5883cedb90d4d049810558659d119840f05c47c2d8e"
+        },
+        "results": {
+          "finish_repairs_only_active_review_and_rechecks_prior_observation": true
+        }
+      }
+    },
+    {
+      "id": "P1-V01-CLOSE-01",
+      "phase": "P1",
+      "requirement_ids": [
+        "P1-EXIT"
+      ],
+      "depends_on": [],
+      "status": "completed",
+      "reason": "Missing paired incremental versus clean full rebuild comparison for the edited room",
+      "exit_checks": [
+        "same_authored_edit_seed_and_quality",
+        "same_recipe",
+        "resume_with_fresh_process",
+        "continued_executed_only_dirty_chunks",
+        "clean_rebuilt_all_chunks",
+        "blockout_generation_reused",
+        "unaffected_mesh_payloads_retained",
+        "authored_geometry_and_materials_equivalent",
+        "independent_glb_geometry_and_materials_equivalent",
+        "collider_sweeps_equivalent",
+        "native_png_and_linear_exr_exact"
+      ],
+      "allowed_paths": [
+        "tools/qualify_room_clean_rebuild_v051.py"
+      ],
+      "evidence": [
+        "P1-V01-CURRENT"
+      ],
+      "completion": {
+        "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+        "proof": {
+          "path": "evidence/p1-debt-closure-v051/P1-V01-CURRENT.json",
+          "sha256": "dfe364bbc4e142945854f2876b7ae50f26e663f433bf0700327d8724a695b2df"
+        },
+        "results": {
+          "same_authored_edit_seed_and_quality": true,
+          "same_recipe": true,
+          "resume_with_fresh_process": true,
+          "continued_executed_only_dirty_chunks": true,
+          "clean_rebuilt_all_chunks": true,
+          "blockout_generation_reused": true,
+          "unaffected_mesh_payloads_retained": true,
+          "authored_geometry_and_materials_equivalent": true,
+          "independent_glb_geometry_and_materials_equivalent": true,
+          "collider_sweeps_equivalent": true,
+          "native_png_and_linear_exr_exact": true
+        }
+      }
+    },
+    {
+      "id": "P1-V02-CLOSE-01",
+      "phase": "P1",
+      "requirement_ids": [
+        "P1-A06",
+        "P1-EXIT"
+      ],
+      "depends_on": [],
+      "status": "completed",
+      "reason": "GLB material consumer omits emission comparison",
+      "exit_checks": [
+        "consumer_checks_emission_color_and_strength_defaults",
+        "consumer_rejects_missing_or_changed_emission_independently",
+        "consumer_checks_baked_emission_without_repeated_multiplier"
+      ],
+      "allowed_paths": [
+        "app/imaginery/assets.py",
+        "app/imaginery/production_check.py",
+        "tests/test_production_check_v051.py"
+      ],
+      "evidence": [
+        "P1-V02-CURRENT"
+      ],
+      "completion": {
+        "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+        "proof": {
+          "path": "evidence/p1-debt-closure-v051/P1-V02-CURRENT.json",
+          "sha256": "6bb896a566359ba5192142de2608197c30bf77bcc79455819d3e4780606dac77"
+        },
+        "results": {
+          "consumer_checks_emission_color_and_strength_defaults": true,
+          "consumer_rejects_missing_or_changed_emission_independently": true,
+          "consumer_checks_baked_emission_without_repeated_multiplier": true
+        }
+      }
     }
   ],
-  "selected_next": "P2-PORTRAIT-DELIVERY-01",
+  "selected_next": "INK-SOURCE-01",
   "active_phase": "P2",
-  "active_slice": "retained_portrait_full_delivery",
+  "active_slice": "retained_p2_consumer_revalidation",
   "active_work_index": "docs/development/development_control.json",
   "publication": {
     "completed_tasks": [
       "P1-CURRENT-REPLAY-01",
-      "DEV-PHASE-QUALIFICATION-01"
+      "P1-D01-CLOSE-01",
+      "P1-D02-CLOSE-01",
+      "P1-T01-CLOSE-01",
+      "P1-V01-CLOSE-01",
+      "P1-V02-CLOSE-01"
     ]
   },
   "claims": {
@@ -1906,11 +2239,78 @@
       },
       "phase_audit": "docs/development/phase_qualification_audit.md",
       "selected_next": "P2-PORTRAIT-DELIVERY-01"
+    },
+    {
+      "version": "v0.5.1-progress.23",
+      "parent": "080a92108bf659e0920e345717ab92a31d1bd36a",
+      "prior_implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+      "prior_selected_next": "P2-PORTRAIT-DELIVERY-01",
+      "historical_application_proofs": [
+        {
+          "id": "INK-SHARED-CURRENT",
+          "path": "evidence/actor-region-mutation-v051/proofs/ink-qualification.json",
+          "sha256": "992af3f7c5109cca1a957ae93f924461d1659b3849b3a38488c70f0b22c29b01",
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
+        },
+        {
+          "id": "CLOTH-SURFACE-CURRENT",
+          "path": "evidence/actor-region-mutation-v051/proofs/cloth-surface-qualification.json",
+          "sha256": "69e987acbbae724143acea5a1aa30156b2af5ccce6dd1136aded1c34c8cdf133",
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
+        },
+        {
+          "id": "CLOTH-NORMAL-CURRENT",
+          "path": "evidence/actor-region-mutation-v051/proofs/cloth-normal-qualification.json",
+          "sha256": "4ad9a5a3871d9451ae880dbbcf312bdcab9339e1cd15d4e28f2d21917bfa965d",
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
+        },
+        {
+          "id": "CPU-REPLAY-CURRENT",
+          "path": "evidence/actor-region-mutation-v051/proofs/cpu-replay-qualification.json",
+          "sha256": "560445e060d91c13fe8d14e6bd2b08755b4815f99d6a0d03ed7b0a67597323d1",
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
+        },
+        {
+          "id": "PORTRAIT-SURFACE-CURRENT",
+          "path": "evidence/actor-region-mutation-v051/proofs/portrait-surface-qualification.json",
+          "sha256": "f22dce645470610b0e1afc8f160e624ecf22d92b2dab39b0a5c2910d4a433d2b",
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
+        },
+        {
+          "id": "ACTOR-REGION-MUTATION-CURRENT",
+          "path": "evidence/actor-region-mutation-v051/proofs/actor-region-mutation-qualification.json",
+          "sha256": "be5c4e4377af71673005113d32ba2d6c86dca4f516e7a9bf6ed3f147c1d07b4f",
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
+        },
+        {
+          "id": "P1-ORDINARY-EXECUTED",
+          "path": "evidence/phase-qualification-v051/p1/qualification.json",
+          "sha256": "f41cb99ea3e236b22ca2f745ed1bb827537a7abf537b7ef2ebc10db2a8733d83",
+          "implementation_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a"
+        }
+      ],
+      "pending_current_basis_revalidation": [
+        "INK-SOURCE-01",
+        "P2-CLOTH-SURFACE-01",
+        "P2-PORTRAIT-SURFACE-01",
+        "P2-CLOTH-NORMAL-01",
+        "RENDER-CPU-REPLAY-01",
+        "P2-ACTOR-REGION-MUTATION-01"
+      ],
+      "independent_audit": {
+        "path": "evidence/p1-debt-closure-v051/independent-audit-finding.json",
+        "sha256": "7c21ee3c182459a614b44667d636a1f28103537a5665582377052af4927c858d"
+      },
+      "original_p1_current_proof": {
+        "path": "evidence/p1-debt-closure-v051/ordinary/qualification-summary.json",
+        "sha256": "71dca389df0f542ad48945fc66137a819fccdb198c99b8b0c237f0297c68eed0"
+      },
+      "selected_next": "INK-SOURCE-01"
     }
   ],
   "application_basis": {
-    "path": "evidence/actor-region-mutation-v051/fix/frozen-fix-basis.json",
-    "sha256": "fbeeaec207db9c54543d42a634e8d22ac5b0d8390ee4f6c913d45f0f87a75a01"
+    "path": "evidence/p1-debt-closure-v051/application-basis.json",
+    "sha256": "2c5c413bb840fedfc583358c9b13c31fad9f7c2b61c062fd7614ec04cfb674b0"
   },
   "technical_debt": [
     {
@@ -2042,6 +2442,113 @@
       ],
       "blocks_tasks": [
         "P2-ASSET-QUALIFY-01"
+      ]
+    },
+    {
+      "id": "P1-D01",
+      "phase": "P1",
+      "status": "resolved",
+      "reason": "Affected completed work is not invalidated or rerun; final workflow correctly rejects its stale proof and returns needs_repair.",
+      "finding": {
+        "path": "evidence/p1-debt-closure-v051/independent-audit-finding.json",
+        "sha256": "7c21ee3c182459a614b44667d636a1f28103537a5665582377052af4927c858d",
+        "pointer": "/items/0"
+      },
+      "closure_task": "P1-D01-CLOSE-01",
+      "resolution_checks": [
+        "both_texture_forms_rerun_only_affected_work_at_all_three_read_scopes",
+        "missing_texture_is_reported_and_restored_texture_can_resume"
+      ],
+      "blocks_tasks": [
+        "P2-PORTRAIT-DELIVERY-01"
+      ]
+    },
+    {
+      "id": "P1-D02",
+      "phase": "P1",
+      "status": "resolved",
+      "reason": "After tabletop mesh is raised 40 mm, generated leg falls back from default to room-material-wood while IDs remain; part normal policy is dropped by same root cause.",
+      "finding": {
+        "path": "evidence/p1-debt-closure-v051/independent-audit-finding.json",
+        "sha256": "7c21ee3c182459a614b44667d636a1f28103537a5665582377052af4927c858d",
+        "pointer": "/items/1"
+      },
+      "closure_task": "P1-D02-CLOSE-01",
+      "resolution_checks": [
+        "baseline_public_commit_reproduces_override_loss",
+        "public_commit_preserves_part_material",
+        "public_commit_preserves_face_normal_policy",
+        "dependent_geometry_updated",
+        "independent_glb_preserves_part_material_and_normals"
+      ],
+      "blocks_tasks": [
+        "P2-PORTRAIT-DELIVERY-01"
+      ]
+    },
+    {
+      "id": "P1-T01",
+      "phase": "P1",
+      "status": "resolved",
+      "reason": "Generic finish request is correctly rejected when repaired observe failure awaits recheck alongside an open visual review failure.",
+      "finding": {
+        "path": "evidence/p1-debt-closure-v051/independent-audit-finding.json",
+        "sha256": "7c21ee3c182459a614b44667d636a1f28103537a5665582377052af4927c858d",
+        "pointer": "/items/2"
+      },
+      "closure_task": "P1-T01-CLOSE-01",
+      "resolution_checks": [
+        "finish_repairs_only_active_review_and_rechecks_prior_observation"
+      ],
+      "blocks_tasks": [
+        "P2-PORTRAIT-DELIVERY-01"
+      ]
+    },
+    {
+      "id": "P1-V01",
+      "phase": "P1",
+      "status": "resolved",
+      "reason": "Selective reuse does not by itself establish equivalence to a clean build from the same edited source, seed and quality settings.",
+      "finding": {
+        "path": "evidence/p1-debt-closure-v051/independent-audit-finding.json",
+        "sha256": "7c21ee3c182459a614b44667d636a1f28103537a5665582377052af4927c858d",
+        "pointer": "/items/3"
+      },
+      "closure_task": "P1-V01-CLOSE-01",
+      "resolution_checks": [
+        "same_authored_edit_seed_and_quality",
+        "same_recipe",
+        "resume_with_fresh_process",
+        "continued_executed_only_dirty_chunks",
+        "clean_rebuilt_all_chunks",
+        "blockout_generation_reused",
+        "unaffected_mesh_payloads_retained",
+        "authored_geometry_and_materials_equivalent",
+        "independent_glb_geometry_and_materials_equivalent",
+        "collider_sweeps_equivalent",
+        "native_png_and_linear_exr_exact"
+      ],
+      "blocks_tasks": [
+        "P2-PORTRAIT-DELIVERY-01"
+      ]
+    },
+    {
+      "id": "P1-V02",
+      "phase": "P1",
+      "status": "resolved",
+      "reason": "Existing material fidelity assertion has no comparison for an emission field already used in the P1 room.",
+      "finding": {
+        "path": "evidence/p1-debt-closure-v051/independent-audit-finding.json",
+        "sha256": "7c21ee3c182459a614b44667d636a1f28103537a5665582377052af4927c858d",
+        "pointer": "/items/4"
+      },
+      "closure_task": "P1-V02-CLOSE-01",
+      "resolution_checks": [
+        "consumer_checks_emission_color_and_strength_defaults",
+        "consumer_rejects_missing_or_changed_emission_independently",
+        "consumer_checks_baked_emission_without_repeated_multiplier"
+      ],
+      "blocks_tasks": [
+        "P2-PORTRAIT-DELIVERY-01"
       ]
     }
   ]

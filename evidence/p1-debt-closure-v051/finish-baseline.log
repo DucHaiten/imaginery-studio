@@ -1,0 +1,34 @@
+test_finish_repairs_visual_gate_and_rechecks_prior_observation (test_p1_qualification_finish_v051.TestRoomQualificationFinish.test_finish_repairs_visual_gate_and_rechecks_prior_observation) ... ERROR
+
+======================================================================
+ERROR: test_finish_repairs_visual_gate_and_rechecks_prior_observation (test_p1_qualification_finish_v051.TestRoomQualificationFinish.test_finish_repairs_visual_gate_and_rechecks_prior_observation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b645ff309de2/p1-close-work/T01-base/tests/test_p1_qualification_finish_v051.py", line 99, in test_finish_repairs_visual_gate_and_rechecks_prior_observation
+    finished = qualification.finish(output)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b645ff309de2/p1-close-work/T01-base/tools/qualify_p1_ordinary_room_v051.py", line 248, in finish
+    call(service, output, 'supply-actual-reviews', 'verification.repair', {
+  File "/workspace/scratch/b645ff309de2/p1-close-work/T01-base/tools/qualify_p1_ordinary_room_v051.py", line 71, in call
+    result = service.call(operation, copy.deepcopy(arguments))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b645ff309de2/p1-close-work/T01-base/tests/test_p1_qualification_finish_v051.py", line 65, in fixture_call
+    return dispatch(name, args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b645ff309de2/p1-close-work/base/app/imaginery/service.py", line 74, in call
+    result=self._call(name,request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b645ff309de2/p1-close-work/base/app/imaginery/service.py", line 133, in _call
+    return dispatch(self,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b645ff309de2/p1-close-work/base/app/imaginery/extension_routes.py", line 269, in dispatch
+    return {'verification.run':controller.run,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b645ff309de2/p1-close-work/base/app/imaginery/verification_loop.py", line 1467, in repair
+    raise ValueError('Repair must return to the earliest unresolved cause, not retry the tail')
+ValueError: Repair must return to the earliest unresolved cause, not retry the tail
+
+----------------------------------------------------------------------
+Ran 1 test in 1.742s
+
+FAILED (errors=1)

@@ -454,20 +454,41 @@ def _put(proposal, candidate, root, *, refine=False):
     new = candidate.get('params', {}).get('room_authoring', {})
     if old.get('schema') != SCHEMA or new.get('schema') != SCHEMA:
         raise ValueError('Cannot replace an entity owned by another source recipe')
-    # The actual edit remains authoritative if the generated baseline has not
-    # changed. This also makes replay preserve its exact PLY bytes and normals.
-    if old.get('baseline_artifact_sha256') == new.get('baseline_artifact_sha256'):
-        candidate['geometry'] = copy.deepcopy(existing['geometry'])
-    else:
+    fresh_part = candidate['geometry']
+    geometry = copy.deepcopy(existing['geometry'])
+    candidate['geometry'] = geometry
+    if old.get('baseline_artifact_sha256') != new.get('baseline_artifact_sha256'):
+        parts = active_geometry_parts(candidate)
+        authored = [part for part in parts if part.get('id') == old.get('part_id')]
+        if len(authored) != 1:
+            raise ValueError('Dependent room geometry needs one retained part with its generated ID')
+        part = authored[0]
         baseline = _baseline(old, root)
-        current = _read(active_geometry_parts(existing)[0], root)
-        fresh = _read(active_geometry_parts(candidate)[0], root)
-        if not np.array_equal(current['faces'], baseline['faces']) or not np.array_equal(fresh['faces'], baseline['faces']):
+        current = _read(part, root)
+        fresh = _read(fresh_part, root)
+        if (current['vertices'].shape != baseline['vertices'].shape or
+                fresh['vertices'].shape != baseline['vertices'].shape or
+                not np.array_equal(current['faces'], baseline['faces']) or
+                not np.array_equal(fresh['faces'], baseline['faces'])):
             raise ValueError('Dependent room part needs an explicit topology correspondence')
         vertices = fresh['vertices'].astype(float) + current['vertices'].astype(float) - baseline['vertices'].astype(float)
         arrays = validate_mesh_arrays(vertices, fresh['faces'], uv=current['uv'])
         path, sha = _persist(arrays, root)
-        candidate['geometry'].update(path=path, artifact_sha256=sha, bounds=arrays['report']['bounds'])
+        # A wrapper may retain the same PLY as a fallback. Refresh both views
+        # of that mesh while keeping active part attributes and other parts.
+        descriptors = [part]
+        if part is not geometry and geometry.get('path') == part['path']:
+            descriptors.append(geometry)
+        for descriptor in descriptors:
+            descriptor.update(path=path, artifact_sha256=sha, bounds=arrays['report']['bounds'])
+            if 'sha256' in descriptor:
+                descriptor['sha256'] = sha
+            if 'mesh_validation' in descriptor:
+                descriptor['mesh_validation'] = arrays['report']
+        if part is not geometry:
+            bounds = np.asarray([item['bounds'] if item is part else _read(item, root)['report']['bounds']
+                                 for item in parts])
+            geometry['bounds'] = [bounds[:, 0].min(axis=0).tolist(), bounds[:, 1].max(axis=0).tolist()]
     generated = old.get('generated_transform', {})
     for field in ('position', 'rotation'):
         candidate[field] = (np.asarray(candidate[field]) + np.asarray(existing[field]) - np.asarray(generated.get(field, existing[field]))).tolist()

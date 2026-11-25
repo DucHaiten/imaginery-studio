@@ -640,6 +640,12 @@ def _gltf_instances(gltf):
     return result
 
 
+def _linear_to_srgb8(value):
+    value = np.clip(value, 0, 1)
+    value = np.where(value <= .0031308, value * 12.92, 1.055 * np.power(value, 1 / 2.4) - .055)
+    return np.rint(value * 255).clip(0, 255).astype(np.uint8)
+
+
 def _material_pixels(store, material, channel):
     spec = material.get('textures', {}).get(channel)
     spec = {'path': spec} if isinstance(spec, str) else spec
@@ -653,9 +659,7 @@ def _material_pixels(store, material, channel):
             value = values.astype(float) / 255
             if spec.get('color_space', 'srgb').lower() == 'srgb':
                 value = np.where(value <= .04045, value / 12.92, ((value + .055) / 1.055) ** 2.4)
-            value = np.clip(value * np.asarray(material.get('texture_factors', {}).get(channel, 1)), 0, 1)
-            value = np.where(value <= .0031308, value * 12.92, 1.055 * np.power(value, 1 / 2.4) - .055)
-            return np.rint(value * 255).clip(0, 255).astype(np.uint8)
+            return _linear_to_srgb8(value * np.asarray(material.get('texture_factors', {}).get(channel, 1)))
         values = np.asarray(image).astype(float)
         if values.ndim == 3:
             values = values[:, :, :3].mean(2)
@@ -663,6 +667,52 @@ def _material_pixels(store, material, channel):
         values /= divisor
         values = np.clip(values * float(material.get('texture_factors', {}).get(channel, 1)), .001 if channel == 'roughness' else 0, 1)
         return np.rint(values * 255).astype(np.uint8)
+
+
+def _inspect_material_emission(store, gltf, delivered, material, report, material_id):
+    """Compare the two independent glTF emission fields and the source bake."""
+    spec = material.get('textures', {}).get('emission')
+    pixels = None
+    if spec:
+        from .assets import _linear_color_pixels
+        spec = {'path': spec} if isinstance(spec, str) else spec
+        # The authored texture already contains radiance, including intensity.
+        radiance = _linear_color_pixels(_resolve(store, spec['path']), spec)
+        expected_strength = max(1., float(radiance.max()))
+        expected_color = [1., 1., 1.]
+        pixels = _linear_to_srgb8(radiance / expected_strength)
+    else:
+        color = material.get('emission_color')
+        if color is None:
+            color = material.get('base_color', [1, 1, 1]) if material.get('type') == 'emissive' else [0, 0, 0]
+        color = np.asarray(color, dtype=float)
+        if color.shape != (3,) or not np.isfinite(color).all() or np.any(color < 0):
+            raise ValueError(f'Native emission color is invalid on material {material_id}')
+        # glTF limits the multiplier color to [0, 1], retaining HDR in strength.
+        scale = max(1., float(color.max()))
+        native_strength = float(material.get('native', {}).get('emission_strength', material.get('emission_strength', 1)))
+        if not np.isfinite(native_strength) or native_strength < 0:
+            raise ValueError(f'Native emission strength is invalid on material {material_id}')
+        expected_color = (color / scale).tolist()
+        expected_strength = native_strength * scale if color.any() else 1.
+
+    color = np.asarray(delivered.emissiveFactor if delivered.emissiveFactor is not None else [0, 0, 0], dtype=float)
+    extension_name = 'KHR_materials_emissive_strength'
+    extensions = delivered.extensions or {}
+    strength = float(extensions.get(extension_name, {}).get('emissiveStrength', 1))
+    color_matches = color.shape == (3,) and np.allclose(color, expected_color, atol=1e-8, rtol=1e-8)
+    strength_matches = bool(np.isclose(strength, expected_strength, atol=1e-8, rtol=1e-8))
+    if not color_matches:
+        _block(report, 'export_emission_color_changed', 'Consumer emissiveFactor differs from the current native material', material_id=material_id)
+    if not strength_matches:
+        _block(report, 'export_emission_strength_changed', 'Consumer emissiveStrength differs from the current native material', material_id=material_id)
+    if extension_name in extensions and extension_name not in (gltf.extensionsUsed or []):
+        _block(report, 'export_emission_extension_undeclared', 'Consumer strength extension is absent from extensionsUsed', material_id=material_id)
+    if not spec and delivered.emissiveTexture is not None:
+        _block(report, 'export_emission_texture_unexpected', 'Consumer material adds an emission texture absent from the native material', material_id=material_id)
+    return {'color_matches': bool(color_matches), 'strength_matches': strength_matches,
+            'expected_factor': expected_color, 'observed_factor': color.tolist() if np.isfinite(color).all() else None,
+            'expected_strength': expected_strength, 'observed_strength': strength if np.isfinite(strength) else None}, pixels
 
 
 def inspect_export(store, args):
@@ -783,7 +833,7 @@ def inspect_export(store, args):
             _block(report, 'export_source_parts_missing', 'Active native parts are absent from independently decoded GLB', missing=[list(key) for key in sorted(set(bindings) - consumed, key=str)])
         if triangles != sum(len(row['faces']) for row in expected) or active_primitives != len(expected):
             _block(report, 'export_scene_geometry_count_changed', 'Active consumer scene instances differ from the current native part/triangle counts')
-        material_checks = {}
+        material_checks, emission_checks = {}, {}
         for index in sorted(mid for mid in material_ids if mid is not None):
             delivered = gltf.materials[index]
             mid = (delivered.extras or {}).get('imaginery_material_id')
@@ -806,11 +856,15 @@ def inspect_export(store, args):
             expected_two_sided = bool(material.get('native', {}).get('two_sided', material.get('two_sided', material.get('type') == 'diffuse')))
             if bool(delivered.doubleSided) != expected_two_sided:
                 _block(report, 'export_material_sidedness_changed', 'Consumer face culling differs from the native material', material_id=mid)
-            for channel in ('base_color', 'normal', 'roughness', 'metallic'):
-                expected_pixels = _material_pixels(store, material, channel)
+            emission_checks[mid], emission_pixels = _inspect_material_emission(store, gltf, delivered, material, report, mid)
+            color_channels = {'base_color', 'normal', 'emission'}
+            texture_slots = {'base_color': pbr.baseColorTexture, 'normal': delivered.normalTexture,
+                             'roughness': pbr.metallicRoughnessTexture, 'metallic': pbr.metallicRoughnessTexture,
+                             'emission': delivered.emissiveTexture}
+            for channel, info in texture_slots.items():
+                expected_pixels = emission_pixels if channel == 'emission' else _material_pixels(store, material, channel)
                 if expected_pixels is None:
                     continue
-                info = delivered.normalTexture if channel == 'normal' else pbr.baseColorTexture if channel == 'base_color' else pbr.metallicRoughnessTexture
                 if info is None:
                     _block(report, 'export_material_channel_missing', 'Consumer material lost a current texture channel', material_id=mid, channel=channel)
                     continue
@@ -833,7 +887,7 @@ def inspect_export(store, args):
                             or (sampler.magFilter or 9729) != (9728 if nearest else 9729)):
                         _block(report, 'export_texture_sampler_changed', 'Consumer wrap/filter differs from native material', material_id=mid, channel=channel)
                 actual = _gltf_image(gltf, info.index)
-                actual = actual[:, :, :3] if channel in {'base_color', 'normal'} else actual[:, :, 1 if channel == 'roughness' else 2]
+                actual = actual[:, :, :3] if channel in color_channels else actual[:, :, 1 if channel == 'roughness' else 2]
                 if actual.shape != expected_pixels.shape:
                     _block(report, 'export_texture_dimensions_changed', 'Consumer texture dimensions differ from source', material_id=mid, channel=channel)
                     continue
@@ -843,7 +897,7 @@ def inspect_export(store, args):
                 if error > (1 if channel != 'normal' else 0):
                     _block(report, 'export_texture_values_changed', 'Consumer texture pixels differ from current source mapping', material_id=mid, channel=channel, maximum_error_8bit=error)
             material_checks[mid] = values
-        report['measurements'].update(materials=material_checks, maximum_geometry_error_m=max_error)
+        report['measurements'].update(materials=material_checks, emission=emission_checks, maximum_geometry_error_m=max_error)
         report['counts'] = {'primitive_count': active_primitives,
                             'triangle_count': triangles, 'source_triangle_count': sum(len(row['faces']) for row in expected),
                             'compared_primitive_count': compared, 'material_count': len(material_ids),

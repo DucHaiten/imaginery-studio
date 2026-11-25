@@ -151,6 +151,80 @@ def test_edit_then_continue_preserves_exact_table_bytes_and_consumes_live_bounds
     assert topology_report(after['vertices'], after['faces'])['closed']
 
 
+def test_public_structure_rebuild_preserves_manual_part_material_and_normals(tmp_path, monkeypatch):
+    from pygltflib import GLTF2
+    from imaginery.meshes import active_geometry_parts, effective_material_id
+    from imaginery.service import StudioService
+    from imaginery.store import ProjectStore
+
+    monkeypatch.setenv('IMAGINERY_RESOURCE_STATE', str(tmp_path / 'resources'))
+    project = tmp_path / 'project'
+    service = StudioService(ProjectStore.create(project))
+    leg_id = 'room-table-leg-0'
+    table_id = 'room-table-top'
+
+    def request(state, action):
+        return {'session_id': state['session_id'], 'base_revision': state['base_revision'],
+                'expected_checkpoint': state['checkpoint_id'], 'action_id': action}
+
+    def reviewed_advance(state, stage):
+        observed = service.call('authoring.observe', {**request(state, 'observe-' + stage),
+            'settings': {'width': 64, 'height': 64, 'spp': 1, 'backend': 'mitsuba', 'device': 'cpu'}})
+        assert Path(observed['image_path']).is_file()
+        reviewed = service.call('authoring.review', {**request(observed, 'review-' + stage),
+            'observation_ids': [observed['observation']['id']], 'reviewer': 'automated regression fixture',
+            'notes': 'Current native observation used to exercise the procedural commit path.', 'decision': 'advance'})
+        result = service.call('authoring.advance', request(reviewed, 'advance-' + stage))
+        assert result['status'] != 'stage_failed', result.get('stage_error')
+        assert result['base_revision'] == state['base_revision'] + 1
+        return result
+
+    try:
+        state = service.call('authoring.create', {'producer': 'procedural', 'producer_args': {'recipe': 'room'},
+            'base_revision': service.store.source['revision'], 'action_id': 'create-room'})
+        state = service.call('authoring.advance', request(state, 'blockout'))
+        state = reviewed_advance(state, 'structure')
+        source = service.store.snapshot()
+        leg = copy.deepcopy(entity(source, leg_id)['geometry'])
+        leg.update(material='default', face_normals=True)
+        tabletop_vertices = arrays(source, project, table_id)['vertices']
+        edited = service.call('authoring.edit', {**request(state, 'author-leg-and-raise-tabletop'),
+            'patches': [{'target': 'entity:' + leg_id, 'patch': {'geometry': {'parts': [leg], 'render_parts': True}}}],
+            'geometry_edits': [{'entity_id': table_id, 'part_id': 'table_top',
+                                'vertex_indices': list(range(len(tabletop_vertices))), 'displacement_m': [0, 0, .04]}]})
+        assert edited['next_stage'] == 'room:structure'
+        before = service.store.snapshot()
+        regenerated = reviewed_advance(edited, 'regenerate-structure')
+        after = ProjectStore.open(project).snapshot()
+        assert after['revision'] == regenerated['base_revision']
+        assert entity(after, table_id) == entity(before, table_id)
+        assert entity(after, 'room-chair-leg-0') == entity(before, 'room-chair-leg-0')
+        assert after['materials'] == before['materials']
+        regenerated_leg = entity(after, leg_id)
+        new_part, = active_geometry_parts(regenerated_leg)
+        assert new_part['id'] == leg['id']
+        assert effective_material_id(regenerated_leg, new_part) == 'default'
+        assert new_part['face_normals'] is True
+        assert new_part['artifact_sha256'] != leg['artifact_sha256']
+        old_mesh, new_mesh = _read(leg, project), _read(new_part, project)
+        assert np.ptp(new_mesh['vertices'][:, 2]) - np.ptp(old_mesh['vertices'][:, 2]) == pytest.approx(.04)
+        np.testing.assert_array_equal(old_mesh['faces'], new_mesh['faces'])
+        np.testing.assert_array_equal(old_mesh['uv'], new_mesh['uv'])
+
+        exported = service.call('export.glb', {'path': str(tmp_path / 'regenerated.glb'),
+            'export_mode': 'static_snapshot', 'require_material_fidelity': True})
+        gltf = GLTF2().load(exported['path'])
+        primitive, = [p for mesh in gltf.meshes for p in mesh.primitives
+                      if (p.extras or {}).get('source_entity_id') == leg_id]
+        assert primitive.extras['source_part_id'] == leg['id']
+        material = gltf.materials[primitive.material]
+        assert material.extras['imaginery_material_id'] == 'default'
+        assert material.pbrMetallicRoughness.roughnessFactor == pytest.approx(.65)
+        assert gltf.accessors[primitive.attributes.NORMAL].count == len(new_mesh['faces']) * 3
+    finally:
+        service.manager.close()
+
+
 def test_curtain_has_thickness_support_and_preserves_every_edited_coarse_sample(tmp_path, blockout):
     _, plan, source = blockout
     initial = arrays(source, tmp_path, 'room-curtain')

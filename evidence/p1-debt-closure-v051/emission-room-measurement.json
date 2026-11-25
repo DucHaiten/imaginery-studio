@@ -1,0 +1,71 @@
+{
+  "schema": "imaginery.p1-room-glb-emission-verification.v1",
+  "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+  "source_bundle_sha256": "394929e6ddc1123c0eb386712c3a04ed8abacb412c19a26ed7369a4b3fd4e294",
+  "retained_original_glb_sha256": "08d2c2143e07ad6ce82867d4c99eeb6f0c2e84ef0f9bcb4a2d7f9624cb62be33",
+  "retained_original_passed": true,
+  "fresh_export_sha256": "9b1036ff0748ce0c929ae60d2357d32713aa5adeb1bfaff04cd9162ecebc3818",
+  "fresh_export_passed": true,
+  "fresh_export_consumers": [
+    "pygltflib",
+    "trimesh"
+  ],
+  "fresh_export_measured_bulb": {
+    "color_matches": true,
+    "strength_matches": true,
+    "expected_factor": [
+      1.0,
+      0.78,
+      0.51
+    ],
+    "observed_factor": [
+      1.0,
+      0.78,
+      0.51
+    ],
+    "expected_strength": 2.0,
+    "observed_strength": 2.0
+  },
+  "independent_single_field_mutations": {
+    "missing_color": {
+      "sha256": "014d4addfbadfe5158533c9c7f957a7e745889e54e8eb47f862bd166f56409f3",
+      "blockers": [
+        {
+          "code": "export_emission_color_changed",
+          "detail": "Consumer emissiveFactor differs from the current native material",
+          "material_id": "room-material-bulb"
+        }
+      ]
+    },
+    "changed_color": {
+      "sha256": "dcd03fb1262aea53057a483042ca2f0cc2905e89a5546980274e4209c2558910",
+      "blockers": [
+        {
+          "code": "export_emission_color_changed",
+          "detail": "Consumer emissiveFactor differs from the current native material",
+          "material_id": "room-material-bulb"
+        }
+      ]
+    },
+    "missing_strength": {
+      "sha256": "8d2c33f0b36cd4f930e688a1024be771f5a8eb5641219deb2fdeaef1ae277a00",
+      "blockers": [
+        {
+          "code": "export_emission_strength_changed",
+          "detail": "Consumer emissiveStrength differs from the current native material",
+          "material_id": "room-material-bulb"
+        }
+      ]
+    },
+    "changed_strength": {
+      "sha256": "09ffa6339978777555bc85fdbe84ead08ee8802016f9b9eecccaa271fc18e75e",
+      "blockers": [
+        {
+          "code": "export_emission_strength_changed",
+          "detail": "Consumer emissiveStrength differs from the current native material",
+          "material_id": "room-material-bulb"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "imaginery.p1-dependent-part-material.v1",
+  "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+  "baseline_commit": "080a92108bf659e0920e345717ab92a31d1bd36a",
+  "test_case": "test_public_structure_rebuild_preserves_manual_part_material_and_normals",
+  "baseline_failure": "AssertionError: assert 'room-material-wood' == 'default'\n  \n  - default\n  + room-material-wood",
+  "baseline": {
+    "edited_revision": 3,
+    "regenerated_revision": 4,
+    "edited_source_sha256": "e64ad9f2555bfa011fe942ea007cff842d7b1b2bfe814a89ea7eb26394fd4064",
+    "regenerated_source_sha256": "4e930edf0d517c34f8772b11c1c88ceaaf0f88712c9dde1f31f0c86bfa1a0846",
+    "edited_part": {
+      "id": "table_leg_0",
+      "material": "default",
+      "face_normals": true,
+      "ply_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+      "triangles": 12,
+      "height_m": 0.7150000333786011
+    },
+    "regenerated_part": {
+      "id": "table_leg_0",
+      "material": "room-material-wood",
+      "face_normals": false,
+      "ply_sha256": "6291fb983c75b6aef102bed8a7150d44d509355124d9b977e8a1dbfbe140b99d",
+      "triangles": 12,
+      "height_m": 0.7550000548362732
+    }
+  },
+  "fixed": {
+    "edited_revision": 3,
+    "regenerated_revision": 4,
+    "edited_source_sha256": "401ff9e213f8c3f2c6e01ffed4e10df1c448dad15063eaf63eaf0208e0444ea2",
+    "regenerated_source_sha256": "26a4bf5a5c3ea7bd5212810d4936e4ae5d2e84809c47b4d7d9701b32c6d3a2b7",
+    "edited_part": {
+      "id": "table_leg_0",
+      "material": "default",
+      "face_normals": true,
+      "ply_sha256": "21f8e7c3e5305032f482edf58f09b5bc63389314d306648344153e1758ea3c7a",
+      "triangles": 12,
+      "height_m": 0.7150000333786011
+    },
+    "regenerated_part": {
+      "id": "table_leg_0",
+      "material": "default",
+      "face_normals": true,
+      "ply_sha256": "6291fb983c75b6aef102bed8a7150d44d509355124d9b977e8a1dbfbe140b99d",
+      "triangles": 12,
+      "height_m": 0.7550000548362732
+    }
+  },
+  "checks": {
+    "baseline_public_commit_reproduces_override_loss": true,
+    "public_commit_preserves_part_material": true,
+    "public_commit_preserves_face_normal_policy": true,
+    "dependent_geometry_updated": true,
+    "independent_glb_preserves_part_material_and_normals": true
+  },
+  "glb": {
+    "path": "room-dependent-part.glb",
+    "bytes": 174412,
+    "sha256": "4e975e7564d6bd88aff4fd8943f26dffc01552534a2f91a731293a9904af2465",
+    "part_id": "table_leg_0",
+    "material": "default",
+    "base_color": [
+      0.65,
+      0.64,
+      0.59,
+      1.0
+    ],
+    "roughness": 0.65,
+    "normal_count": 36
+  },
+  "scope": "Public procedural authoring edits and commit, reopened editable source, and independent public GLB decoding."
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="24.573" timestamp="2026-11-25T08:59:42.960038+07:00" hostname="d9db8b294c11"><testcase classname="p1-close-work.D02.tests.test_room_authoring_v051" name="test_public_structure_rebuild_preserves_manual_part_material_and_normals" time="24.344"><failure message="AssertionError: assert 'room-material-wood' == 'default'&#10;  &#10;  - default&#10;  + room-material-wood">tmp_path = PosixPath('/workspace/scratch/b645ff309de2/p1-close-work/D02-baseline-verified/test_public_structure_rebuild_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f28f5cd2b70&gt;
+
+    def test_public_structure_rebuild_preserves_manual_part_material_and_normals(tmp_path, monkeypatch):
+        from pygltflib import GLTF2
+        from imaginery.meshes import active_geometry_parts, effective_material_id
+        from imaginery.service import StudioService
+        from imaginery.store import ProjectStore
+    
+        monkeypatch.setenv('IMAGINERY_RESOURCE_STATE', str(tmp_path / 'resources'))
+        project = tmp_path / 'project'
+        service = StudioService(ProjectStore.create(project))
+        leg_id = 'room-table-leg-0'
+        table_id = 'room-table-top'
+    
+        def request(state, action):
+            return {'session_id': state['session_id'], 'base_revision': state['base_revision'],
+                    'expected_checkpoint': state['checkpoint_id'], 'action_id': action}
+    
+        def reviewed_advance(state, stage):
+            observed = service.call('authoring.observe', {**request(state, 'observe-' + stage),
+                'settings': {'width': 64, 'height': 64, 'spp': 1, 'backend': 'mitsuba', 'device': 'cpu'}})
+            assert Path(observed['image_path']).is_file()
+            reviewed = service.call('authoring.review', {**request(observed, 'review-' + stage),
+                'observation_ids': [observed['observation']['id']], 'reviewer': 'automated regression fixture',
+                'notes': 'Current native observation used to exercise the procedural commit path.', 'decision': 'advance'})
+            result = service.call('authoring.advance', request(reviewed, 'advance-' + stage))
+            assert result['status'] != 'stage_failed', result.get('stage_error')
+            assert result['base_revision'] == state['base_revision'] + 1
+            return result
+    
+        try:
+            state = service.call('authoring.create', {'producer': 'procedural', 'producer_args': {'recipe': 'room'},
+                'base_revision': service.store.source['revision'], 'action_id': 'create-room'})
+            state = service.call('authoring.advance', request(state, 'blockout'))
+            state = reviewed_advance(state, 'structure')
+            source = service.store.snapshot()
+            leg = copy.deepcopy(entity(source, leg_id)['geometry'])
+            leg.update(material='default', face_normals=True)
+            tabletop_vertices = arrays(source, project, table_id)['vertices']
+            edited = service.call('authoring.edit', {**request(state, 'author-leg-and-raise-tabletop'),
+                'patches': [{'target': 'entity:' + leg_id, 'patch': {'geometry': {'parts': [leg], 'render_parts': True}}}],
+                'geometry_edits': [{'entity_id': table_id, 'part_id': 'table_top',
+                                    'vertex_indices': list(range(len(tabletop_vertices))), 'displacement_m': [0, 0, .04]}]})
+            assert edited['next_stage'] == 'room:structure'
+            before = service.store.snapshot()
+            regenerated = reviewed_advance(edited, 'regenerate-structure')
+            after = ProjectStore.open(project).snapshot()
+            assert after['revision'] == regenerated['base_revision']
+            assert entity(after, table_id) == entity(before, table_id)
+            assert entity(after, 'room-chair-leg-0') == entity(before, 'room-chair-leg-0')
+            assert after['materials'] == before['materials']
+            regenerated_leg = entity(after, leg_id)
+            new_part, = active_geometry_parts(regenerated_leg)
+            assert new_part['id'] == leg['id']
+&gt;           assert effective_material_id(regenerated_leg, new_part) == 'default'
+E           AssertionError: assert 'room-material-wood' == 'default'
+E             
+E             - default
+E             + room-material-wood
+
+p1-close-work/D02/tests/test_room_authoring_v051.py:206: AssertionError</failure></testcase></testsuite></testsuites>

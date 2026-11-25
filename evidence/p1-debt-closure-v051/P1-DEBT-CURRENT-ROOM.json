@@ -1,0 +1,602 @@
+{
+  "schema": "imaginery.p1.debt-execution.v1",
+  "basis_kind": "application",
+  "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+  "covers": [
+    "P1-QUALIFY-01",
+    "P1-CURRENT-REPLAY-01",
+    "P1-A01",
+    "P1-A02",
+    "P1-A03",
+    "P1-A04",
+    "P1-A05",
+    "P1-A06",
+    "P1-EXIT"
+  ],
+  "inputs": [
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/qualification-summary.json",
+      "sha256": "71dca389df0f542ad48945fc66137a819fccdb198c99b8b0c237f0297c68eed0"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/appearance-reuse.json",
+      "sha256": "afd6e00f6d0474834339d9a1f1ba7102c8ae8726d54bd32ef00dfeb85c88f2db"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/blocked-door-request.json",
+      "sha256": "5f597b1d1f7cea1da74256d6ffc0c16404039c4c3a089163be95a5b15c750fa8"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/blocked-door-response.json",
+      "sha256": "1a45e2e6d9f72efb5ee639c0127d1681b445e5871abae20cddb5b3aa60a59b41"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/bundle-result.json",
+      "sha256": "8184b60ca034b104e3a172827dddae7b751a9814443b843be09fb94695342343"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/completed-loop.json",
+      "sha256": "53face886ae2289ade66b1fb692dd1218120546eb27413a0834f448831799acb"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/create-summary.json",
+      "sha256": "57b7677408b4624ffa3d42d99eee98bfa54318e0f8311e6a9bda6ac63de26e36"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/diagnosis/apply-summary.json",
+      "sha256": "d44ec066e09ed61c494f3be952dabbbdf55cca79792cf39398c7f8651ae900d5"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/diagnosis/exact-reuse-diagnosis.json",
+      "sha256": "3e940eb3e8960fe902273a9317e12fb4d0e6c7db6464be95da5cbdfd4e201366"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/diagnosis/fault.png",
+      "sha256": "eb6bac440acb421e798bb2469b43752026457c39c22a0a4183f8651cbad169ac"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/diagnosis/host-review.json",
+      "sha256": "c13348b881eabf4d34d8bbfa87cde2d12183609f7919a040cd88fb8054ed7571"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/diagnosis/material-change.png",
+      "sha256": "3d9245183e9b549074d9b4056428cf3dd5c5ce2dc07b390834d187f0983a8b78"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/diagnosis/observed-diagnosis.json",
+      "sha256": "c13348b881eabf4d34d8bbfa87cde2d12183609f7919a040cd88fb8054ed7571"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/diagnosis/prepare-summary.json",
+      "sha256": "112eaecbbb117ec2dd8c4ccad016de3f5ca5a19977a7c77381083b98e3a16e5c"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/diagnosis/reference.png",
+      "sha256": "3495cb550b41d18234b5f2d53e1c040bd54949997fa9090e3e7ce9b71b9c09ff"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/diagnosis/trial-geometry.png",
+      "sha256": "d2e3d040a80d9da7e6c51b5e5ede07f38fa30cc6be458756aba8877e5363cf87"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/diagnosis/trial-lighting.png",
+      "sha256": "e9c0013e0ad2ecefe1f3a4b9eb9d79d5b4a3e8052119e907aa7f8c8abeab399a"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/diagnosis/trial-material.png",
+      "sha256": "93034377f837d7e0ba31a319fdf1283ca6fadbb7a4d519b3d0149769b19542de"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/edit-summary.json",
+      "sha256": "59d210250d59953164ea8a329d96028b63f2b43f53d9cee51c30e86dbefeda8c"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/edited-table.npz",
+      "sha256": "dbd5fb3f44d9719f394ea5ca55589b1773351707eb1ab208caca2539f2d9a019"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/exact-reuse-blockout.json",
+      "sha256": "008641d4c84ad7e8e8e45a5fa579011bdcbe13619a08c37ad60cc3affea6b942"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/exact-reuse-refreshed.json",
+      "sha256": "ff91518d5eef8627e42248d3e03b33f145e27363da7ffe932cd0977c89aea145"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/exact-reuse-repaired.json",
+      "sha256": "5cfa58b8754644ce2670143c30dd8586c9704ca59a57c4513de318cbb0e6bdab"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/final-review-request-result.json",
+      "sha256": "85a5fecb8870e1147cf1febb560fdbd45c39e342b8e03e1e48e15d31c0f163fb"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/final-source.json",
+      "sha256": "591fb03e6391f054a8b713f3398ea25853e89ad51092bc87d65cb0d6dc9f6566"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/final-space-summary.json",
+      "sha256": "1087b82e7ccb4079f7451345e882c2b74cce6009ad713a6766fa0a2980365318"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/finish-summary.json",
+      "sha256": "54e20c34e0cb340cb44b45ed581f3b57183e59b3ec40e4a8a58d3bbdef48cc75"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/independent-glb-arrays.json",
+      "sha256": "3bfc3317819e2fc2fb8811f203234903ca537a4e3ae4008408591632cf6ef03c"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/manifest.json",
+      "sha256": "20c146c6a4e48560530cdfbf09fa3fc8623240ad86f1943c4fb8c8eba2305f55"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/model-result.json",
+      "sha256": "426e8dd01a1e392bd21ad66923e30e3a5169893adc8a25ea986f966ab3793e4c"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/doorway/frame.json",
+      "sha256": "4b5190dfedaa4d7013b65fb578d36cffd4d374022faab58cf97aa24ae241a4c5"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/doorway/frame.png",
+      "sha256": "f5cacd1f559fd309c061c1d647f180982f67e4c553f3eb306d92a6605b7136c8"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/doorway/job.json",
+      "sha256": "bdf3b8bb8e1adbcd2f8b5d1519217c0c15e4dbcab1863512066529466284a23a"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/doorway/settings.json",
+      "sha256": "f40eb50584f598009b5e9b4001e2a9edd45ab63973202a128fd2d3c6dc08df43"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/index.json",
+      "sha256": "f2d8461546d147f744f272ab3993345809a7b1ca77f6830488142288912a6959"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/interior/frame.json",
+      "sha256": "788957127f86175042b3a3909f52742532c9907494b14641fc73a7eaf942922b"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/interior/frame.png",
+      "sha256": "9f7cb460a43047a97d8c0a5834f8c78cb97a29dd002edc1cae21887880c08c60"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/interior/job.json",
+      "sha256": "a3540f2add2a02e56a1e46169040bf643dfacea87ed0422ddf1ff15fe4de45b8"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/interior/settings.json",
+      "sha256": "f40eb50584f598009b5e9b4001e2a9edd45ab63973202a128fd2d3c6dc08df43"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/low_table/frame.json",
+      "sha256": "d6d8303f46e7ca7157430685ca3a65e99635b02bdbaa0c88589f12c52e5aef3e"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/low_table/frame.png",
+      "sha256": "bcb9da076e22a8f0eaaef3fa49c069575ffee574f8e44d84f5b18a37f9fa993e"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/low_table/job.json",
+      "sha256": "29c055316d4ef07229d2c46a5d62804658d1488c7cc6e563be4d40afc7a0a70c"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/low_table/settings.json",
+      "sha256": "f40eb50584f598009b5e9b4001e2a9edd45ab63973202a128fd2d3c6dc08df43"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/reverse/frame.json",
+      "sha256": "85999ec102617b55575819fc4c721b1928053e1aa57b10f3250735ff8aa988b6"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/reverse/frame.png",
+      "sha256": "cc5aefbb6ee575f951ba09253ab805877502749372520cface151fc08bff74bf"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/reverse/job.json",
+      "sha256": "f1cad087950ef8b7e4dbc679f4b8882a67634fa9131568a67f313000a2611bd6"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/reverse/settings.json",
+      "sha256": "f40eb50584f598009b5e9b4001e2a9edd45ab63973202a128fd2d3c6dc08df43"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/table_detail/frame.json",
+      "sha256": "82349754a17cb1b0b2acbb662aa558254efd438456e56c3d80db3ec7fc1bac00"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/table_detail/frame.png",
+      "sha256": "bcb8adef164321ee5f5959572c11e121fbd5988b839b1c388d7d19dc1ebb80f3"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/table_detail/job.json",
+      "sha256": "2cddf2756a422e6f270b6bcd6572c058a686377356d69283cc16a2be66d9fcb5"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/table_detail/settings.json",
+      "sha256": "f40eb50584f598009b5e9b4001e2a9edd45ab63973202a128fd2d3c6dc08df43"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/top/frame.json",
+      "sha256": "31d903f7d5393783a88a5a64cc84b7b89d465a924da5ff1cc9ae1b26d580df1d"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/top/frame.png",
+      "sha256": "fd99aacd4d1cc5f46b0146ef3370af9af2dbee1295e68787f4887b0f3d1bd9cf"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/top/job.json",
+      "sha256": "4d271d209645ed1d4f85542da9c03b37eb682e6c59914ec979283314d4c2f7ac"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/top/settings.json",
+      "sha256": "f40eb50584f598009b5e9b4001e2a9edd45ab63973202a128fd2d3c6dc08df43"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/window/frame.json",
+      "sha256": "55041e9672831b11d4abd711f793d783123a191911d79e90a1296bc540a95eaa"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/window/frame.png",
+      "sha256": "a0e0466ab44653a8b8b6cc059a0cce965886f4bd97cdc43fb70b1478c52e61f9"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/window/job.json",
+      "sha256": "2316bddedc2fbb7b9596631a361418fb285b5d235fe9b752738294cca0ce2115"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/native/window/settings.json",
+      "sha256": "f40eb50584f598009b5e9b4001e2a9edd45ab63973202a128fd2d3c6dc08df43"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/observed-blockout.json",
+      "sha256": "15180e99c35128eacae7fe96df0c2c9f18564336c1d58437be1f92553c8828e3"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/observed-refreshed.json",
+      "sha256": "1265bc6fbbbea42a91760c94810c90c5151496f9b25f4f99c7456cb667a9e587"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/observed-repaired.json",
+      "sha256": "9a0bd314fb5370b2e8071f5efd643492641015954ce8dd4af42cff74bcdaa224"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/pause-summary.json",
+      "sha256": "a83db3cf9071675bde59de137e93ee251a61cc764af7b7b1f4b6ed73c1e413fc"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/portable-reopen-summary.json",
+      "sha256": "623332351ac04fd03531ff3b70fc69b5164dffe0cf0dfb3300bd324c52d79825"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/portable-reopened.png",
+      "sha256": "c096ae0ea7802066daebce94a7c06428673b726fe255859baeeca079d1b61e52"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-advance-1795572911653436408.json",
+      "sha256": "b556abec8054b4632427a08d741f3bf8aeab4b600cddfd1198a2d69489e9821a"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-advance-1795573037340990809.json",
+      "sha256": "788d9c1fa06da3c9284b32d2ad9e3b660c22ab4fea59bc5c09d16a108f89d624"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-advance-1795573370773550030.json",
+      "sha256": "e7e99b6798c8bae9ccf1060d9ececc717d2a29662a28e158ec207551a4a46a8e"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-audit-1795573503184122521.json",
+      "sha256": "8aee961127d1532053c722284baad412f33e98b54952ac8b0fa2f50e2a67c98f"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-create-1795572869897277328.json",
+      "sha256": "c9e6f1ee79adf6e5ebdefbb8a708728a03b2ba70bce7d0f0f11ae702d67e0880"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-diagnosis-apply-1795573025454717637.json",
+      "sha256": "53fc377b156ef9c8bc130cc3941c20de99d22701eeaefd3f4ef9c58e2d24de3f"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-diagnosis-prepare-1795573002846123321.json",
+      "sha256": "b6c73864f5b33b11f5b9fb1416138b72e77e06013b1a486aac86d623ba2832a5"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-edit-1795572894631171662.json",
+      "sha256": "747a445d84d051f2e6dfd3c01fbe6d074350104d6acc988ecf03be6a985e88e8"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-final-review-1795573372756606258.json",
+      "sha256": "77965679d852bd1a5cc86ea7e3e002d0644b8841988dca5caff393d168a10e70"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-final-review-1795573374443328187.json",
+      "sha256": "72f526c6d78c077d75cb919041a6a88f095f0c8300764abc25c55cc405529029"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-finish-1795573488251457575.json",
+      "sha256": "1d427cfc3d9fc207556158d5a11d3c270060826a9b050ea448c2d11f57961c79"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-pause-1795572896140995190.json",
+      "sha256": "a187e1230ffb0bd0448620ddcc6eba4fbae4170124c457ff98b7ddbb8d4035b7"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-portable-reopen-1795573495554832302.json",
+      "sha256": "4133f5dae6cb5ec38ef4c19bf6e0acf40a6265c40ebd0e48e56f88ff631ee9e5"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-reopen-1795572898219562387.json",
+      "sha256": "0e900da170b9db5a169132b8044675ebbeb14b0d201b52397a81f656f1bc2df2"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-review-1795572899774331745.json",
+      "sha256": "086f1d54016ec0d0add0301b4c7904f9d72a9a3a35b7c66717a28cb527d0a695"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-review-1795573026945645589.json",
+      "sha256": "87fb91589ec88513c818dbca04b23d3cbb64133ae17381526afaab7a68731e8a"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-review-1795573038909993476.json",
+      "sha256": "e0d0caf513fb9933b6741ce68150409bb66cbeca8cb350d3c13d8981d2501de6"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/process-space-1795572936293527434.json",
+      "sha256": "1107d27c03d49086d67f5618524224bab4fc62508b301af18b5687860e62d823"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reopen-summary.json",
+      "sha256": "af583978457725e438df33b792296598941fc91b7605a089d55059aaf889f8c9"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-advance-120db618750443ab93b7168ba16bfb58.json",
+      "sha256": "64810d94d3a87fc1fcc605f76431e4241cdc5760dddb274f6d913669e1f65ace"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-advance-1589fbf9fc944dedb702f2356a13c4c2.json",
+      "sha256": "10e63b2d2d50b6e981ba6f5e3dd9787aa8577c4a0ebe76dad377d082fe831f5f"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-advance-f5b7d19f905d482d95582fa8ca1adc06.json",
+      "sha256": "078917236ef79fb3e209deb52b392bc8cef6d865cb366d80eb877317775145cc"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-audit-ddd1a5de8cca4be7833502d0c55bf37b.json",
+      "sha256": "a2029547c2c71d248d0ff9d61bc21c5a41ba841bb1f458f56a59bd6ef003d1ef"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-basis.json",
+      "sha256": "cca679be30b75d3f8a7d195f5e452f08c6566747092b0f3d6f4fb5429e4713b5"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-create-0762e6dc207745e8aa4a5520d783c6d7.json",
+      "sha256": "e02e99e251ed5b844a94437b2d5d664ccd3a070689327a057c79ccb702c2ed22"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-diagnosis-apply-bb00b6d61b2f4e86918f293a5f38e4be.json",
+      "sha256": "ae6735fd5dbdddd12684ccf2e29edf569a188a1636516fb3cf4979053de7d9db"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-diagnosis-prepare-e884cd4c6aaa4886b9fae9369936411b.json",
+      "sha256": "b4f44338087f661169a917f3cbe0f08c527fb844da7411392da99d68ff1be564"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-edit-904b478770d04724a059095cb886aef4.json",
+      "sha256": "ce0904d1ccdf75856f332932356e0be68e4428c000755482c10ab7a9579cfe9e"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-final-review-263fed6c1c02486991c66354ab797616.json",
+      "sha256": "8f8d285dfa7a3d2ac44855c7f0e71c2cbbdfef1aedce0dd03f3346bf20fe80ec"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-final-review-d95b1e8330564ed9bf8ae01071a71054.json",
+      "sha256": "66cbc287958eca226e09d6b57e5b3d4885ae905a061427e3146838b15122756d"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-finish-c6c5f0c488c34508961a7195ee0dfee2.json",
+      "sha256": "d1ad81771db639f385525c36216f133642e18944b5869fd8d99425eadb3be947"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-pause-d7e8e181731c49d88bd8b260efc23354.json",
+      "sha256": "717ff596fa3f3ad4775a3164f57ee8b19627c1f767e142d2a3ca44fdc9111f7c"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-portable-reopen-24823928b5ab40089e57d564269b627a.json",
+      "sha256": "66268855fdbe736809ff6e98dd5470ff46a75cead72f21357e3af393dd305db6"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-reopen-1c88bce244684e8aa0452b0fbe872fb2.json",
+      "sha256": "04eae9e699ac6f10a478fd0b4c5c9f1bdc32f761c066ab5b396c821d49e19c07"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-review-a727e01e9e294821b7233a208dc94b02.json",
+      "sha256": "0d7a28907240bfcb4d3007f5994e9616dca05a32981d88051a20a6b75ccf268e"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-review-b847ea575ba64e678a2d0c7232e70855.json",
+      "sha256": "fd65a8ebac36399f9df4186e2c616b3ffdd34886f9ada02e81715531529cfd48"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-review-dcfafd41632546a2aaaa639c68ea7a23.json",
+      "sha256": "bd211742a60633c4699dbc30822523298ba97fa762b2f5c5deb734cd417cf1a7"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-runtime.json",
+      "sha256": "894b0b5efcda67e8461bab705099a5414fe6d9576aa8ca64da11f53e4b0eff81"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay-space-11bad025a96147f39aa40c215d11c9ce.json",
+      "sha256": "80ecbc894b65693ae8fef473aed07f619650513f83e8f2acf4e5e7acd90db413"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/replay_p1_exact.py",
+      "sha256": "1d214d3ff1bcd599a0586358affa4e0c618d5b6c793477a250f5c98f66a7721e"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/review-3d0ea3dd71aa4ea595a8cc2ca3e8cca0-summary.json",
+      "sha256": "e4f3accd1eb74cbbfcdab7ee08bb8d5b74e729e30a40986716a05a5f1e464a34"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/review-7d16e364a8f941b2a4431069119dd485-summary.json",
+      "sha256": "7e36d0d2c03ee6fab2902e3fa04aa640a7b22f21a7a9c158111a23ff028b6c96"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/review-9e4033e104694e71a63310c3159705ea-summary.json",
+      "sha256": "00481469922f3a608456e13cb1665f946ce1f53ab4dec8a8d58b1ff06a2d0698"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/exact-review-reuse.json",
+      "sha256": "f1306e7dfed35d85a21062e111a9be4c2f7949009632064b8381ec5039a5a4fc"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/blockout-1/current-frame.json",
+      "sha256": "32daf63ecd113dddc5cbe33dd0bafe851c82df4c6eaa666034a7fcc0ab53830a"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/blockout-1/frame.png",
+      "sha256": "93b0ef9ce0d1e19e7c7fe6c5b5af2e63ca941b90c64acb18a769779c47308004"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/blockout-1/previous-frame.json",
+      "sha256": "10dc359bd9a476ab421856d8b8126c56b5bb8e0f634d1e27c9fde810af59b7ee"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/blockout-2/current-frame.json",
+      "sha256": "4bc0d00dd0f5db11aecd1740fe7f4b3c3040fcd4c194d8604a0b037ec6f09f88"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/blockout-2/frame.png",
+      "sha256": "2e1af5d4f1a4e81200b6aafae708b313c18ea760769ecea5417402547b9609e4"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/blockout-2/previous-frame.json",
+      "sha256": "fa3863312956d70fdf2186734fd76289f12f5e29a3987b00ad24f33ea872f32e"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/blockout-3/current-frame.json",
+      "sha256": "e5aa42ac9d54c20cf74a9de7b43cb859d6e4f4075975f1b7833e19f7ab4206d6"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/blockout-3/frame.png",
+      "sha256": "c63eeb1696366256e7d3e0c40cff1c03c761d1c2a759a345197373381ee7977a"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/blockout-3/previous-frame.json",
+      "sha256": "7321d7de59f09838deb116cf48fc7861a332f8ee67801a9449706c69e62a0e21"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/refreshed-1/current-frame.json",
+      "sha256": "5223add67bca4c49d3f00988071718c241603437354d9615cbc26f2f938cbb72"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/refreshed-1/frame.png",
+      "sha256": "42185911533833b49c1cae4b17ea13ba3934ac494941612f444bd5e80ddf64ca"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/refreshed-1/previous-frame.json",
+      "sha256": "187ac41656054d23bc71770f84e549104fb2c2eaca82408228b679d493b90eea"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/repaired-1/current-frame.json",
+      "sha256": "193a474522a241bd13ba3990f82e44881310a28ea1992e28f0c105d117819eea"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/repaired-1/frame.png",
+      "sha256": "3495cb550b41d18234b5f2d53e1c040bd54949997fa9090e3e7ce9b71b9c09ff"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/intermediate/repaired-1/previous-frame.json",
+      "sha256": "fb90c041acdb62e2fce53eca725aaec8fed044de932e397fc73ba369ff4df422"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/prior-checkpoints/observed-blockout.json",
+      "sha256": "2ea17fce33a3b6c948cfd9a4f976b96ef92f08ee6c46412f0c49557ffcec1844"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/prior-checkpoints/observed-diagnosis.json",
+      "sha256": "c13348b881eabf4d34d8bbfa87cde2d12183609f7919a040cd88fb8054ed7571"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/prior-checkpoints/observed-refreshed.json",
+      "sha256": "61f50513b7d191e2489af8f4d5395105791a4c948f333fba87b6bfe891ddbbbb"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/prior-checkpoints/observed-repaired.json",
+      "sha256": "49b76a0bcebd31c5a7fa2712053de9cbc7b13091a17e5b3a6903c39d1b78e306"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/review-submission-1.json",
+      "sha256": "158404ea154d655a6a9bd665e0cf159190c05fb60e05e94a72c8c11dbf1e2679"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/reviews/review-submission-2.json",
+      "sha256": "0ba4916a66159ba9644d855d0d8cd2237f0ff3d417074458543be28892824147"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/room-detail-9e4033e1-summary.json",
+      "sha256": "50c7ae56305da35cd9a2a20a2c0f53c3bb493c45d279b3e678597f749084f9c2"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/room-structure-3d0ea3dd-summary.json",
+      "sha256": "53b931a2633d018ff91ea14f7202b2492c63b6d26e7740dd0e59577effe41e19"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/room-structure-7d16e364-summary.json",
+      "sha256": "38f473135905e743ee3ddc52e6f2041f192313076c85629b147c53d5ebbaf1aa"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/room.glb",
+      "sha256": "08d2c2143e07ad6ce82867d4c99eeb6f0c2e84ef0f9bcb4a2d7f9624cb62be33"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/room.imaginery.zip",
+      "sha256": "b828d0793bdbb504e22e052b8bbce2c465377e5a2201d360f790158e913b69ae"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/run_p1_current.py",
+      "sha256": "119c1a62d8e44fd125007a2a46ebfabfebca6148909d3a2fe35ee8a314b41eca"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/sealed-goal.json",
+      "sha256": "8c83537b753ddec111395634c39bbfb22e1156448ec18fe91c8e04382eb03676"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/space-summary.json",
+      "sha256": "e0b7a6b9ef3e644f33cf2d64af717ac8687cf30043c6e90df75f3861123d0bd6"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/ordinary/write_p1_checkpoint_review.py",
+      "sha256": "57cbc317b91a6279c399e2530b5918ad4e78061ada4ab469ba1ff3ac21078326"
+    },
+    {
+      "path": "tools/qualify_p1_ordinary_room_v051.py",
+      "sha256": "0ba040671b87f8a1ad40bb61e65d0f67a384ac34ea9ce69287ec6db5ee282bcb"
+    },
+    {
+      "path": "tools/qualify_room_authoring_v051.py",
+      "sha256": "8a11309be43944c20d6ece74307e8049ce83ede9a8300b55b9ad765cbaddb4bf"
+    },
+    {
+      "path": "tools/qualify_room_space_v051.py",
+      "sha256": "55a2770f9b10cd09e1600f30139a0680302e137fb2e592e6341c013e89ccb234"
+    },
+    {
+      "path": "tools/probe_spatial_authoring_v051.py",
+      "sha256": "d4db0239327732724d30d25b4df9c51b6087c9fcb89c18e7849979ea7f91b654"
+    }
+  ],
+  "results": {
+    "source_recipe_part_camera_identity": true,
+    "blockout_checkpoint_local_edit": true,
+    "manual_edit_survives_detail": true,
+    "door_relation_collider_paths_two_views": true,
+    "material_light_invalidation_diagnosis": true,
+    "fresh_process_continue_independent_exports": true,
+    "same_source_continuation": true,
+    "ordinary_task_final_checks": true,
+    "two_actual_host_reviews": true
+  },
+  "scope": "Original ordinary P1 room on current Linux CPU, including real GLB and relocated portable consumers."
+}

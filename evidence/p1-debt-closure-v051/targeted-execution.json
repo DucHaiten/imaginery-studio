@@ -1,0 +1,50 @@
+{
+  "schema": "imaginery.p1-debt-regression-execution.v1",
+  "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+  "checks": {
+    "both_texture_forms_rerun_only_affected_work_at_all_three_read_scopes": true,
+    "finish_repairs_only_active_review_and_rechecks_prior_observation": true,
+    "consumer_checks_emission_color_and_strength_defaults": true,
+    "consumer_rejects_missing_or_changed_emission_independently": true,
+    "consumer_checks_baked_emission_without_repeated_multiplier": true,
+    "missing_texture_is_reported_and_restored_texture_can_resume": true
+  },
+  "cases_by_check": {
+    "both_texture_forms_rerun_only_affected_work_at_all_three_read_scopes": [
+      "test_task_resume_reruns_only_texture_dependent_step[texture-channel-path-object]",
+      "test_task_resume_reruns_only_texture_dependent_step[texture-channel-path-string]",
+      "test_task_resume_reruns_only_texture_dependent_step[texture-map-path-object]",
+      "test_task_resume_reruns_only_texture_dependent_step[texture-map-path-string]",
+      "test_task_resume_reruns_only_texture_dependent_step[whole-source-path-object]",
+      "test_task_resume_reruns_only_texture_dependent_step[whole-source-path-string]"
+    ],
+    "finish_repairs_only_active_review_and_rechecks_prior_observation": [
+      "test_finish_repairs_visual_gate_and_rechecks_prior_observation"
+    ],
+    "consumer_checks_emission_color_and_strength_defaults": [
+      "test_glb_consumer_checks_emission_color_and_strength_defaults[authored0-color0-1]",
+      "test_glb_consumer_checks_emission_color_and_strength_defaults[authored1-color1-1]",
+      "test_glb_consumer_checks_emission_color_and_strength_defaults[authored2-color2-1]",
+      "test_glb_consumer_checks_emission_color_and_strength_defaults[authored3-color3-2]",
+      "test_glb_consumer_checks_emission_color_and_strength_defaults[authored4-color4-6]",
+      "test_glb_consumer_checks_emission_color_and_strength_defaults[authored5-color5-0]"
+    ],
+    "consumer_rejects_missing_or_changed_emission_independently": [
+      "test_glb_consumer_rejects_missing_or_changed_emission_independently"
+    ],
+    "consumer_checks_baked_emission_without_repeated_multiplier": [
+      "test_glb_consumer_checks_baked_emission_texture_without_a_second_multiplier"
+    ],
+    "missing_texture_is_reported_and_restored_texture_can_resume": [
+      "test_task_resume_recovers_after_missing_texture_is_restored[path-object]",
+      "test_task_resume_recovers_after_missing_texture_is_restored[path-string]"
+    ]
+  },
+  "execution": {
+    "path": "evidence/p1-debt-closure-v051/regression.xml",
+    "sha256": "fe11e4ebcebb011353878cce4c864b3fda804b55a32b1ec35261bb05e32423f5"
+  },
+  "test_count": 154,
+  "passed_count": 154,
+  "scope": "Observed combined application regression run."
+}

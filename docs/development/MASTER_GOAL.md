@@ -30,7 +30,7 @@ Hướng dựng và hoàn thiện bề mặt dùng chung nguồn khối hoặc m
 
 ## Trạng thái phải đọc trước khi tiếp tục
 
-P1 đã đóng đủ điều kiện gốc trên bản ứng dụng Linux CPU hiện hành với vòng TaskDriver, GLB đọc độc lập và dự án mở lại trong tiến trình mới. P2 đã được rà theo các gói công việc gốc. Điểm tiếp tục P2-PORTRAIT-DELIVERY-01 ưu tiên sửa đường xuất toàn bộ chân dung đã bị dừng và kiểm các consumer trong hồ sơ. Các khoản nợ cùng điều kiện đóng nằm trong chỉ mục. [Đối chiếu pha](phase_qualification_audit.md) · [Chỉ mục hiện hành](development_control.json)
+P1 đã đóng năm khoản nợ kiểm toán và chạy lại đủ điều kiện ca phòng gốc trên bản Linux CPU hiện hành. P2 tiếp tục bằng việc kiểm lại bằng chứng của nguồn Ink và các đầu vào phụ thuộc trên bản sửa. Mục xuất toàn bộ chân dung được giữ ở đúng chỗ trong thứ tự phụ thuộc. [Kết quả đóng nợ P1](p1_debt_closure_2026_11_25.md) · [Chỉ mục hiện hành](development_control.json)
 
 Đọc [chỉ mục triển khai](execution_index.json), [chính sách hiện hành](qualification_policy_2026_11_23.md), [hợp đồng kế hoạch đã xác nhận](master_plan_contract.json) và bằng chứng của mốc đang xử lý. Kiểm HEAD thực tế trước khi sửa mã. Giữ các lượt thất bại và đánh dấu kết quả bị mất hiệu lực khi source, implementation hoặc consumer đổi.
 

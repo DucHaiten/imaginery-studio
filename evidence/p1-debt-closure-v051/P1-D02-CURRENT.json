@@ -1,0 +1,50 @@
+{
+  "schema": "imaginery.p1.debt-execution.v1",
+  "basis_kind": "application",
+  "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+  "covers": [
+    "P1-D02-CLOSE-01"
+  ],
+  "inputs": [
+    {
+      "path": "evidence/p1-debt-closure-v051/room-dependent-part.json",
+      "sha256": "a753767f1801327c51f72dd9acbf60128d784ecca19ff6ad6bee98555ea44b76"
+    },
+    {
+      "path": "app/imaginery/room_authoring.py",
+      "sha256": "55cf84a22230ae39fa609bb11dfed048e8f5a23d3665f3d9182a3421e3943500"
+    },
+    {
+      "path": "tests/test_room_authoring_v051.py",
+      "sha256": "706adc9831e291e70a5391ffce5dbb260ca40c3d753b54edb9f46df2386117ca"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/regression.xml",
+      "sha256": "fe11e4ebcebb011353878cce4c864b3fda804b55a32b1ec35261bb05e32423f5"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/independent-audit-finding.json",
+      "sha256": "7c21ee3c182459a614b44667d636a1f28103537a5665582377052af4927c858d"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/dependent-part-baseline.xml",
+      "sha256": "4fb919cc068f71a42faa88c17e2fbbf7aa7a236441ba291a4fcd00a1374fbf1a"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/verify_dependent_part.py",
+      "sha256": "9c9762b819a639ca30574b8c9ba999ce7807ecb5c3bf6deeda5d97981fab9c91"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/room-dependent-part.glb",
+      "sha256": "4e975e7564d6bd88aff4fd8943f26dffc01552534a2f91a731293a9904af2465"
+    }
+  ],
+  "results": {
+    "baseline_public_commit_reproduces_override_loss": true,
+    "public_commit_preserves_part_material": true,
+    "public_commit_preserves_face_normal_policy": true,
+    "dependent_geometry_updated": true,
+    "independent_glb_preserves_part_material_and_normals": true
+  },
+  "scope": "Dependent geometry follows edited support while preserving accepted active-part material and normal policy, verified after actual public continuation commit and in independent GLB."
+}

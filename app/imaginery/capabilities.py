@@ -459,17 +459,38 @@ class TaskDriver:
 
     def _basis(self,step,args,provider):
         source=self.store.snapshot();reads=step.get('reads',[] if provider.get('kind')=='factory' else ['$source']);observed={}
+        dependency_scopes = []
         for selector in reads:
             if selector=='$source':
                 value={key:value for key,value in source.items() if key not in {'workflow','revision','selection','annotations','exports'}}
+                dependency_scopes.append(value)
             else:
-                value=source
+                value = source
+                ancestry = []
                 for part in selector.strip('/').replace('/','.').split('.'):
-                    if isinstance(value,list):value=next((x for x in value if isinstance(x,dict) and x.get('id')==part),None) if not part.isdecimal() else value[int(part)]
-                    elif isinstance(value,dict):value=value.get(part)
+                    if isinstance(value,list):
+                        ancestry.append(None)
+                        value=next((x for x in value if isinstance(x,dict) and x.get('id')==part),None) if not part.isdecimal() else value[int(part)]
+                    elif isinstance(value,dict):
+                        ancestry.append(part)
+                        value=value.get(part)
                     else:value=None;break
+                # A selected scalar still has to be discovered under its
+                # source schema (for example textures.base_color).
+                projection = value
+                for key in reversed(ancestry):
+                    projection = [projection] if key is None else {key: projection}
+                dependency_scopes.append(projection)
             observed[selector]=value
-        files={}
+        dependency_error = None
+        try:
+            records = DependencyClosure(dependency_scopes, self.store.project_dir).manifest()
+        except (OSError, ValueError) as exc:
+            # Keep strict provenance validation, but carry an unavailable
+            # input as task state so the ledger can record and retry it.
+            records = []
+            dependency_error = str(exc)
+        files = {record['path']: record['sha256'] for record in records}
         def collect(value,key=None):
             if isinstance(value,dict):
                 for name,item in value.items():collect(item,name)
@@ -478,7 +499,7 @@ class TaskDriver:
             elif isinstance(value,str) and key in {'path','image','images','video','depth','mask','model','source_path','input_files','dependencies'}:
                 path=self.store.resolve(value)
                 if path.is_file():files[str(path)]=file_sha256(path)
-        collect(args);collect(step.get('input_files',[]),'input_files');collect(observed)
+        collect(args);collect(step.get('input_files',[]),'input_files')
         external={}
         if step['operation'] in {'library.query','library.list','library.verify','library.instantiate','library.resolve','library.adapt','library.migrate','library.dependencies'}:
             from .semantic_assets import SemanticLibrary
@@ -494,9 +515,12 @@ class TaskDriver:
         # A public provider delegates to other app modules and native payloads.
         # The dispatch file alone cannot certify those consumed implementations.
         runtime_hash=implementation_hash()
-        return {'scope_hash':digest(observed),'args_hash':digest(args),'files':files,
+        basis = {'scope_hash':digest(observed),'args_hash':digest(args),'files':files,
                 'implementation_hash':provider.get('implementation_hash') or runtime_hash,
                 'runtime_implementation_hash':runtime_hash,'external_dependencies':external}
+        if dependency_error is not None:
+            basis['source_dependency_error'] = dependency_error
+        return basis
 
     def _artifacts(self,result):
         files={}
@@ -674,7 +698,10 @@ class TaskDriver:
             if request.get('resume'):cancel.unlink(missing_ok=True)
             for step in p['steps']:
                 item=p['items'][step['id']]
-                if item['status'] in {'running','cancelled'}:changed.append(step['id'])
+                input_unavailable = (item['status'] == 'failed' and item['attempts']
+                                     and item['attempts'][-1].get('phase') == 'input_basis')
+                if item['status'] in {'running','cancelled'} or request.get('resume') and input_unavailable:
+                    changed.append(step['id'])
                 elif item['status'] in {'completed','produced_pending_delivery','produced_unqualified'}:
                     provider=self.registry.resolve({'operation':step['operation'],**step.get('need',{})})['provider']
                     try:
@@ -732,6 +759,14 @@ class TaskDriver:
                         args=_resolve_values(step.get('args',{}),p['results'])
                         if request.get('resume') and step['operation']=='verification.run':args={**args,'resume':True}
                         basis=self._basis(step,args,provider)
+                        if 'source_dependency_error' in basis:
+                            timestamp = time.time()
+                            item['status'] = 'failed'
+                            item['attempts'].append({'status': 'failed', 'generation': p['generation'],
+                                'phase': 'input_basis', 'input_basis': basis, 'error': basis['source_dependency_error'],
+                                'started_at': timestamp, 'finished_at': timestamp})
+                            p['status'] = 'needs_repair'
+                            continue
                         preparation=proof.prepare(p,step,args,provider);item['proof_preparation']=preparation
                         if preparation.get('dispatch_allowed') is False:
                             item['status']='failed';item['attempts'].append({'status':'failed','generation':p['generation'],

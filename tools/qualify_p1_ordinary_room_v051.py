@@ -243,12 +243,24 @@ def finish(output, **unused):
         review = call(service, output, 'actual-review-inspection', 'production.inspect_review')
         if review['blocker_count'] != 0:
             raise ValueError('Final host review obligations remain open')
-        from imaginery.provenance import file_sha256
-        manifest = service.store.project_dir / 'history' / 'production_reviews' / 'index.json'
-        call(service, output, 'supply-actual-reviews', 'verification.repair', {
-            'loop_id': loop['loop_id'], 'failure_ids': loop['current_blockers'], 'cause_gate_ids': ['visual_review'],
-            'changed_dependencies': [{'path': str(manifest), 'sha256': file_sha256(manifest)}],
-            'rationale': 'Two actual host reviewers inspected every retained native view and recorded source-bound observations. Recheck the existing visual gate and all original final checks.'})
+        # An already repaired blocker stays in the loop until its affected
+        # gates pass again. Do not ask the visual repair to repair it twice.
+        pending_repairs = [loop['failures'][identity] for identity in loop['current_blockers']
+                           if loop['failures'][identity]['requires_repair']]
+        other_causes = sorted({failure['earliest_unresolved_gate'] for failure in pending_repairs
+                               if failure['earliest_unresolved_gate'] != 'visual_review'})
+        if other_causes:
+            raise ValueError('Unresolved gates require their own repair before final review: ' + ', '.join(other_causes))
+        if pending_repairs:
+            from imaginery.provenance import file_sha256
+            manifest = service.store.project_dir / 'history' / 'production_reviews' / 'index.json'
+            repair = call(service, output, 'supply-actual-reviews', 'verification.repair', {
+                'loop_id': loop['loop_id'], 'failure_ids': [failure['id'] for failure in pending_repairs],
+                'cause_gate_ids': ['visual_review'], 'expected_event_hash': loop['event_hash'],
+                'changed_dependencies': [{'path': str(manifest), 'sha256': file_sha256(manifest)}],
+                'rationale': 'Two actual host reviewers inspected every retained native view and recorded source-bound observations. Recheck the existing visual gate and all original final checks.'})
+            if repair['status'] != 'ready':
+                raise ValueError('Final visual review repair was not admitted: ' + repair['status'])
         call(service, output, 'retry-verification', 'task.retry', {'task_id': current['id'], 'step_id': 'verify'})
         result = call(service, output, 'run-final', 'task.run', {'task_id': current['id'], 'workers': 1})
         _, loop, bound = binding(service, output)

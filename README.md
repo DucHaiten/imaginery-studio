@@ -1,6 +1,14 @@
 # Imaginery Studio
 
-Phiên bản repo: [v0.5.1-progress.22](REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
+Phiên bản repo: [v0.5.1-progress.23](REPOSITORY_VERSION.json), ngày 25/11/2026. Phiên bản ứng dụng: 0.5.1.
+
+## Đóng năm khoản nợ P1
+
+Đã sửa tiếp tục tác vụ khi ảnh vật liệu đổi, bảo toàn gán vật liệu và pháp tuyến trên bộ phận phải dựng lại, và sửa cách công cụ nghiệm thu chọn lỗi cần xử lý. Bổ sung kiểm phát sáng của vật liệu trong GLB và chạy hai nhánh dựng cùng nguồn đã chỉnh để so kết quả.
+
+Cả chín phép kiểm ca phòng P1 trên Linux CPU cùng 154 ca hồi quy tích hợp đã qua. Chỉ mục P2 giữ các bằng chứng cũ tại đúng bản đã đo và ghi điều kiện cần kiểm lại cho bản sửa hiện hành. [Chi tiết](docs/development/p1_debt_closure_2026_11_25.md) · [Biên bản](evidence/p1-debt-closure-v051/qualification-decision.json) · [GLB](evidence/p1-debt-closure-v051/ordinary/room.glb) · [Cảnh portable](evidence/p1-debt-closure-v051/ordinary/room.imaginery.zip)
+
+Phiên bản repo: [v0.5.1-progress.22](https://github.com/DucHaiten/imaginery-studio/blob/080a92108bf659e0920e345717ab92a31d1bd36a/REPOSITORY_VERSION.json), ngày 24/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## P1 đã chạy lại đến bản bàn giao
 

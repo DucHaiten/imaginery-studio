@@ -1,0 +1,136 @@
+{
+  "schema": "imaginery.p1-debt-ledger.v1",
+  "audit_date": "2026-11-24",
+  "repository": "DucHaiten/imaginery-studio",
+  "commit": "927e28c5f01f7cc5ed9a2baf3b10afeac0be75c0",
+  "application_hash": "ef4a3b086583045b709b9bdea4d31e4fd8745c655905dd8fc81968c80e0beb7a",
+  "state": "audit_complete_open_debts_no_application_changes",
+  "open_count": 5,
+  "counts": {
+    "application_defects": 2,
+    "qualification_tooling_defects": 1,
+    "verification_debts": 2
+  },
+  "historical_room_qualification": "retained_for_its_exact_measured_inputs",
+  "existing_regression_result": {
+    "tests": 74,
+    "passed": 74,
+    "failures": 0,
+    "errors": 0,
+    "full_p1_rerun": false,
+    "receipt": "runtime/focused-tests-v2-result.json"
+  },
+  "items": [
+    {
+      "id": "P1-D01",
+      "kind": "application_defect",
+      "status": "open_confirmed",
+      "title": "Task resume misses changed string-valued texture dependency",
+      "execution_scope": "Actual public StudioService task.create and task.run, negative case and positive control, current application",
+      "code": [
+        "app/imaginery/capabilities.py::TaskDriver._basis"
+      ],
+      "evidence": [
+        "code/texture-dependency-result.json",
+        "code/probe_task_texture_dependency.py"
+      ],
+      "impact": "Affected completed work is not invalidated or rerun; final workflow correctly rejects its stale proof and returns needs_repair.",
+      "closure": "Both supported texture reference forms detect changed asset bytes and rerun affected work on the new source basis while preserving unrelated valid work.",
+      "source_ids": [
+        "P1-DEBT-TEXTURE-DEPENDENCY",
+        "DEBT-P1-CODE-01"
+      ]
+    },
+    {
+      "id": "P1-D02",
+      "kind": "application_defect",
+      "status": "open_confirmed",
+      "title": "Dependent room regeneration drops accepted active-part material override",
+      "execution_scope": "Actual public edits, unchanged production chunk proposal and actual GLB export independently decoded; full public continuation commit not executed in this audit",
+      "code": [
+        "app/imaginery/room_authoring.py::_put",
+        "app/imaginery/room_authoring.py::_structure"
+      ],
+      "evidence": [
+        "code/manual-part-material-result.json",
+        "code/manual-part-material-consumer.json",
+        "code/manual-part-material-before.glb",
+        "code/manual-part-material-after.glb"
+      ],
+      "impact": "After tabletop mesh is raised 40 mm, generated leg falls back from default to room-material-wood while IDs remain; part normal policy is dropped by same root cause.",
+      "closure": "Dependent geometry follows edited support while preserving accepted active-part material and normal policy, verified after actual public continuation commit and in independent GLB.",
+      "source_ids": [
+        "P1-DEBT-PART-MATERIAL-PRESERVATION",
+        "DEBT-P1-CODE-02"
+      ]
+    },
+    {
+      "id": "P1-T01",
+      "kind": "qualification_tooling_defect",
+      "status": "open_confirmed_historical_failure_current_code_identical",
+      "title": "P1 finish harness mixes already repaired and still-open failures in visual-only repair request",
+      "execution_scope": "Authenticated retained actual failure plus byte-identical current harness and controller; old one-off recovery adapter is retained but not integrated in generic finish",
+      "code": [
+        "tools/qualify_p1_ordinary_room_v051.py::finish",
+        "app/imaginery/verification_loop.py::VerificationLoop.repair"
+      ],
+      "evidence": [
+        "evidence/finish-harness-debt-clarification.json",
+        "requirements/tooling-debt-supplement.json"
+      ],
+      "impact": "Generic finish request is correctly rejected when repaired observe failure awaits recheck alongside an open visual review failure.",
+      "closure": "Standard qualification path selects only actual causal repairs, preserves earlier failures for final recheck and completes this mixed-failure scenario without a per-run adapter.",
+      "source_ids": [
+        "P1-TOOLING-FINISH-FAILURE-SELECTION"
+      ]
+    },
+    {
+      "id": "P1-V01",
+      "kind": "verification_debt",
+      "status": "open_not_measured",
+      "title": "Missing paired incremental versus clean full rebuild comparison for the edited room",
+      "execution_scope": "Searched 528 authenticated P1 raw files and original qualification harnesses; preserved bytes/reuse/replay exist but no paired comparison found",
+      "requirements": [
+        "master_plan_contract.json::AR02/proof",
+        "accepted_plan/acceptance.json::AC22/measurements"
+      ],
+      "evidence": [
+        "requirements/requirements-audit.json",
+        "evidence/evidence-audit.json"
+      ],
+      "impact": "Selective reuse does not by itself establish equivalence to a clean build from the same edited source, seed and quality settings.",
+      "closure": "Retain paired runs with matched inputs and quality; compare required source/consumer outputs and actual rebuilt/reused work.",
+      "source_ids": [
+        "AR02-PAIRED-REBUILD-EVIDENCE"
+      ]
+    },
+    {
+      "id": "P1-V02",
+      "kind": "verification_debt",
+      "status": "open_assertion_missing_actual_artifact_correct",
+      "title": "GLB material consumer omits emission comparison",
+      "execution_scope": "Current checker code inspected; exact retained GLB emission directly decoded and equal to source",
+      "code": [
+        "app/imaginery/production_check.py::inspect_export"
+      ],
+      "evidence": [
+        "evidence/evidence-audit.json",
+        "requirements/requirements-audit.json"
+      ],
+      "impact": "Existing material fidelity assertion has no comparison for an emission field already used in the P1 room.",
+      "closure": "Compare supported emission factor and strength; correct export passes and otherwise identical missing/changed emission fails the relevant consumer assertion.",
+      "source_ids": [
+        "P1-MATERIAL-EMISSION-ASSERTION"
+      ]
+    }
+  ],
+  "report": "P1-AUDIT-2026-11-24.txt",
+  "not_claimed": [
+    "All supported operations are defect-free",
+    "Full public continuation committed the second reproduction",
+    "Retained P1 GLB lost its emission",
+    "Historical bounded P1 qualification is invalid",
+    "A full current-application P1 rerun was performed"
+  ],
+  "source_changes": false
+}

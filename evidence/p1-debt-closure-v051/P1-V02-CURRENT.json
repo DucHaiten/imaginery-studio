@@ -1,0 +1,48 @@
+{
+  "schema": "imaginery.p1.debt-execution.v1",
+  "basis_kind": "application",
+  "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+  "covers": [
+    "P1-V02-CLOSE-01"
+  ],
+  "inputs": [
+    {
+      "path": "evidence/p1-debt-closure-v051/targeted-execution.json",
+      "sha256": "ddac9691e68c05b7f5b6b7998624741e64d522aebd765ee47c4075c33d15a1b6"
+    },
+    {
+      "path": "app/imaginery/assets.py",
+      "sha256": "2e1ef37502e27db330a8a706cc8c51e882856e08232a58b919c6dc1bb6c30240"
+    },
+    {
+      "path": "app/imaginery/production_check.py",
+      "sha256": "506c0e3855ca5d594c0aac78ee159a5c2e0343f1a2fd0902e4ea4a746e42923c"
+    },
+    {
+      "path": "tests/test_production_check_v051.py",
+      "sha256": "3025650a68b02fc01857b72598603f240960a81a82c7c57e8c72333e2e3da1bd"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/regression.xml",
+      "sha256": "fe11e4ebcebb011353878cce4c864b3fda804b55a32b1ec35261bb05e32423f5"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/independent-audit-finding.json",
+      "sha256": "7c21ee3c182459a614b44667d636a1f28103537a5665582377052af4927c858d"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/emission-room-measurement.json",
+      "sha256": "53a8ac0f82057c4508d4fde916582f9e99d944c20663661dc6510ea9fec7e913"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/verify_p1_room_emission.py",
+      "sha256": "c71f72c5ff9b4f2f1b28f73ab04e409c409e9cb899e1583297e923ccd5e720cd"
+    }
+  ],
+  "results": {
+    "consumer_checks_emission_color_and_strength_defaults": true,
+    "consumer_rejects_missing_or_changed_emission_independently": true,
+    "consumer_checks_baked_emission_without_repeated_multiplier": true
+  },
+  "scope": "Compare supported emission factor and strength; correct export passes and otherwise identical missing/changed emission fails the relevant consumer assertion."
+}

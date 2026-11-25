@@ -1,0 +1,38 @@
+{
+  "schema": "imaginery.p1.debt-execution.v1",
+  "basis_kind": "application",
+  "implementation_hash": "ae457f96a03ffd79ae18f495e343f3925033a85d4ebbc0587f7192779a91f71b",
+  "covers": [
+    "P1-T01-CLOSE-01"
+  ],
+  "inputs": [
+    {
+      "path": "evidence/p1-debt-closure-v051/targeted-execution.json",
+      "sha256": "ddac9691e68c05b7f5b6b7998624741e64d522aebd765ee47c4075c33d15a1b6"
+    },
+    {
+      "path": "tools/qualify_p1_ordinary_room_v051.py",
+      "sha256": "0ba040671b87f8a1ad40bb61e65d0f67a384ac34ea9ce69287ec6db5ee282bcb"
+    },
+    {
+      "path": "tests/test_p1_qualification_finish_v051.py",
+      "sha256": "a745ad20d012ce3fb270e5dd2c284c4cce17784a9e49c0f51c78441829207533"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/regression.xml",
+      "sha256": "fe11e4ebcebb011353878cce4c864b3fda804b55a32b1ec35261bb05e32423f5"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/independent-audit-finding.json",
+      "sha256": "7c21ee3c182459a614b44667d636a1f28103537a5665582377052af4927c858d"
+    },
+    {
+      "path": "evidence/p1-debt-closure-v051/finish-baseline.log",
+      "sha256": "19ce1a06a23aa6d7832fec539935cc7b8bff568816c36fb009a69ad67343a917"
+    }
+  ],
+  "results": {
+    "finish_repairs_only_active_review_and_rechecks_prior_observation": true
+  },
+  "scope": "Standard qualification path selects only actual causal repairs, preserves earlier failures for final recheck and completes this mixed-failure scenario without a per-run adapter."
+}

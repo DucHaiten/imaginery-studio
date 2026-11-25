@@ -197,6 +197,81 @@ def test_consumer_node_transform_and_material_factors_are_actual_output_data(pro
     assert 'export_geometry_changed' in codes and 'export_material_factors_changed' in codes
 
 
+@pytest.mark.parametrize(('authored', 'color', 'strength'), [
+    ({}, [0, 0, 0], 1),
+    ({'type': 'emissive'}, [1, 1, 1], 1),
+    ({'type': 'emissive', 'base_color': [.8, .6, .4], 'emission_color': None}, [.8, .6, .4], 1),
+    ({'emission_color': [1, .78, .51], 'emission_strength': 2}, [1, .78, .51], 2),
+    ({'emission_color': [2, 1, .5], 'emission_strength': 2, 'native': {'emission_strength': 3}}, [1, .5, .25], 6),
+    ({'emission_color': [1, .78, .51], 'emission_strength': 0}, [1, .78, .51], 0),
+])
+def test_glb_consumer_checks_emission_color_and_strength_defaults(production_project, authored, color, strength):
+    store, _, _ = production_project
+    material = store.source['materials']['anatomy']
+    if authored.get('type') == 'emissive':
+        material.pop('base_color')
+    material.update(authored)
+    path = store.project_dir / 'emission.glb'
+    export_glb(store.snapshot(), store.project_dir, path, export_mode='static_snapshot', require_material_fidelity=True)
+    report = inspect_export(store, {'path': str(path), 'require_material_fidelity': True})
+    assert report['passed'], report['blockers']
+    measured = report['measurements']['emission']['anatomy']
+    assert measured['color_matches'] and measured['strength_matches']
+    assert measured['expected_factor'] == measured['observed_factor'] == color
+    assert measured['expected_strength'] == measured['observed_strength'] == strength
+
+
+def test_glb_consumer_rejects_missing_or_changed_emission_independently(production_project):
+    from pygltflib import GLTF2
+    store, _, _ = production_project
+    store.source['materials']['anatomy'].update(emission_color=[1, .78, .51], emission_strength=2)
+    original = store.project_dir / 'emission.glb'
+    export_glb(store.snapshot(), store.project_dir, original, export_mode='static_snapshot', require_material_fidelity=True)
+    extension = 'KHR_materials_emissive_strength'
+    edits = [
+        (lambda gltf, mat: setattr(mat, 'emissiveFactor', None), 'export_emission_color_changed'),
+        (lambda gltf, mat: setattr(mat, 'emissiveFactor', [1, .1, .51]), 'export_emission_color_changed'),
+        (lambda gltf, mat: mat.extensions.pop(extension), 'export_emission_strength_changed'),
+        (lambda gltf, mat: mat.extensions[extension].update(emissiveStrength=3), 'export_emission_strength_changed'),
+        (lambda gltf, mat: gltf.extensionsUsed.remove(extension), 'export_emission_extension_undeclared'),
+    ]
+    for index, (edit, code) in enumerate(edits):
+        document = GLTF2().load(str(original))
+        material = next(item for item in document.materials if item.extras.get('imaginery_material_id') == 'anatomy')
+        edit(document, material)
+        changed = store.project_dir / f'emission-changed-{index}.glb'
+        document.save_binary(str(changed))
+        report = inspect_export(store, {'path': str(changed), 'require_material_fidelity': True})
+        assert not report['passed']
+        assert {(item['code'], item.get('material_id')) for item in report['blockers']} == {(code, 'anatomy')}
+
+
+def test_glb_consumer_checks_baked_emission_texture_without_a_second_multiplier(production_project):
+    from pygltflib import GLTF2
+    store, _, _ = production_project
+    emission = store.project_dir / 'emission.png'
+    Image.new('RGB', (2, 2), (255, 192, 128)).save(emission)
+    material = store.source['materials']['anatomy']
+    material['textures']['emission'] = {**asset(emission, store.project_dir), 'color_space': 'linear'}
+    material.update(emission_color=[1, .78, .51], emission_strength=2)
+    original = store.project_dir / 'textured-emission.glb'
+    export_glb(store.snapshot(), store.project_dir, original, export_mode='static_snapshot', require_material_fidelity=True)
+    report = inspect_export(store, {'path': str(original), 'require_material_fidelity': True})
+    assert report['passed'], report['blockers']
+    assert report['measurements']['emission']['anatomy']['observed_strength'] == 1
+    assert report['measurements']['materials']['anatomy']['emission']['maximum_channel_error_8bit'] <= 1
+
+    document = GLTF2().load(str(original))
+    delivered = next(item for item in document.materials if item.extras.get('imaginery_material_id') == 'anatomy')
+    delivered.emissiveTexture = None
+    changed = store.project_dir / 'textured-emission-missing.glb'
+    document.save_binary(str(changed))
+    report = inspect_export(store, {'path': str(changed), 'require_material_fidelity': True})
+    assert not report['passed']
+    assert [(item['code'], item.get('channel')) for item in report['blockers']] == [
+        ('export_material_channel_missing', 'emission')]
+
+
 def test_portable_archive_is_relocated_compiled_and_compared_to_current_source(production_project):
     from imaginery.portability import bundle_project
     store, _, _ = production_project
