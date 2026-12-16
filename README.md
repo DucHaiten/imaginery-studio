@@ -1,5 +1,7 @@
 # Imaginery Studio
 
+> **Demo đang phát triển, chưa hoàn thiện (Work in Progress).** Đây là bản trình diễn sớm, chưa phải bản ổn định.
+
 Phiên bản repo: [v0.5.1-progress.23](REPOSITORY_VERSION.json), ngày 25/11/2026. Phiên bản ứng dụng: 0.5.1.
 
 ## Đóng năm khoản nợ P1
